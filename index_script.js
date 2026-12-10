@@ -280,8 +280,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
       const target = document.querySelector(targetId);
       if (target) {
         const navHeight = document.querySelector('.main-nav').offsetHeight;
-        const langHeight = document.querySelector('.lang-toggle').offsetHeight;
-        const offset = navHeight + langHeight + 20;
+        const offset = navHeight + 20;
         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
         window.scrollTo({ top: targetPosition, behavior: 'smooth' });
       }
@@ -298,8 +297,7 @@ const navLinks = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', () => {
   let current = '';
   const navHeight = document.querySelector('.main-nav').offsetHeight;
-  const langHeight = document.querySelector('.lang-toggle').offsetHeight;
-  const offset = navHeight + langHeight + 50;
+  const offset = navHeight + 50;
 
   sections.forEach(section => {
     const sectionTop = section.offsetTop - offset;
@@ -315,6 +313,53 @@ window.addEventListener('scroll', () => {
     }
   });
 });
+
+// ============================================
+// HAMBURGER MENU (mobile drawer, <=768px)
+// Template: examen-civique.js initHamburger()
+// ============================================
+function initHamburger() {
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  if (!hamburgerBtn || !navLinks) return;
+
+  function closeMenu() {
+    hamburgerBtn.classList.remove('active');
+    navLinks.classList.remove('active');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    document.body.classList.remove('menu-open');
+  }
+
+  hamburgerBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const willOpen = !navLinks.classList.contains('active');
+    hamburgerBtn.classList.toggle('active', willOpen);
+    navLinks.classList.toggle('active', willOpen);
+    hamburgerBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    document.body.style.overflow = willOpen ? 'hidden' : '';
+    document.body.classList.toggle('menu-open', willOpen);
+  });
+
+  navLinks.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      if (window.innerWidth <= 768) closeMenu();
+    });
+  });
+
+  document.addEventListener('click', function(e) {
+    if (window.innerWidth <= 768 &&
+        navLinks.classList.contains('active') &&
+        !navLinks.contains(e.target) &&
+        !hamburgerBtn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) closeMenu();
+  });
+}
 
 // ============================================
 // PROMO VIDEO : YouTube d'abord, MP4 local en secours
@@ -470,8 +515,7 @@ if (promoVideoEl) {
   const setFloating = on => vpPlayer.classList.toggle('is-floating', on);
   vpClose.addEventListener('click', () => { dismissed = true; userPaused = true; V.pause(); setFloating(false); });
   vpBack.addEventListener('click', () => {
-    const navOffset = (document.querySelector('.main-nav')?.offsetHeight || 0) +
-                      (document.querySelector('.lang-toggle')?.offsetHeight || 0);
+    const navOffset = document.querySelector('.main-nav')?.offsetHeight || 0;
     window.scrollTo({ top: vpSlot.getBoundingClientRect().top + window.pageYOffset - navOffset - 30, behavior: 'smooth' });
   });
   if ('IntersectionObserver' in window) {
@@ -493,6 +537,7 @@ if (promoVideoEl) {
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
   switchLanguage('fr');
+  initHamburger();
 });
 
 // 暴露给全局
