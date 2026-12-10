@@ -329,8 +329,7 @@ var navLinks = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', function() {
     var current = '';
     var navHeight = document.querySelector('.main-nav').offsetHeight;
-    var langHeight = document.querySelector('.lang-toggle').offsetHeight;
-    var offset = navHeight + langHeight + 80;
+    var offset = navHeight + 80;
 
     sections.forEach(function(section) {
         var sectionTop = section.offsetTop - offset;
@@ -347,11 +346,59 @@ window.addEventListener('scroll', function() {
     });
 });
 
+// ============================================
+// HAMBURGER MENU (mobile drawer, <=768px)
+// Same pattern as index_script.js initHamburger()
+// ============================================
+function initHamburger() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (!hamburgerBtn || !navLinks) return;
+
+    function closeMenu() {
+        hamburgerBtn.classList.remove('active');
+        navLinks.classList.remove('active');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        document.body.classList.remove('menu-open');
+    }
+
+    hamburgerBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const willOpen = !navLinks.classList.contains('active');
+        hamburgerBtn.classList.toggle('active', willOpen);
+        navLinks.classList.toggle('active', willOpen);
+        hamburgerBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        document.body.style.overflow = willOpen ? 'hidden' : '';
+        document.body.classList.toggle('menu-open', willOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) closeMenu();
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768 &&
+            navLinks.classList.contains('active') &&
+            !navLinks.contains(e.target) &&
+            !hamburgerBtn.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) closeMenu();
+    });
+}
+
 // ============================================================
 // 初始化
 // ============================================================
 document.addEventListener('DOMContentLoaded', function() {
     switchLanguage('fr');
+    initHamburger();
 });
 
 // 暴露函数给 HTML
