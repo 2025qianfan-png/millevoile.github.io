@@ -38,6 +38,15 @@ html {
   scroll-behavior: smooth;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
 body {
   font-family: 'Open Sans', sans-serif;
   background: var(--grey-light);
@@ -74,19 +83,19 @@ body {
    ============================================ */
 .lang-toggle {
   display: flex;
-  justify-content: flex-end;
   gap: 8px;
-  padding: 8px 30px;
-  background: var(--white);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  margin-left: 16px;
+  flex-shrink: 0;
+  position: static;
 }
 
 .lang-btn {
   background: transparent;
   border: 1.5px solid #e0e6ed;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 5px 18px;
   border-radius: 30px;
   font-weight: 600;
@@ -193,7 +202,7 @@ body {
   background: var(--white);
   box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
   position: sticky;
-  top: 44px;
+  top: 0;
   z-index: 999;
   padding: 0 30px;
   transition: box-shadow 0.3s ease;
@@ -245,6 +254,52 @@ body {
 
 .nav-links a i {
   margin-right: 6px;
+}
+
+/* ============================================
+   HAMBURGER (mobile drawer trigger, hidden on desktop)
+   Layering: content < nav (incl. lang toggle) < hamburger < drawer < modal
+   ============================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  z-index: 1002;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background-color: var(--brand);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+body.menu-open {
+  overflow: hidden;
 }
 
 /* ============================================
@@ -1289,10 +1344,12 @@ body {
     padding: 0 20px;
   }
   .lang-toggle {
-    padding: 6px 20px;
+    margin-left: auto;
+    padding: 0;
+    order: 3;
   }
   .main-nav {
-    top: 42px;
+    top: 0;
   }
   .header-inner {
     flex-direction: column;
@@ -1305,17 +1362,52 @@ body {
     padding: 0 20px;
   }
   .nav-inner {
-    flex-direction: column;
-    padding: 10px 0;
-    gap: 6px;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 0;
+    gap: 8px;
+    min-height: 60px;
+    position: relative;
+  }
+  .hamburger {
+    display: flex;
+    order: 1;
+  }
+  .nav-brand {
+    order: 2;
+    flex: 1;
+    text-align: center;
   }
   .nav-links {
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 78%;
+    max-width: 320px;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--white);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 76px 20px 30px;
+    gap: 0;
+    z-index: 1001;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+    transition: right 0.3s ease;
+    overflow-y: auto;
+  }
+  .nav-links.active {
+    right: 0;
   }
   .nav-links a {
-    font-size: 0.78rem;
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 12px 4px;
+    font-size: 1rem;
+    border-bottom: 1px solid #eef1f6;
   }
   .nav-links a i {
     display: none;
@@ -1404,11 +1496,18 @@ body {
     padding: 0 16px;
   }
   .lang-btn {
-    font-size: 0.68rem;
-    padding: 4px 12px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    min-height: 44px;
+  }
+  .lang-btn i {
+    display: none;
+  }
+  .nav-brand {
+    font-size: 0.95rem;
   }
   .main-nav {
-    top: 38px;
+    top: 0;
   }
   .header-title h1 {
     font-size: 1.3rem;
