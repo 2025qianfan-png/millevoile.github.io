@@ -15,8 +15,13 @@
   <div class="header-text"><h1>🏁 Examen blanc</h1><p>Évaluation complète : écoute, lecture, écriture, oral</p></div>
 </div></div></header>
 <nav class="main-nav"><div class="container nav-container">
+  <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
   <a href="#" class="nav-brand" onclick="leave();return false"><i class="fas fa-arrow-left"></i> Retour</a>
-  <div class="nav-links"><span class="user-badge"><i class="fas fa-user-circle"></i> <span id="userName">Élève</span></span></div>
+  <div class="nav-links" id="navLinks"><span class="user-badge"><i class="fas fa-user-circle"></i> <span id="userName">Élève</span></span></div>
 </div></nav>
 <main class="ecoute-main"><div class="container">
   <div class="ex-steps" id="steps" style="display:none"></div>

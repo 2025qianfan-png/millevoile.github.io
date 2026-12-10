@@ -689,7 +689,55 @@ function result(sec, score) {
     details: { sections: sec.map(s => ({ k: s.k, raw: s.raw, pct: Math.round(s.pct), w: s.w, level: lvOf(s) })), ai, listening: pack('listening'), reading: pack('reading'), grammar: R.grammar && { c: R.grammar.c, n: R.grammar.n, by: R.grammar.by, topics: R.grammar.topics }, oral: R.oral && { score: R.oral.score, tasks: R.oral.tasks.map(t => ({ code: t.code, score: t.score, level: t.level, skipped: t.skipped })) } } }]).then(r => r.error && console.warn('Sauvegarde ignorée :', r.error.message));
 }
 
+// ============================================
+// HAMBURGER MENU (mobile drawer, <=768px)
+// Same pattern as ia.js initHamburger()
+// ============================================
+function initHamburger() {
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (!hamburgerBtn || !navLinks) return;
+
+    function closeMenu() {
+        hamburgerBtn.classList.remove('active');
+        navLinks.classList.remove('active');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        document.body.classList.remove('menu-open');
+    }
+
+    hamburgerBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const willOpen = !navLinks.classList.contains('active');
+        hamburgerBtn.classList.toggle('active', willOpen);
+        navLinks.classList.toggle('active', willOpen);
+        hamburgerBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        document.body.style.overflow = willOpen ? 'hidden' : '';
+        document.body.classList.toggle('menu-open', willOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            if (window.innerWidth <= 768) closeMenu();
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768 &&
+            navLinks.classList.contains('active') &&
+            !navLinks.contains(e.target) &&
+            !hamburgerBtn.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) closeMenu();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+  initHamburger();
   const u = verifyUser(); if (!u) return;
   S.user = u; $('userName').textContent = u.name || 'Élève';
   for (let i = 0; i < 20 && !window.supabaseAuth; i++) await new Promise(r => setTimeout(r, 200));
