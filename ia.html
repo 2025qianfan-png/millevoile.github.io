@@ -14,16 +14,6 @@
 </head>
 <body>
 
-<!-- LANGUAGE TOGGLE -->
-<div class="lang-toggle">
-    <button class="lang-btn active" id="langFr" onclick="switchLanguage('fr')">
-        <i class="fas fa-globe"></i> FR
-    </button>
-    <button class="lang-btn" id="langZh" onclick="switchLanguage('zh')">
-        <i class="fas fa-globe"></i> 中文
-    </button>
-</div>
-
 <!-- HEADER -->
 <header class="main-header">
     <div class="container">
@@ -42,6 +32,11 @@
 <!-- NAVIGATION -->
 <nav class="main-nav">
     <div class="container nav-container">
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
         <a href="index.html" class="nav-brand">
             <i class="fas fa-sailboat"></i> <span id="navBrand">Mille Voiles</span>
         </a>
@@ -64,6 +59,14 @@
                     <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span id="logoutMenuItem">Déconnexion</span></a>
                 </div>
             </div>
+        </div>
+        <div class="language-toggle">
+            <button class="lang-btn active" id="langFr" onclick="switchLanguage('fr')">
+                <i class="fas fa-globe"></i> FR
+            </button>
+            <button class="lang-btn" id="langZh" onclick="switchLanguage('zh')">
+                <i class="fas fa-globe"></i> 中文
+            </button>
         </div>
     </div>
 </nav>
