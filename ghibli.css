@@ -1,0 +1,109 @@
+/* ============================================
+   STYLE « DESSINÉ À LA MAIN » — couleurs d'origine conservées
+   Trait d'encre net sur les éléments, lavis d'aquarelle doux derrière,
+   grain de papier. Chargé après index_style.css.
+   ============================================ */
+:root {
+  --ink: var(--brand);  /* le trait = le bleu marine de la charte */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .16 0 0 0 0 .36 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body, h1, h2, h3, h4, .header-title, .nav-brand, .stat-number {
+  font-family: "Zen Maru Gothic", "PingFang SC", "Microsoft YaHei", "Open Sans", sans-serif;
+}
+
+/* Grain de papier sur toute la page */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background: var(--paper-grain);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ---------- Le trait : un contour d'encre légèrement tremblé ----------
+   Le contour est dessiné sur un pseudo-élément déformé par #sketch :
+   la bordure tremble, le texte reste net. */
+.why-item, .card-pilier, .about-card, .legal-card, .modal-container,
+.why-icon, .card-icon, .modal-icon, .hero-image-wrapper, .video-player,
+.btn-primary, .btn-secondary, .card-btn, .modal-btn, .hero-tag {
+  position: relative;
+  border-color: transparent;
+}
+.why-item::before, .card-pilier::before, .about-card::before, .legal-card::before,
+.modal-container::before, .why-icon::before, .card-icon::before, .modal-icon::before,
+.hero-image-wrapper::before, .btn-primary::before, .btn-secondary::before,
+.card-btn::before, .modal-btn::before, .hero-tag::before {
+  content: "";
+  position: absolute; inset: 0;
+  border: 2px solid var(--ink);
+  border-radius: inherit;
+  filter: url(#sketch);
+  pointer-events: none;
+}
+
+/* Coins irréguliers, comme tracés au pinceau */
+.why-item, .card-pilier, .about-card, .legal-card, .modal-container {
+  border-radius: 24px 18px 28px 16px / 18px 26px 16px 24px;
+  box-shadow: 4px 5px 0 rgba(26, 42, 92, .10);
+}
+.card-pilier:nth-child(3n+1) { transform: rotate(-.6deg); }
+.card-pilier:nth-child(3n+2) { transform: rotate(.5deg); }
+.card-pilier:hover { transform: rotate(0) translateY(-4px); }
+
+.why-icon, .card-icon, .modal-icon { border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%; }
+
+/* Boutons : un trait d'encre et une ombre « posée », qui s'enfonce au clic */
+.btn-primary, .btn-secondary, .card-btn, .modal-btn {
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.btn-primary:active, .btn-secondary:active, .card-btn:active, .modal-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+/* ---------- Le fond : lavis d'aquarelle aux couleurs du site ---------- */
+.hero { overflow: hidden; }
+.hero::before {
+  top: -10%; left: -8%; width: 55%; height: 110%;
+  background: radial-gradient(ellipse, rgba(26, 42, 92, .10) 0%, transparent 65%);
+  filter: url(#wash);
+}
+.hero::after {
+  content: "";
+  position: absolute; right: -6%; bottom: -15%; width: 45%; height: 80%;
+  background: radial-gradient(ellipse, rgba(230, 126, 34, .12) 0%, transparent 65%);
+  filter: url(#wash);
+  pointer-events: none;
+}
+.hero-grid { position: relative; z-index: 1; }
+
+/* Collines dessinées au trait entre les sections */
+.video-section, #pourquoi, #piliers, #presentation, #legal { position: relative; }
+#pourquoi::before, #piliers::before, #presentation::before, #legal::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: -14px; height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 28' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C180 4 330 8 520 16 S900 26 1100 12 S1340 6 1440 14' fill='none' stroke='%231a2a5c' stroke-opacity='.22' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- Vidéo : un tableau encadré ---------- */
+.video-player {
+  box-shadow: 0 0 0 8px var(--white), 0 0 0 10px var(--ink), 6px 12px 0 10px rgba(26, 42, 92, .10);
+}
+.video-player.is-floating { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--ink), var(--shadow-hover); }
+
+/* ---------- Pied de page : quelques étoiles sur le bleu nuit d'origine ---------- */
+.main-footer {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 37% 14%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 63% 30%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 18%, rgba(255,255,255,.7) 50%, transparent 51%),
+    #0a1628;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-pilier, .card-pilier:hover { transform: none; }
+}
