@@ -108,7 +108,13 @@ const dict = {
         firstNameLabel: "Prénom",
         lastNameLabel: "Nom",
         nameUpdated: "Prénom et nom mis à jour",
-        editSectionTitle: "Modifier le mot de passe",
+        currentEmailLabel: "Email actuel",
+        newEmailLabel: "Nouvel email",
+        newEmailHelp: "Laissez vide pour ne pas modifier",
+        emailUpdated: "Email mis à jour",
+        emailInvalid: "Veuillez entrer une adresse email valide",
+        profileUpdated: "Informations mises à jour",
+        editSectionTitle: "Modifier mes informations",
         currentPasswordLabel: "Mot de passe actuel",
         newPasswordLabel: "Nouveau mot de passe",
         confirmPasswordLabel: "Confirmer",
@@ -271,7 +277,13 @@ const dict = {
         firstNameLabel: "名字（Prénom）",
         lastNameLabel: "姓氏（Nom）",
         nameUpdated: "名字和姓氏已更新",
-        editSectionTitle: "修改密码",
+        currentEmailLabel: "当前邮箱",
+        newEmailLabel: "新邮箱",
+        newEmailHelp: "不修改请留空",
+        emailUpdated: "邮箱已更新",
+        emailInvalid: "请输入有效的邮箱地址",
+        profileUpdated: "资料已更新",
+        editSectionTitle: "修改我的资料",
         currentPasswordLabel: "当前密码",
         newPasswordLabel: "新密码",
         confirmPasswordLabel: "确认密码",
@@ -460,7 +472,13 @@ const dict = {
         firstNameLabel: "First name",
         lastNameLabel: "Last name",
         nameUpdated: "First and last name updated",
-        editSectionTitle: "Change password",
+        currentEmailLabel: "Current email",
+        newEmailLabel: "New email",
+        newEmailHelp: "Leave empty to keep unchanged",
+        emailUpdated: "Email updated",
+        emailInvalid: "Please enter a valid email address",
+        profileUpdated: "Profile updated",
+        editSectionTitle: "Edit my information",
         currentPasswordLabel: "Current password",
         newPasswordLabel: "New password",
         confirmPasswordLabel: "Confirm",
@@ -698,6 +716,7 @@ async function handleLogin(event) {
         type: user.type || 'n',
         expiry: user.french_timer || user.timer,
         modules: user.modules || [],
+        email: user.email || '',
         level: user.level || 'A1'
     };
     localStorage.setItem('french_user', JSON.stringify(currentUser));
@@ -734,6 +753,12 @@ function showProfileModal() {
             currentUser.role === 'teacher' ? L('profileRoleTeacher') : L('profileRoleStudent');
         document.getElementById('profileExpiry').value = currentUser.expiry ? new Date(currentUser.expiry).toLocaleDateString(dateLocale()) : L('unlimited');
         document.getElementById('profileUsername').value = currentUser.name || '';
+        var _pe = document.getElementById('profileEmail'); if (_pe) _pe.value = currentUser.email || '';
+        var _ne = document.getElementById('newEmail'); if (_ne) _ne.value = '';
+        if (_pe && !currentUser.email && window.supabaseAuth) {
+            window.supabaseAuth.getSupabaseClient().from('users').select('email').eq('id', currentUser.userId || currentUser.id).single()
+                .then(function (r) { if (r && r.data && r.data.email) { _pe.value = r.data.email; currentUser.email = r.data.email; } });
+        }
         var _pf = document.getElementById('profileFirstName'); if (_pf) _pf.value = '';
         var _pl = document.getElementById('profileLastName'); if (_pl) _pl.value = '';
         if (window.MVIdentity && window.supabaseAuth) {
@@ -756,71 +781,80 @@ function closeProfileModal() {
 
 async function updateProfile(event) {
     event.preventDefault();
-    const currentPwd = document.getElementById('currentPassword').value;
-    const newPwd = document.getElementById('newPassword').value;
-    const confirmPwd = document.getElementById('confirmPassword').value;
+    // 个人资料规则（与公民考那边一致）：只能改姓、名、邮箱、密码；
+    // 身份 type/role、有效期、identifiant 只显示不能改，保存时不写入这些列。
+    // 改邮箱/密码需输入当前密码验证；只改姓名不需要。
+    const currentPwd = document.getElementById('currentPassword').value.trim();
+    const newPwd = document.getElementById('newPassword').value.trim();
+    const confirmPwd = document.getElementById('confirmPassword').value.trim();
+    const newEmail = (document.getElementById('newEmail') || {}).value ? document.getElementById('newEmail').value.trim() : '';
     const errorEl = document.getElementById('profileError');
     const successEl = document.getElementById('profileSuccess');
     const newFirstName = (document.getElementById('profileFirstName') || {}).value ? document.getElementById('profileFirstName').value.trim() : '';
     const newLastName = (document.getElementById('profileLastName') || {}).value ? document.getElementById('profileLastName').value.trim() : '';
     const me = currentUser || getCurrentUser();
-    const namesChanged = !!me && (newFirstName !== (me._firstName || '') || newLastName !== (me._lastName || ''));
+    if (!me) return;
+    const namesChanged = newFirstName !== (me._firstName || '') || newLastName !== (me._lastName || '');
+    const emailChanged = !!newEmail && newEmail !== (me.email || '');
 
     errorEl.style.display = 'none';
     successEl.style.display = 'none';
 
-    if (!newPwd && namesChanged) {
-        try {
-            const supabase = window.supabaseAuth.getSupabaseClient();
-            const res = window.MVIdentity
-                ? await window.MVIdentity.update(supabase, 'users', { first_name: newFirstName || null, last_name: newLastName || null }, me.userId || me.id)
-                : await supabase.from('users').update({ first_name: newFirstName || null, last_name: newLastName || null }).eq('id', me.userId || me.id);
-            if (res.error) throw res.error;
-            me._firstName = newFirstName; me._lastName = newLastName; currentUser = me;
-            if (window.MVIdentity) window.MVIdentity.rememberNames(me.userId || me.id, newFirstName, newLastName, me.name);
-            updateUIForUser();
-            successEl.textContent = L('nameUpdated');
-            successEl.style.display = 'block';
-        } catch (e) {
-            errorEl.textContent = L('errorMessage');
-            errorEl.style.display = 'block';
-        }
+    if (newEmail && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(newEmail)) {
+        errorEl.textContent = L('emailInvalid');
+        errorEl.style.display = 'block';
         return;
     }
-
-    if (newPwd.length < 6) {
+    if (newPwd && newPwd.length < 6) {
         errorEl.textContent = L('pwdTooShort');
         errorEl.style.display = 'block';
         return;
     }
-
-    if (newPwd !== confirmPwd) {
+    if (newPwd && newPwd !== confirmPwd) {
         errorEl.textContent = L('pwdMismatch');
         errorEl.style.display = 'block';
         return;
     }
+    if (!newPwd && !emailChanged && !namesChanged) {
+        errorEl.textContent = L('errorMessage');
+        errorEl.style.display = 'block';
+        return;
+    }
 
-    // Avant : le formulaire affichait « succes » sans rien enregistrer.
-    // Maintenant : on verifie le mot de passe actuel, puis on ecrit le
-    // nouveau mot de passe dans la table users.
     try {
-        const user = currentUser || getCurrentUser();
-        if (!user || !user.name) throw new Error('no user');
-        const ok = await window.supabaseAuth.validateFrenchUser(user.name, currentPwd);
-        if (!ok) {
-            errorEl.textContent = L('errorMessage');
-            errorEl.style.display = 'block';
-            return;
+        const supabase = window.supabaseAuth.getSupabaseClient();
+        // 改邮箱或密码：先验当前密码
+        if (newPwd || emailChanged) {
+            const ok = await window.supabaseAuth.validateFrenchUser(me.name, currentPwd);
+            if (!ok) {
+                errorEl.textContent = L('errorMessage');
+                errorEl.style.display = 'block';
+                return;
+            }
         }
-        const updated = await window.supabaseAuth.updateFrenchUser(user.userId || user.id, { password: newPwd, first_name: newFirstName || null, last_name: newLastName || null });
-        if (!updated) throw new Error('update failed');
-        user._firstName = newFirstName; user._lastName = newLastName; currentUser = user;
-        if (window.MVIdentity) window.MVIdentity.rememberNames(user.userId || user.id, newFirstName, newLastName, user.name);
+        const patch = {};
+        if (namesChanged) { patch.first_name = newFirstName || null; patch.last_name = newLastName || null; }
+        if (emailChanged) patch.email = newEmail;
+        if (newPwd) patch.password = newPwd;
+        const res = window.MVIdentity
+            ? await window.MVIdentity.update(supabase, 'users', patch, me.userId || me.id)
+            : await supabase.from('users').update(patch).eq('id', me.userId || me.id);
+        if (res && res.error) throw res.error;
+        if (namesChanged) {
+            me._firstName = newFirstName; me._lastName = newLastName;
+            if (window.MVIdentity) window.MVIdentity.rememberNames(me.userId || me.id, newFirstName, newLastName, me.name);
+        }
+        if (emailChanged) {
+            me.email = newEmail;
+            var _pe = document.getElementById('profileEmail'); if (_pe) _pe.value = newEmail;
+            try { localStorage.setItem('french_user', JSON.stringify(me)); } catch (e) {}
+        }
+        currentUser = me;
         updateUIForUser();
-        successEl.textContent = L('pwdUpdated');
+        successEl.textContent = newPwd ? L('pwdUpdated') : emailChanged ? L('emailUpdated') : L('nameUpdated');
         successEl.style.display = 'block';
     } catch (e) {
-        console.error('修改密码失败:', e);
+        console.error('更新个人资料失败:', e);
         errorEl.textContent = L('errorMessage');
         errorEl.style.display = 'block';
         return;
@@ -828,6 +862,7 @@ async function updateProfile(event) {
     document.getElementById('currentPassword').value = '';
     document.getElementById('newPassword').value = '';
     document.getElementById('confirmPassword').value = '';
+    var _ne2 = document.getElementById('newEmail'); if (_ne2) _ne2.value = '';
 }
 
 // ============================================================

@@ -2100,10 +2100,10 @@ function applyMode() {
         backLink.dataset.backBound = '1';
         backLink.addEventListener('click', async function (e) {
             e.preventDefault();
-            // 返回按当前 tab/模式走：法语橙、公民考蓝，目标主页同理
+            // 只有一个返回按钮：从哪进返回哪（按入口 from），弹窗颜色按当前 tab
             var _theme = adminCurrentTheme();
             if (window.MV && !(await MV.confirm({fr:'Retourner à la page précédente ?', zh:'返回上一页？', en:'Go back to the previous page?'}, '', 'warning', _theme))) return;
-            var _dest = _theme === 'francais' ? 'francais.html' : 'examen-civique.html';
+            var _dest = currentMode === 'francais' ? 'francais.html' : 'examen-civique.html';
             window.location.href = (window.MVWithToken ? MVWithToken(_dest) : _dest);
         });
     }
@@ -2115,11 +2115,11 @@ function applyMode() {
     if (headerTitle) { headerTitle.dataset.i18n = 'header.title'; headerTitle.textContent = t('header.title'); }
     if (currentMode === 'francais') {
         if (backLink) { backLink.href = 'francais.html'; backLink.dataset.fallback = 'francais.html'; }
-        if (backHomeText) { backHomeText.dataset.i18n = 'header.backFr'; backHomeText.textContent = t('header.backFr'); }
+        if (backHomeText) { backHomeText.dataset.i18n = 'header.back'; backHomeText.textContent = t('header.back'); }
         document.body.setAttribute('data-theme', 'francais');
     } else if (currentMode === 'civique') {
         if (backLink) { backLink.href = 'examen-civique.html'; backLink.dataset.fallback = 'examen-civique.html'; }
-        if (backHomeText) { backHomeText.dataset.i18n = 'header.backCiv'; backHomeText.textContent = t('header.backCiv'); }
+        if (backHomeText) { backHomeText.dataset.i18n = 'header.back'; backHomeText.textContent = t('header.back'); }
         document.body.setAttribute('data-theme', 'civique');
     } else {
         if (backLink) { backLink.href = 'examen-civique.html'; backLink.dataset.fallback = 'examen-civique.html'; }
