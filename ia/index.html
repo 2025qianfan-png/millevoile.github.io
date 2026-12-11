@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>IA & Computer Science - Mille Voiles</title>
+    <title data-i18n="pageTitle">IA & Computer Science - Mille Voiles</title>
     <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -139,21 +139,21 @@
                 <p id="prog1Desc">Apprenez les bases de la programmation avec Python. Variables, boucles, fonctions et premiers algorithmes.</p>
                 <div class="programme-meta">
                     <span><i class="fas fa-clock"></i> 20h</span>
-                    <span><i class="fas fa-users"></i> 8-12 pers.</span>
-                    <span><i class="fas fa-signal"></i> Débutant</span>
+                    <span data-i18n="groupSize812"><i class="fas fa-users"></i> 8-12 pers.</span>
+                    <span data-i18n="levelBeginner"><i class="fas fa-signal"></i> Débutant</span>
                 </div>
                 <a href="#" class="btn-prog" onclick="handleProgramClick(event)"><span id="prog1Btn">S'inscrire</span> <i class="fas fa-arrow-right"></i></a>
             </div>
 
             <div class="programme-card featured">
                 <div class="programme-icon"><i class="fas fa-brain"></i></div>
-                <div class="featured-badge">⭐ Populaire</div>
+                <div class="featured-badge" data-i18n="featuredBadge">⭐ Populaire</div>
                 <h3 id="prog2Title">IA & Machine Learning</h3>
                 <p id="prog2Desc">Initiez-vous à l'intelligence artificielle : réseaux de neurones, NLP, vision par ordinateur et modèles génératifs.</p>
                 <div class="programme-meta">
                     <span><i class="fas fa-clock"></i> 30h</span>
-                    <span><i class="fas fa-users"></i> 6-10 pers.</span>
-                    <span><i class="fas fa-signal"></i> Intermédiaire</span>
+                    <span data-i18n="groupSize610"><i class="fas fa-users"></i> 6-10 pers.</span>
+                    <span data-i18n="levelIntermediate"><i class="fas fa-signal"></i> Intermédiaire</span>
                 </div>
                 <a href="#" class="btn-prog" onclick="handleProgramClick(event)"><span id="prog2Btn">S'inscrire</span> <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -164,8 +164,8 @@
                 <p id="prog3Desc">Analyse de données, visualisation, pandas, numpy et création de modèles prédictifs avec Python.</p>
                 <div class="programme-meta">
                     <span><i class="fas fa-clock"></i> 25h</span>
-                    <span><i class="fas fa-users"></i> 6-10 pers.</span>
-                    <span><i class="fas fa-signal"></i> Intermédiaire</span>
+                    <span data-i18n="groupSize610"><i class="fas fa-users"></i> 6-10 pers.</span>
+                    <span data-i18n="levelIntermediate"><i class="fas fa-signal"></i> Intermédiaire</span>
                 </div>
                 <a href="#" class="btn-prog" onclick="handleProgramClick(event)"><span id="prog3Btn">S'inscrire</span> <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -176,8 +176,8 @@
                 <p id="prog4Desc">Développement web full-stack : HTML, CSS, JavaScript, React et déploiement sur le cloud.</p>
                 <div class="programme-meta">
                     <span><i class="fas fa-clock"></i> 30h</span>
-                    <span><i class="fas fa-users"></i> 6-10 pers.</span>
-                    <span><i class="fas fa-signal"></i> Débutant +</span>
+                    <span data-i18n="groupSize610"><i class="fas fa-users"></i> 6-10 pers.</span>
+                    <span data-i18n="levelBeginnerPlus"><i class="fas fa-signal"></i> Débutant +</span>
                 </div>
                 <a href="#" class="btn-prog" onclick="handleProgramClick(event)"><span id="prog4Btn">S'inscrire</span> <i class="fas fa-arrow-right"></i></a>
             </div>
@@ -285,11 +285,11 @@
             <form id="loginForm" onsubmit="handleLogin(event)">
                 <div class="form-group">
                     <label><i class="fas fa-user"></i><span id="nameLabel">Nom d'utilisateur</span></label>
-                    <input type="text" id="loginName" required placeholder="Entrez votre nom">
+                    <input type="text" id="loginName" required placeholder="Entrez votre nom" data-i18n-placeholder="loginNamePh">
                 </div>
                 <div class="form-group">
                     <label><i class="fas fa-lock"></i><span id="passwordLabel">Mot de passe</span></label>
-                    <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe">
+                    <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe" data-i18n-placeholder="loginPasswordPh">
                 </div>
                 <div id="loginError" class="login-error" style="display: none;"><i class="fas fa-exclamation-circle"></i><span id="errorMessage">Nom ou mot de passe incorrect</span></div>
                 <button type="submit" class="btn-primary" id="loginBtn"><i class="fas fa-sign-in-alt"></i><span id="loginBtnText">Se connecter</span></button>
@@ -316,9 +316,9 @@
                 </div>
                 <div class="profile-edit-section">
                     <h4 id="editSectionTitle">Modifier le mot de passe</h4>
-                    <div class="form-group"><label><i class="fas fa-lock"></i><span id="currentPasswordLabel">Mot de passe actuel</span></label><input type="password" id="currentPassword" required placeholder="Mot de passe actuel"></div>
-                    <div class="form-group"><label><i class="fas fa-lock"></i><span id="newPasswordLabel">Nouveau mot de passe</span></label><input type="password" id="newPassword" required placeholder="Nouveau mot de passe" minlength="6"></div>
-                    <div class="form-group"><label><i class="fas fa-lock"></i><span id="confirmPasswordLabel">Confirmer</span></label><input type="password" id="confirmPassword" required placeholder="Confirmer"></div>
+                    <div class="form-group"><label><i class="fas fa-lock"></i><span id="currentPasswordLabel">Mot de passe actuel</span></label><input type="password" id="currentPassword" required placeholder="Mot de passe actuel" data-i18n-placeholder="currentPasswordPh"></div>
+                    <div class="form-group"><label><i class="fas fa-lock"></i><span id="newPasswordLabel">Nouveau mot de passe</span></label><input type="password" id="newPassword" required placeholder="Nouveau mot de passe" minlength="6" data-i18n-placeholder="newPasswordPh"></div>
+                    <div class="form-group"><label><i class="fas fa-lock"></i><span id="confirmPasswordLabel">Confirmer</span></label><input type="password" id="confirmPassword" required placeholder="Confirmer" data-i18n-placeholder="confirmPasswordPh"></div>
                 </div>
                 <div id="profileError" class="login-error" style="display: none;"></div>
                 <div id="profileSuccess" class="login-success" style="display: none;"></div>

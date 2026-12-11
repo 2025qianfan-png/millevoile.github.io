@@ -340,11 +340,11 @@
     <div class="footer-bottom">
       <span id="footerCopy">© 2025-2026 Mille Voiles · Tous droits réservés</span>
       <span class="sep">|</span>
-      <a href="/mentions-legales/">Mentions légales</a>
+      <a href="/mentions-legales/" data-i18n="footerMentions">Mentions légales</a>
       <span class="sep">|</span>
-      <a href="/confidentialite/">Politique de confidentialité</a>
+      <a href="/confidentialite/" data-i18n="footerPrivacy">Politique de confidentialité</a>
       <span class="sep">|</span>
-      <a href="/confidentialite/#cookies">Cookies</a>
+      <a href="/confidentialite/#cookies" data-i18n="footerCookies">Cookies</a>
     </div>
   </div>
 </footer>
@@ -363,5 +363,13 @@
 
 <script src="lang.js"></script>
 <script src="index_script.js" charset="UTF-8"></script>
+<script>
+// Clés de langue supplémentaires (liens du pied de page, sans id) — même mécanisme MVLang.register, clé unique siteLang.
+if (window.MVLang) MVLang.register({
+    fr: { footerMentions: "Mentions légales", footerPrivacy: "Politique de confidentialité", footerCookies: "Cookies" },
+    zh: { footerMentions: "法律声明", footerPrivacy: "隐私政策", footerCookies: "Cookie 政策" },
+    en: { footerMentions: "Legal notice", footerPrivacy: "Privacy policy", footerCookies: "Cookies" }
+});
+</script>
 </body>
 </html>

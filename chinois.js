@@ -86,7 +86,31 @@ var dict = {
         devTitle: "En développement",
         devMsg: "Cette section est en cours de développement. Revenez bientôt !",
         devBtn: "Fermer",
-        loginRequired: "Veuillez vous connecter pour accéder à cette section"
+        loginRequired: "Veuillez vous connecter pour accéder à cette section",
+
+        // Page (titre, placeholders, états dynamiques)
+        pageTitle: "中文培训 · Chinois - Mille Voiles",
+        heroPlaceholder: "Chinois",
+        culturePlaceholder: "Culture chinoise",
+        groupSize610: "<i class=\"fas fa-users\"></i> 6-10 pers.",
+        groupSize68: "<i class=\"fas fa-users\"></i> 6-8 pers.",
+        groupSize46: "<i class=\"fas fa-users\"></i> 4-6 pers.",
+        featuredBadge: "⭐ Populaire",
+        loginNamePh: "Entrez votre nom",
+        loginPasswordPh: "Entrez votre mot de passe",
+        currentPasswordPh: "Mot de passe actuel",
+        newPasswordPh: "Nouveau mot de passe",
+        confirmPasswordPh: "Confirmer",
+        welcomeFallback: "Utilisateur",
+        profileRoleAdmin: "Administrateur",
+        profileRoleTeacher: "Intervenant",
+        profileRoleStudent: "Élève",
+        unlimited: "Illimité",
+        welcomeToast: "Bienvenue {name} !",
+        logoutToast: "Déconnecté",
+        pwdTooShort: "Le mot de passe doit contenir au moins 6 caractères.",
+        pwdMismatch: "Les mots de passe ne correspondent pas.",
+        pwdUpdated: "Mot de passe mis à jour avec succès !"
     },
     zh: {
         mainTitle: "中文培训 · Chinois",
@@ -172,7 +196,31 @@ var dict = {
         devTitle: "开发中",
         devMsg: "该板块正在开发中，敬请期待！",
         devBtn: "关闭",
-        loginRequired: "请登录后访问此板块"
+        loginRequired: "请登录后访问此板块",
+
+        // Page (titre, placeholders, états dynamiques)
+        pageTitle: "中文培训 · Chinois - 千帆协会",
+        heroPlaceholder: "中文",
+        culturePlaceholder: "中国文化",
+        groupSize610: "<i class=\"fas fa-users\"></i> 6-10 人",
+        groupSize68: "<i class=\"fas fa-users\"></i> 6-8 人",
+        groupSize46: "<i class=\"fas fa-users\"></i> 4-6 人",
+        featuredBadge: "⭐ 最受欢迎",
+        loginNamePh: "请输入用户名",
+        loginPasswordPh: "请输入密码",
+        currentPasswordPh: "当前密码",
+        newPasswordPh: "新密码",
+        confirmPasswordPh: "确认密码",
+        welcomeFallback: "用户",
+        profileRoleAdmin: "管理员",
+        profileRoleTeacher: "教师",
+        profileRoleStudent: "学员",
+        unlimited: "无期限",
+        welcomeToast: "欢迎{name}！",
+        logoutToast: "已退出",
+        pwdTooShort: "密码至少需要6个字符。",
+        pwdMismatch: "两次输入的密码不一致。",
+        pwdUpdated: "密码更新成功！"
     },
     en: {
         mainTitle: "Chinese Training · Chinois",
@@ -258,7 +306,29 @@ var dict = {
         devTitle: "In development",
         devMsg: "This section is under development. Please come back soon!",
         devBtn: "Close",
-        loginRequired: "Please log in to access this section"
+        loginRequired: "Please log in to access this section",
+        pageTitle: "Chinese Training - Mille Voiles",
+        heroPlaceholder: "Chinese",
+        culturePlaceholder: "Chinese culture",
+        groupSize610: "<i class=\"fas fa-users\"></i> 6-10 people",
+        groupSize68: "<i class=\"fas fa-users\"></i> 6-8 people",
+        groupSize46: "<i class=\"fas fa-users\"></i> 4-6 people",
+        featuredBadge: "⭐ Popular",
+        loginNamePh: "Enter your name",
+        loginPasswordPh: "Enter your password",
+        currentPasswordPh: "Current password",
+        newPasswordPh: "New password",
+        confirmPasswordPh: "Confirm",
+        welcomeFallback: "User",
+        profileRoleAdmin: "Administrator",
+        profileRoleTeacher: "Teacher",
+        profileRoleStudent: "Student",
+        unlimited: "Unlimited",
+        welcomeToast: "Welcome {name}!",
+        logoutToast: "Logged out",
+        pwdTooShort: "The password must be at least 6 characters.",
+        pwdMismatch: "The passwords do not match.",
+        pwdUpdated: "Password updated successfully!",
     }
 };
 
@@ -268,6 +338,21 @@ var currentUser = null;
 // Langue globale : dictionnaire de la page enregistré dans lang.js (clé unique siteLang).
 if (window.MVLang) MVLang.register(dict);
 document.addEventListener('mv:langchange', function (e) { currentLang = e.detail.lang; });
+
+// Lecture sûre dans le dictionnaire : retombe sur le français si la
+// clé manque dans la langue courante (évite les undefined en anglais).
+function L(key) {
+    var d = dict[currentLang];
+    if (d && d[key] !== undefined) return d[key];
+    if (dict.fr[key] !== undefined) return dict.fr[key];
+    if (dict.zh[key] !== undefined) return dict.zh[key];
+    return key;
+}
+
+// Format de date selon la langue du site.
+function dateLocale() {
+    return currentLang === 'zh' ? 'zh-CN' : currentLang === 'en' ? 'en-GB' : 'fr-FR';
+}
 
 // ============================================================
 // 语言切换
@@ -345,12 +430,12 @@ function updateUIForUser() {
     if (user) {
         userInfo.style.display = 'flex';
         navLogin.style.display = 'none';
-        welcomeMsg.textContent = user.name || 'Utilisateur';
+        welcomeMsg.textContent = user.name || L('welcomeFallback');
 
         var profileType = document.getElementById('profileType');
         if (profileType) {
-            profileType.value = user.role === 'admin' ? 'Administrateur' :
-                user.role === 'teacher' ? 'Intervenant' : 'Élève';
+            profileType.value = user.role === 'admin' ? L('profileRoleAdmin') :
+                user.role === 'teacher' ? L('profileRoleTeacher') : L('profileRoleStudent');
         }
     } else {
         userInfo.style.display = 'none';
@@ -387,10 +472,10 @@ async function handleLogin(event) {
         localStorage.setItem('french_user', JSON.stringify(currentUser));
         closeLoginModal();
         updateUIForUser();
-        showToast('Bienvenue ' + user.name + ' !', 'success');
+        showToast(L('welcomeToast').replace('{name}', user.name), 'success');
     } else {
         errorEl.style.display = 'block';
-        errorEl.querySelector('span').textContent = dict[currentLang].errorMessage;
+        errorEl.querySelector('span').textContent = L('errorMessage');
     }
 }
 
@@ -400,7 +485,7 @@ function logout() {
     document.getElementById('userInfo').style.display = 'none';
     document.getElementById('navLogin').style.display = 'inline';
     document.getElementById('userDropdown').classList.remove('show');
-    showToast('Déconnecté', 'info');
+    showToast(L('logoutToast'), 'info');
 }
 
 function toggleUserMenu() {
@@ -416,9 +501,9 @@ function showProfileModal() {
     modal.classList.add('show');
 
     if (currentUser) {
-        document.getElementById('profileType').value = currentUser.role === 'admin' ? 'Administrateur' :
-            currentUser.role === 'teacher' ? 'Intervenant' : 'Élève';
-        document.getElementById('profileExpiry').value = currentUser.expiry ? new Date(currentUser.expiry).toLocaleDateString('fr-FR') : 'Illimité';
+        document.getElementById('profileType').value = currentUser.role === 'admin' ? L('profileRoleAdmin') :
+            currentUser.role === 'teacher' ? L('profileRoleTeacher') : L('profileRoleStudent');
+        document.getElementById('profileExpiry').value = currentUser.expiry ? new Date(currentUser.expiry).toLocaleDateString(dateLocale()) : L('unlimited');
         document.getElementById('profileUsername').value = currentUser.name || '';
     }
 
@@ -441,18 +526,18 @@ function updateProfile(event) {
     successEl.style.display = 'none';
 
     if (newPwd.length < 6) {
-        errorEl.textContent = 'Le mot de passe doit contenir au moins 6 caractères.';
+        errorEl.textContent = L('pwdTooShort');
         errorEl.style.display = 'block';
         return;
     }
 
     if (newPwd !== confirmPwd) {
-        errorEl.textContent = 'Les mots de passe ne correspondent pas.';
+        errorEl.textContent = L('pwdMismatch');
         errorEl.style.display = 'block';
         return;
     }
 
-    successEl.textContent = 'Mot de passe mis à jour avec succès !';
+    successEl.textContent = L('pwdUpdated');
     successEl.style.display = 'block';
     document.getElementById('currentPassword').value = '';
     document.getElementById('newPassword').value = '';
@@ -467,12 +552,12 @@ function handleCoursClick(event) {
     var user = getCurrentUser();
 
     if (!user) {
-        showToast(dict[currentLang].loginRequired, 'warning');
+        showToast(L('loginRequired'), 'warning');
         openLoginModal();
         return;
     }
 
-    showToast(dict[currentLang].devMsg, 'info');
+    showToast(L('devMsg'), 'info');
 }
 
 // ============================================================

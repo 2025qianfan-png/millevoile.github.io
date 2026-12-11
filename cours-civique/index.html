@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Nos formations civiques - Mille Voiles</title>
+    <title data-i18n="pageTitle">Nos formations civiques - Mille Voiles</title>
     <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -66,7 +66,7 @@
 <section class="features-section">
     <div class="container">
         <div class="features-header">
-            <span class="features-tag">🇫🇷 Pourquoi choisir Mille Voiles ?</span>
+            <span class="features-tag" data-i18n="featuresTag">🇫🇷 Pourquoi choisir Mille Voiles ?</span>
             <h2 id="featuresTitle">法国公民考试 · 培训</h2>
             <p id="featuresSub">从2026年1月1日起，申请法国国籍、十年居留卡或四年居留卡，都必须通过公民考试。考试内容涵盖法国历史、文化、价值观、公民义务及语言交流能力。只要准备充分，即使法语基础一般，也能顺利通过！</p>
         </div>
@@ -133,8 +133,8 @@
 <section class="cours-section" id="debutant">
     <div class="container">
         <div class="cours-header">
-            <span class="cours-badge debutant">Débutant</span>
-            <span class="cours-badge populaire">⭐ Populaire</span>
+            <span class="cours-badge debutant" data-i18n="badgeDebutant">Débutant</span>
+            <span class="cours-badge populaire" data-i18n="badgePopulaire">⭐ Populaire</span>
             <h2 id="cours1Title">📘 初级课程 · Initiation</h2>
             <div class="cours-price" id="cours1Price">180€</div>
         </div>
@@ -182,7 +182,7 @@
 <section class="cours-section alt" id="intermediaire">
     <div class="container">
         <div class="cours-header">
-            <span class="cours-badge intermediaire">Intermédiaire</span>
+            <span class="cours-badge intermediaire" data-i18n="badgeIntermediaire">Intermédiaire</span>
             <h2 id="cours2Title">📘 中级课程 · Perfectionnement</h2>
             <div class="cours-price" id="cours2Price">100€</div>
         </div>
@@ -230,7 +230,7 @@
 <section class="cours-section" id="avance">
     <div class="container">
         <div class="cours-header">
-            <span class="cours-badge avance">Avancé</span>
+            <span class="cours-badge avance" data-i18n="badgeAvance">Avancé</span>
             <h2 id="cours3Title">📘 高级课程 · Expertise</h2>
             <div class="cours-price" id="cours3Price">60€</div>
         </div>
@@ -288,7 +288,7 @@
                     <li><span id="comp1Level">Aucun prérequis</span></li>
                     <li><span id="comp1Support">Supports inclus</span></li>
                 </ul>
-                <a href="#debutant" class="btn btn-small">Voir le cours</a>
+                <a href="#debutant" class="btn btn-small" data-i18n="compViewCourse">Voir le cours</a>
             </div>
             <div class="comparaison-card featured">
                 <h3 id="comp2Title">Intermédiaire</h3>
@@ -299,7 +299,7 @@
                     <li><span id="comp2Level">Niveau A2</span></li>
                     <li><span id="comp2Support">Supports inclus</span></li>
                 </ul>
-                <a href="#intermediaire" class="btn btn-small">Voir le cours</a>
+                <a href="#intermediaire" class="btn btn-small" data-i18n="compViewCourse">Voir le cours</a>
             </div>
             <div class="comparaison-card">
                 <h3 id="comp3Title">Avancé</h3>
@@ -310,7 +310,7 @@
                     <li><span id="comp3Level">Niveau B1</span></li>
                     <li><span id="comp3Support">Supports inclus</span></li>
                 </ul>
-                <a href="#avance" class="btn btn-small">Voir le cours</a>
+                <a href="#avance" class="btn btn-small" data-i18n="compViewCourse">Voir le cours</a>
             </div>
         </div>
     </div>
@@ -378,5 +378,37 @@
 <script src="../supabase-config.js"></script>
 <script src="../lang.js"></script>
 <script src="../cours-civique.js"></script>
+<script>
+// Clés de langue supplémentaires (titre, étiquettes et badges sans id) — même mécanisme MVLang.register, clé unique siteLang.
+if (window.MVLang) MVLang.register({
+    fr: {
+        pageTitle: "Nos formations civiques - Mille Voiles",
+        featuresTag: "🇫🇷 Pourquoi choisir Mille Voiles ?",
+        badgeDebutant: "Débutant",
+        badgeIntermediaire: "Intermédiaire",
+        badgeAvance: "Avancé",
+        badgePopulaire: "⭐ Populaire",
+        compViewCourse: "Voir le cours"
+    },
+    zh: {
+        pageTitle: "公民培训课程 - 千帆协会",
+        featuresTag: "🇫🇷 为什么选择千帆协会？",
+        badgeDebutant: "初级",
+        badgeIntermediaire: "中级",
+        badgeAvance: "高级",
+        badgePopulaire: "⭐ 最受欢迎",
+        compViewCourse: "查看课程"
+    },
+    en: {
+        pageTitle: "Our civic courses - Mille Voiles",
+        featuresTag: "🇫🇷 Why choose Mille Voiles?",
+        badgeDebutant: "Beginner",
+        badgeIntermediaire: "Intermediate",
+        badgeAvance: "Advanced",
+        badgePopulaire: "⭐ Popular",
+        compViewCourse: "View course"
+    }
+});
+</script>
 </body>
 </html>

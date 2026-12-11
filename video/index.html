@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>⛵ 千帆课堂 - 视频会议</title>
+    <title data-i18n="pageTitle">⛵ 千帆课堂 - 视频会议</title>
     <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -635,9 +635,27 @@
             background: #e74c3c !important;
             color: white !important;
         }
+
+        /* Barre supérieure : sélecteur de langue (style .mv-lang-toggle, injecté par lang.js) */
+        .lang-topbar {
+            display: flex;
+            justify-content: flex-end;
+            padding: 8px 16px;
+            background: #fff;
+            border-bottom: 1px solid #e5e8eb;
+        }
     </style>
 </head>
 <body>
+
+    <!-- ===== BARRE DE LANGUE ===== -->
+    <div class="lang-topbar">
+        <div class="mv-lang-toggle">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </div>
 
     <!-- ===== HEADER ===== -->
     <header class="header" id="mainHeader">
@@ -645,18 +663,18 @@
             <div class="brand">
                 <span class="logo-icon"><i class="fas fa-sailboat"></i></span>
                 <div>
-                    <h1>⛵ 千帆课堂</h1>
-                    <span class="sub">Association <span>Mille Voiles</span> · 在线课堂</span>
+                    <h1 data-i18n="brandTitle">⛵ 千帆课堂</h1>
+                    <span class="sub" data-i18n="headerSub">Association <span>Mille Voiles</span> · 在线课堂</span>
                 </div>
             </div>
             <div class="info">
-                <span class="room" id="roomDisplay"><i class="fas fa-door-open"></i> <strong id="roomName">加载中...</strong></span>
+                <span class="room" id="roomDisplay"><i class="fas fa-door-open"></i> <strong id="roomName" data-i18n="roomLoading">加载中...</strong></span>
                 <span class="user hidden" id="userBadge">
                     <i class="fas fa-user-circle"></i>
                     <span id="userName">-</span>
                     <span class="tag" id="userRole">-</span>
                 </span>
-                <button class="btn-exit" id="exitBtn"><i class="fas fa-sign-out-alt"></i> 退出</button>
+                <button class="btn-exit" id="exitBtn" data-i18n="exitBtn"><i class="fas fa-sign-out-alt"></i> 退出</button>
             </div>
         </div>
     </header>
@@ -667,21 +685,21 @@
         <!-- ===== 登录面板 ===== -->
         <div id="loginPanel" class="login-panel">
             <div class="icon"><i class="fas fa-sailboat"></i></div>
-            <h2>⛵ 千帆课堂</h2>
-            <p class="subtitle">输入用户名和密码登录</p>
+            <h2 data-i18n="brandTitle">⛵ 千帆课堂</h2>
+            <p class="subtitle" data-i18n="loginSubtitle">输入用户名和密码登录</p>
 
             <div class="form-group">
-                <label for="loginName"><i class="fas fa-user"></i> 用户名</label>
-                <input type="text" id="loginName" placeholder="请输入用户名" autocomplete="username">
+                <label for="loginName" data-i18n="loginNameLabel"><i class="fas fa-user"></i> 用户名</label>
+                <input type="text" id="loginName" placeholder="请输入用户名" autocomplete="username" data-i18n-placeholder="loginNamePh">
             </div>
             <div class="form-group">
-                <label for="loginPassword"><i class="fas fa-lock"></i> 密码</label>
-                <input type="password" id="loginPassword" placeholder="请输入密码" autocomplete="current-password">
+                <label for="loginPassword" data-i18n="loginPasswordLabel"><i class="fas fa-lock"></i> 密码</label>
+                <input type="password" id="loginPassword" placeholder="请输入密码" autocomplete="current-password" data-i18n-placeholder="loginPasswordPh">
             </div>
 
-            <button class="btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> 登录</button>
+            <button class="btn-login" id="loginBtn" data-i18n="loginBtn"><i class="fas fa-sign-in-alt"></i> 登录</button>
             <div class="error-msg" id="loginError"></div>
-            <div class="hint">
+            <div class="hint" data-i18n="loginHint">
                 <i class="fas fa-info-circle"></i>
                 仅限已注册的老师和学生进入
             </div>
@@ -690,7 +708,7 @@
         <!-- ===== 加载 ===== -->
         <div id="loading" class="loading hidden">
             <div class="spinner"></div>
-            <p id="loadingText">⏳ 连接中...</p>
+            <p id="loadingText" data-i18n="loadingText">⏳ 连接中...</p>
         </div>
 
         <!-- ===== 视频房间 ===== -->
@@ -698,28 +716,28 @@
 
             <div class="main-video" id="mainVideo">
                 <video id="remoteVideo" autoplay playsinline></video>
-                <div class="label" id="remoteLabel">
+                <div class="label" id="remoteLabel" data-i18n="remoteWaiting">
                     <i class="fas fa-user"></i> 等待中...
                 </div>
-                <div class="status offline" id="remoteStatus">
+                <div class="status offline" id="remoteStatus" data-i18n="remoteOffline">
                     <span class="dot"></span> 未连接
                 </div>
 
                 <div class="pip" id="pipWrapper">
                     <video id="localVideo" autoplay muted playsinline></video>
-                    <div class="pip-label"><i class="fas fa-user"></i> <span id="localLabel">我</span></div>
+                    <div class="pip-label"><i class="fas fa-user"></i> <span id="localLabel" data-i18n="localMe">我</span></div>
                 </div>
             </div>
 
             <div class="controls">
-                <button class="ctrl-btn mic" id="micBtn"><i class="fas fa-microphone"></i> 麦克风</button>
-                <button class="ctrl-btn cam" id="camBtn"><i class="fas fa-video"></i> 摄像头</button>
-                <button class="ctrl-btn screen" id="screenBtn"><i class="fas fa-desktop"></i> 共享屏幕</button>
-                <button class="ctrl-btn fullscreen" id="fsControlBtn">
+                <button class="ctrl-btn mic" id="micBtn" data-i18n="ctrlMic"><i class="fas fa-microphone"></i> 麦克风</button>
+                <button class="ctrl-btn cam" id="camBtn" data-i18n="ctrlCam"><i class="fas fa-video"></i> 摄像头</button>
+                <button class="ctrl-btn screen" id="screenBtn" data-i18n="ctrlScreen"><i class="fas fa-desktop"></i> 共享屏幕</button>
+                <button class="ctrl-btn fullscreen" id="fsControlBtn" data-i18n="ctrlFs">
                     <i class="fas fa-expand"></i> 全屏
                 </button>
-                <button class="ctrl-btn hangup" id="hangupBtn"><i class="fas fa-phone-slash"></i> 挂断</button>
-                <button class="ctrl-btn reconnect hidden" id="reconnectBtn"><i class="fas fa-sync"></i> 重新连接</button>
+                <button class="ctrl-btn hangup" id="hangupBtn" data-i18n="ctrlHangup"><i class="fas fa-phone-slash"></i> 挂断</button>
+                <button class="ctrl-btn reconnect hidden" id="reconnectBtn" data-i18n="ctrlReconnect"><i class="fas fa-sync"></i> 重新连接</button>
             </div>
 
             <div class="status-bar">
@@ -732,8 +750,8 @@
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
         <div class="container">
-            <span class="brand-small"><i class="fas fa-sailboat"></i> ⛵ 千帆课堂 · Association Mille Voiles</span>
-            <span>&copy; 2025 保留所有权利</span>
+            <span class="brand-small" data-i18n="footerBrand"><i class="fas fa-sailboat"></i> ⛵ 千帆课堂 · Association Mille Voiles</span>
+            <span data-i18n="footerCopy">&copy; 2025 保留所有权利</span>
         </div>
     </footer>
 
@@ -857,6 +875,361 @@
                 isHangup: false, // 是否主动挂断
             };
 
+            // Dictionnaire de la page (fr / zh / en) — clé unique siteLang.
+            // Enregistré dans lang.js ; t() lit la langue courante avec repli sur le français.
+            const dict = {
+        fr: {
+            "pageTitle": "⛵ Classe Mille Voiles - Visioconférence",
+            "brandTitle": "⛵ Classe Mille Voiles",
+            "headerSub": "Association <span>Mille Voiles</span> · Classe en ligne",
+            "roomLoading": "Chargement…",
+            "exitBtn": "<i class=\"fas fa-sign-out-alt\"></i> Quitter",
+            "loginSubtitle": "Entrez votre nom d'utilisateur et votre mot de passe",
+            "loginNameLabel": "<i class=\"fas fa-user\"></i> Nom d'utilisateur",
+            "loginPasswordLabel": "<i class=\"fas fa-lock\"></i> Mot de passe",
+            "loginNamePh": "Entrez votre nom d'utilisateur",
+            "loginPasswordPh": "Entrez votre mot de passe",
+            "loginBtn": "<i class=\"fas fa-sign-in-alt\"></i> Connexion",
+            "loginVerifying": "<i class=\"fas fa-spinner fa-spin\"></i> Vérification…",
+            "loginHint": "<i class=\"fas fa-info-circle\"></i> Réservé aux enseignants et élèves inscrits",
+            "loadingText": "⏳ Connexion…",
+            "remoteWaiting": "<i class=\"fas fa-user\"></i> En attente…",
+            "remoteOffline": "<span class=\"dot\"></span> Non connecté",
+            "remoteOnline": "<span class=\"dot\"></span> Connecté",
+            "localMe": "Moi",
+            "ctrlMic": "<i class=\"fas fa-microphone\"></i> Microphone",
+            "ctrlMicOff": "<i class=\"fas fa-microphone-slash\"></i> Muet",
+            "ctrlCam": "<i class=\"fas fa-video\"></i> Caméra",
+            "ctrlCamOff": "<i class=\"fas fa-video-slash\"></i> Éteinte",
+            "ctrlScreen": "<i class=\"fas fa-desktop\"></i> Partager l'écran",
+            "ctrlScreenStop": "<i class=\"fas fa-stop\"></i> Arrêter le partage",
+            "ctrlFs": "<i class=\"fas fa-expand\"></i> Plein écran",
+            "ctrlFsExit": "<i class=\"fas fa-compress\"></i> Quitter",
+            "ctrlHangup": "<i class=\"fas fa-phone-slash\"></i> Raccrocher",
+            "ctrlReconnect": "<i class=\"fas fa-sync\"></i> Reconnecter",
+            "footerBrand": "<i class=\"fas fa-sailboat\"></i> ⛵ Classe Mille Voiles · Association Mille Voiles",
+            "footerCopy": "© 2025 Tous droits réservés",
+            "errUserNotFound": "Utilisateur introuvable ou erreur de requête",
+            "errBadCredentials": "Nom d'utilisateur ou mot de passe incorrect",
+            "errNoPermission": "Vous n'avez pas accès à la visioconférence, réservée aux enseignants et aux élèves",
+            "errConnection": "Échec de la connexion, veuillez réessayer",
+            "loginEnterName": "Veuillez entrer votre nom d'utilisateur",
+            "loginEnterPassword": "Veuillez entrer votre mot de passe",
+            "loginFailed": "Échec de la connexion, veuillez réessayer",
+            "welcomeTeacher": "👨‍🏫 Bienvenue, professeur {name} !",
+            "enterAsTeacher": "👨‍🏫 Connexion en tant qu'enseignant…",
+            "welcomeStudent": "🎓 Bienvenue, {name} !",
+            "enterAsStudent": "🎓 Connexion en tant qu'élève…",
+            "roomLabel": "Salle :",
+            "roleTeacher": "👨‍🏫 Enseignant",
+            "roleStudent": "🎓 Élève",
+            "errFullscreen": "Votre navigateur ne prend pas en charge le plein écran",
+            "errPrefix": "Erreur : ",
+            "statusExited": "Vous avez quitté, veuillez vous reconnecter",
+            "statusConnecting": "Connexion au serveur…",
+            "statusTeacherOnline": "⚠️ Un enseignant est déjà en ligne",
+            "toastTeacherOnline": "Un enseignant est déjà en ligne, veuillez réessayer plus tard",
+            "statusTeacherOffline": "⏳ L'enseignant est hors ligne, en attente…",
+            "toastTeacherOffline": "L'enseignant est hors ligne, en attente…",
+            "statusNetError": "⚠️ Erreur réseau, tentative de reconnexion…",
+            "statusDisconnected": "⚠️ Connexion perdue, tentative de reconnexion…",
+            "statusOpeningCam": "📷 Ouverture de la caméra…",
+            "remoteStudent": "<i class=\"fas fa-user\"></i> Élève",
+            "remoteTeacher": "<i class=\"fas fa-user\"></i> Enseignant",
+            "statusStudentConnected": "✅ Élève connecté",
+            "toastStudentJoined": "🎓 Un élève a rejoint la classe !",
+            "statusCamFailed": "❌ Échec d'accès à la caméra",
+            "toastNoCam": "Impossible d'accéder à la caméra",
+            "statusTeacherWaiting": "👨‍🏫 Enseignant en ligne, en attente des élèves…",
+            "statusCamAudioOnly": "❌ Caméra inaccessible, mode audio uniquement",
+            "toastAllowCamMic": "Veuillez autoriser l'accès à la caméra et au microphone",
+            "statusNoCamAudio": "⚠️ Pas de caméra, mode audio",
+            "toastCamUnavailable": "Caméra indisponible, mode audio uniquement",
+            "cannotConnect": "Impossible d'établir la connexion",
+            "statusTeacherWaitingNoCam": "👨‍🏫 Enseignant en ligne (sans caméra), en attente des élèves…",
+            "statusCallingTeacher": "📞 Appel de l'enseignant…",
+            "statusCallingTeacherAudio": "📞 Appel de l'enseignant (audio uniquement)…",
+            "toastNoCamMic": "Impossible d'accéder à la caméra et au microphone",
+            "statusWaitingConn": "⏳ Attente de la connexion…",
+            "statusMediaOk": "✅ Canal média établi",
+            "statusIceFailed": "❌ Échec de la connexion ICE",
+            "toastNatFailed": "Échec de la traversée NAT",
+            "statusConnected": "✅ Connecté !",
+            "toastConnected": "📹 Connexion établie !",
+            "statusClickToPlay": "⚠️ Cliquez sur la vidéo pour lancer la lecture",
+            "toastClickToPlay": "Cliquez sur la vidéo pour lancer la lecture",
+            "statusCallEnded": "📴 Appel terminé",
+            "remoteDisconnected": "<i class=\"fas fa-user\"></i> Déconnecté",
+            "statusWaitingStudent": "👨‍🏫 En attente des élèves…",
+            "toastPeerLeft": "L'autre participant est parti",
+            "statusTooManyRetries": "❌ Trop de tentatives, veuillez reconnecter manuellement",
+            "toastCannotReachTeacher": "Impossible de joindre l'enseignant, cliquez sur Reconnecter",
+            "statusWaitingTeacherRetry": "⏳ En attente de l'enseignant ({n}/{max})…",
+            "statusHangup": "📴 Raccroché",
+            "toastHangup": "Raccroché, cliquez sur « Reconnecter » pour revenir",
+            "toastMobileNoShare": "📱 Le navigateur mobile ne permet pas de partager tout l'écran, utilisez un ordinateur",
+            "toastShareStopped": "Partage d'écran arrêté",
+            "toastCamBackFailed": "Échec du retour à la caméra",
+            "toastShareStarted": "🖥️ Partage d'écran activé",
+            "toastShareDenied": "Partage d'écran refusé",
+            "statusLogin": "Veuillez vous connecter",
+        },
+        zh: {
+            "pageTitle": "⛵ 千帆课堂 - 视频会议",
+            "brandTitle": "⛵ 千帆课堂",
+            "headerSub": "Association <span>Mille Voiles</span> · 在线课堂",
+            "roomLoading": "加载中...",
+            "exitBtn": "<i class=\"fas fa-sign-out-alt\"></i> 退出",
+            "loginSubtitle": "输入用户名和密码登录",
+            "loginNameLabel": "<i class=\"fas fa-user\"></i> 用户名",
+            "loginPasswordLabel": "<i class=\"fas fa-lock\"></i> 密码",
+            "loginNamePh": "请输入用户名",
+            "loginPasswordPh": "请输入密码",
+            "loginBtn": "<i class=\"fas fa-sign-in-alt\"></i> 登录",
+            "loginVerifying": "<i class=\"fas fa-spinner fa-spin\"></i> 验证中...",
+            "loginHint": "<i class=\"fas fa-info-circle\"></i> 仅限已注册的老师和学生进入",
+            "loadingText": "⏳ 连接中...",
+            "remoteWaiting": "<i class=\"fas fa-user\"></i> 等待中...",
+            "remoteOffline": "<span class=\"dot\"></span> 未连接",
+            "remoteOnline": "<span class=\"dot\"></span> 已连接",
+            "localMe": "我",
+            "ctrlMic": "<i class=\"fas fa-microphone\"></i> 麦克风",
+            "ctrlMicOff": "<i class=\"fas fa-microphone-slash\"></i> 静音",
+            "ctrlCam": "<i class=\"fas fa-video\"></i> 摄像头",
+            "ctrlCamOff": "<i class=\"fas fa-video-slash\"></i> 关闭",
+            "ctrlScreen": "<i class=\"fas fa-desktop\"></i> 共享屏幕",
+            "ctrlScreenStop": "<i class=\"fas fa-stop\"></i> 停止共享",
+            "ctrlFs": "<i class=\"fas fa-expand\"></i> 全屏",
+            "ctrlFsExit": "<i class=\"fas fa-compress\"></i> 退出",
+            "ctrlHangup": "<i class=\"fas fa-phone-slash\"></i> 挂断",
+            "ctrlReconnect": "<i class=\"fas fa-sync\"></i> 重新连接",
+            "footerBrand": "<i class=\"fas fa-sailboat\"></i> ⛵ 千帆课堂 · Association Mille Voiles",
+            "footerCopy": "© 2025 保留所有权利",
+            "errUserNotFound": "用户不存在或查询失败",
+            "errBadCredentials": "用户名或密码错误",
+            "errNoPermission": "您没有权限访问视频会议，仅限老师和学生",
+            "errConnection": "连接失败，请重试",
+            "loginEnterName": "请输入用户名",
+            "loginEnterPassword": "请输入密码",
+            "loginFailed": "登录失败，请重试",
+            "welcomeTeacher": "👨‍🏫 欢迎老师{name}！",
+            "enterAsTeacher": "👨‍🏫 以老师身份进入...",
+            "welcomeStudent": "🎓 欢迎同学{name}！",
+            "enterAsStudent": "🎓 以学生身份进入...",
+            "roomLabel": "房间:",
+            "roleTeacher": "👨‍🏫 老师",
+            "roleStudent": "🎓 学生",
+            "errFullscreen": "您的浏览器不支持全屏",
+            "errPrefix": "错误: ",
+            "statusExited": "已退出，请重新登录",
+            "statusConnecting": "连接到服务器...",
+            "statusTeacherOnline": "⚠️ 已有一位老师在线",
+            "toastTeacherOnline": "已有一位老师在线，请稍后重试",
+            "statusTeacherOffline": "⏳ 老师不在线，等待中...",
+            "toastTeacherOffline": "老师不在线，等待中...",
+            "statusNetError": "⚠️ 网络错误，尝试重连...",
+            "statusDisconnected": "⚠️ 连接断开，尝试重连...",
+            "statusOpeningCam": "📷 正在打开摄像头...",
+            "remoteStudent": "<i class=\"fas fa-user\"></i> 学生",
+            "remoteTeacher": "<i class=\"fas fa-user\"></i> 老师",
+            "statusStudentConnected": "✅ 已连接学生",
+            "toastStudentJoined": "🎓 有学生加入了课堂！",
+            "statusCamFailed": "❌ 摄像头获取失败",
+            "toastNoCam": "无法获取摄像头",
+            "statusTeacherWaiting": "👨‍🏫 老师在线，等待学生加入...",
+            "statusCamAudioOnly": "❌ 无法访问摄像头，仅音频模式",
+            "toastAllowCamMic": "请授权摄像头和麦克风权限",
+            "statusNoCamAudio": "⚠️ 无摄像头，音频模式",
+            "toastCamUnavailable": "摄像头不可用，仅音频模式",
+            "cannotConnect": "无法建立连接",
+            "statusTeacherWaitingNoCam": "👨‍🏫 老师在线（无摄像头），等待学生...",
+            "statusCallingTeacher": "📞 正在呼叫老师...",
+            "statusCallingTeacherAudio": "📞 正在呼叫老师（仅音频）...",
+            "toastNoCamMic": "无法访问摄像头和麦克风",
+            "statusWaitingConn": "⏳ 等待连接建立...",
+            "statusMediaOk": "✅ 媒体通道已建立",
+            "statusIceFailed": "❌ ICE 连接失败",
+            "toastNatFailed": "网络穿透失败",
+            "statusConnected": "✅ 已连接！",
+            "toastConnected": "📹 连接已建立！",
+            "statusClickToPlay": "⚠️ 点击视频区域以播放",
+            "toastClickToPlay": "点击视频画面开始播放",
+            "statusCallEnded": "📴 通话已结束",
+            "remoteDisconnected": "<i class=\"fas fa-user\"></i> 已断开",
+            "statusWaitingStudent": "👨‍🏫 等待学生...",
+            "toastPeerLeft": "对方已离开",
+            "statusTooManyRetries": "❌ 重连次数过多，请手动重连",
+            "toastCannotReachTeacher": "无法连接到老师，请点击重连按钮",
+            "statusWaitingTeacherRetry": "⏳ 等待老师上线 ({n}/{max})...",
+            "statusHangup": "📴 已挂断",
+            "toastHangup": "已挂断，点击\"重新连接\"可再次加入",
+            "toastMobileNoShare": "📱 手机浏览器不支持共享整个屏幕，请使用电脑",
+            "toastShareStopped": "已停止屏幕共享",
+            "toastCamBackFailed": "切换回摄像头失败",
+            "toastShareStarted": "🖥️ 屏幕共享已开启",
+            "toastShareDenied": "屏幕共享被拒绝",
+            "statusLogin": "请登录",
+        },
+        en: {
+            "pageTitle": "⛵ Mille Voiles Classroom - Video Conference",
+            "brandTitle": "⛵ Mille Voiles Classroom",
+            "headerSub": "Association <span>Mille Voiles</span> · Online class",
+            "roomLoading": "Loading…",
+            "exitBtn": "<i class=\"fas fa-sign-out-alt\"></i> Leave",
+            "loginSubtitle": "Enter your username and password to log in",
+            "loginNameLabel": "<i class=\"fas fa-user\"></i> Username",
+            "loginPasswordLabel": "<i class=\"fas fa-lock\"></i> Password",
+            "loginNamePh": "Enter your username",
+            "loginPasswordPh": "Enter your password",
+            "loginBtn": "<i class=\"fas fa-sign-in-alt\"></i> Log in",
+            "loginVerifying": "<i class=\"fas fa-spinner fa-spin\"></i> Verifying…",
+            "loginHint": "<i class=\"fas fa-info-circle\"></i> Only registered teachers and students can enter",
+            "loadingText": "⏳ Connecting…",
+            "remoteWaiting": "<i class=\"fas fa-user\"></i> Waiting…",
+            "remoteOffline": "<span class=\"dot\"></span> Not connected",
+            "remoteOnline": "<span class=\"dot\"></span> Connected",
+            "localMe": "Me",
+            "ctrlMic": "<i class=\"fas fa-microphone\"></i> Microphone",
+            "ctrlMicOff": "<i class=\"fas fa-microphone-slash\"></i> Muted",
+            "ctrlCam": "<i class=\"fas fa-video\"></i> Camera",
+            "ctrlCamOff": "<i class=\"fas fa-video-slash\"></i> Off",
+            "ctrlScreen": "<i class=\"fas fa-desktop\"></i> Share screen",
+            "ctrlScreenStop": "<i class=\"fas fa-stop\"></i> Stop sharing",
+            "ctrlFs": "<i class=\"fas fa-expand\"></i> Full screen",
+            "ctrlFsExit": "<i class=\"fas fa-compress\"></i> Exit",
+            "ctrlHangup": "<i class=\"fas fa-phone-slash\"></i> Hang up",
+            "ctrlReconnect": "<i class=\"fas fa-sync\"></i> Reconnect",
+            "footerBrand": "<i class=\"fas fa-sailboat\"></i> ⛵ Mille Voiles Classroom · Association Mille Voiles",
+            "footerCopy": "© 2025 All rights reserved",
+            "errUserNotFound": "User not found or query failed",
+            "errBadCredentials": "Incorrect username or password",
+            "errNoPermission": "You do not have access to the video class, reserved for teachers and students",
+            "errConnection": "Connection failed, please try again",
+            "loginEnterName": "Please enter your username",
+            "loginEnterPassword": "Please enter your password",
+            "loginFailed": "Login failed, please try again",
+            "welcomeTeacher": "👨‍🏫 Welcome, teacher {name}!",
+            "enterAsTeacher": "👨‍🏫 Joining as a teacher…",
+            "welcomeStudent": "🎓 Welcome, {name}!",
+            "enterAsStudent": "🎓 Joining as a student…",
+            "roomLabel": "Room:",
+            "roleTeacher": "👨‍🏫 Teacher",
+            "roleStudent": "🎓 Student",
+            "errFullscreen": "Your browser does not support full screen",
+            "errPrefix": "Error: ",
+            "statusExited": "You have left, please log in again",
+            "statusConnecting": "Connecting to the server…",
+            "statusTeacherOnline": "⚠️ A teacher is already online",
+            "toastTeacherOnline": "A teacher is already online, please try again later",
+            "statusTeacherOffline": "⏳ The teacher is offline, waiting…",
+            "toastTeacherOffline": "The teacher is offline, waiting…",
+            "statusNetError": "⚠️ Network error, retrying…",
+            "statusDisconnected": "⚠️ Connection lost, retrying…",
+            "statusOpeningCam": "📷 Opening the camera…",
+            "remoteStudent": "<i class=\"fas fa-user\"></i> Student",
+            "remoteTeacher": "<i class=\"fas fa-user\"></i> Teacher",
+            "statusStudentConnected": "✅ Student connected",
+            "toastStudentJoined": "🎓 A student joined the class!",
+            "statusCamFailed": "❌ Failed to access the camera",
+            "toastNoCam": "Cannot access the camera",
+            "statusTeacherWaiting": "👨‍🏫 Teacher online, waiting for students…",
+            "statusCamAudioOnly": "❌ Camera unavailable, audio-only mode",
+            "toastAllowCamMic": "Please allow camera and microphone access",
+            "statusNoCamAudio": "⚠️ No camera, audio mode",
+            "toastCamUnavailable": "Camera unavailable, audio-only mode",
+            "cannotConnect": "Cannot establish the connection",
+            "statusTeacherWaitingNoCam": "👨‍🏫 Teacher online (no camera), waiting for students…",
+            "statusCallingTeacher": "📞 Calling the teacher…",
+            "statusCallingTeacherAudio": "📞 Calling the teacher (audio only)…",
+            "toastNoCamMic": "Cannot access the camera and microphone",
+            "statusWaitingConn": "⏳ Waiting for the connection…",
+            "statusMediaOk": "✅ Media channel established",
+            "statusIceFailed": "❌ ICE connection failed",
+            "toastNatFailed": "Network traversal failed",
+            "statusConnected": "✅ Connected!",
+            "toastConnected": "📹 Connection established!",
+            "statusClickToPlay": "⚠️ Click the video to start playback",
+            "toastClickToPlay": "Click the video to start playback",
+            "statusCallEnded": "📴 Call ended",
+            "remoteDisconnected": "<i class=\"fas fa-user\"></i> Disconnected",
+            "statusWaitingStudent": "👨‍🏫 Waiting for students…",
+            "toastPeerLeft": "The other participant has left",
+            "statusTooManyRetries": "❌ Too many retries, please reconnect manually",
+            "toastCannotReachTeacher": "Cannot reach the teacher, please click Reconnect",
+            "statusWaitingTeacherRetry": "⏳ Waiting for the teacher ({n}/{max})…",
+            "statusHangup": "📴 Hung up",
+            "toastHangup": "Hung up, click \"Reconnect\" to rejoin",
+            "toastMobileNoShare": "📱 Mobile browsers cannot share the whole screen, please use a computer",
+            "toastShareStopped": "Screen sharing stopped",
+            "toastCamBackFailed": "Failed to switch back to the camera",
+            "toastShareStarted": "🖥️ Screen sharing started",
+            "toastShareDenied": "Screen sharing denied",
+            "statusLogin": "Please log in",
+        },
+            };
+
+            if (window.MVLang) MVLang.register(dict);
+
+            let currentLang = (window.MVLang ? MVLang.get() : 'fr');
+
+            function t(key, vars) {
+                var v = (dict[currentLang] && dict[currentLang][key] !== undefined) ? dict[currentLang][key]
+                    : (dict.fr[key] !== undefined ? dict.fr[key] : (dict.zh[key] !== undefined ? dict.zh[key] : key));
+                if (vars) {
+                    Object.keys(vars).forEach(function (k) { v = v.split('{' + k + '}').join(vars[k]); });
+                }
+                return v;
+            }
+
+            // Dernier état affiché (pour le ré-appliquer au changement de langue).
+            var lastStatus = { key: 'statusLogin', type: 'info', extra: null };
+            var lastRemoteOnline = false;
+            var lastRemoteLabelKey = 'remoteWaiting';
+            var roomCleared = false;
+
+            function setRemoteLabel(key) {
+                lastRemoteLabelKey = key;
+                DOM.remoteLabel.innerHTML = t(key);
+            }
+
+            function renderRoom() {
+                var label = t('roomLabel');
+                if (roomCleared) {
+                    DOM.roomDisplay.innerHTML = '<i class="fas fa-door-open"></i> ' + label + ' <strong>---</strong>';
+                } else {
+                    DOM.roomDisplay.innerHTML = '<i class="fas fa-door-open"></i> ' + label + ' <strong>' + CONFIG.ROOM_ID + '</strong>';
+                }
+            }
+
+            function renderControls() {
+                var audioTrack = State.localStream && State.localStream.getAudioTracks()[0];
+                var micMuted = !!(audioTrack && !audioTrack.enabled);
+                DOM.micBtn.innerHTML = micMuted ? t('ctrlMicOff') : t('ctrlMic');
+                DOM.micBtn.className = micMuted ? 'ctrl-btn mic muted' : 'ctrl-btn mic';
+                var videoTrack = State.localStream && State.localStream.getVideoTracks()[0];
+                var camOff = !!(videoTrack && !videoTrack.enabled);
+                DOM.camBtn.innerHTML = camOff ? t('ctrlCamOff') : t('ctrlCam');
+                DOM.camBtn.className = camOff ? 'ctrl-btn cam off' : 'ctrl-btn cam';
+                DOM.screenBtn.innerHTML = State.isScreenSharing ? t('ctrlScreenStop') : t('ctrlScreen');
+                DOM.screenBtn.className = State.isScreenSharing ? 'ctrl-btn screen active' : 'ctrl-btn screen';
+                updateFSButton(State.isFullscreen);
+            }
+
+            function renderDynamic() {
+                renderRoom();
+                renderControls();
+                setRemoteOnline(lastRemoteOnline);
+                setRemoteLabel(lastRemoteLabelKey);
+                DOM.localLabel.textContent = State.name || t('localMe');
+                setStatus(lastStatus.key, lastStatus.type, lastStatus.extra);
+            }
+
+            document.addEventListener('mv:langchange', function (e) {
+                currentLang = e.detail.lang;
+                renderDynamic();
+            });
+
+
             // ============================================================
             //  5. Supabase 客户端
             // ============================================================
@@ -895,17 +1268,17 @@
 
                     if (error) {
                         console.error('查询用户失败:', error.message);
-                        return { success: false, message: '用户不存在或查询失败' };
+                        return { success: false, message: t('errUserNotFound') };
                     }
 
                     if (!data) {
                         console.log('用户不存在');
-                        return { success: false, message: '用户名或密码错误' };
+                        return { success: false, message: t('errBadCredentials') };
                     }
 
                     if (data.password !== password) {
                         console.log('密码不匹配');
-                        return { success: false, message: '用户名或密码错误' };
+                        return { success: false, message: t('errBadCredentials') };
                     }
 
                     // ⭐ 检查 role 字段
@@ -914,7 +1287,7 @@
                         console.log('角色不允许:', role);
                         return {
                             success: false,
-                            message: '您没有权限访问视频会议，仅限老师和学生'
+                            message: t('errNoPermission')
                         };
                     }
 
@@ -923,7 +1296,7 @@
 
                 } catch (error) {
                     console.error('验证异常:', error);
-                    return { success: false, message: '连接失败，请重试' };
+                    return { success: false, message: t('errConnection') };
                 }
             }
 
@@ -943,16 +1316,16 @@
                 const password = DOM.loginPassword.value.trim();
 
                 if (!name) {
-                    DOM.loginError.textContent = '请输入用户名';
+                    DOM.loginError.textContent = t('loginEnterName');
                     return;
                 }
                 if (!password) {
-                    DOM.loginError.textContent = '请输入密码';
+                    DOM.loginError.textContent = t('loginEnterPassword');
                     return;
                 }
 
                 DOM.loginBtn.disabled = true;
-                DOM.loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 验证中...';
+                DOM.loginBtn.innerHTML = t('loginVerifying');
                 DOM.loginError.textContent = '';
 
                 try {
@@ -961,7 +1334,7 @@
                     if (!result.success) {
                         DOM.loginError.textContent = result.message;
                         DOM.loginBtn.disabled = false;
-                        DOM.loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> 登录';
+                        DOM.loginBtn.innerHTML = t('loginBtn');
                         return;
                     }
 
@@ -977,9 +1350,9 @@
 
                 } catch (error) {
                     console.error('登录错误:', error);
-                    DOM.loginError.textContent = '登录失败，请重试';
+                    DOM.loginError.textContent = t('loginFailed');
                     DOM.loginBtn.disabled = false;
-                    DOM.loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> 登录';
+                    DOM.loginBtn.innerHTML = t('loginBtn');
                 }
             }
 
@@ -998,11 +1371,11 @@
 
                 // 显示角色提示
                 if (State.role === 'teacher') {
-                    showToast('👨‍🏫 欢迎老师 ' + State.name + '！', 'success');
-                    setStatus('👨‍🏫 以老师身份进入...', 'info');
+                    showToast(t('welcomeTeacher', { name: State.name }), 'success');
+                    setStatus('enterAsTeacher', 'info');
                 } else {
-                    showToast('🎓 欢迎同学 ' + State.name + '！', 'info');
-                    setStatus('🎓 以学生身份进入...', 'info');
+                    showToast(t('welcomeStudent', { name: State.name }), 'info');
+                    setStatus('enterAsStudent', 'info');
                 }
 
                 // 显示重连按钮（初始隐藏）
@@ -1015,18 +1388,23 @@
             // ============================================================
             //  9. UI 工具函数
             // ============================================================
-            function setStatus(text, type) {
+            // key : clé du dictionnaire ; extra : { suffix } (message d'erreur
+            // ajouté après le préfixe) ou { vars } (modèles {n} / {max} / {name}).
+            function setStatus(key, type, extra) {
+                var text = extra && extra.suffix !== undefined ? t(key) + extra.suffix : t(key, extra && extra.vars);
                 DOM.statusText.textContent = text;
                 DOM.statusText.className = 'text ' + (type || 'info');
+                lastStatus = { key: key, type: type, extra: extra || null };
             }
 
             function setRemoteOnline(online) {
+                lastRemoteOnline = !!online;
                 if (online) {
                     DOM.remoteStatus.className = 'status';
-                    DOM.remoteStatus.innerHTML = '<span class="dot"></span> 已连接';
+                    DOM.remoteStatus.innerHTML = t('remoteOnline');
                 } else {
                     DOM.remoteStatus.className = 'status offline';
-                    DOM.remoteStatus.innerHTML = '<span class="dot"></span> 未连接';
+                    DOM.remoteStatus.innerHTML = t('remoteOffline');
                 }
             }
 
@@ -1047,14 +1425,14 @@
             }
 
             function updateRoom() {
-                DOM.roomDisplay.innerHTML =
-                    `<i class="fas fa-door-open"></i> 房间: <strong>${CONFIG.ROOM_ID}</strong>`;
+                roomCleared = false;
+                renderRoom();
             }
 
             function updateUserBadge(name, role) {
                 DOM.userBadge.classList.remove('hidden');
                 DOM.userName.textContent = name;
-                const labels = { teacher: '👨‍🏫 老师', stu: '🎓 学生' };
+                const labels = { teacher: t('roleTeacher'), stu: t('roleStudent') };
                 DOM.userRole.textContent = labels[role] || role;
                 DOM.userRole.className = 'tag role-' + (role === 'teacher' ? 'teacher' : role === 'stu' ? 'student' :
                     'unknown');
@@ -1087,7 +1465,7 @@
                                 DOM.mainHeader.classList.add('hidden-fs');
                                 updateFSButton(true);
                             } else {
-                                showToast('您的浏览器不支持全屏', 'warning');
+                                showToast(t('errFullscreen'), 'warning');
                             }
                         }
                     } catch (e) {
@@ -1097,7 +1475,7 @@
                             DOM.mainHeader.classList.add('hidden-fs');
                             updateFSButton(true);
                         } else {
-                            showToast('错误: ' + e.message, 'error');
+                            showToast(t('errPrefix') + e.message, 'error');
                         }
                     }
                 } else {
@@ -1120,10 +1498,10 @@
             function updateFSButton(isFS) {
                 State.isFullscreen = isFS;
                 if (isFS) {
-                    DOM.fsControlBtn.innerHTML = '<i class="fas fa-compress"></i> 退出';
+                    DOM.fsControlBtn.innerHTML = t('ctrlFsExit');
                     DOM.fsControlBtn.classList.add('active');
                 } else {
-                    DOM.fsControlBtn.innerHTML = '<i class="fas fa-expand"></i> 全屏';
+                    DOM.fsControlBtn.innerHTML = t('ctrlFs');
                     DOM.fsControlBtn.classList.remove('active');
                 }
             }
@@ -1161,7 +1539,8 @@
         
         // ⭐ 清空所有界面显示
         // 房间名称
-        DOM.roomDisplay.innerHTML = `<i class="fas fa-door-open"></i> 房间: <strong>---</strong>`;
+        roomCleared = true;
+        renderRoom();
         
         // 用户徽章
         DOM.userBadge.classList.add('hidden');
@@ -1170,7 +1549,7 @@
         DOM.userRole.className = 'tag';
         
         // 状态
-        setStatus('已退出，请重新登录', 'info');
+        setStatus('statusExited', 'info');
         
         // 隐藏视频房间，显示登录面板
         DOM.videoRoom.classList.add('hidden');
@@ -1178,7 +1557,7 @@
         
         // 重置登录按钮
         DOM.loginBtn.disabled = false;
-        DOM.loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> 登录';
+        DOM.loginBtn.innerHTML = t('loginBtn');
         DOM.loginError.textContent = '';
         DOM.loginPassword.value = '';
         
@@ -1193,7 +1572,7 @@
         // 清空视频画面
         DOM.remoteVideo.srcObject = null;
         DOM.localVideo.srcObject = null;
-        DOM.remoteLabel.innerHTML = '<i class="fas fa-user"></i> 等待中...';
+        setRemoteLabel('remoteWaiting');
         setRemoteOnline(false);
         
         console.log('✅ 已退出，界面已清空');
@@ -1222,7 +1601,7 @@
 
                 setRemoteOnline(false);
                 DOM.remoteVideo.srcObject = null;
-                DOM.remoteLabel.innerHTML = '<i class="fas fa-user"></i> 等待中...';
+                setRemoteLabel('remoteWaiting');
 
                 // 重新启动
                 setTimeout(() => {
@@ -1236,7 +1615,7 @@
             // ============================================================
             function startPeer() {
                 const peerId = (State.role === 'teacher') ? CONFIG.ROOM_ID : undefined;
-                setStatus('连接到服务器...', 'info');
+                setStatus('statusConnecting', 'info');
 
                 if (State.peer) {
                     State.peer.destroy();
@@ -1265,33 +1644,33 @@
                     switch (err.type) {
                         case 'unavailable-id':
                             if (State.role === 'teacher') {
-                                setStatus('⚠️ 已有一位老师在线', 'error');
-                                showToast('已有一位老师在线，请稍后重试', 'error');
+                                setStatus('statusTeacherOnline', 'error');
+                                showToast(t('toastTeacherOnline'), 'error');
                                 showReconnectButton();
                             }
                             break;
                         case 'peer-unavailable':
                             if (State.role === 'stu') {
-                                setStatus('⏳ 老师不在线，等待中...', 'warning');
-                                showToast('老师不在线，等待中...', 'warning');
+                                setStatus('statusTeacherOffline', 'warning');
+                                showToast(t('toastTeacherOffline'), 'warning');
                                 scheduleReconnect();
                             }
                             break;
                         case 'network':
                         case 'server':
-                            setStatus('⚠️ 网络错误，尝试重连...', 'warning');
+                            setStatus('statusNetError', 'warning');
                             scheduleReconnect();
                             break;
                         default:
-                            setStatus('错误: ' + err.message, 'error');
-                            showToast('错误: ' + err.message, 'error');
+                            setStatus('errPrefix', 'error', { suffix: err.message });
+                            showToast(t('errPrefix') + err.message, 'error');
                             showReconnectButton();
                     }
                 });
 
                 State.peer.on('disconnected', () => {
                     console.log('⚠️ Peer 断开连接');
-                    setStatus('⚠️ 连接断开，尝试重连...', 'warning');
+                    setStatus('statusDisconnected', 'warning');
                     if (State.peer && !State.isHangup) {
                         State.peer.reconnect();
                     } else {
@@ -1319,7 +1698,7 @@
             //  15. 老师设置
             // ============================================================
             function setupTeacher() {
-                setStatus('📷 正在打开摄像头...', 'info');
+                setStatus('statusOpeningCam', 'info');
 
                 navigator.mediaDevices.getUserMedia({ video: true, audio: true })
                     .then(stream => {
@@ -1336,10 +1715,10 @@
                                 State.call = null;
                             }
 
-                            DOM.remoteLabel.innerHTML = '<i class="fas fa-user"></i> 学生';
+                            setRemoteLabel('remoteStudent');
                             setRemoteOnline(true);
-                            setStatus('✅ 已连接学生', 'success');
-                            showToast('🎓 有学生加入了课堂！', 'success');
+                            setStatus('statusStudentConnected', 'success');
+                            showToast(t('toastStudentJoined'), 'success');
 
                             if (State.localStream) {
                                 incoming.answer(State.localStream);
@@ -1356,19 +1735,19 @@
                                         State.call = incoming;
                                     })
                                     .catch(err => {
-                                        setStatus('❌ 摄像头获取失败', 'error');
-                                        showToast('无法获取摄像头', 'error');
+                                        setStatus('statusCamFailed', 'error');
+                                        showToast(t('toastNoCam'), 'error');
                                     });
                             }
                         });
 
-                        setStatus('👨‍🏫 老师在线，等待学生加入...', 'info');
+                        setStatus('statusTeacherWaiting', 'info');
                         DOM.reconnectBtn.classList.add('hidden');
                     })
                     .catch(err => {
                         console.error('老师摄像头错误:', err);
-                        setStatus('❌ 无法访问摄像头，仅音频模式', 'warning');
-                        showToast('请授权摄像头和麦克风权限', 'warning');
+                        setStatus('statusCamAudioOnly', 'warning');
+                        showToast(t('toastAllowCamMic'), 'warning');
 
                         State.peer.on('call', (incoming) => {
                             console.log('📞 收到来电（无摄像头模式）');
@@ -1386,13 +1765,13 @@
                                 incoming.answer(dest.stream);
                                 setupCall(incoming);
                                 State.call = incoming;
-                                setStatus('⚠️ 无摄像头，音频模式', 'warning');
-                                showToast('摄像头不可用，仅音频模式', 'warning');
+                                setStatus('statusNoCamAudio', 'warning');
+                                showToast(t('toastCamUnavailable'), 'warning');
                             } catch (e) {
-                                showToast('无法建立连接', 'error');
+                                showToast(t('cannotConnect'), 'error');
                             }
                         });
-                        setStatus('👨‍🏫 老师在线（无摄像头），等待学生...', 'info');
+                        setStatus('statusTeacherWaitingNoCam', 'info');
                         DOM.reconnectBtn.classList.add('hidden');
                     });
             }
@@ -1401,7 +1780,7 @@
             //  16. 学生设置
             // ============================================================
             function setupStudent() {
-                setStatus('📷 正在打开摄像头...', 'info');
+                setStatus('statusOpeningCam', 'info');
 
                 navigator.mediaDevices.getUserMedia({ video: true, audio: true })
                     .then(stream => {
@@ -1410,26 +1789,26 @@
                         DOM.localVideo.play().catch(e => console.warn('本地视频播放:', e));
                         console.log('✅ 学生摄像头已就绪');
 
-                        setStatus('📞 正在呼叫老师...', 'info');
+                        setStatus('statusCallingTeacher', 'info');
                         DOM.reconnectBtn.classList.add('hidden');
                         callTeacher();
                     })
                     .catch(err => {
                         console.error('学生摄像头错误:', err);
-                        setStatus('❌ 无法访问摄像头，仅音频模式', 'warning');
-                        showToast('请授权摄像头和麦克风权限', 'warning');
+                        setStatus('statusCamAudioOnly', 'warning');
+                        showToast(t('toastAllowCamMic'), 'warning');
 
                         try {
                             const audioCtx = new AudioContext();
                             const dest = audioCtx.createMediaStreamDestination();
                             State.localStream = dest.stream;
                             DOM.localVideo.srcObject = dest.stream;
-                            setStatus('📞 正在呼叫老师（仅音频）...', 'info');
+                            setStatus('statusCallingTeacherAudio', 'info');
                             DOM.reconnectBtn.classList.add('hidden');
                             callTeacher();
                         } catch (e) {
-                            setStatus('❌ 无法建立连接', 'error');
-                            showToast('无法访问摄像头和麦克风', 'error');
+                            setStatus('cannotConnect', 'error');
+                            showToast(t('toastNoCamMic'), 'error');
                             showReconnectButton();
                         }
                     });
@@ -1450,7 +1829,7 @@
                 }
 
                 if (!State.peer.id) {
-                    setStatus('⏳ 等待连接建立...', 'info');
+                    setStatus('statusWaitingConn', 'info');
                     setTimeout(() => callTeacher(), 1000);
                     return;
                 }
@@ -1467,7 +1846,7 @@
                     const c = State.peer.call(CONFIG.ROOM_ID, State.localStream);
                     setupCall(c);
                     State.call = c;
-                    setStatus('📞 正在呼叫老师...', 'info');
+                    setStatus('statusCallingTeacher', 'info');
                 } catch (err) {
                     console.error('呼叫失败:', err);
                     State.isCalling = false;
@@ -1488,10 +1867,10 @@
                     console.log('🔍 ICE state:', state);
                     if (state === 'connected') {
                         console.log('✅ ICE 连接成功');
-                        setStatus('✅ 媒体通道已建立', 'success');
+                        setStatus('statusMediaOk', 'success');
                     } else if (state === 'failed') {
-                        setStatus('❌ ICE 连接失败', 'error');
-                        showToast('网络穿透失败', 'warning');
+                        setStatus('statusIceFailed', 'error');
+                        showToast(t('toastNatFailed'), 'warning');
                         showReconnectButton();
                     }
                 });
@@ -1522,14 +1901,13 @@
                                 .then(() => {
                                     console.log('✅ 远程视频播放成功');
                                     setRemoteOnline(true);
-                                    DOM.remoteLabel.innerHTML =
-                                        `<i class="fas fa-user"></i> ${State.role === 'teacher' ? '学生' : '老师'}`;
-                                    setStatus('✅ 已连接！', 'success');
+                                    setRemoteLabel(State.role === 'teacher' ? 'remoteStudent' : 'remoteTeacher');
+                                    setStatus('statusConnected', 'success');
                                     State.isConnected = true;
                                     State.isCalling = false;
                                     State.retryCount = 0;
                                     DOM.reconnectBtn.classList.add('hidden');
-                                    showToast('📹 连接已建立！', 'success');
+                                    showToast(t('toastConnected'), 'success');
                                 })
                                 .catch(error => {
                                     console.warn('⚠️ 远程视频播放被阻止:', error.name);
@@ -1543,14 +1921,14 @@
                                     }
 
                                     setRemoteOnline(true);
-                                    setStatus('⚠️ 点击视频区域以播放', 'warning');
-                                    showToast('点击视频画面开始播放', 'info');
+                                    setStatus('statusClickToPlay', 'warning');
+                                    showToast(t('toastClickToPlay'), 'info');
 
                                     const playOnClick = () => {
                                         DOM.remoteVideo.play()
                                             .then(() => {
                                                 console.log('✅ 用户点击后播放成功');
-                                                setStatus('✅ 已连接！', 'success');
+                                                setStatus('statusConnected', 'success');
                                             })
                                             .catch(e => console.warn('用户点击后播放仍失败:', e));
                                         DOM.mainVideo.removeEventListener('click', playOnClick);
@@ -1561,8 +1939,7 @@
                     });
 
                     setRemoteOnline(true);
-                    DOM.remoteLabel.innerHTML =
-                        `<i class="fas fa-user"></i> ${State.role === 'teacher' ? '学生' : '老师'}`;
+                    setRemoteLabel(State.role === 'teacher' ? 'remoteStudent' : 'remoteTeacher');
                 });
 
                 c.on('close', () => {
@@ -1571,27 +1948,27 @@
                     DOM.remoteVideo.srcObject = null;
                     State.remoteStream = null;
                     setRemoteOnline(false);
-                    DOM.remoteLabel.innerHTML = '<i class="fas fa-user"></i> 已断开';
+                    setRemoteLabel('remoteDisconnected');
                     State.isConnected = false;
                     State.isCalling = false;
 
                     if (State.role === 'teacher') {
-                        setStatus('👨‍🏫 等待学生...', 'info');
-                        DOM.remoteLabel.innerHTML = '<i class="fas fa-user"></i> 等待中...';
+                        setStatus('statusWaitingStudent', 'info');
+                        setRemoteLabel('remoteWaiting');
                     } else {
-                        setStatus('📴 通话已结束', 'warning');
+                        setStatus('statusCallEnded', 'warning');
                         if (!State.isHangup) {
                             showReconnectButton();
                         }
                     }
-                    showToast('对方已离开', 'warning');
+                    showToast(t('toastPeerLeft'), 'warning');
                 });
 
                 c.on('error', (err) => {
                     console.error('通话错误:', err);
                     State.remoteStreamReceived = false;
                     State.isCalling = false;
-                    setStatus('错误: ' + err.message, 'error');
+                    setStatus('errPrefix', 'error', { suffix: err.message });
                     if (State.role === 'stu' && !State.isHangup) {
                         showReconnectButton();
                     }
@@ -1611,8 +1988,8 @@
 
                 State.retryCount++;
                 if (State.retryCount > CONFIG.MAX_RETRY) {
-                    setStatus('❌ 重连次数过多，请手动重连', 'error');
-                    showToast('无法连接到老师，请点击重连按钮', 'error');
+                    setStatus('statusTooManyRetries', 'error');
+                    showToast(t('toastCannotReachTeacher'), 'error');
                     showReconnectButton();
                     return;
                 }
@@ -1620,7 +1997,7 @@
                 const delay = Math.min(3000 + State.retryCount * 1000, 15000);
                 console.log(`⏳ 第 ${State.retryCount} 次重连，等待 ${delay}ms`);
 
-                setStatus(`⏳ 等待老师上线 (${State.retryCount}/${CONFIG.MAX_RETRY})...`, 'warning');
+                setStatus('statusWaitingTeacherRetry', 'warning', { vars: { n: State.retryCount, max: CONFIG.MAX_RETRY } });
 
                 State.reconnectTimer = setTimeout(() => {
                     if (!State.isConnected && State.role === 'stu' && State.peer && !State.isHangup) {
@@ -1667,15 +2044,14 @@
                 setRemoteOnline(false);
                 DOM.remoteVideo.srcObject = null;
                 DOM.localVideo.srcObject = null;
-                setStatus('📴 已挂断', 'warning');
+                setStatus('statusHangup', 'warning');
 
-                DOM.screenBtn.innerHTML = '<i class="fas fa-desktop"></i> 共享屏幕';
-                DOM.screenBtn.className = 'ctrl-btn screen';
                 State.isScreenSharing = false;
+                renderControls();
 
                 // ⭐ 显示重新连接按钮
                 showReconnectButton();
-                showToast('已挂断，点击"重新连接"可再次加入', 'info');
+                showToast(t('toastHangup'), 'info');
             }
 
             // ============================================================
@@ -1686,10 +2062,7 @@
                 const track = State.localStream.getAudioTracks()[0];
                 if (track) {
                     track.enabled = !track.enabled;
-                    DOM.micBtn.innerHTML = track.enabled ?
-                        '<i class="fas fa-microphone"></i> 麦克风' :
-                        '<i class="fas fa-microphone-slash"></i> 静音';
-                    DOM.micBtn.className = track.enabled ? 'ctrl-btn mic' : 'ctrl-btn mic muted';
+                    renderControls();
                 }
             });
 
@@ -1698,10 +2071,7 @@
                 const track = State.localStream.getVideoTracks()[0];
                 if (track) {
                     track.enabled = !track.enabled;
-                    DOM.camBtn.innerHTML = track.enabled ?
-                        '<i class="fas fa-video"></i> 摄像头' :
-                        '<i class="fas fa-video-slash"></i> 关闭';
-                    DOM.camBtn.className = track.enabled ? 'ctrl-btn cam' : 'ctrl-btn cam off';
+                    renderControls();
                 }
             });
 
@@ -1712,7 +2082,7 @@
                 // 检测手机
                 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
                 if (isMobile) {
-                    showToast('📱 手机浏览器不支持共享整个屏幕，请使用电脑', 'warning');
+                    showToast(t('toastMobileNoShare'), 'warning');
                     return;
                 }
 
@@ -1734,11 +2104,10 @@
                             if (sender) sender.replaceTrack(newStream.getVideoTracks()[0]);
                         }
                         State.isScreenSharing = false;
-                        this.innerHTML = '<i class="fas fa-desktop"></i> 共享屏幕';
-                        this.className = 'ctrl-btn screen';
-                        showToast('已停止屏幕共享', 'info');
+                        renderControls();
+                        showToast(t('toastShareStopped'), 'info');
                     } catch (e) {
-                        showToast('切换回摄像头失败', 'error');
+                        showToast(t('toastCamBackFailed'), 'error');
                     }
                     return;
                 }
@@ -1773,17 +2142,16 @@
                     DOM.localVideo.srcObject = screenStream;
                     DOM.localVideo.play().catch(e => console.warn('本地视频播放:', e));
                     State.isScreenSharing = true;
-                    this.innerHTML = '<i class="fas fa-stop"></i> 停止共享';
-                    this.className = 'ctrl-btn screen active';
+                    renderControls();
 
                     screenStream.getVideoTracks()[0].onended = () => {
                         DOM.screenBtn.click();
                     };
 
-                    showToast('🖥️ 屏幕共享已开启', 'success');
+                    showToast(t('toastShareStarted'), 'success');
                 } catch (e) {
                     console.error('屏幕共享错误:', e);
-                    showToast(e.message.includes('not allowed') ? '屏幕共享被拒绝' : '错误: ' + e.message, 'error');
+                    showToast(e.message.includes('not allowed') ? t('toastShareDenied') : t('errPrefix') + e.message, 'error');
                 }
             });
 
@@ -1793,7 +2161,7 @@
             //  23. 启动应用
             // ============================================================
             updateRoom();
-            setStatus('请登录', 'info');
+            setStatus('statusLogin', 'info');
 
             window.addEventListener('beforeunload', () => {
                 if (State.localStream) State.localStream.getTracks().forEach(t => t.stop());

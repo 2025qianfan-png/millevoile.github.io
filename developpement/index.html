@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>En développement · Mille Voiles</title>
+    <title data-i18n="pageTitle">En développement · Mille Voiles</title>
     <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -12,6 +12,16 @@
         /* ============================================
            开发中页面专用样式
            ============================================ */
+        /* Barre de navigation (sélecteur de langue, comme sur tout le site) */
+        .main-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 8px 30px;
+            background: var(--white);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
         .dev-page {
             min-height: 100vh;
             display: flex;
@@ -219,15 +229,17 @@
 </head>
 <body>
 
-<!-- LANGUAGE TOGGLE (保持和主站一致) -->
-<div class="language-toggle" style="justify-content: flex-end; padding: 8px 30px; background: var(--white); border-bottom: 1px solid rgba(0,0,0,0.04);">
-    <button class="lang-btn active" id="langFr" onclick="switchLanguage('fr')">
-        <i class="fas fa-globe"></i> FR
-    </button>
-    <button class="lang-btn" id="langZh" onclick="switchLanguage('zh')">
-        <i class="fas fa-globe"></i> 中文
-    </button>
-</div>
+<!-- LANGUAGE TOGGLE (dans la navigation, comme sur tout le site) -->
+<nav class="main-nav">
+    <div class="language-toggle">
+        <button class="lang-btn active" id="langFr" onclick="switchLanguage('fr')">
+            <i class="fas fa-globe"></i> FR
+        </button>
+        <button class="lang-btn" id="langZh" onclick="switchLanguage('zh')">
+            <i class="fas fa-globe"></i> 中文
+        </button>
+    </div>
+</nav>
 
 <!-- 开发中页面 -->
 <div class="dev-page">
@@ -245,7 +257,7 @@
         <!-- 用户信息 -->
         <div class="user-info-display" id="userDisplay">
             <i class="fas fa-user-circle"></i>
-            <span id="userNameDisplay">Chargement...</span>
+            <span id="userNameDisplay" data-i18n="common.loading">Chargement...</span>
         </div>
 
         <!-- 进度条 -->
@@ -295,7 +307,9 @@
             feature4: "Suivi de progression",
             btnText: "Retour à l'accueil",
             backLinkText: "Revenir à la page précédente",
-            featureName: "Fonctionnalité"
+            featureName: "Fonctionnalité",
+            pageTitle: "En développement · Mille Voiles",
+            guest: "Invité"
         },
         zh: {
             devTag: "🚧 开发中",
@@ -308,15 +322,46 @@
             feature4: "进度追踪",
             btnText: "返回首页",
             backLinkText: "返回上一页",
-            featureName: "功能"
+            featureName: "功能",
+            pageTitle: "开发中 · 千帆协会",
+            guest: "访客"
+        },
+        en: {
+            devTag: "🚧 IN DEVELOPMENT",
+            devTitle: "This feature is coming soon!",
+            devSubtitle: "We're working hard to bring you this experience.",
+            progressText: "Progress",
+            feature1: "User interface",
+            feature2: "Learning content",
+            feature3: "Interactive exercises",
+            feature4: "Progress tracking",
+            btnText: "Back to home",
+            backLinkText: "Back to the previous page",
+            featureName: "Feature",
+            pageTitle: "In development · Mille Voiles",
+            guest: "Guest"
         }
     };
 
     let currentLang = (window.MVLang ? MVLang.get() : 'fr');
+    // Nom affiché (ne passe pas par data-i18n : ré-appliqué à chaque changement de langue).
+    let displayName = null;
+
+    // Lecture sûre dans le dictionnaire (retombe sur le français si la clé manque).
+    function L(key) {
+        const d = dict[currentLang];
+        if (d && d[key] !== undefined) return d[key];
+        if (dict.fr[key] !== undefined) return dict.fr[key];
+        return key;
+    }
 
     // Langue globale : dictionnaire enregistré dans lang.js (clé unique siteLang).
     if (window.MVLang) MVLang.register(dict);
-    document.addEventListener('mv:langchange', function (e) { currentLang = e.detail.lang; });
+    document.addEventListener('mv:langchange', function (e) {
+        currentLang = e.detail.lang;
+        const userDisplay = document.getElementById('userNameDisplay');
+        if (userDisplay) userDisplay.textContent = displayName ? displayName + ' 👋' : L('guest');
+    });
 
     // ============================================================
     // 语言切换
@@ -362,12 +407,27 @@
 
     function getFeatureName(type) {
         const names = {
-            'listening': '🎧 Compréhension orale',
-            'grammar': '📘 Grammaire',
-            'reading': '📖 Compréhension écrite',
-            'speaking': '💬 Expression orale'
+            fr: {
+                'listening': '🎧 Compréhension orale',
+                'grammar': '📘 Grammaire',
+                'reading': '📖 Compréhension écrite',
+                'speaking': '💬 Expression orale'
+            },
+            zh: {
+                'listening': '🎧 听力理解',
+                'grammar': '📘 语法',
+                'reading': '📖 阅读理解',
+                'speaking': '💬 口语表达'
+            },
+            en: {
+                'listening': '🎧 Listening comprehension',
+                'grammar': '📘 Grammar',
+                'reading': '📖 Reading comprehension',
+                'speaking': '💬 Speaking'
+            }
         };
-        return names[type] || 'Fonctionnalité';
+        const langNames = names[currentLang] || names.fr;
+        return langNames[type] || L('featureName');
     }
 
     // ============================================================
@@ -384,16 +444,19 @@
         if (token) {
             const userData = parseToken(token);
             if (userData && userData.name) {
-                userDisplay.textContent = userData.name + ' 👋';
+                displayName = userData.name;
+                userDisplay.textContent = displayName + ' 👋';
                 // 显示功能名称
                 const type = new URLSearchParams(window.location.search).get('type') || '';
                 const featureName = getFeatureName(type);
                 document.getElementById('feature1').innerHTML = `<i class="fas fa-check-circle"></i> ${featureName}`;
             } else {
-                userDisplay.textContent = 'Invité';
+                displayName = null;
+                userDisplay.textContent = L('guest');
             }
         } else {
-            userDisplay.textContent = 'Invité';
+            displayName = null;
+            userDisplay.textContent = L('guest');
         }
 
         // 进度条动画

@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>历史长河 · 法兰西岁月 | 海军蓝时间轴大师 · 完整30事件</title>
+    <title data-i18n="pageTitle">历史长河 · 法兰西岁月 | 海军蓝时间轴大师 · 完整30事件</title>
     <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../lang.js"></script>
     <style>
         * {
             margin: 0;
@@ -333,23 +334,39 @@
             .game-container { padding: 16px; }
             .date-marker { min-width: 100px; }
         }
+
+        /* Barre supérieure : sélecteur de langue */
+        .game-topbar {
+            display: flex;
+            justify-content: flex-end;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 14px 28px 0;
+        }
     </style>
 </head>
 <body>
+<div class="game-topbar">
+    <div class="mv-lang-toggle">
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+</div>
 <div class="game-container">
     <!-- 海军蓝头部 + 进度一体化 -->
     <div class="navy-header">
         <div class="header-row">
             <div class="title-box">
-                <h1><i class="fas fa-water"></i> 历史长河 · 法兰西岁月</h1>
-                <p><i class="fas fa-flag-checkered"></i> 中法双语 | 拖拽事件至正确日期 → 自动弹出史诗扩展 | 点击徽章重温历史 | 完整30个重大事件</p>
+                <h1 data-i18n="gameTitle"><i class="fas fa-water"></i> 历史长河 · 法兰西岁月</h1>
+                <p data-i18n="gameSubtitle"><i class="fas fa-flag-checkered"></i> 中法双语 | 拖拽事件至正确日期 → 自动弹出史诗扩展 | 点击徽章重温历史 | 完整30个重大事件</p>
             </div>
             <div class="progress-master">
                 <div class="progress-digits">
                     <span class="current" id="scoreCurrent">0</span>
                     <span class="total">/ <span id="totalEvents">30</span></span>
                 </div>
-                <div class="progress-label">ÉVÉNEMENTS ANCRÉS · 已锚定事件</div>
+                <div class="progress-label" data-i18n="progressLabel">ÉVÉNEMENTS ANCRÉS · 已锚定事件</div>
                 <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
             </div>
         </div>
@@ -358,7 +375,7 @@
     <!-- 反馈栏 -->
     <div class="feedback-card">
         <div class="feedback-icon"><i class="fas fa-compass"></i></div>
-        <div class="feedback-text" id="globalFeedback">✨ 将事件卡片拖到金色日期标签上，正确匹配会弹出丰富历史扩展 (完整30个事件) ✨</div>
+        <div class="feedback-text" id="globalFeedback" data-i18n="msgHint">✨ 将事件卡片拖到金色日期标签上，正确匹配会弹出丰富历史扩展 (完整30个事件) ✨</div>
     </div>
 
     <!-- 时间轴河流 -->
@@ -374,16 +391,16 @@
     <!-- 双栏布局：待拖拽事件 + 已锚定事件 -->
     <div class="dual-panel">
         <div class="event-pool">
-            <div class="section-title"><i class="fas fa-dragon"></i> 待启航的事件 · À placer</div>
+            <div class="section-title" data-i18n="poolTitle"><i class="fas fa-dragon"></i> 待启航的事件 · À placer</div>
             <div class="events-grid" id="draggableList"></div>
         </div>
         <div class="fixed-panel">
-            <div class="section-title"><i class="fas fa-anchor"></i> 已锚定历史坐标 · Fixés (cliquez pour détails)</div>
+            <div class="section-title" data-i18n="fixedTitle"><i class="fas fa-anchor"></i> 已锚定历史坐标 · Fixés (cliquez pour détails)</div>
             <div class="fixed-badges" id="fixedListArea"></div>
         </div>
     </div>
 
-    <button class="reset-button" id="resetGameBtn"><i class="fas fa-undo-alt"></i> 重新启航 · Recommencer</button>
+    <button class="reset-button" id="resetGameBtn" data-i18n="resetBtn"><i class="fas fa-undo-alt"></i> 重新启航 · Recommencer</button>
 </div>
 
 <script>
@@ -505,13 +522,99 @@
         return norm[a] === b;
     }
 
-    function setMessage(msg, isErr = false) {
-        const fbDiv = document.getElementById("globalFeedback");
-        fbDiv.innerHTML = msg;
-        fbDiv.style.color = isErr ? "#c0392b" : "#1e4663";
-        if(isErr) setTimeout(() => { if(anchored.length !== total) fbDiv.style.color = "#1e4663"; }, 2000);
-        else setTimeout(() => { if(anchored.length !== total) fbDiv.style.color = "#1e4663"; }, 1800);
+    // ============ 语言 (fr / zh / en) — clé unique siteLang ============
+    const dict = {
+        fr: {
+            "pageTitle": "Le Fleuve de l'Histoire · La France à travers les âges | Maître de la chronologie · 30 événements",
+            "gameTitle": "<i class=\"fas fa-water\"></i> Le Fleuve de l'Histoire · La France à travers les âges",
+            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> Bilingue FR-ZH | Glissez les événements vers la bonne date → une fiche détaillée s'ouvre | Cliquez sur un badge pour revoir l'histoire | 30 événements majeurs",
+            "progressLabel": "ÉVÉNEMENTS ANCRÉS",
+            "msgHint": "✨ Glissez les cartes d'événements vers les étiquettes de date dorées : une fiche détaillée s'ouvre en cas de bonne réponse (30 événements) ✨",
+            "poolTitle": "<i class=\"fas fa-dragon\"></i> Événements à placer",
+            "fixedTitle": "<i class=\"fas fa-anchor\"></i> Repères historiques fixés · Cliquez pour les détails",
+            "resetBtn": "<i class=\"fas fa-undo-alt\"></i> Recommencer",
+            "msgNoEvent": "📅 {mark} — aucun événement ancré",
+            "msgInvalid": "⚠️ Événement déjà fixé ou invalide",
+            "msgCorrect": "🎉 Correct ! « {name} » se place en {date} ! Fiche détaillée 🎉",
+            "msgMaster": "🏆 Maître de l'histoire ! Les 30 événements sont parfaitement ancrés ! Cliquez sur les badges pour continuer à explorer 🏆",
+            "msgWrong": "❌ Erreur : « {name} » ne correspond pas à {date}, réessayez ❌",
+            "msgAllAnchored": "🏆 Maître de l'histoire ! Les 30 événements sont ancrés 🏆",
+            "msgNoneAnchored": "🏺 Aucun événement ancré : glissez les événements vers les bonnes dates (0/30)",
+            "msgReset": "⟳ Chronologie réinitialisée : les 30 événements sont mélangés, relevez à nouveau le défi du fleuve de l'histoire ! ⟳",
+            "closeBack": "Retour au fleuve",
+        },
+        zh: {
+            "pageTitle": "历史长河 · 法兰西岁月 | 海军蓝时间轴大师 · 完整30事件",
+            "gameTitle": "<i class=\"fas fa-water\"></i> 历史长河 · 法兰西岁月",
+            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> 中法双语 | 拖拽事件至正确日期 → 自动弹出史诗扩展 | 点击徽章重温历史 | 完整30个重大事件",
+            "progressLabel": "已锚定事件",
+            "msgHint": "✨ 将事件卡片拖到金色日期标签上，正确匹配会弹出丰富历史扩展 (完整30个事件) ✨",
+            "poolTitle": "<i class=\"fas fa-dragon\"></i> 待启航的事件",
+            "fixedTitle": "<i class=\"fas fa-anchor\"></i> 已锚定历史坐标 · 点击查看详情",
+            "resetBtn": "<i class=\"fas fa-undo-alt\"></i> 重新启航",
+            "msgNoEvent": "📅 {mark} 尚无锚定事件",
+            "msgInvalid": "⚠️ 事件已固定或无效",
+            "msgCorrect": "🎉 正确！「{name}」归位于 {date} ！弹出扩展 🎉",
+            "msgMaster": "🏆 历史大师！所有30个事件完美锚定！点击徽章继续探索 🏆",
+            "msgWrong": "❌ 错误：「{name}」不属于 {date}，再试一次 ❌",
+            "msgAllAnchored": "🏆 全历史大师！30个事件全部锚定 🏆",
+            "msgNoneAnchored": "🏺 暂无锚定，拖拽事件至正确时间坐标 (0/30)",
+            "msgReset": "⟳ 时间重置，30个事件重新洗牌，再次挑战历史长河！⟳",
+            "closeBack": "返回长河",
+        },
+        en: {
+            "pageTitle": "The River of History · France Through the Ages | Timeline Master · Complete 30 Events",
+            "gameTitle": "<i class=\"fas fa-water\"></i> The River of History · France Through the Ages",
+            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> Bilingual FR-ZH | Drag events to the correct date → a detailed story pops up | Click a badge to revisit history | 30 major events",
+            "progressLabel": "ANCHORED EVENTS",
+            "msgHint": "✨ Drag the event cards onto the golden date labels: a detailed story pops up when you match correctly (30 events in total) ✨",
+            "poolTitle": "<i class=\"fas fa-dragon\"></i> Events to place",
+            "fixedTitle": "<i class=\"fas fa-anchor\"></i> Anchored milestones · Click for details",
+            "resetBtn": "<i class=\"fas fa-undo-alt\"></i> Restart",
+            "msgNoEvent": "📅 {mark} has no anchored event yet",
+            "msgInvalid": "⚠️ Event already fixed or invalid",
+            "msgCorrect": "🎉 Correct! “{name}” belongs in {date}! Detailed story 🎉",
+            "msgMaster": "🏆 History master! All 30 events perfectly anchored! Click the badges to keep exploring 🏆",
+            "msgWrong": "❌ Wrong: “{name}” does not belong in {date}, try again ❌",
+            "msgAllAnchored": "🏆 History master! All 30 events anchored 🏆",
+            "msgNoneAnchored": "🏺 No events anchored yet: drag events to the correct dates (0/30)",
+            "msgReset": "⟳ Timeline reset: the 30 events are shuffled, take on the river of history again! ⟳",
+            "closeBack": "Back to the river",
+        },
+    };
+    if (window.MVLang) MVLang.register(dict);
+    let currentLang = (window.MVLang ? MVLang.get() : 'fr');
+    function t(key, vars) {
+        let v = (dict[currentLang] && dict[currentLang][key] !== undefined) ? dict[currentLang][key]
+            : (dict.fr[key] !== undefined ? dict.fr[key] : key);
+        if (vars) Object.keys(vars).forEach(k => { v = v.split('{' + k + '}').join(vars[k]); });
+        return v;
     }
+    // Nom d'événement selon la langue : fr/en → moitié française, zh → moitié chinoise.
+    function evName(ev) {
+        const parts = ev.name.split('/');
+        if (currentLang === 'zh') return (parts[1] || parts[0]).trim();
+        return parts[0].trim();
+    }
+    // Dernier message affiché (pour le ré-appliquer au changement de langue).
+    let lastMsg = { key: 'msgHint', vars: null, isErr: false };
+    function renderMessage() {
+        const fbDiv = document.getElementById("globalFeedback");
+        let vars = lastMsg.vars;
+        if (vars && vars.ev) vars = Object.assign({}, vars, { name: evName(vars.ev) });
+        fbDiv.innerHTML = t(lastMsg.key, vars);
+        fbDiv.style.color = lastMsg.isErr ? "#c0392b" : "#1e4663";
+    }
+    function setMessageKey(key, vars, isErr) {
+        lastMsg = { key: key, vars: vars || null, isErr: !!isErr };
+        renderMessage();
+        setTimeout(() => { if (anchored.length !== total) document.getElementById("globalFeedback").style.color = "#1e4663"; }, isErr ? 2000 : 1800);
+    }
+    document.addEventListener('mv:langchange', function (e) {
+        currentLang = e.detail.lang;
+        fullRender();
+        renderMessage();
+    });
 
     function showDetail(ev) {
         const modalDiv = document.createElement("div"); modalDiv.className = "epic-modal";
@@ -522,7 +625,7 @@
                 <div class="fr-block"><strong>🇫🇷 Récit :</strong><br>${ev.descFR}</div>
                 <div class="zh-block"><strong>🇨🇳 历史详述：</strong><br>${ev.descZH}</div>
                 <div class="fun-block"><i class="fas fa-star-of-life"></i> <strong>📖 秘闻 · Anecdote</strong><br>✨ ${ev.funFactZH}<br>✨ ${ev.funFactFR}</div>
-                <button class="close-epic"><i class="fas fa-compass"></i> 返回长河</button>
+                <button class="close-epic"><i class="fas fa-compass"></i> ${t('closeBack')}</button>
             </div>
         `;
         document.body.appendChild(modalDiv);
@@ -538,7 +641,7 @@
             const dot = document.createElement("div"); dot.className = "dot-pivot";
             const label = document.createElement("div"); label.className = "date-badge"; label.innerText = mark;
             node.appendChild(dot); node.appendChild(label);
-            node.addEventListener("click", () => { const found = anchored.find(f => matchDate(f.rawDate, mark)); if(found) showDetail(found); else setMessage(`📅 ${mark} 尚无锚定事件`, false); });
+            node.addEventListener("click", () => { const found = anchored.find(f => matchDate(f.rawDate, mark)); if(found) showDetail(found); else setMessageKey('msgNoEvent', { mark: mark }); });
             node.addEventListener("dragover", (e) => { e.preventDefault(); node.classList.add("drop-active"); });
             node.addEventListener("dragleave", () => node.classList.remove("drop-active"));
             node.addEventListener("drop", (e) => {
@@ -546,16 +649,16 @@
                 const targetDate = node.getAttribute("data-date");
                 const evName = e.dataTransfer.getData("text/plain");
                 const idxEv = pending.findIndex(p => p.name === evName);
-                if(idxEv === -1) { setMessage("⚠️ 事件已固定或无效", true); return; }
+                if(idxEv === -1) { setMessageKey('msgInvalid', null, true); return; }
                 const ev = pending[idxEv];
                 if(matchDate(ev.rawDate, targetDate)) {
                     anchored.push({ ...ev, fixedOnMarker: targetDate });
                     pending.splice(idxEv, 1);
                     fullRender();
-                    setMessage(`🎉 正确！「${ev.name.split('/')[0]}」归位于 ${targetDate} ！弹出扩展 🎉`, false);
+                    setMessageKey('msgCorrect', { ev: ev, date: targetDate });
                     showDetail({ ...ev, fixedOnMarker: targetDate });
-                    if(anchored.length === total) setMessage("🏆 历史大师！所有30个事件完美锚定！点击徽章继续探索 🏆", false);
-                } else { setMessage(`❌ 错误：「${ev.name.split('/')[0]}」不属于 ${targetDate}，再试一次 ❌`, true); }
+                    if(anchored.length === total) setMessageKey('msgMaster');
+                } else { setMessageKey('msgWrong', { ev: ev, date: targetDate }, true); }
             });
             container.appendChild(node);
         });
@@ -563,10 +666,10 @@
 
     function renderPending() {
         const area = document.getElementById("draggableList"); area.innerHTML = "";
-        if(pending.length === 0) { area.innerHTML = "<div style='background:#c9e0cf; border-radius:60px; padding:10px 24px;'>🏆 全历史大师！30个事件全部锚定 🏆</div>"; return; }
+        if(pending.length === 0) { area.innerHTML = "<div style='background:#c9e0cf; border-radius:60px; padding:10px 24px;'>" + t('msgAllAnchored') + "</div>"; return; }
         pending.forEach(ev => {
             const card = document.createElement("div"); card.className = "event-tile";
-            card.innerHTML = `<i class="fas fa-scroll"></i> ${ev.name.split('/')[0]}`;
+            card.innerHTML = `<i class="fas fa-scroll"></i> ${evName(ev)}`;
             card.setAttribute("draggable", "true");
             card.setAttribute("data-ev", ev.name);
             card.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", ev.name); card.classList.add("dragging"); });
@@ -577,11 +680,11 @@
 
     function renderAnchored() {
         const area = document.getElementById("fixedListArea"); area.innerHTML = "";
-        if(anchored.length === 0) { area.innerHTML = "<div style='opacity:0.7;'>🏺 暂无锚定，拖拽事件至正确时间坐标 (0/30)</div>"; return; }
+        if(anchored.length === 0) { area.innerHTML = "<div style='opacity:0.7;'>" + t('msgNoneAnchored') + "</div>"; return; }
         const sorted = [...anchored].sort((a,b) => TIMELINE_ORDER.indexOf(a.fixedOnMarker) - TIMELINE_ORDER.indexOf(b.fixedOnMarker));
         sorted.forEach(ev => {
             const badge = document.createElement("div"); badge.className = "history-badge";
-            badge.innerHTML = `<span class="date-chip">${ev.fixedOnMarker}</span> <span>📌 ${ev.name.split('/')[0]}</span>`;
+            badge.innerHTML = `<span class="date-chip">${ev.fixedOnMarker}</span> <span>📌 ${evName(ev)}</span>`;
             badge.addEventListener("click", () => showDetail(ev));
             area.appendChild(badge);
         });
@@ -600,7 +703,7 @@
         pending = gameEvents.map(ev => ({ ...ev }));
         anchored = [];
         fullRender();
-        setMessage("⟳ 时间重置，30个事件重新洗牌，再次挑战历史长河！⟳", false);
+        setMessageKey('msgReset');
         document.getElementById("scrollWrapper").scrollLeft = 0;
     }
 

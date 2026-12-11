@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Français · FLE - Association Mille Voiles</title>
+    <title data-i18n="pageTitle">Français · FLE - Association Mille Voiles</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../francais.css">
@@ -112,7 +112,7 @@
             <p id="examsSubtitle">Choisissez l'examen qui correspond à vos objectifs et à votre niveau</p>
         </div>
         <div class="exams-grid" id="examsContainer">
-            <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>
+            <div class="loading-spinner" data-i18n="loadingSpinner"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>
         </div>
     </div>
 </section>
@@ -145,14 +145,14 @@
 <section id="avis">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">AVIS ÉTUDIANTS</span>
+            <span class="section-tag" data-i18n="feedbackTag">AVIS ÉTUDIANTS</span>
             <h2 id="feedbackTitle">⭐ Avis des étudiants</h2>
             <p id="feedbackSubtitle">Ce que nos étudiants pensent de nos formations</p>
         </div>
         <div class="feedback-list" id="feedbackList">
             <div class="feedback-empty">
                 <i class="fas fa-spinner fa-spin"></i>
-                <p>Chargement...</p>
+                <p data-i18n="common.loading">Chargement...</p>
             </div>
         </div>
         <div style="text-align:center; margin-top:24px;">
@@ -207,11 +207,11 @@
             <form id="loginForm" onsubmit="handleLogin(event)">
                 <div class="form-group">
                     <label><i class="fas fa-user"></i><span id="nameLabel">Nom d'utilisateur</span></label>
-                    <input type="text" id="loginName" required placeholder="Entrez votre nom">
+                    <input type="text" id="loginName" required placeholder="Entrez votre nom" data-i18n-placeholder="loginNamePh">
                 </div>
                 <div class="form-group">
                     <label><i class="fas fa-lock"></i><span id="passwordLabel">Mot de passe</span></label>
-                    <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe">
+                    <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe" data-i18n-placeholder="loginPasswordPh">
                 </div>
                 <div id="loginError" class="login-error" style="display: none;">
                     <i class="fas fa-exclamation-circle"></i>
@@ -255,15 +255,15 @@
                     <h4 id="editSectionTitle">Modifier le mot de passe</h4>
                     <div class="form-group">
                         <label><i class="fas fa-lock"></i><span id="currentPasswordLabel">Mot de passe actuel</span></label>
-                        <input type="password" id="currentPassword" required placeholder="Mot de passe actuel">
+                        <input type="password" id="currentPassword" required placeholder="Mot de passe actuel" data-i18n-placeholder="currentPasswordPh">
                     </div>
                     <div class="form-group">
                         <label><i class="fas fa-lock"></i><span id="newPasswordLabel">Nouveau mot de passe</span></label>
-                        <input type="password" id="newPassword" required placeholder="Nouveau mot de passe" minlength="6">
+                        <input type="password" id="newPassword" required placeholder="Nouveau mot de passe" minlength="6" data-i18n-placeholder="newPasswordPh">
                     </div>
                     <div class="form-group">
                         <label><i class="fas fa-lock"></i><span id="confirmPasswordLabel">Confirmer</span></label>
-                        <input type="password" id="confirmPassword" required placeholder="Confirmer">
+                        <input type="password" id="confirmPassword" required placeholder="Confirmer" data-i18n-placeholder="confirmPasswordPh">
                     </div>
                 </div>
                 <div id="profileError" class="login-error" style="display: none;"></div>

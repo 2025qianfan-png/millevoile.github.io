@@ -107,7 +107,35 @@ const dict = {
         roleTeacher: "Espace intervenant",
         roleStudent: "Espace étudiant",
         roleMember: "Devenir membre",
-        roleMemberLocked: "Accès réservé aux membres"
+        roleMemberLocked: "Accès réservé aux membres",
+
+        // Page (titres, placeholders, états dynamiques)
+        pageTitle: "Français · FLE - Association Mille Voiles",
+        feedbackTag: "AVIS ÉTUDIANTS",
+        loadingSpinner: "<i class=\"fas fa-spinner fa-spin\"></i> Chargement...",
+        loginNamePh: "Entrez votre nom",
+        loginPasswordPh: "Entrez votre mot de passe",
+        currentPasswordPh: "Mot de passe actuel",
+        newPasswordPh: "Nouveau mot de passe",
+        confirmPasswordPh: "Confirmer",
+        examConfigError: "Erreur de configuration",
+        examEmpty: "Aucun examen disponible",
+        examLoadError: "Erreur de chargement",
+        examAdvanced: "AVANCÉ",
+        examLocked: "🔒 Accès réservé",
+        examFree: "✅ Accès libre",
+        examLockedBtn: "Accès réservé",
+        examMoreBtn: "En savoir plus",
+        welcomeFallback: "Élève",
+        profileRoleAdmin: "Administrateur",
+        profileRoleTeacher: "Intervenant",
+        profileRoleStudent: "Élève",
+        unlimited: "Illimité",
+        welcomeToast: "Bienvenue {name} !",
+        logoutToast: "Déconnecté",
+        pwdTooShort: "Le mot de passe doit contenir au moins 6 caractères.",
+        pwdMismatch: "Les mots de passe ne correspondent pas.",
+        pwdUpdated: "Mot de passe mis à jour avec succès !"
     },
     zh: {
         mainTitle: "法语 · FLE",
@@ -214,7 +242,35 @@ const dict = {
         roleTeacher: "教师空间",
         roleStudent: "学生空间",
         roleMember: "成为会员",
-        roleMemberLocked: "仅限会员访问"
+        roleMemberLocked: "仅限会员访问",
+
+        // Page (titres, placeholders, états dynamiques)
+        pageTitle: "法语 · FLE - 千帆协会",
+        feedbackTag: "学生评价",
+        loadingSpinner: "<i class=\"fas fa-spinner fa-spin\"></i> 加载中...",
+        loginNamePh: "请输入用户名",
+        loginPasswordPh: "请输入密码",
+        currentPasswordPh: "当前密码",
+        newPasswordPh: "新密码",
+        confirmPasswordPh: "确认密码",
+        examConfigError: "配置错误",
+        examEmpty: "暂无考试",
+        examLoadError: "加载失败",
+        examAdvanced: "高级",
+        examLocked: "🔒 仅限会员",
+        examFree: "✅ 自由访问",
+        examLockedBtn: "仅限会员",
+        examMoreBtn: "了解更多",
+        welcomeFallback: "学员",
+        profileRoleAdmin: "管理员",
+        profileRoleTeacher: "教师",
+        profileRoleStudent: "学员",
+        unlimited: "无期限",
+        welcomeToast: "欢迎{name}！",
+        logoutToast: "已退出",
+        pwdTooShort: "密码至少需要6个字符。",
+        pwdMismatch: "两次输入的密码不一致。",
+        pwdUpdated: "密码更新成功！"
     },
     en: {
         mainTitle: "French · FLE",
@@ -242,6 +298,32 @@ const dict = {
         coursesSubtitle: "From beginner to expert, find the training that suits you",
         course1Title: "Beginner",
         course1Desc: "Learn the basics of communicating in French: everyday vocabulary, essential phrases and core grammar.",
+        pageTitle: "French · FLE - Mille Voiles Association",
+        feedbackTag: "STUDENT REVIEWS",
+        loadingSpinner: "<i class=\"fas fa-spinner fa-spin\"></i> Loading...",
+        loginNamePh: "Enter your name",
+        loginPasswordPh: "Enter your password",
+        currentPasswordPh: "Current password",
+        newPasswordPh: "New password",
+        confirmPasswordPh: "Confirm",
+        examConfigError: "Configuration error",
+        examEmpty: "No exams available",
+        examLoadError: "Loading error",
+        examAdvanced: "ADVANCED",
+        examLocked: "🔒 Members only",
+        examFree: "✅ Open access",
+        examLockedBtn: "Members only",
+        examMoreBtn: "Learn more",
+        welcomeFallback: "Student",
+        profileRoleAdmin: "Administrator",
+        profileRoleTeacher: "Teacher",
+        profileRoleStudent: "Student",
+        unlimited: "Unlimited",
+        welcomeToast: "Welcome {name}!",
+        logoutToast: "Logged out",
+        pwdTooShort: "The password must be at least 6 characters.",
+        pwdMismatch: "The passwords do not match.",
+        pwdUpdated: "Password updated successfully!",
         course1Duration: "30 hours",
         course1Group: "6-12 people",
         course2Title: "Intermediate",
@@ -337,6 +419,21 @@ document.addEventListener('mv:langchange', function (e) {
 // ============================================================
 // 工具函数
 // ============================================================
+// Lecture sûre dans le dictionnaire : retombe sur le français si la
+// clé manque dans la langue courante (évite les undefined en anglais).
+function L(key) {
+    var d = dict[currentLang];
+    if (d && d[key] !== undefined) return d[key];
+    if (dict.fr[key] !== undefined) return dict.fr[key];
+    if (dict.zh[key] !== undefined) return dict.zh[key];
+    return key;
+}
+
+// Format de date selon la langue du site.
+function dateLocale() {
+    return currentLang === 'zh' ? 'zh-CN' : currentLang === 'en' ? 'en-GB' : 'fr-FR';
+}
+
 function escapeHtml(s) {
     if (!s) return '';
     return String(s)
@@ -427,12 +524,12 @@ function updateUIForUser() {
     if (user) {
         userInfo.style.display = 'flex';
         navLogin.style.display = 'none';
-        welcomeMsg.textContent = user.name || 'Élève';
+        welcomeMsg.textContent = user.name || L('welcomeFallback');
 
         const profileType = document.getElementById('profileType');
         if (profileType) {
-            profileType.value = user.role === 'admin' ? 'Administrateur' :
-                user.role === 'teacher' ? 'Intervenant' : 'Élève';
+            profileType.value = user.role === 'admin' ? L('profileRoleAdmin') :
+                user.role === 'teacher' ? L('profileRoleTeacher') : L('profileRoleStudent');
         }
 
         // 生成 token
@@ -483,7 +580,7 @@ async function handleLogin(event) {
 
     if (!user) {
         errorEl.style.display = 'block';
-        errorEl.querySelector('span').textContent = dict[currentLang].errorMessage;
+        errorEl.querySelector('span').textContent = L('errorMessage');
         return;
     }
 
@@ -491,7 +588,7 @@ async function handleLogin(event) {
     const allowedRoles = ['stu_fr', 'stu_all', 'teacher', 'admin'];
     if (!allowedRoles.includes(user.role)) {
         errorEl.style.display = 'block';
-        errorEl.querySelector('span').textContent = dict[currentLang].errorMessage;
+        errorEl.querySelector('span').textContent = L('errorMessage');
         return;
     }
 
@@ -506,7 +603,7 @@ async function handleLogin(event) {
     localStorage.setItem('french_user', JSON.stringify(currentUser));
     closeLoginModal();
     updateUIForUser();
-    showToast((currentLang === 'fr' ? 'Bienvenue ' : '欢迎 ') + user.name + ' !', 'success');
+    showToast(L('welcomeToast').replace('{name}', user.name), 'success');
     renderAllSections();
 }
 
@@ -516,7 +613,7 @@ function logout() {
     document.getElementById('userInfo').style.display = 'none';
     document.getElementById('navLogin').style.display = 'inline';
     document.getElementById('userDropdown').classList.remove('show');
-    showToast(currentLang === 'fr' ? 'Déconnecté' : '已退出', 'info');
+    showToast(L('logoutToast'), 'info');
     renderAllSections();
 }
 
@@ -533,9 +630,9 @@ function showProfileModal() {
     modal.classList.add('show');
 
     if (currentUser) {
-        document.getElementById('profileType').value = currentUser.role === 'admin' ? 'Administrateur' :
-            currentUser.role === 'teacher' ? 'Intervenant' : 'Élève';
-        document.getElementById('profileExpiry').value = currentUser.expiry ? new Date(currentUser.expiry).toLocaleDateString('fr-FR') : 'Illimité';
+        document.getElementById('profileType').value = currentUser.role === 'admin' ? L('profileRoleAdmin') :
+            currentUser.role === 'teacher' ? L('profileRoleTeacher') : L('profileRoleStudent');
+        document.getElementById('profileExpiry').value = currentUser.expiry ? new Date(currentUser.expiry).toLocaleDateString(dateLocale()) : L('unlimited');
         document.getElementById('profileUsername').value = currentUser.name || '';
     }
 
@@ -558,18 +655,18 @@ function updateProfile(event) {
     successEl.style.display = 'none';
 
     if (newPwd.length < 6) {
-        errorEl.textContent = currentLang === 'fr' ? 'Le mot de passe doit contenir au moins 6 caractères.' : '密码至少需要6个字符。';
+        errorEl.textContent = L('pwdTooShort');
         errorEl.style.display = 'block';
         return;
     }
 
     if (newPwd !== confirmPwd) {
-        errorEl.textContent = currentLang === 'fr' ? 'Les mots de passe ne correspondent pas.' : '两次输入的密码不一致。';
+        errorEl.textContent = L('pwdMismatch');
         errorEl.style.display = 'block';
         return;
     }
 
-    successEl.textContent = currentLang === 'fr' ? 'Mot de passe mis à jour avec succès !' : '密码更新成功！';
+    successEl.textContent = L('pwdUpdated');
     successEl.style.display = 'block';
     document.getElementById('currentPassword').value = '';
     document.getElementById('newPassword').value = '';
@@ -600,20 +697,20 @@ async function renderExams() {
     try {
         if (typeof window.supabaseAuth.getFrenchExams !== 'function') {
             console.error('❌ getFrenchExams 不是函数');
-            container.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i> <p>Erreur de configuration</p></div>`;
+            container.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i> <p>${L('examConfigError')}</p></div>`;
             return;
         }
 
         const exams = await window.supabaseAuth.getFrenchExams();
 
         if (!exams || exams.length === 0) {
-            container.innerHTML = `<div class="empty-state"><i class="fas fa-info-circle"></i> <p>Aucun examen disponible</p></div>`;
+            container.innerHTML = `<div class="empty-state"><i class="fas fa-info-circle"></i> <p>${L('examEmpty')}</p></div>`;
             return;
         }
 
         container.innerHTML = exams.map(exam => `
             <div class="exam-card ${exam.is_locked ? 'featured' : ''}">
-                ${exam.is_locked ? '<div class="featured-badge">AVANCÉ</div>' : ''}
+                ${exam.is_locked ? `<div class="featured-badge">${L('examAdvanced')}</div>` : ''}
                 <div class="exam-icon"><i class="fas ${exam.icon || 'fa-certificate'}"></i></div>
                 <h3>${exam.name}</h3>
                 <div class="exam-level">${exam.level || ''}</div>
@@ -625,18 +722,18 @@ async function renderExams() {
                 </div>
                 <div class="exam-access">
                     <span class="access-tag ${exam.is_locked ? 'locked' : 'free'}">
-                        ${exam.is_locked ? '🔒 Accès réservé' : '✅ Accès libre'}
+                        ${exam.is_locked ? L('examLocked') : L('examFree')}
                     </span>
                     <a href="#" class="exam-btn ${exam.is_locked ? 'locked-btn' : ''}" 
                        onclick="handleExamClick(event, '${exam.id}')">
-                        ${exam.is_locked ? 'Accès réservé' : 'En savoir plus'}
+                        ${exam.is_locked ? L('examLockedBtn') : L('examMoreBtn')}
                     </a>
                 </div>
             </div>
         `).join('');
     } catch (error) {
         console.error('加载考试失败:', error);
-        container.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i> <p>Erreur de chargement</p></div>`;
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i> <p>${L('examLoadError')}</p></div>`;
     }
 }
 
@@ -710,11 +807,11 @@ function renderRessources() {
     if (!container) return;
 
     const resourceItems = [
-        { icon: 'fa-headphones', title: 'Compréhension orale', desc: dict[currentLang].res1Desc, type: 'listening' },
-        { icon: 'fa-book', title: 'Grammaire', desc: dict[currentLang].res2Desc, type: 'grammar' },
-        { icon: 'fa-eye', title: 'Compréhension écrite', desc: dict[currentLang].res3Desc, type: 'reading' },
-        { icon: 'fa-pen-fancy', title: 'Expression écrite', desc: dict[currentLang].res4Desc, type: 'writing' },
-        { icon: 'fa-comments', title: 'Expression orale', desc: dict[currentLang].res5Desc, type: 'speaking' },
+        { icon: 'fa-headphones', title: L('res1Title'), desc: dict[currentLang].res1Desc, type: 'listening' },
+        { icon: 'fa-book', title: L('res2Title'), desc: dict[currentLang].res2Desc, type: 'grammar' },
+        { icon: 'fa-eye', title: L('res3Title'), desc: dict[currentLang].res3Desc, type: 'reading' },
+        { icon: 'fa-pen-fancy', title: L('res4Title'), desc: dict[currentLang].res4Desc, type: 'writing' },
+        { icon: 'fa-comments', title: L('res5Title'), desc: dict[currentLang].res5Desc, type: 'speaking' },
         { icon: 'fa-flag-checkered', title: dict[currentLang].res6Title, desc: dict[currentLang].res6Desc, type: 'mock' }
     ];
 
@@ -805,8 +902,8 @@ async function loadFeedbacks() {
         listContainer.innerHTML = `
             <div class="feedback-empty">
                 <i class="fas fa-exclamation-triangle"></i>
-                <h3>${dict[currentLang].feedbackEmptyTitle || 'Erreur de chargement'}</h3>
-                <p>${dict[currentLang].feedbackEmptyText || 'Impossible de charger les évaluations'}</p>
+                <h3>${L('feedbackEmptyTitle')}</h3>
+                <p>${L('feedbackEmptyText')}</p>
             </div>
         `;
     }
@@ -823,8 +920,8 @@ function renderFeedbacks() {
         listContainer.innerHTML = `
             <div class="feedback-empty">
                 <i class="fas fa-star"></i>
-                <h3>${dict[currentLang].feedbackEmptyTitle || 'Aucun avis'}</h3>
-                <p>${dict[currentLang].feedbackEmptyText || 'Soyez le premier à laisser un avis !'}</p>
+                <h3>${L('feedbackEmptyTitle')}</h3>
+                <p>${L('feedbackEmptyText')}</p>
             </div>
         `;
         if (loadMoreBtn) loadMoreBtn.style.display = 'none';
@@ -844,7 +941,7 @@ function renderFeedbacks() {
         };
         const examLabel = examMap[fb.exam_type] || fb.exam_type || '';
 
-        const displayName = fb.is_public ? fb.student_name : (currentLang === 'fr' ? 'Anonyme' : '匿名');
+        const displayName = fb.is_public ? fb.student_name : L('feedbackAnonymous');
         const isAnonymous = !fb.is_public;
 
         html += `
@@ -852,7 +949,7 @@ function renderFeedbacks() {
                 <div class="feedback-card-header">
                     <div class="feedback-card-name">
                         ${escapeHtml(displayName)}
-                        ${isAnonymous ? `<span class="badge-anonymous">${dict[currentLang].feedbackAnonymous || 'Anonyme'}</span>` : ''}
+                        ${isAnonymous ? `<span class="badge-anonymous">${L('feedbackAnonymous')}</span>` : ''}
                     </div>
                     <div class="feedback-card-score">
                         <span class="total">${avg.toFixed(1)}</span>
@@ -861,8 +958,8 @@ function renderFeedbacks() {
                 </div>
                 <div class="feedback-card-meta">
                     ${examLabel ? `<span class="badge-exam">${examLabel}</span>` : ''}
-                    ${fb.exam_score !== null && fb.exam_score !== undefined ? `<span>📝 ${dict[currentLang].feedbackScore || 'Score'}: ${fb.exam_score}/40</span>` : ''}
-                    <span>📅 ${new Date(fb.created_at).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'zh-CN')}</span>
+                    ${fb.exam_score !== null && fb.exam_score !== undefined ? `<span>📝 ${L('feedbackScore')}: ${fb.exam_score}/40</span>` : ''}
+                    <span>📅 ${new Date(fb.created_at).toLocaleDateString(dateLocale())}</span>
                 </div>
                 ${fb.comment ? `
                     <div class="feedback-card-comment">
@@ -881,7 +978,7 @@ function renderFeedbacks() {
             loadMoreBtn.style.display = 'inline-flex';
             const span = loadMoreBtn.querySelector('span');
             if (span) {
-                span.textContent = dict[currentLang].loadMoreText || 'Voir plus d\'avis';
+                span.textContent = L('loadMoreText');
             }
         } else {
             loadMoreBtn.style.display = 'none';

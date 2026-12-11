@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S'installer et résider en France - Association Mille Voiles</title> 
+    <title data-i18n="pageTitle">S'installer et résider en France - Association Mille Voiles</title> 
     <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -95,37 +95,45 @@
         .language-toggle {
             position: static;
             display: flex;
-            gap: 8px;
+            gap: 4px;
             margin-left: 16px;
             flex-shrink: 0;
         }
 
         .lang-btn {
-            background: var(--white);
-            border: none;
-            padding: 6px 12px;
-            border-radius: 20px;
-            cursor: pointer;
+            padding: 5px 10px;
+            font-size: 0.78rem;
             font-weight: 600;
-            font-size: 0.9rem;
-            box-shadow: var(--shadow);
+            min-width: 44px;
+            min-height: 34px;
+            border: 1.5px solid currentColor;
+            border-radius: 30px;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            opacity: 0.75;
+            white-space: nowrap;
+            line-height: 1.2;
             transition: var(--transition);
             display: flex;
             align-items: center;
             gap: 6px;
-            min-width: 60px;
-            min-height: 38px;
             justify-content: center;
         }
 
-        .lang-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
+        .lang-btn i {
+            display: none;
+        }
+
+        .lang-btn:hover:not(.active) {
+            opacity: 1;
         }
 
         .lang-btn.active {
-            background: var(--primary-yellow);
-            color: var(--primary-blue);
+            background: #004080;
+            border-color: #004080;
+            color: #fff;
+            opacity: 1;
         }
 
         /* Navigation */
@@ -725,10 +733,10 @@
             }
             
             .lang-btn {
-                padding: 5px 8px;
+                padding: 4px 8px;
                 font-size: 0.75rem;
                 min-width: 40px;
-                min-height: 36px;
+                min-height: 32px;
             }
 
             .lang-btn i {
@@ -1103,6 +1111,7 @@
             fr: {
                 // Header
                 mainTitle: "S'installer et résider en France",
+                pageTitle: "S'installer et résider en France - Association Mille Voiles",
                 mainSubtitle: "Guide pratique pour l'installation et la vie quotidienne en France",
                 logoText: "Mille Voiles",
                 
@@ -1181,6 +1190,7 @@
             zh: {
                 // Header
                 mainTitle: "在法国定居与居住",
+                pageTitle: "在法国定居与生活 - 千帆协会",
                 mainSubtitle: "法国安装与日常生活实用指南",
                 logoText: "千帆协会",
                 
@@ -1255,6 +1265,9 @@
                 footerAddress: "94800 维勒瑞夫",
                 footerCopyright: "© 2025 千帆协会 / Association Mille Voiles - 版权所有。 | ",
                 footerPrivacy: "法律声明"
+            },
+            en: {
+                pageTitle: "Settling and Living in France - Mille Voiles Association"
             }
         };
 
