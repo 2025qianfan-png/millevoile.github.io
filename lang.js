@@ -727,10 +727,58 @@
     // bon endroit pour s'assurer que le SW est à jour : register() est
     // sans effet s'il est déjà installé, et update() force la
     // vérification d'une nouvelle version (nouveau CACHE_NAME).
+    //
+    // Quand une nouvelle version prend le contrôle (controllerchange),
+    // la page ouverte tourne encore avec l'ancien JS : on recharge
+    // une fois pour afficher la nouvelle version complète. SAUF si
+    // l'utilisateur est en train de remplir un formulaire (saisie en
+    // cours ou brouillon de pré-inscription non envoyé) : on ne le
+    // dérange pas, il verra la nouvelle version à sa prochaine visite.
     // ------------------------------------------------------------------
+    var swFormTouched = false;
+    function markFormTouched(e) {
+        var t = e && e.target;
+        if (!t || !t.tagName) return;
+        var tag = t.tagName.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable) {
+            swFormTouched = true;
+        }
+    }
+    function swUserIsFillingForm() {
+        if (swFormTouched) return true;
+        var a = document.activeElement;
+        if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable)) return true;
+        try {
+            // Brouillon de pré-inscription non envoyé : ne pas interrompre.
+            var draft = window.localStorage && localStorage.getItem('mv_preinscrit_draft_v1');
+            if (draft && draft.length > 2) return true;
+        } catch (e) { /* stockage indisponible : ignoré */ }
+        return false;
+    }
     function checkServiceWorker() {
         if (!('serviceWorker' in navigator)) return;
         try {
+            document.addEventListener('input', markFormTouched, true);
+            document.addEventListener('change', markFormTouched, true);
+
+            // Première prise de contrôle (première installation) : la
+            // page vient du réseau, inutile de recharger. Les suivantes
+            // sont des mises à jour : recharger une fois, sauf saisie.
+            var hadController = !!navigator.serviceWorker.controller;
+            var swReloading = false;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+                if (!hadController) { hadController = true; return; }
+                if (swReloading) return;
+                if (swUserIsFillingForm()) return;
+                try {
+                    var last = Number(sessionStorage.getItem('mv_sw_reloaded_at') || 0);
+                    if (Date.now() - last < 60000) return; // anti-boucle
+                    sessionStorage.setItem('mv_sw_reloaded_at', String(Date.now()));
+                } catch (e) { /* ignore */ }
+                swReloading = true;
+                window.location.reload();
+            });
+
             navigator.serviceWorker.register('/service-worker.js', { scope: '/' })
                 .then(function (reg) {
                     if (reg && reg.update) reg.update().catch(function () {});

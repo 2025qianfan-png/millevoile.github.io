@@ -9,8 +9,14 @@
 // /icons/icon-128x128.png (fichier absent du dépôt).
 // Les 42 pages publiques sont en URL propres /slug/ ; les 9 pages
 // d'administration restent en .html à la racine.
+// Stratégie fetch (v3.30) : HTML + JS + CSS + JSON/XML/TXT en
+// réseau d'abord (revalidation), repli sur le cache hors-ligne ;
+// images/icônes en cache d'abord ; vidéos, requêtes range et
+// cross-origin non interceptées. But : une page et ses scripts
+// arrivent toujours de la même version, jamais de mélange
+// nouveau HTML + ancien JS après une montée de version.
 // ============================================================================
-const CACHE_NAME = 'civique-exam-v3.29-20261211';
+const CACHE_NAME = 'civique-exam-v3.30-20261211';
 const urlsToCache = [
   '/',
 
@@ -95,7 +101,9 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('Service Worker: 缓存文件');
-        return cache.addAll(urlsToCache);
+        // 'reload' : contourner le cache HTTP pour que le pack
+        // pré-caché soit intégralement la nouvelle version.
+        return cache.addAll(urlsToCache.map(u => new Request(u, { cache: 'reload' })));
       })
       .catch(err => {
         console.error('缓存失败:', err);
@@ -122,51 +130,87 @@ self.addEventListener('activate', event => {
 });
 
 // 拦截请求
+// HTML et ses JS/CSS doivent avancer ensemble : réseau d'abord
+// (avec revalidation) pour tout ce qui détermine l'interface,
+// repli sur le cache si hors-ligne. Images/icônes : cache d'abord.
+const NETWORK_FIRST_RE = /\.(?:html?|js|mjs|css|json|xml|txt)$/i;
+const MEDIA_RE = /\.(?:mp4|webm|mov|m4v|mp3|wav|ogg)$/i;
+
+function isNetworkFirst(url, request) {
+  if (request.mode === 'navigate') return true;
+  if (url.pathname.endsWith('/')) return true; // pages /slug/
+  return NETWORK_FIRST_RE.test(url.pathname);
+}
+
 self.addEventListener('fetch', event => {
+  const request = event.request;
+
   // 跳过非 GET 请求
-  if (event.request.method !== 'GET') {
+  if (request.method !== 'GET') {
     return;
   }
-  
-  // 跳过 Supabase API 请求
-  if (event.request.url.includes('supabase.co')) {
+
+  const url = new URL(request.url);
+
+  // 跳过 Supabase API 请求和跨域请求（浏览器默认处理）
+  if (url.hostname.includes('supabase.co') || url.origin !== self.location.origin) {
     return;
   }
-  
-  // 跳过后台管理相关请求（保持实时性）
-  if (event.request.url.includes('/admin.html') || 
-      event.request.url.includes('/student.html') || 
-      event.request.url.includes('/teacher.html') ||
-      event.request.url.includes('/cours.html')) {
-    // 对于这些页面，优先网络，失败时使用缓存
+
+  // Vidéos / médias et requêtes range : ne pas intercepter
+  // (streaming intact, pas de gros fichiers dans le cache).
+  if (request.headers.has('range') || MEDIA_RE.test(url.pathname)) {
+    return;
+  }
+
+  if (isNetworkFirst(url, request)) {
+    // Réseau d'abord, revalidation systématique ; le cache ne sert
+    // qu'hors-ligne. HTML et scripts viennent donc toujours de la
+    // même version après une montée de CACHE_NAME.
+    // Navigation : requête d'origine telle quelle (construire une
+    // Request 'navigate' avec un init lève une erreur ; un reload
+    // revalide de toute façon). Sous-ressources : 'no-cache' force
+    // la revalidation auprès du serveur à chaque chargement.
+    const networkFetch = request.mode === 'navigate'
+      ? fetch(request)
+      : fetch(request, { cache: 'no-cache' });
     event.respondWith(
-      fetch(event.request)
-        .catch(() => caches.match(event.request))
+      networkFetch
+        .then(response => {
+          if (response && response.status === 200) {
+            const responseToCache = response.clone();
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(request, responseToCache);
+            });
+          }
+          return response;
+        })
+        .catch(() =>
+          // Hors-ligne : repli cache. ignoreSearch pour les pages
+          // ouvertes avec ?token=... (le shell précaché suffit).
+          caches.match(request, { ignoreSearch: request.mode === 'navigate' })
+        )
     );
     return;
   }
-  
+
+  // Images, icônes, polices : cache d'abord, réseau en secours,
+  // mise à jour du cache au passage.
   event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        if (response) {
+    caches.match(request).then(cached => {
+      const network = fetch(request)
+        .then(response => {
+          if (response && response.status === 200) {
+            const responseToCache = response.clone();
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(request, responseToCache);
+            });
+          }
           return response;
-        }
-        return fetch(event.request)
-          .then(response => {
-            if (!response || response.status !== 200) {
-              return response;
-            }
-            if (event.request.url.startsWith(self.location.origin)) {
-              const responseToCache = response.clone();
-              caches.open(CACHE_NAME)
-                .then(cache => {
-                  cache.put(event.request, responseToCache);
-                });
-            }
-            return response;
-          });
-      })
+        })
+        .catch(() => cached);
+      return cached || network;
+    })
   );
 });
 
