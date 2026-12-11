@@ -216,12 +216,22 @@ const dict = {
   }
 };
 
-let currentLang = 'fr';
+let currentLang = (window.MVLang ? MVLang.get() : 'fr');
 
 // ============================================
-// SWITCH LANGUAGE
+// SWITCH LANGUAGE — délégué à lang.js (clé unique siteLang).
+// Le dictionnaire de la page est enregistré dans le système partagé ;
+// lang.js applique les traductions et prévient via 'mv:langchange'.
 // ============================================
+if (window.MVLang) MVLang.register(dict);
+document.addEventListener('mv:langchange', function (e) {
+  currentLang = e.detail.lang;
+  if (typeof updateVideoUI === 'function') updateVideoUI();
+});
+
 function switchLanguage(lang) {
+  if (window.MVLang) { MVLang.set(lang); return; }
+  // Secours si lang.js n'est pas chargé : ancien comportement local.
   currentLang = lang;
   const data = dict[lang];
 
@@ -536,7 +546,7 @@ if (promoVideoEl) {
 // INIT
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
-  switchLanguage('fr');
+  switchLanguage(currentLang);
   initHamburger();
 });
 

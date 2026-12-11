@@ -166,6 +166,7 @@ function escapeHtml(s) {
 // ==================== 变量 ====================
 let currentLang = (function () {
     try {
+        if (window.MVLang) return MVLang.get();
         const saved = localStorage.getItem('siteLang');
         if (saved === 'fr' || saved === 'zh') return saved;
     } catch (e) {}
@@ -1202,6 +1203,8 @@ function initFAQ() {
 function switchLanguage(lang) {
     currentLang = lang;
     try { localStorage.setItem('siteLang', lang); } catch (e) {}
+    // Prévient lang.js pour appliquer les dictionnaires partagés/enregistrés.
+    try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
     document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'fr';
     
     document.getElementById('langFr').classList.toggle('active', lang === 'fr');
