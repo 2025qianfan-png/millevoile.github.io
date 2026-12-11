@@ -106,9 +106,17 @@ body {
 }
 
 .lang-btn.active {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--white);
+  background: #ffd633;
+  border-color: #8a6d00;
+  color: #004080;
+  font-weight: 800;
+  box-shadow: 0 0 0 1px #8a6d00;
+}
+.lang-btn.active::before {
+  content: "\2713";
+  margin-right: 3px;
+  font-size: 0.7rem;
+  font-weight: 800;
 }
 
 .lang-btn i {

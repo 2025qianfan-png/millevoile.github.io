@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Politique de confidentialité · Mille Voiles</title>
+  <title data-i18n="legal.title">Politique de confidentialité · Mille Voiles</title>
   <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
   <link rel="stylesheet" href="../index_style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -128,13 +128,22 @@
     .legal-page table tr:last-child td {
       border-bottom: none;
     }
+
+    .lang-switcher { justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; flex-wrap: wrap; }
+    .lang-switcher .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 30px; border: 1.5px solid #e0e6ed; background: transparent; color: #5a6b7e; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .lang-switcher .back-btn:hover { border-color: var(--brand); color: var(--brand); }
   </style>
 </head>
 <body>
 
 <!-- LANGUAGE TOGGLE -->
-<div class="lang-toggle">
-  <button class="lang-btn active" onclick="window.location.href='../'"><i class="fas fa-arrow-left"></i> Retour au site</button>
+<div class="lang-toggle lang-switcher">
+  <button class="back-btn" onclick="window.location.href='../'" data-i18n="legal.backSite"><i class="fas fa-arrow-left"></i> Retour au site</button>
+  <div class="mv-lang-toggle" role="group" aria-label="Langue / 语言 / Language">
+    <button type="button" class="lang-btn active" id="langFr" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
+    <button type="button" class="lang-btn" id="langZh" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+    <button type="button" class="lang-btn" id="langEn" data-lang="en" onclick="switchLanguage('en')">EN</button>
+  </div>
 </div>
 
 <!-- HEADER -->
@@ -145,8 +154,8 @@
         <img src="../icons/logo.png" alt="Mille Voiles" class="header-logo-img" onerror="this.style.display='none'">
       </div>
       <div class="header-title">
-        <h1>Association Mille Voiles</h1>
-        <p class="subhead">Intégration · Formation · Innovation</p>
+        <h1 data-i18n="legal.headerTitle">Association Mille Voiles</h1>
+        <p class="subhead" data-i18n="legal.subhead">Intégration · Formation · Innovation</p>
       </div>
     </div>
   </div>
@@ -156,172 +165,172 @@
 <section class="legal-page">
   <div class="container">
 
-    <h1>Politique de confidentialité</h1>
-    <p class="subtitle">Dernière mise à jour : 1<sup>er</sup> janvier 2026</p>
+    <h1 data-i18n="legal.h1">Politique de confidentialité</h1>
+    <p class="subtitle" data-i18n="legal.updated">Dernière mise à jour : 1<sup>er</sup> janvier 2026</p>
 
     <div class="info-block">
-      <p>L'association <strong>Mille Voiles</strong> attache une grande importance à la protection de vos données personnelles. La présente politique a pour objet de vous informer, en toute transparence, sur la manière dont nous collectons, utilisons, conservons et protégeons vos données, conformément au <strong>Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679)</strong> et à la <strong>loi Informatique et Libertés</strong> du 6 janvier 1978 modifiée.</p>
+      <p data-i18n="legal.intro">L'association <strong>Mille Voiles</strong> attache une grande importance à la protection de vos données personnelles. La présente politique a pour objet de vous informer, en toute transparence, sur la manière dont nous collectons, utilisons, conservons et protégeons vos données, conformément au <strong>Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679)</strong> et à la <strong>loi Informatique et Libertés</strong> du 6 janvier 1978 modifiée.</p>
     </div>
 
-    <h2>1. Responsable du traitement</h2>
+    <h2 data-i18n="legal.s1">1. Responsable du traitement</h2>
     <ul>
-      <li><strong>Dénomination :</strong> Association Mille Voiles</li>
-      <li><strong>Forme juridique :</strong> Association déclarée (loi 1901)</li>
-      <li><strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
-      <li><strong>SIREN :</strong> 990 736 514</li>
-      <li><strong>Contact :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
+      <li data-i18n="legal.s1li1"><strong>Dénomination :</strong> Association Mille Voiles</li>
+      <li data-i18n="legal.s1li2"><strong>Forme juridique :</strong> Association déclarée (loi 1901)</li>
+      <li data-i18n="legal.s1li3"><strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
+      <li data-i18n="legal.s1li4"><strong>SIREN :</strong> 990 736 514</li>
+      <li data-i18n="legal.s1li5"><strong>Contact :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
     </ul>
 
-    <h2>2. Données collectées</h2>
-    <p>Nous collectons uniquement les données strictement nécessaires aux finalités décrites ci-dessous :</p>
+    <h2 data-i18n="legal.s2">2. Données collectées</h2>
+    <p data-i18n="legal.s2p">Nous collectons uniquement les données strictement nécessaires aux finalités décrites ci-dessous :</p>
     <table>
       <thead>
         <tr>
-          <th>Catégorie de données</th>
+          <th data-i18n="legal.dataHead">Catégorie de données</th>
           <th>Exemples</th>
           <th>Finalité</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Identité</td>
+          <td data-i18n="legal.dataRow1">Identité</td>
           <td>Nom, prénom, pseudonyme</td>
           <td>Gestion du compte utilisateur</td>
         </tr>
         <tr>
-          <td>Coordonnées</td>
+          <td data-i18n="legal.dataRow2">Coordonnées</td>
           <td>Adresse e-mail, WeChat</td>
           <td>Communication, support</td>
         </tr>
         <tr>
-          <td>Données de connexion</td>
+          <td data-i18n="legal.dataRow3">Données de connexion</td>
           <td>Identifiant, mot de passe (chiffré)</td>
           <td>Authentification</td>
         </tr>
         <tr>
-          <td>Données pédagogiques</td>
+          <td data-i18n="legal.dataRow4">Données pédagogiques</td>
           <td>Résultats de tests, progression</td>
           <td>Suivi pédagogique</td>
         </tr>
         <tr>
-          <td>Données techniques</td>
+          <td data-i18n="legal.dataRow5">Données techniques</td>
           <td>Adresse IP, type de navigateur, journaux d'accès</td>
           <td>Sécurité, statistiques anonymes</td>
         </tr>
       </tbody>
     </table>
-    <p>Nous ne collectons <strong>aucune donnée sensible</strong> (santé, origine ethnique, opinions politiques, religion) et n'effectuons <strong>aucun profilage publicitaire</strong>.</p>
+    <p data-i18n="legal.s2p2">Nous ne collectons <strong>aucune donnée sensible</strong> (santé, origine ethnique, opinions politiques, religion) et n'effectuons <strong>aucun profilage publicitaire</strong>.</p>
 
-    <h2>3. Base légale du traitement</h2>
+    <h2 data-i18n="legal.s3">3. Base légale du traitement</h2>
     <ul>
-      <li><strong>Exécution du contrat :</strong> fourniture des services de formation et d'accès aux tests en ligne.</li>
-      <li><strong>Intérêt légitime :</strong> sécurité du site, prévention de la fraude, amélioration de nos services.</li>
-      <li><strong>Consentement :</strong> pour l'envoi de communications facultatives (newsletter).</li>
-      <li><strong>Obligation légale :</strong> conservation de certaines données comptables ou administratives.</li>
+      <li data-i18n="legal.s3li1"><strong>Exécution du contrat :</strong> fourniture des services de formation et d'accès aux tests en ligne.</li>
+      <li data-i18n="legal.s3li2"><strong>Intérêt légitime :</strong> sécurité du site, prévention de la fraude, amélioration de nos services.</li>
+      <li data-i18n="legal.s3li3"><strong>Consentement :</strong> pour l'envoi de communications facultatives (newsletter).</li>
+      <li data-i18n="legal.s3li4"><strong>Obligation légale :</strong> conservation de certaines données comptables ou administratives.</li>
     </ul>
 
-    <h2>4. Durée de conservation</h2>
+    <h2 data-i18n="legal.s4">4. Durée de conservation</h2>
     <ul>
-      <li><strong>Données de compte :</strong> conservées pendant la durée d'utilisation du service, puis 12 mois après la dernière activité.</li>
-      <li><strong>Données pédagogiques :</strong> conservées pendant la durée de la formation, puis 3 ans.</li>
-      <li><strong>Données de connexion :</strong> conservées 12 mois maximum.</li>
-      <li><strong>Données comptables :</strong> conservées 10 ans conformément aux obligations légales.</li>
+      <li data-i18n="legal.s4li1"><strong>Données de compte :</strong> conservées pendant la durée d'utilisation du service, puis 12 mois après la dernière activité.</li>
+      <li data-i18n="legal.s4li2"><strong>Données pédagogiques :</strong> conservées pendant la durée de la formation, puis 3 ans.</li>
+      <li data-i18n="legal.s4li3"><strong>Données de connexion :</strong> conservées 12 mois maximum.</li>
+      <li data-i18n="legal.s4li4"><strong>Données comptables :</strong> conservées 10 ans conformément aux obligations légales.</li>
     </ul>
 
-    <h2>5. Destinataires des données</h2>
-    <p>Vos données sont traitées par les membres habilités de l'association Mille Voiles. Elles peuvent être transmises aux sous-traitants techniques suivants :</p>
+    <h2 data-i18n="legal.s5">5. Destinataires des données</h2>
+    <p data-i18n="legal.s5p">Vos données sont traitées par les membres habilités de l'association Mille Voiles. Elles peuvent être transmises aux sous-traitants techniques suivants :</p>
 
-    <h3>GitHub, Inc. (hébergement du site)</h3>
+    <h3 data-i18n="legal.s5h1">GitHub, Inc. (hébergement du site)</h3>
     <ul>
-      <li><strong>Rôle :</strong> hébergement statique du site via GitHub Pages.</li>
-      <li><strong>Adresse :</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</li>
-      <li><strong>Données concernées :</strong> journaux d'accès techniques (adresse IP, pages consultées), susceptibles d'être traités par GitHub à des fins de sécurité et de prévention des abus.</li>
-      <li><strong>Politique :</strong> <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a>.</li>
+      <li data-i18n="legal.s5li1"><strong>Rôle :</strong> hébergement statique du site via GitHub Pages.</li>
+      <li data-i18n="legal.s5li2"><strong>Adresse :</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</li>
+      <li data-i18n="legal.s5li3"><strong>Données concernées :</strong> journaux d'accès techniques (adresse IP, pages consultées), susceptibles d'être traités par GitHub à des fins de sécurité et de prévention des abus.</li>
+      <li><strong>Politique :</strong> <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener" data-i18n="legal.s5li4">GitHub General Privacy Statement</a>.</li>
     </ul>
 
-    <h3>Supabase, Inc. (base de données et authentification)</h3>
+    <h3 data-i18n="legal.s5h2">Supabase, Inc. (base de données et authentification)</h3>
     <ul>
-      <li><strong>Rôle :</strong> hébergement de la base de données (utilisateurs, résultats de tests, feedbacks) et gestion de l'authentification.</li>
-      <li><strong>Adresse :</strong> 970 Palomar Ave, Sunnyvale, CA 94086, États-Unis.</li>
-      <li><strong>Données concernées :</strong> identité (nom d'utilisateur), adresse e-mail, identifiants de connexion, données pédagogiques, données de progression.</li>
-      <li><strong>Politique :</strong> <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase Privacy Policy</a> — <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener">Data Processing Agreement</a>.</li>
+      <li data-i18n="legal.s5li5"><strong>Rôle :</strong> hébergement de la base de données (utilisateurs, résultats de tests, feedbacks) et gestion de l'authentification.</li>
+      <li data-i18n="legal.s5li6"><strong>Adresse :</strong> 970 Palomar Ave, Sunnyvale, CA 94086, États-Unis.</li>
+      <li data-i18n="legal.s5li7"><strong>Données concernées :</strong> identité (nom d'utilisateur), adresse e-mail, identifiants de connexion, données pédagogiques, données de progression.</li>
+      <li><strong>Politique :</strong> <a href="https://supabase.com/privacy" target="_blank" rel="noopener" data-i18n="legal.s5li8">Supabase Privacy Policy</a> — <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener">Data Processing Agreement</a>.</li>
     </ul>
 
-    <p><strong>Aucune donnée n'est vendue, louée ou cédée à des fins commerciales.</strong></p>
+    <p data-i18n="legal.s5p2"><strong>Aucune donnée n'est vendue, louée ou cédée à des fins commerciales.</strong></p>
 
-    <h2>6. Transfert hors Union européenne</h2>
-    <p>Nos prestataires GitHub et Supabase étant établis aux États-Unis, vos données peuvent faire l'objet d'un transfert hors de l'Union européenne. Ce transfert est encadré par :</p>
+    <h2 data-i18n="legal.s6">6. Transfert hors Union européenne</h2>
+    <p data-i18n="legal.s6p">Nos prestataires GitHub et Supabase étant établis aux États-Unis, vos données peuvent faire l'objet d'un transfert hors de l'Union européenne. Ce transfert est encadré par :</p>
     <ul>
-      <li>Les <strong>clauses contractuelles types</strong> de la Commission européenne (article 46.2.c du RGPD) ;</li>
-      <li>Le <strong>Data Processing Agreement</strong> proposé par chacun de nos sous-traitants ;</li>
-      <li>Le cas échéant, les <strong>mesures techniques supplémentaires</strong> recommandées par le Comité européen de la protection des données (chiffrement en transit via HTTPS/TLS, chiffrement au repos).</li>
+      <li data-i18n="legal.s6li1">Les <strong>clauses contractuelles types</strong> de la Commission européenne (article 46.2.c du RGPD) ;</li>
+      <li data-i18n="legal.s6li2">Le <strong>Data Processing Agreement</strong> proposé par chacun de nos sous-traitants ;</li>
+      <li data-i18n="legal.s6li3">Le cas échéant, les <strong>mesures techniques supplémentaires</strong> recommandées par le Comité européen de la protection des données (chiffrement en transit via HTTPS/TLS, chiffrement au repos).</li>
     </ul>
-    <p>Pour plus d'informations, consultez les pages officielles de <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-data-protection-agreement" target="_blank" rel="noopener">GitHub</a> et <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener">Supabase</a>.</p>
+    <p data-i18n="legal.s6p2">Pour plus d'informations, consultez les pages officielles de <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-data-protection-agreement" target="_blank" rel="noopener">GitHub</a> et <a href="https://supabase.com/legal/dpa" target="_blank" rel="noopener">Supabase</a>.</p>
 
-    <h2>7. Vos droits</h2>
-    <p>Conformément aux articles 15 à 22 du RGPD, vous disposez des droits suivants :</p>
+    <h2 data-i18n="legal.s7">7. Vos droits</h2>
+    <p data-i18n="legal.s7p">Conformément aux articles 15 à 22 du RGPD, vous disposez des droits suivants :</p>
     <ul>
-      <li><strong>Droit d'accès :</strong> obtenir une copie de vos données.</li>
-      <li><strong>Droit de rectification :</strong> corriger des données inexactes ou incomplètes.</li>
-      <li><strong>Droit à l'effacement</strong> (« droit à l'oubli »).</li>
-      <li><strong>Droit à la limitation</strong> du traitement.</li>
-      <li><strong>Droit d'opposition</strong> au traitement.</li>
-      <li><strong>Droit à la portabilité</strong> de vos données.</li>
-      <li><strong>Droit de retirer votre consentement</strong> à tout moment.</li>
+      <li data-i18n="legal.s7li1"><strong>Droit d'accès :</strong> obtenir une copie de vos données.</li>
+      <li data-i18n="legal.s7li2"><strong>Droit de rectification :</strong> corriger des données inexactes ou incomplètes.</li>
+      <li data-i18n="legal.s7li3"><strong>Droit à l'effacement</strong> (« droit à l'oubli »).</li>
+      <li data-i18n="legal.s7li4"><strong>Droit à la limitation</strong> du traitement.</li>
+      <li data-i18n="legal.s7li5"><strong>Droit d'opposition</strong> au traitement.</li>
+      <li data-i18n="legal.s7li6"><strong>Droit à la portabilité</strong> de vos données.</li>
+      <li data-i18n="legal.s7li7"><strong>Droit de retirer votre consentement</strong> à tout moment.</li>
     </ul>
-    <p>Pour exercer ces droits, contactez-nous à : <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a>. Nous répondrons dans un délai maximum de <strong>30 jours</strong>.</p>
-    <p>En cas de désaccord, vous pouvez introduire une réclamation auprès de la <strong>CNIL</strong> : <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
+    <p data-i18n="legal.s7p2">Pour exercer ces droits, contactez-nous à : <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a>. Nous répondrons dans un délai maximum de <strong>30 jours</strong>.</p>
+    <p data-i18n="legal.s7p3">En cas de désaccord, vous pouvez introduire une réclamation auprès de la <strong>CNIL</strong> : <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
 
-    <h2>8. Sécurité des données</h2>
-    <p>Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte, altération ou divulgation :</p>
+    <h2 data-i18n="legal.s8">8. Sécurité des données</h2>
+    <p data-i18n="legal.s8p">Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte, altération ou divulgation :</p>
     <ul>
-      <li>Chiffrement des mots de passe (hachage côté Supabase Auth) ;</li>
-      <li>Connexions sécurisées HTTPS/TLS ;</li>
-      <li>Accès restreint aux données par rôle (Row Level Security sur Supabase) ;</li>
-      <li>Sauvegardes régulières automatiques ;</li>
-      <li>Limitation des accès administrateurs aux personnes habilitées.</li>
+      <li data-i18n="legal.s8li1">Chiffrement des mots de passe (hachage côté Supabase Auth) ;</li>
+      <li data-i18n="legal.s8li2">Connexions sécurisées HTTPS/TLS ;</li>
+      <li data-i18n="legal.s8li3">Accès restreint aux données par rôle (Row Level Security sur Supabase) ;</li>
+      <li data-i18n="legal.s8li4">Sauvegardes régulières automatiques ;</li>
+      <li data-i18n="legal.s8li5">Limitation des accès administrateurs aux personnes habilitées.</li>
     </ul>
 
-    <h2>9. Cookies</h2>
-    <p>Le site utilise uniquement des cookies et stockages locaux <strong>strictement nécessaires</strong> à son fonctionnement :</p>
+    <h2 data-i18n="legal.s9">9. Cookies</h2>
+    <p data-i18n="legal.s9p">Le site utilise uniquement des cookies et stockages locaux <strong>strictement nécessaires</strong> à son fonctionnement :</p>
     <table>
       <thead>
         <tr>
-          <th>Cookie / Stockage</th>
+          <th data-i18n="legal.cookieHead">Cookie / Stockage</th>
           <th>Finalité</th>
           <th>Durée</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>sessionStorage « currentUser »</td>
+          <td data-i18n="legal.cookieRow1">sessionStorage « currentUser »</td>
           <td>Maintien de la session utilisateur connectée (côté navigateur uniquement)</td>
           <td>Session</td>
         </tr>
         <tr>
-          <td>Préférence linguistique</td>
+          <td data-i18n="legal.cookieRow2">Préférence linguistique</td>
           <td>Choix de la langue (FR / ZH)</td>
           <td>Session</td>
         </tr>
       </tbody>
     </table>
-    <p>Aucun cookie publicitaire ou de traçage tiers n'est utilisé sans votre consentement explicite.</p>
+    <p data-i18n="legal.s9p2">Aucun cookie publicitaire ou de traçage tiers n'est utilisé sans votre consentement explicite.</p>
 
-    <h2>10. Mineurs</h2>
-    <p>Nos services s'adressent principalement à des personnes majeures. Pour les mineurs, le consentement du représentant légal est requis. Nous ne collectons pas sciemment de données concernant des enfants de moins de 15 ans sans accord parental.</p>
+    <h2 data-i18n="legal.s10">10. Mineurs</h2>
+    <p data-i18n="legal.s10p">Nos services s'adressent principalement à des personnes majeures. Pour les mineurs, le consentement du représentant légal est requis. Nous ne collectons pas sciemment de données concernant des enfants de moins de 15 ans sans accord parental.</p>
 
-    <h2>11. Modification de la politique</h2>
-    <p>Nous nous réservons le droit de modifier la présente politique à tout moment. La version en vigueur est celle publiée sur cette page, avec mention de la date de dernière mise à jour.</p>
+    <h2 data-i18n="legal.s11">11. Modification de la politique</h2>
+    <p data-i18n="legal.s11p">Nous nous réservons le droit de modifier la présente politique à tout moment. La version en vigueur est celle publiée sur cette page, avec mention de la date de dernière mise à jour.</p>
 
-    <h2>12. Contact</h2>
-    <p>Pour toute question relative à cette politique ou à vos données personnelles :</p>
+    <h2 data-i18n="legal.s12">12. Contact</h2>
+    <p data-i18n="legal.s12p">Pour toute question relative à cette politique ou à vos données personnelles :</p>
     <ul>
-      <li><strong>E-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
-      <li><strong>WeChat :</strong> qfparis</li>
-      <li><strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
+      <li data-i18n="legal.s12li1"><strong>E-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
+      <li data-i18n="legal.s12li2"><strong>WeChat :</strong> qfparis</li>
+      <li data-i18n="legal.s12li3"><strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
     </ul>
 
-    <a href="../" class="back-link">
+    <a href="../" class="back-link" data-i18n="legal.backHome">
       <i class="fas fa-arrow-left"></i> Retour à l'accueil
     </a>
 
@@ -332,14 +341,284 @@
 <footer class="main-footer">
   <div class="container">
     <div class="footer-bottom" style="border-top: none; margin-top: 0;">
-      <span>© 2025-2026 Mille Voiles · Tous droits réservés</span>
+      <span data-i18n="legal.copy">© 2025-2026 Mille Voiles · Tous droits réservés</span>
       <span class="sep">|</span>
-      <a href="../mentions-legales/">Mentions légales</a>
+      <a href="../mentions-legales/" data-i18n="footer.legal">Mentions légales</a>
       <span class="sep">|</span>
-      <a href="../confidentialite/">Politique de confidentialité</a>
+      <a href="../confidentialite/" data-i18n="footer.privacy">Politique de confidentialité</a>
     </div>
   </div>
 </footer>
 
+<script src="../lang.js"></script>
+<script>
+/* Dictionnaire de la page : politique de confidentialité (FR / ZH / EN). */
+MVLang.register({
+  fr: {
+  "legal.title": "Politique de confidentialité · Mille Voiles",
+  "legal.subhead": "Intégration · Formation · Innovation",
+  "legal.headerTitle": "Association Mille Voiles",
+  "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Retour au site",
+  "legal.h1": "Politique de confidentialité",
+  "legal.updated": "Dernière mise à jour : 1<sup>er</sup> janvier 2026",
+  "legal.intro": "L'association <strong>Mille Voiles</strong> attache une grande importance à la protection de vos données personnelles. La présente politique a pour objet de vous informer, en toute transparence, sur la manière dont nous collectons, utilisons, conservons et protégeons vos données, conformément au <strong>Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679)</strong> et à la <strong>loi Informatique et Libertés</strong> du 6 janvier 1978 modifiée.",
+  "legal.s1": "1. Responsable du traitement",
+  "legal.s1li1": "<strong>Dénomination :</strong> Association Mille Voiles",
+  "legal.s1li2": "<strong>Forme juridique :</strong> Association déclarée (loi 1901)",
+  "legal.s1li3": "<strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.s1li4": "<strong>SIREN :</strong> 990 736 514",
+  "legal.s1li5": "<strong>Contact :</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s2": "2. Données collectées",
+  "legal.s2p": "Nous collectons uniquement les données strictement nécessaires aux finalités décrites ci-dessous :",
+  "legal.dataHead": "<th>Catégorie de données</th><th>Exemples</th><th>Finalité</th>",
+  "legal.dataRow1": "<td>Identité</td><td>Nom, prénom, pseudonyme</td><td>Gestion du compte utilisateur</td>",
+  "legal.dataRow2": "<td>Coordonnées</td><td>Adresse e-mail, WeChat</td><td>Communication, support</td>",
+  "legal.dataRow3": "<td>Données de connexion</td><td>Identifiant, mot de passe (chiffré)</td><td>Authentification</td>",
+  "legal.dataRow4": "<td>Données pédagogiques</td><td>Résultats de tests, progression</td><td>Suivi pédagogique</td>",
+  "legal.dataRow5": "<td>Données techniques</td><td>Adresse IP, type de navigateur, journaux d'accès</td><td>Sécurité, statistiques anonymes</td>",
+  "legal.s2p2": "Nous ne collectons <strong>aucune donnée sensible</strong> (santé, origine ethnique, opinions politiques, religion) et n'effectuons <strong>aucun profilage publicitaire</strong>.",
+  "legal.s3": "3. Base légale du traitement",
+  "legal.s3li1": "<strong>Exécution du contrat :</strong> fourniture des services de formation et d'accès aux tests en ligne.",
+  "legal.s3li2": "<strong>Intérêt légitime :</strong> sécurité du site, prévention de la fraude, amélioration de nos services.",
+  "legal.s3li3": "<strong>Consentement :</strong> pour l'envoi de communications facultatives (newsletter).",
+  "legal.s3li4": "<strong>Obligation légale :</strong> conservation de certaines données comptables ou administratives.",
+  "legal.s4": "4. Durée de conservation",
+  "legal.s4li1": "<strong>Données de compte :</strong> conservées pendant la durée d'utilisation du service, puis 12 mois après la dernière activité.",
+  "legal.s4li2": "<strong>Données pédagogiques :</strong> conservées pendant la durée de la formation, puis 3 ans.",
+  "legal.s4li3": "<strong>Données de connexion :</strong> conservées 12 mois maximum.",
+  "legal.s4li4": "<strong>Données comptables :</strong> conservées 10 ans conformément aux obligations légales.",
+  "legal.s5": "5. Destinataires des données",
+  "legal.s5p": "Vos données sont traitées par les membres habilités de l'association Mille Voiles. Elles peuvent être transmises aux sous-traitants techniques suivants :",
+  "legal.s5h1": "GitHub, Inc. (hébergement du site)",
+  "legal.s5li1": "<strong>Rôle :</strong> hébergement statique du site via GitHub Pages.",
+  "legal.s5li2": "<strong>Adresse :</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+  "legal.s5li3": "<strong>Données concernées :</strong> journaux d'accès techniques (adresse IP, pages consultées), susceptibles d'être traités par GitHub à des fins de sécurité et de prévention des abus.",
+  "legal.s5li4": "<strong>Politique :</strong> <a href=\"https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">GitHub General Privacy Statement</a>.",
+  "legal.s5h2": "Supabase, Inc. (base de données et authentification)",
+  "legal.s5li5": "<strong>Rôle :</strong> hébergement de la base de données (utilisateurs, résultats de tests, feedbacks) et gestion de l'authentification.",
+  "legal.s5li6": "<strong>Adresse :</strong> 970 Palomar Ave, Sunnyvale, CA 94086, États-Unis.",
+  "legal.s5li7": "<strong>Données concernées :</strong> identité (nom d'utilisateur), adresse e-mail, identifiants de connexion, données pédagogiques, données de progression.",
+  "legal.s5li8": "<strong>Politique :</strong> <a href=\"https://supabase.com/privacy\" target=\"_blank\" rel=\"noopener\">Supabase Privacy Policy</a> — <a href=\"https://supabase.com/legal/dpa\" target=\"_blank\" rel=\"noopener\">Data Processing Agreement</a>.",
+  "legal.s5p2": "<strong>Aucune donnée n'est vendue, louée ou cédée à des fins commerciales.</strong>",
+  "legal.s6": "6. Transfert hors Union européenne",
+  "legal.s6p": "Nos prestataires GitHub et Supabase étant établis aux États-Unis, vos données peuvent faire l'objet d'un transfert hors de l'Union européenne. Ce transfert est encadré par :",
+  "legal.s6li1": "Les <strong>clauses contractuelles types</strong> de la Commission européenne (article 46.2.c du RGPD) ;",
+  "legal.s6li2": "Le <strong>Data Processing Agreement</strong> proposé par chacun de nos sous-traitants ;",
+  "legal.s6li3": "Le cas échéant, les <strong>mesures techniques supplémentaires</strong> recommandées par le Comité européen de la protection des données (chiffrement en transit via HTTPS/TLS, chiffrement au repos).",
+  "legal.s6p2": "Pour plus d'informations, consultez les pages officielles de <a href=\"https://docs.github.com/fr/site-policy/privacy-policies/github-data-protection-agreement\" target=\"_blank\" rel=\"noopener\">GitHub</a> et <a href=\"https://supabase.com/legal/dpa\" target=\"_blank\" rel=\"noopener\">Supabase</a>.",
+  "legal.s7": "7. Vos droits",
+  "legal.s7p": "Conformément aux articles 15 à 22 du RGPD, vous disposez des droits suivants :",
+  "legal.s7li1": "<strong>Droit d'accès :</strong> obtenir une copie de vos données.",
+  "legal.s7li2": "<strong>Droit de rectification :</strong> corriger des données inexactes ou incomplètes.",
+  "legal.s7li3": "<strong>Droit à l'effacement</strong> (« droit à l'oubli »).",
+  "legal.s7li4": "<strong>Droit à la limitation</strong> du traitement.",
+  "legal.s7li5": "<strong>Droit d'opposition</strong> au traitement.",
+  "legal.s7li6": "<strong>Droit à la portabilité</strong> de vos données.",
+  "legal.s7li7": "<strong>Droit de retirer votre consentement</strong> à tout moment.",
+  "legal.s7p2": "Pour exercer ces droits, contactez-nous à : <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>. Nous répondrons dans un délai maximum de <strong>30 jours</strong>.",
+  "legal.s7p3": "En cas de désaccord, vous pouvez introduire une réclamation auprès de la <strong>CNIL</strong> : <a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">www.cnil.fr</a> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.",
+  "legal.s8": "8. Sécurité des données",
+  "legal.s8p": "Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, perte, altération ou divulgation :",
+  "legal.s8li1": "Chiffrement des mots de passe (hachage côté Supabase Auth) ;",
+  "legal.s8li2": "Connexions sécurisées HTTPS/TLS ;",
+  "legal.s8li3": "Accès restreint aux données par rôle (Row Level Security sur Supabase) ;",
+  "legal.s8li4": "Sauvegardes régulières automatiques ;",
+  "legal.s8li5": "Limitation des accès administrateurs aux personnes habilitées.",
+  "legal.s9": "9. Cookies",
+  "legal.s9p": "Le site utilise uniquement des cookies et stockages locaux <strong>strictement nécessaires</strong> à son fonctionnement :",
+  "legal.cookieHead": "<th>Cookie / Stockage</th><th>Finalité</th><th>Durée</th>",
+  "legal.cookieRow1": "<td>sessionStorage « currentUser »</td><td>Maintien de la session utilisateur connectée (côté navigateur uniquement)</td><td>Session</td>",
+  "legal.cookieRow2": "<td>Préférence linguistique</td><td>Choix de la langue (FR / ZH / EN)</td><td>Session</td>",
+  "legal.s9p2": "Aucun cookie publicitaire ou de traçage tiers n'est utilisé sans votre consentement explicite.",
+  "legal.s10": "10. Mineurs",
+  "legal.s10p": "Nos services s'adressent principalement à des personnes majeures. Pour les mineurs, le consentement du représentant légal est requis. Nous ne collectons pas sciemment de données concernant des enfants de moins de 15 ans sans accord parental.",
+  "legal.s11": "11. Modification de la politique",
+  "legal.s11p": "Nous nous réservons le droit de modifier la présente politique à tout moment. La version en vigueur est celle publiée sur cette page, avec mention de la date de dernière mise à jour.",
+  "legal.s12": "12. Contact",
+  "legal.s12p": "Pour toute question relative à cette politique ou à vos données personnelles :",
+  "legal.s12li1": "<strong>E-mail :</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s12li2": "<strong>WeChat :</strong> qfparis",
+  "legal.s12li3": "<strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Retour à l'accueil",
+  "legal.copy": "© 2025-2026 Mille Voiles · Tous droits réservés"
+},
+  zh: {
+  "legal.title": "隐私政策 · 千帆协会",
+  "legal.subhead": "融入 · 培训 · 创新",
+  "legal.headerTitle": "千帆协会",
+  "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> 返回网站",
+  "legal.h1": "隐私政策",
+  "legal.updated": "最后更新：2026 年 1 月 1 日",
+  "legal.intro": "千帆协会高度重视保护您的个人数据。本政策旨在以完全透明的方式，向您说明我们如何收集、使用、保存和保护您的数据，依据<strong>《通用数据保护条例》（GDPR——欧盟条例 2016/679）</strong>和 1978 年 1 月 6 日修订的<strong>《信息与自由法》</strong>。",
+  "legal.s1": "1. 数据处理负责人",
+  "legal.s1li1": "<strong>名称：</strong>千帆协会",
+  "legal.s1li2": "<strong>法律形式：</strong>注册协会（1901 年协会法）",
+  "legal.s1li3": "<strong>注册地址：</strong>36 allée des Plantes, 94800 Villejuif, France",
+  "legal.s1li4": "<strong>SIREN 编号：</strong>990 736 514",
+  "legal.s1li5": "<strong>联系方式：</strong><a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s2": "2. 收集的数据",
+  "legal.s2p": "我们仅收集实现下述目的所严格必需的数据：",
+  "legal.dataHead": "<th>数据类型</th><th>示例</th><th>用途</th>",
+  "legal.dataRow1": "<td>身份</td><td>姓名、名字、昵称</td><td>用户账户管理</td>",
+  "legal.dataRow2": "<td>联系方式</td><td>电子邮箱、微信</td><td>沟通与支持</td>",
+  "legal.dataRow3": "<td>登录数据</td><td>用户名、密码（加密）</td><td>身份验证</td>",
+  "legal.dataRow4": "<td>学习数据</td><td>测试成绩、学习进度</td><td>学习跟踪</td>",
+  "legal.dataRow5": "<td>技术数据</td><td>IP 地址、浏览器类型、访问日志</td><td>安全、匿名统计</td>",
+  "legal.s2p2": "我们不收集<strong>任何敏感数据</strong>（健康、种族、政治观点、宗教），也不进行<strong>任何广告画像</strong>。",
+  "legal.s3": "3. 处理的法律依据",
+  "legal.s3li1": "<strong>履行合同：</strong>提供培训服务和在线测试。",
+  "legal.s3li2": "<strong>合法利益：</strong>网站安全、防范欺诈、改进我们的服务。",
+  "legal.s3li3": "<strong>同意：</strong>用于发送非必要的通讯（电子简报）。",
+  "legal.s3li4": "<strong>法定义务：</strong>保存某些会计或行政数据。",
+  "legal.s4": "4. 保存期限",
+  "legal.s4li1": "<strong>账户数据：</strong>在服务使用期间保存，最后一次活动后保留 12 个月。",
+  "legal.s4li2": "<strong>学习数据：</strong>在培训期间保存，之后保留 3 年。",
+  "legal.s4li3": "<strong>登录数据：</strong>最多保存 12 个月。",
+  "legal.s4li4": "<strong>会计数据：</strong>按法定义务保存 10 年。",
+  "legal.s5": "5. 数据接收方",
+  "legal.s5p": "您的数据由千帆协会授权成员处理，并可能传输给以下技术分包商：",
+  "legal.s5h1": "GitHub, Inc.（网站托管）",
+  "legal.s5li1": "<strong>作用：</strong>通过 GitHub Pages 提供网站静态托管。",
+  "legal.s5li2": "<strong>地址：</strong>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+  "legal.s5li3": "<strong>涉及数据：</strong>技术访问日志（IP 地址、访问页面），GitHub 可能出于安全和防范滥用的目的进行处理。",
+  "legal.s5li4": "<strong>隐私政策：</strong><a href=\"https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">GitHub General Privacy Statement</a>。",
+  "legal.s5h2": "Supabase, Inc.（数据库与身份验证）",
+  "legal.s5li5": "<strong>作用：</strong>数据库托管（用户、测试成绩、反馈）和身份验证管理。",
+  "legal.s5li6": "<strong>地址：</strong>970 Palomar Ave, Sunnyvale, CA 94086, États-Unis.",
+  "legal.s5li7": "<strong>涉及数据：</strong>身份（用户名）、电子邮箱、登录凭据、学习数据、学习进度数据。",
+  "legal.s5li8": "<strong>隐私政策：</strong><a href=\"https://supabase.com/privacy\" target=\"_blank\" rel=\"noopener\">Supabase Privacy Policy</a> — <a href=\"https://supabase.com/legal/dpa\" target=\"_blank\" rel=\"noopener\">Data Processing Agreement</a>。",
+  "legal.s5p2": "<strong>我们不会出于商业目的出售、出租或转让任何数据。</strong>",
+  "legal.s6": "6. 向欧盟境外传输",
+  "legal.s6p": "由于我们的服务商 GitHub 和 Supabase 位于美国，您的数据可能会被传输到欧盟境外。此类传输受以下保障约束：",
+  "legal.s6li1": "欧盟委员会的<strong>标准合同条款</strong>（《通用数据保护条例》第 46.2.c 条）；",
+  "legal.s6li2": "各分包商提供的 <strong>Data Processing Agreement（数据处理协议）</strong>；",
+  "legal.s6li3": "以及欧洲数据保护委员会建议的<strong>补充技术措施</strong>（传输中通过 HTTPS/TLS 加密、静态加密）。",
+  "legal.s6p2": "更多信息请参阅 <a href=\"https://docs.github.com/fr/site-policy/privacy-policies/github-data-protection-agreement\" target=\"_blank\" rel=\"noopener\">GitHub</a> 和 <a href=\"https://supabase.com/legal/dpa\" target=\"_blank\" rel=\"noopener\">Supabase</a> 的官方页面。",
+  "legal.s7": "7. 您的权利",
+  "legal.s7p": "根据《通用数据保护条例》第 15 至 22 条，您享有以下权利：",
+  "legal.s7li1": "<strong>访问权：</strong>获取您的个人数据副本。",
+  "legal.s7li2": "<strong>更正权：</strong>更正不准确或不完整的数据。",
+  "legal.s7li3": "<strong>删除权</strong>（“被遗忘权”）。",
+  "legal.s7li4": "<strong>限制处理权</strong>。",
+  "legal.s7li5": "<strong>反对权</strong>。",
+  "legal.s7li6": "<strong>数据可携带权</strong>。",
+  "legal.s7li7": "<strong>随时撤回同意的权利</strong>。",
+  "legal.s7p2": "如需行使上述权利，请联系我们：<a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>。我们将在<strong>30 天</strong>内回复。",
+  "legal.s7p3": "如有异议，您可以向<strong>法国国家信息与自由委员会（CNIL）</strong>投诉：<a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">www.cnil.fr</a> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07。",
+  "legal.s8": "8. 数据安全",
+  "legal.s8p": "我们采取适当的技术和组织措施，保护您的数据免遭未经授权的访问、丢失、篡改或泄露：",
+  "legal.s8li1": "密码加密（Supabase Auth 端哈希）；",
+  "legal.s8li2": "HTTPS/TLS 安全连接；",
+  "legal.s8li3": "按角色限制数据访问（Supabase 行级安全）；",
+  "legal.s8li4": "定期自动备份；",
+  "legal.s8li5": "仅授权人员可访问管理权限。",
+  "legal.s9": "9. Cookie",
+  "legal.s9p": "本网站仅使用<strong>严格必需</strong>的 Cookie 和本地存储：",
+  "legal.cookieHead": "<th>Cookie / 存储</th><th>用途</th><th>期限</th>",
+  "legal.cookieRow1": "<td>sessionStorage“currentUser”</td><td>保持用户登录会话（仅在浏览器端）</td><td>会话期间</td>",
+  "legal.cookieRow2": "<td>语言偏好</td><td>语言选择（法语 / 中文 / 英语）</td><td>会话期间</td>",
+  "legal.s9p2": "未经您明确同意，我们不会使用任何广告 Cookie 或第三方追踪。",
+  "legal.s10": "10. 未成年人",
+  "legal.s10p": "我们的服务主要面向成年人。未成年人使用需经法定监护人同意。我们不会在未经家长同意的情况下有意收集 15 岁以下儿童的数据。",
+  "legal.s11": "11. 政策的修改",
+  "legal.s11p": "我们保留随时修改本政策的权利，以本页面公布的版本为准，并注明最后更新日期。",
+  "legal.s12": "12. 联系我们",
+  "legal.s12p": "如对本政策或您的个人数据有任何疑问：",
+  "legal.s12li1": "<strong>电子邮箱：</strong><a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s12li2": "<strong>微信：</strong>qfparis",
+  "legal.s12li3": "<strong>地址：</strong>36 allée des Plantes, 94800 Villejuif, France",
+  "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> 返回首页",
+  "legal.copy": "© 2025-2026 千帆协会 · 版权所有"
+},
+  en: {
+  "legal.title": "Privacy Policy · Mille Voiles",
+  "legal.subhead": "Integration · Training · Innovation",
+  "legal.headerTitle": "Mille Voiles Association",
+  "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Back to site",
+  "legal.h1": "Privacy Policy",
+  "legal.updated": "Last updated: 1 January 2026",
+  "legal.intro": "The Mille Voiles association attaches great importance to protecting your personal data. This policy aims to inform you, in full transparency, about how we collect, use, store and protect your data, in accordance with the <strong>General Data Protection Regulation (GDPR — EU Regulation 2016/679)</strong> and the French <strong>Data Protection Act (Loi Informatique et Libertés)</strong> of 6 January 1978, as amended.",
+  "legal.s1": "1. Data controller",
+  "legal.s1li1": "<strong>Name:</strong> Mille Voiles Association",
+  "legal.s1li2": "<strong>Legal form:</strong> Registered association (French law of 1901)",
+  "legal.s1li3": "<strong>Registered office:</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.s1li4": "<strong>SIREN:</strong> 990 736 514",
+  "legal.s1li5": "<strong>Contact:</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s2": "2. Data collected",
+  "legal.s2p": "We only collect data strictly necessary for the purposes described below:",
+  "legal.dataHead": "<th>Data category</th><th>Examples</th><th>Purpose</th>",
+  "legal.dataRow1": "<td>Identity</td><td>Last name, first name, username</td><td>User account management</td>",
+  "legal.dataRow2": "<td>Contact details</td><td>Email address, WeChat</td><td>Communication, support</td>",
+  "legal.dataRow3": "<td>Login data</td><td>Username, password (encrypted)</td><td>Authentication</td>",
+  "legal.dataRow4": "<td>Learning data</td><td>Test results, progress</td><td>Learning follow-up</td>",
+  "legal.dataRow5": "<td>Technical data</td><td>IP address, browser type, access logs</td><td>Security, anonymous statistics</td>",
+  "legal.s2p2": "We do not collect <strong>any sensitive data</strong> (health, ethnic origin, political opinions, religion) and we do not carry out <strong>any advertising profiling</strong>.",
+  "legal.s3": "3. Legal basis for processing",
+  "legal.s3li1": "<strong>Performance of a contract:</strong> providing training services and access to online tests.",
+  "legal.s3li2": "<strong>Legitimate interest:</strong> site security, fraud prevention, improving our services.",
+  "legal.s3li3": "<strong>Consent:</strong> for sending optional communications (newsletter).",
+  "legal.s3li4": "<strong>Legal obligation:</strong> retaining certain accounting or administrative data.",
+  "legal.s4": "4. Data retention period",
+  "legal.s4li1": "<strong>Account data:</strong> kept while the service is used, then for 12 months after the last activity.",
+  "legal.s4li2": "<strong>Learning data:</strong> kept for the duration of the training, then for 3 years.",
+  "legal.s4li3": "<strong>Login data:</strong> kept for a maximum of 12 months.",
+  "legal.s4li4": "<strong>Accounting data:</strong> kept for 10 years in accordance with legal obligations.",
+  "legal.s5": "5. Data recipients",
+  "legal.s5p": "Your data is processed by authorised members of the Mille Voiles association. It may be shared with the following technical processors:",
+  "legal.s5h1": "GitHub, Inc. (website hosting)",
+  "legal.s5li1": "<strong>Role:</strong> static website hosting via GitHub Pages.",
+  "legal.s5li2": "<strong>Address:</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
+  "legal.s5li3": "<strong>Data concerned:</strong> technical access logs (IP address, pages visited), which GitHub may process for security and abuse-prevention purposes.",
+  "legal.s5li4": "<strong>Policy:</strong> <a href=\"https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">GitHub General Privacy Statement</a>.",
+  "legal.s5h2": "Supabase, Inc. (database and authentication)",
+  "legal.s5li5": "<strong>Role:</strong> database hosting (users, test results, feedback) and authentication management.",
+  "legal.s5li6": "<strong>Address:</strong> 970 Palomar Ave, Sunnyvale, CA 94086, United States.",
+  "legal.s5li7": "<strong>Data concerned:</strong> identity (username), email address, login credentials, learning data, progress data.",
+  "legal.s5li8": "<strong>Policy:</strong> <a href=\"https://supabase.com/privacy\" target=\"_blank\" rel=\"noopener\">Supabase Privacy Policy</a> — <a href=\"https://supabase.com/legal/dpa\" target=\"_blank\" rel=\"noopener\">Data Processing Agreement</a>.",
+  "legal.s5p2": "<strong>No data is sold, rented or shared for commercial purposes.</strong>",
+  "legal.s6": "6. Transfers outside the European Union",
+  "legal.s6p": "As our providers GitHub and Supabase are based in the United States, your data may be transferred outside the European Union. Such transfers are governed by:",
+  "legal.s6li1": "The European Commission's <strong>standard contractual clauses</strong> (Article 46.2.c of the GDPR);",
+  "legal.s6li2": "The <strong>Data Processing Agreement</strong> provided by each of our processors;",
+  "legal.s6li3": "Where applicable, the <strong>additional technical measures</strong> recommended by the European Data Protection Board (encryption in transit via HTTPS/TLS, encryption at rest).",
+  "legal.s6p2": "For more information, see the official pages of <a href=\"https://docs.github.com/fr/site-policy/privacy-policies/github-data-protection-agreement\" target=\"_blank\" rel=\"noopener\">GitHub</a> and <a href=\"https://supabase.com/legal/dpa\" target=\"_blank\" rel=\"noopener\">Supabase</a>.",
+  "legal.s7": "7. Your rights",
+  "legal.s7p": "Under Articles 15 to 22 of the GDPR, you have the following rights:",
+  "legal.s7li1": "<strong>Right of access:</strong> obtain a copy of your data.",
+  "legal.s7li2": "<strong>Right to rectification:</strong> correct inaccurate or incomplete data.",
+  "legal.s7li3": "<strong>Right to erasure</strong> (“right to be forgotten”).",
+  "legal.s7li4": "<strong>Right to restriction</strong> of processing.",
+  "legal.s7li5": "<strong>Right to object</strong> to processing.",
+  "legal.s7li6": "<strong>Right to data portability</strong>.",
+  "legal.s7li7": "<strong>Right to withdraw your consent</strong> at any time.",
+  "legal.s7p2": "To exercise these rights, contact us at: <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>. We will reply within a maximum of <strong>30 days</strong>.",
+  "legal.s7p3": "If you disagree, you may lodge a complaint with the <strong>CNIL</strong>: <a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">www.cnil.fr</a> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.",
+  "legal.s8": "8. Data security",
+  "legal.s8p": "We implement appropriate technical and organisational measures to protect your data against unauthorised access, loss, alteration or disclosure:",
+  "legal.s8li1": "Password encryption (hashing on the Supabase Auth side);",
+  "legal.s8li2": "Secure HTTPS/TLS connections;",
+  "legal.s8li3": "Role-based restricted access to data (Row Level Security on Supabase);",
+  "legal.s8li4": "Regular automatic backups;",
+  "legal.s8li5": "Administrator access limited to authorised persons.",
+  "legal.s9": "9. Cookies",
+  "legal.s9p": "This site only uses cookies and local storage that are <strong>strictly necessary</strong> for it to function:",
+  "legal.cookieHead": "<th>Cookie / Storage</th><th>Purpose</th><th>Duration</th>",
+  "legal.cookieRow1": "<td>sessionStorage “currentUser”</td><td>Keeps the user session logged in (browser-side only)</td><td>Session</td>",
+  "legal.cookieRow2": "<td>Language preference</td><td>Language choice (FR / ZH / EN)</td><td>Session</td>",
+  "legal.s9p2": "No advertising or third-party tracking cookies are used without your explicit consent.",
+  "legal.s10": "10. Minors",
+  "legal.s10p": "Our services are mainly aimed at adults. For minors, the consent of a legal representative is required. We do not knowingly collect data about children under 15 without parental consent.",
+  "legal.s11": "11. Changes to this policy",
+  "legal.s11p": "We reserve the right to amend this policy at any time. The version in force is the one published on this page, with its last updated date.",
+  "legal.s12": "12. Contact",
+  "legal.s12p": "For any question about this policy or your personal data:",
+  "legal.s12li1": "<strong>Email:</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s12li2": "<strong>WeChat:</strong> qfparis",
+  "legal.s12li3": "<strong>Address:</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Back to home",
+  "legal.copy": "© 2025-2026 Mille Voiles · All rights reserved"
+}
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Mentions légales · Mille Voiles</title>
+  <title data-i18n="legal.title">Mentions légales · Mille Voiles</title>
   <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
   <link rel="stylesheet" href="../index_style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -94,13 +94,22 @@
     .legal-page .info-block p:last-child {
       margin-bottom: 0;
     }
+
+    .lang-switcher { justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; flex-wrap: wrap; }
+    .lang-switcher .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 30px; border: 1.5px solid #e0e6ed; background: transparent; color: #5a6b7e; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .lang-switcher .back-btn:hover { border-color: var(--brand); color: var(--brand); }
   </style>
 </head>
 <body>
 
-<!-- LANGUAGE TOGGLE (simplified: only FR on legal pages) -->
-<div class="lang-toggle">
-  <button class="lang-btn active" onclick="window.location.href='../'"><i class="fas fa-arrow-left"></i> Retour au site</button>
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle lang-switcher">
+  <button class="back-btn" onclick="window.location.href='../'" data-i18n="legal.backSite"><i class="fas fa-arrow-left"></i> Retour au site</button>
+  <div class="mv-lang-toggle" role="group" aria-label="Langue / 语言 / Language">
+    <button type="button" class="lang-btn active" id="langFr" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
+    <button type="button" class="lang-btn" id="langZh" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+    <button type="button" class="lang-btn" id="langEn" data-lang="en" onclick="switchLanguage('en')">EN</button>
+  </div>
 </div>
 
 <!-- HEADER -->
@@ -111,8 +120,8 @@
         <img src="../icons/logo.png" alt="Mille Voiles" class="header-logo-img" onerror="this.style.display='none'">
       </div>
       <div class="header-title">
-        <h1>Association Mille Voiles</h1>
-        <p class="subhead">Intégration · Formation · Innovation</p>
+        <h1 data-i18n="legal.headerTitle">Association Mille Voiles</h1>
+        <p class="subhead" data-i18n="legal.subhead">Intégration · Formation · Innovation</p>
       </div>
     </div>
   </div>
@@ -122,66 +131,66 @@
 <section class="legal-page">
   <div class="container">
 
-    <h1>Mentions légales</h1>
-    <p class="subtitle">Dernière mise à jour : 1<sup>er</sup> janvier 2026</p>
+    <h1 data-i18n="legal.h1">Mentions légales</h1>
+    <p class="subtitle" data-i18n="legal.updated">Dernière mise à jour : 1<sup>er</sup> janvier 2026</p>
 
     <div class="info-block">
-      <p>Conformément aux dispositions des articles 6-III et 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les informations suivantes sont portées à la connaissance des utilisateurs du site <strong>www.assmv.fr</strong>.</p>
+      <p data-i18n="legal.intro">Conformément aux dispositions des articles 6-III et 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les informations suivantes sont portées à la connaissance des utilisateurs du site <strong>www.assmv.fr</strong>.</p>
     </div>
 
-    <h2>1. Éditeur du site</h2>
-    <p>Le présent site est édité par :</p>
+    <h2 data-i18n="legal.s1">1. Éditeur du site</h2>
+    <p data-i18n="legal.s1p">Le présent site est édité par :</p>
     <ul>
-      <li><strong>Dénomination :</strong> MILLE VOILES</li>
-      <li><strong>Forme juridique :</strong> Association déclarée (loi du 1<sup>er</sup> juillet 1901)</li>
-      <li><strong>SIREN :</strong> 990 736 514</li>
-      <li><strong>SIRET (siège social) :</strong> 990 736 514 00011</li>
-      <li><strong>Code NAF/APE :</strong> 85.59A — Formation continue d'adultes</li>
-      <li><strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
-      <li><strong>Date de création :</strong> 1<sup>er</sup> septembre 2025</li>
-      <li><strong>Adresse e-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
-      <li><strong>Responsable de la publication :</strong> Le bureau de l'association Mille Voiles</li>
+      <li data-i18n="legal.s1li1"><strong>Dénomination :</strong> MILLE VOILES</li>
+      <li data-i18n="legal.s1li2"><strong>Forme juridique :</strong> Association déclarée (loi du 1<sup>er</sup> juillet 1901)</li>
+      <li data-i18n="legal.s1li3"><strong>SIREN :</strong> 990 736 514</li>
+      <li data-i18n="legal.s1li4"><strong>SIRET (siège social) :</strong> 990 736 514 00011</li>
+      <li data-i18n="legal.s1li5"><strong>Code NAF/APE :</strong> 85.59A — Formation continue d'adultes</li>
+      <li data-i18n="legal.s1li6"><strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
+      <li data-i18n="legal.s1li7"><strong>Date de création :</strong> 1<sup>er</sup> septembre 2025</li>
+      <li data-i18n="legal.s1li8"><strong>Adresse e-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
+      <li data-i18n="legal.s1li9"><strong>Responsable de la publication :</strong> Le bureau de l'association Mille Voiles</li>
     </ul>
 
-    <h2>2. Hébergeur</h2>
-<p>Le site est hébergé par :</p>
+    <h2 data-i18n="legal.s2">2. Hébergeur</h2>
+<p data-i18n="legal.s2p">Le site est hébergé par :</p>
 <ul>
-  <li><strong>Nom :</strong> GitHub, Inc. (GitHub Pages)</li>
-  <li><strong>Adresse :</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</li>
-  <li><strong>Site web :</strong> <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a></li>
-  <li><strong>Support :</strong> <a href="https://support.github.com" target="_blank" rel="noopener">https://support.github.com</a></li>
+  <li data-i18n="legal.s2li1"><strong>Nom :</strong> GitHub, Inc. (GitHub Pages)</li>
+  <li data-i18n="legal.s2li2"><strong>Adresse :</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</li>
+  <li data-i18n="legal.s2li3"><strong>Site web :</strong> <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a></li>
+  <li data-i18n="legal.s2li4"><strong>Support :</strong> <a href="https://support.github.com" target="_blank" rel="noopener">https://support.github.com</a></li>
 </ul>
-<p>GitHub Pages est un service d'hébergement statique fourni par GitHub, Inc. Les serveurs utilisés pour la diffusion du site peuvent être situés aux États-Unis. Le transfert de données vers ce prestataire est encadré par les clauses contractuelles types de la Commission européenne et le <em>Data Processing Agreement</em> de GitHub.</p>
+<p data-i18n="legal.s2p2">GitHub Pages est un service d'hébergement statique fourni par GitHub, Inc. Les serveurs utilisés pour la diffusion du site peuvent être situés aux États-Unis. Le transfert de données vers ce prestataire est encadré par les clauses contractuelles types de la Commission européenne et le <em>Data Processing Agreement</em> de GitHub.</p>
 
-    <h2>3. Propriété intellectuelle</h2>
-    <p>L'ensemble des contenus présents sur ce site (textes, images, logos, illustrations, vidéos, bases de données, structure, code source) est la propriété exclusive de l'association Mille Voiles, sauf mention contraire.</p>
-    <p>Toute reproduction, représentation, modification, adaptation, traduction, totale ou partielle, par quelque procédé que ce soit, est interdite sans l'autorisation écrite préalable de l'association Mille Voiles, sous peine de poursuites conformément aux articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
+    <h2 data-i18n="legal.s3">3. Propriété intellectuelle</h2>
+    <p data-i18n="legal.s3p">L'ensemble des contenus présents sur ce site (textes, images, logos, illustrations, vidéos, bases de données, structure, code source) est la propriété exclusive de l'association Mille Voiles, sauf mention contraire.</p>
+    <p data-i18n="legal.s3p2">Toute reproduction, représentation, modification, adaptation, traduction, totale ou partielle, par quelque procédé que ce soit, est interdite sans l'autorisation écrite préalable de l'association Mille Voiles, sous peine de poursuites conformément aux articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
 
-    <h2>4. Données personnelles</h2>
-    <p>Le traitement des données personnelles collectées via ce site est décrit dans notre <a href="../confidentialite/">Politique de confidentialité</a>, conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi Informatique et Libertés.</p>
+    <h2 data-i18n="legal.s4">4. Données personnelles</h2>
+    <p data-i18n="legal.s4p">Le traitement des données personnelles collectées via ce site est décrit dans notre <a href="../confidentialite/">Politique de confidentialité</a>, conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi Informatique et Libertés.</p>
 
-    <h2>5. Cookies</h2>
-    <p>Le site peut utiliser des cookies strictement nécessaires à son fonctionnement (session, préférences linguistiques). Aucun cookie publicitaire ou de traçage tiers n'est utilisé sans consentement préalable de l'utilisateur.</p>
+    <h2 data-i18n="legal.s5">5. Cookies</h2>
+    <p data-i18n="legal.s5p">Le site peut utiliser des cookies strictement nécessaires à son fonctionnement (session, préférences linguistiques). Aucun cookie publicitaire ou de traçage tiers n'est utilisé sans consentement préalable de l'utilisateur.</p>
 
-    <h2>6. Responsabilité</h2>
-    <p>L'association Mille Voiles s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce site. Toutefois, elle ne peut garantir l'exactitude, la précision ou l'exhaustivité des informations mises à disposition.</p>
-    <p>L'association Mille Voiles décline toute responsabilité quant aux éventuels dommages directs ou indirects résultant de l'accès ou de l'utilisation de ce site, y compris l'inaccessibilité temporaire, les pertes de données ou les dommages causés par des virus informatiques.</p>
+    <h2 data-i18n="legal.s6">6. Responsabilité</h2>
+    <p data-i18n="legal.s6p">L'association Mille Voiles s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce site. Toutefois, elle ne peut garantir l'exactitude, la précision ou l'exhaustivité des informations mises à disposition.</p>
+    <p data-i18n="legal.s6p2">L'association Mille Voiles décline toute responsabilité quant aux éventuels dommages directs ou indirects résultant de l'accès ou de l'utilisation de ce site, y compris l'inaccessibilité temporaire, les pertes de données ou les dommages causés par des virus informatiques.</p>
 
-    <h2>7. Liens hypertextes</h2>
-    <p>Le site peut contenir des liens vers des sites tiers. L'association Mille Voiles n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu, leurs pratiques ou leurs politiques de confidentialité.</p>
+    <h2 data-i18n="legal.s7">7. Liens hypertextes</h2>
+    <p data-i18n="legal.s7p">Le site peut contenir des liens vers des sites tiers. L'association Mille Voiles n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu, leurs pratiques ou leurs politiques de confidentialité.</p>
 
-    <h2>8. Droit applicable</h2>
-    <p>Le présent site et ses mentions légales sont soumis au droit français. En cas de litige, les tribunaux français seront seuls compétents.</p>
+    <h2 data-i18n="legal.s8">8. Droit applicable</h2>
+    <p data-i18n="legal.s8p">Le présent site et ses mentions légales sont soumis au droit français. En cas de litige, les tribunaux français seront seuls compétents.</p>
 
-    <h2>9. Contact</h2>
-    <p>Pour toute question relative aux présentes mentions légales, vous pouvez nous contacter :</p>
+    <h2 data-i18n="legal.s9">9. Contact</h2>
+    <p data-i18n="legal.s9p">Pour toute question relative aux présentes mentions légales, vous pouvez nous contacter :</p>
     <ul>
-      <li><strong>E-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
-      <li><strong>WeChat :</strong> qfparis</li>
-      <li><strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
+      <li data-i18n="legal.s9li1"><strong>E-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
+      <li data-i18n="legal.s9li2"><strong>WeChat :</strong> qfparis</li>
+      <li data-i18n="legal.s9li3"><strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
     </ul>
 
-    <a href="../" class="back-link">
+    <a href="../" class="back-link" data-i18n="legal.backHome">
       <i class="fas fa-arrow-left"></i> Retour à l'accueil
     </a>
 
@@ -192,14 +201,164 @@
 <footer class="main-footer">
   <div class="container">
     <div class="footer-bottom" style="border-top: none; margin-top: 0;">
-      <span>© 2025-2026 Mille Voiles · Tous droits réservés</span>
+      <span data-i18n="legal.copy">© 2025-2026 Mille Voiles · Tous droits réservés</span>
       <span class="sep">|</span>
-      <a href="../mentions-legales/">Mentions légales</a>
+      <a href="../mentions-legales/" data-i18n="footer.legal">Mentions légales</a>
       <span class="sep">|</span>
-      <a href="../confidentialite/">Politique de confidentialité</a>
+      <a href="../confidentialite/" data-i18n="footer.privacy">Politique de confidentialité</a>
     </div>
   </div>
 </footer>
 
+<script src="../lang.js"></script>
+<script>
+/* Dictionnaire de la page : mentions légales (FR / ZH / EN). */
+MVLang.register({
+  fr: {
+  "legal.title": "Mentions légales · Mille Voiles",
+  "legal.subhead": "Intégration · Formation · Innovation",
+  "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Retour au site",
+  "legal.headerTitle": "Association Mille Voiles",
+  "legal.h1": "Mentions légales",
+  "legal.updated": "Dernière mise à jour : 1<sup>er</sup> janvier 2026",
+  "legal.intro": "Conformément aux dispositions des articles 6-III et 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), les informations suivantes sont portées à la connaissance des utilisateurs du site <strong>www.assmv.fr</strong>.",
+  "legal.s1": "1. Éditeur du site",
+  "legal.s1p": "Le présent site est édité par :",
+  "legal.s1li1": "<strong>Dénomination :</strong> MILLE VOILES",
+  "legal.s1li2": "<strong>Forme juridique :</strong> Association déclarée (loi du 1<sup>er</sup> juillet 1901)",
+  "legal.s1li3": "<strong>SIREN :</strong> 990 736 514",
+  "legal.s1li4": "<strong>SIRET (siège social) :</strong> 990 736 514 00011",
+  "legal.s1li5": "<strong>Code NAF/APE :</strong> 85.59A — Formation continue d'adultes",
+  "legal.s1li6": "<strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.s1li7": "<strong>Date de création :</strong> 1<sup>er</sup> septembre 2025",
+  "legal.s1li8": "<strong>Adresse e-mail :</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s1li9": "<strong>Responsable de la publication :</strong> Le bureau de l'association Mille Voiles",
+  "legal.s2": "2. Hébergeur",
+  "legal.s2p": "Le site est hébergé par :",
+  "legal.s2li1": "<strong>Nom :</strong> GitHub, Inc. (GitHub Pages)",
+  "legal.s2li2": "<strong>Adresse :</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+  "legal.s2li3": "<strong>Site web :</strong> <a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">https://github.com</a>",
+  "legal.s2li4": "<strong>Support :</strong> <a href=\"https://support.github.com\" target=\"_blank\" rel=\"noopener\">https://support.github.com</a>",
+  "legal.s2p2": "GitHub Pages est un service d'hébergement statique fourni par GitHub, Inc. Les serveurs utilisés pour la diffusion du site peuvent être situés aux États-Unis. Le transfert de données vers ce prestataire est encadré par les clauses contractuelles types de la Commission européenne et le <em>Data Processing Agreement</em> de GitHub.",
+  "legal.s3": "3. Propriété intellectuelle",
+  "legal.s3p": "L'ensemble des contenus présents sur ce site (textes, images, logos, illustrations, vidéos, bases de données, structure, code source) est la propriété exclusive de l'association Mille Voiles, sauf mention contraire.",
+  "legal.s3p2": "Toute reproduction, représentation, modification, adaptation, traduction, totale ou partielle, par quelque procédé que ce soit, est interdite sans l'autorisation écrite préalable de l'association Mille Voiles, sous peine de poursuites conformément aux articles L.335-2 et suivants du Code de la propriété intellectuelle.",
+  "legal.s4": "4. Données personnelles",
+  "legal.s4p": "Le traitement des données personnelles collectées via ce site est décrit dans notre <a href=\"../confidentialite/\">Politique de confidentialité</a>, conformément au Règlement Général sur la Protection des Données (RGPD — Règlement UE 2016/679) et à la loi Informatique et Libertés.",
+  "legal.s5": "5. Cookies",
+  "legal.s5p": "Le site peut utiliser des cookies strictement nécessaires à son fonctionnement (session, préférences linguistiques). Aucun cookie publicitaire ou de traçage tiers n'est utilisé sans consentement préalable de l'utilisateur.",
+  "legal.s6": "6. Responsabilité",
+  "legal.s6p": "L'association Mille Voiles s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce site. Toutefois, elle ne peut garantir l'exactitude, la précision ou l'exhaustivité des informations mises à disposition.",
+  "legal.s6p2": "L'association Mille Voiles décline toute responsabilité quant aux éventuels dommages directs ou indirects résultant de l'accès ou de l'utilisation de ce site, y compris l'inaccessibilité temporaire, les pertes de données ou les dommages causés par des virus informatiques.",
+  "legal.s7": "7. Liens hypertextes",
+  "legal.s7p": "Le site peut contenir des liens vers des sites tiers. L'association Mille Voiles n'exerce aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu, leurs pratiques ou leurs politiques de confidentialité.",
+  "legal.s8": "8. Droit applicable",
+  "legal.s8p": "Le présent site et ses mentions légales sont soumis au droit français. En cas de litige, les tribunaux français seront seuls compétents.",
+  "legal.s9": "9. Contact",
+  "legal.s9p": "Pour toute question relative aux présentes mentions légales, vous pouvez nous contacter :",
+  "legal.s9li1": "<strong>E-mail :</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s9li2": "<strong>WeChat :</strong> qfparis",
+  "legal.s9li3": "<strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Retour à l'accueil",
+  "legal.copy": "© 2025-2026 Mille Voiles · Tous droits réservés"
+},
+  zh: {
+  "legal.title": "法律声明 · 千帆协会",
+  "legal.subhead": "融入 · 培训 · 创新",
+  "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> 返回网站",
+  "legal.headerTitle": "千帆协会",
+  "legal.h1": "法律声明",
+  "legal.updated": "最后更新：2026 年 1 月 1 日",
+  "legal.intro": "根据 2004 年 6 月 21 日《数字经济信任法》（LCEN）第 2004-575 号法律第 6-III 条和第 19 条的规定，以下信息特此告知 <strong>www.assmv.fr</strong> 网站的用户。",
+  "legal.s1": "1. 网站编辑方",
+  "legal.s1p": "本网站由以下单位编辑：",
+  "legal.s1li1": "<strong>名称：</strong>MILLE VOILES",
+  "legal.s1li2": "<strong>法律形式：</strong>注册协会（1901 年 7 月 1 日协会法）",
+  "legal.s1li3": "<strong>SIREN 编号：</strong>990 736 514",
+  "legal.s1li4": "<strong>SIRET（总部）：</strong>990 736 514 00011",
+  "legal.s1li5": "<strong>NAF/APE 代码：</strong>85.59A — 成人继续教育",
+  "legal.s1li6": "<strong>注册地址：</strong>36 allée des Plantes, 94800 Villejuif, France",
+  "legal.s1li7": "<strong>成立日期：</strong>2025 年 9 月 1 日",
+  "legal.s1li8": "<strong>电子邮箱：</strong><a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s1li9": "<strong>出版负责人：</strong>千帆协会理事会",
+  "legal.s2": "2. 网站托管方",
+  "legal.s2p": "本网站由以下单位托管：",
+  "legal.s2li1": "<strong>名称：</strong>GitHub, Inc.（GitHub Pages）",
+  "legal.s2li2": "<strong>地址：</strong>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, 美国",
+  "legal.s2li3": "<strong>网站：</strong><a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">https://github.com</a>",
+  "legal.s2li4": "<strong>支持：</strong><a href=\"https://support.github.com\" target=\"_blank\" rel=\"noopener\">https://support.github.com</a>",
+  "legal.s2p2": "GitHub Pages 是 GitHub, Inc. 提供的静态托管服务。用于发布本网站的服务器可能位于美国。向该服务商传输数据受欧盟委员会标准合同条款和 GitHub《数据处理协议》的约束。",
+  "legal.s3": "3. 知识产权",
+  "legal.s3p": "本网站上的全部内容（文字、图片、标志、插图、视频、数据库、结构、源代码）均为千帆协会的专有财产，另有说明的除外。",
+  "legal.s3p2": "未经千帆协会事先书面授权，禁止以任何方式全部或部分复制、展示、修改、改编、翻译本网站内容，违者将根据《知识产权法典》第 L.335-2 条及后续条款被追究法律责任。",
+  "legal.s4": "4. 个人数据",
+  "legal.s4p": "通过本网站收集的个人数据的处理方式，详见我们的<a href=\"../confidentialite/\">隐私政策</a>，依据《通用数据保护条例》（GDPR——欧盟条例 2016/679）和《信息与自由法》。",
+  "legal.s5": "5. Cookie",
+  "legal.s5p": "本网站可能使用其运行所严格必需的 Cookie（会话、语言偏好）。未经用户事先同意，不会使用任何广告 Cookie 或第三方跟踪 Cookie。",
+  "legal.s6": "6. 责任",
+  "legal.s6p": "千帆协会努力确保本网站发布的信息准确并及时更新，但无法保证所提供信息的准确性、精确性或完整性。",
+  "legal.s6p2": "千帆协会对因访问或使用本网站而可能造成的任何直接或间接损害不承担责任，包括暂时无法访问、数据丢失或计算机病毒造成的损害。",
+  "legal.s7": "7. 超链接",
+  "legal.s7p": "本网站可能包含指向第三方网站的链接。千帆协会对这些网站没有控制权，对其内容、做法或隐私政策不承担任何责任。",
+  "legal.s8": "8. 适用法律",
+  "legal.s8p": "本网站及其法律声明受法国法律管辖。如发生争议，仅法国法院有管辖权。",
+  "legal.s9": "9. 联系方式",
+  "legal.s9p": "如对本法律声明有任何疑问，请联系我们：",
+  "legal.s9li1": "<strong>电子邮箱：</strong><a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s9li2": "<strong>微信：</strong>qfparis",
+  "legal.s9li3": "<strong>地址：</strong>36 allée des Plantes, 94800 Villejuif, France",
+  "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> 返回首页",
+  "legal.copy": "© 2025-2026 千帆协会 · 版权所有"
+},
+  en: {
+  "legal.title": "Legal Notice · Mille Voiles",
+  "legal.subhead": "Integration · Training · Innovation",
+  "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Back to site",
+  "legal.headerTitle": "Mille Voiles Association",
+  "legal.h1": "Legal Notice",
+  "legal.updated": "Last updated: 1 January 2026",
+  "legal.intro": "In accordance with Articles 6-III and 19 of French Law No. 2004-575 of 21 June 2004 on confidence in the digital economy (LCEN), the following information is brought to the attention of users of the <strong>www.assmv.fr</strong> website.",
+  "legal.s1": "1. Site publisher",
+  "legal.s1p": "This website is published by:",
+  "legal.s1li1": "<strong>Name:</strong> MILLE VOILES",
+  "legal.s1li2": "<strong>Legal form:</strong> Registered association (French law of 1 July 1901)",
+  "legal.s1li3": "<strong>SIREN:</strong> 990 736 514",
+  "legal.s1li4": "<strong>SIRET (registered office):</strong> 990 736 514 00011",
+  "legal.s1li5": "<strong>NAF/APE code:</strong> 85.59A — Continuing adult education",
+  "legal.s1li6": "<strong>Registered office:</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.s1li7": "<strong>Date of creation:</strong> 1 September 2025",
+  "legal.s1li8": "<strong>Email address:</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s1li9": "<strong>Publication manager:</strong> The board of the Mille Voiles association",
+  "legal.s2": "2. Hosting provider",
+  "legal.s2p": "This website is hosted by:",
+  "legal.s2li1": "<strong>Name:</strong> GitHub, Inc. (GitHub Pages)",
+  "legal.s2li2": "<strong>Address:</strong> 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States",
+  "legal.s2li3": "<strong>Website:</strong> <a href=\"https://github.com\" target=\"_blank\" rel=\"noopener\">https://github.com</a>",
+  "legal.s2li4": "<strong>Support:</strong> <a href=\"https://support.github.com\" target=\"_blank\" rel=\"noopener\">https://support.github.com</a>",
+  "legal.s2p2": "GitHub Pages is a static hosting service provided by GitHub, Inc. The servers used to serve this website may be located in the United States. Data transfers to this provider are governed by the European Commission's standard contractual clauses and GitHub's <em>Data Processing Agreement</em>.",
+  "legal.s3": "3. Intellectual property",
+  "legal.s3p": "All content on this website (texts, images, logos, illustrations, videos, databases, structure, source code) is the exclusive property of the Mille Voiles association, unless stated otherwise.",
+  "legal.s3p2": "Any reproduction, representation, modification, adaptation or translation, in whole or in part, by any means whatsoever, is prohibited without the prior written authorisation of the Mille Voiles association, under penalty of prosecution in accordance with Articles L.335-2 et seq. of the French Intellectual Property Code.",
+  "legal.s4": "4. Personal data",
+  "legal.s4p": "How personal data collected via this website is processed is described in our <a href=\"../confidentialite/\">Privacy Policy</a>, in accordance with the General Data Protection Regulation (GDPR — EU Regulation 2016/679) and the French Data Protection Act.",
+  "legal.s5": "5. Cookies",
+  "legal.s5p": "This website may use cookies that are strictly necessary for its operation (session, language preferences). No advertising cookies or third-party tracking cookies are used without the user's prior consent.",
+  "legal.s6": "6. Liability",
+  "legal.s6p": "The Mille Voiles association strives to ensure the accuracy and updating of the information published on this website. However, it cannot guarantee the accuracy, precision or completeness of the information provided.",
+  "legal.s6p2": "The Mille Voiles association disclaims all liability for any direct or indirect damage resulting from access to or use of this website, including temporary inaccessibility, data loss or damage caused by computer viruses.",
+  "legal.s7": "7. Hyperlinks",
+  "legal.s7p": "This website may contain links to third-party websites. The Mille Voiles association exercises no control over these websites and disclaims all liability for their content, practices or privacy policies.",
+  "legal.s8": "8. Governing law",
+  "legal.s8p": "This website and its legal notice are governed by French law. In the event of a dispute, the French courts shall have sole jurisdiction.",
+  "legal.s9": "9. Contact",
+  "legal.s9p": "If you have any questions about this legal notice, you can contact us:",
+  "legal.s9li1": "<strong>Email:</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+  "legal.s9li2": "<strong>WeChat:</strong> qfparis",
+  "legal.s9li3": "<strong>Address:</strong> 36 allée des Plantes, 94800 Villejuif, France",
+  "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Back to home",
+  "legal.copy": "© 2025-2026 Mille Voiles · All rights reserved"
+}
+});
+</script>
 </body>
 </html>

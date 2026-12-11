@@ -213,6 +213,112 @@ const dict = {
     devTitle: "开发中",
     devMsg: "该板块正在开发中，敬请期待！",
     devBtn: "关闭"
+  },
+  en: {
+    titleMain: "Mille Voiles Association",
+    slogan: "Integration \u00b7 Training \u00b7 Innovation",
+    sloganZh: "\u878d\u5165 \u00b7 \u57f9\u8bad \u00b7 \u521b\u65b0",
+    navHome: "Home",
+    navWhy: "Why us",
+    navServices: "Our courses",
+    navAbout: "About",
+    navContact: "Contact",
+
+    heroTag: "\uD83C\uDDEB\uD83C\uDDF7 Non-profit association (law of 1901) \u00b7 Paris",
+    heroTitle: "Prepare your future in France.<br><span class=\"highlight\">Understand. Prepare. Move forward.</span>",
+    heroDesc: "<strong>From 2026: a compulsory civic exam, a higher French level requirement, and a job market that increasingly values practical and digital skills.</strong> Civic exam \u00b7 French \u00b7 AI & digital skills \u00b7 Chinese. Small-group, practical and structured courses for French-speaking, Chinese-speaking and intercultural audiences \u2014 to learn, work and grow.",
+    heroBtn1: "Discover our courses",
+    heroBtn2: "Contact us",
+    heroBadge: "Since 2025",
+
+    videoTag: "VIDEO",
+    videoTitle: "Discover Mille Voiles in video",
+    videoSub: "One minute to understand who we are and how we support you",
+    vidLblPlay: "Play",
+    vidLblPause: "Pause",
+    vidLblMute: "Mute",
+    vidLblUnmute: "Unmute",
+    vidLblClose: "Close video",
+    vidLblBack: "Back to video",
+    vidLblSeek: "Video progress",
+
+    whyTag: "WHY US",
+    whyTitle: "Why Mille Voiles?",
+    whySub: "Serious, practical and personal support",
+    why1Title: "Non-profit association (law of 1901)",
+    why1Desc: "Official non-profit organisation, registered in Paris.",
+    why2Title: "Practical training",
+    why2Desc: "Real exercises, quizzes, role plays and case studies.",
+    why3Title: "Small groups",
+    why3Desc: "Personal follow-up, interaction and real progress.",
+    why4Title: "Teachers & experts",
+    why4Desc: "A multidisciplinary team: teaching, research and field experience.",
+
+    pilierTag: "OUR COURSES",
+    pilierTitle: "Our four areas",
+    pilierSub: "Courses designed for the French-speaking and Chinese-speaking communities",
+    card1Title: "Civic exam",
+    card1Desc: "Full preparation for the new compulsory exam (2026): quizzes, role plays and themed courses.",
+    card1Btn: "See the course",
+    card2Title: "French \u00b7 FLE",
+    card2Desc: "Intensive French courses, conversation workshops, DELF/DALF preparation and French for specific purposes.",
+    card2Btn: "See the course",
+    card3Title: "AI & Computer Science",
+    card3Desc: "Programming workshops, introduction to artificial intelligence, data science and digital tools for everyone.",
+    card3Btn: "See the course",
+    card4Title: "Chinese training \u00b7 \u4E2D\u6587",
+    card4Desc: "Mandarin Chinese courses for all levels: beginners, conversation, HSK exam preparation and business Chinese.",
+    card4Btn: "See the course",
+
+    aboutTag: "ABOUT US",
+    aboutTitle: "Who are we?",
+    aboutSub: "A Franco-Chinese association dedicated to training and integration",
+    aboutP1: "<strong>Mille Voiles (\u5343\u5E06\u534F\u4F1A)</strong> is a non-profit association under the French law of 1901, created in Paris in 2025. Its mission is to promote social integration, lifelong learning and personal development for members of the Chinese community in France, as well as for anyone interested in Franco-Chinese cultural exchange.",
+    aboutP2: "We offer structured training programmes: preparation for the French civic exam, French courses (DELF/DALF preparation), artificial intelligence and digital skills workshops, and Chinese courses for all ages and all levels.",
+    aboutP3: "Our team brings together teaching, scientific and intercultural skills. We understand the real challenges faced by Chinese people in France in their studies, work and daily life, and we are committed to providing quality, personalised and professional support.",
+    value1: "Solidarity",
+    value2: "Excellence",
+    value3: "Inclusion",
+    value4: "Innovation",
+    value5: "Franco-Chinese",
+    stat1Label: "Year founded",
+    stat2Label: "Training areas",
+    stat3Label: "People per group",
+
+    legalTag: "LEGAL INFORMATION",
+    legalTitle: "Legal information",
+    legalSub: "Registered association \u2014 registered in France",
+    legalDenomLabel: "Name",
+    legalSirenLabel: "SIREN",
+    legalSiretLabel: "SIRET of the registered office",
+    legalFormeLabel: "Legal form",
+    legalFormeValue: "Registered association",
+    legalActiviteLabel: "Main activity",
+    legalActiviteValue: "Continuing adult education",
+    legalAdresseLabel: "Postal address",
+    legalCreationLabel: "Date of creation",
+
+    footerAbout: "Integration and training association",
+    footerLegal: "Non-profit association (law of 1901)",
+    footerSiren: "SIREN: 990 736 514",
+    footerSiret: "SIRET: 990 736 514 00011",
+    footerAddr: "36 all\u00e9e des Plantes, 94800 Villejuif",
+    footerYear: "Founded on 01/09/2025",
+    footerContactTitle: "Contact",
+    footerNavTitle: "Navigation",
+    fNav1: "Home",
+    fNav2: "About",
+    fNav3: "Our courses",
+    fNav4: "Contact",
+    fNav5: "Why us",
+    fNav6: "Legal information",
+    footerCopy: "\u00a9 2025-2026 Mille Voiles \u00b7 All rights reserved",
+    footerMentions: "Legal Notice",
+    footerPrivacy: "Privacy Policy",
+
+    devTitle: "Under development",
+    devMsg: "This section is under development. Please come back soon!",
+    devBtn: "Close"
   }
 };
 
@@ -233,7 +339,7 @@ function switchLanguage(lang) {
   if (window.MVLang) { MVLang.set(lang); return; }
   // Secours si lang.js n'est pas chargé : ancien comportement local.
   currentLang = lang;
-  const data = dict[lang];
+  const data = dict[lang] || dict.fr;
 
   document.querySelectorAll('[id]').forEach(el => {
     const key = el.id;
@@ -247,8 +353,11 @@ function switchLanguage(lang) {
   document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
   if (lang === 'fr') {
     document.getElementById('langFr').classList.add('active');
-  } else {
+  } else if (lang === 'zh') {
     document.getElementById('langZh').classList.add('active');
+  } else if (lang === 'en') {
+    var btnEn = document.getElementById('langEn');
+    if (btnEn) btnEn.classList.add('active');
   }
 }
 
@@ -546,9 +655,8 @@ if (promoVideoEl) {
 // INIT
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
-  // 汉堡先绑：语言切换抛错也不能让汉堡失效
+  switchLanguage(currentLang);
   initHamburger();
-  try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[index] switchLanguage failed:', e); }
 });
 
 // 暴露给全局
