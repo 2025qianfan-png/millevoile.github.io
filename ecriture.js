@@ -42,20 +42,20 @@ function parseToken(token) {
 function verifyUser() {
     const token = getTokenFromURL();
     if (!token) {
-        showToast('Veuillez vous connecter d\'abord', 'warning');
+        showToast(t3('Veuillez vous connecter d\'abord', '请先登录', 'Please log in first'), 'warning');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     const userData = parseToken(token);
     if (!userData) {
-        showToast('Session invalide', 'error');
+        showToast(t3('Session invalide', '会话无效', 'Invalid session'), 'error');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     if (userData.expiry) {
         const expiryDate = new Date(userData.expiry);
         if (expiryDate < new Date()) {
-            showToast('Votre session a expiré', 'error');
+            showToast(t3('Votre session a expiré', '您的会话已过期', 'Your session has expired'), 'error');
             setTimeout(() => { window.location.href = '/francais/'; }, 1500);
             return null;
         }
@@ -66,6 +66,13 @@ function verifyUser() {
 // ============================================================
 // TOAST
 // ============================================================
+// P3 三语：界面文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+function t3(fr, zh, en) {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    return l === 'zh' ? zh : (l === 'en' ? en : fr);
+}
+
 function showToast(message, type = 'info') {
     let container = document.getElementById('toastContainer');
     if (!container) {
@@ -103,15 +110,15 @@ async function switchTask(task) {
 
     // 更新字数目标
     const targets = {
-        'tache1': '30-60 mots',
-        'tache2': '40-90 mots',
-        'tache3': '40-90 mots'
+        'tache1': '30-60',
+        'tache2': '40-90',
+        'tache3': '40-90'
     };
-    wordTarget.textContent = '📏 ' + (targets[task] || '30-60 mots');
+    wordTarget.textContent = '📏 ' + (targets[task] || '30-60') + ' ' + t3('mots', '词', 'words');
 
     // 禁用写作区
     writingArea.disabled = true;
-    writingArea.placeholder = 'Chargement des sujets...';
+    writingArea.placeholder = t3('Chargement des sujets...', '正在加载题目…', 'Loading topics...');
 
     await loadTopics(task);
 }
@@ -120,7 +127,7 @@ async function switchTask(task) {
 // 加载题目
 // ============================================================
 async function loadTopics(taskType) {
-    topicList.innerHTML = `<div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>`;
+    topicList.innerHTML = `<div class="loading-state"><i class="fas fa-spinner fa-spin"></i> ${t3('Chargement...', '加载中…', 'Loading...')}</div>`;
 
     try {
         const topics = await window.supabaseAuth.getWritingTopics(taskType, null);
@@ -128,7 +135,7 @@ async function loadTopics(taskType) {
         filteredTopics = [...currentTopics];
 
         if (currentTopics.length === 0) {
-            topicList.innerHTML = `<div class="empty-state"><i class="fas fa-info-circle"></i><p>Aucun sujet disponible</p></div>`;
+            topicList.innerHTML = `<div class="empty-state"><i class="fas fa-info-circle"></i><p>${t3('Aucun sujet disponible', '暂无题目', 'No topics available')}</p></div>`;
             return;
         }
 
@@ -141,7 +148,7 @@ async function loadTopics(taskType) {
 
     } catch (error) {
         console.error('加载题目失败:', error);
-        topicList.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erreur de chargement</p></div>`;
+        topicList.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>${t3('Erreur de chargement', '加载失败', 'Loading error')}</p></div>`;
     }
 }
 
@@ -150,7 +157,7 @@ async function loadTopics(taskType) {
 // ============================================================
 function renderTopicList(topics) {
     if (topics.length === 0) {
-        topicList.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><p>Aucun résultat</p></div>`;
+        topicList.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><p>${t3('Aucun résultat', '没有结果', 'No results')}</p></div>`;
         return;
     }
 
@@ -198,13 +205,13 @@ function filterTopicsBySearch() {
             <div class="detail-content">
                 <div class="detail-empty">
                     <i class="fas fa-search"></i>
-                    <p>Aucun sujet ne correspond</p>
+                    <p>${t3('Aucun sujet ne correspond', '没有符合的题目', 'No matching topic')}</p>
                 </div>
             </div>
         `;
         writingArea.disabled = true;
-        writingArea.placeholder = 'Aucun sujet trouvé';
-        tipText.textContent = 'Essayez une autre recherche';
+        writingArea.placeholder = t3('Aucun sujet trouvé', '未找到题目', 'No topic found');
+        tipText.textContent = t3('Essayez une autre recherche', '请尝试其他搜索', 'Try another search');
     }
 }
 
@@ -214,12 +221,12 @@ function filterTopicsBySearch() {
 function selectRandomTopic() {
     const available = filteredTopics.length > 0 ? filteredTopics : currentTopics;
     if (available.length === 0) {
-        showToast('Aucun sujet disponible', 'warning');
+        showToast(t3('Aucun sujet disponible', '暂无题目', 'No topics available'), 'warning');
         return;
     }
     const randomIndex = Math.floor(Math.random() * available.length);
     selectTopic(available[randomIndex].id);
-    showToast('🎲 Sujet aléatoire !', 'info');
+    showToast(t3('🎲 Sujet aléatoire !', '🎲 随机题目！', '🎲 Random topic!'), 'info');
 }
 
 // ============================================================
@@ -251,16 +258,16 @@ function selectTopic(topicId) {
     `;
 
     // 更新字数目标
-    wordTarget.textContent = `📏 ${topic.word_min}-${topic.word_max} mots`;
+    wordTarget.textContent = `📏 ${topic.word_min}-${topic.word_max} ` + t3('mots', '词', 'words');
 
     // 启用写作区
     writingArea.disabled = false;
-    writingArea.placeholder = `Écrivez votre texte ici...`;
+    writingArea.placeholder = t3('Écrivez votre texte ici...', '请在这里写下您的文本…', 'Write your text here...');
     writingArea.value = '';
     updateWordCount();
 
     // 更新提示
-    tipText.textContent = `Sujet: ${topic.title}`;
+    tipText.textContent = t3('Sujet : ', '题目：', 'Topic: ') + topic.title;
 
     // 隐藏反馈
     document.getElementById('feedbackPanel').style.display = 'none';
@@ -275,7 +282,7 @@ function selectTopic(topicId) {
 function updateWordCount() {
     const text = writingArea.value.trim();
     const words = text ? text.split(/\s+/).length : 0;
-    wordCounter.textContent = `${words} mots`;
+    wordCounter.textContent = `${words} ` + t3('mots', '词', 'words');
 
     if (selectedTopic) {
         const max = selectedTopic.word_max;
@@ -297,7 +304,7 @@ async function clearWriting() {
         updateWordCount();
         document.getElementById('feedbackPanel').style.display = 'none';
         writingArea.focus();
-        showToast('Texte effacé', 'info');
+        showToast(t3('Texte effacé', '文本已清除', 'Text cleared'), 'info');
     }
 }
 
@@ -310,12 +317,12 @@ async function submitWriting() {
     const text = writingArea.value.trim();
 
     if (!selectedTopic) {
-        showToast('Sélectionnez un sujet d\'abord', 'warning');
+        showToast(t3('Sélectionnez un sujet d\'abord', '请先选择一个题目', 'Please select a topic first'), 'warning');
         return;
     }
 
     if (text.length < 5) {
-        showToast('Votre texte est trop court. Écrivez au moins quelques phrases.', 'warning');
+        showToast(t3('Votre texte est trop court. Écrivez au moins quelques phrases.', '您的文本太短了，请至少写几句话。', 'Your text is too short. Please write at least a few sentences.'), 'warning');
         return;
     }
 
@@ -324,12 +331,12 @@ async function submitWriting() {
     const max = selectedTopic.word_max;
 
     if (words < min) {
-        showToast(`Minimum: ${min} mots. Actuel: ${words} mots.`, 'warning');
+        showToast(t3('Minimum : ', '最少：', 'Minimum: ') + min + t3(' mots. Actuel : ', ' 词。当前：', ' words. Current: ') + words + t3(' mots.', ' 词。', ' words.'), 'warning');
         return;
     }
 
     if (words > max) {
-        showToast(`Maximum: ${max} mots. Actuel: ${words} mots.`, 'warning');
+        showToast(t3('Maximum : ', '最多：', 'Maximum: ') + max + t3(' mots. Actuel : ', ' 词。当前：', ' words. Current: ') + words + t3(' mots.', ' 词。', ' words.'), 'warning');
         return;
     }
 
@@ -379,7 +386,7 @@ async function submitWriting() {
         // 保存历史
         await window.supabaseAuth.saveWritingHistory({
             user_id: currentUser.userId || currentUser.id || 'unknown',
-            user_name: currentUser.name || 'Élève',
+            user_name: currentUser.name || t3('Élève', '学生', 'Student'),
             topic_id: selectedTopic.id,
             topic_title: selectedTopic.title,
             task_type: currentTask,
@@ -391,11 +398,11 @@ async function submitWriting() {
 
         // 显示反馈
         showFeedback(feedback, score, maxScore, level);
-        showToast('✅ Correction terminée !', 'success');
+        showToast(t3('✅ Correction terminée !', '✅ 批改完成！', '✅ Correction finished!'), 'success');
 
     } catch (error) {
         console.error('提交失败:', error);
-        showToast('Erreur: ' + error.message, 'error');
+        showToast(t3('Erreur : ', '错误：', 'Error: ') + error.message, 'error');
     } finally {
         isSubmitting = false;
         document.getElementById('loadingOverlay').style.display = 'none';
@@ -464,14 +471,14 @@ function copyFeedback() {
     const body = document.getElementById('feedbackBody');
     const text = body.textContent || body.innerText;
     navigator.clipboard.writeText(text).then(() => {
-        showToast('Copié !', 'success');
+        showToast(t3('Copié !', '已复制！', 'Copied!'), 'success');
     }).catch(() => {
         const range = document.createRange();
         range.selectNode(body);
         window.getSelection().removeAllRanges();
         window.getSelection().addRange(range);
         document.execCommand('copy');
-        showToast('Copié !', 'success');
+        showToast(t3('Copié !', '已复制！', 'Copied!'), 'success');
     });
 }
 
@@ -483,7 +490,7 @@ function openExampleModal(topicId) {
     if (!topic || !topic.example) return;
 
     document.getElementById('exampleContent').innerHTML = `
-        <span class="example-label">📄 Exemple de réponse :</span>
+        <span class="example-label">${t3('📄 Exemple de réponse :', '📄 参考范文：', '📄 Sample answer:')}</span>
         ${escapeHtml(topic.example)}
     `;
     document.getElementById('exampleModal').classList.add('show');
@@ -501,27 +508,27 @@ async function openHistory() {
     modal.classList.add('show');
 
     const list = document.getElementById('historyList');
-    list.innerHTML = `<div class="loading-state"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>`;
+    list.innerHTML = `<div class="loading-state"><i class="fas fa-spinner fa-spin"></i> ${t3('Chargement...', '加载中…', 'Loading...')}</div>`;
 
     try {
         const history = await window.supabaseAuth.getWritingHistory(
             currentUser.userId || currentUser.id || 'unknown',
-            currentUser.name || 'Élève'
+            currentUser.name || t3('Élève', '学生', 'Student')
         );
 
         if (history.length === 0) {
-            list.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>Aucune production</p></div>`;
+            list.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>${t3('Aucune production', '暂无习作', 'No writings')}</p></div>`;
             return;
         }
 
         list.innerHTML = history.map(item => `
             <div class="history-item">
                 <div class="h-info">
-                    <div class="h-title">${escapeHtml(item.topic_title || 'Sans titre')}</div>
+                    <div class="h-title">${escapeHtml(item.topic_title || t3('Sans titre', '无标题', 'Untitled'))}</div>
                     <div class="h-meta">
                         ${item.task_type || ''} · 
                         ${new Date(item.created_at).toLocaleDateString('fr-FR')} · 
-                        ${item.word_count || 0} mots
+                        ${item.word_count || 0} ${t3('mots', '词', 'words')}
                     </div>
                 </div>
                 <div class="h-score">${item.score !== null && item.score !== undefined ? item.score + '/20' : '-'}</div>
@@ -534,7 +541,7 @@ async function openHistory() {
 
     } catch (error) {
         console.error('加载历史失败:', error);
-        list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erreur de chargement</p></div>`;
+        list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>${t3('Erreur de chargement', '加载失败', 'Loading error')}</p></div>`;
     }
 }
 
@@ -559,7 +566,7 @@ async function viewHistoryItem(id) {
     }
 
     if (!targetItem) {
-        showToast('Impossible de trouver cette production', 'error');
+        showToast(t3('Impossible de trouver cette production', '找不到这篇习作', 'Cannot find this writing'), 'error');
         return;
     }
 
@@ -567,29 +574,29 @@ async function viewHistoryItem(id) {
     try {
         const history = await window.supabaseAuth.getWritingHistory(
             currentUser.userId || currentUser.id || 'unknown',
-            currentUser.name || 'Élève'
+            currentUser.name || t3('Élève', '学生', 'Student')
         );
         const item = history.find(h => h.id === id);
         if (!item) {
-            showToast('Production non trouvée', 'error');
+            showToast(t3('Production non trouvée', '未找到习作', 'Writing not found'), 'error');
             return;
         }
 
         document.getElementById('viewHistoryContent').innerHTML = `
             <div style="margin-bottom:12px;">
-                <strong>${escapeHtml(item.topic_title || 'Sans titre')}</strong>
+                <strong>${escapeHtml(item.topic_title || t3('Sans titre', '无标题', 'Untitled'))}</strong>
                 <br>
                 <span style="color:var(--text-muted);font-size:0.82rem;">
-                    ${item.task_type || ''} · ${new Date(item.created_at).toLocaleDateString('fr-FR')} · ${item.word_count || 0} mots
-                    ${item.score !== null ? ' · Note: ' + item.score + '/20' : ''}
+                    ${item.task_type || ''} · ${new Date(item.created_at).toLocaleDateString('fr-FR')} · ${item.word_count || 0} ${t3('mots', '词', 'words')}
+                    ${item.score !== null ? ' · ' + t3('Note : ', '得分：', 'Score: ') + item.score + '/20' : ''}
                 </span>
             </div>
 
-            <span class="view-history-label">✍️ Votre production :</span>
+            <span class="view-history-label">${t3('✍️ Votre production :', '✍️ 您的习作：', '✍️ Your writing:')}</span>
             <div class="view-history-text">${escapeHtml(item.user_text || '')}</div>
 
             ${item.ai_feedback ? `
-                <span class="view-history-label">🤖 Correction IA :</span>
+                <span class="view-history-label">${t3('🤖 Correction IA :', '🤖 AI 批改：', '🤖 AI feedback:')}</span>
                 <div class="view-history-feedback">${escapeHtml(item.ai_feedback)}</div>
             ` : ''}
         `;
@@ -598,7 +605,7 @@ async function viewHistoryItem(id) {
 
     } catch (error) {
         console.error('查看历史失败:', error);
-        showToast('Erreur', 'error');
+        showToast(t3('Erreur', '错误', 'Error'), 'error');
     }
 }
 
@@ -613,10 +620,10 @@ async function deleteHistoryItem(id) {
     if (!(await MV.confirm({fr:'Supprimer cette production ?', zh:'删除这篇习作吗？', en:'Delete this writing?'}, '', 'danger'))) return;
     try {
         await window.supabaseAuth.deleteWritingHistory(id);
-        showToast('Supprimé', 'success');
+        showToast(t3('Supprimé', '已删除', 'Deleted'), 'success');
         openHistory();
     } catch (error) {
-        showToast('Erreur', 'error');
+        showToast(t3('Erreur', '错误', 'Error'), 'error');
     }
 }
 
@@ -687,7 +694,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!user) return;
 
     currentUser = user;
-    document.getElementById('userName').textContent = user.name || 'Élève';
+    document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    document.title = t3('Expression écrite · FLE - Mille Voiles', '写作 · 法语 - Mille Voiles', 'Writing · French - Mille Voiles');
 
     // 加载题目
     loadTopics('tache1');
@@ -702,6 +710,22 @@ document.addEventListener('DOMContentLoaded', function() {
             submitWriting();
         }
     });
+});
+
+// ============================================================
+// Changement de langue : ré-appliquer les libellés de l'écran courant
+// (compteur de mots, objectif, astuce) sans toucher au brouillon.
+// ============================================================
+document.addEventListener('mv:langchange', function () {
+    document.title = t3('Expression écrite · FLE - Mille Voiles', '写作 · 法语 - Mille Voiles', 'Writing · French - Mille Voiles');
+    updateWordCount();
+    if (selectedTopic) {
+        wordTarget.textContent = '📏 ' + selectedTopic.word_min + '-' + selectedTopic.word_max + ' ' + t3('mots', '词', 'words');
+        tipText.textContent = t3('Sujet : ', '题目：', 'Topic: ') + selectedTopic.title;
+    }
+    if (writingArea && writingArea.disabled && !selectedTopic) {
+        writingArea.placeholder = t3('Aucun sujet trouvé', '未找到题目', 'No topic found');
+    }
 });
 
 // ============================================================

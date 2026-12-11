@@ -147,7 +147,7 @@ async function switchLevel(level) {
     document.getElementById('answerArea').innerHTML = '';
     document.getElementById('feedbackArea').style.display = 'none';
     document.getElementById('feedbackArea').classList.remove('show');
-    document.getElementById('questionText').textContent = 'Chargement...';
+    document.getElementById('questionText').textContent = t3('Chargement...', '加载中…', 'Loading...');
     document.getElementById('questionNumber').textContent = 'Q1';
     document.getElementById('exerciseCounter').textContent = '0 / 0';
     document.getElementById('progressFill').style.width = '0%';
@@ -178,10 +178,10 @@ async function loadAudioForLevel() {
 
     if (allAudio.length === 0) {
         document.getElementById('audioLevel').textContent = currentLevel;
-        document.getElementById('audioTitle').textContent = 'Aucun audio disponible';
+        document.getElementById('audioTitle').textContent = t3('Aucun audio disponible', '暂无音频', 'No audio available');
         document.getElementById('audioImg').style.display = 'none';
         document.getElementById('imagePlaceholder').style.display = 'flex';
-        document.getElementById('questionText').textContent = 'Aucun audio disponible pour ce niveau.';
+        document.getElementById('questionText').textContent = t3('Aucun audio disponible pour ce niveau.', '该级别暂无音频。', 'No audio available for this level.');
         document.getElementById('answerArea').innerHTML = '';
         document.getElementById('exerciseCounter').textContent = '0 / 0';
         document.getElementById('progressFill').style.width = '0%';
@@ -214,7 +214,7 @@ async function loadAudio(index) {
     document.getElementById('btnCheck').disabled = false;
     document.getElementById('btnNext').disabled = true;
     document.getElementById('progressFill').style.width = '0%';
-    document.getElementById('questionText').textContent = 'Chargement...';
+    document.getElementById('questionText').textContent = t3('Chargement...', '加载中…', 'Loading...');
     document.getElementById('questionNumber').textContent = 'Q1';
     document.getElementById('exerciseCounter').textContent = '0 / 0';
 
@@ -274,14 +274,14 @@ async function loadAudio(index) {
     answered = false;
 
     if (questions.length === 0) {
-        document.getElementById('questionText').textContent = 'Aucune question pour cet audio.';
+        document.getElementById('questionText').textContent = t3('Aucune question pour cet audio.', '该音频暂无题目。', 'No questions for this audio.');
         document.getElementById('answerArea').innerHTML = '';
         document.getElementById('exerciseCounter').textContent = '0 / 0';
         document.getElementById('progressFill').style.width = '0%';
         return;
     }
 
-    document.getElementById('exerciseCounter').textContent = `Question 1 / ${questions.length}`;
+    document.getElementById('exerciseCounter').textContent = t3('Question', '问题', 'Question') + ` 1 / ${questions.length}`;
     renderQuestion(0);
 }
 
@@ -342,7 +342,7 @@ function renderQuestion(index) {
 
     document.getElementById('questionNumber').textContent = `Q${index + 1}`;
     document.getElementById('questionText').textContent = q.question;
-    document.getElementById('exerciseCounter').textContent = `Question ${index + 1} / ${currentQuestions.length}`;
+    document.getElementById('exerciseCounter').textContent = t3('Question', '问题', 'Question') + ` ${index + 1} / ${currentQuestions.length}`;
     document.getElementById('progressFill').style.width = `${((index + 1) / currentQuestions.length) * 100}%`;
 
     const feedbackArea = document.getElementById('feedbackArea');
@@ -441,12 +441,13 @@ function checkAnswer() {
     const resultEl = document.getElementById('feedbackResult');
     if (isCorrect) {
         resultEl.className = 'feedback-result correct';
-        resultEl.innerHTML = '✅ Bonne réponse !';
+        resultEl.innerHTML = t3('✅ Bonne réponse !', '✅ 回答正确！', '✅ Correct answer!');
     } else {
         resultEl.className = 'feedback-result wrong';
         const correctOption = q.options ? q.options.find(opt => getLetter(opt) === correctLetter) : correctAnswer;
         const displayCorrect = correctOption || correctAnswer;
-        resultEl.innerHTML = `❌ Mauvaise réponse. La bonne réponse est : <strong>${displayCorrect}</strong>`;
+        window.__ecouteLastFeedback = isCorrect ? { ok: true } : { ok: false, correct: displayCorrect };
+        resultEl.innerHTML = t3('❌ Mauvaise réponse. La bonne réponse est : ', '❌ 回答错误。正确答案是：', '❌ Wrong answer. The correct answer is: ') + `<strong>${displayCorrect}</strong>`;
     }
 
     document.getElementById('feedbackExplanation').textContent = q.explanation || '';
@@ -552,10 +553,29 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (!user) return;
 
     currentUser = user;
-    document.getElementById('userName').textContent = user.name || 'Élève';
+    document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    document.title = t3('Écoute · FLE - Mille Voiles', '听力 · 法语 - Mille Voiles', 'Listening · French - Mille Voiles');
 
     await loadAudioForLevel();
     await updateProgress();
+});
+
+// ============================================================
+// Changement de langue : ré-appliquer les libellés de l'écran courant
+// (compteur + résultat) sans toucher à l'état de l'exercice.
+// ============================================================
+document.addEventListener('mv:langchange', function () {
+    document.title = t3('Écoute · FLE - Mille Voiles', '听力 · 法语 - Mille Voiles', 'Listening · French - Mille Voiles');
+    if (currentQuestions.length) {
+        var c = document.getElementById('exerciseCounter');
+        if (c) c.textContent = t3('Question', '问题', 'Question') + ' ' + (currentQuestionIndex + 1) + ' / ' + currentQuestions.length;
+    }
+    var lf = window.__ecouteLastFeedback;
+    var r = document.getElementById('feedbackResult');
+    if (lf && r && answered) {
+        r.innerHTML = lf.ok ? t3('✅ Bonne réponse !', '✅ 回答正确！', '✅ Correct answer!')
+            : t3('❌ Mauvaise réponse. La bonne réponse est : ', '❌ 回答错误。正确答案是：', '❌ Wrong answer. The correct answer is: ') + '<strong>' + lf.correct + '</strong>';
+    }
 });
 
 // ============================================================

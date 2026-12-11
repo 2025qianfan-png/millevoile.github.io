@@ -48,20 +48,20 @@ function parseToken(token) {
 function verifyUser() {
     const token = getTokenFromURL();
     if (!token) {
-        showToast('Veuillez vous connecter d\'abord', 'warning');
+        showToast(t3('Veuillez vous connecter d\'abord', '请先登录', 'Please log in first'), 'warning');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     const userData = parseToken(token);
     if (!userData) {
-        showToast('Session invalide', 'error');
+        showToast(t3('Session invalide', '会话无效', 'Invalid session'), 'error');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     if (userData.expiry) {
         const expiryDate = new Date(userData.expiry);
         if (expiryDate < new Date()) {
-            showToast('Votre session a expiré', 'error');
+            showToast(t3('Votre session a expiré', '您的会话已过期', 'Your session has expired'), 'error');
             setTimeout(() => { window.location.href = '/francais/'; }, 1500);
             return null;
         }
@@ -72,6 +72,13 @@ function verifyUser() {
 // ============================================================
 // TOAST
 // ============================================================
+// P3 三语：界面文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+function t3(fr, zh, en) {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    return l === 'zh' ? zh : (l === 'en' ? en : fr);
+}
+
 function showToast(message, type = 'info') {
     let container = document.getElementById('toastContainer');
     if (!container) {
@@ -175,7 +182,7 @@ async function switchLevel(level) {
         await loadQuizzesForLevel();
     }
     
-    showToast(`Niveau ${level} chargé`, 'info');
+    showToast(t3('Niveau ' + level + ' chargé', level + ' 级别已加载', 'Level ' + level + ' loaded'), 'info');
 }
 
 // ============================================================
@@ -218,7 +225,7 @@ async function loadTopicsForLearn() {
         container.innerHTML = `
             <div style="text-align:center;padding:40px 0;">
                 <i class="fas fa-info-circle" style="font-size:2rem;color:var(--text-muted);"></i>
-                <p style="color:var(--text-light);margin-top:10px;">Aucune leçon disponible pour ce niveau.</p>
+                <p style="color:var(--text-light);margin-top:10px;">${t3('Aucune leçon disponible pour ce niveau.', '该级别暂无课程。', 'No lessons available for this level.')}</p>
             </div>
         `;
         counter.textContent = '0 / 0';
@@ -238,8 +245,8 @@ function renderTopic(index) {
     document.getElementById('topicCategory').textContent = `${topic.category} · ${topic.sub_category || ''}`;
     document.getElementById('topicDescription').textContent = topic.description || '';
 
-    document.getElementById('topicRule').textContent = topic.rule || 'Pas de règle spécifique.';
-    document.getElementById('topicTips').textContent = topic.tips || '💡 Pas d\'astuce pour le moment.';
+    document.getElementById('topicRule').textContent = topic.rule || t3('Pas de règle spécifique.', '暂无具体规则。', 'No specific rule.');
+    document.getElementById('topicTips').textContent = topic.tips || t3('💡 Pas d\'astuce pour le moment.', '💡 暂无提示。', '💡 No tips for now.');
 
     const examples = topic.examples || [];
     const examplesContainer = document.getElementById('topicExamples');
@@ -251,7 +258,7 @@ function renderTopic(index) {
             </div>
         `).join('');
     } else {
-        examplesContainer.innerHTML = '<div class="example-item" style="color:var(--text-muted);">Aucun exemple disponible.</div>';
+        examplesContainer.innerHTML = '<div class="example-item" style="color:var(--text-muted);">' + t3('Aucun exemple disponible.', '暂无例句。', 'No examples available.') + '</div>';
     }
 
     const mistakes = topic.common_mistakes || [];
@@ -277,7 +284,7 @@ function prevTopic() {
         currentTopicIndex--;
         renderTopic(currentTopicIndex);
     } else {
-        showToast('C\'est déjà la première leçon', 'info');
+        showToast(t3('C\'est déjà la première leçon', '已经是第一课了', 'This is already the first lesson'), 'info');
     }
 }
 
@@ -286,7 +293,7 @@ function nextTopic() {
         currentTopicIndex++;
         renderTopic(currentTopicIndex);
     } else {
-        showToast('🎉 Vous avez terminé toutes les leçons de ce niveau !', 'success');
+        showToast(t3('🎉 Vous avez terminé toutes les leçons de ce niveau !', '🎉 您已完成本级别的所有课程！', '🎉 You have finished all lessons of this level!'), 'success');
     }
 }
 
@@ -300,9 +307,9 @@ async function markTopicLearned() {
             topic_id: topic.id,
             status: 'completed'
         });
-        showToast('✅ Leçon marquée comme apprise !', 'success');
+        showToast(t3('✅ Leçon marquée comme apprise !', '✅ 课程已标记为已学！', '✅ Lesson marked as learned!'), 'success');
     } catch (error) {
-        showToast('Erreur lors de l\'enregistrement', 'error');
+        showToast(t3('Erreur lors de l\'enregistrement', '保存时出错', 'Error while saving'), 'error');
     }
 }
 
@@ -333,7 +340,7 @@ async function loadExercisesForPractice() {
             <div style="text-align:center;padding:40px 0;">
                 <i class="fas fa-info-circle" style="font-size:2rem;color:var(--text-muted);"></i>
                 <p style="color:var(--text-light);margin-top:10px;">
-                    Aucun exercice disponible pour le niveau ${currentLevel}.
+                    ${t3('Aucun exercice disponible pour le niveau ' + currentLevel + '.', '该级别暂无练习。', 'No exercises available for level ' + currentLevel + '.')}
                 </p>
             </div>
         `;
@@ -341,7 +348,7 @@ async function loadExercisesForPractice() {
         return;
     }
 
-    counter.textContent = `Exercice 1 / ${currentExercises.length}`;
+    counter.textContent = t3('Exercice', '练习', 'Exercise') + ` 1 / ${currentExercises.length}`;
     levelBadge.textContent = currentLevel;
     if (progressBar) {
         progressBar.style.width = `${(1 / currentExercises.length) * 100}%`;
@@ -352,15 +359,15 @@ async function loadExercisesForPractice() {
     if (!card.querySelector('.question-number')) {
         card.innerHTML = `
             <div class="question-number" id="questionNumber">Q1</div>
-            <p class="question-text" id="questionText">Chargement...</p>
+            <p class="question-text" id="questionText">${t3('Chargement...', '加载中…', 'Loading...')}</p>
             <div class="answer-area" id="answerArea"></div>
             <div class="feedback-area" id="feedbackArea" style="display:none;">
                 <div class="feedback-result" id="feedbackResult"></div>
                 <div class="feedback-explanation" id="feedbackExplanation"></div>
             </div>
             <div class="exercise-actions">
-                <button class="btn-check" onclick="checkExercise()"><i class="fas fa-check"></i> Vérifier</button>
-                <button class="btn-next" onclick="nextExercise()"><i class="fas fa-arrow-right"></i> Suivant</button>
+                <button class="btn-check" onclick="checkExercise()"><i class="fas fa-check"></i> ${t3('Vérifier', '检查', 'Check')}</button>
+                <button class="btn-next" onclick="nextExercise()"><i class="fas fa-arrow-right"></i> ${t3('Suivant', '下一题', 'Next')}</button>
             </div>
         `;
     }
@@ -372,7 +379,7 @@ async function loadExercisesForPractice() {
 // 重新抽取（换一批题）
 function reshuffleExercises() {
     if (allExercises.length === 0) {
-        showToast('Aucun exercice disponible', 'warning');
+        showToast(t3('Aucun exercice disponible', '暂无练习', 'No exercises available'), 'warning');
         return;
     }
     let selectedCount = Math.min(EXERCISES_PER_PAGE, allExercises.length);
@@ -380,9 +387,9 @@ function reshuffleExercises() {
     currentExerciseIndex = 0;
     exerciseAnswered = false;
     renderExercise(0);
-    document.getElementById('exerciseCounter').textContent = `Exercice 1 / ${currentExercises.length}`;
+    document.getElementById('exerciseCounter').textContent = t3('Exercice', '练习', 'Exercise') + ` 1 / ${currentExercises.length}`;
     document.getElementById('feedbackArea').style.display = 'none';
-    showToast('🔄 Nouvelle série de 10 exercices !', 'info');
+    showToast(t3('🔄 Nouvelle série de 10 exercices !', '🔄 新的 10 道练习！', '🔄 New series of 10 exercises!'), 'info');
 }
 
 function renderExercise(index) {
@@ -412,7 +419,7 @@ function renderExercise(index) {
         const input = document.createElement('input');
         input.type = 'text';
         input.id = 'exerciseInput';
-        input.placeholder = 'Écrivez votre réponse...';
+        input.placeholder = t3('Écrivez votre réponse...', '请写下您的答案…', 'Write your answer...');
         input.style.cssText = 'width:100%;max-width:400px;padding:12px 16px;border:2px solid #dce3ed;border-radius:10px;font-size:1rem;font-family:\'Open Sans\',sans-serif;';
         input.onkeydown = function(e) {
             if (e.key === 'Enter') checkExercise();
@@ -444,7 +451,7 @@ function renderExercise(index) {
         answerArea.appendChild(grid);
         
     } else {
-        answerArea.innerHTML = `<p style="color:var(--text-muted);">Type d'exercice non supporté: ${ex.type}</p>`;
+        answerArea.innerHTML = `<p style="color:var(--text-muted);">${t3('Type d\'exercice non supporté : ', '不支持的练习类型：', 'Unsupported exercise type: ')}${ex.type}</p>`;
     }
 
     const progressBar = document.querySelector('#exerciseProgress .progress-bar span');
@@ -452,7 +459,7 @@ function renderExercise(index) {
         progressBar.style.width = `${((index + 1) / currentExercises.length) * 100}%`;
     }
     
-    document.getElementById('exerciseCounter').textContent = `Exercice ${index + 1} / ${currentExercises.length}`;
+    document.getElementById('exerciseCounter').textContent = t3('Exercice', '练习', 'Exercise') + ` ${index + 1} / ${currentExercises.length}`;
 }
 
 function selectOption(el, index) {
@@ -473,18 +480,18 @@ function checkExercise() {
     if (ex.type === 'fill_blank') {
         const input = document.getElementById('exerciseInput');
         if (!input) {
-            showToast('Veuillez écrire une réponse', 'warning');
+            showToast(t3('Veuillez écrire une réponse', '请写下答案', 'Please write an answer'), 'warning');
             return;
         }
         userAnswer = input.value.trim();
         if (!userAnswer) {
-            showToast('Veuillez écrire une réponse', 'warning');
+            showToast(t3('Veuillez écrire une réponse', '请写下答案', 'Please write an answer'), 'warning');
             return;
         }
     } else if (ex.type === 'multiple_choice') {
         const selected = document.querySelector('input[name="exerciseOption"]:checked');
         if (!selected) {
-            showToast('Veuillez sélectionner une option', 'warning');
+            showToast(t3('Veuillez sélectionner une option', '请选择一个选项', 'Please select an option'), 'warning');
             return;
         }
         userAnswer = selected.value;
@@ -502,10 +509,10 @@ function checkExercise() {
     const resultEl = document.getElementById('feedbackResult');
     if (isCorrect) {
         resultEl.className = 'feedback-result correct';
-        resultEl.innerHTML = '✅ Bonne réponse !';
+        resultEl.innerHTML = t3('✅ Bonne réponse !', '✅ 回答正确！', '✅ Correct answer!');
     } else {
         resultEl.className = 'feedback-result wrong';
-        resultEl.innerHTML = `❌ Mauvaise réponse. La bonne réponse est : <strong>${ex.correct_answer}</strong>`;
+        resultEl.innerHTML = t3('❌ Mauvaise réponse. La bonne réponse est : ', '❌ 回答错误。正确答案是：', '❌ Wrong answer. The correct answer is: ') + `<strong>${ex.correct_answer}</strong>`;
     }
 
     document.getElementById('feedbackExplanation').textContent = ex.explanation || '';
@@ -523,6 +530,7 @@ function checkExercise() {
         });
     }
 
+    window.__gramLastFeedback = isCorrect ? { ok: true } : { ok: false, correct: ex.correct_answer };
     saveExerciseProgress(ex.id, isCorrect);
 }
 
@@ -532,7 +540,7 @@ function nextExercise() {
         renderExercise(currentExerciseIndex);
     } else {
         // 全部做完了
-        showToast('🎉 Vous avez terminé cette série ! Cliquez sur "Nouvelle série" pour continuer.', 'success');
+        showToast(t3('🎉 Vous avez terminé cette série ! Cliquez sur "Nouvelle série" pour continuer.', '🎉 本组已完成！点击“新的一组”继续。', '🎉 Series finished! Click "New series" to continue.'), 'success');
     }
 }
 
@@ -559,7 +567,7 @@ async function loadQuizzesForLevel() {
     if (quizzes.length === 0) {
         list.innerHTML = `
             <div style="text-align:center;padding:20px 0;">
-                <p style="color:var(--text-muted);">Aucun quiz disponible pour ce niveau.</p>
+                <p style="color:var(--text-muted);">${t3('Aucun quiz disponible pour ce niveau.', '该级别暂无测验。', 'No quizzes available for this level.')}</p>
             </div>
         `;
         return;
@@ -572,9 +580,9 @@ async function loadQuizzesForLevel() {
                 <p>${q.description || ''}</p>
             </div>
             <div class="qi-meta">
-                <span>${q.question_count || 10} questions</span>
-                <span>⏱️ ${q.time_limit || 15} min</span>
-                <button class="qi-start">Commencer</button>
+                <span>${q.question_count || 10} ${t3('questions', '道题', 'questions')}</span>
+                <span>⏱️ ${q.time_limit || 15} ${t3('min', '分钟', 'min')}</span>
+                <button class="qi-start">${t3('Commencer', '开始', 'Start')}</button>
             </div>
         </div>
     `).join('');
@@ -589,7 +597,7 @@ async function startQuiz(quizId) {
     try {
         const questions = await window.supabaseAuth.getQuizQuestions(quizId);
         if (!questions || questions.length === 0) {
-            showToast('Ce quiz n\'a pas de questions', 'warning');
+            showToast(t3('Ce quiz n\'a pas de questions', '该测验没有题目', 'This quiz has no questions'), 'warning');
             return;
         }
 
@@ -623,7 +631,7 @@ async function startQuiz(quizId) {
 
     } catch (error) {
         console.error('Erreur:', error);
-        showToast('Erreur lors du chargement du quiz', 'error');
+        showToast(t3('Erreur lors du chargement du quiz', '加载测验时出错', 'Error while loading the quiz'), 'error');
     }
 }
 
@@ -643,7 +651,7 @@ function renderQuizQuestion(index) {
         const input = document.createElement('input');
         input.type = 'text';
         input.id = 'quizInput';
-        input.placeholder = 'Écrivez votre réponse...';
+        input.placeholder = t3('Écrivez votre réponse...', '请写下您的答案…', 'Write your answer...');
         input.value = quizAnswers[index] || '';
         input.style.cssText = 'width:100%;max-width:400px;padding:12px 16px;border:2px solid #dce3ed;border-radius:10px;font-size:1rem;font-family:\'Open Sans\',sans-serif;';
         input.onkeydown = function(e) {
@@ -726,7 +734,7 @@ function startQuizTimer() {
         document.getElementById('quizTimer').textContent = `⏱️ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         if (quizTimeLeft <= 0) {
             clearInterval(quizTimer);
-            showToast('⏰ Temps écoulé !', 'warning');
+            showToast(t3('⏰ Temps écoulé !', '⏰ 时间到！', '⏰ Time is up!'), 'warning');
             submitQuiz();
         }
     }, 1000);
@@ -747,7 +755,7 @@ function submitQuiz() {
         details.push({
             number: i + 1,
             question: q.question,
-            userAnswer: userAnswer || '(non répondu)',
+            userAnswer: userAnswer || t3('(non répondu)', '(未作答)', '(not answered)'),
             correctAnswer: q.correct_answer,
             isCorrect: isCorrect
         });
@@ -770,17 +778,18 @@ function submitQuiz() {
     document.getElementById('quizResults').style.display = 'block';
 
     const icon = percentage >= 80 ? '🎉' : percentage >= 60 ? '😊' : '💪';
-    const title = percentage >= 80 ? 'Félicitations !' : percentage >= 60 ? 'Bon travail !' : 'Continuez à vous entraîner !';
+    const title = percentage >= 80 ? t3('Félicitations !', '恭喜！', 'Congratulations!') : percentage >= 60 ? t3('Bon travail !', '做得好！', 'Good job!') : t3('Continuez à vous entraîner !', '继续练习吧！', 'Keep practicing!');
 
     document.getElementById('resultIcon').textContent = icon;
     document.getElementById('resultTitle').textContent = title;
     document.getElementById('resultScore').textContent = `${score} / ${total}`;
     document.getElementById('resultPercentage').textContent = `${percentage}%`;
-    document.getElementById('resultLevel').textContent = `Niveau estimé : ${estimatedLevel}`;
+    document.getElementById('resultLevel').textContent = t3('Niveau estimé : ', '预估级别：', 'Estimated level: ') + estimatedLevel;
     document.getElementById('resultCorrect').textContent = correctCount;
     document.getElementById('resultWrong').textContent = total - correctCount;
 
     window._quizDetails = details;
+    window.__gramQuizResult = { percentage: percentage, estimatedLevel: estimatedLevel };
 
     saveQuizProgress(score, total, estimatedLevel);
 }
@@ -842,6 +851,43 @@ async function saveQuizProgress(score, total, level) {
         console.error('Erreur:', error);
     }
 }
+
+// ============================================================
+// Changement de langue : ré-appliquer les libellés de l'écran courant
+// sans toucher à l'état de l'exercice / du quiz.
+// ============================================================
+document.addEventListener('mv:langchange', function () {
+    document.title = t3('Grammaire · FLE - Mille Voiles', '语法 · 法语 - Mille Voiles', 'Grammar · French - Mille Voiles');
+    var cb = document.querySelector('.btn-check');
+    if (cb) cb.innerHTML = '<i class="fas fa-check"></i> ' + t3('Vérifier', '检查', 'Check');
+    var nb = document.querySelector('.btn-next');
+    if (nb) nb.innerHTML = '<i class="fas fa-arrow-right"></i> ' + t3('Suivant', '下一题', 'Next');
+    if (currentMode === 'apprendre') {
+        if (currentTopics.length) renderTopic(currentTopicIndex);
+    } else if (currentMode === 'entrainer') {
+        if (currentExercises.length) {
+            var c = document.getElementById('exerciseCounter');
+            if (c) c.textContent = t3('Exercice', '练习', 'Exercise') + ' ' + (currentExerciseIndex + 1) + ' / ' + currentExercises.length;
+            if (!exerciseAnswered) {
+                renderExercise(currentExerciseIndex);
+            } else {
+                var lf = window.__gramLastFeedback, r = document.getElementById('feedbackResult');
+                if (lf && r) r.innerHTML = lf.ok ? t3('✅ Bonne réponse !', '✅ 回答正确！', '✅ Correct answer!')
+                    : t3('❌ Mauvaise réponse. La bonne réponse est : ', '❌ 回答错误。正确答案是：', '❌ Wrong answer. The correct answer is: ') + '<strong>' + lf.correct + '</strong>';
+            }
+        }
+    } else if (currentMode === 'tester') {
+        var qr = window.__gramQuizResult;
+        if (qr && isQuizSubmitted) {
+            var rt = document.getElementById('resultTitle');
+            if (rt) rt.textContent = qr.percentage >= 80 ? t3('Félicitations !', '恭喜！', 'Congratulations!') : qr.percentage >= 60 ? t3('Bon travail !', '做得好！', 'Good job!') : t3('Continuez à vous entraîner !', '继续练习吧！', 'Keep practicing!');
+            var rl = document.getElementById('resultLevel');
+            if (rl) rl.textContent = t3('Niveau estimé : ', '预估级别：', 'Estimated level: ') + qr.estimatedLevel;
+        } else if (quizQuestions.length) {
+            renderQuizQuestion(quizCurrentIndex);
+        }
+    }
+});
 
 // ============================================================
 // 暴露函数给 HTML
@@ -922,7 +968,8 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (!user) return;
 
     currentUser = user;
-    document.getElementById('userName').textContent = user.name || 'Élève';
+    document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    document.title = t3('Grammaire · FLE - Mille Voiles', '语法 · 法语 - Mille Voiles', 'Grammar · French - Mille Voiles');
 
     await loadTopicsForLearn();
 });

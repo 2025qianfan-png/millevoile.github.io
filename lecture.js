@@ -35,20 +35,20 @@ function parseToken(token) {
 function verifyUser() {
     const token = getTokenFromURL();
     if (!token) {
-        showToast('Veuillez vous connecter d\'abord', 'warning');
+        showToast(t3('Veuillez vous connecter d\'abord', '请先登录', 'Please log in first'), 'warning');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     const userData = parseToken(token);
     if (!userData) {
-        showToast('Session invalide', 'error');
+        showToast(t3('Session invalide', '会话无效', 'Invalid session'), 'error');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     if (userData.expiry) {
         const expiryDate = new Date(userData.expiry);
         if (expiryDate < new Date()) {
-            showToast('Votre session a expiré', 'error');
+            showToast(t3('Votre session a expiré', '您的会话已过期', 'Your session has expired'), 'error');
             setTimeout(() => { window.location.href = '/francais/'; }, 1500);
             return null;
         }
@@ -59,6 +59,13 @@ function verifyUser() {
 // ============================================================
 // TOAST
 // ============================================================
+// P3 三语：界面文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+function t3(fr, zh, en) {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    return l === 'zh' ? zh : (l === 'en' ? en : fr);
+}
+
 function showToast(message, type = 'info') {
     let container = document.getElementById('toastContainer');
     if (!container) {
@@ -136,15 +143,15 @@ async function loadArticlesForLevel() {
         document.getElementById('articleBody').innerHTML = `
             <div style="text-align:center;padding:40px 0;color:var(--text-muted);">
                 <i class="fas fa-info-circle" style="font-size:2rem;"></i>
-                <p style="margin-top:10px;">Aucun article disponible pour ce niveau.</p>
+                <p style="margin-top:10px;">${t3('Aucun article disponible pour ce niveau.', '该级别暂无文章。', 'No articles available for this level.')}</p>
             </div>
         `;
-        document.getElementById('articleTitle').textContent = 'Aucun article';
+        document.getElementById('articleTitle').textContent = t3('Aucun article', '暂无文章', 'No article');
         document.getElementById('articleCounter').textContent = '0 / 0';
         document.getElementById('articleQuestionCount').textContent = '';
         document.getElementById('exerciseCounter').textContent = '0 / 0';
         document.getElementById('progressFill').style.width = '0%';
-        document.getElementById('exercisePreview').innerHTML = '<i class="fas fa-info-circle"></i> Aucun article disponible';
+        document.getElementById('exercisePreview').innerHTML = '<i class="fas fa-info-circle"></i> ' + t3('Aucun article disponible', '暂无文章', 'No articles available');
         document.getElementById('articleImageContainer').style.display = 'none';
         return;
     }
@@ -168,7 +175,7 @@ async function loadArticle(index) {
 
     document.getElementById('articleLevel').textContent = article.level;
     document.getElementById('articleSource').textContent = article.source || 'TCF 250';
-    document.getElementById('articleTitle').textContent = article.title || 'Sans titre';
+    document.getElementById('articleTitle').textContent = article.title || t3('Sans titre', '无标题', 'Untitled');
 
     // 显示文章图片（如果有）
     const imgContainer = document.getElementById('articleImageContainer');
@@ -177,7 +184,7 @@ async function loadArticle(index) {
 
     if (article.image_url && article.image_url.trim() !== '' && article.image_url !== 'null') {
         img.src = article.image_url;
-        img.alt = article.image_caption || article.title || 'Image de l\'article';
+        img.alt = article.image_caption || article.title || t3('Image de l\'article', '文章图片', 'Article image');
         caption.textContent = article.image_caption || '';
         imgContainer.style.display = 'block';
     } else {
@@ -187,7 +194,7 @@ async function loadArticle(index) {
     }
 
     // 显示文章内容
-    document.getElementById('articleBody').innerHTML = article.content ? article.content.replace(/\n/g, '<br>') : 'Contenu non disponible.';
+    document.getElementById('articleBody').innerHTML = article.content ? article.content.replace(/\n/g, '<br>') : t3('Contenu non disponible.', '暂无内容。', 'Content not available.');
     document.getElementById('articleCounter').textContent = `${index + 1} / ${sessionArticles.length}`;
 
     // 加载题目
@@ -196,16 +203,16 @@ async function loadArticle(index) {
     currentQuestionIndex = 0;
     answered = false;
 
-    document.getElementById('articleQuestionCount').textContent = `${questions.length} question${questions.length > 1 ? 's' : ''}`;
+    document.getElementById('articleQuestionCount').textContent = questions.length + ' ' + (questions.length > 1 ? t3('questions', '道题', 'questions') : t3('question', '道题', 'question'));
     document.getElementById('exerciseArticleTitle').textContent = `📄 ${article.title || ''}`;
 
     document.getElementById('exercisePreview').innerHTML = `
         <i class="fas fa-arrow-left" style="color:var(--orange);"></i>
-        Lisez l'article à gauche, puis répondez aux questions.
+        ${t3('Lisez l\'article à gauche, puis répondez aux questions.', '请先阅读左侧文章，再回答问题。', 'Read the article on the left, then answer the questions.')}
     `;
 
     if (questions.length === 0) {
-        document.getElementById('questionText').textContent = 'Aucune question pour cet article.';
+        document.getElementById('questionText').textContent = t3('Aucune question pour cet article.', '该文章暂无题目。', 'No questions for this article.');
         document.getElementById('answerArea').innerHTML = '';
         document.getElementById('exerciseCounter').textContent = '0 / 0';
         document.getElementById('progressFill').style.width = '0%';
@@ -224,7 +231,7 @@ function renderQuestion(index) {
 
     document.getElementById('questionNumber').textContent = `Q${index + 1}`;
     document.getElementById('questionText').textContent = q.question;
-    document.getElementById('exerciseCounter').textContent = `Question ${index + 1} / ${currentQuestions.length}`;
+    document.getElementById('exerciseCounter').textContent = t3('Question', '问题', 'Question') + ` ${index + 1} / ${currentQuestions.length}`;
     document.getElementById('progressFill').style.width = `${((index + 1) / currentQuestions.length) * 100}%`;
 
     const feedbackArea = document.getElementById('feedbackArea');
@@ -277,7 +284,7 @@ function checkAnswer() {
 
     const selected = document.querySelector('input[name="questionOption"]:checked');
     if (!selected) {
-        showToast('Veuillez sélectionner une réponse', 'warning');
+        showToast(t3('Veuillez sélectionner une réponse', '请选择一个答案', 'Please select an answer'), 'warning');
         return;
     }
 
@@ -317,12 +324,13 @@ function checkAnswer() {
     const resultEl = document.getElementById('feedbackResult');
     if (isCorrect) {
         resultEl.className = 'feedback-result correct';
-        resultEl.innerHTML = '✅ Bonne réponse !';
+        resultEl.innerHTML = t3('✅ Bonne réponse !', '✅ 回答正确！', '✅ Correct answer!');
     } else {
         resultEl.className = 'feedback-result wrong';
         const correctOption = q.options ? q.options.find(opt => getLetter(opt) === correctLetter) : correctAnswer;
         const displayCorrect = correctOption || correctAnswer;
-        resultEl.innerHTML = `❌ Mauvaise réponse. La bonne réponse est : <strong>${displayCorrect}</strong>`;
+        window.__lectLastFeedback = isCorrect ? { ok: true } : { ok: false, correct: displayCorrect };
+        resultEl.innerHTML = t3('❌ Mauvaise réponse. La bonne réponse est : ', '❌ 回答错误。正确答案是：', '❌ Wrong answer. The correct answer is: ') + `<strong>${displayCorrect}</strong>`;
     }
 
     document.getElementById('feedbackExplanation').textContent = q.explanation || '';
@@ -333,18 +341,18 @@ function nextQuestion() {
         currentQuestionIndex++;
         renderQuestion(currentQuestionIndex);
     } else {
-        showToast('🎉 Article terminé !', 'success');
+        showToast(t3('🎉 Article terminé !', '🎉 文章完成！', '🎉 Article finished!'), 'success');
         setTimeout(() => {
             if (currentArticleIndex < sessionArticles.length - 1) {
                 currentArticleIndex++;
                 loadArticle(currentArticleIndex);
             } else {
-                document.getElementById('questionText').textContent = '🎉 Tous les articles de cette série sont terminés !';
+                document.getElementById('questionText').textContent = t3('🎉 Tous les articles de cette série sont terminés !', '🎉 本组所有文章已完成！', '🎉 All articles in this series are finished!');
                 document.getElementById('answerArea').innerHTML = '';
                 document.getElementById('feedbackArea').style.display = 'none';
                 document.getElementById('btnNext').disabled = true;
                 document.getElementById('btnCheck').disabled = true;
-                showToast('🎉 Série terminée ! Cliquez sur "Nouvelle série" pour continuer.', 'success');
+                showToast(t3('🎉 Série terminée ! Cliquez sur "Nouvelle série" pour continuer.', '🎉 本组已完成！点击“新的一组”继续。', '🎉 Series finished! Click "New series" to continue.'), 'success');
             }
         }, 600);
     }
@@ -355,7 +363,7 @@ function prevArticle() {
         currentArticleIndex--;
         loadArticle(currentArticleIndex);
     } else {
-        showToast('C\'est déjà le premier article', 'info');
+        showToast(t3('C\'est déjà le premier article', '已经是第一篇文章了', 'This is already the first article'), 'info');
     }
 }
 
@@ -364,13 +372,13 @@ function nextArticle() {
         currentArticleIndex++;
         loadArticle(currentArticleIndex);
     } else {
-        showToast('Dernier article de cette série', 'info');
+        showToast(t3('Dernier article de cette série', '已是本组最后一篇文章', 'Last article of this series'), 'info');
     }
 }
 
 async function reshuffleArticles() {
     await loadArticlesForLevel();
-    showToast('🔄 Nouvelle série chargée !', 'info');
+    showToast(t3('🔄 Nouvelle série chargée !', '🔄 新的一组已加载！', '🔄 New series loaded!'), 'info');
 }
 
 // ============================================================
@@ -385,7 +393,7 @@ function openImageModal(imageUrl, caption) {
         modal.innerHTML = `
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3><i class="fas fa-image"></i> Aperçu de l'image</h3>
+                    <h3><i class="fas fa-image"></i> ${t3('Aperçu de l\'image', '图片预览', 'Image preview')}</h3>
                     <button class="close-modal" onclick="closeImageModal()">&times;</button>
                 </div>
                 <div class="modal-body">
@@ -493,10 +501,31 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (!user) return;
 
     currentUser = user;
-    document.getElementById('userName').textContent = user.name || 'Élève';
+    document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    document.title = t3('Lecture · FLE - Mille Voiles', '阅读 · 法语 - Mille Voiles', 'Reading · French - Mille Voiles');
 
     await loadArticlesForLevel();
     await updateProgress();
+});
+
+// ============================================================
+// Changement de langue : ré-appliquer les libellés de l'écran courant
+// (compteur, nombre de questions, résultat) sans toucher à l'état.
+// ============================================================
+document.addEventListener('mv:langchange', function () {
+    document.title = t3('Lecture · FLE - Mille Voiles', '阅读 · 法语 - Mille Voiles', 'Reading · French - Mille Voiles');
+    if (currentQuestions.length) {
+        var c = document.getElementById('exerciseCounter');
+        if (c) c.textContent = t3('Question', '问题', 'Question') + ' ' + (currentQuestionIndex + 1) + ' / ' + currentQuestions.length;
+        var qc = document.getElementById('articleQuestionCount');
+        if (qc && qc.textContent.trim() !== '') qc.textContent = currentQuestions.length + ' ' + (currentQuestions.length > 1 ? t3('questions', '道题', 'questions') : t3('question', '道题', 'question'));
+    }
+    var lf = window.__lectLastFeedback;
+    var r = document.getElementById('feedbackResult');
+    if (lf && r && answered) {
+        r.innerHTML = lf.ok ? t3('✅ Bonne réponse !', '✅ 回答正确！', '✅ Correct answer!')
+            : t3('❌ Mauvaise réponse. La bonne réponse est : ', '❌ 回答错误。正确答案是：', '❌ Wrong answer. The correct answer is: ') + '<strong>' + lf.correct + '</strong>';
+    }
 });
 
 // ============================================================

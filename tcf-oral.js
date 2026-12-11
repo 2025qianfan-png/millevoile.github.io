@@ -38,11 +38,11 @@ function parseToken(t) {
 }
 function verifyUser() {
     const t = getToken();
-    if (!t) { showToast('Veuillez vous connecter', 'warning'); setTimeout(() => location.href = '/francais/', 1500); return null; }
+    if (!t) { showToast(t3('Veuillez vous connecter', '请先登录', 'Please log in first'), 'warning'); setTimeout(() => location.href = '/francais/', 1500); return null; }
     const u = parseToken(t);
-    if (!u) { showToast('Session invalide', 'error'); setTimeout(() => location.href = '/francais/', 1500); return null; }
+    if (!u) { showToast(t3('Session invalide', '会话无效', 'Invalid session'), 'error'); setTimeout(() => location.href = '/francais/', 1500); return null; }
     if (u.expiry && new Date(u.expiry) < new Date()) {
-        showToast('Session expirée', 'error'); setTimeout(() => location.href = '/francais/', 1500); return null;
+        showToast(t3('Session expirée', '会话已过期', 'Session expired'), 'error'); setTimeout(() => location.href = '/francais/', 1500); return null;
     }
     return u;
 }
@@ -50,6 +50,13 @@ function verifyUser() {
 // ============================================================
 // UI
 // ============================================================
+// P3 三语：界面文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+function t3(fr, zh, en) {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    return l === 'zh' ? zh : (l === 'en' ? en : fr);
+}
+
 function showToast(msg, type = 'info') {
     let c = document.getElementById('toastContainer');
     if (!c) { c = document.createElement('div'); c.id = 'toastContainer'; c.className = 'toast-container'; document.body.appendChild(c); }
@@ -67,7 +74,7 @@ function escapeHtml(s) {
     return d.innerHTML;
 }
 function showLoading(text) {
-    document.getElementById('loadingText').textContent = text || 'Traitement...';
+    document.getElementById('loadingText').textContent = text || t3('Traitement...', '处理中…', 'Processing...');
     document.getElementById('loadingOverlay').style.display = 'flex';
 }
 function hideLoading() {
@@ -190,7 +197,7 @@ function startTimer(taskCode) {
     const bar = document.getElementById('timerBar');
     if (bar) bar.style.display = 'flex';
     const tEl = document.getElementById('timerTask');
-    if (tEl) tEl.textContent = 'Tâche ' + taskCode.slice(-1);
+    if (tEl) tEl.textContent = t3('Tâche ', '任务 ', 'Task ') + taskCode.slice(-1);
 
     timerInterval = setInterval(() => {
         timerSeconds++;
@@ -219,7 +226,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const user = verifyUser();
     if (!user) return;
     currentUser = user;
-    document.getElementById('userName').textContent = user.name || 'Élève';
+    document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    document.title = t3('TCF IRN · Expression orale - Mille Voiles', 'TCF IRN · 口语 - Mille Voiles', 'TCF IRN · Speaking - Mille Voiles');
 
     let retries = 0;
     while (!window.supabaseAuth && retries < 20) {
@@ -254,7 +262,7 @@ async function switchTask(task) {
 window.switchTask = switchTask;
 
 async function loadTask(task) {
-    showLoading('Chargement...');
+    showLoading(t3('Chargement...', '加载中…', 'Loading...'));
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
 
@@ -280,7 +288,7 @@ async function loadTask(task) {
         }
     } catch (e) {
         console.error(e);
-        showToast('Erreur de chargement', 'error');
+        showToast(t3('Erreur de chargement', '加载失败', 'Loading error'), 'error');
     } finally {
         hideLoading();
     }
@@ -292,7 +300,7 @@ async function loadTask(task) {
 function renderTopics() {
     const container = document.getElementById('topicsList');
     if (allTopics.length === 0) {
-        container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>Aucun sujet</p></div>';
+        container.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>' + t3('Aucun sujet', '暂无题目', 'No topics') + '</p></div>';
         return;
     }
     const groups = {};
@@ -341,7 +349,7 @@ async function selectTopic(topicId) {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     practiceStartTime = null;
 
-    showLoading('Chargement...');
+    showLoading(t3('Chargement...', '加载中…', 'Loading...'));
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
         const { data: samples } = await supabase
@@ -364,7 +372,7 @@ window.selectTopic = selectTopic;
 // ============================================================
 async function startExaminerOpening() {
     const statusEl = document.getElementById('status');
-    statusEl.textContent = '🤖 L\'examinateur vous parle...';
+    statusEl.textContent = t3('🤖 L\'examinateur vous parle...', '🤖 考官正在说话…', '🤖 The examiner is speaking...');
 
     try {
         const scenarioFr = selectedTopic.scenario_fr || '';
@@ -388,7 +396,7 @@ async function startExaminerOpening() {
 
         if (!text || text.trim().length < 3) {
             console.error('❌ text 为空，result =', result);
-            throw new Error('Réponse IA vide — vérifier la console');
+            throw new Error(t3('Réponse IA vide — vérifier la console', 'AI 回复为空，请查看控制台', 'Empty AI response — check the console'));
         }
 
         currentExaminer = examiner;
@@ -396,11 +404,11 @@ async function startExaminerOpening() {
         chatMessages.push({ role: 'ai', text, mood });
         renderChat();
         speakFrench(text, examiner);
-        statusEl.textContent = '🎤 À vous de répondre. Appuyez sur le micro.';
+        statusEl.textContent = t3('🎤 À vous de répondre. Appuyez sur le micro.', '🎤 请回答，点击麦克风。', '🎤 Your turn. Tap the microphone.');
     } catch (e) {
         console.error('❌ Erreur opening:', e);
         statusEl.textContent = '❌ ' + e.message;
-        showToast('Erreur: ' + e.message, 'error');
+        showToast(t3('Erreur : ', '错误：', 'Error: ') + e.message, 'error');
     }
 }
 
@@ -410,14 +418,14 @@ async function startExaminerOpening() {
 function renderDetail() {
     const container = document.getElementById('detailPanel');
     if (!selectedTopic) {
-        container.innerHTML = '<div class="empty-state"><i class="fas fa-hand-pointer"></i><p>Sélectionnez un sujet</p></div>';
+        container.innerHTML = '<div class="empty-state"><i class="fas fa-hand-pointer"></i><p>' + t3('Sélectionnez un sujet', '请选择一个题目', 'Select a topic') + '</p></div>';
         return;
     }
     let html = '';
 
     if (selectedTopic.scenario_fr) {
         html += '<div class="detail-scenario">';
-        html += '<div class="detail-prompt-label">🎭 Scénario</div>';
+        html += '<div class="detail-prompt-label">' + t3('🎭 Scénario', '🎭 情景', '🎭 Scenario') + '</div>';
         html += '<div class="detail-scenario-fr">' + escapeHtml(selectedTopic.scenario_fr) + '</div>';
         if (selectedTopic.scenario_zh) {
             html += '<div class="detail-scenario-zh">' + escapeHtml(selectedTopic.scenario_zh) + '</div>';
@@ -426,14 +434,14 @@ function renderDetail() {
     }
 
     html += '<div class="detail-prompt">';
-    html += '<div class="detail-prompt-label">📌 ' + (currentTask === 'tache2' ? 'Votre mission' : 'Question de l\'examinateur') + '</div>';
+    html += '<div class="detail-prompt-label">📌 ' + (currentTask === 'tache2' ? t3('Votre mission', '您的任务', 'Your mission') : t3('Question de l\'examinateur', '考官问题', 'Examiner question')) + '</div>';
     html += '<div class="detail-prompt-fr">« ' + escapeHtml(selectedTopic.prompt_fr) + ' »</div>';
     html += '<div class="detail-prompt-zh">' + escapeHtml(selectedTopic.prompt_zh) + '</div>';
     html += '</div>';
 
     if (selectedTopic.examiner_focus_fr) {
         html += '<div class="detail-focus">';
-        html += '<i class="fas fa-bullseye"></i> <strong>Ce que l\'examinateur cherche :</strong><br>';
+        html += '<i class="fas fa-bullseye"></i> <strong>' + t3('Ce que l\'examinateur cherche :', '考官关注点：', 'What the examiner is looking for:') + '</strong><br>';
         html += escapeHtml(selectedTopic.examiner_focus_fr);
         if (selectedTopic.examiner_focus_zh) {
             html += '<br><small style="color:#999;">' + escapeHtml(selectedTopic.examiner_focus_zh) + '</small>';
@@ -468,7 +476,7 @@ function renderDetail() {
 // ============================================================
 async function startRecording() {
     unlockTTS();
-    if (!selectedTopic) { showToast('Sélectionnez un sujet d\'abord', 'warning'); return; }
+    if (!selectedTopic) { showToast(t3('Sélectionnez un sujet d\'abord', '请先选择一个题目', 'Please select a topic first'), 'warning'); return; }
     if (isProcessing) return;
 
     try {
@@ -501,7 +509,7 @@ async function startRecording() {
 
             silenceTimer = setTimeout(() => {
                 if (!hasSpoken) {
-                    document.getElementById('status').textContent = '🤫 L\'examinateur attend votre réponse...';
+                    document.getElementById('status').textContent = t3('🤫 L\'examinateur attend votre réponse...', '🤫 考官在等您的回答…', '🤫 The examiner is waiting for your answer...');
                 }
             }, 5000);
         } catch (e) { /* ignore */ }
@@ -512,10 +520,10 @@ async function startRecording() {
 
         document.getElementById('micBtn').style.display = 'none';
         document.getElementById('stopBtn').style.display = 'inline-flex';
-        document.getElementById('status').textContent = '🎤 Enregistrement en cours...';
+        document.getElementById('status').textContent = t3('🎤 Enregistrement en cours...', '🎤 正在录音…', '🎤 Recording...');
     } catch (e) {
         console.error(e);
-        showToast('Micro non autorisé', 'error');
+        showToast(t3('Micro non autorisé', '未授权麦克风', 'Microphone not allowed'), 'error');
     }
 }
 
@@ -534,7 +542,7 @@ function stopRecording() {
         isRecording = false;
         document.getElementById('micBtn').style.display = 'inline-flex';
         document.getElementById('stopBtn').style.display = 'none';
-        document.getElementById('status').textContent = '⏳ Traitement...';
+        document.getElementById('status').textContent = t3('⏳ Traitement...', '⏳ 处理中…', '⏳ Processing...');
     }
 }
 
@@ -546,7 +554,7 @@ async function processAudio(blob) {
     try {
         const userText = await window.supabaseAuth.transcribeAudioOral(blob);
         if (!userText || userText.trim().length < 2) {
-            document.getElementById('status').textContent = '❌ Aucune parole détectée';
+            document.getElementById('status').textContent = t3('❌ Aucune parole détectée', '❌ 未检测到语音', '❌ No speech detected');
             isProcessing = false;
             return;
         }
@@ -554,7 +562,7 @@ async function processAudio(blob) {
         chatMessages.push({ role: 'user', text: userText });
         renderChat();
 
-        document.getElementById('status').textContent = '🤖 L\'examinateur répond...';
+        document.getElementById('status').textContent = t3('🤖 L\'examinateur répond...', '🤖 考官正在回答…', '🤖 The examiner is answering...');
 
         const result = await window.supabaseAuth.examinerReplyOral(
             currentTask, selectedTopic.prompt_fr, selectedTopic.title_fr,
@@ -566,13 +574,13 @@ async function processAudio(blob) {
         const { text, mood } = extractTextAndMood(result);
 
         if (!text || text.trim().length < 3) {
-            throw new Error('Réponse IA vide (follow-up)');
+            throw new Error(t3('Réponse IA vide (follow-up)', 'AI 回复为空（追问）', 'Empty AI response (follow-up)'));
         }
 
         chatMessages.push({ role: 'ai', text, mood });
         renderChat();
         speakFrench(text, currentExaminer);
-        document.getElementById('status').textContent = '🎤 À vous. Appuyez sur le micro.';
+        document.getElementById('status').textContent = t3('🎤 À vous. Appuyez sur le micro.', '🎤 请回答，点击麦克风。', '🎤 Your turn. Tap the microphone.');
     } catch (e) {
         console.error('❌ Erreur processAudio:', e);
         document.getElementById('status').textContent = '❌ ' + e.message;
@@ -588,19 +596,19 @@ async function processAudio(blob) {
 function renderChat() {
     const box = document.getElementById('chatHistory');
     if (chatMessages.length === 0) {
-        box.innerHTML = '<div class="chat-empty"><i class="fas fa-comments"></i><p>L\'examinateur va commencer...</p></div>';
+        box.innerHTML = '<div class="chat-empty"><i class="fas fa-comments"></i><p>' + t3('L\'examinateur va commencer...', '考官马上开始…', 'The examiner is about to start...') + '</p></div>';
         return;
     }
     let html = '';
     chatMessages.forEach((m, i) => {
         const cls = m.role === 'user' ? 'user' : 'ai';
         const mood = m.mood ? ' mood-' + m.mood : '';
-        const label = m.role === 'user' ? 'Vous' : 'Examinateur';
+        const label = m.role === 'user' ? t3('Vous', '您', 'You') : t3('Examinateur', '考官', 'Examiner');
         html += '<div class="chat-message ' + cls + mood + '">';
         html += '<span class="msg-label">' + label + '</span>';
         html += '<span class="msg-text">' + escapeHtml(m.text) + '</span>';
         if (m.role === 'ai') {
-            html += '<button class="replay-btn" onclick="replayMessage(' + i + ')" title="Réécouter">🔊</button>';
+            html += '<button class="replay-btn" onclick="replayMessage(' + i + ')" title="' + t3('Réécouter', '重听', 'Listen again') + '">🔊</button>';
         }
         html += '</div>';
     });
@@ -619,10 +627,10 @@ window.replayMessage = replayMessage;
 // ============================================================
 async function endPractice() {
     const userCount = chatMessages.filter(m => m.role === 'user').length;
-    if (userCount === 0) { showToast('Parlez d\'abord avant d\'évaluer', 'warning'); return; }
+    if (userCount === 0) { showToast(t3('Parlez d\'abord avant d\'évaluer', '请先开口回答再评分', 'Please speak before evaluating'), 'warning'); return; }
 
     stopTimer();
-    showLoading('Évaluation en cours...');
+    showLoading(t3('Évaluation en cours...', '评分中…', 'Evaluating...'));
     try {
         const duration = practiceStartTime ? Math.round((Date.now() - practiceStartTime) / 1000) : 0;
         const result = await window.supabaseAuth.evaluateOralAnswer(
@@ -632,7 +640,7 @@ async function endPractice() {
             const supabase = window.supabaseAuth.getSupabaseClient();
             await supabase.from('tcf_oral_practice').insert([{
                 user_id: currentUser.userId || currentUser.id || 'unknown',
-                user_name: currentUser.name || 'Élève',
+                user_name: currentUser.name || t3('Élève', '学生', 'Student'),
                 task_code: currentTask,
                 topic_id: selectedTopic.id,
                 user_transcript: chatMessages.filter(m => m.role === 'user').map(m => m.text).join('\n---\n'),
@@ -646,7 +654,7 @@ async function endPractice() {
         showReport(result);
     } catch (e) {
         console.error(e);
-        showToast('Erreur: ' + e.message, 'error');
+        showToast(t3('Erreur : ', '错误：', 'Error: ') + e.message, 'error');
     } finally {
         hideLoading();
     }
@@ -676,7 +684,7 @@ window.closeReport = closeReport;
 
 function copyReport() {
     const text = document.getElementById('reportBody').innerText;
-    navigator.clipboard.writeText(text).then(() => showToast('Copié !', 'success'));
+    navigator.clipboard.writeText(text).then(() => showToast(t3('Copié !', '已复制！', 'Copied!'), 'success'));
 }
 window.copyReport = copyReport;
 
@@ -694,6 +702,19 @@ async function resetPractice() {
     }
 }
 window.resetPractice = resetPractice;
+
+// ============================================================
+// Changement de langue : ré-appliquer les libellés (dialogue, détail,
+// liste des sujets, minuteur) sans toucher à l'enregistrement.
+// ============================================================
+document.addEventListener('mv:langchange', function () {
+    document.title = t3('TCF IRN · Expression orale - Mille Voiles', 'TCF IRN · 口语 - Mille Voiles', 'TCF IRN · Speaking - Mille Voiles');
+    renderChat();
+    if (selectedTopic) renderDetail();
+    if (allTopics.length) renderTopics();
+    var tEl = document.getElementById('timerTask');
+    if (tEl && timerInterval) tEl.textContent = t3('Tâche ', '任务 ', 'Task ') + currentTask.slice(-1);
+});
 
 document.querySelectorAll('.modal').forEach(m => {
     m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); });
