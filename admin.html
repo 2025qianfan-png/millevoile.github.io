@@ -147,12 +147,27 @@
 </button>
 <div class="container">
 <button class="admin-tab active" data-tab="users" data-scope="both"><i class="fas fa-users"></i> <span data-i18n="tab.users">Utilisateurs</span></button>
+<div class="tab-group" data-group="civique">
+<button type="button" class="tab-group-btn" aria-expanded="false" aria-haspopup="true"><i class="fas fa-graduation-cap"></i> <span data-i18n="tabGroup.civique">Examen civique</span> <i class="fas fa-chevron-down chev"></i></button>
+<div class="tab-group-menu">
 <button class="admin-tab" data-tab="prereg" data-scope="civique"><i class="fas fa-user-plus"></i> <span data-i18n="tab.prereg">Pré-inscriptions</span> <span class="tab-count" id="preRegCount">0</span></button>
 <button class="admin-tab" data-tab="civique-courses" data-scope="civique"><i class="fas fa-graduation-cap"></i> <span data-i18n="tab.civique">Cours Civique</span></button>
-<button class="admin-tab" data-tab="french-courses" data-scope="francais"><i class="fas fa-language"></i> <span data-i18n="tab.french">Cours Français</span></button>
 <button class="admin-tab" data-tab="student-exams" data-scope="both"><i class="fas fa-file-signature"></i> <span data-i18n="tab.exams">Examens élèves</span></button>
+</div>
+</div>
+<div class="tab-group" data-group="francais">
+<button type="button" class="tab-group-btn" aria-expanded="false" aria-haspopup="true"><i class="fas fa-language"></i> <span data-i18n="tabGroup.french">Français</span> <i class="fas fa-chevron-down chev"></i></button>
+<div class="tab-group-menu">
+<button class="admin-tab" data-tab="french-courses" data-scope="francais"><i class="fas fa-language"></i> <span data-i18n="tab.french">Cours Français</span></button>
+</div>
+</div>
+<div class="tab-group" data-group="tools">
+<button type="button" class="tab-group-btn" aria-expanded="false" aria-haspopup="true"><i class="fas fa-toolbox"></i> <span data-i18n="tabGroup.tools">Outils</span> <i class="fas fa-chevron-down chev"></i></button>
+<div class="tab-group-menu">
 <button class="admin-tab" data-tab="meeting-links" data-scope="both"><i class="fas fa-video"></i> <span data-i18n="tab.meetingLinks">Liens Meet</span></button>
 <button class="admin-tab" data-tab="calendar" data-scope="both"><i class="fas fa-calendar-alt"></i> <span data-i18n="tab.calendar">Calendrier</span></button>
+</div>
+</div>
 </div></nav>
 
 <!-- ============================================================

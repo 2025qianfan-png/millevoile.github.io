@@ -77,6 +77,10 @@ const I18N = {
         'tab.exams': 'Examens élèves',
         'tab.calendar': 'Calendrier',
 
+        'tabGroup.civique': 'Examen civique',
+        'tabGroup.french': 'Français',
+        'tabGroup.tools': 'Outils',
+
         'stat.total': 'Total',
         'stat.teachers': 'Intervenants',
         'stat.stuCivique': 'Élèves Civique',
@@ -423,6 +427,10 @@ const I18N = {
         'tab.exams': '学生考试',
         'tab.calendar': '日历',
 
+        'tabGroup.civique': '公民考试',
+        'tabGroup.french': '法语',
+        'tabGroup.tools': '工具',
+
         'stat.total': '总数',
         'stat.teachers': '教师',
         'stat.stuCivique': '公民课学员',
@@ -757,6 +765,9 @@ const I18N = {
         'tab.french': 'French lessons',
         'tab.exams': 'Student exams',
         'tab.calendar': 'Calendar',
+        'tabGroup.civique': 'Civic exam',
+        'tabGroup.french': 'French',
+        'tabGroup.tools': 'Tools',
         'stat.total': 'Total',
         'stat.teachers': 'Teachers',
         'stat.stuCivique': 'Civic students',
@@ -1902,7 +1913,34 @@ function applyMode() {
         const visible = scope === 'both' || currentMode === 'all' || scope === currentMode;
         tab.classList.toggle('hidden', !visible);
     });
+    updateTabGroups();
     if (typeof updateMenuLabel === 'function') updateMenuLabel();
+}
+
+// ---------- 选项卡分组下拉菜单 ----------
+// 组里所有选项卡都被按 scope 藏起来时，整个组也藏起来；组里有激活项时组按钮高亮
+function updateTabGroups() {
+    document.querySelectorAll('.tab-group').forEach(group => {
+        const tabs = group.querySelectorAll('.admin-tab');
+        const anyVisible = Array.from(tabs).some(t => !t.classList.contains('hidden'));
+        group.classList.toggle('hidden', !anyVisible);
+        if (!anyVisible) group.classList.remove('open');
+    });
+    updateGroupActive();
+}
+function updateGroupActive() {
+    document.querySelectorAll('.tab-group').forEach(group => {
+        group.classList.toggle('has-active', !!group.querySelector('.admin-tab.active'));
+    });
+}
+function closeTabGroups(except) {
+    document.querySelectorAll('.tab-group.open').forEach(g => {
+        if (g !== except) {
+            g.classList.remove('open');
+            const b = g.querySelector('.tab-group-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+        }
+    });
 }
 
 // ---------- 汉堡菜单（手机端） ----------
@@ -1934,6 +1972,21 @@ function bindTabs() {
     }
     updateMenuLabel();
 
+    // 分组下拉：点组标题展开/收起，点外面或按 Esc 收起
+    document.querySelectorAll('.tab-group-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.stopPropagation();
+            const group = btn.closest('.tab-group');
+            const willOpen = !group.classList.contains('open');
+            closeTabGroups(group);
+            group.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.tab-group')) closeTabGroups(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTabGroups(); });
+    updateTabGroups();
+
     document.querySelectorAll('.admin-tab').forEach(btn => {
         btn.addEventListener('click', function() {
             const tab = this.dataset.tab;
@@ -1947,6 +2000,8 @@ function bindTabs() {
             else document.body.setAttribute('data-theme', 'civique');
 
             updateMenuLabel();
+            updateGroupActive();
+            closeTabGroups();
             closeMenu();
             if (tab === 'calendar') renderCalendar();
             if (tab === 'meeting-links') renderMeetingLinksList();   // 🔥 加这一行

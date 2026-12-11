@@ -238,29 +238,27 @@ input, select, textarea { font-family: inherit; }
 
 .admin-tabs .container {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    row-gap: 0;
     padding-top: 8px;
     padding-bottom: 0;
-    scrollbar-width: none;
 }
-.admin-tabs .container::-webkit-scrollbar { display: none; }
 
 .admin-tab {
     flex-shrink: 0;
-    padding: 12px 22px;
+    padding: 10px 16px;
     border: none;
     background: transparent;
     border-radius: 10px 10px 0 0;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--medium-gray);
     cursor: pointer;
     transition: var(--transition);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     white-space: nowrap;
     border-bottom: 3px solid transparent;
 }
@@ -288,6 +286,60 @@ input, select, textarea { font-family: inherit; }
 }
 
 .admin-tab.hidden { display: none; }
+
+/* ============================================================
+   6b. 选项卡分组下拉菜单（桌面：点开下拉；手机：手风琴）
+   ============================================================ */
+.tab-group { position: relative; flex-shrink: 0; }
+.tab-group.hidden { display: none; }
+
+.tab-group-btn {
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 10px 10px 0 0;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--medium-gray);
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+}
+.tab-group-btn:hover { background: rgba(0,64,128,0.05); color: var(--primary); }
+.tab-group-btn .chev { font-size: 0.7rem; transition: transform 0.2s; }
+.tab-group.open .tab-group-btn .chev { transform: rotate(180deg); }
+.tab-group.has-active .tab-group-btn { color: var(--primary); border-bottom-color: var(--accent); font-weight: 700; }
+
+.tab-group-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+    padding: 6px;
+    z-index: 60;
+}
+.tab-group.open .tab-group-menu { display: block; }
+.tab-group-menu .admin-tab {
+    display: flex;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    text-align: left;
+}
+.tab-group-menu .admin-tab:hover { background: rgba(0,64,128,0.05); }
+.tab-group-menu .admin-tab.active { background: var(--light-gray); border-left-color: var(--accent); }
 
 @media (max-width: 640px) {
     .admin-tab { padding: 10px 16px; font-size: 0.82rem; }
@@ -2499,6 +2551,7 @@ tbody tr.expired-row:hover { background: rgba(231,76,60,0.15) !important; }
     .admin-tabs .container {
         display: none;
         flex-direction: column;
+        flex-wrap: nowrap;
         gap: 0;
         padding: 0;
         overflow: visible;
@@ -2525,4 +2578,30 @@ tbody tr.expired-row:hover { background: rgba(231,76,60,0.15) !important; }
     }
     .admin-tab.active { background: var(--light-gray); border-left-color: var(--accent); }
     .admin-tab .tab-count { margin-left: auto; }
+
+    /* 分组下拉变手风琴：组标题一行，点开下面列出组内选项 */
+    .tab-group { width: 100%; }
+    .tab-group-btn {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 0.98rem;
+        border-radius: 0;
+        border-bottom: none;
+        border-top: 1px solid #f1f3f5;
+        border-left: 4px solid transparent;
+        justify-content: flex-start;
+    }
+    .tab-group-btn .chev { margin-left: auto; }
+    .tab-group.has-active .tab-group-btn { background: var(--light-gray); border-left-color: var(--accent); }
+    .tab-group-menu {
+        position: static;
+        display: none;
+        min-width: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+    }
+    .tab-group.open .tab-group-menu { display: flex; flex-direction: column; }
+    .tab-group-menu .admin-tab { padding: 13px 20px 13px 44px; border-top: 1px solid #f1f3f5; }
 }
