@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Espace Intervenant - Français · FLE</title>
+    <title data-i18n="backend.teacherTitle">Espace Intervenant - Français · FLE</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -696,11 +696,11 @@
 
         <!-- COURSES -->
         <div class="section-header">
-            <h2><i class="fas fa-calendar-alt"></i> Mes cours</h2>
+            <h2><i class="fas fa-calendar-alt"></i> <span data-i18n="ft.coursesTitle">Mes cours</span></h2>
             <div class="filter-group">
-                <button class="filter-btn active" data-filter="all">📋 Tous</button>
-                <button class="filter-btn" data-filter="upcoming">📅 À venir</button>
-                <button class="filter-btn" data-filter="past">📜 Terminés</button>
+                <button class="filter-btn active" data-filter="all" data-i18n="ft.filterAll">📋 Tous</button>
+                <button class="filter-btn" data-filter="upcoming" data-i18n="ft.filterUpcoming">📅 À venir</button>
+                <button class="filter-btn" data-filter="past" data-i18n="ft.filterPast">📜 Terminés</button>
             </div>
         </div>
 
@@ -860,7 +860,10 @@
                 'ft.reasonLeave': "📖 Congé de l'élève",
                 'ft.reasonBusy': "👨‍🏫 Indisponibilité de l'intervenant",
                 'ft.reasonAbsent': "❌ Absence de l'élève", 'ft.reasonOther': '📝 Autre',
-                'ft.customReasonPh': 'Précisez le motif...', 'ft.cancelConfirm': 'Confirmer'
+                'ft.customReasonPh': 'Précisez le motif...', 'ft.cancelConfirm': 'Confirmer',
+                'ft.coursesTitle': 'Mes cours', 'ft.filterAll': '📋 Tous',
+                'ft.filterUpcoming': '📅 À venir', 'ft.filterPast': '📜 Terminés',
+                'ft.loading': 'Chargement...', 'ft.loadError': 'Erreur de chargement'
             },
             zh: {
                 'ft.editTitle': '修改课程', 'ft.editLocation': '地点',
@@ -877,7 +880,10 @@
                 'ft.reasonLeave': '📖 学生请假',
                 'ft.reasonBusy': '👨‍🏫 老师有事',
                 'ft.reasonAbsent': '❌ 学生缺席', 'ft.reasonOther': '📝 其他',
-                'ft.customReasonPh': '请说明原因…', 'ft.cancelConfirm': '确认'
+                'ft.customReasonPh': '请说明原因…', 'ft.cancelConfirm': '确认',
+                'ft.coursesTitle': '我的课程', 'ft.filterAll': '📋 全部',
+                'ft.filterUpcoming': '📅 待上课', 'ft.filterPast': '📜 已完成',
+                'ft.loading': '加载中…', 'ft.loadError': '加载出错'
             },
             en: {
                 'ft.editTitle': 'Edit the course', 'ft.editLocation': 'Location',
@@ -894,7 +900,10 @@
                 'ft.reasonLeave': '📖 Student on leave',
                 'ft.reasonBusy': '👨‍🏫 Teacher unavailable',
                 'ft.reasonAbsent': '❌ Student absent', 'ft.reasonOther': '📝 Other',
-                'ft.customReasonPh': 'Please specify the reason...', 'ft.cancelConfirm': 'Confirm'
+                'ft.customReasonPh': 'Please specify the reason...', 'ft.cancelConfirm': 'Confirm',
+                'ft.coursesTitle': 'My courses', 'ft.filterAll': '📋 All',
+                'ft.filterUpcoming': '📅 Upcoming', 'ft.filterPast': '📜 Completed',
+                'ft.loading': 'Loading...', 'ft.loadError': 'Loading error'
             }
         });
 
@@ -922,15 +931,16 @@
         function formatDate(dateStr) {
             if (!dateStr) return '-';
             var d = new Date(dateStr);
-            return d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            var loc = t3('fr-FR', 'zh-CN', 'en-GB');
+            return d.toLocaleDateString(loc) + ' ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
         }
 
         function getCourseTypeLabel(type) {
             var map = {
-                'beginner': '🌱 Débutant',
-                'intermediate': '📈 Intermédiaire',
-                'advanced': '🎯 Avancé',
-                'business': '💼 Affaires',
+                'beginner': t3('🌱 Débutant', '🌱 初级', '🌱 Beginner'),
+                'intermediate': t3('📈 Intermédiaire', '📈 中级', '📈 Intermediate'),
+                'advanced': t3('🎯 Avancé', '🎯 高级', '🎯 Advanced'),
+                'business': t3('💼 Affaires', '💼 商务法语', '💼 Business'),
                 'delf': '📝 DELF',
                 'dalf': '📝 DALF',
                 'tcf': '📝 TCF',
@@ -941,10 +951,10 @@
 
         function getStatusLabel(status) {
             var map = {
-                'scheduled': '📅 Planifié',
-                'in_progress': '🔄 En cours',
-                'completed': '✅ Terminé',
-                'cancelled': '❌ Annulé'
+                'scheduled': t3('📅 Planifié', '📅 已安排', '📅 Scheduled'),
+                'in_progress': t3('🔄 En cours', '🔄 进行中', '🔄 In progress'),
+                'completed': t3('✅ Terminé', '✅ 已完成', '✅ Completed'),
+                'cancelled': t3('❌ Annulé', '❌ 已取消', '❌ Cancelled')
             };
             return map[status] || status;
         }
@@ -994,7 +1004,7 @@
             } catch (e) {
                 console.error('❌ 加载课程失败:', e);
                 document.getElementById('coursesContainer').innerHTML =
-                    '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Erreur de chargement</p><small style="color:#999;">' +
+                    '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>' + t3('Erreur de chargement', '加载出错', 'Loading error') + '</p><small style="color:#999;">' +
                     e.message + '</small></div>';
             }
         }
@@ -1017,7 +1027,7 @@
             }
             if (filtered.length === 0) {
                 container.innerHTML =
-                    '<div class="empty-state"><i class="fas fa-calendar-empty"></i><p>Aucun cours à afficher</p></div>';
+                    '<div class="empty-state"><i class="fas fa-calendar-empty"></i><p>' + t3('Aucun cours à afficher', '暂无课程', 'No courses to show') + '</p></div>';
                 return;
             }
             var html = '';
@@ -1047,12 +1057,12 @@
                 if (c.location) html += '<span><i class="fas fa-map-marker-alt"></i> ' + escapeHtml(c.location) + '</span>';
                 if (c.meeting_link) html +=
                     '<span><i class="fas fa-video"></i> <a href="' + c.meeting_link +
-                    '" target="_blank">Rejoindre</a></span>';
+                    '" target="_blank">' + t3('Rejoindre', '加入课堂', 'Join') + '</a></span>';
                 if (c.material_link) html +=
                     '<span><i class="fas fa-paperclip"></i> <a href="' + c.material_link +
-                    '" target="_blank">Support</a></span>';
+                    '" target="_blank">' + t3('Support', '课件', 'Materials') + '</a></span>';
                 if (isCancelled && c.cancel_reason) html +=
-                    '<span><i class="fas fa-info-circle"></i> Motif: ' + escapeHtml(c.cancel_reason) + '</span>';
+                    '<span><i class="fas fa-info-circle"></i> ' + t3('Motif : ', '原因：', 'Reason: ') + escapeHtml(c.cancel_reason) + '</span>';
                 if (c.student_rating) html +=
                     '<span><i class="fas fa-star" style="color:#f1c40f;"></i> ' + c.student_rating + '/5</span>';
                 if (c.student_comment) html +=
@@ -1062,23 +1072,23 @@
                 html += '<div class="course-actions">';
                 if (canStart) html +=
                     '<button class="action-btn start" onclick="startCourse(\'' + c.id +
-                    '\')"><i class="fas fa-play"></i> Démarrer</button>';
+                    '\')"><i class="fas fa-play"></i> ' + t3('Démarrer', '开始上课', 'Start') + '</button>';
                 if (canEnd) html +=
                     '<button class="action-btn end" onclick="endCourse(\'' + c.id +
-                    '\')"><i class="fas fa-stop"></i> Terminer</button>';
+                    '\')"><i class="fas fa-stop"></i> ' + t3('Terminer', '结束课程', 'End') + '</button>';
                 if (canEdit) html +=
                     '<button class="action-btn edit" onclick="openEditModal(\'' + c.id +
-                    '\')"><i class="fas fa-edit"></i> Modifier</button>';
+                    '\')"><i class="fas fa-edit"></i> ' + t3('Modifier', '修改', 'Edit') + '</button>';
                 if (canCancel) html +=
                     '<button class="action-btn cancel" onclick="openCancelModal(\'' + c.id +
-                    '\')"><i class="fas fa-ban"></i> Annuler</button>';
+                    '\')"><i class="fas fa-ban"></i> ' + t3('Annuler', '取消', 'Cancel') + '</button>';
                 if (canMaterial) html +=
                     '<button class="action-btn material" onclick="openMaterialModal(\'' + c.id +
-                    '\')"><i class="fas fa-paperclip"></i> Support</button>';
+                    '\')"><i class="fas fa-paperclip"></i> ' + t3('Support', '课件', 'Materials') + '</button>';
                 if (isCancelled) html +=
-                    '<button class="action-btn disabled"><i class="fas fa-ban"></i> Annulé</button>';
+                    '<button class="action-btn disabled"><i class="fas fa-ban"></i> ' + t3('Annulé', '已取消', 'Cancelled') + '</button>';
                 if (isCompleted && !canMaterial) html +=
-                    '<button class="action-btn disabled"><i class="fas fa-check"></i> Terminé</button>';
+                    '<button class="action-btn disabled"><i class="fas fa-check"></i> ' + t3('Terminé', '已完成', 'Completed') + '</button>';
                 html += '</div></div>';
             }
             container.innerHTML = html;
@@ -1321,6 +1331,11 @@
             sessionStorage.clear();
             localStorage.removeItem('french_user');
             window.location.href = 'francais.html';
+        });
+
+        // 切换语言时重绘课程列表（标签、状态、日期、按钮都跟着语言走）
+        document.addEventListener('mv:langchange', function() {
+            if (typeof allCourses !== 'undefined' && currentUser) { renderCourses(); updateStats(); }
         });
 
         // ============================================================

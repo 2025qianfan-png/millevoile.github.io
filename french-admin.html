@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Administration Français - Mille Voiles</title>
+    <title data-i18n="backend.adminFrTitle">Administration Français - Mille Voiles</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -850,7 +850,7 @@
                                 <tr><th>Nom</th><th>Rôle</th><th>Type</th><th>Niveau</th><th>📚 Crédits</th><th>🔑 Mot de passe</th><th>Expiration</th><th>Actions</th></tr>
                             </thead>
                             <tbody id="usersTableBody">
-                                <tr><td colspan="8" class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>
+                                <tr><td colspan="8" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -873,7 +873,7 @@
                                 <tr><th>Nom</th><th>Niveau</th><th>Durée</th><th>Prix</th><th>Validité</th><th>Accès</th><th>Actions</th></tr>
                             </thead>
                             <tbody id="examsTableBody">
-                                <tr><td colspan="7" class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>
+                                <tr><td colspan="7" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -896,7 +896,7 @@
                                 <tr><th>Type</th><th>Élève</th><th>Intervenant</th><th>Date</th><th>Durée</th><th>Statut</th><th>Actions</th></tr>
                             </thead>
                             <tbody id="coursesTableBody">
-                                <tr><td colspan="7" class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>
+                                <tr><td colspan="7" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -919,7 +919,7 @@
                                 <tr><th>Titre</th><th>Catégorie</th><th>Niveau</th><th>Type</th><th>Gratuit</th><th>Actions</th></tr>
                             </thead>
                             <tbody id="resourcesTableBody">
-                                <tr><td colspan="6" class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>
+                                <tr><td colspan="6" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -941,7 +941,7 @@
                                 <tr><th>Élève</th><th>Examen</th><th>Date inscription</th><th>Statut</th><th>Actions</th></tr>
                             </thead>
                             <tbody id="registrationsTableBody">
-                                <tr><td colspan="5" class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>
+                                <tr><td colspan="5" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -1308,8 +1308,8 @@
         }
 
         function getStatusBadge(status) {
-            var map = { 'scheduled': '<span class="badge badge-scheduled">📅 Planifié</span>', 'in_progress': '<span class="badge badge-in_progress">🔄 En cours</span>',
-                'completed': '<span class="badge badge-completed">✅ Terminé</span>', 'cancelled': '<span class="badge badge-cancelled">❌ Annulé</span>' };
+            var map = { 'scheduled': '<span class="badge badge-scheduled">' + t3('📅 Planifié', '📅 已安排', '📅 Scheduled') + '</span>', 'in_progress': '<span class="badge badge-in_progress">' + t3('🔄 En cours', '🔄 进行中', '🔄 In progress') + '</span>',
+                'completed': '<span class="badge badge-completed">' + t3('✅ Terminé', '✅ 已完成', '✅ Completed') + '</span>', 'cancelled': '<span class="badge badge-cancelled">' + t3('❌ Annulé', '❌ 已取消', '❌ Cancelled') + '</span>' };
             return map[status] || status;
         }
 
@@ -1322,7 +1322,8 @@
         function formatDate(dateStr) {
             if (!dateStr) return '-';
             var d = new Date(dateStr);
-            return d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            var loc = t3('fr-FR', 'zh-CN', 'en-GB');
+            return d.toLocaleDateString(loc) + ' ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
         }
 
         function showToast(msg, type) {
@@ -1405,7 +1406,7 @@
 
                 var tbody = document.getElementById('usersTableBody');
                 if (!data || data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Aucun utilisateur</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">' + t3('Aucun utilisateur', '暂无用户', 'No users') + '</td></tr>';
                     return;
                 }
 
@@ -1445,7 +1446,7 @@
             } catch (e) {
                 console.error('加载用户失败:', e);
                 document.getElementById('usersTableBody').innerHTML =
-                    '<tr><td colspan="8" class="empty-state">Erreur de chargement</td></tr>';
+                    '<tr><td colspan="8" class="empty-state">' + t3('Erreur de chargement', '加载出错', 'Loading error') + '</td></tr>';
             }
         }
 
@@ -1458,7 +1459,7 @@
                 allExams = data;
                 var tbody = document.getElementById('examsTableBody');
                 if (!data || data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Aucun examen</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">' + t3('Aucun examen', '暂无考试', 'No exams') + '</td></tr>';
                     return;
                 }
                 var html = '';
@@ -1470,8 +1471,8 @@
                     html += '<td>' + escapeHtml(e.duration || '-') + '</td>';
                     html += '<td>' + escapeHtml(e.price || '-') + '</td>';
                     html += '<td>' + escapeHtml(e.validity || '-') + '</td>';
-                    html += '<td>' + (e.is_locked ? '<span class="badge badge-locked">🔒 Réservé</span>' :
-                        '<span class="badge badge-free">✅ Libre</span>') + '</td>';
+                    html += '<td>' + (e.is_locked ? '<span class="badge badge-locked">' + t3('🔒 Réservé', '🔒 已锁定', '🔒 Reserved') + '</span>' :
+                        '<span class="badge badge-free">' + t3('✅ Libre', '✅ 开放', '✅ Open') + '</span>') + '</td>';
                     html += '<td>';
                     html += '<button class="action-btn btn-edit" data-id="' + e.id +
                         '" data-action="edit-exam"><i class="fas fa-edit"></i></button>';
@@ -1494,7 +1495,7 @@
             } catch (e) {
                 console.error('加载考试失败:', e);
                 document.getElementById('examsTableBody').innerHTML =
-                    '<tr><td colspan="7" class="empty-state">Erreur de chargement</td></tr>';
+                    '<tr><td colspan="7" class="empty-state">' + t3('Erreur de chargement', '加载出错', 'Loading error') + '</td></tr>';
             }
         }
 
@@ -1507,11 +1508,11 @@
                 allCourses = data;
                 var tbody = document.getElementById('coursesTableBody');
                 if (!data || data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Aucun cours</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">' + t3('Aucun cours', '暂无课程', 'No courses') + '</td></tr>';
                     return;
                 }
-                var typeMap = { 'beginner': '🌱 Débutant', 'intermediate': '📈 Intermédiaire', 'advanced': '🎯 Avancé',
-                    'business': '💼 Affaires', 'delf': '📝 DELF', 'dalf': '📝 DALF', 'tcf': '📝 TCF',
+                var typeMap = { 'beginner': t3('🌱 Débutant', '🌱 初级', '🌱 Beginner'), 'intermediate': t3('📈 Intermédiaire', '📈 中级', '📈 Intermediate'), 'advanced': t3('🎯 Avancé', '🎯 高级', '🎯 Advanced'),
+                    'business': t3('💼 Affaires', '💼 商务法语', '💼 Business'), 'delf': '📝 DELF', 'dalf': '📝 DALF', 'tcf': '📝 TCF',
                     'tcf_irn': '📝 TCF IRN' };
                 var html = '';
                 for (var i = 0; i < data.length; i++) {
@@ -1558,7 +1559,7 @@
             } catch (e) {
                 console.error('加载课程失败:', e);
                 document.getElementById('coursesTableBody').innerHTML =
-                    '<tr><td colspan="7" class="empty-state">Erreur de chargement</td></tr>';
+                    '<tr><td colspan="7" class="empty-state">' + t3('Erreur de chargement', '加载出错', 'Loading error') + '</td></tr>';
             }
         }
 
@@ -1571,11 +1572,11 @@
                 allResources = data;
                 var tbody = document.getElementById('resourcesTableBody');
                 if (!data || data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Aucune ressource</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">' + t3('Aucune ressource', '暂无资源', 'No resources') + '</td></tr>';
                     return;
                 }
-                var catMap = { 'vocabulary': '📖 Vocabulaire', 'grammar': '📘 Grammaire', 'listening': '🎧 Écoute',
-                    'reading': '📕 Lecture', 'speaking': '🗣️ Expression' };
+                var catMap = { 'vocabulary': t3('📖 Vocabulaire', '📖 词汇', '📖 Vocabulary'), 'grammar': t3('📘 Grammaire', '📘 语法', '📘 Grammar'), 'listening': t3('🎧 Écoute', '🎧 听力', '🎧 Listening'),
+                    'reading': t3('📕 Lecture', '📕 阅读', '📕 Reading'), 'speaking': t3('🗣️ Expression', '🗣️ 口语', '🗣️ Speaking') };
                 var html = '';
                 for (var i = 0; i < data.length; i++) {
                     var r = data[i];
@@ -1607,7 +1608,7 @@
             } catch (e) {
                 console.error('加载资源失败:', e);
                 document.getElementById('resourcesTableBody').innerHTML =
-                    '<tr><td colspan="6" class="empty-state">Erreur de chargement</td></tr>';
+                    '<tr><td colspan="6" class="empty-state">' + t3('Erreur de chargement', '加载出错', 'Loading error') + '</td></tr>';
             }
         }
 
@@ -1625,13 +1626,13 @@
                 allRegistrations = data || [];
                 var tbody = document.getElementById('registrationsTableBody');
                 if (!data || data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Aucune inscription</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" class="empty-state">' + t3('Aucune inscription', '暂无注册', 'No registrations') + '</td></tr>';
                     return;
                 }
-                var statusMap = { 'pending': '<span class="badge badge-pending">⏳ En attente</span>',
-                    'confirmed': '<span class="badge badge-confirmed">✅ Confirmée</span>',
-                    'completed': '<span class="badge badge-completed">🎉 Terminée</span>',
-                    'cancelled': '<span class="badge badge-cancelled">❌ Annulée</span>' };
+                var statusMap = { 'pending': '<span class="badge badge-pending">' + t3('⏳ En attente', '⏳ 待确认', '⏳ Pending') + '</span>',
+                    'confirmed': '<span class="badge badge-confirmed">' + t3('✅ Confirmée', '✅ 已确认', '✅ Confirmed') + '</span>',
+                    'completed': '<span class="badge badge-completed">' + t3('🎉 Terminée', '🎉 已完成', '🎉 Completed') + '</span>',
+                    'cancelled': '<span class="badge badge-cancelled">' + t3('❌ Annulée', '❌ 已取消', '❌ Cancelled') + '</span>' };
                 var html = '';
                 for (var i = 0; i < data.length; i++) {
                     var r = data[i];
@@ -1661,7 +1662,7 @@
             } catch (e) {
                 console.error('加载报名失败:', e);
                 document.getElementById('registrationsTableBody').innerHTML =
-                    '<tr><td colspan="5" class="empty-state">Erreur de chargement</td></tr>';
+                    '<tr><td colspan="5" class="empty-state">' + t3('Erreur de chargement', '加载出错', 'Loading error') + '</td></tr>';
             }
         }
 
@@ -2223,6 +2224,7 @@
                 "fa.roleStudent": "Élève",
                 "fa.roleTeacher": "Intervenant",
                 "fa.save": "Enregistrer",
+                "fa.loading": "Chargement...",
                 "fa.selectStudent": "Sélectionner un élève",
                 "fa.selectTeacher": "Sélectionner un intervenant",
                 "fa.stCancelled": "❌ Annulé",
@@ -2310,6 +2312,7 @@
                 "fa.roleStudent": "学生",
                 "fa.roleTeacher": "授课老师",
                 "fa.save": "保存",
+                "fa.loading": "加载中…",
                 "fa.selectStudent": "请选择学生",
                 "fa.selectTeacher": "请选择授课老师",
                 "fa.stCancelled": "❌ 已取消",
@@ -2397,6 +2400,7 @@
                 "fa.roleStudent": "Student",
                 "fa.roleTeacher": "Teacher",
                 "fa.save": "Save",
+                "fa.loading": "Loading...",
                 "fa.selectStudent": "Select a student",
                 "fa.selectTeacher": "Select a teacher",
                 "fa.stCancelled": "❌ Cancelled",
@@ -2447,6 +2451,9 @@
         // ============================================================
         // START
         // ============================================================
+        // 切换语言时重载表格（徽章、类型、空态、日期都跟着语言走）
+        document.addEventListener('mv:langchange', function() { if (typeof loadAllData === 'function') loadAllData(); });
+
         document.addEventListener('DOMContentLoaded', init);
 
         // 暴露全局函数

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Espace Étudiant - Français · FLE</title>
+    <title data-i18n="backend.studentTitleFr">Espace Étudiant - Français · FLE</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -734,18 +734,18 @@
 
         <!-- COURSES -->
         <div class="section-header">
-            <h2><i class="fas fa-calendar-alt"></i> <span id="coursesTitle">Mes cours</span></h2>
+            <h2><i class="fas fa-calendar-alt"></i> <span id="coursesTitle" data-i18n="fs.coursesTitle">Mes cours</span></h2>
             <div class="filter-group">
-                <button class="filter-btn active" data-filter="all" id="filterAll">📋 Tous</button>
-                <button class="filter-btn" data-filter="upcoming" id="filterUpcoming">📅 À venir</button>
-                <button class="filter-btn" data-filter="past" id="filterPast">📜 Terminés</button>
+                <button class="filter-btn active" data-filter="all" id="filterAll" data-i18n="fs.filterAll">📋 Tous</button>
+                <button class="filter-btn" data-filter="upcoming" id="filterUpcoming" data-i18n="fs.filterUpcoming">📅 À venir</button>
+                <button class="filter-btn" data-filter="past" id="filterPast" data-i18n="fs.filterPast">📜 Terminés</button>
             </div>
         </div>
 
         <div class="courses-container" id="coursesContainer">
             <div class="loading" style="text-align:center; padding:40px; color:#999;">
                 <i class="fas fa-spinner fa-spin" style="font-size:2rem; color:var(--primary);"></i>
-                <p>Chargement...</p>
+                <p data-i18n="fs.loading">Chargement...</p>
             </div>
         </div>
 
@@ -877,7 +877,10 @@
                 'fs.reasonLeave': "📖 Congé de l'élève", 'fs.reasonAbsent': "❌ Absence de l'élève",
                 'fs.reasonOther': '📝 Autre', 'fs.customReasonPh': 'Précisez le motif...',
                 'fs.cancelConfirm': 'Confirmer',
-                'fs.commentTitle': "Avis de l'intervenant", 'fs.close': 'Fermer'
+                'fs.commentTitle': "Avis de l'intervenant", 'fs.close': 'Fermer',
+                'fs.coursesTitle': 'Mes cours', 'fs.filterAll': '📋 Tous',
+                'fs.filterUpcoming': '📅 À venir', 'fs.filterPast': '📜 Terminés',
+                'fs.loading': 'Chargement...'
             },
             zh: {
                 'fs.ratingTitle': '评价课程', 'fs.ratingLabel': '您的评分',
@@ -890,7 +893,10 @@
                 'fs.reasonLeave': '📖 学生请假', 'fs.reasonAbsent': '❌ 学生缺席',
                 'fs.reasonOther': '📝 其他', 'fs.customReasonPh': '请说明原因…',
                 'fs.cancelConfirm': '确认',
-                'fs.commentTitle': '老师评价', 'fs.close': '关闭'
+                'fs.commentTitle': '老师评价', 'fs.close': '关闭',
+                'fs.coursesTitle': '我的课程', 'fs.filterAll': '📋 全部',
+                'fs.filterUpcoming': '📅 待上课', 'fs.filterPast': '📜 已完成',
+                'fs.loading': '加载中…'
             },
             en: {
                 'fs.ratingTitle': 'Rate the course', 'fs.ratingLabel': 'Your rating',
@@ -903,7 +909,10 @@
                 'fs.reasonLeave': '📖 Student on leave', 'fs.reasonAbsent': '❌ Student absent',
                 'fs.reasonOther': '📝 Other', 'fs.customReasonPh': 'Please specify the reason...',
                 'fs.cancelConfirm': 'Confirm',
-                'fs.commentTitle': "Teacher's review", 'fs.close': 'Close'
+                'fs.commentTitle': "Teacher's review", 'fs.close': 'Close',
+                'fs.coursesTitle': 'My courses', 'fs.filterAll': '📋 All',
+                'fs.filterUpcoming': '📅 Upcoming', 'fs.filterPast': '📜 Completed',
+                'fs.loading': 'Loading...'
             }
         });
 
@@ -930,15 +939,16 @@
         function formatDate(dateStr) {
             if (!dateStr) return '-';
             const d = new Date(dateStr);
-            return d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            var loc = t3('fr-FR', 'zh-CN', 'en-GB');
+            return d.toLocaleDateString(loc) + ' ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
         }
 
         function getCourseTypeLabel(type) {
             const map = {
-                'beginner': '🌱 Débutant',
-                'intermediate': '📈 Intermédiaire',
-                'advanced': '🎯 Avancé',
-                'business': '💼 Affaires',
+                'beginner': t3('🌱 Débutant', '🌱 初级', '🌱 Beginner'),
+                'intermediate': t3('📈 Intermédiaire', '📈 中级', '📈 Intermediate'),
+                'advanced': t3('🎯 Avancé', '🎯 高级', '🎯 Advanced'),
+                'business': t3('💼 Affaires', '💼 商务法语', '💼 Business'),
                 'delf': '📝 DELF',
                 'dalf': '📝 DALF',
                 'tcf': '📝 TCF',
@@ -949,10 +959,10 @@
 
         function getStatusLabel(status) {
             const map = {
-                'scheduled': '📅 Planifié',
-                'in_progress': '🔄 En cours',
-                'completed': '✅ Terminé',
-                'cancelled': '❌ Annulé'
+                'scheduled': t3('📅 Planifié', '📅 已安排', '📅 Scheduled'),
+                'in_progress': t3('🔄 En cours', '🔄 进行中', '🔄 In progress'),
+                'completed': t3('✅ Terminé', '✅ 已完成', '✅ Completed'),
+                'cancelled': t3('❌ Annulé', '❌ 已取消', '❌ Cancelled')
             };
             return map[status] || status;
         }
@@ -1026,7 +1036,7 @@
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="empty-state"><i class="fas fa-calendar-empty"></i><p>Aucun cours à afficher</p></div>
+                    <div class="empty-state"><i class="fas fa-calendar-empty"></i><p>${t3('Aucun cours à afficher', '暂无课程', 'No courses to show')}</p></div>
                 `;
                 return;
             }
@@ -1052,26 +1062,26 @@
                             <span><i class="fas fa-calendar"></i> ${formatDate(c.start_time)}</span>
                             <span><i class="fas fa-clock"></i> ${c.duration || 2}h</span>
                             ${c.location ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(c.location)}</span>` : ''}
-                            ${c.meeting_link ? `<span><i class="fas fa-video"></i> <a href="${c.meeting_link}" target="_blank">Rejoindre</a></span>` : ''}
-                            ${c.material_link ? `<span><i class="fas fa-paperclip"></i> <a href="${c.material_link}" target="_blank">Support</a></span>` : ''}
-                            ${isCancelled && c.cancel_reason ? `<span><i class="fas fa-info-circle"></i> Motif: ${escapeHtml(c.cancel_reason)}</span>` : ''}
+                            ${c.meeting_link ? `<span><i class="fas fa-video"></i> <a href="${c.meeting_link}" target="_blank">${t3('Rejoindre', '加入课堂', 'Join')}</a></span>` : ''}
+                            ${c.material_link ? `<span><i class="fas fa-paperclip"></i> <a href="${c.material_link}" target="_blank">${t3('Support', '课件', 'Materials')}</a></span>` : ''}
+                            ${isCancelled && c.cancel_reason ? `<span><i class="fas fa-info-circle"></i> ${t3('Motif :', '原因：', 'Reason:')} ${escapeHtml(c.cancel_reason)}</span>` : ''}
                             ${c.student_rating ? `<span><i class="fas fa-star" style="color:#f1c40f;"></i> ${c.student_rating}/5</span>` : ''}
                         </div>
                         ${hasComment ? `
                             <div style="margin:6px 0; padding:8px 12px; background:#f0f7ff; border-radius:6px; font-size:0.85rem;">
                                 <i class="fas fa-comment" style="color:var(--blue);"></i>
-                                <span style="font-weight:600;">Avis du professeur:</span>
+                                <span style="font-weight:600;">${t3("Avis du professeur :", '老师评价：', "Teacher's review:")}</span>
                                 <span>${escapeHtml(c.teacher_comment)}</span>
                             </div>
                         ` : ''}
                         <div class="course-actions">
-                            ${canConfirm ? `<button class="action-btn confirm" onclick="confirmCourse('${c.id}')"><i class="fas fa-check"></i> Confirmer ma présence</button>` : ''}
-                            ${canRate ? `<button class="action-btn rate" onclick="openRatingModal('${c.id}')"><i class="fas fa-star"></i> Évaluer</button>` : ''}
-                            ${canCancel ? `<button class="action-btn cancel" onclick="openCancelModal('${c.id}')"><i class="fas fa-ban"></i> Annuler</button>` : ''}
-                            ${isInProgress && !canConfirm ? `<button class="action-btn disabled"><i class="fas fa-clock"></i> En attente</button>` : ''}
-                            ${isScheduled && !canCancel ? `<button class="action-btn disabled"><i class="fas fa-clock"></i> En attente</button>` : ''}
-                            ${isCompleted && !canRate && !c.student_rating ? `<button class="action-btn disabled"><i class="fas fa-check"></i> Évalué</button>` : ''}
-                            ${isCancelled ? `<button class="action-btn disabled"><i class="fas fa-ban"></i> Annulé</button>` : ''}
+                            ${canConfirm ? `<button class="action-btn confirm" onclick="confirmCourse('${c.id}')"><i class="fas fa-check"></i> ${t3('Confirmer ma présence', '确认出席', 'Confirm attendance')}</button>` : ''}
+                            ${canRate ? `<button class="action-btn rate" onclick="openRatingModal('${c.id}')"><i class="fas fa-star"></i> ${t3('Évaluer', '评价', 'Rate')}</button>` : ''}
+                            ${canCancel ? `<button class="action-btn cancel" onclick="openCancelModal('${c.id}')"><i class="fas fa-ban"></i> ${t3('Annuler', '取消', 'Cancel')}</button>` : ''}
+                            ${isInProgress && !canConfirm ? `<button class="action-btn disabled"><i class="fas fa-clock"></i> ${t3('En attente', '等待中', 'Pending')}</button>` : ''}
+                            ${isScheduled && !canCancel ? `<button class="action-btn disabled"><i class="fas fa-clock"></i> ${t3('En attente', '等待中', 'Pending')}</button>` : ''}
+                            ${isCompleted && !canRate && !c.student_rating ? `<button class="action-btn disabled"><i class="fas fa-check"></i> ${t3('Évalué', '已评价', 'Rated')}</button>` : ''}
+                            ${isCancelled ? `<button class="action-btn disabled"><i class="fas fa-ban"></i> ${t3('Annulé', '已取消', 'Cancelled')}</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -1294,6 +1304,11 @@
             sessionStorage.clear();
             localStorage.removeItem('french_user');
             window.location.href = 'francais.html';
+        });
+
+        // 切换语言时重绘课程列表（标签、状态、日期、按钮都跟着语言走）
+        document.addEventListener('mv:langchange', function() {
+            if (typeof allCourses !== 'undefined' && currentUser) { renderCourses(); updateStats(); }
         });
 
         // ============================================================
