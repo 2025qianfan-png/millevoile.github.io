@@ -933,7 +933,7 @@ body.menu-open {
     }
     .main-nav {
         top: 0;
-        padding: 0 20px;
+        padding: 0 16px;
     }
     .nav-container {
         flex-direction: row;
@@ -951,6 +951,11 @@ body.menu-open {
         order: 2;
         flex: 1;
         text-align: center;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 0.95rem;
     }
     .lang-toggle {
         order: 3;

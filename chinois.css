@@ -1232,7 +1232,7 @@ body.menu-open {
         font-size: 1.6rem;
     }
     .main-nav {
-        padding: 0 20px;
+        padding: 0 16px;
         top: 0;
     }
     .nav-container {
@@ -1251,6 +1251,11 @@ body.menu-open {
         order: 2;
         flex: 1;
         text-align: center;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-size: 0.95rem;
     }
     .language-toggle {
         order: 3;
