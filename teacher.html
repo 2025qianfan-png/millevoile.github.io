@@ -718,7 +718,6 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i><span class="btn-label" data-i18n="backend.back"> Retour</span></button>
 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
 <div class="user-info"><i class="fas fa-user-circle"></i> <span id="teacherName">Chargement...</span></div>
-<button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span class="btn-label" data-i18n="backend.logout"> Déconnexion</span></button>
 </div>
 </div>
 </header>
@@ -2733,7 +2732,8 @@ function switchTab(cat) {
 // ============================================================
 function bindEvents() {
     // 返回上一页
-    document.getElementById('backBtn').addEventListener('click', () => {
+    document.getElementById('backBtn').addEventListener('click', async () => {
+        if (window.MV && !(await MV.confirm({fr:'Retourner à la page précédente ?', zh:'返回上一页？', en:'Go back to the previous page?'}, '', 'warning'))) return;
         const modules = teacher.modules || [];
         const hasCivique = modules.includes('civique');
         const hasFrancais = modules.includes('francais');
@@ -2772,15 +2772,6 @@ function bindEvents() {
     // 添加空闲
     document.getElementById('addAvailBtn').addEventListener('click', openAvailModal);
 
-    // 退出
-   document.getElementById('logoutBtn').addEventListener('click', () => {
-    if (teacherCourseSubscription) { teacherCourseSubscription.unsubscribe(); teacherCourseSubscription = null; }
-    if (teacherCSSubscription) { teacherCSSubscription.unsubscribe(); teacherCSSubscription = null; }
-    if (teacherAvailSubscription) { teacherAvailSubscription.unsubscribe(); teacherAvailSubscription = null; }  // 🔥 新增
-    if (teacherReloadTimer) { clearTimeout(teacherReloadTimer); teacherReloadTimer = null; }
-    sessionStorage.clear();
-    window.location.href = 'index.html';
-});
     // 关闭 modal（× 和取消按钮）
     document.querySelectorAll('[data-close]').forEach(el => {
         el.addEventListener('click', () => {

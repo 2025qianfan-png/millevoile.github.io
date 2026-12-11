@@ -788,7 +788,6 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <span id="studentName">Chargement...</span>
 <span class="credit-badge" id="studentCreditBadge">0 h</span>
 </div>
-<button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span id="logoutText">Déconnexion</span></button>
 </div>
 </div>
 </header>
@@ -1228,6 +1227,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 
 <!-- JS 在下一段 -->
 <script src="lang.js"></script>
+<script src="modal.js"></script>
  <script>
 // ============================================================
 // 全局状态
@@ -2128,7 +2128,6 @@ function applyLanguage() {
     // Header title
     document.getElementById('pageTitle').textContent = t('pageTitle');
     document.getElementById('backBtnText').textContent = t('backBtnText');
-    document.getElementById('logoutText').textContent = t('logoutText');
 
     // Lang 按钮
     document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -4059,7 +4058,8 @@ window.onCalendarCourseClick = onCalendarCourseClick;
 // ============================================================
 function bindEvents() {
     // 返回上一页
-    document.getElementById('backBtn').addEventListener('click', () => {
+    document.getElementById('backBtn').addEventListener('click', async () => {
+        if (window.MV && !(await MV.confirm({fr:'Retourner à la page précédente ?', zh:'返回上一页？', en:'Go back to the previous page?'}, '', 'warning'))) return;
         const modules = student.modules || [];
         const hasCivique = modules.includes('civique');
         const hasFrancais = modules.includes('francais');
@@ -4106,16 +4106,6 @@ function bindEvents() {
         showToast('✅ ' + t('refreshBtnText'), 'success');
     });
 
-    // 退出
- document.getElementById('logoutBtn').addEventListener('click', () => {
-    if (courseSubscription) { courseSubscription.unsubscribe(); courseSubscription = null; }
-    if (courseStudentsSubscription) { courseStudentsSubscription.unsubscribe(); courseStudentsSubscription = null; }
-    if (reloadDebounceTimer) { clearTimeout(reloadDebounceTimer); reloadDebounceTimer = null; }
-    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
-    sessionStorage.clear();
-    localStorage.removeItem('studentLang');
-    window.location.href = 'index.html';
-});
     // 关闭按钮
     document.querySelectorAll('[data-close]').forEach(el => {
         el.addEventListener('click', () => {

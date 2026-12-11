@@ -647,13 +647,12 @@
         <div class="container">
             <h1><i class="fas fa-chalkboard-user"></i> <span data-i18n="backend.teacherTitle">Espace Intervenant</span></h1>
             <div class="header-actions">
-                <a href="francais.html" class="back-home"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
+                <a href="francais.html" class="back-home" id="backHomeLink"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
                 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
                 <div class="user-info">
                     <i class="fas fa-user-circle"></i>
                     <span class="user-name" id="teacherName">Chargement...</span>
                 </div>
-                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="backend.logout">Déconnexion</span></button>
             </div>
         </div>
     </header>
@@ -815,6 +814,7 @@
     <div id="toastContainer"></div>
 
     <script src="lang.js"></script>
+<script src="modal.js"></script>
     <script>
         // ============================================================
         // 全局变量
@@ -1253,11 +1253,11 @@
         });
 
         // ============================================================
-        // LOGOUT
+        // RETOUR (confirmation personnalisée trilingue)
         // ============================================================
-        document.getElementById('logoutBtn').addEventListener('click', function() {
-            sessionStorage.clear();
-            localStorage.removeItem('french_user');
+        document.getElementById('backHomeLink').addEventListener('click', async function(e) {
+            e.preventDefault();
+            if (window.MV && !(await MV.confirm({fr:'Retourner à la page du cours ?', zh:'返回课程页面？', en:'Return to the course page?'}, '', 'warning'))) return;
             window.location.href = 'francais.html';
         });
 
