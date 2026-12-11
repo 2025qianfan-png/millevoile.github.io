@@ -464,6 +464,42 @@
         .cgu label a { color:var(--primary-blue); font-weight:600; text-decoration:underline; }
         .cgu label .required { color:var(--red); }
 
+        /* ===== CGU MODAL : les conditions générales s'ouvrent DANS la page ===== */
+        .cgu-modal-overlay {
+            display:none; position:fixed; inset:0;
+            background:rgba(0,0,0,0.55); backdrop-filter:blur(4px);
+            z-index:1000; align-items:center; justify-content:center; padding:16px;
+        }
+        .cgu-modal-overlay.show { display:flex; }
+        .cgu-modal {
+            background:var(--white); border-radius:var(--border-radius);
+            width:min(920px, 96vw); height:min(86vh, 820px);
+            display:flex; flex-direction:column; overflow:hidden;
+            box-shadow:0 20px 60px rgba(0,0,0,0.35);
+            animation:modalIn 0.25s ease;
+        }
+        .cgu-modal-header {
+            display:flex; align-items:center; justify-content:space-between; gap:12px;
+            padding:14px 18px; border-bottom:1px solid #e5e7eb; flex-shrink:0;
+        }
+        .cgu-modal-header h2 { font-family:'Montserrat', sans-serif; font-size:1.15rem; color:var(--primary-blue); margin:0; }
+        .cgu-modal-close {
+            background:none; border:none; font-size:1.4rem; line-height:1; cursor:pointer;
+            color:var(--medium-gray); padding:6px 10px; border-radius:8px; flex-shrink:0;
+        }
+        .cgu-modal-close:hover { background:#f1f5f9; color:var(--dark-gray); }
+        .cgu-modal iframe { flex:1; width:100%; border:0; background:var(--white); }
+        .cgu-modal-footer {
+            display:flex; align-items:center; justify-content:space-between; gap:12px;
+            padding:12px 18px; border-top:1px solid #e5e7eb; flex-shrink:0; flex-wrap:wrap;
+        }
+        .cgu-modal-footer a { color:var(--primary-blue); font-weight:600; font-size:0.9rem; }
+        .cgu-modal-ok {
+            padding:10px 28px; background:var(--primary-blue); color:var(--white);
+            border:none; border-radius:10px; font-weight:700; font-size:0.95rem; cursor:pointer; font-family:inherit;
+        }
+        .cgu-modal-ok:hover { background:var(--primary-light-blue); }
+
         /* ===== TIMER ===== */
         .timer-field { display:block; }
         .timer-field .hint { color:var(--green); font-weight:600; }
@@ -909,6 +945,21 @@
     </div>
 </div>
 
+<!-- ===== CGU MODAL : les conditions générales s'ouvrent dans la page, le formulaire reste intact ===== -->
+<div class="cgu-modal-overlay" id="cguModalOverlay" aria-hidden="true">
+    <div class="cgu-modal" role="dialog" aria-modal="true" aria-labelledby="cguModalTitle">
+        <div class="cgu-modal-header">
+            <h2 id="cguModalTitle">Conditions générales</h2>
+            <button type="button" class="cgu-modal-close" id="cguModalClose" onclick="closeCGU()" aria-label="Fermer">✕</button>
+        </div>
+        <iframe id="cguModalFrame" title="Conditions générales"></iframe>
+        <div class="cgu-modal-footer">
+            <a href="../conditions-generales/" target="_blank" rel="noopener" id="cguModalOpenTab">Ouvrir dans un nouvel onglet</a>
+            <button type="button" class="cgu-modal-ok" id="cguModalOk" onclick="closeCGU()">Fermer</button>
+        </div>
+    </div>
+</div>
+
 <script src="../lang.js"></script>
 <script src="../modal.js"></script>
 <script>
@@ -992,6 +1043,11 @@ const LANG = {
         orderHint: 'Pour les membres ayant déjà effectué un paiement',
         paymentLabel: 'Moyen de paiement',
         cguLabel: 'J\'accepte les <a href="#" onclick="showCGU(); return false;">conditions générales</a> et je certifie que les informations fournies sont exactes',
+        cguModalTitle: 'Conditions générales',
+        cguModalOpenTab: 'Ouvrir dans un nouvel onglet',
+        cguModalClose: 'Fermer',
+        draftRestored: 'Brouillon récupéré',
+        draftRestoredMsg: 'Vos informations saisies précédemment ont été restaurées.',
         submitText: 'Envoyer ma pré-inscription',
         footer: '© 2025 Association Mille Voiles — Tous droits réservés',
         successTitle: '✅ Pré-inscription envoyée !',
@@ -1110,6 +1166,11 @@ const LANG = {
         orderHint: '已付款的会员可填写',
         paymentLabel: '付款方式',
         cguLabel: '我接受<a href="#" onclick="showCGU(); return false;">使用条款</a>并确认所填信息属实',
+        cguModalTitle: '通用条款',
+        cguModalOpenTab: '在新标签页中打开',
+        cguModalClose: '关闭',
+        draftRestored: '已恢复草稿',
+        draftRestoredMsg: '之前填写的内容已经帮您恢复了。',
         submitText: '提交预注册',
         footer: '© 2025 千帆协会 — 保留所有权利',
         successTitle: '✅ 预注册已提交！',
@@ -1228,6 +1289,11 @@ const LANG = {
         orderHint: 'For members who have already paid',
         paymentLabel: 'Payment method',
         cguLabel: 'I accept the <a href="#" onclick="showCGU(); return false;">terms and conditions</a> and I certify that the information provided is accurate',
+        cguModalTitle: 'Terms and Conditions',
+        cguModalOpenTab: 'Open in a new tab',
+        cguModalClose: 'Close',
+        draftRestored: 'Draft restored',
+        draftRestoredMsg: 'Your previously entered information has been restored.',
         submitText: 'Send my pre-registration',
         footer: '© 2025 Mille Voiles Association — All rights reserved',
         successTitle: '✅ Pre-registration sent!',
@@ -1300,9 +1366,137 @@ let nameCheckTimeout = null;
 // =====================================================================
 //  LANGUE
 // =====================================================================
-// CGU：用个性化弹框代替系统 alert，文案跟着语言切换走
+// CGU : les conditions générales s'ouvrent dans une fenêtre modale DANS la page
+// (iframe vers la page CGV) : l'élève lit les clauses, ferme la fenêtre et
+// retrouve son formulaire exactement comme il l'a laissé — aucune navigation,
+// aucun retour en arrière, rien n'est perdu. Le brouillon est aussi sauvegardé
+// automatiquement (voir saveDraft), donc même un rafraîchissement ne fait rien perdre.
 function showCGU() {
-    window.open('../conditions-generales/', '_blank');
+    var ov = document.getElementById('cguModalOverlay');
+    var frame = document.getElementById('cguModalFrame');
+    if (!ov || !frame) { window.open('../conditions-generales/', '_blank'); return; }
+    var t = LANG[currentLang] || LANG.fr;
+    var titleEl = document.getElementById('cguModalTitle');
+    if (titleEl && t.cguModalTitle) titleEl.textContent = t.cguModalTitle;
+    var tabLink = document.getElementById('cguModalOpenTab');
+    if (tabLink && t.cguModalOpenTab) tabLink.textContent = t.cguModalOpenTab;
+    var okBtn = document.getElementById('cguModalOk');
+    if (okBtn && t.cguModalClose) okBtn.textContent = t.cguModalClose;
+    // (Re)charger la page CGV pour qu'elle suive la langue courante
+    frame.setAttribute('src', '../conditions-generales/');
+    ov.classList.add('show');
+    ov.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = document.getElementById('cguModalClose');
+    if (closeBtn) closeBtn.focus();
+}
+
+function closeCGU() {
+    var ov = document.getElementById('cguModalOverlay');
+    if (!ov) return;
+    ov.classList.remove('show');
+    ov.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+// =====================================================================
+//  BROUILLON AUTOMATIQUE : chaque champ saisi est sauvegardé dans
+//  localStorage au fur et à mesure ; en cas de retour en arrière, de
+//  fermeture accidentelle ou de rafraîchissement, tout est restauré.
+//  Les mots de passe ne sont JAMAIS sauvegardés. Le brouillon est
+//  effacé uniquement après une pré-inscription envoyée avec succès.
+// =====================================================================
+const DRAFT_KEY = 'mv_preinscrit_draft_v1';
+let draftArmed = false;
+
+function collectDraft() {
+    var roleCard = document.querySelector('.role-card.active');
+    var typeCard = document.querySelector('.type-card.active');
+    var customCard = document.querySelector('.pack-card[data-hours="2"]');
+    var isCustom = !!(customCard && customCard.classList.contains('active'));
+    var val = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+    var cguEl = document.getElementById('cgu');
+    return {
+        v: 1,
+        role: roleCard ? roleCard.dataset.role : 'user',
+        fullName: val('fullName'),
+        userEmail: val('userEmail'),
+        userType: typeCard ? typeCard.dataset.type : 'n',
+        orderNumber: val('orderNumber'),
+        payment: selectedPayment,
+        birthDate: val('birthDate'),
+        birthPlace: val('birthPlace'),
+        address: val('address'),
+        phone: val('phone'),
+        cgu: !!cguEl && cguEl.checked,
+        packKind: isCustom ? 'custom' : 'fixed',
+        packHours: selectedHours,
+        packPrice: selectedPrice,
+        customLessons: val('customLessons'),
+        memberPack: selectedMemberPack,
+        memberDays: val('memberDays'),
+        memberWeeks: val('memberWeeks'),
+        memberMonths: val('memberMonths')
+    };
+}
+
+function saveDraft() {
+    if (!draftArmed) return;
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectDraft())); } catch (e) {}
+}
+
+function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+
+function restoreDraft() {
+    var raw = null;
+    try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    var d = null;
+    try { d = JSON.parse(raw); } catch (e) { return false; }
+    if (!d || d.v !== 1) return false;
+    var hasContent = !!(d.fullName || d.userEmail || d.orderNumber || d.birthPlace || d.address || d.phone || d.birthDate);
+    // 1) rôle d'abord : selectRole réinitialise les forfaits
+    if (d.role === 'stu' || d.role === 'user') selectRole(d.role);
+    // 2) type d'examen
+    if (d.userType) selectType(d.userType);
+    // 3) forfait élève
+    if (d.role === 'stu') {
+        if (d.packKind === 'custom') {
+            var cl = document.getElementById('customLessons');
+            if (cl && d.customLessons) cl.value = d.customLessons;
+            selectCustomPack();
+        } else if (d.packHours) {
+            selectPack(d.packHours, d.packPrice || 0);
+        }
+    }
+    // 4) abonnement membre
+    if (d.role === 'user' && d.memberPack) {
+        var setNum = function (id, v) { var el = document.getElementById(id); if (el && v !== undefined && v !== null && v !== '') el.value = v; };
+        setNum('memberDays', d.memberDays);
+        setNum('memberWeeks', d.memberWeeks);
+        setNum('memberMonths', d.memberMonths);
+        selectMemberPack(d.memberPack);
+    }
+    // 5) champs texte
+    var setVal = function (id, v) { var el = document.getElementById(id); if (el && v !== undefined && v !== null) el.value = v; };
+    setVal('fullName', d.fullName);
+    setVal('userEmail', d.userEmail);
+    setVal('orderNumber', d.orderNumber);
+    setVal('birthDate', d.birthDate);
+    setVal('birthPlace', d.birthPlace);
+    setVal('address', d.address);
+    setVal('phone', d.phone);
+    if (d.payment) selectPayment(d.payment);
+    var cguEl = document.getElementById('cgu');
+    if (cguEl) cguEl.checked = !!d.cgu;
+    updatePrice();
+    updateMemberPrice();
+    renderTimerAutoDisplay();
+    // Relancer la vérification du nom restauré (obligatoire avant envoi)
+    if ((d.fullName || '').trim()) triggerNameCheck();
+    return hasContent;
 }
 
 function setLang(lang) {
@@ -1379,6 +1573,12 @@ function setLang(lang) {
     document.documentElement.lang = lang;
     document.getElementById('totalLabel').textContent = t.totalLabel;
     document.getElementById('cguLabel').innerHTML = t.cguLabel + ' <span class="required">*</span>';
+    var cguModalTitleEl = document.getElementById('cguModalTitle');
+    if (cguModalTitleEl && t.cguModalTitle) cguModalTitleEl.textContent = t.cguModalTitle;
+    var cguModalOpenTabEl = document.getElementById('cguModalOpenTab');
+    if (cguModalOpenTabEl && t.cguModalOpenTab) cguModalOpenTabEl.textContent = t.cguModalOpenTab;
+    var cguModalOkEl = document.getElementById('cguModalOk');
+    if (cguModalOkEl && t.cguModalClose) cguModalOkEl.textContent = t.cguModalClose;
     document.getElementById('submitText').textContent = t.submitText;
     document.getElementById('footerText').textContent = t.footer;
     document.getElementById('successTitle').textContent = t.successTitle;
@@ -2283,6 +2483,7 @@ form.addEventListener('submit', async function(e) {
 
         successOverlay.classList.add('show');
         form.reset();
+        clearDraft();
 
         document.querySelectorAll('.type-card').forEach(c => c.classList.remove('active'));
         document.querySelector('.type-card[data-type="n"]').classList.add('active');
@@ -2375,6 +2576,25 @@ document.addEventListener('DOMContentLoaded', function() {
     renderTimerAutoDisplay();
     updateTimerHint();
     updateMemberPrice();
+
+    // Brouillon automatique : restaurer ce qui a été saisi avant (retour, rafraîchissement…)
+    var draftWasRestored = restoreDraft();
+    draftArmed = true;
+    if (draftWasRestored) {
+        var dt = LANG[currentLang] || LANG.fr;
+        if (dt.draftRestored) showToast('✅ ' + dt.draftRestored, dt.draftRestoredMsg || '', 'success');
+    }
+    // Sauvegarder à chaque saisie / changement / clic (mots de passe exclus : voir collectDraft)
+    form.addEventListener('input', saveDraft);
+    form.addEventListener('change', saveDraft);
+    form.addEventListener('click', saveDraft);
+    window.addEventListener('pagehide', saveDraft);
+    // Fermer la fenêtre CGU : clic sur le fond, touche Échap
+    var cguOverlay = document.getElementById('cguModalOverlay');
+    if (cguOverlay) {
+        cguOverlay.addEventListener('click', function (e) { if (e.target === cguOverlay) closeCGU(); });
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCGU(); });
 
     document.querySelectorAll('input[name="userType"]').forEach(r => {
         r.addEventListener('change', updatePrice);
