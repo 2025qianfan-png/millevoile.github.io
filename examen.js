@@ -48,7 +48,7 @@ function toast(m, t = 'info') {
   c.appendChild(e); setTimeout(() => e.remove(), 3500);
 }
 function verifyUser() {
-  const ROLES = ['stu', 'stu_fr', 'stu_all', 'teacher', 'admin'];
+  const ROLES = ['stu_fr', 'stu_all', 'teacher', 'admin']; // 'stu' est le role civique : pas d'acces a l'examen blanc de francais
   try {
     const raw = new URLSearchParams(location.search).get('token');
     if (!raw) throw 0;
