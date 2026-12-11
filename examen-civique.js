@@ -796,7 +796,7 @@ function initAuthUI() {
         enableProtectedLinks(user);
         
         if (userDropdown) {
-            const t = translations[currentLang];
+            const t = translations[currentLang] || translations.fr;
             const userToken = generatePageToken('dashboard', user);
             let menuItems = '';
             
@@ -1212,7 +1212,7 @@ function switchLanguage(lang) {
     document.getElementById('langFr').setAttribute('aria-pressed', String(lang === 'fr'));
     document.getElementById('langZh').setAttribute('aria-pressed', String(lang === 'zh'));
     
-    const data = translations[lang];
+    const data = translations[lang] || translations.fr;
     
     for (const [key, value] of Object.entries(data)) {
         const element = document.getElementById(key);
@@ -1232,7 +1232,7 @@ function switchLanguage(lang) {
     
     const user = getCurrentUser();
     if (user) {
-        const t = translations[currentLang];
+        const t = translations[currentLang] || translations.fr;
         const allSpans = document.querySelectorAll('.user-dropdown span');
         allSpans.forEach(span => {
             const parent = span.closest('a');
@@ -1376,7 +1376,7 @@ function renderFeedbacks() {
     
     if (!listContainer) return;
     
-    const t = translations[currentLang];
+    const t = translations[currentLang] || translations.fr;
     const displayFeedbacks = allFeedbacks.slice(0, feedbackDisplayCount);
     
     if (displayFeedbacks.length === 0) {
@@ -1484,7 +1484,7 @@ function loadMoreFeedback() {
 
 function updateFeedbackCount() {
     const countEl = document.getElementById('feedbackCount');
-    const t = translations[currentLang];
+    const t = translations[currentLang] || translations.fr;
     if (countEl) {
         countEl.textContent = `${allFeedbacks.length} ${t.feedbackCountLabel || 'avis'}`;
     }
@@ -1645,7 +1645,8 @@ async function loadStats() {
 
 // ==================== DOM加载完成 ====================
 document.addEventListener('DOMContentLoaded', function() {
-    switchLanguage(currentLang);
+    // 语言切换抛错也不能阻断后面的 initAuthUI / initHamburger
+    try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[examen-civique] switchLanguage failed:', e); }
     
     const currentUser = getCurrentUser();
     if (currentUser && currentUser.expiryDate) {

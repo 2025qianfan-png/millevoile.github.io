@@ -418,7 +418,7 @@ function setLabel(el, text) {
 
 function updateVideoUI() {
   if (!promoVideoEl) return;
-  const t = dict[currentLang];
+  const t = dict[currentLang] || dict.fr;
   const playing = V.playing();
   vpPlayer.classList.toggle('is-paused', !playing);
   vpPlayer.classList.toggle('is-muted', V.muted());
@@ -546,8 +546,9 @@ if (promoVideoEl) {
 // INIT
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
-  switchLanguage(currentLang);
+  // 汉堡先绑：语言切换抛错也不能让汉堡失效
   initHamburger();
+  try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[index] switchLanguage failed:', e); }
 });
 
 // 暴露给全局
