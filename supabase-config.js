@@ -668,6 +668,14 @@ async function createCourse(courseData) {
     }
 }
 
+// 法语课新建课程：强制 category='francais'（createCourse 缺省是 'civique'，
+    // 之前法语后台新建的课会落到公民线，法语页查不到；且本函数之前根本没导出）
+function createFrenchCourse(courseData) {
+    courseData = courseData || {};
+    courseData.category = 'francais';
+    return createCourse(courseData);
+}
+
 async function updateCourse(id, newData) {
     try {
         var supabase = getSupabaseClient();
@@ -715,7 +723,7 @@ async function updateCourse(id, newData) {
         // 4. 处理 credit
         // ============================================================
 
-        // ---- 情况 A：学生换了 或 category 换了 → 全额退旧的，全额扣新的 ----
+        // ---- 情况 A：学生换了 或 category 换了 → 全额退旧的，全额扣新�� ----
         if (oldStudentId !== newStudentId || oldCategory !== newCategory) {
 
             if (oldConsumes && oldStudentId) {
@@ -1410,7 +1418,7 @@ async function recordMistakeToDB(studentInfo, question, userAnswer, testType) {
         return insertResult.data.id;
 
     } catch (error) {
-        console.error('❌ 记录错题异常:', error);
+        console.error('��� 记录错题异常:', error);
         return null;
     }
 }
@@ -2513,7 +2521,7 @@ async function examinerReplyOral(taskCode, topicPrompt, topicTitle, scenarioFr, 
             '⚠️ Tu ne changes JAMAIS de nom pendant la session.\n' +
             '⚠️ Tu ne révèles jamais que tu es une IA.\n\n' +
 
-            '═══════════════════════════\n' +
+            '═════════════════════════���═\n' +
             '🚫 ANTI-RÉPÉTITION\n' +
             '═══════════════════════════\n' +
             'Maximum 1 marqueur oral par réponse (« Bon », « Alors » ou « Voilà »).\n' +
@@ -2863,6 +2871,7 @@ window.supabaseAuth = {
     getFrenchCourses: getFrenchCourses,
     getCourseById: getCourseById,
     createCourse: createCourse,
+    createFrenchCourse: createFrenchCourse,
     updateCourse: updateCourse,
     updateFrenchCourse: updateCourse,
     deleteCourse: deleteCourse,
