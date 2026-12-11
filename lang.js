@@ -428,11 +428,31 @@
         if (e && e.detail && (e.detail.lang === 'fr' || e.detail.lang === 'zh')) applyLang(e.detail.lang);
     });
 
+
+    // ------------------------------------------------------------------
+    // Service Worker : enregistrement + vérification de mise à jour.
+    // lang.js est chargé par (presque) toutes les pages, c'est donc le
+    // bon endroit pour s'assurer que le SW est à jour : register() est
+    // sans effet s'il est déjà installé, et update() force la
+    // vérification d'une nouvelle version (nouveau CACHE_NAME).
+    // ------------------------------------------------------------------
+    function checkServiceWorker() {
+        if (!('serviceWorker' in navigator)) return;
+        try {
+            navigator.serviceWorker.register('/service-worker.js', { scope: '/' })
+                .then(function (reg) {
+                    if (reg && reg.update) reg.update().catch(function () {});
+                })
+                .catch(function () { /* SW indisponible : navigation normale */ });
+        } catch (e) { /* ignore */ }
+    }
+
     function init() {
         ensureSwitcherStyle();
         bindStaticSwitchers();
         injectSwitcher();
         applyLang(getLang());
+        checkServiceWorker();
     }
 
     window.MVLang = {
