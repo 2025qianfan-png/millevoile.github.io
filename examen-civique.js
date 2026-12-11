@@ -721,7 +721,7 @@ async function loginUser(name, password) {
     try {
         const student = await validateStudent(name, password);
         if (!student) {
-            return { success: false, message: translations[currentLang].errorMessage };
+            return { success: false, message: (translations[currentLang] || translations.fr).errorMessage };
         }
         const accessCheck = checkAccess(student, 'civique');
         if (!accessCheck.valid) {
@@ -746,7 +746,7 @@ async function loginUser(name, password) {
         sessionStorage.setItem('currentUser', JSON.stringify(userData));
         return { success: true, user: userData };
     } catch (error) {
-        return { success: false, message: translations[currentLang].errorMessage };
+        return { success: false, message: (translations[currentLang] || translations.fr).errorMessage };
     }
 }
 
@@ -886,8 +886,8 @@ function disableProtectedLinks() {
         newLink.addEventListener('click', (e) => {
             e.preventDefault();
             showToast(
-                translations[currentLang].loginRequired,
-                translations[currentLang].loginRequiredMessage,
+                (translations[currentLang] || translations.fr).loginRequired,
+                (translations[currentLang] || translations.fr).loginRequiredMessage,
                 'warning'
             );
             openLoginModal();
@@ -939,10 +939,10 @@ async function handleLogin(event) {
     try {
         const student = await window.supabaseAuth.validateUser(name, password);
         if (!student) {
-            errorMessageSpan.textContent = translations[currentLang].errorMessage;
+            errorMessageSpan.textContent = (translations[currentLang] || translations.fr).errorMessage;
             errorDiv.style.display = 'flex';
             loginBtn.disabled = false;
-            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + translations[currentLang].loginBtnText;
+            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + (translations[currentLang] || translations.fr).loginBtnText;
             return;
         }
         const accessCheck = window.supabaseAuth.checkAccess(student, 'civique');
@@ -952,7 +952,7 @@ async function handleLogin(event) {
                 : '您的账户已过期，请联系协会。';
             errorDiv.style.display = 'flex';
             loginBtn.disabled = false;
-            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + translations[currentLang].loginBtnText;
+            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + (translations[currentLang] || translations.fr).loginBtnText;
             return;
         }
         const userData = {
@@ -982,7 +982,7 @@ async function handleLogin(event) {
         errorDiv.style.display = 'flex';
     } finally {
         loginBtn.disabled = false;
-        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + translations[currentLang].loginBtnText;
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + (translations[currentLang] || translations.fr).loginBtnText;
     }
 }
 
@@ -1055,7 +1055,7 @@ async function updateProfile(event) {
     
     if (newPassword && newPassword !== confirmPassword) {
         errorDiv.style.display = 'flex';
-        errorMessage.textContent = translations[currentLang].passwordMismatch;
+        errorMessage.textContent = (translations[currentLang] || translations.fr).passwordMismatch;
         return;
     }
     
@@ -1097,7 +1097,7 @@ async function updateProfile(event) {
                     'Mot de passe et email mis à jour' : 
                     '密码和邮箱已更新';
             } else if (newPassword) {
-                successMsg.textContent = translations[currentLang].profileSuccessMessage;
+                successMsg.textContent = (translations[currentLang] || translations.fr).profileSuccessMessage;
             } else if (newEmail) {
                 successMsg.textContent = currentLang === 'fr' ? 
                     'Email mis à jour' : 
@@ -1117,7 +1117,7 @@ async function updateProfile(event) {
             '发生错误';
     } finally {
         updateBtn.disabled = false;
-        updateBtn.innerHTML = '<i class="fas fa-save"></i> ' + translations[currentLang].updateBtnText;
+        updateBtn.innerHTML = '<i class="fas fa-save"></i> ' + (translations[currentLang] || translations.fr).updateBtnText;
     }
 }
 
