@@ -1147,6 +1147,13 @@ function escapeHtml(s) {
         .replace(/'/g, '&#039;');
 }
 
+// P3 三语：toast / 提示文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+function t3(fr, zh, en) {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    return l === 'zh' ? zh : (l === 'en' ? en : fr);
+}
+
 function showToast(msg, type = 'success') {
     const container = document.getElementById('toastContainer');
     if (!container) return;
@@ -1293,13 +1300,13 @@ function getTeacherFromToken() {
 async function init() {
     const tokenData = getTeacherFromToken();
     if (!tokenData) {
-        showToast('Token manquant', 'error');
+        showToast(t3('Token manquant', '缺少 Token', 'Missing token'), 'error');
         setTimeout(() => window.location.href = 'index.html', 2000);
         return;
     }
 
     if (tokenData.role !== 'teacher') {
-        showToast('Accès refusé (non intervenant)', 'error');
+        showToast(t3('Accès refusé (non intervenant)', '拒绝访问（非授课老师）', 'Access denied (not a teacher)'), 'error');
         setTimeout(() => window.location.href = 'index.html', 2000);
         return;
     }
@@ -1313,7 +1320,7 @@ async function init() {
             .eq('id', tokenData.userId)
             .single();
 
-        if (error || !fullTeacher) throw new Error('Utilisateur introuvable');
+        if (error || !fullTeacher) throw new Error(t3('Utilisateur introuvable', '找不到该用户', 'User not found'));
 
         teacher = fullTeacher;
         document.getElementById('teacherName').textContent = teacher.name || 'Enseignant';
@@ -1324,7 +1331,7 @@ async function init() {
         const hasFrancais = modules.includes('francais');
 
         if (!hasCivique && !hasFrancais) {
-            showToast('Aucun module assigné, contactez l\'administrateur', 'error');
+            showToast(t3('Aucun module assigné, contactez l\'administrateur', '未分配任何模块，请联系管理员', 'No module assigned, please contact the administrator'), 'error');
             return;
         }
 
@@ -1345,7 +1352,7 @@ async function init() {
 
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
         setTimeout(() => window.location.href = 'index.html', 2000);
     }
 }
@@ -1474,7 +1481,7 @@ async function loadAllData() {
 
     } catch (err) {
         console.error('加载失败:', err);
-        showToast('Erreur de chargement: ' + err.message, 'error');
+        showToast(t3('Erreur de chargement: ', '加载错误：', 'Loading error: ') + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -2084,7 +2091,7 @@ async function startCourse(id) {
     // 先开窗口（同步，用户点击上下文）
     if (course.meeting_link) {
         const w = window.open(course.meeting_link, '_blank');
-        if (!w) showToast('Popup bloqué - cliquez sur "Rejoindre"', 'warning');
+        if (!w) showToast(t3('Popup bloqué - cliquez sur "Rejoindre"', '弹窗被拦截，请点击“加入”', 'Popup blocked - click "Join"'), 'warning');
     }
 
     const localTime = formatLocalDateTime(new Date());
@@ -2102,11 +2109,11 @@ async function startCourse(id) {
             .eq('id', id);
 
         if (error) throw error;
-        showToast('Cours démarré ✓');
+        showToast(t3('Cours démarré ✓', '课程已开始 ✓', 'Course started ✓'));
         await loadAllData();
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     }
 }
 window.startCourse = startCourse;
@@ -2131,11 +2138,11 @@ async function endCourse(id) {
             .eq('id', id);
 
         if (error) throw error;
-        showToast('Cours terminé ✓');
+        showToast(t3('Cours terminé ✓', '课程已结束 ✓', 'Course ended ✓'));
         await loadAllData();
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     }
 }
 window.endCourse = endCourse;
@@ -2161,11 +2168,11 @@ async function forceEndCourse(id) {
             .eq('id', id);
 
         if (error) throw error;
-        showToast('Cours forcé terminé ✓');
+        showToast(t3('Cours forcé terminé ✓', '课程已强制结束 ✓', 'Course force-ended ✓'));
         await loadAllData();
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     }
 }
 window.forceEndCourse = forceEndCourse;
@@ -2175,7 +2182,7 @@ window.forceEndCourse = forceEndCourse;
 // ============================================================
 function rejoinMeeting(link) {
     if (link) window.open(link, '_blank');
-    else showToast('Aucun lien Meet configuré', 'warning');
+    else showToast(t3('Aucun lien Meet configuré', '未配置 Meet 链接', 'No Meet link configured'), 'warning');
 }
 window.rejoinMeeting = rejoinMeeting;
 
@@ -2206,11 +2213,11 @@ async function handleEditSubmit(e) {
             .update({ location, meeting_link, updated_at: new Date().toISOString() })
             .eq('id', id);
         if (error) throw error;
-        showToast('Cours modifié ✓');
+        showToast(t3('Cours modifié ✓', '课程已修改 ✓', 'Course updated ✓'));
         closeAllModals();
         await loadAllData();
     } catch (err) {
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -2241,11 +2248,11 @@ async function handleMaterialSubmit(e) {
             .update({ material_link, updated_at: new Date().toISOString() })
             .eq('id', id);
         if (error) throw error;
-        showToast('Support enregistré ✓');
+        showToast(t3('Support enregistré ✓', '资料已保存 ✓', 'Material saved ✓'));
         closeAllModals();
         await loadAllData();
     } catch (err) {
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -2291,7 +2298,7 @@ async function handleCommentSubmit(e) {
                 .select();
             if (error) throw error;
             if (!data || data.length === 0) {
-                throw new Error('Aucune ligne mise à jour — vérifiez course_id / student_id');
+                throw new Error(t3('Aucune ligne mise à jour — vérifiez course_id / student_id', '未更新任何记录，请检查 course_id / student_id', 'No row updated — check course_id / student_id'));
             }
         } else {
             const { data, error } = await supabase
@@ -2301,16 +2308,16 @@ async function handleCommentSubmit(e) {
                 .select();
             if (error) throw error;
             if (!data || data.length === 0) {
-                throw new Error('Aucune ligne mise à jour');
+                throw new Error(t3('Aucune ligne mise à jour', '未更新任何记录', 'No row updated'));
             }
         }
 
-        showToast('Commentaire enregistré ✓');
+        showToast(t3('Commentaire enregistré ✓', '评价已保存 ✓', 'Comment saved ✓'));
         closeAllModals();
         await loadAllData();
     } catch (err) {
         console.error('❌ handleCommentSubmit:', err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -2345,7 +2352,7 @@ async function confirmCancel() {
         if (custom) reason = custom;
     }
     if (!reason) {
-        showToast('Sélectionnez un motif', 'error');
+        showToast(t3('Sélectionnez un motif', '请选择原因', 'Please select a reason'), 'error');
         return;
     }
 
@@ -2395,13 +2402,13 @@ async function confirmCancel() {
             console.warn('⚠️ 取消邮件失败:', emailErr.message);
         }
 
-        showToast('Cours annulé ✓ (crédits restitués)' + emailSuffix(emailResult), emailHasProblem(emailResult) ? 'warning' : 'success');
+        showToast(t3('Cours annulé ✓ (crédits restitués)', '课程已取消 ✓（课时已退还）', 'Course cancelled ✓ (credits refunded)') + emailSuffix(emailResult), emailHasProblem(emailResult) ? 'warning' : 'success');
         closeAllModals();
         pendingCancelId = null;
         await loadAllData();
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -2428,10 +2435,10 @@ async function deleteSlot(id) {
             .delete()
             .eq('id', id);
         if (error) throw error;
-        showToast('Créneau supprimé ✓');
+        showToast(t3('Créneau supprimé ✓', '时段已删除 ✓', 'Slot deleted ✓'));
         await loadAllData();
     } catch (err) {
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     }
 }
 window.deleteSlot = deleteSlot;
@@ -2453,7 +2460,7 @@ async function releaseSlot(id) {
 
         if (fetchErr) throw fetchErr;
         if (!slot) {
-            showToast('Créneau introuvable', 'error');
+            showToast(t3('Créneau introuvable', '找不到该时段', 'Slot not found'), 'error');
             return;
         }
 
@@ -2525,8 +2532,8 @@ async function releaseSlot(id) {
 
         showToast(
             courseId
-                ? '✅ Créneau libéré + cours annulé (crédits restitués)'
-                : '✅ Créneau libéré',
+                ? t3('✅ Créneau libéré + cours annulé (crédits restitués)', '✅ 时段已释放，课程已取消（课时已退还）', '✅ Slot released + course cancelled (credits refunded)')
+                : t3('✅ Créneau libéré', '✅ 时段已释放', '✅ Slot released'),
             'success'
         );
 
@@ -2534,7 +2541,7 @@ async function releaseSlot(id) {
 
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     }
 }
 window.releaseSlot = releaseSlot;
@@ -2548,13 +2555,13 @@ async function handleAvailSubmit(e) {
     const duration = parseInt(document.getElementById('availDuration').value);
 
     if (!date || !start) {
-        showToast('Remplissez tous les champs', 'error');
+        showToast(t3('Remplissez tous les champs', '请填写所有字段', 'Please fill in all fields'), 'error');
         return;
     }
 
     const startDT = new Date(`${date}T${start}:00`);
     if (startDT < new Date()) {
-        showToast('La date doit être dans le futur', 'error');
+        showToast(t3('La date doit être dans le futur', '日期必须在未来', 'The date must be in the future'), 'error');
         return;
     }
     const endDT = new Date(startDT.getTime() + duration * 3600000);
@@ -2568,11 +2575,11 @@ async function handleAvailSubmit(e) {
             end_time: formatLocalDateTime(endDT),
             duration: duration
         });
-        showToast('Créneau ajouté ✓');
+        showToast(t3('Créneau ajouté ✓', '时段已添加 ✓', 'Slot added ✓'));
         closeAllModals();
         await loadAllData();
     } catch (err) {
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -3080,7 +3087,7 @@ function renderStudents() {
 function openStudentDashboard(studentId) {
     const info = studentInfoMap[studentId] || (getMyStudents().find(s => s.id === studentId) || {});
     const name = info.name || '';
-    if (!name) { showToast('Élève introuvable', 'error'); return; }
+    if (!name) { showToast(t3('Élève introuvable', '找不到该学生', 'Student not found'), 'error'); return; }
     const payload = {
         id: studentId, userId: studentId, name: name,
         type: 't', daysLeft: -1, role: 'student',
@@ -3325,7 +3332,7 @@ function setCfMode(mode) {
 async function openCourseForm(courseId, opts) {
     opts = opts || {};
     const cats = getTeacherModules();
-    if (cats.length === 0) { showToast('Aucun module assigné', 'error'); return; }
+    if (cats.length === 0) { showToast(t3('Aucun module assigné', '未分配任何模块', 'No module assigned'), 'error'); return; }
 
     document.getElementById('courseForm').reset();
     document.getElementById('cfWarn').classList.add('hidden');
@@ -3339,10 +3346,10 @@ async function openCourseForm(courseId, opts) {
         if (!course) return;
         // 🔒 只能改自己的课、自己模块内的课、未开始的课
         if (course.teacher_id !== teacher.id || !cats.includes(course.category)) {
-            showToast('Vous ne pouvez modifier que vos propres cours', 'error'); return;
+            showToast(t3('Vous ne pouvez modifier que vos propres cours', '您只能修改自己的课程', 'You can only edit your own courses'), 'error'); return;
         }
         if (course.status !== 'scheduled' || course.teacher_started) {
-            showToast('Ce cours ne peut plus être modifié', 'error'); return;
+            showToast(t3('Ce cours ne peut plus être modifié', '这节课已无法修改', 'This course can no longer be edited'), 'error'); return;
         }
         cfExtraIds = (course.students || []).map(s => s.id);
     }
@@ -3455,39 +3462,39 @@ async function handleCourseFormSubmit(e) {
     const mods = getTeacherModules();
 
     // ---------- 1. 权限与基础校验 ----------
-    if (!mods.includes(category)) { showToast('Vous ne pouvez planifier que dans vos matières', 'error'); return; }
-    if (!isValidTypeFor(category, courseType)) { showToast('Choisissez un type de cours valide', 'error'); return; }
-    if (!duration || duration <= 0 || duration > 8) { showToast('Durée invalide', 'error'); return; }
+    if (!mods.includes(category)) { showToast(t3('Vous ne pouvez planifier que dans vos matières', '您只能安排自己科目的课程', 'You can only schedule courses in your subjects'), 'error'); return; }
+    if (!isValidTypeFor(category, courseType)) { showToast(t3('Choisissez un type de cours valide', '请选择有效的课程类型', 'Please choose a valid course type'), 'error'); return; }
+    if (!duration || duration <= 0 || duration > 8) { showToast(t3('Durée invalide', '时长无效', 'Invalid duration'), 'error'); return; }
     const startTimeStr = normalizeLocalDateTime(startLocal);
-    if (!startTimeStr) { showToast('Date invalide', 'error'); return; }
-    if (new Date(startTimeStr) <= new Date()) { showToast('La date doit être dans le futur', 'error'); return; }
-    if (!meetingLink) { showToast('Renseignez votre lien Google Meet', 'error'); return; }
+    if (!startTimeStr) { showToast(t3('Date invalide', '日期无效', 'Invalid date'), 'error'); return; }
+    if (new Date(startTimeStr) <= new Date()) { showToast(t3('La date doit être dans le futur', '日期必须在未来', 'The date must be in the future'), 'error'); return; }
+    if (!meetingLink) { showToast(t3('Renseignez votre lien Google Meet', '请填写您的 Google Meet 链接', 'Please enter your Google Meet link'), 'error'); return; }
 
     let oldCourse = null;
     if (id) {
         oldCourse = allCourses.find(c => c.id === id);
         if (!oldCourse || oldCourse.teacher_id !== teacher.id || !mods.includes(oldCourse.category)) {
-            showToast('Vous ne pouvez modifier que vos propres cours', 'error'); return;
+            showToast(t3('Vous ne pouvez modifier que vos propres cours', '您只能修改自己的课程', 'You can only edit your own courses'), 'error'); return;
         }
         if (oldCourse.status !== 'scheduled' || oldCourse.teacher_started) {
-            showToast('Ce cours ne peut plus être modifié', 'error'); return;
+            showToast(t3('Ce cours ne peut plus être modifié', '这节课已无法修改', 'This course can no longer be edited'), 'error'); return;
         }
-        if (oldCourse.category !== category) { showToast('La matière ne peut pas être modifiée', 'error'); return; }
+        if (oldCourse.category !== category) { showToast(t3('La matière ne peut pas être modifiée', '科目无法修改', 'The subject cannot be changed'), 'error'); return; }
     }
 
     // ---------- 2. 学生 ----------
     let studentIds;
     if (cfMode === 'solo') {
         const sid = document.getElementById('cfStudentSolo').value;
-        if (!sid) { showToast('Choisissez un élève', 'error'); return; }
+        if (!sid) { showToast(t3('Choisissez un élève', '请选择一名学生', 'Please choose a student'), 'error'); return; }
         studentIds = [sid];
     } else {
         studentIds = cfSelected.slice();
-        if (studentIds.length === 0) { showToast('Sélectionnez au moins un élève', 'error'); return; }
+        if (studentIds.length === 0) { showToast(t3('Sélectionnez au moins un élève', '请至少选择一名学生', 'Please select at least one student'), 'error'); return; }
     }
     const allowedIds = getCandidateStudents(category).map(s => s.id);
     if (studentIds.some(sid => !allowedIds.includes(sid))) {
-        showToast('Élève non autorisé', 'error'); return;
+        showToast(t3('Élève non autorisé', '该学生未获授权', 'Student not authorized'), 'error'); return;
     }
 
     // ---------- 3. 冲突检查（仅自己的课程） ----------
@@ -3502,7 +3509,7 @@ async function handleCourseFormSubmit(e) {
     if (conflict) {
         warn.textContent = '⚠️ Vous avez déjà un cours sur ce créneau.';
         warn.classList.remove('hidden');
-        showToast('Conflit d\'horaire', 'error');
+        showToast(t3('Conflit d\'horaire', '时间冲突', 'Schedule conflict'), 'error');
         return;
     }
 
@@ -3529,16 +3536,17 @@ async function handleCourseFormSubmit(e) {
 
         const short = [];
         const shortZh = [];
+        const shortEn = [];
         for (const sid of studentIds) {
             const stu = freshMap[sid];
-            if (!stu) { throw new Error('Élève introuvable'); }
+            if (!stu) { throw new Error(t3('Élève introuvable', '找不到该学生', 'Student not found')); }
             const need = oldIds.includes(sid) ? Math.max(0, duration - oldDur) : duration;
             const cur = stu[field] || 0;
-            if (need > cur) { short.push(`• ${stu.name} : ${cur}h disponibles, ${need}h nécessaires`); shortZh.push(`• ${stu.name} : ${cur}h 可用，需要 ${need}h`); }
+            if (need > cur) { short.push(`• ${stu.name} : ${cur}h disponibles, ${need}h nécessaires`); shortZh.push(`• ${stu.name} : ${cur}h 可用，需要 ${need}h`); shortEn.push(`• ${stu.name}: ${cur}h available, ${need}h required`); }
         }
         if (short.length) {
             hideLoading();
-            await MV.alert({fr:'Crédits insuffisants', zh:'课时不足', en:'Insufficient credits'}, {fr:'⚠️ Crédits insuffisants :\n\n' + short.join('\n') + '\n\nContactez l\'administrateur pour recharger le solde.', zh:'⚠️ 课时不足：\n\n' + shortZh.join('\n') + '\n\n请联系管理员充值。', en:'⚠️ Insufficient credits:\n\n' + short.join('\n') + '\n\nPlease contact the administrator to top up.'}, 'warning');
+            await MV.alert({fr:'Crédits insuffisants', zh:'课时不足', en:'Insufficient credits'}, {fr:'⚠️ Crédits insuffisants :\n\n' + short.join('\n') + '\n\nContactez l\'administrateur pour recharger le solde.', zh:'⚠️ 课时不足：\n\n' + shortZh.join('\n') + '\n\n请联系管理员充值。', en:'⚠️ Insufficient credits:\n\n' + shortEn.join('\n') + '\n\nPlease contact the administrator to top up.'}, 'warning');
             return;
         }
 
@@ -3594,7 +3602,7 @@ async function handleCourseFormSubmit(e) {
                     await supabase.from('course_students').insert(oldIds.map(sid => ({ course_id: id, student_id: sid })));
                 }
             }
-            throw new Error('Échec de l\'association élèves (' + csErr.message + ')');
+            throw new Error(t3('Échec de l\'association élèves (', '关联学生失败（', 'Failed to link students (') + csErr.message + t3(')', '）', ')'));
         }
 
         // ---------- 7. 退旧课时 + 扣新课时 ----------
@@ -3620,17 +3628,17 @@ async function handleCourseFormSubmit(e) {
         closeAllModals();
         await loadAllData();
 
-        let msg = id ? 'Cours modifié ✓' : 'Cours planifié ✓ (crédits déduits)';
-        if (removed > 0) msg += ` — ${removed} créneau(x) libre(s) supprimé(s)`;
+        let msg = id ? t3('Cours modifié ✓', '课程已修改 ✓', 'Course updated ✓') : t3('Cours planifié ✓ (crédits déduits)', '课程已安排 ✓（课时已扣除）', 'Course scheduled ✓ (credits deducted)');
+        if (removed > 0) msg += t3(` — ${removed} créneau(x) libre(s) supprimé(s)`, ` — 已删除 ${removed} 个空闲时段`, ` — ${removed} free slot(s) removed`);
         msg += emailSuffix(emailResult);
         if (creditFail > 0) {
-            showToast(msg + ' ⚠️ Mise à jour des crédits incomplète, vérifiez avec l\'administrateur', 'warning');
+            showToast(msg + t3(' ⚠️ Mise à jour des crédits incomplète, vérifiez avec l\'administrateur', ' ⚠️ 课时更新不完整，请与管理员核对', ' ⚠️ Credit update incomplete, please check with the administrator'), 'warning');
         } else {
             showToast(msg, emailHasProblem(emailResult) ? 'warning' : 'success');
         }
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t3('Erreur: ', '错误：', 'Error: ') + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -3879,10 +3887,10 @@ async function sendCourseEmailNotification(courseId, action) {
 function emailSuffix(r) {
     if (r && r.errors && r.errors.length > 0) {
         console.warn('📧 邮件发送问题:', r.errors);
-        return (r.sentCount > 0 ? ' — 📧 ' + r.sentCount + ' e-mail(s) envoyé(s)' : '') + ' — ⚠️ ' + r.errors.join(' | ');
+        return (r.sentCount > 0 ? t3(' — 📧 ' + r.sentCount + ' e-mail(s) envoyé(s)', ' — 📧 已发送 ' + r.sentCount + ' 封邮件', ' — 📧 ' + r.sentCount + ' email(s) sent') : '') + ' — ⚠️ ' + r.errors.join(' | ');
     }
-    if (r && r.sentCount > 0) return ' — 📧 ' + r.sentCount + ' e-mail(s) envoyé(s)';
-    if (r && (r.skipped || r.error)) return ' — ⚠️ e-mail non envoyé';
+    if (r && r.sentCount > 0) return t3(' — 📧 ' + r.sentCount + ' e-mail(s) envoyé(s)', ' — 📧 已发送 ' + r.sentCount + ' 封邮件', ' — 📧 ' + r.sentCount + ' email(s) sent');
+    if (r && (r.skipped || r.error)) return t3(' — ⚠️ e-mail non envoyé', ' — ⚠️ 邮件未发送', ' — ⚠️ email not sent');
     return '';
 }
 function emailHasProblem(r) {
