@@ -152,7 +152,7 @@ const dict = {
         price4Title: "À la carte",
         price4Desc: "Vous choisissez le nombre de séances, selon vos besoins et votre rythme.",
         price4Rate: "35 € / séance · 2 h",
-        price4Bulk: "Dès 4 séances : 25 € / heure",
+        price4Bulk: "5–8 séances : 30 € / séance · 9 et + : 25 € / séance",
         price4Price: "35 €",
         price4Note: "/ séance"
     },
@@ -306,7 +306,7 @@ const dict = {
         price4Title: "自选课程",
         price4Desc: "根据您的需求和节奏，自己选择上多少节课。",
         price4Rate: "35 € / 节 · 每节 2 小时",
-        price4Bulk: "4 节以上：25 € / 小时",
+        price4Bulk: "5–8 节：30 € / 节 · 9 节以上：25 € / 节",
         price4Price: "35 €",
         price4Note: "/ 节"
     },
@@ -460,7 +460,7 @@ const dict = {
         price4Title: "À la carte",
         price4Desc: "You choose how many lessons you take, at your own pace.",
         price4Rate: "35 € / lesson · 2 h",
-        price4Bulk: "From 4 lessons: 25 € / hour",
+        price4Bulk: "5–8 lessons: 30 € / lesson · 9+: 25 € / lesson",
         price4Price: "35 €",
         price4Note: "/ lesson"
     }
