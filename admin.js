@@ -1894,18 +1894,29 @@ function applyMode() {
     const backHomeText = document.getElementById('backHomeText');
     const headerTitle = document.getElementById('headerTitle');
 
+    // Retour = page precedente (pas de saut direct vers une page fixe) ;
+    // repli = la page du mode courant, si aucun historique (ouverture directe).
+    if (backLink && !backLink.dataset.backBound) {
+        backLink.dataset.backBound = '1';
+        backLink.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (window.history.length > 1) { window.history.back(); return; }
+            window.location.href = backLink.dataset.fallback || 'examen-civique.html';
+        });
+    }
+
     if (currentMode === 'francais') {
-        if (backLink) backLink.href = 'francais.html';
+        if (backLink) { backLink.href = 'francais.html'; backLink.dataset.fallback = 'francais.html'; }
         if (backHomeText) { backHomeText.dataset.i18n = 'header.backFr'; backHomeText.textContent = t('header.backFr'); }
         document.body.setAttribute('data-theme', 'francais');
         if (headerTitle) { headerTitle.dataset.i18n = 'header.titleFr'; headerTitle.textContent = t('header.titleFr'); }
     } else if (currentMode === 'civique') {
-        if (backLink) backLink.href = 'examen-civique.html';
+        if (backLink) { backLink.href = 'examen-civique.html'; backLink.dataset.fallback = 'examen-civique.html'; }
         if (backHomeText) { backHomeText.dataset.i18n = 'header.backCiv'; backHomeText.textContent = t('header.backCiv'); }
         document.body.setAttribute('data-theme', 'civique');
         if (headerTitle) { headerTitle.dataset.i18n = 'header.titleCiv'; headerTitle.textContent = t('header.titleCiv'); }
     } else {
-        if (backLink) backLink.href = 'examen-civique.html';
+        if (backLink) { backLink.href = 'examen-civique.html'; backLink.dataset.fallback = 'examen-civique.html'; }
     }
 
     document.querySelectorAll('.admin-tab').forEach(tab => {
