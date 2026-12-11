@@ -2798,3 +2798,34 @@ button.faq-question { width: 100%; border: 0; font: inherit; color: inherit; tex
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* 2026-12-11 — NAV : le logo centré en absolute chevauchait les boutons de
+   langue (ex. FR jaune sur le « s » de « Mille Voiles ») dès que la fenêtre
+   se rétrécit : hors du flux flex, rien ne l'empêchait de recouvrir la zone
+   de droite. On le remet dans le flux : hamburger | logo (tronqué avec …
+   si besoin) | langues, sans aucun recouvrement possible. */
+@media (max-width: 1024px) {
+    .nav-container { gap: 8px; }
+    .main-nav .logo {
+        position: static;
+        left: auto;
+        transform: none;
+        order: 2;
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
+        z-index: 1;
+    }
+    .main-nav .logo #logoText {
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+    }
+    .main-nav .language-toggle { flex-shrink: 0; }
+    .main-nav .hamburger { flex-shrink: 0; }
+}
+@media (max-width: 600px) {
+    .main-nav .logo #logoText { display: inline-block; }
+}
