@@ -12,7 +12,7 @@ const dict = {
     navAbout: "Association",
     navContact: "Contact",
 
-    heroTag: "🇫🇷 Association loi 1901 · Paris",
+    heroTag: "Association loi 1901 · Paris",
     heroTitle: "Préparez votre avenir en France.<br><span class=\"highlight\">Comprendre. Se préparer. Avancer.</span>",
     heroDesc: "<strong>À partir de 2026 : examen civique obligatoire, niveau de français renforcé, et un marché du travail qui valorise de plus en plus les compétences pratiques et numériques.</strong> Examen civique · Français · IA & compétences numériques · Chinois. Des formations en petits groupes, pratiques et structurées, pour les publics francophones, sinophones et interculturels — pour mieux apprendre, travailler et évoluer.",
     heroBtn1: "Découvrir nos formations",
@@ -118,7 +118,7 @@ const dict = {
     navAbout: "协会介绍",
     navContact: "联系我们",
 
-    heroTag: "🇫🇷 1901年协会 · 巴黎",
+    heroTag: "1901年协会 · 巴黎",
     heroTitle: "为你在法国的未来做好准备。<br><span class=\"highlight\">理解 · 准备 · 前行</span>",
     heroDesc: "<strong>2026年起：公民考试要求实施，法语要求进一步提高，就业市场也越来越重视实际技能与数字能力。</strong>公民考试 · 法语 · AI与数字技能 · 中文。面向法语、中文及跨文化人群，提供小班、实用、系统的培训课程，帮助你更好地学习、就业与发展。",
     heroBtn1: "了解我们的课程",
@@ -224,7 +224,7 @@ const dict = {
     navAbout: "About",
     navContact: "Contact",
 
-    heroTag: "\uD83C\uDDEB\uD83C\uDDF7 Non-profit association (law of 1901) \u00b7 Paris",
+    heroTag: "Non-profit association (law of 1901) \u00b7 Paris",
     heroTitle: "Prepare your future in France.<br><span class=\"highlight\">Understand. Prepare. Move forward.</span>",
     heroDesc: "<strong>From 2026: a compulsory civic exam, a higher French level requirement, and a job market that increasingly values practical and digital skills.</strong> Civic exam \u00b7 French \u00b7 AI & digital skills \u00b7 Chinese. Small-group, practical and structured courses for French-speaking, Chinese-speaking and intercultural audiences \u2014 to learn, work and grow.",
     heroBtn1: "Discover our courses",
