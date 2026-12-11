@@ -1112,3 +1112,35 @@
     };
 })();
 
+
+/* ============================================================================
+   MV Safe Area — pas de vide au-dessus de la barre de navigation (mobile)
+   Sur les téléphones à encoche, sans viewport-fit=cover la barre collée en
+   haut laisse un liseré vide au-dessus d'elle ; ce bloc :
+   1. ajoute viewport-fit=cover au meta viewport (si absent) ;
+   2. peint le fond html en blanc pour que tout liseré éventuel soit blanc ;
+   3. décale les barres du haut de env(safe-area-inset-top) pour que leur
+      contenu passe sous l'encoche et que le liseré au-dessus soit blanc.
+   Sur les téléphones sans encoche, env(...) vaut 0 : aucun changement.
+   (.app-h de test-etudiant gère déjà env() via son padding : exclu.)
+   ========================================================================== */
+(function () {
+    try {
+        /* 1. viewport-fit=cover */
+        var meta = document.querySelector('meta[name="viewport"]');
+        if (meta) {
+            var c = meta.getAttribute('content') || '';
+            if (c.indexOf('viewport-fit') === -1) {
+                meta.setAttribute('content', c + ', viewport-fit=cover');
+            }
+        }
+        /* 2. + 3. fond blanc + décalage des barres du haut */
+        var css =
+            'html{background:#fff!important}' +
+            '.main-nav,.main-header,.dashboard-header,.test-header,.admin-tabs,.tabs-container,.module-tabs,.game-topbar,.lang-topbar{margin-top:env(safe-area-inset-top,0px)}';
+        var st = document.createElement('style');
+        st.id = 'mv-safe-area';
+        st.textContent = css;
+        (document.head || document.documentElement).appendChild(st);
+    } catch (e) { /* ignore */ }
+})();
