@@ -2357,13 +2357,16 @@ function validatePassword() {
     document.querySelector('.test-header').style.display = 'block';
     document.querySelector('.test-footer').style.display = 'block';
     
-    // 修改标题显示考试类型
-    document.querySelector('.test-header h1').textContent = `Test Civique - ${testType}`;
-    
+    // 修改标题显示考试类型（单语：跟 siteLang 走）
+    var testTypeL = testType === 'Carte de séjour pluriannuelle' ? tgT('Carte de séjour pluriannuelle', '多年居留卡', 'Multi-year residence permit')
+      : testType === 'Carte de résident' ? tgT('Carte de résident', '十年居留卡', 'Resident card')
+      : testType === 'Naturalisation' ? tgT('Naturalisation', '入籍', 'Naturalisation') : testType;
+    document.querySelector('.test-header h1').textContent = tgT('Test Civique - ' + testTypeL, '公民测试 - ' + testTypeL, 'Civic Test - ' + testTypeL);
+
     // 修改描述文字
     const headerParagraph = document.querySelector('.test-header p');
     if (headerParagraph) {
-      headerParagraph.textContent = `Examen blanc pour ${testType} | 16 bonnes réponses pour réussir`;
+      headerParagraph.textContent = tgT('Examen blanc pour ' + testTypeL + ' | 16 bonnes réponses pour réussir', '模拟考试：' + testTypeL + ' | 答对 16 题方可通过', 'Mock exam for ' + testTypeL + ' | 16 correct answers to pass');
     }
     
     // 滚动到顶部
@@ -2384,7 +2387,8 @@ function validatePassword() {
 function initializeTest() {
   document.getElementById('totalQuestions').textContent = questions.length;
   // 修改提交按钮文字，显示题目数量
-  document.getElementById('submitBtn').textContent = `Soumettre le test (${questions.length} questions)`;
+  var _sb = document.querySelector('#submitBtn [data-i18n="tg.submit"]');
+  if (_sb) _sb.textContent = tgT(`Soumettre le test (${questions.length} questions)`, `提交测试（${questions.length} 道题）`, `Submit the test (${questions.length} questions)`);
   showQuestion(currentQuestionIndex);
   updateQuestionCounter();
   startTimer();
