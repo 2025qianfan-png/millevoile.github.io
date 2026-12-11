@@ -476,15 +476,24 @@
         Object.keys(keys).forEach(function (key) {
             var el = document.getElementById(key);
             if (!el || el.hasAttribute('data-i18n') || el.hasAttribute('data-i18n-placeholder')) return;
-            // Ne jamais écraser un conteneur (icônes, badges, enfants) ni un
-            // compteur dynamique (nombre affiché) : ce sont des valeurs gérées
-            // par le code de la page, pas des libellés. Idem pour les <select>.
-            if (el.tagName === 'SELECT' || el.childElementCount > 0) return;
+            // Ne jamais écraser un <select> ni un compteur dynamique (nombre
+            // affiché) : ce sont des valeurs gérées par le code de la page,
+            // pas des libellés.
+            if (el.tagName === 'SELECT') return;
+            var v = lookup(key, lang);
+            if (v === undefined) {
+                if (window.console) console.warn('[lang.js] clé manquante :', key);
+                return;
+            }
+            // Conteneur (icônes, badges, enfants) : ne pas l'écraser avec une
+            // valeur en texte brut — mais si la traduction contient du HTML,
+            // elle remplace tout le contenu, enfants compris, comme prévu
+            // (sinon un libellé traduit une fois, ex. <strong>…</strong>,
+            // ne pourrait plus jamais changer de langue).
+            if (el.childElementCount > 0 && !hasHtml(v)) return;
             var txt = (el.textContent || '').trim();
             if (txt !== '' && /^[\d\s.,%+\-]+$/.test(txt)) return;
-            var v = lookup(key, lang);
-            if (v !== undefined) applyToEl(el, v);
-            else if (window.console) console.warn('[lang.js] clé manquante :', key);
+            applyToEl(el, v);
         });
 
         // 3) État des boutons de langue
