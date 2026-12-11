@@ -120,28 +120,47 @@
     #tab-videos .meeting-link-row { padding: 12px; }
 }
 
-/* ============ Actualités (mobile) ============ */
-#tab-news .news-field{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box}
+/* ============ Actualités : ajout / historique ============ */
+#tab-news [hidden]{display:none!important}
+#tab-news .news-panel{margin:16px;border:1px solid #dbe4ef;border-radius:14px;background:#f8fafc;overflow:hidden}
+#tab-news .news-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#fff;border-bottom:1px solid #e2e8f0}
+#tab-news .news-panel-head h3{margin:0;color:var(--civique,#004080);font-size:1.08rem}
+#tab-news .news-panel-head .btn{min-height:48px;white-space:nowrap}
+#tab-news .news-history-panel{background:#fff}
+#tab-news .news-editing-notice{margin:14px 16px 0;padding:10px 12px;border-radius:10px;background:#fff7d6;color:#7c5c00;font-weight:600;overflow-wrap:break-word}
+#tab-news .news-field{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;background:#fff}
 #tab-news textarea.news-field{min-height:84px;resize:vertical}
-#tab-news .news-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}
+#tab-news .news-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
 #tab-news .news-form-grid label{display:block;font-weight:600;color:#334155;margin-bottom:6px}
 #tab-news .news-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
-#tab-news .news-item-title{flex:1;min-width:160px;font-weight:600;color:#1e3a5f;overflow-wrap:break-word}
-#tab-news .news-badge{font-size:.78rem;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#166534}
+#tab-news .news-item:last-child{border-bottom:none}
+#tab-news .news-item-main{flex:1;min-width:180px}
+#tab-news .news-item-title{font-weight:600;color:#1e3a5f;overflow-wrap:break-word}
+#tab-news .news-item-date{margin-top:3px;color:#64748b;font-size:.86rem}
+#tab-news .news-badge{font-size:.78rem;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#166534;white-space:nowrap}
 #tab-news .news-badge.off{background:#fee2e2;color:#991b1b}
+#tab-news .news-item-actions{display:flex;gap:8px;flex-wrap:wrap}
 #tab-news .news-item button{min-height:44px;min-width:44px}
 #tab-news .news-upload{display:flex;flex-direction:column;gap:10px}
 #tab-news .news-upload .btn{min-height:48px;width:100%}
 #tab-news #news-image-preview{max-width:100%;max-height:220px;border-radius:10px;display:none;object-fit:cover}
 #tab-news .news-upload-row{display:flex;gap:10px;flex-wrap:wrap}
 #tab-news .news-upload-row .btn{flex:1;min-height:48px}
-#tab-news .news-actions{display:flex;gap:10px;flex-wrap:wrap;padding:16px}
+#tab-news .news-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
 #tab-news .news-actions .btn{min-height:48px}
 @media (max-width:768px){
     #tab-news .card-header{flex-wrap:wrap;gap:10px}
     #tab-news #refreshNewsBtn{width:100%}
-    #tab-news .news-form-grid{grid-template-columns:1fr}
+    #tab-news .news-panel{margin:12px}
+    #tab-news .news-panel-head{align-items:stretch;flex-direction:column}
+    #tab-news .news-panel-head .btn{width:100%}
+    #tab-news .news-form-grid{grid-template-columns:1fr;padding:14px}
+    #tab-news .news-actions{padding:0 14px 14px}
     #tab-news .news-actions .btn{flex:1}
+    #tab-news .news-item{align-items:flex-start}
+    #tab-news .news-item-main{flex-basis:calc(100% - 110px);min-width:0}
+    #tab-news .news-item-actions{flex-basis:100%}
+    #tab-news .news-item-actions .btn{flex:1}
 }
 </style>
 </head>
@@ -450,8 +469,13 @@
 </button>
 </div>
 <p style="padding:0 16px;color:#64748b;font-size:0.88rem;" data-i18n="news.hint">Remplissez le titre et le texte dans chaque langue (une langue vide utilise la version française). Image : téléversez directement le fichier image. Seules les actualités activées s'affichent, 5 maximum, dans l'ordre ci-dessous.</p>
-<div id="newsAdminList"></div>
-<h3 style="padding:16px 16px 10px;color:var(--civique,#004080);" id="newsFormTitle" data-i18n="news.newItem">Nouvelle actualité</h3>
+<div class="news-panel news-create-panel" id="newsCreatePanel">
+<div class="news-panel-head">
+<h3 id="newsFormTitle">Nouvelle actualité</h3>
+<button type="button" class="btn btn-primary" id="newNewsBtn" aria-expanded="false" aria-controls="newsFormWrap"><i class="fas fa-plus"></i> <span data-i18n="news.addButton">Ajouter</span></button>
+</div>
+<div id="newsFormWrap" hidden>
+<div class="news-editing-notice" id="newsEditingNotice" hidden></div>
 <div class="news-form-grid">
 <div><label data-i18n="news.titleFr">Titre (Français)</label><input type="text" class="news-field" id="news-title-fr"></div><div><label data-i18n="news.bodyFr">Texte (Français)</label><textarea class="news-field" id="news-body-fr"></textarea></div><div><label data-i18n="news.titleZh">Titre (中文)</label><input type="text" class="news-field" id="news-title-zh"></div><div><label data-i18n="news.bodyZh">Texte (中文)</label><textarea class="news-field" id="news-body-zh"></textarea></div><div><label data-i18n="news.titleEn">Titre (English)</label><input type="text" class="news-field" id="news-title-en"></div><div><label data-i18n="news.bodyEn">Texte (English)</label><textarea class="news-field" id="news-body-en"></textarea></div>
 <div><label data-i18n="news.image">Image</label><div class="news-upload"><img id="news-image-preview" alt=""><input type="file" id="news-image-file" accept="image/*" hidden><div class="news-upload-row"><button type="button" class="btn btn-secondary" id="uploadNewsImageBtn"><i class="fas fa-upload"></i> <span data-i18n="news.upload">Téléverser une image</span></button><button type="button" class="btn btn-secondary" id="removeNewsImageBtn" style="display:none;"><i class="fas fa-trash"></i> <span data-i18n="news.removeImage">Retirer l'image</span></button></div></div></div>
@@ -460,7 +484,14 @@
 </div>
 <div class="news-actions">
 <button class="btn btn-primary" id="saveNewsBtn"><i class="fas fa-save"></i> <span data-i18n="news.save">Enregistrer</span></button>
-<button class="btn btn-secondary" id="newNewsBtn"><i class="fas fa-plus"></i> <span data-i18n="news.new">Nouvelle</span></button>
+<button class="btn btn-secondary" id="cancelNewsBtn"><i class="fas fa-times"></i> <span data-i18n="news.cancel">Annuler</span></button>
+</div></div>
+</div>
+<div class="news-panel news-history-panel">
+<div class="news-panel-head">
+<h3 data-i18n="news.history">Historique des actualités</h3>
+</div>
+<div id="newsAdminList"></div>
 </div>
 </div>
 </section>

@@ -107,7 +107,7 @@
     });
   }
   function pick(row, field, lang) {
-    return String(row[field + '_' + lang] || row[field + '_fr'] || '').trim();
+    return String(row[field + '_' + lang] || row[field + '_fr'] || row[field + '_zh'] || row[field + '_en'] || '').trim();
   }
   function safeUrl(u) {
     u = String(u || '').trim();
@@ -123,7 +123,14 @@
   function render() {
     var section = document.getElementById('newsSection');
     if (!section) return;
-    if (!items.length) { section.hidden = true; stopAuto(); return; }
+    if (!items.length) {
+      section.hidden = true; stopAuto();
+      var emptyTrack = document.getElementById('newsTrack');
+      var emptyDots = document.getElementById('newsDots');
+      if (emptyTrack) emptyTrack.innerHTML = '';
+      if (emptyDots) emptyDots.innerHTML = '';
+      return;
+    }
     lang = currentLang();
     var L = LABELS[lang];
     section.hidden = false;
@@ -175,6 +182,7 @@
   function initHome() {
     var section = document.getElementById('newsSection');
     if (!section) return;
+    section.hidden = true;
     var prev = document.getElementById('newsPrev'), next = document.getElementById('newsNext');
     if (prev) prev.addEventListener('click', function () { go(index - 1); restartAuto(); });
     if (next) next.addEventListener('click', function () { go(index + 1); restartAuto(); });
@@ -190,9 +198,11 @@
     section.addEventListener('mouseleave', restartAuto);
     document.addEventListener('mv:langchange', function () { render(); });
     listLatest(5).then(function (rows) {
-      items = (rows || []).filter(function (r) { return pick(r, 'title', 'fr') || pick(r, 'body', 'fr'); });
+      items = (rows || []).filter(function (r) {
+        return LANGS.some(function (l) { return pick(r, 'title', l) || pick(r, 'body', l); });
+      });
       render(); restartAuto();
-    }).catch(function () { section.hidden = true; });
+    }).catch(function () { items = []; render(); });
   }
 
   window.MVNews = { listAll: listAll, listLatest: listLatest, create: create,

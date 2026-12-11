@@ -419,9 +419,12 @@ const I18N = {
         'news.title': "Actualités de la page d'accueil",
         'news.subtitle': "Carrousel : les 5 dernières actualités activées défilent sur la page d'accueil",
         'news.refresh': 'Rafraîchir',
-        'news.hint': "Remplissez le titre et le texte dans chaque langue (une langue vide utilise la version française). Image : téléversez directement le fichier image. Seules les actualités activées s'affichent, 5 maximum, dans l'ordre ci-dessous.",
+        'news.hint': "Remplissez le titre et le texte dans chaque langue (une langue vide utilise la version française). Image : téléversez directement le fichier image. Seules les actualités activées s'affichent, 5 maximum, dans l'ordre de l'historique ci-dessous.",
         'news.newItem': 'Nouvelle actualité',
         'news.editItem': "Modifier l'actualité",
+        'news.history': 'Historique des actualités',
+        'news.addButton': 'Ajouter', 'news.cancel': 'Annuler',
+        'news.editingPrefix': 'En cours de modification : ',
         'news.titleFr': 'Titre (français)', 'news.bodyFr': 'Texte (français)',
         'news.titleZh': 'Titre (chinois)', 'news.bodyZh': 'Texte (chinois)',
         'news.titleEn': 'Titre (anglais)', 'news.bodyEn': 'Texte (anglais)',
@@ -430,7 +433,7 @@ const I18N = {
         'news.save': 'Enregistrer', 'news.new': 'Nouvelle',
         'news.on': 'Activée', 'news.off': 'Désactivée',
         'news.edit': 'Modifier', 'news.delete': 'Supprimer',
-        'news.empty': "Aucune actualité pour le moment. Remplissez le formulaire ci-dessous puis Enregistrer.",
+        'news.empty': "Aucune actualité dans l'historique pour le moment. Cliquez sur Ajouter pour en créer une.",
         'news.saved': 'Actualité enregistrée ✓',
         'news.savedMsg': "La page d'accueil affichera les 5 dernières actualités activées en carrousel.",
         'news.deleted': 'Actualité supprimée',
@@ -816,9 +819,12 @@ const I18N = {
         'news.title': '主页新闻速递',
         'news.subtitle': '轮播：最近 5 条启用的新闻在主页滚动播放',
         'news.refresh': '刷新',
-        'news.hint': '每种语言填标题和正文（某语言留空则使用法语版）。配图：直接上传图片文件。只有启用的新闻会显示，最多 5 条，按下面列表顺序。',
+        'news.hint': '每种语言填标题和正文（某语言留空则使用法语版）。配图：直接上传图片文件。只有启用的新闻会显示，最多 5 条，按历史新闻列表顺序。',
         'news.newItem': '新增新闻',
         'news.editItem': '编辑新闻',
+        'news.history': '历史新闻',
+        'news.addButton': '新增', 'news.cancel': '取消',
+        'news.editingPrefix': '正在编辑：',
         'news.titleFr': '标题（法语）', 'news.bodyFr': '正文（法语）',
         'news.titleZh': '标题（中文）', 'news.bodyZh': '正文（中文）',
         'news.titleEn': '标题（英文）', 'news.bodyEn': '正文（英文）',
@@ -827,7 +833,7 @@ const I18N = {
         'news.save': '保存', 'news.new': '新增一条',
         'news.on': '已启用', 'news.off': '已停用',
         'news.edit': '编辑', 'news.delete': '删除',
-        'news.empty': '还没有新闻。填好下面的表单点保存即可。',
+        'news.empty': '还没有历史新闻。点上方“新增”即可添加。',
         'news.saved': '新闻已保存 ✓',
         'news.savedMsg': '主页将轮播最近 5 条启用的新闻。',
         'news.deleted': '新闻已删除',
@@ -1191,9 +1197,12 @@ const I18N = {
         'news.title': 'Home page news',
         'news.subtitle': 'Carousel: the latest 5 enabled news items rotate on the home page',
         'news.refresh': 'Refresh',
-        'news.hint': 'Fill in the title and text in each language (an empty language uses the French version). Image: upload the image file directly. Only enabled items are shown, 5 at most, in the order below.',
+        'news.hint': 'Fill in the title and text in each language (an empty language uses the French version). Image: upload the image file directly. Only enabled items are shown, 5 at most, in the history order below.',
         'news.newItem': 'New news item',
         'news.editItem': 'Edit news item',
+        'news.history': 'News history',
+        'news.addButton': 'Add', 'news.cancel': 'Cancel',
+        'news.editingPrefix': 'Now editing: ',
         'news.titleFr': 'Title (French)', 'news.bodyFr': 'Text (French)',
         'news.titleZh': 'Title (Chinese)', 'news.bodyZh': 'Text (Chinese)',
         'news.titleEn': 'Title (English)', 'news.bodyEn': 'Text (English)',
@@ -1202,7 +1211,7 @@ const I18N = {
         'news.save': 'Save', 'news.new': 'New item',
         'news.on': 'Enabled', 'news.off': 'Disabled',
         'news.edit': 'Edit', 'news.delete': 'Delete',
-        'news.empty': 'No news items yet. Fill in the form below and Save.',
+        'news.empty': 'No news history yet. Click Add above to create one.',
         'news.saved': 'News item saved ✓',
         'news.savedMsg': 'The home page will rotate the latest 5 enabled news items.',
         'news.deleted': 'News item deleted',
@@ -2367,7 +2376,9 @@ function bindGlobalEvents() {
     const saveNewsBtn = document.getElementById('saveNewsBtn');
     if (saveNewsBtn) saveNewsBtn.addEventListener('click', saveNewsItem);
     const newNewsBtn = document.getElementById('newNewsBtn');
-    if (newNewsBtn) newNewsBtn.addEventListener('click', () => fillNewsForm(null));
+    if (newNewsBtn) newNewsBtn.addEventListener('click', () => fillNewsForm(null, true));
+    const cancelNewsBtn = document.getElementById('cancelNewsBtn');
+    if (cancelNewsBtn) cancelNewsBtn.addEventListener('click', () => fillNewsForm(null, false));
     const uploadNewsImageBtn = document.getElementById('uploadNewsImageBtn');
     const newsImageFile = document.getElementById('news-image-file');
     if (uploadNewsImageBtn && newsImageFile) {
@@ -2436,11 +2447,47 @@ async function saveVideoSources() {
 // Actualités page d'accueil (carrousel) — table site_news
 // ============================================================
 let newsItems = [];
-document.addEventListener('mv:langchange', () => {
-    const tab = document.getElementById('tab-news');
-    if (tab && tab.classList.contains('active')) { renderNewsAdmin(); const h = document.getElementById('newsFormTitle'); if (h) h.textContent = t(editingNewsId ? 'news.editItem' : 'news.newItem'); }
-});
 let editingNewsId = null;
+let editingNewsRow = null;
+let newsFormExpanded = false;
+document.addEventListener('mv:langchange', () => {
+    updateNewsFormChrome();
+    const tab = document.getElementById('tab-news');
+    if (tab && tab.classList.contains('active')) renderNewsAdmin();
+});
+function setNewsFormExpanded(expanded) {
+    newsFormExpanded = !!expanded;
+    const wrap = document.getElementById('newsFormWrap');
+    const addBtn = document.getElementById('newNewsBtn');
+    const panel = document.getElementById('newsCreatePanel');
+    if (wrap) wrap.hidden = !newsFormExpanded;
+    if (addBtn) {
+        addBtn.hidden = newsFormExpanded;
+        addBtn.setAttribute('aria-expanded', newsFormExpanded ? 'true' : 'false');
+    }
+    if (panel) panel.classList.toggle('is-open', newsFormExpanded);
+}
+function updateNewsFormChrome() {
+    const h = document.getElementById('newsFormTitle');
+    const notice = document.getElementById('newsEditingNotice');
+    const title = editingNewsRow && window.MVNews ? (MVNews.pick(editingNewsRow, 'title', currentLang) || '') : '';
+    if (h) h.textContent = editingNewsId
+        ? t('news.editItem') + (title ? ' : ' + title : '')
+        : t('news.newItem');
+    if (notice) {
+        notice.hidden = !editingNewsId;
+        notice.textContent = editingNewsId ? t('news.editingPrefix') + (title || '—') : '';
+    }
+    setNewsFormExpanded(newsFormExpanded);
+}
+function formatNewsDate(row) {
+    const raw = row && (row.created_at || row.updated_at);
+    if (!raw) return '';
+    const d = new Date(raw);
+    if (isNaN(d.getTime())) return '';
+    const locale = currentLang === 'zh' ? 'zh-CN' : currentLang === 'en' ? 'en-GB' : 'fr-FR';
+    return d.toLocaleDateString(locale, { year: 'numeric', month: '2-digit', day: '2-digit' });
+}
 
 function escNews(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
@@ -2448,6 +2495,7 @@ function escNews(s) {
 }
 
 async function renderNewsAdmin() {
+    updateNewsFormChrome();
     if (!window.MVNews) return;
     const list = document.getElementById('newsAdminList');
     try {
@@ -2466,17 +2514,20 @@ async function renderNewsAdmin() {
     }
     list.innerHTML = newsItems.map((row, i) => {
         const title = MVNews.pick(row, 'title', currentLang) || '—';
+        const date = formatNewsDate(row);
         return '<div class="news-item">' +
-            '<span class="news-item-title">' + (i + 1) + '. ' + escNews(title) + '</span>' +
+            '<div class="news-item-main"><div class="news-item-title">' + (i + 1) + '. ' + escNews(title) + '</div>' +
+            (date ? '<div class="news-item-date">' + escNews(date) + '</div>' : '') + '</div>' +
             '<span class="news-badge' + (row.enabled ? '' : ' off') + '">' + escNews(t(row.enabled ? 'news.on' : 'news.off')) + '</span>' +
+            '<div class="news-item-actions">' +
             '<button type="button" class="btn btn-secondary" data-news-up="' + i + '" aria-label="↑"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
             '<button type="button" class="btn btn-secondary" data-news-down="' + i + '" aria-label="↓"' + (i === newsItems.length - 1 ? ' disabled' : '') + '>↓</button>' +
             '<button type="button" class="btn btn-secondary" data-news-edit="' + i + '">' + escNews(t('news.edit')) + '</button>' +
             '<button type="button" class="btn btn-secondary" data-news-del="' + i + '">' + escNews(t('news.delete')) + '</button>' +
-            '</div>';
+            '</div></div>';
     }).join('');
     list.querySelectorAll('[data-news-edit]').forEach(b =>
-        b.addEventListener('click', () => fillNewsForm(newsItems[parseInt(b.dataset.newsEdit, 10)])));
+        b.addEventListener('click', () => fillNewsForm(newsItems[parseInt(b.dataset.newsEdit, 10)], true)));
     list.querySelectorAll('[data-news-del]').forEach(b =>
         b.addEventListener('click', () => deleteNewsItem(newsItems[parseInt(b.dataset.newsDel, 10)])));
     list.querySelectorAll('[data-news-up]').forEach(b =>
@@ -2518,8 +2569,9 @@ async function uploadNewsImage(file) {
     }
 }
 
-function fillNewsForm(row) {
+function fillNewsForm(row, expand) {
     editingNewsId = row ? row.id : null;
+    editingNewsRow = row || null;
     ['fr', 'zh', 'en'].forEach(lang => {
         const ti = document.getElementById('news-title-' + lang);
         const bo = document.getElementById('news-body-' + lang);
@@ -2531,9 +2583,14 @@ function fillNewsForm(row) {
     setNewsImage(row ? (row.image_url || '') : '');
     if (link) link.value = row ? (row.link_url || '') : '';
     if (en) en.checked = row ? !!row.enabled : true;
-    const h = document.getElementById('newsFormTitle');
-    if (h) h.textContent = t(row ? 'news.editItem' : 'news.newItem');
-    if (row) { const el = document.getElementById('news-title-fr'); if (el) el.focus(); }
+    setNewsFormExpanded(!!expand);
+    updateNewsFormChrome();
+    if (expand) {
+        const panel = document.getElementById('newsCreatePanel');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const el = document.getElementById('news-title-fr');
+        if (el) setTimeout(() => el.focus({ preventScroll: true }), 250);
+    }
 }
 
 async function saveNewsItem() {
@@ -2572,7 +2629,7 @@ async function deleteNewsItem(row) {
     if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('news.confirmDelete'), 'danger'))) return;
     try {
         await MVNews.remove(row.id);
-        if (editingNewsId === row.id) fillNewsForm(null);
+        if (editingNewsId === row.id) fillNewsForm(null, false);
         await renderNewsAdmin();
         showToast(t('news.deleted'), 'success');
     } catch (err) {
