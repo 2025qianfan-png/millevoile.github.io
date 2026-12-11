@@ -170,6 +170,7 @@
             padding: 5px;
             margin-bottom: 28px;
             box-shadow: var(--shadow);
+            position: sticky; top: 0; z-index: 40; /* NAV-20261211-sticky: nav follows on mobile */
             flex-wrap: wrap;
         }
 
@@ -802,7 +803,7 @@
         }
 
         @media (max-width: 768px) {
-            .tabs-container { position: relative; padding: 0; overflow: visible; }
+            .tabs-container { position: sticky; top: 0; z-index: 40; padding: 0; overflow: visible; }
             .menu-toggle {
                 display: flex; align-items: center; gap: 12px; width: 100%;
                 padding: 14px 16px; border: none; background: transparent; cursor: pointer;
