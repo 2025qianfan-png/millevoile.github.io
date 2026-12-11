@@ -1077,3 +1077,80 @@ body.menu-open {
         padding: 20px 16px;
     }
 }
+
+/* ============================================
+   Tarifs (section prix formations civiques)
+   ============================================ */
+.pricing-section {
+    padding: 60px 0;
+    background: var(--white);
+}
+.pricing-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.pricing-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+.pricing-header p {
+    color: var(--medium-gray);
+    font-size: 1.05rem;
+}
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+}
+.pricing-card {
+    display: flex;
+    flex-direction: column;
+}
+.pricing-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary-blue);
+    margin-bottom: 12px;
+}
+.pricing-card h3 {
+    font-size: 1.3rem;
+}
+.pricing-card p {
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+}
+.pricing-card .comp-price {
+    margin-top: auto;
+    padding-top: 16px;
+}
+.pricing-hours {
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    margin-top: 6px;
+}
+.pricing-note {
+    font-size: 0.85rem;
+    color: var(--medium-gray);
+}
+@media (max-width: 1024px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 30px auto 0;
+    }
+    .pricing-header h2 {
+        font-size: 1.5rem;
+    }
+}
