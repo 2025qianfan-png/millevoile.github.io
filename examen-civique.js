@@ -1146,7 +1146,7 @@ function initAuthUI() {
             let menuItems = '';
             
             menuItems += `
-                <a href="#" onclick="showProfileModal()">
+                <a href="#" onclick="goToSpace()">
                     <i class="fas fa-th-large"></i> <span>${getSpaceLabel(user)}</span>
                 </a>
             `;
@@ -1283,6 +1283,19 @@ async function handleLogin(event) {
         loginBtn.disabled = false;
         loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + (translations[currentLang] || translations.fr).loginBtnText;
     }
+}
+
+// ==================== Space unifié : une page, des onglets ====================
+// Le menu « Space » n'ouvre plus la modale profil : il va vers la page
+// unifiée space.html (infos personnelles + progression + cours, par rôle),
+// avec le même token que les autres pages protégées.
+function goToSpace() {
+    const user = getCurrentUser();
+    if (!user) return;
+    const dropdown = document.getElementById('userDropdown');
+    if (dropdown) dropdown.classList.remove('show');
+    const token = generatePageToken('space', user);
+    window.location.href = '/space.html?token=' + encodeURIComponent(token) + '&type=' + user.type;
 }
 
 // ==================== 显示个人资料模态框 ====================
@@ -2091,6 +2104,7 @@ window.openLoginModal = openLoginModal;
 window.closeLoginModal = closeLoginModal;
 window.handleLogin = handleLogin;
 window.showProfileModal = showProfileModal;
+window.goToSpace = goToSpace;
 window.closeProfileModal = closeProfileModal;
 window.updateProfile = updateProfile;
 window.toggleUserMenu = toggleUserMenu;

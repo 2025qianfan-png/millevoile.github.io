@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mon espace - Association Mille Voiles</title>
+    <meta name="description" content="Espace unifié Mille Voiles : informations personnelles, progression et cours, par rôle (étudiant, enseignant, administrateur).">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#004080">
+    <style>
+        /* Styles repris de student.html / teacher.html (mêmes variables,
+           mêmes onglets .admin-tabs / .admin-tab, mêmes cartes) : pas de
+           nouveau design, juste la coquille unifiée du Space. */
+        :root {
+            --primary-blue: #004080;
+            --primary-blue-light: #0066cc;
+            --civique: #004080;
+            --civique-accent: #ffd633;
+            --francais: #1a7a4c;
+            --purple: #7b5ea7;
+            --green: #27ae60;
+            --red: #e74c3c;
+            --orange: #f39c12;
+            --dark: #1f2a37;
+            --medium-gray: #666;
+            --light-gray: #eef2f7;
+            --border-gray: #d5dce5;
+            --bg: #f5f7fa;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { overflow-x: hidden; }
+        body {
+            font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+        /* ---- En-tête (même langage que student.html) ---- */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0066cc 100%);
+            color: #fff;
+            padding: 18px 0 14px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,.15);
+        }
+        .main-header .container { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .main-header h1 { font-size: 1.35rem; font-weight: 700; flex: 1; min-width: 180px; }
+        .main-header h1 i { margin-right: 8px; color: var(--civique-accent); }
+        .space-userline { font-size: .85rem; opacity: .92; width: 100%; }
+        .space-userline .role-badge {
+            display: inline-block; background: var(--civique-accent); color: var(--primary-blue);
+            font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-left: 6px; font-size: .8rem;
+        }
+        .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .lang-switch { display: flex; gap: 4px; background: rgba(255,255,255,.15); border-radius: 8px; padding: 3px; }
+        .lang-btn {
+            border: 0; background: transparent; color: #fff; font-weight: 600; font-size: .82rem;
+            padding: 6px 10px; border-radius: 6px; cursor: pointer; min-width: 44px; font-family: inherit;
+        }
+        .lang-btn.active { background: var(--civique-accent); color: var(--primary-blue); }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.6);
+            background: transparent; color: #fff; border-radius: 8px; padding: 7px 12px;
+            font-size: .85rem; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap;
+        }
+        .back-btn:hover { background: rgba(255,255,255,.15); }
+
+        /* ---- Onglets (copiés de student.html : .admin-tabs / .admin-tab) ---- */
+        .admin-tabs { background: #fff; border-bottom: 1px solid var(--border-gray); position: sticky; top: 76px; z-index: 90; }
+        .admin-tabs .container { display: flex; gap: 4px; padding-top: 8px; overflow-x: auto; scrollbar-width: none; }
+        .admin-tabs .container::-webkit-scrollbar { display: none; }
+        .admin-tab {
+            border: 0; background: none; font-family: inherit; font-size: .95rem; font-weight: 500;
+            color: var(--medium-gray); padding: 10px 18px 12px; cursor: pointer; white-space: nowrap;
+            border-bottom: 3px solid transparent; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .admin-tab:hover { background: rgba(0,64,128,0.05); color: var(--civique); }
+        .admin-tab.active { font-weight: 700; color: var(--civique); border-bottom-color: var(--civique-accent); }
+        .admin-tab[data-cat="progress"].active { color: var(--francais); border-bottom-color: var(--francais); }
+        .admin-tab[data-cat="courses"].active { color: var(--purple); border-bottom-color: var(--purple); }
+        .admin-tab[data-cat="admin"].active { color: var(--green); border-bottom-color: var(--green); }
+
+        /* ---- Contenu ---- */
+        main.container { padding: 22px 20px 60px; }
+        .space-panel { display: none; animation: fadeIn .25s ease-out; }
+        .space-panel.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card {
+            background: #fff; border-radius: 12px; padding: 22px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.06); margin-bottom: 20px;
+        }
+        .card h2 { font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 16px; }
+        .card h2 i { margin-right: 8px; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; color: var(--dark); }
+        .form-group label i { margin-right: 6px; color: var(--primary-blue); }
+        .form-group input {
+            width: 100%; padding: 11px 12px; border: 1px solid var(--border-gray); border-radius: 8px;
+            font-size: .95rem; font-family: inherit; background: #fff; color: var(--dark);
+        }
+        .form-group input:focus { outline: none; border-color: var(--primary-blue-light); box-shadow: 0 0 0 3px rgba(0,102,204,.15); }
+        .form-group input.readonly-field { background: #f5f7fa; color: var(--medium-gray); }
+        .form-group small { display: block; color: var(--medium-gray); font-size: .8rem; margin-top: 4px; }
+        .profile-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 8px;
+            padding: 12px 20px; font-size: .95rem; font-weight: 600; cursor: pointer; font-family: inherit;
+            min-height: 44px; text-decoration: none;
+        }
+        .btn-primary { background: var(--primary-blue); color: #fff; }
+        .btn-primary:hover { background: var(--primary-blue-light); }
+        .btn-primary:disabled { opacity: .6; cursor: wait; }
+        .btn-secondary { background: var(--light-gray); color: var(--dark); border: 1px solid var(--border-gray); }
+        .login-error, .login-success {
+            display: none; align-items: flex-start; gap: 8px; padding: 12px 14px; border-radius: 8px;
+            font-size: .92rem; margin: 4px 0 16px;
+        }
+        .login-error { background: #fdecea; color: #c0392b; border: 1px solid #f5c6cb; }
+        .login-success { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+
+        /* ---- Iframes : les pages existantes, intégrées dans l'onglet ---- */
+        .space-frame-wrap { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.06); overflow: hidden; }
+        .space-frame { display: block; width: 100%; min-height: 700px; border: 0; background: #fff; }
+        .frame-loading { padding: 28px; text-align: center; color: var(--medium-gray); }
+
+        .space-footer { text-align: center; padding: 8px 0 30px; }
+        .space-footer a { color: var(--primary-blue); font-weight: 600; text-decoration: none; }
+        .space-footer a:hover { text-decoration: underline; }
+
+        .no-token { text-align: center; padding: 60px 20px; }
+        .no-token i { font-size: 3rem; color: var(--orange); margin-bottom: 14px; }
+
+        @media (max-width: 640px) {
+            .main-header h1 { font-size: 1.15rem; }
+            .admin-tabs { top: 104px; }
+            .admin-tab { padding: 10px 14px; font-size: .82rem; }
+            .back-btn .btn-label { display: none; }
+            .card { padding: 18px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header" id="mainHeader">
+        <div class="container">
+            <h1><i class="fas fa-th-large"></i> <span data-i18n="space.pageTitle">Mon espace</span></h1>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Langue / 语言">
+                    <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+                    <button type="button" class="lang-btn" data-lang="zh">中文</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button type="button" class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> <span class="btn-label" data-i18n="space.back">Retour</span></button>
+            </div>
+            <div class="space-userline"><i class="fas fa-user-circle"></i> <span id="spaceUserName">…</span><span class="role-badge" id="spaceRoleBadge" style="display:none;"></span></div>
+        </div>
+    </header>
+
+    <nav class="admin-tabs" id="tabsNav" style="display:none;">
+        <div class="container" id="tabsList"></div>
+    </nav>
+
+    <main class="container">
+        <div id="noTokenBox" class="no-token" style="display:none;">
+            <i class="fas fa-lock"></i>
+            <p data-i18n="space.tokenMissing">Veuillez vous connecter pour accéder à votre espace.</p>
+        </div>
+
+        <!-- ============ Onglet : Informations personnelles (formulaire natif, ex-modale profil) ============ -->
+        <section class="space-panel" id="panel-profile">
+            <div class="card">
+                <h2><i class="fas fa-id-card"></i> <span data-i18n="space.infoTitle">Informations du compte</span></h2>
+                <div class="info-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-user-tag"></i> <span data-i18n="space.typeLabel">Type</span></label>
+                        <input type="text" id="spType" readonly class="readonly-field">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> <span data-i18n="space.expiryLabel">Accès jusqu'au</span></label>
+                        <input type="text" id="spExpiry" readonly class="readonly-field">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> <span data-i18n="space.usernameLabel">Nom d'utilisateur</span></label>
+                        <input type="text" id="spUsername" readonly class="readonly-field">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> <span data-i18n="space.emailLabel">Email actuel</span></label>
+                        <input type="text" id="spEmail" readonly class="readonly-field">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fas fa-user-pen"></i> <span data-i18n="space.editTitle">Modifier mes informations</span></h2>
+                <form id="spaceProfileForm" onsubmit="updateSpaceProfile(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> <span data-i18n="space.currentPasswordLabel">Mot de passe actuel</span></label>
+                        <input type="password" id="spCurrentPassword" required data-i18n-placeholder="space.currentPasswordPh" placeholder="Entrez votre mot de passe actuel" autocomplete="current-password">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> <span data-i18n="space.newUsernameLabel">Nouveau nom d'utilisateur</span></label>
+                        <input type="text" id="spNewUsername" data-i18n-placeholder="space.newUsernamePh" placeholder="Entrez votre nouveau nom d'utilisateur" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                        <small><i class="fas fa-info-circle"></i> <span data-i18n="space.newUsernameHelp">Laissez vide pour ne pas modifier</span></small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> <span data-i18n="space.newEmailLabel">Nouvel email</span></label>
+                        <input type="email" id="spNewEmail" data-i18n-placeholder="space.newEmailPh" placeholder="Entrez votre nouvel email" autocomplete="off">
+                        <small><i class="fas fa-info-circle"></i> <span data-i18n="space.newEmailHelp">Laissez vide pour ne pas modifier</span></small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> <span data-i18n="space.newPasswordLabel">Nouveau mot de passe</span></label>
+                        <input type="password" id="spNewPassword" data-i18n-placeholder="space.newPasswordPh" placeholder="Entrez votre nouveau mot de passe" minlength="6" autocomplete="new-password">
+                        <small><i class="fas fa-info-circle"></i> <span data-i18n="space.newPasswordHelp">Minimum 6 caractères - Laissez vide pour ne pas modifier</span></small>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> <span data-i18n="space.confirmPasswordLabel">Confirmer le mot de passe</span></label>
+                        <input type="password" id="spConfirmPassword" data-i18n-placeholder="space.confirmPasswordPh" placeholder="Confirmez votre nouveau mot de passe" autocomplete="new-password">
+                    </div>
+
+                    <div id="spError" class="login-error">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span id="spErrorMessage"></span>
+                    </div>
+                    <div id="spSuccess" class="login-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="spSuccessMessage"></span>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button type="submit" class="btn btn-primary" id="spSaveBtn">
+                            <i class="fas fa-save"></i>
+                            <span data-i18n="space.save">Mettre à jour</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="spResetBtn">
+                            <i class="fas fa-undo"></i>
+                            <span data-i18n="space.reset">Réinitialiser</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============ Onglet : Progression (dashboard-etudiant.html intégré) ============ -->
+        <section class="space-panel" id="panel-progress">
+            <div class="space-frame-wrap">
+                <div class="frame-loading" id="progressLoading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="space.frameLoading">Chargement...</span></div>
+                <iframe class="space-frame" id="frameProgress" title="Progression" style="display:none;"></iframe>
+            </div>
+        </section>
+
+        <!-- ============ Onglet : Cours (student.html / teacher.html intégré) ============ -->
+        <section class="space-panel" id="panel-courses">
+            <div class="space-frame-wrap">
+                <div class="frame-loading" id="coursesLoading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="space.frameLoading">Chargement...</span></div>
+                <iframe class="space-frame" id="frameCourses" title="Cours" style="display:none;"></iframe>
+            </div>
+        </section>
+
+        <!-- ============ Onglet : Administration (admin.html intégré) ============ -->
+        <section class="space-panel" id="panel-admin">
+            <div class="space-frame-wrap">
+                <div class="frame-loading" id="adminLoading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="space.frameLoading">Chargement...</span></div>
+                <iframe class="space-frame" id="frameAdmin" title="Administration" style="display:none;"></iframe>
+            </div>
+        </section>
+
+        <div class="space-footer">
+            <a href="/examen-civique/" id="backToCiviqueLink"><i class="fas fa-arrow-left"></i> <span data-i18n="space.backToCivique">Retour à l'examen civique</span></a>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="lang.js"></script>
+    <script src="modal.js"></script>
+    <script src="space.js"></script>
+</body>
+</html>
