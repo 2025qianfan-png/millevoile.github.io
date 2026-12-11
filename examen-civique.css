@@ -1707,7 +1707,8 @@ h1, h2, h3, h4, h5 {
 }
 
 .profile-info-section,
-.profile-edit-section {
+.profile-edit-section,
+.profile-space-section {
     background: var(--light-gray);
     padding: 20px;
     border-radius: 8px;
@@ -1715,12 +1716,43 @@ h1, h2, h3, h4, h5 {
 }
 
 .profile-info-section h4,
-.profile-edit-section h4 {
+.profile-edit-section h4,
+.profile-space-section h4 {
     color: var(--primary-blue);
     margin-bottom: 15px;
     font-size: 1.1rem;
     border-bottom: 2px solid var(--primary-yellow);
     padding-bottom: 5px;
+}
+
+.profile-space-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-space-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1.5px solid var(--primary-blue);
+    border-radius: 8px;
+    color: var(--primary-blue);
+    font-weight: 600;
+    text-decoration: none;
+    min-height: 44px;
+}
+
+.profile-space-link:hover {
+    background: var(--primary-blue);
+    color: #fff;
+}
+
+.profile-space-link i {
+    width: 20px;
+    text-align: center;
 }
 
 .profile-actions {

@@ -67,10 +67,6 @@
                     </button>
                     <div class="user-dropdown" id="userDropdown">
                         <a href="#" onclick="showProfileModal()"><i class="fas fa-user-cog"></i> <span id="profileMenuItem">Mon profil</span></a>
-                        <a href="#" onclick="window.location.href='../dashboard-etudiant.html' + window.location.search" class="progress-link">
-                            <i class="fas fa-chart-line"></i> <span id="learningProgressMenuItem">📊 Mon apprentissage</span>
-                        </a>
-                        <div id="roleBasedMenu"></div>
                         <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span id="logoutMenuItem">Déconnexion</span></a>
                     </div>
                 </div>
@@ -644,12 +640,25 @@
                             <input type="text" id="profileEmail" readonly class="readonly-field">
                         </div>
                     </div>
+                    <div class="profile-space-section">
+                        <h4 id="mySpaceTitle">Mon espace</h4>
+                        <div id="profileSpaceLinks" class="profile-space-links"></div>
+                    </div>
                     <div class="profile-edit-section">
                         <h4 id="editSectionTitle">Modifier mes informations</h4>
                         
                         <div class="form-group">
                             <label><i class="fas fa-lock"></i> <span id="currentPasswordLabel">Mot de passe actuel</span></label>
                             <input type="password" id="currentPassword" required placeholder="Entrez votre mot de passe actuel">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> <span id="newUsernameLabel">Nouveau nom d'utilisateur</span></label>
+                            <input type="text" id="newUsername" placeholder="Entrez votre nouveau nom d'utilisateur" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                            <small style="color: var(--medium-gray); font-size: 0.8rem; margin-top: 4px;">
+                                <i class="fas fa-info-circle"></i> 
+                                <span id="newUsernameHelp">Laissez vide pour ne pas modifier</span>
+                            </small>
                         </div>
                         
                         <div class="form-group">
@@ -791,6 +800,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../supabase-config.js"></script>
     <script src="../lang.js"></script>
+    <script src="../modal.js"></script>
     <script src="../examen-civique.js"></script>
 </body>
 </html>
