@@ -415,6 +415,30 @@ const I18N = {
         'videos.errSave': "Échec de l'enregistrement des sources vidéo",
         'videos.errSaveMsg': 'Vérifiez que le SQL de configuration vidéo a bien été exécuté dans Supabase, puis réessayez.',
         'videos.notConfigured': "Configuration vidéo pas encore créée en base : les vidéos actuelles sont affichées, exécutez le SQL fourni puis enregistrez.",
+        'tab.news': 'Actualités',
+        'news.title': "Actualités de la page d'accueil",
+        'news.subtitle': "Carrousel : les 5 dernières actualités activées défilent sur la page d'accueil",
+        'news.refresh': 'Rafraîchir',
+        'news.hint': "Remplissez le titre et le texte dans chaque langue (une langue vide utilise la version française). Image : collez le lien de l'image. Seules les actualités activées s'affichent, 5 maximum, dans l'ordre ci-dessous.",
+        'news.newItem': 'Nouvelle actualité',
+        'news.editItem': "Modifier l'actualité",
+        'news.titleFr': 'Titre (français)', 'news.bodyFr': 'Texte (français)',
+        'news.titleZh': 'Titre (chinois)', 'news.bodyZh': 'Texte (chinois)',
+        'news.titleEn': 'Titre (anglais)', 'news.bodyEn': 'Texte (anglais)',
+        'news.image': "Lien de l'image", 'news.link': 'Lien (optionnel)',
+        'news.enabled': "Activée (visible sur la page d'accueil)",
+        'news.save': 'Enregistrer', 'news.new': 'Nouvelle',
+        'news.on': 'Activée', 'news.off': 'Désactivée',
+        'news.edit': 'Modifier', 'news.delete': 'Supprimer',
+        'news.empty': "Aucune actualité pour le moment. Remplissez le formulaire ci-dessous puis Enregistrer.",
+        'news.saved': 'Actualité enregistrée ✓',
+        'news.savedMsg': "La page d'accueil affichera les 5 dernières actualités activées en carrousel.",
+        'news.deleted': 'Actualité supprimée',
+        'news.confirmDelete': 'Supprimer cette actualité ?',
+        'news.errTitle': 'Remplissez au moins le titre en français.',
+        'news.errSave': "Échec de l'enregistrement de l'actualité",
+        'news.errSaveMsg': "Vérifiez que le SQL de création de la table site_news a bien été exécuté dans Supabase, puis réessayez.",
+        'news.notConfigured': "Table site_news pas encore créée : exécutez le SQL fourni dans Supabase, puis revenez ici.",
         'form.permN': 'N — Naturalisation',
         'form.permR': 'R — Carte 10 ans',
         'form.permM': 'M — Carte pluriannuelle',
@@ -783,6 +807,30 @@ const I18N = {
         'videos.errSave': '视频来源保存失败',
         'videos.errSaveMsg': '请确认视频配置的 SQL 已在 Supabase 执行，然后重试。',
         'videos.notConfigured': '数据库里还没有视频配置：下面显示的是当前视频，请先执行提供的 SQL，再保存。',
+        'tab.news': '新闻速递',
+        'news.title': '主页新闻速递',
+        'news.subtitle': '轮播：最近 5 条启用的新闻在主页滚动播放',
+        'news.refresh': '刷新',
+        'news.hint': '每种语言填标题和正文（某语言留空则使用法语版）。配图：粘贴图片链接。只有启用的新闻会显示，最多 5 条，按下面列表顺序。',
+        'news.newItem': '新增新闻',
+        'news.editItem': '编辑新闻',
+        'news.titleFr': '标题（法语）', 'news.bodyFr': '正文（法语）',
+        'news.titleZh': '标题（中文）', 'news.bodyZh': '正文（中文）',
+        'news.titleEn': '标题（英文）', 'news.bodyEn': '正文（英文）',
+        'news.image': '配图链接', 'news.link': '跳转链接（可选）',
+        'news.enabled': '启用（在主页显示）',
+        'news.save': '保存', 'news.new': '新增一条',
+        'news.on': '已启用', 'news.off': '已停用',
+        'news.edit': '编辑', 'news.delete': '删除',
+        'news.empty': '还没有新闻。填好下面的表单点保存即可。',
+        'news.saved': '新闻已保存 ✓',
+        'news.savedMsg': '主页将轮播最近 5 条启用的新闻。',
+        'news.deleted': '新闻已删除',
+        'news.confirmDelete': '确定删除这条新闻吗？',
+        'news.errTitle': '请至少填写法语标题。',
+        'news.errSave': '新闻保存失败',
+        'news.errSaveMsg': '请确认 site_news 建表 SQL 已在 Supabase 执行，然后重试。',
+        'news.notConfigured': 'site_news 表还没建：请先在 Supabase 执行提供的 SQL，再回来编辑。',
         'form.permN': 'N — 入籍',
         'form.permR': 'R — 十年卡',
         'form.permM': 'M — 多年卡',
@@ -1129,6 +1177,30 @@ const I18N = {
         'videos.errSave': 'Failed to save video sources',
         'videos.errSaveMsg': 'Check that the video configuration SQL has been run in Supabase, then try again.',
         'videos.notConfigured': 'Video configuration not created in the database yet: current videos are shown, run the provided SQL then save.',
+        'tab.news': 'News',
+        'news.title': 'Home page news',
+        'news.subtitle': 'Carousel: the latest 5 enabled news items rotate on the home page',
+        'news.refresh': 'Refresh',
+        'news.hint': 'Fill in the title and text in each language (an empty language uses the French version). Image: paste the image link. Only enabled items are shown, 5 at most, in the order below.',
+        'news.newItem': 'New news item',
+        'news.editItem': 'Edit news item',
+        'news.titleFr': 'Title (French)', 'news.bodyFr': 'Text (French)',
+        'news.titleZh': 'Title (Chinese)', 'news.bodyZh': 'Text (Chinese)',
+        'news.titleEn': 'Title (English)', 'news.bodyEn': 'Text (English)',
+        'news.image': 'Image link', 'news.link': 'Link (optional)',
+        'news.enabled': 'Enabled (visible on the home page)',
+        'news.save': 'Save', 'news.new': 'New item',
+        'news.on': 'Enabled', 'news.off': 'Disabled',
+        'news.edit': 'Edit', 'news.delete': 'Delete',
+        'news.empty': 'No news items yet. Fill in the form below and Save.',
+        'news.saved': 'News item saved ✓',
+        'news.savedMsg': 'The home page will rotate the latest 5 enabled news items.',
+        'news.deleted': 'News item deleted',
+        'news.confirmDelete': 'Delete this news item?',
+        'news.errTitle': 'Please fill in at least the French title.',
+        'news.errSave': 'Failed to save the news item',
+        'news.errSaveMsg': 'Check that the site_news table SQL has been run in Supabase, then try again.',
+        'news.notConfigured': 'site_news table not created yet: run the provided SQL in Supabase, then come back here.',
         'days': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
         'daysFull': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
         'form.permN': 'N — Naturalisation',
@@ -2110,6 +2182,7 @@ function bindTabs() {
             if (tab === 'calendar') renderCalendar();
             if (tab === 'meeting-links') renderMeetingLinksList();   // 🔥 加这一行
             if (tab === 'videos') renderVideoSources();
+            if (tab === 'news') renderNewsAdmin();
         });
     });
 }
@@ -2274,6 +2347,12 @@ function bindGlobalEvents() {
     if (refreshVideosBtn) refreshVideosBtn.addEventListener('click', () => renderVideoSources(true));
     const saveVideosBtn = document.getElementById('saveVideosBtn');
     if (saveVideosBtn) saveVideosBtn.addEventListener('click', saveVideoSources);
+    const refreshNewsBtn = document.getElementById('refreshNewsBtn');
+    if (refreshNewsBtn) refreshNewsBtn.addEventListener('click', () => renderNewsAdmin());
+    const saveNewsBtn = document.getElementById('saveNewsBtn');
+    if (saveNewsBtn) saveNewsBtn.addEventListener('click', saveNewsItem);
+    const newNewsBtn = document.getElementById('newNewsBtn');
+    if (newNewsBtn) newNewsBtn.addEventListener('click', () => fillNewsForm(null));
 }
 
 // ============================================================
@@ -2322,6 +2401,146 @@ async function saveVideoSources() {
         console.error('❌ 保存视频来源失败:', err);
         MV.alert({fr:'Erreur', zh:'错误', en:'Error'},
             t('videos.errSave') + ' : ' + err.message + '\n' + t('videos.errSaveMsg'), 'error');
+    }
+}
+
+
+// ============================================================
+// Actualités page d'accueil (carrousel) — table site_news
+// ============================================================
+let newsItems = [];
+document.addEventListener('mv:langchange', () => {
+    const tab = document.getElementById('tab-news');
+    if (tab && tab.classList.contains('active')) { renderNewsAdmin(); const h = document.getElementById('newsFormTitle'); if (h) h.textContent = t(editingNewsId ? 'news.editItem' : 'news.newItem'); }
+});
+let editingNewsId = null;
+
+function escNews(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function renderNewsAdmin() {
+    if (!window.MVNews) return;
+    const list = document.getElementById('newsAdminList');
+    try {
+        newsItems = await MVNews.listAll() || [];
+    } catch (err) {
+        console.error('❌ 加载新闻失败:', err);
+        newsItems = [];
+        if (list) list.innerHTML = '<p style="padding:16px;color:#b45309;">' + escNews(t('news.notConfigured')) + '</p>';
+        showToast(t('news.notConfigured'), 'warning');
+        return;
+    }
+    if (!list) return;
+    if (!newsItems.length) {
+        list.innerHTML = '<p style="padding:16px;color:#64748b;">' + escNews(t('news.empty')) + '</p>';
+        return;
+    }
+    list.innerHTML = newsItems.map((row, i) => {
+        const title = MVNews.pick(row, 'title', currentLang) || '—';
+        return '<div class="news-item">' +
+            '<span class="news-item-title">' + (i + 1) + '. ' + escNews(title) + '</span>' +
+            '<span class="news-badge' + (row.enabled ? '' : ' off') + '">' + escNews(t(row.enabled ? 'news.on' : 'news.off')) + '</span>' +
+            '<button type="button" class="btn btn-secondary" data-news-up="' + i + '" aria-label="↑"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+            '<button type="button" class="btn btn-secondary" data-news-down="' + i + '" aria-label="↓"' + (i === newsItems.length - 1 ? ' disabled' : '') + '>↓</button>' +
+            '<button type="button" class="btn btn-secondary" data-news-edit="' + i + '">' + escNews(t('news.edit')) + '</button>' +
+            '<button type="button" class="btn btn-secondary" data-news-del="' + i + '">' + escNews(t('news.delete')) + '</button>' +
+            '</div>';
+    }).join('');
+    list.querySelectorAll('[data-news-edit]').forEach(b =>
+        b.addEventListener('click', () => fillNewsForm(newsItems[parseInt(b.dataset.newsEdit, 10)])));
+    list.querySelectorAll('[data-news-del]').forEach(b =>
+        b.addEventListener('click', () => deleteNewsItem(newsItems[parseInt(b.dataset.newsDel, 10)])));
+    list.querySelectorAll('[data-news-up]').forEach(b =>
+        b.addEventListener('click', () => moveNewsItem(parseInt(b.dataset.newsUp, 10), -1)));
+    list.querySelectorAll('[data-news-down]').forEach(b =>
+        b.addEventListener('click', () => moveNewsItem(parseInt(b.dataset.newsDown, 10), 1)));
+}
+
+function fillNewsForm(row) {
+    editingNewsId = row ? row.id : null;
+    ['fr', 'zh', 'en'].forEach(lang => {
+        const ti = document.getElementById('news-title-' + lang);
+        const bo = document.getElementById('news-body-' + lang);
+        if (ti) ti.value = row ? (row['title_' + lang] || '') : '';
+        if (bo) bo.value = row ? (row['body_' + lang] || '') : '';
+    });
+    const img = document.getElementById('news-image');
+    const link = document.getElementById('news-link');
+    const en = document.getElementById('news-enabled');
+    if (img) img.value = row ? (row.image_url || '') : '';
+    if (link) link.value = row ? (row.link_url || '') : '';
+    if (en) en.checked = row ? !!row.enabled : true;
+    const h = document.getElementById('newsFormTitle');
+    if (h) h.textContent = t(row ? 'news.editItem' : 'news.newItem');
+    if (row) { const el = document.getElementById('news-title-fr'); if (el) el.focus(); }
+}
+
+async function saveNewsItem() {
+    if (!window.MVNews) return;
+    const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    const row = {
+        title_fr: val('news-title-fr'), title_zh: val('news-title-zh'), title_en: val('news-title-en'),
+        body_fr: val('news-body-fr'), body_zh: val('news-body-zh'), body_en: val('news-body-en'),
+        image_url: val('news-image'), link_url: val('news-link'),
+        enabled: document.getElementById('news-enabled').checked,
+        sort_order: editingNewsId
+            ? ((newsItems.find(r => r.id === editingNewsId) || {}).sort_order || 0)
+            : (newsItems.length ? Math.max(...newsItems.map(r => r.sort_order || 0)) + 1 : 0)
+    };
+    if (!row.title_fr && !row.title_zh && !row.title_en) {
+        MV.alert({fr:'Erreur', zh:'错误', en:'Error'}, t('news.errTitle'), 'error');
+        return;
+    }
+    try {
+        if (editingNewsId) await MVNews.update(editingNewsId, row);
+        else await MVNews.create(row);
+        fillNewsForm(null);
+        await renderNewsAdmin();
+        MV.alert({fr:'Enregistré', zh:'已保存', en:'Saved'},
+            {fr: t('news.savedMsg'), zh: t('news.savedMsg'), en: t('news.savedMsg')}, 'success');
+        showToast(t('news.saved'), 'success');
+    } catch (err) {
+        console.error('❌ 保存新闻失败:', err);
+        MV.alert({fr:'Erreur', zh:'错误', en:'Error'},
+            t('news.errSave') + ' : ' + err.message + '\n' + t('news.errSaveMsg'), 'error');
+    }
+}
+
+async function deleteNewsItem(row) {
+    if (!row) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('news.confirmDelete'), 'danger'))) return;
+    try {
+        await MVNews.remove(row.id);
+        if (editingNewsId === row.id) fillNewsForm(null);
+        await renderNewsAdmin();
+        showToast(t('news.deleted'), 'success');
+    } catch (err) {
+        console.error('❌ 删除新闻失败:', err);
+        MV.alert({fr:'Erreur', zh:'错误', en:'Error'},
+            t('news.errSave') + ' : ' + err.message + '\n' + t('news.errSaveMsg'), 'error');
+    }
+}
+
+async function moveNewsItem(i, dir) {
+    const a = newsItems[i], b = newsItems[i + dir];
+    if (!a || !b) return;
+    try {
+        // Normaliser les ordres si doublons, pour un échange fiable.
+        if ((a.sort_order || 0) === (b.sort_order || 0)) {
+            for (let k = 0; k < newsItems.length; k++) {
+                await MVNews.update(newsItems[k].id, Object.assign({}, newsItems[k], { sort_order: k }));
+            }
+            newsItems = await MVNews.listAll() || [];
+            return moveNewsItem(i, dir);
+        }
+        await MVNews.swapOrder(a, b);
+        await renderNewsAdmin();
+    } catch (err) {
+        console.error('❌ 新闻排序失败:', err);
+        MV.alert({fr:'Erreur', zh:'错误', en:'Error'},
+            t('news.errSave') + ' : ' + err.message + '\n' + t('news.errSaveMsg'), 'error');
     }
 }
 
