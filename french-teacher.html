@@ -33,8 +33,8 @@
         * {
             box-sizing: border-box;
         }
+        /* NAV-20261211-sticky: no overflow-x on html -- breaks position:sticky on iOS Safari */
         html {
-            overflow-x: hidden;
             width: 100%;
         }
         body {
@@ -62,6 +62,7 @@
             background: var(--primary-gradient);
             color: white;
             padding: 20px 0;
+            position: sticky; top: 0; z-index: 50; /* NAV-20261211-sticky: nav follows on mobile */
         }
         .main-header .container {
             display: flex;
