@@ -1274,7 +1274,7 @@
         // ============================================================
         document.addEventListener('DOMContentLoaded', async function() {
             const user = getUserFromToken();
-            if (!user || (user.role !== 'stu_fr' && user.role !== 'stu_all')) {
+            if (!user || (user.role !== 'stu' && user.role !== 'stu_fr' && user.role !== 'stu_all')) {
                 window.location.href = 'francais.html';
                 return;
             }
