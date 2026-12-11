@@ -475,7 +475,13 @@
         });
         Object.keys(keys).forEach(function (key) {
             var el = document.getElementById(key);
-            if (!el || el.hasAttribute('data-i18n')) return;
+            if (!el || el.hasAttribute('data-i18n') || el.hasAttribute('data-i18n-placeholder')) return;
+            // Ne jamais écraser un conteneur (icônes, badges, enfants) ni un
+            // compteur dynamique (nombre affiché) : ce sont des valeurs gérées
+            // par le code de la page, pas des libellés. Idem pour les <select>.
+            if (el.tagName === 'SELECT' || el.childElementCount > 0) return;
+            var txt = (el.textContent || '').trim();
+            if (txt !== '' && /^[\d\s.,%+\-]+$/.test(txt)) return;
             var v = lookup(key, lang);
             if (v !== undefined) applyToEl(el, v);
             else if (window.console) console.warn('[lang.js] clé manquante :', key);
