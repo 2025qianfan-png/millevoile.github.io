@@ -1470,6 +1470,44 @@
         return out.join(plain ? '\n' : '').trim();
     }
 
-    window.MVExplain = function (input) { return render(input, false); };
+    // Rendu « vivant » : MVExplain mémorise la question (données de la
+    // banque) et enveloppe le HTML rendu. Quand l'utilisateur change de
+    // langue EN COURS de test (mv:langchange), chaque explication déjà
+    // affichée est ré-extraite de la banque dans la nouvelle langue —
+    // pas besoin de régler la langue avant d'entrer, ni de recharger.
+    // Les questions suivantes sont rendues à l'affichage, donc aussi
+    // dans la langue courante. Le libellé « Explication / 解析 /
+    // Explanation » juste avant l'explication suit aussi.
+    var liveSeq = 0, liveInputs = {};
+    var LABELS = { fr: 'Explication', zh: '解析', en: 'Explanation' };
+    function updateLabel(el) {
+        var parent = el.parentElement;
+        if (!parent) return;
+        var lab = parent.querySelector('strong, h5');
+        if (!lab || el.contains(lab)) return;
+        var txt = (lab.textContent || '').trim();
+        if (!/^(Explication|解析|解释|Explanation)\s*[:：]?$/.test(txt)) return;
+        var colon = /[:：]\s*$/.test(txt) ? (lang() === 'zh' ? '：' : (lang() === 'fr' ? ' :' : ':')) : '';
+        var done = false;
+        lab.childNodes.forEach(function (n) {
+            if (!done && n.nodeType === 3 && n.textContent.trim()) {
+                n.textContent = (n.textContent.match(/^\s*/) || [''])[0] + LABELS[lang()] + colon;
+                done = true;
+            }
+        });
+        if (!done) lab.textContent = LABELS[lang()] + colon;
+    }
+    document.addEventListener('mv:langchange', function () {
+        document.querySelectorAll('.mv-explain-live').forEach(function (el) {
+            var input = liveInputs[el.getAttribute('data-mv-explain')];
+            if (input !== undefined) el.innerHTML = render(input, false);
+            updateLabel(el);
+        });
+    });
+    window.MVExplain = function (input) {
+        var id = ++liveSeq;
+        liveInputs[id] = input;
+        return '<div class="mv-explain-live" data-mv-explain="' + id + '">' + render(input, false) + '</div>';
+    };
     window.MVExplainPlain = function (input) { return render(input, true); };
 })();
