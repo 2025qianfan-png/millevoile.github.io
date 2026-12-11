@@ -1407,8 +1407,18 @@ function mistakeTranslationState(m) {
     };
 }
 function normalizeQuestionText(value) {
+    // Tolérant aux variantes d'enregistrement : entités HTML, balises,
+    // accents, apostrophes typographiques, espaces avant la ponctuation.
     return String(value || '')
-        .normalize('NFKC')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&')
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#0?39;|&apos;/gi, "'")
+        .replace(/<[^>]*>/g, ' ')
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/[’‘]/g, "'")
         .replace(/[“”]/g, '"')
         .replace(/\s+/g, ' ')
@@ -1436,14 +1446,25 @@ function questionBankSourceLoaded(src) {
     } catch (e) {}
     return false;
 }
-function findBankQuestion(m, byId, byQuestion) {
+function findBankQuestion(m, byId, byQuestion, byOptions) {
+    const wantedStem = normalizeQuestionText(m.question);
     const direct = byId[m.question_id] || byId[m.id];
-    if (direct) return direct;
-    const candidates = byQuestion[normalizeQuestionText(m.question)] || [];
+    // Un question_id local/généré peut collisionner avec un id de banque
+    // d'une AUTRE question : n'accepter l'accès direct que si l'énoncé
+    // correspond (ou si l'enregistrement n'a pas d'énoncé).
+    if (direct && (!wantedStem || normalizeQuestionText(direct.question) === wantedStem)) return direct;
+    let candidates = byQuestion[wantedStem] || [];
+    if (!candidates.length && byOptions) {
+        // Repli : énoncé introuvable tel quel (ancienne version du texte,
+        // entités, etc.) -> retrouver la question par son jeu d'options.
+        const wanted = (Array.isArray(m.options) ? m.options : [])
+            .map(normalizeQuestionText).filter(Boolean).sort().join('||');
+        if (wanted) candidates = byOptions[wanted] || [];
+    }
     if (candidates.length <= 1) return candidates[0] || null;
     // Même énoncé, variantes d'options : choisir celle dont les options
     // (puis la bonne réponse) correspondent à l'enregistrement d'erreur.
-    const wantedOptions = (m.options || []).map(normalizeQuestionText);
+    const wantedOptions = (Array.isArray(m.options) ? m.options : []).map(normalizeQuestionText);
     let best = null, bestScore = -1;
     candidates.forEach(q => {
         const opts = (q.options || []).map(normalizeQuestionText);
@@ -1464,33 +1485,48 @@ function ensureBankTranslations() {
     });
     if (!need) return;
     if (!bankLoadPromise) {
-        bankLoadPromise = ['question_multia.js', 'question_resident.js', 'question_nat.js']
-            .reduce((chain, src) => chain.then(() => new Promise(resolve => {
-                if (questionBankSourceLoaded(src)) { resolve(); return; }
-                const sc = document.createElement('script');
-                sc.src = src;
-                sc.onload = () => resolve();
-                sc.onerror = () => resolve();
-                document.head.appendChild(sc);
-            })), Promise.resolve())
+        // Chargement en PARALLÈLE (avant : en série, la grosse banque
+        // multia bloquait tout) + un réessai anti-cache si un script
+        // échoue, pour ne pas laisser les anciennes erreurs sans
+        // traduction en silence.
+        const loadBankScript = (src, retry) => new Promise(resolve => {
+            if (questionBankSourceLoaded(src)) { resolve(); return; }
+            const sc = document.createElement('script');
+            sc.src = retry ? src + '?mvbank=' + Date.now() : src;
+            sc.onload = () => resolve();
+            sc.onerror = () => {
+                if (!retry) loadBankScript(src, true).then(resolve);
+                else resolve();
+            };
+            document.head.appendChild(sc);
+        });
+        bankLoadPromise = Promise.all(
+            ['question_multia.js', 'question_resident.js', 'question_nat.js']
+                .map(src => loadBankScript(src, false)))
             .then(() => {
                 const bank = loadedQuestionBank();
                 if (!bank.length) throw new Error('question bank globals unavailable');
-                const byId = {}, byQuestion = {};
+                const byId = {}, byQuestion = {}, byOptions = {};
                 bank.forEach(q => {
                     if (q.id) byId[q.id] = q;
                     const key = normalizeQuestionText(q.question);
                     if (key) (byQuestion[key] = byQuestion[key] || []).push(q);
+                    const optKey = (Array.isArray(q.options) ? q.options : [])
+                        .map(normalizeQuestionText).filter(Boolean).sort().join('||');
+                    if (optKey) (byOptions[optKey] = byOptions[optKey] || []).push(q);
                 });
+                const blank = v => !v || (typeof v === 'string' && !v.trim())
+                    || (Array.isArray(v) && !v.some(x => x && String(x).trim()));
                 allMistakes.forEach(m => {
-                    const q = findBankQuestion(m, byId, byQuestion);
+                    const q = findBankQuestion(m, byId, byQuestion, byOptions);
                     if (!q) return;
-                    if (!m.question_zh && q.question_zh) m.question_zh = q.question_zh;
-                    if (!m.question_en && q.question_en) m.question_en = q.question_en;
-                    if (!m.options_zh && q.options_zh) m.options_zh = q.options_zh;
-                    if (!m.options_en && q.options_en) m.options_en = q.options_en;
-                    if (!m.explanation_en && q.explanation_en) m.explanation_en = q.explanation_en;
-                    if (!m.explanation_zh && q.explanation_zh) m.explanation_zh = q.explanation_zh;
+                    const st = mistakeTranslationState(m);
+                    if (blank(st.question_zh) && q.question_zh) m.question_zh = q.question_zh;
+                    if (blank(st.question_en) && q.question_en) m.question_en = q.question_en;
+                    if (blank(st.options_zh) && q.options_zh) m.options_zh = q.options_zh;
+                    if (blank(st.options_en) && q.options_en) m.options_en = q.options_en;
+                    if (blank(st.explanation_en) && q.explanation_en) m.explanation_en = q.explanation_en;
+                    if (blank(st.explanation_zh) && q.explanation_zh) m.explanation_zh = q.explanation_zh;
                 });
             })
             .catch(e => console.warn('Banque de questions non chargée:', e))
