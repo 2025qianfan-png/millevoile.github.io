@@ -419,13 +419,13 @@ const I18N = {
         'news.title': "Actualités de la page d'accueil",
         'news.subtitle': "Carrousel : les 5 dernières actualités activées défilent sur la page d'accueil",
         'news.refresh': 'Rafraîchir',
-        'news.hint': "Remplissez le titre et le texte dans chaque langue (une langue vide utilise la version française). Image : collez le lien de l'image. Seules les actualités activées s'affichent, 5 maximum, dans l'ordre ci-dessous.",
+        'news.hint': "Remplissez le titre et le texte dans chaque langue (une langue vide utilise la version française). Image : téléversez directement le fichier image. Seules les actualités activées s'affichent, 5 maximum, dans l'ordre ci-dessous.",
         'news.newItem': 'Nouvelle actualité',
         'news.editItem': "Modifier l'actualité",
         'news.titleFr': 'Titre (français)', 'news.bodyFr': 'Texte (français)',
         'news.titleZh': 'Titre (chinois)', 'news.bodyZh': 'Texte (chinois)',
         'news.titleEn': 'Titre (anglais)', 'news.bodyEn': 'Texte (anglais)',
-        'news.image': "Lien de l'image", 'news.link': 'Lien (optionnel)',
+        'news.image': 'Image', 'news.link': 'Lien (optionnel)',
         'news.enabled': "Activée (visible sur la page d'accueil)",
         'news.save': 'Enregistrer', 'news.new': 'Nouvelle',
         'news.on': 'Activée', 'news.off': 'Désactivée',
@@ -439,6 +439,11 @@ const I18N = {
         'news.errSave': "Échec de l'enregistrement de l'actualité",
         'news.errSaveMsg': "Vérifiez que le SQL de création de la table site_news a bien été exécuté dans Supabase, puis réessayez.",
         'news.notConfigured': "Table site_news pas encore créée : exécutez le SQL fourni dans Supabase, puis revenez ici.",
+        'news.upload': "Téléverser une image", 'news.removeImage': "Retirer l'image",
+        'news.uploading': 'Téléversement en cours…', 'news.uploaded': 'Image téléversée ✓',
+        'news.errUpload': "Échec du téléversement de l'image",
+        'news.errUploadMsg': "Vérifiez que le bucket site-news-images a bien été créé dans Supabase (SQL fourni), puis réessayez.",
+        'news.errImageType': 'Choisissez un fichier image.',
         'form.permN': 'N — Naturalisation',
         'form.permR': 'R — Carte 10 ans',
         'form.permM': 'M — Carte pluriannuelle',
@@ -811,13 +816,13 @@ const I18N = {
         'news.title': '主页新闻速递',
         'news.subtitle': '轮播：最近 5 条启用的新闻在主页滚动播放',
         'news.refresh': '刷新',
-        'news.hint': '每种语言填标题和正文（某语言留空则使用法语版）。配图：粘贴图片链接。只有启用的新闻会显示，最多 5 条，按下面列表顺序。',
+        'news.hint': '每种语言填标题和正文（某语言留空则使用法语版）。配图：直接上传图片文件。只有启用的新闻会显示，最多 5 条，按下面列表顺序。',
         'news.newItem': '新增新闻',
         'news.editItem': '编辑新闻',
         'news.titleFr': '标题（法语）', 'news.bodyFr': '正文（法语）',
         'news.titleZh': '标题（中文）', 'news.bodyZh': '正文（中文）',
         'news.titleEn': '标题（英文）', 'news.bodyEn': '正文（英文）',
-        'news.image': '配图链接', 'news.link': '跳转链接（可选）',
+        'news.image': '配图', 'news.link': '跳转链接（可选）',
         'news.enabled': '启用（在主页显示）',
         'news.save': '保存', 'news.new': '新增一条',
         'news.on': '已启用', 'news.off': '已停用',
@@ -831,6 +836,11 @@ const I18N = {
         'news.errSave': '新闻保存失败',
         'news.errSaveMsg': '请确认 site_news 建表 SQL 已在 Supabase 执行，然后重试。',
         'news.notConfigured': 'site_news 表还没建：请先在 Supabase 执行提供的 SQL，再回来编辑。',
+        'news.upload': '上传图片', 'news.removeImage': '删除图片',
+        'news.uploading': '图片上传中…', 'news.uploaded': '图片已上传 ✓',
+        'news.errUpload': '图片上传失败',
+        'news.errUploadMsg': '请确认 site-news-images 桶已在 Supabase 建好（执行提供的 SQL），然后重试。',
+        'news.errImageType': '请选择图片文件。',
         'form.permN': 'N — 入籍',
         'form.permR': 'R — 十年卡',
         'form.permM': 'M — 多年卡',
@@ -1181,13 +1191,13 @@ const I18N = {
         'news.title': 'Home page news',
         'news.subtitle': 'Carousel: the latest 5 enabled news items rotate on the home page',
         'news.refresh': 'Refresh',
-        'news.hint': 'Fill in the title and text in each language (an empty language uses the French version). Image: paste the image link. Only enabled items are shown, 5 at most, in the order below.',
+        'news.hint': 'Fill in the title and text in each language (an empty language uses the French version). Image: upload the image file directly. Only enabled items are shown, 5 at most, in the order below.',
         'news.newItem': 'New news item',
         'news.editItem': 'Edit news item',
         'news.titleFr': 'Title (French)', 'news.bodyFr': 'Text (French)',
         'news.titleZh': 'Title (Chinese)', 'news.bodyZh': 'Text (Chinese)',
         'news.titleEn': 'Title (English)', 'news.bodyEn': 'Text (English)',
-        'news.image': 'Image link', 'news.link': 'Link (optional)',
+        'news.image': 'Image', 'news.link': 'Link (optional)',
         'news.enabled': 'Enabled (visible on the home page)',
         'news.save': 'Save', 'news.new': 'New item',
         'news.on': 'Enabled', 'news.off': 'Disabled',
@@ -1201,6 +1211,11 @@ const I18N = {
         'news.errSave': 'Failed to save the news item',
         'news.errSaveMsg': 'Check that the site_news table SQL has been run in Supabase, then try again.',
         'news.notConfigured': 'site_news table not created yet: run the provided SQL in Supabase, then come back here.',
+        'news.upload': 'Upload an image', 'news.removeImage': 'Remove image',
+        'news.uploading': 'Uploading image…', 'news.uploaded': 'Image uploaded ✓',
+        'news.errUpload': 'Image upload failed',
+        'news.errUploadMsg': 'Check that the site-news-images bucket has been created in Supabase (run the provided SQL), then try again.',
+        'news.errImageType': 'Please choose an image file.',
         'days': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
         'daysFull': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
         'form.permN': 'N — Naturalisation',
@@ -2353,6 +2368,18 @@ function bindGlobalEvents() {
     if (saveNewsBtn) saveNewsBtn.addEventListener('click', saveNewsItem);
     const newNewsBtn = document.getElementById('newNewsBtn');
     if (newNewsBtn) newNewsBtn.addEventListener('click', () => fillNewsForm(null));
+    const uploadNewsImageBtn = document.getElementById('uploadNewsImageBtn');
+    const newsImageFile = document.getElementById('news-image-file');
+    if (uploadNewsImageBtn && newsImageFile) {
+        uploadNewsImageBtn.addEventListener('click', () => newsImageFile.click());
+        newsImageFile.addEventListener('change', () => {
+            const f = newsImageFile.files && newsImageFile.files[0];
+            newsImageFile.value = '';
+            if (f) uploadNewsImage(f);
+        });
+    }
+    const removeNewsImageBtn = document.getElementById('removeNewsImageBtn');
+    if (removeNewsImageBtn) removeNewsImageBtn.addEventListener('click', () => setNewsImage(''));
 }
 
 // ============================================================
@@ -2458,6 +2485,39 @@ async function renderNewsAdmin() {
         b.addEventListener('click', () => moveNewsItem(parseInt(b.dataset.newsDown, 10), 1)));
 }
 
+let newsImageUrl = '';
+function setNewsImage(url) {
+    newsImageUrl = url || '';
+    const prev = document.getElementById('news-image-preview');
+    const rm = document.getElementById('removeNewsImageBtn');
+    if (prev) {
+        if (newsImageUrl) { prev.src = newsImageUrl; prev.style.display = 'block'; }
+        else { prev.removeAttribute('src'); prev.style.display = 'none'; }
+    }
+    if (rm) rm.style.display = newsImageUrl ? '' : 'none';
+}
+async function uploadNewsImage(file) {
+    if (!window.MVNews || !MVNews.uploadImage) return;
+    if (!file.type || file.type.indexOf('image/') !== 0) {
+        MV.alert({fr:'Erreur', zh:'错误', en:'Error'}, t('news.errImageType'), 'error');
+        return;
+    }
+    const btn = document.getElementById('uploadNewsImageBtn');
+    if (btn) btn.disabled = true;
+    showToast(t('news.uploading'), 'info');
+    try {
+        const url = await MVNews.uploadImage(file);
+        setNewsImage(url);
+        showToast(t('news.uploaded'), 'success');
+    } catch (err) {
+        console.error('❌ 新闻图片上传失败:', err);
+        MV.alert({fr:'Erreur', zh:'错误', en:'Error'},
+            t('news.errUpload') + ' : ' + err.message + '\n' + t('news.errUploadMsg'), 'error');
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
 function fillNewsForm(row) {
     editingNewsId = row ? row.id : null;
     ['fr', 'zh', 'en'].forEach(lang => {
@@ -2466,10 +2526,9 @@ function fillNewsForm(row) {
         if (ti) ti.value = row ? (row['title_' + lang] || '') : '';
         if (bo) bo.value = row ? (row['body_' + lang] || '') : '';
     });
-    const img = document.getElementById('news-image');
     const link = document.getElementById('news-link');
     const en = document.getElementById('news-enabled');
-    if (img) img.value = row ? (row.image_url || '') : '';
+    setNewsImage(row ? (row.image_url || '') : '');
     if (link) link.value = row ? (row.link_url || '') : '';
     if (en) en.checked = row ? !!row.enabled : true;
     const h = document.getElementById('newsFormTitle');
@@ -2483,7 +2542,7 @@ async function saveNewsItem() {
     const row = {
         title_fr: val('news-title-fr'), title_zh: val('news-title-zh'), title_en: val('news-title-en'),
         body_fr: val('news-body-fr'), body_zh: val('news-body-zh'), body_en: val('news-body-en'),
-        image_url: val('news-image'), link_url: val('news-link'),
+        image_url: newsImageUrl, link_url: val('news-link'),
         enabled: document.getElementById('news-enabled').checked,
         sort_order: editingNewsId
             ? ((newsItems.find(r => r.id === editingNewsId) || {}).sort_order || 0)

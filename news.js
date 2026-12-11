@@ -11,6 +11,7 @@
   var SUPABASE_URL = 'https://pokwxlbntoxoxogptned.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pu4aBS3wXF2e3ckgENTt4g_9_HvSG_v';
   var TABLE = 'site_news';
+  var BUCKET = 'site-news-images';
   var LANGS = ['fr', 'zh', 'en'];
   var LABELS = {
     fr: { tag: 'ACTUALITÉS', title: 'Actualités Mille Voiles', prev: 'Actualité précédente', next: 'Actualité suivante', more: 'En savoir plus' },
@@ -75,6 +76,29 @@
     if (ao === bo) { ao = 0; bo = 1; }
     return update(a.id, Object.assign({}, a, { sort_order: bo }))
       .then(function () { return update(b.id, Object.assign({}, b, { sort_order: ao })); });
+  }
+
+
+  // Téléverse une image dans le bucket Storage, renvoie l'URL publique.
+  function uploadImage(file) {
+    var ext = '';
+    var m = /\.([a-zA-Z0-9]{1,5})$/.exec(file && file.name || '');
+    if (m) ext = '.' + m[1].toLowerCase();
+    else if (file && file.type === 'image/png') ext = '.png';
+    else if (file && file.type === 'image/webp') ext = '.webp';
+    else if (file && file.type === 'image/gif') ext = '.gif';
+    else ext = '.jpg';
+    var path = Date.now() + '-' + Math.random().toString(36).slice(2, 10) + ext;
+    return fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET + '/' + path, {
+      method: 'POST',
+      headers: headers({ 'Content-Type': (file && file.type) || 'application/octet-stream', 'x-upsert': 'false' }),
+      body: file
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (txt) { throw new Error('HTTP ' + res.status + ' ' + txt.slice(0, 200)); });
+      }
+      return SUPABASE_URL + '/storage/v1/object/public/' + BUCKET + '/' + path;
+    });
   }
 
   function esc(s) {
@@ -172,7 +196,7 @@
   }
 
   window.MVNews = { listAll: listAll, listLatest: listLatest, create: create,
-    update: update, remove: remove, swapOrder: swapOrder, pick: pick, initHome: initHome };
+    update: update, remove: remove, swapOrder: swapOrder, pick: pick, initHome: initHome, uploadImage: uploadImage, bucket: BUCKET };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHome);
   else initHome();
 })();
