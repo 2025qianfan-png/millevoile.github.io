@@ -1001,7 +1001,7 @@
         // ============================================================
         async function loadData() {
             try {
-                const courses = await window.supabaseAuth.getFrenchCourses(currentUser.userId, 'stu');
+                const courses = await window.supabaseAuth.getFrenchCourses(currentUser.userId, currentUser.role);
                 allCourses = courses;
                 renderCourses();
                 updateStats();
@@ -1119,13 +1119,8 @@
         // ============================================================
         async function confirmCourse(courseId) {
             try {
-                const supabase = window.supabaseAuth.getSupabaseClient();
-                const { error } = await supabase
-                    .from('french_courses')
-                    .update({ student_confirmed: true, status: 'in_progress' })
-                    .eq('id', courseId);
-
-                if (error) throw error;
+                const result = await window.supabaseAuth.updateFrenchCourse(courseId, { student_confirmed: true, status: 'in_progress' });
+                if (!result) throw new Error('update failed');
                 showToast(t3('Présence confirmée ✓', '出席已确认 ✓', 'Attendance confirmed ✓'), 'success');
                 await loadData();
             } catch (e) {
@@ -1167,13 +1162,8 @@
             }
 
             try {
-                const supabase = window.supabaseAuth.getSupabaseClient();
-                const { error } = await supabase
-                    .from('french_courses')
-                    .update({ student_rating: rating, student_comment: comment || null })
-                    .eq('id', courseId);
-
-                if (error) throw error;
+                const result = await window.supabaseAuth.updateFrenchCourse(courseId, { student_rating: rating, student_comment: comment || null });
+                if (!result) throw new Error('update failed');
                 closeModal('ratingModal');
                 showToast(t3('Merci pour votre évaluation !', '感谢您的评价！', 'Thank you for your review!'), 'success');
                 await loadData();
@@ -1239,41 +1229,9 @@
             }
 
             try {
-                const supabase = window.supabaseAuth.getSupabaseClient();
-
-                // 1. 获取课程信息用于退还课时
-                const { data: course, error: courseError } = await supabase
-                    .from('french_courses')
-                    .select('student_id, duration, status')
-                    .eq('id', courseId)
-                    .single();
-
-                if (courseError) throw courseError;
-
-                // 2. 退还课时
-                if (course.student_id && course.duration) {
-                    const { data: student } = await supabase
-                        .from('french_users')
-                        .select('credit')
-                        .eq('id', course.student_id)
-                        .single();
-
-                    if (student) {
-                        const newCredit = (student.credit || 0) + course.duration;
-                        await supabase
-                            .from('french_users')
-                            .update({ credit: newCredit })
-                            .eq('id', course.student_id);
-                    }
-                }
-
-                // 3. 标记课程为取消
-                const { error: updateError } = await supabase
-                    .from('french_courses')
-                    .update({ status: 'cancelled', cancel_reason: reason })
-                    .eq('id', courseId);
-
-                if (updateError) throw updateError;
+                // cancelCourse: courses_v2 + 退还课时到 users.french_credit
+                const ok = await window.supabaseAuth.cancelCourse(courseId, reason);
+                if (!ok) throw new Error('cancel failed');
 
                 closeModal('cancelModal');
                 showToast(t3('Cours annulé ✓ (crédits restitués)', '课程已取消 ✓（课时已退还）', 'Course cancelled ✓ (credits refunded)'), 'success');
@@ -1316,7 +1274,7 @@
         // ============================================================
         document.addEventListener('DOMContentLoaded', async function() {
             const user = getUserFromToken();
-            if (!user || user.role !== 'stu') {
+            if (!user || (user.role !== 'stu_fr' && user.role !== 'stu_all')) {
                 window.location.href = 'francais.html';
                 return;
             }
@@ -1329,13 +1287,13 @@
             try {
                 const supabase = window.supabaseAuth.getSupabaseClient();
                 const { data } = await supabase
-                    .from('french_users')
-                    .select('credit')
+                    .from('users')
+                    .select('french_credit')
                     .eq('id', user.userId)
                     .single();
                 if (data) {
-                    currentUser.credit = data.credit || 0;
-                    document.getElementById('studentCredit').textContent = `📚 ${data.credit || 0}h`;
+                    currentUser.credit = data.french_credit || 0;
+                    document.getElementById('studentCredit').textContent = `📚 ${data.french_credit || 0}h`;
                 }
             } catch (e) {
                 console.warn('获取用户数据失败:', e);
