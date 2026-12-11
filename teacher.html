@@ -717,7 +717,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="header-actions">
 <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i><span class="btn-label" data-i18n="backend.back"> Retour</span></button>
 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
-<div class="user-info"><i class="fas fa-user-circle"></i> <span id="teacherName">Chargement...</span></div>
+<div class="user-info"><i class="fas fa-user-circle"></i> <span id="teacherName" data-i18n="thLoading">Chargement...</span></div>
 </div>
 </div>
 </header>
@@ -776,23 +776,23 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <!-- 空闲时间段 -->
 <div class="section" id="availSection">
 <div class="section-header" id="availHeader">
-<h3><i class="fas fa-clock"></i> 📅 Mes disponibilités</h3>
-<button class="add-btn" id="addAvailBtn"><i class="fas fa-plus"></i> Ajouter un créneau</button>
+<h3><i class="fas fa-clock"></i> <span data-i18n="thAvailTitle">📅 Mes disponibilités</span></h3>
+<button class="add-btn" id="addAvailBtn"><i class="fas fa-plus"></i> <span data-i18n="thAddAvail">Ajouter un créneau</span></button>
 </div>
-<div id="availList"><div class="empty-state">Chargement...</div></div>
+<div id="availList"><div class="empty-state" data-i18n="thLoading">Chargement...</div></div>
 </div>
 
 <!-- 课程列表 -->
 <div class="section" id="coursesSection">
 <div class="section-header" id="coursesHeader">
-<h3><i class="fas fa-calendar-day"></i> Mes cours</h3>
+<h3><i class="fas fa-calendar-day"></i> <span data-i18n="thMyCourses">Mes cours</span></h3>
 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-<button class="add-btn" id="addCourseBtn"><i class="fas fa-calendar-plus"></i> Planifier un cours</button>
-<button class="filter-btn-active" id="showUpcomingBtn">📅 À venir</button>
-<button class="filter-btn-inactive" id="showPastBtn">📜 Terminés</button>
+<button class="add-btn" id="addCourseBtn"><i class="fas fa-calendar-plus"></i> <span data-i18n="thPlanCourse">Planifier un cours</span></button>
+<button class="filter-btn-active" id="showUpcomingBtn" data-i18n="thUpcoming">📅 À venir</button>
+<button class="filter-btn-inactive" id="showPastBtn" data-i18n="thFinished">📜 Terminés</button>
 </div>
 </div>
-<div id="coursesList"><div class="empty-state">Chargement...</div></div>
+<div id="coursesList"><div class="empty-state" data-i18n="thLoading">Chargement...</div></div>
 </div>
 
 </div><!-- /tabContent-cat -->
@@ -801,31 +801,31 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div id="tabContent-calendar" class="hidden">
 <div class="section">
 <div class="section-header" style="border-bottom-color: var(--purple);">
-<h3 style="color: var(--purple);"><i class="fas fa-calendar-alt"></i> Calendrier hebdomadaire</h3>
+<h3 style="color: var(--purple);"><i class="fas fa-calendar-alt"></i> <span data-i18n="thCalTitle">Calendrier hebdomadaire</span></h3>
 <div class="cal-legend">
-<div class="cal-legend-item"><span class="cal-legend-dot" style="background:#004080;"></span> Civique</div>
-<div class="cal-legend-item"><span class="cal-legend-dot" style="background:#e67e22;"></span> Français</div>
-<div class="cal-legend-item"><span class="cal-legend-dot" style="background:#95a5a6;"></span> Disponibilité</div>
+<div class="cal-legend-item"><span class="cal-legend-dot" style="background:#004080;"></span> <span data-i18n="thLegCivique">Civique</span></div>
+<div class="cal-legend-item"><span class="cal-legend-dot" style="background:#e67e22;"></span> <span data-i18n="thLegFrancais">Français</span></div>
+<div class="cal-legend-item"><span class="cal-legend-dot" style="background:#95a5a6;"></span> <span data-i18n="thLegAvail">Disponibilité</span></div>
 </div>
 </div>
 
 <div class="calendar-toolbar">
 <div class="cal-nav-group">
-<button class="cal-nav-btn" id="calPrevBtn"><i class="fas fa-chevron-left"></i> Semaine préc.</button>
-<button class="cal-nav-btn" id="calTodayBtn"><i class="fas fa-calendar-day"></i> Aujourd'hui</button>
-<button class="cal-nav-btn" id="calNextBtn">Semaine suiv. <i class="fas fa-chevron-right"></i></button>
+<button class="cal-nav-btn" id="calPrevBtn"><i class="fas fa-chevron-left"></i> <span data-i18n="thWeekPrev">Semaine préc.</span></button>
+<button class="cal-nav-btn" id="calTodayBtn"><i class="fas fa-calendar-day"></i> <span data-i18n="thToday">Aujourd'hui</span></button>
+<button class="cal-nav-btn" id="calNextBtn"><span data-i18n="thWeekNext">Semaine suiv.</span> <i class="fas fa-chevron-right"></i></button>
 </div>
 <div class="cal-week-label" id="calWeekLabel">—</div>
 </div>
 
 <!-- 桌面端：周视图 -->
 <div class="week-view" id="weekView">
-<div class="empty-state">Chargement...</div>
+<div class="empty-state" data-i18n="thLoading">Chargement...</div>
 </div>
 
 <!-- 移动端：列表 -->
 <div class="cal-mobile-list" id="calMobileList">
-<div class="empty-state">Chargement...</div>
+<div class="empty-state" data-i18n="thLoading">Chargement...</div>
 </div>
 
 </div>
@@ -835,13 +835,13 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div id="tabContent-students" class="hidden">
 <div class="section">
 <div class="section-header" style="border-bottom-color: var(--green);">
-<h3 style="color: var(--green);"><i class="fas fa-user-graduate"></i> Mes élèves <span id="studentsCount" class="date-count" style="margin-left:6px;">0</span></h3>
+<h3 style="color: var(--green);"><i class="fas fa-user-graduate"></i> <span data-i18n="thMyStudents">Mes élèves</span> <span id="studentsCount" class="date-count" style="margin-left:6px;">0</span></h3>
 </div>
 <div class="stu-toolbar">
-<input type="text" class="stu-search" id="studentSearch" placeholder="🔍 Rechercher un élève...">
+<input type="text" class="stu-search" id="studentSearch" data-i18n-placeholder="thSearchStudent" placeholder="🔍 Rechercher un élève...">
 </div>
 <div class="stu-filters" id="studentFilters"></div>
-<div id="studentsList"><div class="empty-state">Chargement...</div></div>
+<div id="studentsList"><div class="empty-state" data-i18n="thLoading">Chargement...</div></div>
 </div>
 </div><!-- /tabContent-students -->
 
@@ -851,22 +851,22 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="modal" id="editModal">
 <div class="modal-content">
 <div class="modal-header">
-<h3><i class="fas fa-edit"></i> Modifier le cours</h3>
+<h3><i class="fas fa-edit"></i> <span data-i18n="thEditCourse">Modifier le cours</span></h3>
 <button class="close-modal" data-close="editModal">&times;</button>
 </div>
 <form id="editForm">
 <input type="hidden" id="editCourseId">
 <div class="form-group">
-<label><i class="fas fa-map-marker-alt"></i> Lieu</label>
-<input type="text" id="editLocation" placeholder="Salle, adresse...">
+<label><i class="fas fa-map-marker-alt"></i> <span data-i18n="thPlace">Lieu</span></label>
+<input type="text" id="editLocation" data-i18n-placeholder="thPlacePh" placeholder="Salle, adresse...">
 </div>
 <div class="form-group">
-<label><i class="fas fa-video"></i> Lien Google Meet</label>
+<label><i class="fas fa-video"></i> <span data-i18n="thMeetLink">Lien Google Meet</span></label>
 <input type="url" id="editMeetingLink" placeholder="https://meet.google.com/...">
 </div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="editModal">Annuler</button>
-<button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+<button type="button" class="cancel-btn" data-close="editModal" data-i18n="thCancel">Annuler</button>
+<button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="thSave">Enregistrer</span></button>
 </div>
 </form>
 </div>
@@ -876,18 +876,18 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="modal" id="materialModal">
 <div class="modal-content">
 <div class="modal-header">
-<h3><i class="fas fa-paperclip"></i> Partager un support</h3>
+<h3><i class="fas fa-paperclip"></i> <span data-i18n="thShareMaterial">Partager un support</span></h3>
 <button class="close-modal" data-close="materialModal">&times;</button>
 </div>
 <form id="materialForm">
 <input type="hidden" id="materialCourseId">
 <div class="form-group">
-<label><i class="fas fa-link"></i> Lien du support</label>
+<label><i class="fas fa-link"></i> <span data-i18n="thMaterialLink">Lien du support</span></label>
 <input type="url" id="materialLink" placeholder="https://...">
 </div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="materialModal">Annuler</button>
-<button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+<button type="button" class="cancel-btn" data-close="materialModal" data-i18n="thCancel">Annuler</button>
+<button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="thSave">Enregistrer</span></button>
 </div>
 </form>
 </div>
@@ -897,19 +897,19 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="modal" id="commentModal">
 <div class="modal-content">
 <div class="modal-header">
-<h3 id="commentModalTitle"><i class="fas fa-comment"></i> Commentaire</h3>
+<h3 id="commentModalTitle"><i class="fas fa-comment"></i> <span data-i18n="thComment">Commentaire</span></h3>
 <button class="close-modal" data-close="commentModal">&times;</button>
 </div>
 <form id="commentForm">
 <input type="hidden" id="commentCourseId">
 <input type="hidden" id="commentStudentId">
 <div class="form-group">
-<label><i class="fas fa-comment"></i> Commentaire</label>
-<textarea id="commentText" rows="5" placeholder="Appréciation, points à améliorer..."></textarea>
+<label><i class="fas fa-comment"></i> <span data-i18n="thComment">Commentaire</span></label>
+<textarea id="commentText" rows="5" data-i18n-placeholder="thCommentPh" placeholder="Appréciation, points à améliorer..."></textarea>
 </div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="commentModal">Annuler</button>
-<button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+<button type="button" class="cancel-btn" data-close="commentModal" data-i18n="thCancel">Annuler</button>
+<button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="thSave">Enregistrer</span></button>
 </div>
 </form>
 </div>
@@ -918,45 +918,45 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="modal" id="cancelModal">
 <div class="modal-content">
 <div class="modal-header">
-<h3><i class="fas fa-ban"></i> Annuler le cours</h3>
+<h3><i class="fas fa-ban"></i> <span data-i18n="thCancelCourse">Annuler le cours</span></h3>
 <button class="close-modal" data-close="cancelModal">&times;</button>
 </div>
 <div id="cancelInfo" style="padding:12px; background:#f5f5f5; border-radius:8px; margin-bottom:16px; font-size:0.88rem;">
-<p style="margin-bottom:4px;"><strong>📚 Cours:</strong> <span id="cancelCourseType">-</span></p>
-<p style="margin-bottom:4px;"><strong>👨‍🎓 Élève:</strong> <span id="cancelStudentName">-</span></p>
-<p><strong>📅 Date:</strong> <span id="cancelCourseDate">-</span></p>
+<p style="margin-bottom:4px;"><strong data-i18n="thCourseLbl">📚 Cours:</strong> <span id="cancelCourseType">-</span></p>
+<p style="margin-bottom:4px;"><strong data-i18n="thStudentLbl">👨‍🎓 Élève:</strong> <span id="cancelStudentName">-</span></p>
+<p><strong data-i18n="thDateLbl">📅 Date:</strong> <span id="cancelCourseDate">-</span></p>
 </div>
 <div class="form-group">
-<label>Motif d'annulation</label>
+<label data-i18n="thCancelReason">Motif d'annulation</label>
 <div class="cancel-reason-group">
 <label class="cancel-reason-option" data-reason="student_leave">
 <i class="fas fa-user-graduate"></i>
-<span>📖 学生请假</span>
+<span data-i18n="thReasonLeave">📖 学生请假</span>
 <input type="radio" name="cancelReason" value="学生请假">
 </label>
 <label class="cancel-reason-option" data-reason="teacher_busy">
 <i class="fas fa-chalkboard-user"></i>
-<span>👨‍🏫 老师有事</span>
+<span data-i18n="thReasonTeacherBusy">👨‍🏫 老师有事</span>
 <input type="radio" name="cancelReason" value="老师有事">
 </label>
 <label class="cancel-reason-option" data-reason="student_absent">
 <i class="fas fa-user-slash"></i>
-<span>❌ 学生缺席</span>
+<span data-i18n="thReasonAbsent">❌ 学生缺席</span>
 <input type="radio" name="cancelReason" value="学生缺席">
 </label>
 <label class="cancel-reason-option" data-reason="other">
 <i class="fas fa-ellipsis-h"></i>
-<span>📝 其他</span>
+<span data-i18n="thReasonOther">📝 其他</span>
 <input type="radio" name="cancelReason" value="其他">
 </label>
 </div>
 <div class="custom-reason-input" id="customReasonContainer">
-<input type="text" id="customReason" placeholder="Précisez le motif...">
+<input type="text" id="customReason" data-i18n-placeholder="thReasonPh" placeholder="Précisez le motif...">
 </div>
 </div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="cancelModal">Annuler</button>
-<button type="button" class="save-btn danger" id="confirmCancelBtn">Confirmer l'annulation</button>
+<button type="button" class="cancel-btn" data-close="cancelModal" data-i18n="thCancel">Annuler</button>
+<button type="button" class="save-btn danger" id="confirmCancelBtn" data-i18n="thConfirmCancel">Confirmer l'annulation</button>
 </div>
 </div>
 </div>
@@ -965,16 +965,16 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="modal" id="availModal">
 <div class="modal-content">
 <div class="modal-header">
-<h3><i class="fas fa-plus-circle"></i> Ajouter un créneau</h3>
+<h3><i class="fas fa-plus-circle"></i> <span data-i18n="thAddAvail">Ajouter un créneau</span></h3>
 <button class="close-modal" data-close="availModal">&times;</button>
 </div>
 <form id="availForm">
 <div class="form-group">
-<label><i class="fas fa-calendar-day"></i> Date</label>
+<label><i class="fas fa-calendar-day"></i> <span data-i18n="thDate">Date</span></label>
 <input type="date" id="availDate" required>
 </div>
 <div class="form-group">
-<label><i class="fas fa-clock"></i> Heure de début</label>
+<label><i class="fas fa-clock"></i> <span data-i18n="thStartTime">Heure de début</span></label>
 <input type="time" id="availStart" required>
 <div class="quick-times">
 <button type="button" class="quick-time-btn" data-time="08:00">08:00</button>
@@ -990,17 +990,17 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 </div>
 </div>
 <div class="form-group">
-<label><i class="fas fa-hourglass-half"></i> Durée</label>
+<label><i class="fas fa-hourglass-half"></i> <span data-i18n="thDuration">Durée</span></label>
 <select id="availDuration">
-<option value="1">1 heure</option>
-<option value="2" selected>2 heures</option>
-<option value="3">3 heures</option>
-<option value="4">4 heures</option>
+<option value="1" data-i18n="thDur1">1 heure</option>
+<option value="2" selected data-i18n="thDur2">2 heures</option>
+<option value="3" data-i18n="thDur3">3 heures</option>
+<option value="4" data-i18n="thDur4">4 heures</option>
 </select>
 </div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="availModal">Annuler</button>
-<button type="submit" class="save-btn"><i class="fas fa-plus"></i> Ajouter</button>
+<button type="button" class="cancel-btn" data-close="availModal" data-i18n="thCancel">Annuler</button>
+<button type="submit" class="save-btn"><i class="fas fa-plus"></i> <span data-i18n="thAdd">Ajouter</span></button>
 </div>
 </form>
 </div>
@@ -1010,13 +1010,13 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="modal" id="courseDetailModal">
 <div class="modal-content">
 <div class="modal-header">
-<h3 id="cdTitle"><i class="fas fa-info-circle"></i> Détails du cours</h3>
+<h3 id="cdTitle"><i class="fas fa-info-circle"></i> <span data-i18n="thCourseDetails">Détails du cours</span></h3>
 <button class="close-modal" data-close="courseDetailModal">&times;</button>
 </div>
 <div id="cdBody"></div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="courseDetailModal">Fermer</button>
-<button type="button" class="save-btn" id="cdEditBtn" style="display:none;"><i class="fas fa-edit"></i> Modifier</button>
+<button type="button" class="cancel-btn" data-close="courseDetailModal" data-i18n="thClose">Fermer</button>
+<button type="button" class="save-btn" id="cdEditBtn" style="display:none;"><i class="fas fa-edit"></i> <span data-i18n="thEdit">Modifier</span></button>
 </div>
 </div>
 </div>
@@ -1030,9 +1030,9 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 </div>
 <div id="spBody"></div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="studentProfileModal">Fermer</button>
-<button type="button" class="stu-btn dash" id="spDashBtn"><i class="fas fa-chart-line"></i> Dashboard / Erreurs</button>
-<button type="button" class="stu-btn plan" id="spPlanBtn"><i class="fas fa-calendar-plus"></i> Planifier un cours</button>
+<button type="button" class="cancel-btn" data-close="studentProfileModal" data-i18n="thClose">Fermer</button>
+<button type="button" class="stu-btn dash" id="spDashBtn"><i class="fas fa-chart-line"></i> <span data-i18n="thDashErrors">Dashboard / Erreurs</span></button>
+<button type="button" class="stu-btn plan" id="spPlanBtn"><i class="fas fa-calendar-plus"></i> <span data-i18n="thPlanCourse">Planifier un cours</span></button>
 </div>
 </div>
 </div>
@@ -1046,63 +1046,63 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 </div>
 <form id="courseForm">
 <input type="hidden" id="cfCourseId">
-<div class="cf-note"><i class="fas fa-info-circle"></i> Les heures sont déduites automatiquement du solde de l'élève. Vous ne pouvez pas modifier ce solde, et ne pouvez planifier que vos propres cours.</div>
+<div class="cf-note"><i class="fas fa-info-circle"></i> <span data-i18n="thCfNote">Les heures sont déduites automatiquement du solde de l'élève. Vous ne pouvez pas modifier ce solde, et ne pouvez planifier que vos propres cours.</span></div>
 <div class="form-row">
 <div class="form-group">
-<label><i class="fas fa-book"></i> Matière</label>
+<label><i class="fas fa-book"></i> <span data-i18n="thSubject">Matière</span></label>
 <select id="cfCategory"></select>
 </div>
 <div class="form-group">
-<label><i class="fas fa-tag"></i> Type de cours *</label>
+<label><i class="fas fa-tag"></i> <span data-i18n="thCourseType">Type de cours *</span></label>
 <select id="cfType" required></select>
 </div>
 </div>
 <div class="form-group">
-<label><i class="fas fa-users"></i> Mode</label>
+<label><i class="fas fa-users"></i> <span data-i18n="thMode">Mode</span></label>
 <div class="mode-switch">
-<button type="button" data-mode="solo" class="active"><i class="fas fa-user"></i> Individuel</button>
-<button type="button" data-mode="group"><i class="fas fa-users"></i> Groupe</button>
+<button type="button" data-mode="solo" class="active"><i class="fas fa-user"></i> <span data-i18n="thSolo">Individuel</span></button>
+<button type="button" data-mode="group"><i class="fas fa-users"></i> <span data-i18n="thGroup">Groupe</span></button>
 </div>
 </div>
 <div class="form-group" id="cfSoloWrap">
-<label><i class="fas fa-user-graduate"></i> Élève *</label>
+<label><i class="fas fa-user-graduate"></i> <span data-i18n="thStudentReq">Élève *</span></label>
 <select id="cfStudentSolo"></select>
 </div>
 <div class="form-group hidden" id="cfGroupWrap">
-<label><i class="fas fa-user-graduate"></i> Élèves * <span id="cfSelCount" style="font-weight:400; color:var(--medium-gray);"></span></label>
-<input type="text" id="cfGroupSearch" placeholder="🔍 Rechercher..." style="margin-bottom:8px;">
+<label><i class="fas fa-user-graduate"></i> <span data-i18n="thStudentsReq">Élèves *</span> <span id="cfSelCount" style="font-weight:400; color:var(--medium-gray);"></span></label>
+<input type="text" id="cfGroupSearch" data-i18n-placeholder="thSearchPh" placeholder="🔍 Rechercher..." style="margin-bottom:8px;">
 <div class="stu-pick-list" id="cfGroupList"></div>
 </div>
 <div class="form-row">
 <div class="form-group">
-<label><i class="fas fa-calendar-day"></i> Date et heure *</label>
+<label><i class="fas fa-calendar-day"></i> <span data-i18n="thDateTime">Date et heure *</span></label>
 <input type="datetime-local" id="cfStart" required>
 </div>
 <div class="form-group">
-<label><i class="fas fa-hourglass-half"></i> Durée (h)</label>
+<label><i class="fas fa-hourglass-half"></i> <span data-i18n="thDurationH">Durée (h)</span></label>
 <input type="number" id="cfDuration" value="2" step="0.5" min="0.5" max="8">
 </div>
 </div>
 <div class="form-group">
-<label><i class="fas fa-video"></i> Lien Google Meet *</label>
+<label><i class="fas fa-video"></i> <span data-i18n="thMeetLink">Lien Google Meet *</span></label>
 <input type="url" id="cfMeeting" placeholder="https://meet.google.com/...">
 </div>
 <div class="form-group">
-<label><i class="fas fa-map-marker-alt"></i> Lieu</label>
-<input type="text" id="cfLocation" placeholder="Salle, adresse...">
+<label><i class="fas fa-map-marker-alt"></i> <span data-i18n="thPlace">Lieu</span></label>
+<input type="text" id="cfLocation" data-i18n-placeholder="thPlacePh" placeholder="Salle, adresse...">
 </div>
 <div class="form-group">
-<label><i class="fas fa-paperclip"></i> Lien du support</label>
+<label><i class="fas fa-paperclip"></i> <span data-i18n="thMaterialLink">Lien du support</span></label>
 <input type="url" id="cfMaterial" placeholder="https://...">
 </div>
 <div class="form-group">
-<label><i class="fas fa-sticky-note"></i> Notes</label>
+<label><i class="fas fa-sticky-note"></i> <span data-i18n="thNotes">Notes</span></label>
 <textarea id="cfNotes" rows="2"></textarea>
 </div>
 <div class="cf-warn hidden" id="cfWarn"></div>
 <div class="form-actions">
-<button type="button" class="cancel-btn" data-close="courseFormModal">Annuler</button>
-<button type="submit" class="save-btn" id="cfSubmitBtn"><i class="fas fa-save"></i> Enregistrer</button>
+<button type="button" class="cancel-btn" data-close="courseFormModal" data-i18n="thCancel">Annuler</button>
+<button type="submit" class="save-btn" id="cfSubmitBtn"><i class="fas fa-save"></i> <span data-i18n="thSave">Enregistrer</span></button>
 </div>
 </form>
 </div>
@@ -1112,7 +1112,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="loading-overlay" id="loadingOverlay">
 <div class="loading-box">
 <div class="loading-spinner"></div>
-<div class="loading-text">Chargement...</div>
+<div class="loading-text" data-i18n="thLoading">Chargement...</div>
 </div>
 </div>
 <div id="toastContainer"></div>
@@ -1153,6 +1153,93 @@ function t3(fr, zh, en) {
     return l === 'zh' ? zh : (l === 'en' ? en : fr);
 }
 
+// 教师页静态文案字典：data-i18n / data-i18n-placeholder 跟着 siteLang 走
+var TH_DICT = {
+    fr: {
+        thLoading: 'Chargement...', thAvailTitle: '📅 Mes disponibilités', thAddAvail: 'Ajouter un créneau',
+        thMyCourses: 'Mes cours', thPlanCourse: 'Planifier un cours', thUpcoming: '📅 À venir',
+        thFinished: '📜 Terminés', thCalTitle: 'Calendrier hebdomadaire', thLegCivique: 'Civique',
+        thLegFrancais: 'Français', thLegAvail: 'Disponibilité', thWeekPrev: 'Semaine préc.',
+        thToday: "Aujourd'hui", thWeekNext: 'Semaine suiv.', thMyStudents: 'Mes élèves',
+        thSearchStudent: '🔍 Rechercher un élève...', thEditCourse: 'Modifier le cours',
+        thPlace: 'Lieu', thPlacePh: 'Salle, adresse...', thMeetLink: 'Lien Google Meet',
+        thCancel: 'Annuler', thSave: 'Enregistrer', thShareMaterial: 'Partager un support',
+        thMaterialLink: 'Lien du support', thComment: 'Commentaire',
+        thCommentPh: 'Appréciation, points à améliorer...', thCancelCourse: 'Annuler le cours',
+        thCourseLbl: '📚 Cours:', thStudentLbl: '👨‍🎓 Élève:', thDateLbl: '📅 Date:',
+        thCancelReason: "Motif d'annulation", thReasonLeave: '📖 Élève en congé',
+        thReasonTeacherBusy: '👨‍🏫 Indisponibilité enseignant', thReasonAbsent: '❌ Élève absent',
+        thReasonOther: '📝 Autre', thReasonPh: 'Précisez le motif...',
+        thConfirmCancel: "Confirmer l'annulation", thDate: 'Date', thStartTime: 'Heure de début',
+        thDuration: 'Durée', thDur1: '1 heure', thDur2: '2 heures', thDur3: '3 heures',
+        thDur4: '4 heures', thAdd: 'Ajouter', thCourseDetails: 'Détails du cours',
+        thClose: 'Fermer', thEdit: 'Modifier', thDashErrors: 'Dashboard / Erreurs',
+        thCfNote: "Les heures sont déduites automatiquement du solde de l'élève. Vous ne pouvez pas modifier ce solde, et ne pouvez planifier que vos propres cours.",
+        thSubject: 'Matière', thCourseType: 'Type de cours *', thMode: 'Mode',
+        thSolo: 'Individuel', thGroup: 'Groupe', thStudentReq: 'Élève *', thStudentsReq: 'Élèves *',
+        thSearchPh: '🔍 Rechercher...', thDateTime: 'Date et heure *', thDurationH: 'Durée (h)',
+        thNotes: 'Notes'
+    },
+    zh: {
+        thLoading: '加载中...', thAvailTitle: '📅 我的空闲时间', thAddAvail: '添加空闲时段',
+        thMyCourses: '我的课程', thPlanCourse: '安排课程', thUpcoming: '📅 即将开始',
+        thFinished: '📜 已结束', thCalTitle: '周日历', thLegCivique: '公民',
+        thLegFrancais: '法语', thLegAvail: '空闲', thWeekPrev: '上一周',
+        thToday: '今天', thWeekNext: '下一周', thMyStudents: '我的学生',
+        thSearchStudent: '🔍 搜索学生...', thEditCourse: '修改课程',
+        thPlace: '地点', thPlacePh: '教室、地址...', thMeetLink: 'Google Meet 链接',
+        thCancel: '取消', thSave: '保存', thShareMaterial: '分享课件',
+        thMaterialLink: '课件链接', thComment: '评价',
+        thCommentPh: '评语、需要改进的地方...', thCancelCourse: '取消课程',
+        thCourseLbl: '📚 课程：', thStudentLbl: '👨‍🎓 学生：', thDateLbl: '📅 日期：',
+        thCancelReason: '取消原因', thReasonLeave: '📖 学生请假',
+        thReasonTeacherBusy: '👨‍🏫 老师有事', thReasonAbsent: '❌ 学生缺席',
+        thReasonOther: '📝 其他', thReasonPh: '请说明原因...',
+        thConfirmCancel: '确认取消', thDate: '日期', thStartTime: '开始时间',
+        thDuration: '时长', thDur1: '1 小时', thDur2: '2 小时', thDur3: '3 小时',
+        thDur4: '4 小时', thAdd: '添加', thCourseDetails: '课程详情',
+        thClose: '关闭', thEdit: '修改', thDashErrors: '学习面板 / 错题',
+        thCfNote: '课时将自动从学生的余额中扣除。您无法修改该余额，且只能安排自己的课程。',
+        thSubject: '科目', thCourseType: '课程类型 *', thMode: '模式',
+        thSolo: '一对一', thGroup: '小组', thStudentReq: '学生 *', thStudentsReq: '学生 *',
+        thSearchPh: '🔍 搜索...', thDateTime: '日期和时间 *', thDurationH: '时长（小时）',
+        thNotes: '备注'
+    },
+    en: {
+        thLoading: 'Loading...', thAvailTitle: '📅 My availability', thAddAvail: 'Add a time slot',
+        thMyCourses: 'My courses', thPlanCourse: 'Schedule a course', thUpcoming: '📅 Upcoming',
+        thFinished: '📜 Finished', thCalTitle: 'Weekly calendar', thLegCivique: 'Civic',
+        thLegFrancais: 'French', thLegAvail: 'Availability', thWeekPrev: 'Previous week',
+        thToday: 'Today', thWeekNext: 'Next week', thMyStudents: 'My students',
+        thSearchStudent: '🔍 Search for a student...', thEditCourse: 'Edit course',
+        thPlace: 'Location', thPlacePh: 'Room, address...', thMeetLink: 'Google Meet link',
+        thCancel: 'Cancel', thSave: 'Save', thShareMaterial: 'Share material',
+        thMaterialLink: 'Material link', thComment: 'Comment',
+        thCommentPh: 'Feedback, points to improve...', thCancelCourse: 'Cancel course',
+        thCourseLbl: '📚 Course:', thStudentLbl: '👨‍🎓 Student:', thDateLbl: '📅 Date:',
+        thCancelReason: 'Cancellation reason', thReasonLeave: '📖 Student on leave',
+        thReasonTeacherBusy: '👨‍🏫 Teacher unavailable', thReasonAbsent: '❌ Student absent',
+        thReasonOther: '📝 Other', thReasonPh: 'Please specify the reason...',
+        thConfirmCancel: 'Confirm cancellation', thDate: 'Date', thStartTime: 'Start time',
+        thDuration: 'Duration', thDur1: '1 hour', thDur2: '2 hours', thDur3: '3 hours',
+        thDur4: '4 hours', thAdd: 'Add', thCourseDetails: 'Course details',
+        thClose: 'Close', thEdit: 'Edit', thDashErrors: 'Dashboard / Errors',
+        thCfNote: 'Hours are automatically deducted from the student balance. You cannot change this balance, and you can only schedule your own courses.',
+        thSubject: 'Subject', thCourseType: 'Course type *', thMode: 'Mode',
+        thSolo: 'Individual', thGroup: 'Group', thStudentReq: 'Student *', thStudentsReq: 'Students *',
+        thSearchPh: '🔍 Search...', thDateTime: 'Date and time *', thDurationH: 'Duration (h)',
+        thNotes: 'Notes'
+    }
+};
+if (window.MVLang && MVLang.register) MVLang.register(TH_DICT);
+
+// 语言对应的 locale（日期格式化用）
+function siteLocale() {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR');
+}
+
 function showToast(msg, type = 'success') {
     const container = document.getElementById('toastContainer');
     if (!container) return;
@@ -1189,9 +1276,7 @@ function getMonday(d) {
 function formatDateLong(dateStr) {
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return '—';
-    const days = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
-    const months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-    return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    return d.toLocaleDateString(siteLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 function formatDateTime(dateStr) {
@@ -1203,7 +1288,7 @@ function formatDateShort(dateStr) {
     if (!dateStr) return '-';
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return '-';
-    return d.toLocaleDateString('fr-FR');
+    return d.toLocaleDateString(siteLocale());
 }
 
 function formatTimeShort(dateStr) {
@@ -1233,36 +1318,35 @@ function formatLocalDateTime(d) {
 }
 
 function getCourseTypeText(category, code) {
-    if (category === 'francais') {
-        const map = {
-            'beginner': '🌱 Débutant',
-            'intermediate': '📈 Intermédiaire',
-            'advanced': '🎯 Avancé',
-            'business': '💼 Affaires',
-            'delf': '📝 DELF',
-            'dalf': '📝 DALF',
-            'tcf': '📝 TCF',
-            'tcf_irn': '📝 TCF IRN'
-        };
-        return map[code] || code || '—';
-    }
-    // civique
-    const map = {
-        'ec': '1️⃣ 公民考试',
-        'ec110': '📚 十年卡全能班',
-        'ec14': '🎫 四年卡全能班',
-        'ec1f': '🛂 入籍全能班',
-        'ec210': '📚 十年卡速成',
-        'ec24': '🎫 四年卡速成',
-        'ec2f': '🛂 入籍速成',
-        'ec310': '📚 十年卡自选',
-        'ec34': '🎫 四年卡自选',
-        'ec3f': '🛂 入籍自选',
-        'ex4': '📝 四年卡模拟考试',
-        'ex10': '📝 十年卡模拟考试',
+    // 三语课程类型：法语 / 中文 / 英文（旧版法语+中文混写已改掉）
+    const FR = {
+        'beginner': '🌱 Débutant', 'intermediate': '📈 Intermédiaire', 'advanced': '🎯 Avancé',
+        'business': '💼 Affaires', 'delf': '📝 DELF', 'dalf': '📝 DALF', 'tcf': '📝 TCF', 'tcf_irn': '📝 TCF IRN',
+        'ec': '1️⃣ Examen civique', 'ec110': '📚 Cours complet (carte 10 ans)', 'ec14': '🎫 Cours complet (carte 4 ans)',
+        'ec1f': '🛂 Cours complet (naturalisation)', 'ec210': '📚 Cours intensif (carte 10 ans)', 'ec24': '🎫 Cours intensif (carte 4 ans)',
+        'ec2f': '🛂 Cours intensif (naturalisation)', 'ec310': '📚 Cours à la carte (carte 10 ans)', 'ec34': '🎫 Cours à la carte (carte 4 ans)',
+        'ec3f': '🛂 Cours à la carte (naturalisation)', 'ex4': '📝 Examen blanc (carte 4 ans)', 'ex10': '📝 Examen blanc (carte 10 ans)',
+        'exf': '📝 Examen blanc (naturalisation)'
+    };
+    const ZH = {
+        'beginner': '🌱 初级', 'intermediate': '📈 中级', 'advanced': '🎯 高级',
+        'business': '💼 商务法语', 'delf': '📝 DELF', 'dalf': '📝 DALF', 'tcf': '📝 TCF', 'tcf_irn': '📝 TCF IRN',
+        'ec': '1️⃣ 公民考试', 'ec110': '📚 十年卡全能班', 'ec14': '🎫 四年卡全能班',
+        'ec1f': '🛂 入籍全能班', 'ec210': '📚 十年卡速成', 'ec24': '🎫 四年卡速成',
+        'ec2f': '🛂 入籍速成', 'ec310': '📚 十年卡自选', 'ec34': '🎫 四年卡自选',
+        'ec3f': '🛂 入籍自选', 'ex4': '📝 四年卡模拟考试', 'ex10': '📝 十年卡模拟考试',
         'exf': '📝 入籍模拟考试'
     };
-    return map[code] || code || '—';
+    const EN = {
+        'beginner': '🌱 Beginner', 'intermediate': '📈 Intermediate', 'advanced': '🎯 Advanced',
+        'business': '💼 Business French', 'delf': '📝 DELF', 'dalf': '📝 DALF', 'tcf': '📝 TCF', 'tcf_irn': '📝 TCF IRN',
+        'ec': '1️⃣ Civic exam', 'ec110': '📚 Full course (10-year card)', 'ec14': '🎫 Full course (4-year card)',
+        'ec1f': '🛂 Full course (naturalisation)', 'ec210': '📚 Intensive course (10-year card)', 'ec24': '🎫 Intensive course (4-year card)',
+        'ec2f': '🛂 Intensive course (naturalisation)', 'ec310': '📚 À la carte course (10-year card)', 'ec34': '🎫 À la carte course (4-year card)',
+        'ec3f': '🛂 À la carte course (naturalisation)', 'ex4': '📝 Mock exam (4-year card)', 'ex10': '📝 Mock exam (10-year card)',
+        'exf': '📝 Mock exam (naturalisation)'
+    };
+    return t3(FR[code] || code || '—', ZH[code] || code || '—', EN[code] || code || '—');
 }
 
 function isMoreThan24h(dateStr) {
@@ -1552,7 +1636,7 @@ function renderCourses() {
     if (filtered.length === 0) {
         container.innerHTML = `<div class="empty-state">
             <i class="fas fa-calendar-times"></i>
-            <p>${showUpcoming ? 'Aucun cours à venir' : 'Aucun cours terminé'}</p>
+            <p>${showUpcoming ? t3('Aucun cours à venir', '暂无即将开始的课程', 'No upcoming classes') : t3('Aucun cours terminé', '暂无已结束的课程', 'No finished classes')}</p>
         </div>`;
         return;
     }
@@ -1613,13 +1697,13 @@ function renderCourseCard(c) {
 
     // 状态
     let statusText, statusClass;
-    if (isCancelled) { statusText = '❌ Annulé'; statusClass = 'status-cancelled'; }
-    else if (isCompleted) { statusText = '✅ Terminé'; statusClass = 'status-completed'; }
-    else if (isStarted && isStudentConfirmed && isNow) { statusText = '🔄 En cours'; statusClass = 'status-in_progress'; }
-    else if (isStarted && !isStudentConfirmed && isNow) { statusText = '⏳ Attente élève'; statusClass = 'status-pending'; }
-    else if (start > now) { statusText = '📅 Planifié'; statusClass = 'status-scheduled'; }
-    else if (isExpired && !isStarted) { statusText = '⏰ Délai dépassé'; statusClass = 'status-cancelled'; }
-    else { statusText = '📅 Planifié'; statusClass = 'status-scheduled'; }
+    if (isCancelled) { statusText = t3('❌ Annulé', '❌ 已取消', '❌ Cancelled'); statusClass = 'status-cancelled'; }
+    else if (isCompleted) { statusText = t3('✅ Terminé', '✅ 已结束', '✅ Finished'); statusClass = 'status-completed'; }
+    else if (isStarted && isStudentConfirmed && isNow) { statusText = t3('🔄 En cours', '🔄 进行中', '🔄 In progress'); statusClass = 'status-in_progress'; }
+    else if (isStarted && !isStudentConfirmed && isNow) { statusText = t3('⏳ Attente élève', '⏳ 等待学生', '⏳ Waiting for student'); statusClass = 'status-pending'; }
+    else if (start > now) { statusText = t3('📅 Planifié', '📅 已安排', '📅 Scheduled'); statusClass = 'status-scheduled'; }
+    else if (isExpired && !isStarted) { statusText = t3('⏰ Délai dépassé', '⏰ 已过期', '⏰ Overdue'); statusClass = 'status-cancelled'; }
+    else { statusText = t3('📅 Planifié', '📅 已安排', '📅 Scheduled'); statusClass = 'status-scheduled'; }
 
     // 左边框
     let borderColor = isFr ? '#e67e22' : '#3498db';
@@ -1632,51 +1716,51 @@ function renderCourseCard(c) {
 
     // 0. 修改课程（时间/学生/时长…，仅限自己未开始的课，会自动调整课时）
     if (!isCancelled && !isCompleted && !isStarted && c.status === 'scheduled' && !isExpired) {
-        actions += `<button class="action-btn btn-edit" onclick="openCourseForm('${c.id}')"><i class="fas fa-pen"></i> Modifier</button>`;
+        actions += `<button class="action-btn btn-edit" onclick="openCourseForm('${c.id}')"><i class="fas fa-pen"></i> ${t3('Modifier', '修改', 'Edit')}</button>`;
     }
 
     // 1. 编辑地点/Meet
     if (!isCancelled && !isCompleted) {
-        actions += `<button class="action-btn btn-edit" onclick="openEditModal('${c.id}')"><i class="fas fa-map-marker-alt"></i> Lieu / Meet</button>`;
+        actions += `<button class="action-btn btn-edit" onclick="openEditModal('${c.id}')"><i class="fas fa-map-marker-alt"></i> ${t3('Lieu / Meet', '地点 / Meet', 'Location / Meet')}</button>`;
     }
 
     // 2. 开始
     if (!isCancelled && !isStarted && !isCompleted && !isExpired) {
-        actions += `<button class="action-btn btn-start" style="padding:8px 24px; font-size:0.95rem;" onclick="startCourse('${c.id}')"><i class="fas fa-play"></i> Démarrer</button>`;
+        actions += `<button class="action-btn btn-start" style="padding:8px 24px; font-size:0.95rem;" onclick="startCourse('${c.id}')"><i class="fas fa-play"></i> ${t3('Démarrer', '开始', 'Start')}</button>`;
     }
 
     // 3. 重新加入
     if (!isCancelled && isStarted && !isCompleted) {
         if (c.meeting_link) {
-            actions += `<button class="action-btn" style="background:#9C27B0;color:white;padding:8px 20px;" onclick="rejoinMeeting('${escapeHtml(c.meeting_link)}')"><i class="fas fa-redo"></i> Rejoindre</button>`;
+            actions += `<button class="action-btn" style="background:#9C27B0;color:white;padding:8px 20px;" onclick="rejoinMeeting('${escapeHtml(c.meeting_link)}')"><i class="fas fa-redo"></i> ${t3('Rejoindre', '加入', 'Join')}</button>`;
         } else {
-            actions += `<span class="btn-disabled"><i class="fas fa-exclamation-triangle"></i> Pas de lien</span>`;
+            actions += `<span class="btn-disabled"><i class="fas fa-exclamation-triangle"></i> ${t3('Pas de lien', '无链接', 'No link')}</span>`;
         }
     }
 
     // 4. 取消（>24h）
     if (!isCancelled && !isStarted && c.status === 'scheduled' && isMoreThan24h(c.start_time)) {
-        actions += `<button class="action-btn btn-cancel" onclick="openCancelModal('${c.id}')"><i class="fas fa-ban"></i> Annuler</button>`;
+        actions += `<button class="action-btn btn-cancel" onclick="openCancelModal('${c.id}')"><i class="fas fa-ban"></i> ${t3('Annuler', '取消', 'Cancel')}</button>`;
     }
 
     // 5. 结束
     if (!isCancelled && isStarted && !isCompleted) {
-        actions += `<button class="action-btn btn-end" onclick="endCourse('${c.id}')"><i class="fas fa-stop"></i> Terminer</button>`;
+        actions += `<button class="action-btn btn-end" onclick="endCourse('${c.id}')"><i class="fas fa-stop"></i> ${t3('Terminer', '结束', 'End')}</button>`;
     }
 
     // 6. 强制结束（过期未开始）
     if (!isCancelled && !isStarted && !isCompleted && isExpired) {
-        actions += `<button class="action-btn" style="background:#e67e22;color:white;" onclick="forceEndCourse('${c.id}')"><i class="fas fa-forward"></i> Forcer fin</button>`;
+        actions += `<button class="action-btn" style="background:#e67e22;color:white;" onclick="forceEndCourse('${c.id}')"><i class="fas fa-forward"></i> ${t3('Forcer fin', '强制结束', 'Force end')}</button>`;
     }
 
     // 7. 等待学生确认
     if (!isCancelled && isStarted && !isStudentConfirmed && !isCompleted) {
-        actions += `<span class="btn-disabled"><i class="fas fa-hourglass-half"></i> Attente élève</span>`;
+        actions += `<span class="btn-disabled"><i class="fas fa-hourglass-half"></i> ${t3('Attente élève', '等待学生', 'Waiting for student')}</span>`;
     }
 
     // 8. 课件（未取消就一直显示，全班共享）
     if (!isCancelled) {
-        actions += `<button class="action-btn btn-material" onclick="openMaterialModal('${c.id}')"><i class="fas fa-paperclip"></i> Support</button>`;
+        actions += `<button class="action-btn btn-material" onclick="openMaterialModal('${c.id}')"><i class="fas fa-paperclip"></i> ${t3('Support', '课件', 'Material')}</button>`;
     }
 
     // 8b. 评语（已完成时，小组课每人一个按钮）—— 写完还能再点开修改
@@ -1690,13 +1774,13 @@ function renderCourseCard(c) {
         } else {
             const hasComment = (c.teacher_comment || '').trim() !== '';
             const icon = hasComment ? 'fa-edit' : 'fa-comment';
-            actions += `<button class="action-btn btn-material" style="background:#8e44ad;" onclick="openCommentModal('${c.id}', '')"><i class="fas ${icon}"></i> Commentaire</button>`;
+            actions += `<button class="action-btn btn-material" style="background:#8e44ad;" onclick="openCommentModal('${c.id}', '')"><i class="fas ${icon}"></i> ${t3('Commentaire', '评价', 'Comment')}</button>`;
         }
     }
 
     // 9. 兜底
     if (!actions && !isCancelled) {
-        actions = `<span style="color:var(--green); font-weight:600;"><i class="fas fa-check-circle"></i> Cours terminé</span>`;
+        actions = `<span style="color:var(--green); font-weight:600;"><i class="fas fa-check-circle"></i> ${t3('Cours terminé', '课程已结束', 'Course finished')}</span>`;
     }
 
     // 详情展示
@@ -1711,14 +1795,14 @@ function renderCourseCard(c) {
         ? ` <span style="color:#f1c40f;">${'★'.repeat(s.student_rating)}${'☆'.repeat(5 - s.student_rating)}</span>`
         : '';
     const teacherCommentPreview = s.teacher_comment
-        ? ` <span style="color:#8e44ad; font-style:italic;">— 老师: "${escapeHtml(s.teacher_comment.substring(0, 30))}${s.teacher_comment.length > 30 ? '…' : ''}"</span>`
+        ? ` <span style="color:#8e44ad; font-style:italic;">— ${t3('老师 : ', '老师：', 'Teacher: ')}${escapeHtml(s.teacher_comment.substring(0, 30))}${s.teacher_comment.length > 30 ? '…' : ''}"</span>`
         : '';
     const studentCommentPreview = s.student_comment
-        ? ` <span style="color:#2980b9; font-style:italic;">— 学生: "${escapeHtml(s.student_comment.substring(0, 30))}${s.student_comment.length > 30 ? '…' : ''}"</span>`
+        ? ` <span style="color:#2980b9; font-style:italic;">— ${t3('学生 : ', '学生：', 'Student: ')}${escapeHtml(s.student_comment.substring(0, 30))}${s.student_comment.length > 30 ? '…' : ''}"</span>`
         : '';
     return `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;flex-wrap:wrap;${color}">${check} ${escapeHtml(s.name)}${ratingPreview}${teacherCommentPreview}${studentCommentPreview}</span>`;
 }).join('');
-        detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-users"></i> Groupe (${c.confirmedCount || 0}/${c.totalStudents || 0}) présents</div>`;
+        detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-users"></i> ${t3('Groupe', '小组', 'Group')} (${c.confirmedCount || 0}/${c.totalStudents || 0}) ${t3('présents', '人已确认', 'present')}</div>`;
         detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}" style="flex-wrap:wrap;gap:6px;">${studentListHtml}</div>`;
     } else {
         const s = c.students[0];
@@ -1730,13 +1814,13 @@ function renderCourseCard(c) {
 
     if (c.location) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(c.location)}</div>`;
    
-    if (c.material_link) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-paperclip"></i> <a href="${escapeHtml(c.material_link)}" target="_blank">Support</a></div>`;
-    if (c.cancel_reason) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-ban"></i> Motif: ${escapeHtml(c.cancel_reason)}</div>`;
+    if (c.material_link) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-paperclip"></i> <a href="${escapeHtml(c.material_link)}" target="_blank">${t3('Support', '课件', 'Material')}</a></div>`;
+    if (c.cancel_reason) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-ban"></i> ${t3('Motif : ', '原因：', 'Reason: ')}${escapeHtml(c.cancel_reason)}</div>`;
 
     // 单人课：课程级评分（小组课已在学生列表里显示）
-    if (c.course_mode !== 'group' && c.student_rating) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-star" style="color:#f1c40f;"></i> Note: ${renderStars(c.student_rating)}</div>`;
-    if (c.course_mode !== 'group' && c.student_comment) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-comment-dots"></i> Élève: "${escapeHtml(c.student_comment)}"</div>`;
-    if (c.teacher_comment) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-comment"></i> Vous: "${escapeHtml(c.teacher_comment)}"</div>`;
+    if (c.course_mode !== 'group' && c.student_rating) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-star" style="color:#f1c40f;"></i> ${t3('Note : ', '评分：', 'Rating: ')}${renderStars(c.student_rating)}</div>`;
+    if (c.course_mode !== 'group' && c.student_comment) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-comment-dots"></i> ${t3('Élève : ', '学生：', 'Student: ')}${escapeHtml(c.student_comment)}"</div>`;
+    if (c.teacher_comment) detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-comment"></i> ${t3('Vous : ', '您：', 'You: ')}${escapeHtml(c.teacher_comment)}"</div>`;
 
     return `<div class="course-card ${isCancelled ? 'cancelled' : ''}" style="border-left: 4px solid ${borderColor};">
         <div class="course-header">
@@ -1781,7 +1865,7 @@ function renderAvailabilities() {
     if (slots.length === 0) {
         container.innerHTML = `<div class="empty-state">
             <i class="fas fa-calendar-plus"></i>
-            <p>Aucun créneau à venir</p>
+            <p>${t3('Aucun créneau à venir', '暂无即将开始的时段', 'No upcoming slots')}</p>
         </div>`;
         return;
     }
@@ -1835,10 +1919,10 @@ function renderAvailabilities() {
                 </div>
                 <div class="slot-actions">
                     ${isBooked
-                        ? `<span class="slot-status" style="color:var(--orange);"><i class="fas fa-book"></i> Réservé</span>
-                           <button class="slot-btn release" onclick="releaseSlot('${slot.id}')"><i class="fas fa-undo"></i> Libérer</button>`
-                        : `<span class="slot-status" style="color:var(--green);"><i class="fas fa-check-circle"></i> Disponible</span>
-                           <button class="slot-btn delete" onclick="deleteSlot('${slot.id}')"><i class="fas fa-trash"></i> Supprimer</button>`
+                        ? `<span class="slot-status" style="color:var(--orange);"><i class="fas fa-book"></i> ${t3('Réservé', '已预订', 'Booked')}</span>
+                           <button class="slot-btn release" onclick="releaseSlot('${slot.id}')"><i class="fas fa-undo"></i> ${t3('Libérer', '释放', 'Release')}</button>`
+                        : `<span class="slot-status" style="color:var(--green);"><i class="fas fa-check-circle"></i> ${t3('Disponible', '空闲', 'Available')}</span>
+                           <button class="slot-btn delete" onclick="deleteSlot('${slot.id}')"><i class="fas fa-trash"></i> ${t3('Supprimer', '删除', 'Delete')}</button>`
                     }
                     ${isBooked && slot.student_name ? `<span style="font-size:0.72rem;color:var(--medium-gray);width:100%;"><i class="fas fa-user-graduate"></i> ${escapeHtml(slot.student_name)}</span>` : ''}
                 </div>
@@ -1885,7 +1969,7 @@ function renderCalendar() {
     // 标题
     const weekEnd = new Date(calendarWeekStart);
     weekEnd.setDate(weekEnd.getDate() + 6);
-    const fmt = d => d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+    const fmt = d => d.toLocaleDateString(siteLocale(), { day: '2-digit', month: 'short' });
     if (label) label.textContent = fmt(calendarWeekStart) + ' → ' + fmt(weekEnd);
 
     // 数据
@@ -1901,7 +1985,7 @@ function renderCalendar() {
     const todayStr = new Date().toDateString();
 
     // ============ 桌面周视图 ============
-    const DAY_NAMES = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+    const DAY_NAMES = t3(['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'], ['周一', '周二', '周三', '周四', '周五', '周六', '周日'], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
     const START_H = 8, END_H = 24;
 
     let html = '';
@@ -1954,7 +2038,7 @@ function renderCalendar() {
                 ' style="top:' + top + 'px;height:' + height + 'px;"' +
                 ' onclick="onSlotClick(event, \'' + s.id + '\')">' +
                 '<div class="cal-card-time">' + formatTimeShort(s.start_time) + '</div>' +
-                '<div class="cal-card-title">' + (s.status === 'booked' ? '📖 Réservé' : '✅ Disponible') + '</div>' +
+                '<div class="cal-card-title">' + (s.status === 'booked' ? t3('📖 Réservé', '📖 已预订', '📖 Booked') : t3('✅ Disponible', '✅ 空闲', '✅ Available')) + '</div>' +
                 (s.student_name ? '<div class="cal-card-sub">' + escapeHtml(s.student_name) + '</div>' : '') +
                 '</div>';
         });
@@ -1999,7 +2083,7 @@ function renderCalendarMobile(courses, slots, days) {
     const list = document.getElementById('calMobileList');
     if (!list) return;
     const todayStr = new Date().toDateString();
-    const DAYS_FULL = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+    const DAYS_FULL = t3(['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'], ['周一', '周二', '周三', '周四', '周五', '周六', '周日'], ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
 
     let html = '';
     days.forEach((d, i) => {
@@ -2024,7 +2108,7 @@ function renderCalendarMobile(courses, slots, days) {
             html += `<div style="padding:8px 10px; border-left:3px solid ${isBooked ? '#7f8c8d' : '#95a5a6'}; background:#f9f9f9; border-radius:6px; margin-bottom:6px;">
                 <div style="font-size:0.8rem; color:#666;">
                     <i class="fas fa-clock"></i> ${formatTimeShort(s.start_time)} - ${formatTimeShort(s.end_time)}
-                    ${isBooked ? ' · 📖 Réservé' : ' · ✅ Disponible'}
+                    ${isBooked ? ' · ' + t3('📖 Réservé', '📖 已预订', '📖 Booked') : ' · ' + t3('✅ Disponible', '✅ 空闲', '✅ Available')}
                 </div>
                 ${s.student_name ? `<div style="font-size:0.78rem;">${escapeHtml(s.student_name)}</div>` : ''}
             </div>`;
@@ -2047,7 +2131,7 @@ function renderCalendarMobile(courses, slots, days) {
     });
 
     if (!html) {
-        html = '<div class="empty-state"><i class="fas fa-calendar-times"></i><p>Aucun cours cette semaine</p></div>';
+        html = '<div class="empty-state"><i class="fas fa-calendar-times"></i><p>' + t3('Aucun cours cette semaine', '本周暂无课程', 'No classes this week') + '</p></div>';
     }
 
     list.innerHTML = html;
@@ -2266,11 +2350,11 @@ function openCommentModal(courseId, studentId) {
     if (studentId) {
         const s = (c.students || []).find(x => x.id === studentId);
         document.getElementById('commentModalTitle').innerHTML =
-            '<i class="fas fa-comment"></i> Commentaire — ' + escapeHtml(s ? s.name : '');
+            '<i class="fas fa-comment"></i> ' + t3('Commentaire — ', '评价 — ', 'Comment — ') + escapeHtml(s ? s.name : '');
         document.getElementById('commentText').value = s ? (s.teacher_comment || '') : '';
     } else {
         document.getElementById('commentModalTitle').innerHTML =
-            '<i class="fas fa-comment"></i> Commentaire';
+            '<i class="fas fa-comment"></i> ' + t3('Commentaire', '评价', 'Comment');
         document.getElementById('commentText').value = c.teacher_comment || '';
     }
 
@@ -2593,10 +2677,10 @@ function openCourseDetailModal(courseId) {
 
     const typeText = getCourseTypeText(c.category, c.course_type);
     const statusMap = {
-        'scheduled': '📅 Planifié',
-        'in_progress': '🔄 En cours',
-        'completed': '✅ Terminé',
-        'cancelled': '❌ Annulé'
+        'scheduled': t3('📅 Planifié', '📅 已安排', '📅 Scheduled'),
+        'in_progress': t3('🔄 En cours', '🔄 进行中', '🔄 In progress'),
+        'completed': t3('✅ Terminé', '✅ 已结束', '✅ Finished'),
+        'cancelled': t3('❌ Annulé', '❌ 已取消', '❌ Cancelled')
     };
 
     document.getElementById('cdTitle').innerHTML = '<i class="fas fa-info-circle"></i> ' + escapeHtml(typeText);
@@ -2605,40 +2689,40 @@ function openCourseDetailModal(courseId) {
     body.innerHTML = `
         <div class="detail-grid">
             <div class="detail-item">
-                <span class="label">Type</span>
+                <span class="label">${t3('Type', '类型', 'Type')}</span>
                 <div class="value">${escapeHtml(typeText)}</div>
             </div>
             <div class="detail-item">
-                <span class="label">Date</span>
+                <span class="label">${t3('Date', '日期', 'Date')}</span>
                 <div class="value">${formatDateTime(c.start_time)}</div>
             </div>
             <div class="detail-item">
-                <span class="label">Durée</span>
+                <span class="label">${t3('Durée', '时长', 'Duration')}</span>
                 <div class="value">${c.duration || 2} h</div>
             </div>
             <div class="detail-item">
-                <span class="label">Élève</span>
+                <span class="label">${t3('Élève', '学生', 'Student')}</span>
                 <div class="value">${escapeHtml((c.students || []).map(s => s.name).join(', ') || '—')}</div>
             </div>
             <div class="detail-item">
-                <span class="label">Statut</span>
+                <span class="label">${t3('Statut', '状态', 'Status')}</span>
                 <div class="value">${statusMap[c.status] || c.status || '—'}</div>
             </div>
             <div class="detail-item">
-                <span class="label">Lieu</span>
+                <span class="label">${t3('Lieu', '地点', 'Location')}</span>
                 <div class="value">${escapeHtml(c.location || '—')}</div>
             </div>
             <div class="detail-item detail-item-full">
-                <span class="label">🔗 Visio</span>
+                <span class="label">${t3('🔗 Visio', '🔗 视频会议', '🔗 Video')}</span>
                 <div class="value">${c.meeting_link ? '<a href="' + escapeHtml(c.meeting_link) + '" target="_blank">' + escapeHtml(c.meeting_link) + '</a>' : '—'}</div>
             </div>
             <div class="detail-item detail-item-full">
-                <span class="label">Notes</span>
+                <span class="label">${t3('Notes', '备注', 'Notes')}</span>
                 <div class="value">${escapeHtml(c.notes || '—')}</div>
             </div>
             ${c.cancel_reason ? `
             <div class="detail-item detail-item-full">
-                <span class="label">❌ Motif annulation</span>
+                <span class="label">${t3('❌ Motif annulation', '❌ 取消原因', '❌ Cancellation reason')}</span>
                 <div class="value" style="color:#e74c3c;">${escapeHtml(c.cancel_reason)}</div>
             </div>` : ''}
         </div>
@@ -3011,17 +3095,17 @@ function renderStudentFilters(all) {
     const chip = (group, value, label, n, active) =>
         `<button type="button" class="stu-chip ${active ? 'active' : ''}" data-group="${group}" data-value="${value}">${label} <span class="n">${n}</span></button>`;
 
-    let html = '<div class="stu-filter-row"><span class="stu-filter-label">Statut</span>' +
-        chip('status', 'all', 'Tous', cnt('all', studentCatFilter), studentStatusFilter === 'all') +
-        chip('status', 'active', '🟢 En cours', cnt('active', studentCatFilter), studentStatusFilter === 'active') +
-        chip('status', 'finished', '🏁 Terminés', cnt('finished', studentCatFilter), studentStatusFilter === 'finished') +
+    let html = '<div class="stu-filter-row"><span class="stu-filter-label">' + t3('Statut', '状态', 'Status') + '</span>' +
+        chip('status', 'all', t3('Tous', '全部', 'All'), cnt('all', studentCatFilter), studentStatusFilter === 'all') +
+        chip('status', 'active', t3('🟢 En cours', '🟢 进行中', '🟢 In progress'), cnt('active', studentCatFilter), studentStatusFilter === 'active') +
+        chip('status', 'finished', t3('🏁 Terminés', '🏁 已结束', '🏁 Finished'), cnt('finished', studentCatFilter), studentStatusFilter === 'finished') +
         '</div>';
 
     if (mods.length > 1) {
-        html += '<div class="stu-filter-row"><span class="stu-filter-label">Matière</span>' +
-            chip('cat', 'all', 'Toutes', cnt(studentStatusFilter, 'all'), studentCatFilter === 'all') +
-            chip('cat', 'civique', '📘 Civique', cnt(studentStatusFilter, 'civique'), studentCatFilter === 'civique') +
-            chip('cat', 'francais', '🇫🇷 Français', cnt(studentStatusFilter, 'francais'), studentCatFilter === 'francais') +
+        html += '<div class="stu-filter-row"><span class="stu-filter-label">' + t3('Matière', '科目', 'Subject') + '</span>' +
+            chip('cat', 'all', t3('Toutes', '全部', 'All'), cnt(studentStatusFilter, 'all'), studentCatFilter === 'all') +
+            chip('cat', 'civique', t3('📘 Civique', '📘 公民', '📘 Civic'), cnt(studentStatusFilter, 'civique'), studentCatFilter === 'civique') +
+            chip('cat', 'francais', t3('🇫🇷 Français', '🇫🇷 法语', '🇫🇷 French'), cnt(studentStatusFilter, 'francais'), studentCatFilter === 'francais') +
             '</div>';
     }
     el.innerHTML = html;
@@ -3042,7 +3126,7 @@ function renderStudents() {
     document.getElementById('studentsCount').textContent = list.length;
 
     if (list.length === 0) {
-        container.innerHTML = `<div class="empty-state"><i class="fas fa-user-slash"></i><p>${term ? 'Aucun élève trouvé' : 'Aucun élève dans cette catégorie'}</p></div>`;
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-user-slash"></i><p>${term ? t3('Aucun élève trouvé', '没有找到学生', 'No student found') : t3('Aucun élève dans cette catégorie', '该分类下没有学生', 'No student in this category')}</p></div>`;
         return;
     }
 
@@ -3051,24 +3135,24 @@ function renderStudents() {
         const badges = shownCats.map(cat => {
             const fr = cat === 'francais';
             const fin = s.state[cat] === 'finished';
-            return `<span class="stu-badge ${fr ? 'francais' : ''}">${fr ? '🇫🇷 Français' : '📘 Civique'}</span>` +
-                   `<span class="stu-badge credit" title="Solde (lecture seule)">⏱ ${getCreditOf(s.info, cat)}h</span>` +
-                   `<span class="stu-badge ${fin ? 'finished' : 'active'}">${fin ? '🏁 Terminé' : '🟢 En cours'}</span>`;
+            return `<span class="stu-badge ${fr ? 'francais' : ''}">${fr ? t3('🇫🇷 Français', '🇫🇷 法语', '🇫🇷 French') : t3('📘 Civique', '📘 公民', '📘 Civic')}</span>` +
+                   `<span class="stu-badge credit" title="${t3('Solde (lecture seule)', '余额（只读）', 'Balance (read-only)')}">⏱ ${getCreditOf(s.info, cat)}h</span>` +
+                   `<span class="stu-badge ${fin ? 'finished' : 'active'}">${fin ? t3('🏁 Terminé', '🏁 已结束', '🏁 Finished') : t3('🟢 En cours', '🟢 进行中', '🟢 In progress')}</span>`;
         }).join('');
         const last = s.lastCourse
-            ? `<div><i class="fas fa-history"></i> Dernier cours avec vous : ${escapeHtml(formatDateTime(s.lastCourse.start_time))}</div>`
-            : `<div><i class="fas fa-history"></i> Aucun cours terminé avec vous</div>`;
+            ? `<div><i class="fas fa-history"></i> ${t3('Dernier cours avec vous : ', '上次和您上课：', 'Last class with you: ')}${escapeHtml(formatDateTime(s.lastCourse.start_time))}</div>`
+            : `<div><i class="fas fa-history"></i> ${t3('Aucun cours terminé avec vous', '还没有和您完成过课程', 'No completed class with you yet')}</div>`;
         const next = s.nextCourse
-            ? `<div><i class="fas fa-calendar-check"></i> Prochain cours : ${escapeHtml(formatDateTime(s.nextCourse.start_time))}</div>`
-            : `<div><i class="fas fa-calendar"></i> Aucun cours planifié</div>`;
+            ? `<div><i class="fas fa-calendar-check"></i> ${t3('Prochain cours : ', '下次课程：', 'Next class: ')}${escapeHtml(formatDateTime(s.nextCourse.start_time))}</div>`
+            : `<div><i class="fas fa-calendar"></i> ${t3('Aucun cours planifié', '暂无已安排的课程', 'No class scheduled')}</div>`;
         return `<div class="stu-card">
             <h4><i class="fas fa-user-circle" style="color:var(--green);"></i> ${escapeHtml(s.name || '—')}</h4>
             <div class="stu-badges">${badges}</div>
-            <div class="stu-meta">${last}${next}<div><i class="fas fa-check-circle"></i> ${s.doneCount} cours terminé(s) avec vous</div></div>
+            <div class="stu-meta">${last}${next}<div><i class="fas fa-check-circle"></i> ${s.doneCount} ${t3('cours terminé(s) avec vous', '节已完成课程', 'completed class(es) with you')}</div></div>
             <div class="stu-actions">
-                <button class="stu-btn profile" onclick="openStudentProfile('${escapeHtml(s.id)}')"><i class="fas fa-id-card"></i> Profil</button>
-                <button class="stu-btn dash" onclick="openStudentDashboard('${escapeHtml(s.id)}')"><i class="fas fa-chart-line"></i> Erreurs</button>
-                <button class="stu-btn plan" onclick="openCourseForm(null, { studentId: '${escapeHtml(s.id)}' })"><i class="fas fa-calendar-plus"></i> Planifier</button>
+                <button class="stu-btn profile" onclick="openStudentProfile('${escapeHtml(s.id)}')"><i class="fas fa-id-card"></i> ${t3('Profil', '档案', 'Profile')}</button>
+                <button class="stu-btn dash" onclick="openStudentDashboard('${escapeHtml(s.id)}')"><i class="fas fa-chart-line"></i> ${t3('Erreurs', '错题', 'Errors')}</button>
+                <button class="stu-btn plan" onclick="openCourseForm(null, { studentId: '${escapeHtml(s.id)}' })"><i class="fas fa-calendar-plus"></i> ${t3('Planifier', '安排课程', 'Schedule')}</button>
             </div>
         </div>`;
     }).join('') + '</div>';
@@ -3137,30 +3221,30 @@ async function openStudentProfile(studentId) {
     const info = st.info || {};
     const mods = getTeacherModules();
 
-    document.getElementById('spTitle').innerHTML = '<i class="fas fa-user-graduate"></i> ' + escapeHtml(st.name || 'Élève');
+    document.getElementById('spTitle').innerHTML = '<i class="fas fa-user-graduate"></i> ' + escapeHtml(st.name || t3('Élève', '学生', 'Student'));
     document.getElementById('spDashBtn').onclick = () => openStudentDashboard(studentId);
     document.getElementById('spPlanBtn').onclick = () => { closeAllModals(); openCourseForm(null, { studentId: studentId }); };
 
     const creditHtml = mods.map(cat => {
         const fr = cat === 'francais';
-        return `<div class="sp-item"><div class="label">${fr ? '🇫🇷 Crédit Français' : '📘 Crédit Civique'}<span class="sp-lock"><i class="fas fa-lock"></i> lecture seule</span></div><div class="value"><strong>${getCreditOf(info, cat)} h</strong></div></div>`;
+        return `<div class="sp-item"><div class="label">${fr ? t3('🇫🇷 Crédit Français', '🇫🇷 法语课时', '🇫🇷 French credit') : t3('📘 Crédit Civique', '📘 公民课时', '📘 Civic credit')}<span class="sp-lock"><i class="fas fa-lock"></i> ${t3('lecture seule', '只读', 'read-only')}</span></div><div class="value"><strong>${getCreditOf(info, cat)} h</strong></div></div>`;
     }).join('');
 
     let expiryHtml = '';
-    if (mods.includes('civique') && info.timer) expiryHtml += `<div class="sp-item"><div class="label">⏳ Expiration Civique</div><div class="value">${escapeHtml(formatDateShort(info.timer))}</div></div>`;
-    if (mods.includes('francais') && info.french_timer) expiryHtml += `<div class="sp-item"><div class="label">⏳ Expiration Français</div><div class="value">${escapeHtml(formatDateShort(info.french_timer))}</div></div>`;
+    if (mods.includes('civique') && info.timer) expiryHtml += `<div class="sp-item"><div class="label">${t3('⏳ Expiration Civique', '⏳ 公民课到期日', '⏳ Civic expiry')}</div><div class="value">${escapeHtml(formatDateShort(info.timer))}</div></div>`;
+    if (mods.includes('francais') && info.french_timer) expiryHtml += `<div class="sp-item"><div class="label">${t3('⏳ Expiration Français', '⏳ 法语课到期日', '⏳ French expiry')}</div><div class="value">${escapeHtml(formatDateShort(info.french_timer))}</div></div>`;
 
     const body = document.getElementById('spBody');
     body.innerHTML = `
         <div class="sp-grid">
-            <div class="sp-item"><div class="label">Nom</div><div class="value">${escapeHtml(st.name || '—')}</div></div>
+            <div class="sp-item"><div class="label">${t3('Nom', '姓名', 'Name')}</div><div class="value">${escapeHtml(st.name || '—')}</div></div>
             <div class="sp-item"><div class="label">Email</div><div class="value">${escapeHtml(info.email || '—')}</div></div>
-            <div class="sp-item"><div class="label">Niveau</div><div class="value">${escapeHtml(info.level || '—')}</div></div>
-            <div class="sp-item"><div class="label">Cours terminés avec vous</div><div class="value">${st.doneCount}</div></div>
+            <div class="sp-item"><div class="label">${t3('Niveau', '水平', 'Level')}</div><div class="value">${escapeHtml(info.level || '—')}</div></div>
+            <div class="sp-item"><div class="label">${t3('Cours terminés avec vous', '和您已完成的课程', 'Classes completed with you')}</div><div class="value">${st.doneCount}</div></div>
             ${creditHtml}
             ${expiryHtml}
         </div>
-        <div id="spHistory"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Chargement de l'historique...</p></div></div>`;
+        <div id="spHistory"><div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>${t3("Chargement de l'historique...", '正在加载历史记录...', 'Loading history...')}</p></div></div>`;
     document.getElementById('studentProfileModal').style.display = 'flex';
 
     try {
@@ -3171,30 +3255,30 @@ async function openStudentProfile(studentId) {
     } catch (err) {
         console.error(err);
         const el = document.getElementById('spHistory');
-        if (el) el.innerHTML = `<div class="cf-warn">Impossible de charger l'historique : ${escapeHtml(err.message)}</div>`;
+        if (el) el.innerHTML = `<div class="cf-warn">${t3("Impossible de charger l'historique : ", '无法加载历史记录：', 'Could not load history: ')}${escapeHtml(err.message)}</div>`;
     }
 }
 window.openStudentProfile = openStudentProfile;
 
 function renderStudentHistory(history) {
     const statusMap = {
-        scheduled: '📅 Planifié', in_progress: '🔄 En cours',
-        completed: '✅ Terminé', cancelled: '❌ Annulé'
+        scheduled: t3('📅 Planifié', '📅 已安排', '📅 Scheduled'), in_progress: t3('🔄 En cours', '🔄 进行中', '🔄 In progress'),
+        completed: t3('✅ Terminé', '✅ 已结束', '✅ Finished'), cancelled: t3('❌ Annulé', '❌ 已取消', '❌ Cancelled')
     };
     const lastDone = history.find(h => h.status === 'completed');
     let html = '';
 
     if (lastDone) {
         const mine = lastDone.teacher_id === teacher.id;
-        html += `<div class="sp-last"><strong>📌 Dernier cours :</strong> ${escapeHtml(formatDateTime(lastDone.start_time))}
+        html += `<div class="sp-last"><strong>${t3('📌 Dernier cours :', '📌 上次课程：', '📌 Last class:')}</strong> ${escapeHtml(formatDateTime(lastDone.start_time))}
             — ${escapeHtml(getCourseTypeText(lastDone.category, lastDone.course_type))}<br>
-            <strong>👨‍🏫 Intervenant :</strong> ${escapeHtml(lastDone.teacher_name)}${mine ? ' <span class="hist-me">Vous</span>' : ''}</div>`;
+            <strong>${t3('👨‍🏫 Intervenant :', '👨‍🏫 授课老师：', '👨‍🏫 Teacher:')}</strong> ${escapeHtml(lastDone.teacher_name)}${mine ? ' <span class="hist-me">' + t3('Vous', '您', 'You') + '</span>' : ''}</div>`;
     } else {
-        html += `<div class="sp-last">📌 Aucun cours terminé pour le moment.</div>`;
+        html += `<div class="sp-last">${t3('📌 Aucun cours terminé pour le moment.', '📌 暂无已完成的课程。', '📌 No completed class yet.')}</div>`;
     }
 
-    html += `<div class="sp-h"><i class="fas fa-history"></i> Historique des cours (${history.length})</div>`;
-    if (history.length === 0) return html + '<div class="empty-state"><p>Aucun cours</p></div>';
+    html += `<div class="sp-h"><i class="fas fa-history"></i> ${t3('Historique des cours', '课程历史', 'Class history')} (${history.length})</div>`;
+    if (history.length === 0) return html + '<div class="empty-state"><p>' + t3('Aucun cours', '暂无课程', 'No classes') + '</p></div>';
 
     html += history.map(h => {
         const fr = h.category === 'francais';
@@ -3206,8 +3290,8 @@ function renderStudentHistory(history) {
             </div>
             <div class="hist-sub">
                 <span><i class="fas fa-calendar-day"></i> ${escapeHtml(formatDateTime(h.start_time))} (${h.duration || 2} h)</span>
-                <span><i class="fas fa-chalkboard-user"></i> ${escapeHtml(h.teacher_name)}${mine ? ' <span class="hist-me">Vous</span>' : ''}</span>
-                ${h.course_mode === 'group' ? '<span><i class="fas fa-users"></i> Groupe</span>' : ''}
+                <span><i class="fas fa-chalkboard-user"></i> ${escapeHtml(h.teacher_name)}${mine ? ' <span class="hist-me">' + t3('Vous', '您', 'You') + '</span>' : ''}</span>
+                ${h.course_mode === 'group' ? '<span><i class="fas fa-users"></i> ' + t3('Groupe', '小组课', 'Group') + '</span>' : ''}
             </div>
             ${h.comment ? `<div class="hist-comment">💬 ${escapeHtml(h.comment)}</div>` : ''}
             ${h.cancel_reason ? `<div class="hist-sub"><span><i class="fas fa-ban"></i> ${escapeHtml(h.cancel_reason)}</span></div>` : ''}
@@ -3220,16 +3304,16 @@ function renderStudentHistory(history) {
 // 📅 老师排课 / 修改自己的课（与管理员一致：扣减 / 退还学生课时）
 // ============================================================
 const CIVIQUE_TYPE_GROUPS = [
-    { label: '➡️ 全能班', items: [['ec110', '十年卡全能班'], ['ec14', '四年卡全能班'], ['ec1f', '入籍全能班']] },
-    { label: '➡️ 速成班', items: [['ec210', '十年卡速成'], ['ec24', '四年卡速成'], ['ec2f', '入籍速成']] },
-    { label: '➡️ 自选班', items: [['ec310', '十年卡自选'], ['ec34', '四年卡自选'], ['ec3f', '入籍自选']] },
-    { label: '➡️ 模拟考试', items: [['ex4', '四年卡模拟考试'], ['ex10', '十年卡模拟考试'], ['exf', '入籍模拟考试']] }
+    { fr: '➡️ Cours complet', zh: '➡️ 全能班', en: '➡️ Full course', items: [['ec110', 'Cours complet (carte 10 ans)', '十年卡全能班', 'Full course (10-year card)'], ['ec14', 'Cours complet (carte 4 ans)', '四年卡全能班', 'Full course (4-year card)'], ['ec1f', 'Cours complet (naturalisation)', '入籍全能班', 'Full course (naturalisation)']] },
+    { fr: '➡️ Cours intensif', zh: '➡️ 速成班', en: '➡️ Intensive course', items: [['ec210', 'Cours intensif (carte 10 ans)', '十年卡速成', 'Intensive course (10-year card)'], ['ec24', 'Cours intensif (carte 4 ans)', '四年卡速成', 'Intensive course (4-year card)'], ['ec2f', 'Cours intensif (naturalisation)', '入籍速成', 'Intensive course (naturalisation)']] },
+    { fr: '➡️ Cours à la carte', zh: '➡️ 自选班', en: '➡️ À la carte course', items: [['ec310', "Cours à la carte (carte 10 ans)", '十年卡自选', 'À la carte course (10-year card)'], ['ec34', "Cours à la carte (carte 4 ans)", '四年卡自选', 'À la carte course (4-year card)'], ['ec3f', "Cours à la carte (naturalisation)", '入籍自选', 'À la carte course (naturalisation)']] },
+    { fr: '➡️ Examen blanc', zh: '➡️ 模拟考试', en: '➡️ Mock exam', items: [['ex4', 'Examen blanc (carte 4 ans)', '四年卡模拟考试', 'Mock exam (4-year card)'], ['ex10', 'Examen blanc (carte 10 ans)', '十年卡模拟考试', 'Mock exam (10-year card)'], ['exf', 'Examen blanc (naturalisation)', '入籍模拟考试', 'Mock exam (naturalisation)']] }
 ];
 const FRENCH_TYPE_LIST = [
-    ['beginner', '🌱 Débutant A1-A2'], ['intermediate', '📈 Intermédiaire B1-B2'],
-    ['advanced', '🎯 Avancé C1-C2'], ['business', '💼 Français des affaires'],
-    ['delf', '📝 Préparation DELF'], ['dalf', '📝 Préparation DALF'],
-    ['tcf', '📝 Préparation TCF'], ['tcf_irn', '📝 Préparation TCF IRN']
+    ['beginner', '🌱 Débutant A1-A2', '🌱 初级 A1-A2', '🌱 Beginner A1-A2'], ['intermediate', '📈 Intermédiaire B1-B2', '📈 中级 B1-B2', '📈 Intermediate B1-B2'],
+    ['advanced', '🎯 Avancé C1-C2', '🎯 高级 C1-C2', '🎯 Advanced C1-C2'], ['business', '💼 Français des affaires', '💼 商务法语', '💼 Business French'],
+    ['delf', '📝 Préparation DELF', '📝 DELF 备考', '📝 DELF preparation'], ['dalf', '📝 Préparation DALF', '📝 DALF 备考', '📝 DALF preparation'],
+    ['tcf', '📝 Préparation TCF', '📝 TCF 备考', '📝 TCF preparation'], ['tcf_irn', '📝 Préparation TCF IRN', '📝 TCF IRN 备考', '📝 TCF IRN preparation']
 ];
 
 let cfMode = 'solo';
@@ -3276,14 +3360,14 @@ async function getTeacherMeetLink() {
 
 function fillTypeOptions(category, selected) {
     const sel = document.getElementById('cfType');
-    let html = '<option value="">— Choisir —</option>';
+    let html = '<option value="">' + t3('— Choisir —', '— 请选择 —', '— Choose —') + '</option>';
     if (category === 'civique') {
         CIVIQUE_TYPE_GROUPS.forEach(g => {
-            html += `<optgroup label="${escapeHtml(g.label)}">` +
-                g.items.map(i => `<option value="${i[0]}">${escapeHtml(i[1])}</option>`).join('') + '</optgroup>';
+            html += `<optgroup label="${escapeHtml(t3(g.fr, g.zh, g.en))}">` +
+                g.items.map(i => `<option value="${i[0]}">${escapeHtml(t3(i[1], i[2], i[3]))}</option>`).join('') + '</optgroup>';
         });
     } else {
-        html += FRENCH_TYPE_LIST.map(i => `<option value="${i[0]}">${escapeHtml(i[1])}</option>`).join('');
+        html += FRENCH_TYPE_LIST.map(i => `<option value="${i[0]}">${escapeHtml(t3(i[1], i[2], i[3]))}</option>`).join('');
     }
     sel.innerHTML = html;
     sel.value = selected && isValidTypeFor(category, selected) ? selected : '';
@@ -3297,7 +3381,7 @@ function refreshCfStudents() {
 
     const solo = document.getElementById('cfStudentSolo');
     const prevSolo = solo.value;
-    solo.innerHTML = '<option value="">— Choisir —</option>' + candidates.map(s =>
+    solo.innerHTML = '<option value="">' + t3('— Choisir —', '— 请选择 —', '— Choose —') + '</option>' + candidates.map(s =>
         `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${getCreditOf(s.info, category)}h)</option>`).join('');
     solo.value = validIds.includes(prevSolo) ? prevSolo : '';
 
@@ -3305,12 +3389,12 @@ function refreshCfStudents() {
         `<label class="stu-pick" data-name="${escapeHtml((s.name || '').toLowerCase())}">
             <input type="checkbox" value="${escapeHtml(s.id)}" ${cfSelected.includes(s.id) ? 'checked' : ''}>
             <span>${escapeHtml(s.name)}</span><span class="cr">${getCreditOf(s.info, category)}h</span>
-        </label>`).join('') : '<div class="empty-state" style="padding:12px;"><p>Aucun élève disponible</p></div>';
+        </label>`).join('') : '<div class="empty-state" style="padding:12px;"><p>' + t3('Aucun élève disponible', '暂无可选学生', 'No student available') + '</p></div>';
     updateCfSelCount();
 }
 
 function updateCfSelCount() {
-    document.getElementById('cfSelCount').textContent = '(' + cfSelected.length + ' sélectionné' + (cfSelected.length > 1 ? 's' : '') + ')';
+    document.getElementById('cfSelCount').textContent = t3('(' + cfSelected.length + ' sélectionné' + (cfSelected.length > 1 ? 's' : '') + ')', '（已选 ' + cfSelected.length + ' 名）', '(' + cfSelected.length + ' selected)');
 }
 
 function setCfMode(mode) {
@@ -3346,7 +3430,7 @@ async function openCourseForm(courseId, opts) {
     }
 
     const catSel = document.getElementById('cfCategory');
-    catSel.innerHTML = cats.map(c => `<option value="${c}">${c === 'francais' ? '🇫🇷 Français' : '📘 Civique'}</option>`).join('');
+    catSel.innerHTML = cats.map(c => `<option value="${c}">${c === 'francais' ? t3('🇫🇷 Français', '🇫🇷 法语', '🇫🇷 French') : t3('📘 Civique', '📘 公民', '📘 Civic')}</option>`).join('');
     let initialCat = course ? course.category : (opts.category && cats.includes(opts.category) ? opts.category : (cats.includes(currentCat) ? currentCat : cats[0]));
     catSel.value = initialCat;
     catSel.disabled = !!course || cats.length === 1;   // 编辑时不能换科目
@@ -3354,8 +3438,8 @@ async function openCourseForm(courseId, opts) {
     fillTypeOptions(initialCat, course ? course.course_type : '');
 
     document.getElementById('cfTitle').innerHTML = course
-        ? '<i class="fas fa-edit"></i> Modifier le cours'
-        : '<i class="fas fa-calendar-plus"></i> Planifier un cours';
+        ? '<i class="fas fa-edit"></i> ' + t3('Modifier le cours', '修改课程', 'Edit course')
+        : '<i class="fas fa-calendar-plus"></i> ' + t3('Planifier un cours', '安排课程', 'Schedule a course');
 
     if (course) {
         setCfMode(course.course_mode === 'group' ? 'group' : 'solo');
@@ -3498,7 +3582,7 @@ async function handleCourseFormSubmit(e) {
         return startTs < cs + (c.duration || 2) * 3600000 && endTs > cs;
     });
     if (conflict) {
-        warn.textContent = '⚠️ Vous avez déjà un cours sur ce créneau.';
+        warn.textContent = t3('⚠️ Vous avez déjà un cours sur ce créneau.', '⚠️ 该时段您已有课程。', '⚠️ You already have a class at this time.');
         warn.classList.remove('hidden');
         showToast(t3('Conflit d\'horaire', '时间冲突', 'Schedule conflict'), 'error');
         return;
