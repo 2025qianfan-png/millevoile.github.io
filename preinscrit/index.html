@@ -1302,7 +1302,7 @@ let nameCheckTimeout = null;
 // =====================================================================
 // CGU：用个性化弹框代替系统 alert，文案跟着语言切换走
 function showCGU() {
-    MV.alert({ fr: 'Conditions Générales d\'Utilisation', zh: '使用条款', en: 'Terms of Use' }, '', 'info');
+    window.open('../conditions-generales/', '_blank');
 }
 
 function setLang(lang) {
