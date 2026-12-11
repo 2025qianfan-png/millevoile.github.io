@@ -73,6 +73,15 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
     background: rgba(255,255,255,0.28);
     transform: translateY(-2px);
 }
+.switch-space {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 8px 16px; flex-shrink: 0;
+    background: rgba(255,255,255,0.2); color: white;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 30px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    white-space: nowrap; transition: var(--transition);
+}
+.switch-space:hover { background: rgba(255,255,255,0.32); }
 /* ============ TABS ============ */
 .admin-tabs {
     background: white; border-bottom: 1px solid #e0e0e0;
@@ -654,7 +663,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
     /* 页头：标题一行，下面「返回 / 用户名 / 退出」一行 */
     .main-header { padding: 12px 0; }
     .main-header .container { gap: 8px; }
-    .header-actions { width: 100%; flex-wrap: nowrap; gap: 8px; }
+    .header-actions { width: 100%; flex-wrap: wrap; gap: 8px; }
     .header-actions .user-info { flex: 1; min-width: 0; padding: 6px 12px; font-size: 0.82rem; }
     .header-actions .user-info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .back-btn, .logout-btn { padding: 8px 12px; flex-shrink: 0; }
@@ -716,8 +725,9 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <h1><i class="fas fa-chalkboard-user"></i> <span id="headerTitle" data-i18n="backend.teacherTitle">Espace Intervenant</span></h1>
 <div class="header-actions">
 <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i><span class="btn-label" data-i18n="backend.back"> Retour</span></button>
+<a href="french-teacher.html" class="switch-space"><i class="fas fa-language"></i> <span data-i18n="thSwitchFrancais">Français</span></a>
 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
-<div class="user-info"><i class="fas fa-user-circle"></i> <span id="teacherName" data-i18n="thLoading">Chargement...</span></div>
+<div class="user-info"><i class="fas fa-user-circle"></i> <span id="teacherName">Chargement...</span></div>
 </div>
 </div>
 </header>
@@ -1167,7 +1177,7 @@ function t3(fr, zh, en) {
 // 教师页静态文案字典：data-i18n / data-i18n-placeholder 跟着 siteLang 走
 var TH_DICT = {
     fr: {
-        thLoading: 'Chargement...', thAvailTitle: '📅 Mes disponibilités', thAddAvail: 'Ajouter un créneau',
+        thLoading: 'Chargement...', thSwitchFrancais: 'Français', thAvailTitle: '📅 Mes disponibilités', thAddAvail: 'Ajouter un créneau',
         thMyCourses: 'Mes cours', thPlanCourse: 'Planifier un cours', thUpcoming: '📅 À venir',
         thFinished: '📜 Terminés', thCalTitle: 'Calendrier hebdomadaire', thLegCivique: 'Civique',
         thLegFrancais: 'Français', thLegAvail: 'Disponibilité', thWeekPrev: 'Semaine préc.',
@@ -1192,7 +1202,7 @@ var TH_DICT = {
         thNotes: 'Notes'
     },
     zh: {
-        thLoading: '加载中...', thAvailTitle: '📅 我的空闲时间', thAddAvail: '添加空闲时段',
+        thLoading: '加载中...', thSwitchFrancais: '法语课程', thAvailTitle: '📅 我的空闲时间', thAddAvail: '添加空闲时段',
         thMyCourses: '我的课程', thPlanCourse: '安排课程', thUpcoming: '📅 即将开始',
         thFinished: '📜 已结束', thCalTitle: '周日历', thLegCivique: '公民',
         thLegFrancais: '法语', thLegAvail: '空闲', thWeekPrev: '上一周',
@@ -1217,7 +1227,7 @@ var TH_DICT = {
         thNotes: '备注'
     },
     en: {
-        thLoading: 'Loading...', thAvailTitle: '📅 My availability', thAddAvail: 'Add a time slot',
+        thLoading: 'Loading...', thSwitchFrancais: 'French', thAvailTitle: '📅 My availability', thAddAvail: 'Add a time slot',
         thMyCourses: 'My courses', thPlanCourse: 'Schedule a course', thUpcoming: '📅 Upcoming',
         thFinished: '📜 Finished', thCalTitle: 'Weekly calendar', thLegCivique: 'Civic',
         thLegFrancais: 'French', thLegAvail: 'Availability', thWeekPrev: 'Previous week',
