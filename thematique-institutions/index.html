@@ -859,7 +859,7 @@
             <div class="article-content">
                 <div class="article-header">
                     <h2 id="articleTitle">Révision pour l'examen civique : Institutions</h2>
-                    <p id="articleSubtitle">Survolez les termes en <span class="highlight-term">gras et soulignés<span class="tooltip">粗体下划线术语</span></span> pour voir leur traduction en chinois</p>
+                    <p id="articleSubtitle"><span id="articleSubtitlePre" data-i18n="articleSubtitlePre">Survolez les termes en </span><span class="highlight-term"><span id="articleSubtitleMid" data-i18n="articleSubtitleMid">gras et soulignés</span><span class="tooltip">粗体下划线术语</span></span><span id="articleSubtitlePost" data-i18n="articleSubtitlePost"> pour voir leur traduction en chinois</span></p>
                 </div>
 
                 <h3 id="section1Title">I. La démocratie et droit de vote</h3>
@@ -888,7 +888,7 @@
                 <p id="section1_3Text4">Enfin, les <span class="highlight-term">élections sénatoriales<span class="tooltip">参议院选举</span></span> sont <span class="highlight-term">indirectes<span class="tooltip">间接的</span></span>, car les sénateurs sont élus par un <span class="highlight-term">collège électoral<span class="tooltip">选举团</span></span>, avec un renouvellement de la moitié du Sénat tous les <span class="highlight-term">trois ans<span class="tooltip">三年</span></span>.</p>
 
                 <div class="important-note">
-                    <p id="importantNote1"><strong>À retenir :</strong> Le droit de vote est personnel, libre et secret. En France, il faut être majeur (18 ans) et inscrit sur les listes électorales pour voter.</p>
+                    <p id="importantNote1"><strong id="importantNote1Label" data-i18n="importantNote1Label">À retenir :</strong> <span id="importantNote1Text" data-i18n="importantNote1Text">Le droit de vote est personnel, libre et secret. En France, il faut être majeur (18 ans) et inscrit sur les listes électorales pour voter.</span></p>
                 </div>
 
                 <h3 id="section2Title">II. Organisation de la République française</h3>
@@ -934,7 +934,7 @@
                 <p id="section2_8Text1">Enfin, les <span class="highlight-term">régions<span class="tooltip">大区</span></span>, au nombre de <span class="highlight-term">18 dont 5 en Outre-Mer<span class="tooltip">18个，其中5个在海外</span></span>, sont responsables des <span class="highlight-term">lycées<span class="tooltip">高中</span></span> et ont pour mission de <span class="highlight-term">développer l'activité économique<span class="tooltip">发展经济活动</span></span>.</p>
 
                 <div class="important-note">
-                    <p id="importantNote2"><strong>Important :</strong> La France est un État unitaire décentralisé. Les collectivités territoriales (communes, départements, régions) gèrent les affaires locales dans le cadre de la décentralisation.</p>
+                    <p id="importantNote2"><strong id="importantNote2Label" data-i18n="importantNote2Label">Important :</strong> <span id="importantNote2Text" data-i18n="importantNote2Text">La France est un État unitaire décentralisé. Les collectivités territoriales (communes, départements, régions) gèrent les affaires locales dans le cadre de la décentralisation.</span></p>
                 </div>
 
                 <h3 id="section3Title">III. Institutions européennes</h3>
@@ -972,7 +972,7 @@
                 <p id="section3_4Text4">La <span class="highlight-term">France<span class="tooltip">法国</span></span> y compte <span class="highlight-term">81 eurodéputés<span class="tooltip">81名欧洲议会议员</span></span>, élus lors des <span class="highlight-term">élections européennes<span class="tooltip">欧洲议会选举</span></span> par un <span class="highlight-term">vote pour des partis politiques<span class="tooltip">按政党名单投票</span></span> (listes).</p>
 
                 <div class="important-note">
-                    <p id="importantNote3"><strong>À retenir :</strong> L'Union européenne compte aujourd'hui 27 États membres. Ses principales institutions siègent à Bruxelles et à Strasbourg.</p>
+                    <p id="importantNote3"><strong id="importantNote3Label" data-i18n="importantNote3Label">À retenir :</strong> <span id="importantNote3Text" data-i18n="importantNote3Text">L'Union européenne compte aujourd'hui 27 États membres. Ses principales institutions siègent à Bruxelles et à Strasbourg.</span></p>
                 </div>
             </div>
         </div>
@@ -1067,7 +1067,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p id="footerCopyright">&copy; 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | <a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
+                <p id="footerCopyright"><span id="footerCopyrightText" data-i18n="footerCopyrightText">© 2025 Association Mille Voiles - Tous droits réservés. | </span><a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
             </div>
         </div>
     </footer>
@@ -1104,7 +1104,9 @@
                 
                 // Article
                 articleTitle: "Révision pour l'examen civique : Institutions",
-                articleSubtitle: "Survolez les termes en gras et soulignés pour voir leur traduction en chinois",
+                articleSubtitlePre: "Survolez les termes en ",
+                articleSubtitleMid: "gras et soulignés",
+                articleSubtitlePost: " pour voir leur traduction en chinois",
                 
                 // Section Titles
                 section1Title: "I. La démocratie et droit de vote",
@@ -1127,9 +1129,12 @@
                 section3_4Title: "4. Institutions européennes",
                 
                 // Important Notes
-                importantNote1: "À retenir : Le droit de vote est personnel, libre et secret. En France, il faut être majeur (18 ans) et inscrit sur les listes électorales pour voter.",
-                importantNote2: "Important : La France est un État unitaire décentralisé. Les collectivités territoriales (communes, départements, régions) gèrent les affaires locales dans le cadre de la décentralisation.",
-                importantNote3: "À retenir : L'Union européenne compte aujourd'hui 27 États membres. Ses principales institutions siègent à Bruxelles et à Strasbourg.",
+                importantNote1Label: "À retenir :",
+                importantNote1Text: "Le droit de vote est personnel, libre et secret. En France, il faut être majeur (18 ans) et inscrit sur les listes électorales pour voter.",
+                importantNote2Label: "Important :",
+                importantNote2Text: "La France est un État unitaire décentralisé. Les collectivités territoriales (communes, départements, régions) gèrent les affaires locales dans le cadre de la décentralisation.",
+                importantNote3Label: "À retenir :",
+                importantNote3Text: "L'Union européenne compte aujourd'hui 27 États membres. Ses principales institutions siègent à Bruxelles et à Strasbourg.",
                 
                 // Action Cards
                 actionTitle: "Passez à l'action",
@@ -1155,7 +1160,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Association Mille Voiles",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | ",
+                footerCopyrightText: "© 2025 Association Mille Voiles - Tous droits réservés. | ",
                 footerPrivacy: "Mentions légales"
             },
             zh: {
@@ -1180,7 +1185,9 @@
                 
                 // Article
                 articleTitle: "公民考试复习：制度体系",
-                articleSubtitle: "将鼠标悬停在粗体下划线术语上查看中文翻译",
+                articleSubtitlePre: "将鼠标悬停在",
+                articleSubtitleMid: "粗体下划线术语",
+                articleSubtitlePost: "上查看中文翻译",
                 
                 // Section Titles
                 section1Title: "一、民主与投票权",
@@ -1203,9 +1210,12 @@
                 section3_4Title: "4. 欧盟机构",
                 
                 // Important Notes
-                importantNote1: "需要记住：投票权是亲自、自由和秘密的。在法国，必须年满18岁并登记在选民名单上才能投票。",
-                importantNote2: "重要提示：法国是一个权力下放的单一制国家。地方行政区划（市镇、省、大区）在权力下放的框架内管理地方事务。",
-                importantNote3: "需要记住：欧盟现有27个成员国。其主要机构设在布鲁塞尔和斯特拉斯堡。",
+                importantNote1Label: "需要记住：",
+                importantNote1Text: "投票权是亲自、自由和秘密的。在法国，必须年满18岁并登记在选民名单上才能投票。",
+                importantNote2Label: "重要提示：",
+                importantNote2Text: "法国是一个权力下放的单一制国家。地方行政区划（市镇、省、大区）在权力下放的框架内管理地方事务。",
+                importantNote3Label: "需要记住：",
+                importantNote3Text: "欧盟现有27个成员国。其主要机构设在布鲁塞尔和斯特拉斯堡。",
                 
                 // Action Cards
                 actionTitle: "采取行动",
@@ -1231,7 +1241,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "千帆协会",
                 footerAddress: "94800 维勒瑞夫",
-                footerCopyright: "© 2025 千帆协会 / Association Mille Voiles - 版权所有。 | ",
+                footerCopyrightText: "© 2025 千帆协会 - 版权所有。 | ",
                 footerPrivacy: "法律声明"
             },
             en: {
@@ -1247,7 +1257,9 @@
                 themeTitle: "French Institutional and Political System",
                 themeDescription: "Discover how democracy works, the institutions of the French Republic and the European institutions",
                 articleTitle: "Revision for the civic exam: Institutions",
-                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                articleSubtitlePre: "Hover over the ",
+                articleSubtitleMid: "bold, underlined terms",
+                articleSubtitlePost: " to see their translation in Chinese",
                 section1Title: "I. Democracy and the right to vote",
                 section1_1Title: "1. Democracy",
                 section1_2Title: "2. The right to vote",
@@ -1266,9 +1278,12 @@
                 section3_2Title: "2. Development of the European Union",
                 section3_3Title: "3. Symbols of the European Union",
                 section3_4Title: "4. European institutions",
-                importantNote1: "To remember: voting is personal, free and secret. In France, you must be an adult (18 years old) and registered on the electoral roll to vote.",
-                importantNote2: "Important: France is a decentralised unitary state. Local authorities (communes, departments, regions) manage local affairs within the framework of decentralisation.",
-                importantNote3: "To remember: the European Union now has 27 member states. Its main institutions are based in Brussels and Strasbourg.",
+                importantNote1Label: "To remember:",
+                importantNote1Text: "voting is personal, free and secret. In France, you must be an adult (18 years old) and registered on the electoral roll to vote.",
+                importantNote2Label: "Important:",
+                importantNote2Text: "France is a decentralised unitary state. Local authorities (communes, departments, regions) manage local affairs within the framework of decentralisation.",
+                importantNote3Label: "To remember:",
+                importantNote3Text: "the European Union now has 27 member states. Its main institutions are based in Brussels and Strasbourg.",
                 actionTitle: "Take action",
                 astuceTitle: "Tips for the exam",
                 astuceDescription: "Discover advice and techniques to pass your civic exam. Learn how to approach the questions, manage your time and maximise your chances of success.",
@@ -1287,7 +1302,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Mille Voiles Association",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerCopyrightText: "© 2025 Mille Voiles Association - All rights reserved. | ",
                 footerPrivacy: "Legal notice",
                 astuceBtn: '<i class=\"fas fa-graduation-cap\"></i> See the tips',
                 testBtn: '<i class=\"fas fa-play-circle\"></i> Start the test',

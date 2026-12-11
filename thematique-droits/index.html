@@ -859,7 +859,7 @@
             <div class="article-content">
                 <div class="article-header">
                     <h2 id="articleTitle">Révision pour l'examen civique : Droits et Devoirs</h2>
-                    <p id="articleSubtitle">Survolez les termes en <span class="highlight-term">gras et soulignés<span class="tooltip">粗体下划线术语</span></span> pour voir leur traduction en chinois</p>
+                    <p id="articleSubtitle"><span id="articleSubtitlePre" data-i18n="articleSubtitlePre">Survolez les termes en </span><span class="highlight-term"><span id="articleSubtitleMid" data-i18n="articleSubtitleMid">gras et soulignés</span><span class="tooltip">粗体下划线术语</span></span><span id="articleSubtitlePost" data-i18n="articleSubtitlePost"> pour voir leur traduction en chinois</span></p>
                 </div>
 
                 <h3 id="section1Title">I. Droits fondamentaux</h3>
@@ -903,7 +903,7 @@
                 <p id="section1_6Text1">Enfin, les citoyens français disposent également du <span class="highlight-term">droit de vote<span class="tooltip">投票权</span></span>, qui leur permet de participer à la vie démocratique du pays.</p>
 
                 <div class="important-note">
-                    <p id="importantNote1"><strong>À retenir :</strong> Les droits fondamentaux sont protégés par la Constitution française. Ils comprennent les droits liés à la personne humaine, les droits sociaux et économiques, et les droits de solidarité collective.</p>
+                    <p id="importantNote1"><strong id="importantNote1Label" data-i18n="importantNote1Label">À retenir :</strong> <span id="importantNote1Text" data-i18n="importantNote1Text">Les droits fondamentaux sont protégés par la Constitution française. Ils comprennent les droits liés à la personne humaine, les droits sociaux et économiques, et les droits de solidarité collective.</span></p>
                 </div>
 
                 <h3 id="section2Title">II. Obligations et devoirs des personnes résidant en France</h3>
@@ -952,7 +952,7 @@
                 <p id="section2_7Text2">Un <span class="highlight-term">témoin<span class="tooltip">证人</span></span> a le devoir de <span class="highlight-term">porter secours si cela ne présente pas de danger<span class="tooltip">在没有危险的情况下提供救助</span></span>, de <span class="highlight-term">témoigner<span class="tooltip">作证</span></span> et d'<span class="highlight-term">aider à signaler les faits aux autorités<span class="tooltip">协助向当局报告事实</span></span>.</p>
 
                 <div class="important-note">
-                    <p id="importantNote2"><strong>Important :</strong> Les personnes résidant en France ont des obligations essentielles : respecter la loi, payer les impôts, porter assistance aux personnes en danger et protéger l'environnement.</p>
+                    <p id="importantNote2"><strong id="importantNote2Label" data-i18n="importantNote2Label">Important :</strong> <span id="importantNote2Text" data-i18n="importantNote2Text">Les personnes résidant en France ont des obligations essentielles : respecter la loi, payer les impôts, porter assistance aux personnes en danger et protéger l'environnement.</span></p>
                 </div>
             </div>
         </div>
@@ -1047,7 +1047,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p id="footerCopyright">&copy; 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | <a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
+                <p id="footerCopyright"><span id="footerCopyrightText" data-i18n="footerCopyrightText">© 2025 Association Mille Voiles - Tous droits réservés. | </span><a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
             </div>
         </div>
     </footer>
@@ -1097,7 +1097,9 @@
                 
                 // Article
                 articleTitle: "Révision pour l'examen civique : Droits et Devoirs",
-                articleSubtitle: "Survolez les termes en gras et soulignés pour voir leur traduction en chinois",
+                articleSubtitlePre: "Survolez les termes en ",
+                articleSubtitleMid: "gras et soulignés",
+                articleSubtitlePost: " pour voir leur traduction en chinois",
                 
                 // Section Titles
                 section1Title: "I. Droits fondamentaux",
@@ -1117,8 +1119,10 @@
                 section2_7Title: "7. Droits et devoirs en tant que victime ou témoin",
                 
                 // Important Notes
-                importantNote1: "À retenir : Les droits fondamentaux sont protégés par la Constitution française. Ils comprennent les droits liés à la personne humaine, les droits sociaux et économiques, et les droits de solidarité collective.",
-                importantNote2: "Important : Les personnes résidant en France ont des obligations essentielles : respecter la loi, payer les impôts, porter assistance aux personnes en danger et protéger l'environnement.",
+                importantNote1Label: "À retenir :",
+                importantNote1Text: "Les droits fondamentaux sont protégés par la Constitution française. Ils comprennent les droits liés à la personne humaine, les droits sociaux et économiques, et les droits de solidarité collective.",
+                importantNote2Label: "Important :",
+                importantNote2Text: "Les personnes résidant en France ont des obligations essentielles : respecter la loi, payer les impôts, porter assistance aux personnes en danger et protéger l'environnement.",
                 
                 // Action Cards
                 actionTitle: "Passez à l'action",
@@ -1144,7 +1148,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Association Mille Voiles",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | ",
+                footerCopyrightText: "© 2025 Association Mille Voiles - Tous droits réservés. | ",
                 footerPrivacy: "Mentions légales"
             },
             zh: {
@@ -1169,7 +1173,9 @@
                 
                 // Article
                 articleTitle: "公民考试复习：权利与义务",
-                articleSubtitle: "将鼠标悬停在粗体下划线术语上查看中文翻译",
+                articleSubtitlePre: "将鼠标悬停在",
+                articleSubtitleMid: "粗体下划线术语",
+                articleSubtitlePost: "上查看中文翻译",
                 
                 // Section Titles
                 section1Title: "一、基本权利",
@@ -1189,8 +1195,10 @@
                 section2_7Title: "7. 作为受害者或证人的权利与义务",
                 
                 // Important Notes
-                importantNote1: "需要记住：基本权利受法国宪法保护。这些权利包括与人类相关的权利、社会和经济权利，以及集体团结权利。",
-                importantNote2: "重要提示：在法居民有基本义务：尊重法律、缴纳税款、救助处于危险中的人以及保护环境。",
+                importantNote1Label: "需要记住：",
+                importantNote1Text: "基本权利受法国宪法保护。这些权利包括与人类相关的权利、社会和经济权利，以及集体团结权利。",
+                importantNote2Label: "重要提示：",
+                importantNote2Text: "在法居民有基本义务：尊重法律、缴纳税款、救助处于危险中的人以及保护环境。",
                 
                 // Action Cards
                 actionTitle: "采取行动",
@@ -1216,7 +1224,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "千帆协会",
                 footerAddress: "94800 维勒瑞夫",
-                footerCopyright: "© 2025 千帆协会 / Association Mille Voiles - 版权所有。 | ",
+                footerCopyrightText: "© 2025 千帆协会 - 版权所有。 | ",
                 footerPrivacy: "法律声明"
             },
             en: {
@@ -1232,7 +1240,9 @@
                 themeTitle: "Fundamental Rights and Obligations",
                 themeDescription: "Discover the fundamental rights guaranteed by the French Constitution and the obligations of people living in France",
                 articleTitle: "Revision for the civic exam: Rights and Duties",
-                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                articleSubtitlePre: "Hover over the ",
+                articleSubtitleMid: "bold, underlined terms",
+                articleSubtitlePost: " to see their translation in Chinese",
                 section1Title: "I. Fundamental rights",
                 section1_1Title: "1. What fundamental rights are",
                 section1_2Title: "2. Fundamental rights linked to the human person",
@@ -1248,8 +1258,10 @@
                 section2_5Title: "5. Specific duties of French citizens",
                 section2_6Title: "6. No form of violence is allowed",
                 section2_7Title: "7. Rights and duties as a victim or witness",
-                importantNote1: "To remember: fundamental rights are protected by the French Constitution. They include rights linked to the human person, social and economic rights, and collective solidarity rights.",
-                importantNote2: "Important: people living in France have essential obligations: respect the law, pay taxes, help people in danger and protect the environment.",
+                importantNote1Label: "To remember:",
+                importantNote1Text: "fundamental rights are protected by the French Constitution. They include rights linked to the human person, social and economic rights, and collective solidarity rights.",
+                importantNote2Label: "Important:",
+                importantNote2Text: "people living in France have essential obligations: respect the law, pay taxes, help people in danger and protect the environment.",
                 actionTitle: "Take action",
                 astuceTitle: "Tips for the exam",
                 astuceDescription: "Discover advice and techniques to pass your civic exam. Learn how to approach the questions, manage your time and maximise your chances of success.",
@@ -1268,7 +1280,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Mille Voiles Association",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerCopyrightText: "© 2025 Mille Voiles Association - All rights reserved. | ",
                 footerPrivacy: "Legal notice",
                 astuceBtn: '<i class=\"fas fa-graduation-cap\"></i> See the tips',
                 testBtn: '<i class=\"fas fa-play-circle\"></i> Start the test',

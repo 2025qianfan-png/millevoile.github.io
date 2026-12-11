@@ -870,7 +870,7 @@
             <div class="article-content">
                 <div class="article-header">
                     <h2 id="articleTitle">Révision pour l'examen civique : Histoire, Géographie et Culture</h2>
-                    <p id="articleSubtitle">Survolez les termes en <span class="highlight-term">gras et soulignés<span class="tooltip">粗体下划线术语</span></span> pour voir leur traduction en chinois</p>
+                    <p id="articleSubtitle"><span id="articleSubtitlePre" data-i18n="articleSubtitlePre">Survolez les termes en </span><span class="highlight-term"><span id="articleSubtitleMid" data-i18n="articleSubtitleMid">gras et soulignés</span><span class="tooltip">粗体下划线术语</span></span><span id="articleSubtitlePost" data-i18n="articleSubtitlePost"> pour voir leur traduction en chinois</span></p>
                 </div>
 
                 <h3 id="section1Title">I. Histoire</h3>
@@ -936,7 +936,7 @@
                 <p id="section1_3_2Text7">Personnages clés : <span class="highlight-term">Adolf Hitler<span class="tooltip">阿道夫·希特勒</span></span> (dictateur nazi), <span class="highlight-term">Charles de Gaulle<span class="tooltip">夏尔·戴高乐</span></span> (chef de la France libre), <span class="highlight-term">Jean Moulin<span class="tooltip">让·穆兰</span></span> (résistant).</p>
 
                 <div class="important-note">
-                    <p id="importantNote1"><strong>À retenir :</strong> La France a connu plusieurs régimes politiques depuis 1789. La Cinquième République, instaurée en 1958, est le régime actuel et a apporté d'importantes réformes sociales.</p>
+                    <p id="importantNote1"><strong id="importantNote1Label" data-i18n="importantNote1Label">À retenir :</strong> <span id="importantNote1Text" data-i18n="importantNote1Text">La France a connu plusieurs régimes politiques depuis 1789. La Cinquième République, instaurée en 1958, est le régime actuel et a apporté d'importantes réformes sociales.</span></p>
                 </div>
 
                 <h3 id="section2Title">II. Territoires et géographie</h3>
@@ -1006,7 +1006,7 @@
                 <p id="section2_12Text3">Les défis sont la <span class="highlight-term">pollution<span class="tooltip">污染</span></span>, le <span class="highlight-term">changement climatique<span class="tooltip">气候变化</span></span> et la préservation des espaces naturels.</p>
 
                 <div class="important-note">
-                    <p id="importantNote2"><strong>Important :</strong> La France possède un territoire diversifié avec la métropole et les territoires d'outre-mer. C'est la première puissance agricole de l'UE et la première destination touristique mondiale.</p>
+                    <p id="importantNote2"><strong id="importantNote2Label" data-i18n="importantNote2Label">Important :</strong> <span id="importantNote2Text" data-i18n="importantNote2Text">La France possède un territoire diversifié avec la métropole et les territoires d'outre-mer. C'est la première puissance agricole de l'UE et la première destination touristique mondiale.</span></p>
                 </div>
 
                 <h3 id="section3Title">III. Patrimoine français</h3>
@@ -1069,7 +1069,7 @@
                 <p id="section3_7Text2">Les <span class="highlight-term">Journées européennes du patrimoine<span class="tooltip">欧洲文化遗产日</span></span>, organisées chaque année en septembre, offrent un <span class="highlight-term">accès gratuit<span class="tooltip">免费开放</span></span> à de nombreux <span class="highlight-term">monuments<span class="tooltip">古迹</span></span>, <span class="highlight-term">musées<span class="tooltip">博物馆</span></span> et <span class="highlight-term">expositions<span class="tooltip">展览</span></span>, parfois habituellement fermés au public.</p>
 
                 <div class="important-note">
-                    <p id="importantNote3"><strong>À retenir :</strong> La France possède un riche patrimoine culturel avec de grands écrivains, peintres, musiciens et des monuments emblématiques. L'accès à la culture est une priorité, notamment grâce aux Journées européennes du patrimoine.</p>
+                    <p id="importantNote3"><strong id="importantNote3Label" data-i18n="importantNote3Label">À retenir :</strong> <span id="importantNote3Text" data-i18n="importantNote3Text">La France possède un riche patrimoine culturel avec de grands écrivains, peintres, musiciens et des monuments emblématiques. L'accès à la culture est une priorité, notamment grâce aux Journées européennes du patrimoine.</span></p>
                 </div>
             </div>
         </div>
@@ -1176,7 +1176,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p id="footerCopyright">&copy; 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | <a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
+                <p id="footerCopyright"><span id="footerCopyrightText" data-i18n="footerCopyrightText">© 2025 Association Mille Voiles - Tous droits réservés. | </span><a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
             </div>
         </div>
     </footer>
@@ -1213,7 +1213,9 @@
                 
                 // Article
                 articleTitle: "Révision pour l'examen civique : Histoire, Géographie et Culture",
-                articleSubtitle: "Survolez les termes en gras et soulignés pour voir leur traduction en chinois",
+                articleSubtitlePre: "Survolez les termes en ",
+                articleSubtitleMid: "gras et soulignés",
+                articleSubtitlePost: " pour voir leur traduction en chinois",
                 
                 // Section Titles
                 section1Title: "I. Histoire",
@@ -1245,9 +1247,12 @@
                 section3_7Title: "7. Accès à la culture",
                 
                 // Important Notes
-                importantNote1: "À retenir : La France a connu plusieurs régimes politiques depuis 1789. La Cinquième République, instaurée en 1958, est le régime actuel et a apporté d'importantes réformes sociales.",
-                importantNote2: "Important : La France possède un territoire diversifié avec la métropole et les territoires d'outre-mer. C'est la première puissance agricole de l'UE et la première destination touristique mondiale.",
-                importantNote3: "À retenir : La France possède un riche patrimoine culturel avec de grands écrivains, peintres, musiciens et des monuments emblématiques. L'accès à la culture est une priorité, notamment grâce aux Journées européennes du patrimoine.",
+                importantNote1Label: "À retenir :",
+                importantNote1Text: "La France a connu plusieurs régimes politiques depuis 1789. La Cinquième République, instaurée en 1958, est le régime actuel et a apporté d'importantes réformes sociales.",
+                importantNote2Label: "Important :",
+                importantNote2Text: "La France possède un territoire diversifié avec la métropole et les territoires d'outre-mer. C'est la première puissance agricole de l'UE et la première destination touristique mondiale.",
+                importantNote3Label: "À retenir :",
+                importantNote3Text: "La France possède un riche patrimoine culturel avec de grands écrivains, peintres, musiciens et des monuments emblématiques. L'accès à la culture est une priorité, notamment grâce aux Journées européennes du patrimoine.",
                 
                 // Action Cards
                 actionTitle: "Passez à l'action",
@@ -1276,7 +1281,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Association Mille Voiles",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | ",
+                footerCopyrightText: "© 2025 Association Mille Voiles - Tous droits réservés. | ",
                 footerPrivacy: "Mentions légales"
             },
             zh: {
@@ -1301,7 +1306,9 @@
                 
                 // Article
                 articleTitle: "公民考试复习：历史、地理与文化",
-                articleSubtitle: "将鼠标悬停在粗体下划线术语上查看中文翻译",
+                articleSubtitlePre: "将鼠标悬停在",
+                articleSubtitleMid: "粗体下划线术语",
+                articleSubtitlePost: "上查看中文翻译",
                 
                 // Section Titles
                 section1Title: "一、历史",
@@ -1333,9 +1340,12 @@
                 section3_7Title: "7. 文化开放",
                 
                 // Important Notes
-                importantNote1: "需要记住：自1789年以来，法国经历了多种政治体制。1958年建立的第五共和国是现行体制，并带来了重要的社会改革。",
-                importantNote2: "重要提示：法国拥有多样化的领土，包括本土和海外领土。它是欧盟第一大农业强国和世界第一大旅游目的地。",
-                importantNote3: "需要记住：法国拥有丰富的文化遗产，包括伟大的作家、画家、音乐家和标志性建筑。文化开放是一项优先事项，尤其是通过欧洲文化遗产日活动。",
+                importantNote1Label: "需要记住：",
+                importantNote1Text: "自1789年以来，法国经历了多种政治体制。1958年建立的第五共和国是现行体制，并带来了重要的社会改革。",
+                importantNote2Label: "重要提示：",
+                importantNote2Text: "法国拥有多样化的领土，包括本土和海外领土。它是欧盟第一大农业强国和世界第一大旅游目的地。",
+                importantNote3Label: "需要记住：",
+                importantNote3Text: "法国拥有丰富的文化遗产，包括伟大的作家、画家、音乐家和标志性建筑。文化开放是一项优先事项，尤其是通过欧洲文化遗产日活动。",
                 
                 // Action Cards
                 actionTitle: "采取行动",
@@ -1364,7 +1374,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "千帆协会",
                 footerAddress: "94800 维勒瑞夫",
-                footerCopyright: "© 2025 千帆协会 / Association Mille Voiles - 版权所有。 | ",
+                footerCopyrightText: "© 2025 千帆协会 - 版权所有。 | ",
                 footerPrivacy: "法律声明"
             },
             en: {
@@ -1380,7 +1390,9 @@
                 themeTitle: "French History, Geography and Culture",
                 themeDescription: "Discover how France has developed through history, its territories, its geography and its rich cultural heritage",
                 articleTitle: "Revision for the civic exam: History, Geography and Culture",
-                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                articleSubtitlePre: "Hover over the ",
+                articleSubtitleMid: "bold, underlined terms",
+                articleSubtitlePost: " to see their translation in Chinese",
                 section1Title: "I. History",
                 section1_1Title: "1. How political regimes in France have changed (1789 - today)",
                 section1_2Title: "2. Major reforms (Fifth Republic)",
@@ -1408,9 +1420,12 @@
                 section3_5Title: "5. French music",
                 section3_6Title: "6. Parisian architectural heritage",
                 section3_7Title: "7. Access to culture",
-                importantNote1: "To remember: France has had several political regimes since 1789. The Fifth Republic, established in 1958, is the current regime and brought major social reforms.",
-                importantNote2: "Important: France has a diverse territory, with mainland France and the overseas territories. It is the leading agricultural power in the EU and the world's top tourist destination.",
-                importantNote3: "To remember: France has a rich cultural heritage, with great writers, painters, musicians and iconic monuments. Access to culture is a priority, notably thanks to the European Heritage Days.",
+                importantNote1Label: "To remember:",
+                importantNote1Text: "France has had several political regimes since 1789. The Fifth Republic, established in 1958, is the current regime and brought major social reforms.",
+                importantNote2Label: "Important:",
+                importantNote2Text: "France has a diverse territory, with mainland France and the overseas territories. It is the leading agricultural power in the EU and the world's top tourist destination.",
+                importantNote3Label: "To remember:",
+                importantNote3Text: "France has a rich cultural heritage, with great writers, painters, musicians and iconic monuments. Access to culture is a priority, notably thanks to the European Heritage Days.",
                 actionTitle: "Take action",
                 astuceTitle: "Tips for the exam",
                 astuceDescription: "Discover advice and techniques to pass your civic exam. Learn how to approach the questions, manage your time and maximise your chances of success.",
@@ -1431,7 +1446,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Mille Voiles Association",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerCopyrightText: "© 2025 Mille Voiles Association - All rights reserved. | ",
                 footerPrivacy: "Legal notice",
                 astuceBtn: '<i class=\"fas fa-graduation-cap\"></i> See the tips',
                 testBtn: '<i class=\"fas fa-play-circle\"></i> Start the test',

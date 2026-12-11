@@ -859,7 +859,7 @@
             <div class="article-content">
                 <div class="article-header">
                     <h2 id="articleTitle">Guide pratique pour l'installation en France</h2>
-                    <p id="articleSubtitle">Survolez les termes en <span class="highlight-term">gras et soulignés<span class="tooltip">粗体下划线术语</span></span> pour voir leur traduction en chinois</p>
+                    <p id="articleSubtitle"><span id="articleSubtitlePre" data-i18n="articleSubtitlePre">Survolez les termes en </span><span class="highlight-term"><span id="articleSubtitleMid" data-i18n="articleSubtitleMid">gras et soulignés</span><span class="tooltip">粗体下划线术语</span></span><span id="articleSubtitlePost" data-i18n="articleSubtitlePost"> pour voir leur traduction en chinois</span></p>
                 </div>
 
                 <h3 id="section1Title">I. Domiciliation et vie quotidienne</h3>
@@ -870,7 +870,7 @@
                 <p id="section1_1Text2">En cas de <span class="highlight-term">changement d'adresse<span class="tooltip">地址变更</span></span>, il faut informer rapidement <span class="highlight-term">service public<span class="tooltip">公共服务部门</span></span>, la <span class="highlight-term">banque<span class="tooltip">银行</span></span>, l'<span class="highlight-term">assurance<span class="tooltip">保险公司</span></span>, l'<span class="highlight-term">employeur<span class="tooltip">雇主</span></span> et mettre à jour ses <span class="highlight-term">papiers officiels<span class="tooltip">官方文件</span></span>.</p>
 
                 <div class="important-note">
-                    <p id="importantNote1"><strong>À retenir :</strong> La domiciliation est essentielle pour accéder à de nombreux droits et services en France, même sans logement stable.</p>
+                    <p id="importantNote1"><strong id="importantNote1Label" data-i18n="importantNote1Label">À retenir :</strong> <span id="importantNote1Text" data-i18n="importantNote1Text">La domiciliation est essentielle pour accéder à de nombreux droits et services en France, même sans logement stable.</span></p>
                 </div>
 
                 <h4 id="section1_2Title">2. Compte bancaire</h4>
@@ -895,7 +895,7 @@
                 <p id="section1_8Text1">En urgence, contacter : <span class="highlight-term">15 (SAMU)<span class="tooltip">医疗急救</span></span>, <span class="highlight-term">17 (police)<span class="tooltip">警察</span></span>, <span class="highlight-term">18 (pompiers)<span class="tooltip">消防队</span></span>, <span class="highlight-term">112 (Europe)<span class="tooltip">欧洲通用急救</span></span>, <span class="highlight-term">114 (sourds/malentendants)<span class="tooltip">聋哑人急救</span></span>, <span class="highlight-term">115 (SDF)<span class="tooltip">无家可归者</span></span>, <span class="highlight-term">116 000 (enfants disparus)<span class="tooltip">失踪儿童</span></span>. Chaque numéro correspond à une <span class="highlight-term">situation spécifique<span class="tooltip">特定情况</span></span>.</p>
 
                 <div class="important-note">
-                    <p id="importantNote2"><strong>Important :</strong> Connaître ces numéros d'urgence est essentiel pour réagir rapidement en cas de situation critique.</p>
+                    <p id="importantNote2"><strong id="importantNote2Label" data-i18n="importantNote2Label">Important :</strong> <span id="importantNote2Text" data-i18n="importantNote2Text">Connaître ces numéros d'urgence est essentiel pour réagir rapidement en cas de situation critique.</span></p>
                 </div>
 
                 <h3 id="section2Title">II. Accès aux soins de santé</h3>
@@ -984,7 +984,7 @@
                 <p id="section4_9Text1">Le dispositif <span class="highlight-term">OEPRE<span class="tooltip">外来家长学校开放与融入计划</span></span> aide les <span class="highlight-term">parents étrangers<span class="tooltip">外国父母</span></span> à comprendre l'école, apprendre le <span class="highlight-term">français<span class="tooltip">法语</span></span> et connaître les <span class="highlight-term">valeurs de la République<span class="tooltip">共和国价值观</span></span>. L'État propose aussi des actions de <span class="highlight-term">soutien à la parentalité<span class="tooltip">育儿支持</span></span> pour aider les familles, prévenir les difficultés et <span class="highlight-term">protéger l'enfant<span class="tooltip">保护儿童</span></span>.</p>
 
                 <div class="important-note">
-                    <p id="importantNote3"><strong>Conseil :</strong> L'éducation est un droit fondamental en France. Les parents étrangers peuvent bénéficier de dispositifs spécifiques pour accompagner la scolarité de leurs enfants.</p>
+                    <p id="importantNote3"><strong id="importantNote3Label" data-i18n="importantNote3Label">Conseil :</strong> <span id="importantNote3Text" data-i18n="importantNote3Text">L'éducation est un droit fondamental en France. Les parents étrangers peuvent bénéficier de dispositifs spécifiques pour accompagner la scolarité de leurs enfants.</span></p>
                 </div>
             </div>
         </div>
@@ -1079,7 +1079,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p id="footerCopyright">&copy; 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | <a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
+                <p id="footerCopyright"><span id="footerCopyrightText" data-i18n="footerCopyrightText">© 2025 Association Mille Voiles - Tous droits réservés. | </span><a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
             </div>
         </div>
     </footer>
@@ -1129,7 +1129,9 @@
                 
                 // Article
                 articleTitle: "Guide pratique pour l'installation en France",
-                articleSubtitle: "Survolez les termes en gras et soulignés pour voir leur traduction en chinois",
+                articleSubtitlePre: "Survolez les termes en ",
+                articleSubtitleMid: "gras et soulignés",
+                articleSubtitlePost: " pour voir leur traduction en chinois",
                 
                 // Section Titles
                 section1Title: "I. Domiciliation et vie quotidienne",
@@ -1155,9 +1157,12 @@
                 section4_9Title: "9. Le dispositif OEPRE et le soutien à la parentalité",
                 
                 // Important Notes
-                importantNote1: "À retenir : La domiciliation est essentielle pour accéder à de nombreux droits et services en France, même sans logement stable.",
-                importantNote2: "Important : Connaître ces numéros d'urgence est essentiel pour réagir rapidement en cas de situation critique.",
-                importantNote3: "Conseil : L'éducation est un droit fondamental en France. Les parents étrangers peuvent bénéficier de dispositifs spécifiques pour accompagner la scolarité de leurs enfants.",
+                importantNote1Label: "À retenir :",
+                importantNote1Text: "La domiciliation est essentielle pour accéder à de nombreux droits et services en France, même sans logement stable.",
+                importantNote2Label: "Important :",
+                importantNote2Text: "Connaître ces numéros d'urgence est essentiel pour réagir rapidement en cas de situation critique.",
+                importantNote3Label: "Conseil :",
+                importantNote3Text: "L'éducation est un droit fondamental en France. Les parents étrangers peuvent bénéficier de dispositifs spécifiques pour accompagner la scolarité de leurs enfants.",
                 
                 // Action Cards
                 actionTitle: "Passez à l'action",
@@ -1183,7 +1188,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Association Mille Voiles",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | ",
+                footerCopyrightText: "© 2025 Association Mille Voiles - Tous droits réservés. | ",
                 footerPrivacy: "Mentions légales"
             },
             zh: {
@@ -1208,7 +1213,9 @@
                 
                 // Article
                 articleTitle: "法国安装实用指南",
-                articleSubtitle: "将鼠标悬停在粗体下划线术语上查看中文翻译",
+                articleSubtitlePre: "将鼠标悬停在",
+                articleSubtitleMid: "粗体下划线术语",
+                articleSubtitlePost: "上查看中文翻译",
                 
                 // Section Titles
                 section1Title: "一、落户登记与日常生活",
@@ -1234,9 +1241,12 @@
                 section4_9Title: "9. OEPRE计划与育儿支持",
                 
                 // Important Notes
-                importantNote1: "需要记住：落户登记对于在法国获取许多权利和服务至关重要，即使没有稳定的住房。",
-                importantNote2: "重要提示：了解这些紧急电话号码对于在危急情况下快速反应至关重要。",
-                importantNote3: "建议：教育是法国的一项基本权利。外国父母可以利用特定计划来支持子女的学业。",
+                importantNote1Label: "需要记住：",
+                importantNote1Text: "落户登记对于在法国获取许多权利和服务至关重要，即使没有稳定的住房。",
+                importantNote2Label: "重要提示：",
+                importantNote2Text: "了解这些紧急电话号码对于在危急情况下快速反应至关重要。",
+                importantNote3Label: "建议：",
+                importantNote3Text: "教育是法国的一项基本权利。外国父母可以利用特定计划来支持子女的学业。",
                 
                 // Action Cards
                 actionTitle: "采取行动",
@@ -1262,7 +1272,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "千帆协会",
                 footerAddress: "94800 维勒瑞夫",
-                footerCopyright: "© 2025 千帆协会 / Association Mille Voiles - 版权所有。 | ",
+                footerCopyrightText: "© 2025 千帆协会 - 版权所有。 | ",
                 footerPrivacy: "法律声明"
             },
             en: {
@@ -1278,7 +1288,9 @@
                 themeTitle: "Settling and Living in France",
                 themeDescription: "Discover the essential steps for settling in, working and living in France",
                 articleTitle: "Practical guide to settling in France",
-                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                articleSubtitlePre: "Hover over the ",
+                articleSubtitleMid: "bold, underlined terms",
+                articleSubtitlePost: " to see their translation in Chinese",
                 section1Title: "I. Address registration and daily life",
                 section1_1Title: "1. Address registration",
                 section1_2Title: "2. Bank account",
@@ -1300,9 +1312,12 @@
                 section4_7Title: "7. Non-French-speaking children",
                 section4_8Title: "8. The role of parents at school",
                 section4_9Title: "9. The OEPRE scheme and parenting support",
-                importantNote1: "To remember: having a registered address is essential to access many rights and services in France, even without stable housing.",
-                importantNote2: "Important: knowing these emergency numbers is essential to react quickly in a critical situation.",
-                importantNote3: "Tip: education is a fundamental right in France. Foreign parents can benefit from specific schemes to support their children's schooling.",
+                importantNote1Label: "To remember:",
+                importantNote1Text: "having a registered address is essential to access many rights and services in France, even without stable housing.",
+                importantNote2Label: "Important:",
+                importantNote2Text: "knowing these emergency numbers is essential to react quickly in a critical situation.",
+                importantNote3Label: "Tip:",
+                importantNote3Text: "education is a fundamental right in France. Foreign parents can benefit from specific schemes to support their children's schooling.",
                 actionTitle: "Take action",
                 astuceTitle: "Tips for the exam",
                 astuceDescription: "Discover advice and techniques to pass your integration exam. Learn how to approach practical questions about life in France.",
@@ -1321,7 +1336,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Mille Voiles Association",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerCopyrightText: "© 2025 Mille Voiles Association - All rights reserved. | ",
                 footerPrivacy: "Legal notice",
                 astuceBtn: '<i class=\"fas fa-graduation-cap\"></i> See the tips',
                 testBtn: '<i class=\"fas fa-play-circle\"></i> Start the test',

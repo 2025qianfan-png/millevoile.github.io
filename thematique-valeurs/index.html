@@ -859,7 +859,7 @@
             <div class="article-content">
                 <div class="article-header">
                     <h2 id="articleTitle">Révision pour l'examen civique</h2>
-                    <p id="articleSubtitle">Survolez les termes en <span class="highlight-term">gras et soulignés<span class="tooltip">粗体下划线术语</span></span> pour voir leur traduction en chinois</p>
+                    <p id="articleSubtitle"><span id="articleSubtitlePre" data-i18n="articleSubtitlePre">Survolez les termes en </span><span class="highlight-term"><span id="articleSubtitleMid" data-i18n="articleSubtitleMid">gras et soulignés</span><span class="tooltip">粗体下划线术语</span></span><span id="articleSubtitlePost" data-i18n="articleSubtitlePost"> pour voir leur traduction en chinois</span></p>
                 </div>
 
                 <h3 id="section1Title">I. Les symboles de la République</h3>
@@ -876,7 +876,7 @@
                 <p id="section1_1Text5">La devise est visible dans de nombreux lieux et supports : les <span class="highlight-term">bâtiments publics<span class="tooltip">公共建筑</span></span> (comme la <span class="highlight-term">mairie<span class="tooltip">市政府</span></span>), la <span class="highlight-term">monnaie<span class="tooltip">货币</span></span>, les <span class="highlight-term">timbres<span class="tooltip">邮票</span></span> et les <span class="highlight-term">documents officiels<span class="tooltip">官方文件</span></span> (par exemple l'<span class="highlight-term">acte de naissance<span class="tooltip">出生证明</span></span>). Elle trouve son origine dans la <span class="highlight-term">Révolution française de 1789<span class="tooltip">1789年法国大革命</span></span> et est inscrite dans la <span class="highlight-term">Constitution de 1958<span class="tooltip">1958年宪法</span></span>.</p>
 
                 <div class="important-note">
-                    <p id="importantNote1"><strong>À retenir :</strong> La devise "Liberté, Égalité, Fraternité" est présente partout dans la vie quotidienne française et est protégée par la Constitution.</p>
+                    <p id="importantNote1"><strong id="importantNote1Label" data-i18n="importantNote1Label">À retenir :</strong> <span id="importantNote1Text" data-i18n="importantNote1Text">La devise "Liberté, Égalité, Fraternité" est présente partout dans la vie quotidienne française et est protégée par la Constitution.</span></p>
                 </div>
 
                 <h4 id="section1_2Title">2. Les symboles officiels</h4>
@@ -914,7 +914,7 @@
                 <p id="section2Text10">Enfin, la laïcité garantit certaines libertés : le <span class="highlight-term">prosélytisme<span class="tooltip">传教/劝诱改宗</span></span> est <span class="highlight-term">légal<span class="tooltip">合法的</span></span>, mais interdit sur le <span class="highlight-term">lieu de travail<span class="tooltip">工作场所</span></span>, et le <span class="highlight-term">blasphème<span class="tooltip">亵渎神明</span></span> est <span class="highlight-term">légal<span class="tooltip">合法的</span></span> en France.</p>
 
                 <div class="important-note">
-                    <p id="importantNote2"><strong>Important :</strong> La laïcité est un pilier de la République française. Elle garantit à la fois la liberté de conscience et la neutralité de l'État en matière religieuse.</p>
+                    <p id="importantNote2"><strong id="importantNote2Label" data-i18n="importantNote2Label">Important :</strong> <span id="importantNote2Text" data-i18n="importantNote2Text">La laïcité est un pilier de la République française. Elle garantit à la fois la liberté de conscience et la neutralité de l'État en matière religieuse.</span></p>
                 </div>
             </div>
         </div>
@@ -1009,7 +1009,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p id="footerCopyright">&copy; 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | <a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
+                <p id="footerCopyright"><span id="footerCopyrightText" data-i18n="footerCopyrightText">© 2025 Association Mille Voiles - Tous droits réservés. | </span><a href="#" style="color: var(--primary-yellow);" id="footerPrivacy">Mentions légales</a></p>
             </div>
         </div>
     </footer>
@@ -1063,7 +1063,9 @@
                 
                 // Article
                 articleTitle: "Révision pour l'examen civique",
-                articleSubtitle: "Survolez les termes en gras et soulignés pour voir leur traduction en chinois",
+                articleSubtitlePre: "Survolez les termes en ",
+                articleSubtitleMid: "gras et soulignés",
+                articleSubtitlePost: " pour voir leur traduction en chinois",
                 
                 // Section Titles
                 section1Title: "I. Les symboles de la République",
@@ -1072,8 +1074,10 @@
                 section2Title: "II. La laïcité",
                 
                 // Important Notes
-                importantNote1: "À retenir : La devise \"Liberté, Égalité, Fraternité\" est présente partout dans la vie quotidienne française et est protégée par la Constitution.",
-                importantNote2: "Important : La laïcité est un pilier de la République française. Elle garantit à la fois la liberté de conscience et la neutralité de l'État en matière religieuse.",
+                importantNote1Label: "À retenir :",
+                importantNote1Text: "La devise \"Liberté, Égalité, Fraternité\" est présente partout dans la vie quotidienne française et est protégée par la Constitution.",
+                importantNote2Label: "Important :",
+                importantNote2Text: "La laïcité est un pilier de la République française. Elle garantit à la fois la liberté de conscience et la neutralité de l'État en matière religieuse.",
                 
                 // Action Cards
                 actionTitle: "Passez à l'action",
@@ -1099,7 +1103,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Association Mille Voiles",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés. | ",
+                footerCopyrightText: "© 2025 Association Mille Voiles - Tous droits réservés. | ",
                 footerPrivacy: "Mentions légales"
             },
             zh: {
@@ -1124,7 +1128,9 @@
                 
                 // Article
                 articleTitle: "公民考试复习",
-                articleSubtitle: "将鼠标悬停在粗体下划线术语上查看中文翻译",
+                articleSubtitlePre: "将鼠标悬停在",
+                articleSubtitleMid: "粗体下划线术语",
+                articleSubtitlePost: "上查看中文翻译",
                 
                 // Section Titles
                 section1Title: "一、共和国的象征",
@@ -1133,8 +1139,10 @@
                 section2Title: "二、政教分离原则",
                 
                 // Important Notes
-                importantNote1: "需要记住：\"自由、平等、博爱\"的格言在法国日常生活中无处不在，并受到宪法保护。",
-                importantNote2: "重要提示：政教分离是法兰西共和国的支柱。它既保障信仰自由，又确保国家在宗教事务上保持中立。",
+                importantNote1Label: "需要记住：",
+                importantNote1Text: "\"自由、平等、博爱\"的格言在法国日常生活中无处不在，并受到宪法保护。",
+                importantNote2Label: "重要提示：",
+                importantNote2Text: "政教分离是法兰西共和国的支柱。它既保障信仰自由，又确保国家在宗教事务上保持中立。",
                 
                 // Action Cards
                 actionTitle: "采取行动",
@@ -1160,7 +1168,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "千帆协会",
                 footerAddress: "94800 维勒瑞夫",
-                footerCopyright: "© 2025 千帆协会 / Association Mille Voiles - 版权所有。 | ",
+                footerCopyrightText: "© 2025 千帆协会 - 版权所有。 | ",
                 footerPrivacy: "法律声明"
             },
             en: {
@@ -1176,13 +1184,17 @@
                 themeTitle: "Principles and Values of the Republic",
                 themeDescription: "Discover the symbols, the motto and the principle of secularism that form the basis of French republican identity",
                 articleTitle: "Revision for the civic exam",
-                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                articleSubtitlePre: "Hover over the ",
+                articleSubtitleMid: "bold, underlined terms",
+                articleSubtitlePost: " to see their translation in Chinese",
                 section1Title: "I. The symbols of the Republic",
                 section1_1Title: "1. The motto of the Republic",
                 section1_2Title: "2. The official symbols",
                 section2Title: "II. Secularism",
-                importantNote1: "To remember: the motto \"Liberty, Equality, Fraternity\" is present everywhere in French daily life and is protected by the Constitution.",
-                importantNote2: "Important: secularism is a pillar of the French Republic. It guarantees both freedom of conscience and the neutrality of the State in religious matters.",
+                importantNote1Label: "To remember:",
+                importantNote1Text: "the motto \"Liberty, Equality, Fraternity\" is present everywhere in French daily life and is protected by the Constitution.",
+                importantNote2Label: "Important:",
+                importantNote2Text: "secularism is a pillar of the French Republic. It guarantees both freedom of conscience and the neutrality of the State in religious matters.",
                 actionTitle: "Take action",
                 astuceTitle: "Tips for the exam",
                 astuceDescription: "Discover advice and techniques to pass your civic exam. Learn how to approach the questions, manage your time and maximise your chances of success.",
@@ -1201,7 +1213,7 @@
                 footerEmail: "2025qianfan@gmail.com",
                 footerWebsite: "Mille Voiles Association",
                 footerAddress: "94800 Villejuif",
-                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerCopyrightText: "© 2025 Mille Voiles Association - All rights reserved. | ",
                 footerPrivacy: "Legal notice",
                 astuceBtn: '<i class=\"fas fa-graduation-cap\"></i> See the tips',
                 testBtn: '<i class=\"fas fa-play-circle\"></i> Start the test',
