@@ -229,6 +229,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!user) return;
     currentUser = user;
     document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+    if (window.MVIdentity && window.supabaseAuth) {
+        window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.userId || user.id).then(function (n) {
+            if (n) { user.displayName = MVDisplayName(n) || user.name; document.getElementById('userName').textContent = user.displayName || t3('Élève', '学生', 'Student'); }
+        });
+    }
     document.title = t3('TCF IRN · Expression orale - Mille Voiles', 'TCF IRN · 口语 - Mille Voiles', 'TCF IRN · Speaking - Mille Voiles');
 
     let retries = 0;
@@ -642,7 +648,7 @@ async function endPractice() {
             const supabase = window.supabaseAuth.getSupabaseClient();
             await supabase.from('tcf_oral_practice').insert([{
                 user_id: currentUser.userId || currentUser.id || 'unknown',
-                user_name: currentUser.name || t3('Élève', '学生', 'Student'),
+                user_name: currentUser.displayName || currentUser.name || t3('Élève', '学生', 'Student'),
                 task_code: currentTask,
                 topic_id: selectedTopic.id,
                 user_transcript: chatMessages.filter(m => m.role === 'user').map(m => m.text).join('\n---\n'),

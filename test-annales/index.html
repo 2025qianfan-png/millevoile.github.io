@@ -603,7 +603,7 @@ function updateUserTypeDisplay() {
             color = 'var(--primary-blue)';
     }
 
-    userTypeText.innerHTML = `<i class="fas ${icon}"></i> ${studentInfo.name} - ${T3({fr: displayFr, zh: displayZh, en: displayEn})}`;
+    userTypeText.innerHTML = `<i class="fas ${icon}"></i> ${studentInfo.displayName || studentInfo.name} - ${T3({fr: displayFr, zh: displayZh, en: displayEn})}`;
     userTypeName.textContent = T3({fr: roleFr, zh: roleZh, en: roleEn});
     userTypeIndicator.style.backgroundColor = color;
 }
@@ -623,7 +623,7 @@ function showTrainingInfo() {
 
     let trainingHTML = `
         <h3><i class="fas fa-history"></i> ${T3({fr:'Entraînement aux Annales Officielles',zh:'官方真题训练',en:'Official Past Papers Training'})}</h3>
-        <p><strong><i class="fas fa-user"></i> ${T3({fr:'Utilisateur :',zh:'用户：',en:'User:'})}</strong> ${studentInfo.name}</p>
+        <p><strong><i class="fas fa-user"></i> ${T3({fr:'Utilisateur :',zh:'用户：',en:'User:'})}</strong> ${studentInfo.displayName || studentInfo.name}</p>
         <p><strong><i class="${ti.icon}"></i> ${T3({fr:'Type de test :',zh:'测试类型：',en:'Test type:'})}</strong> ${T3(ti)}</p>
         <div style="margin-top:15px; padding:12px; background:rgba(0,64,128,0.08); border-radius:6px;">
             <p><strong><i class="fas fa-question-circle"></i> ${T3({fr:'Test spécialisé :',zh:'专项测试：',en:'Specialized test:'})}</strong></p>
@@ -1194,11 +1194,24 @@ document.addEventListener('DOMContentLoaded', function() {
             let userType = userData.type || 't';
             studentInfo = {
                 name: userData.name || userData.userId || T3({fr: "Étudiant", zh: "学员", en: "Student"}),
+                userId: userData.userId || userData.id || '',
+                displayName: '',
                 testDate: new Date().toLocaleString('fr-FR'),
                 type: userType,
                 daysLeft: userData.daysLeft || -1
             };
             showTrainingInfo();
+            // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+            if (window.MVIdentity && window.supabaseAuth && studentInfo.userId) {
+                window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), studentInfo.userId).then(function (n) {
+                    if (n) {
+                        studentInfo.displayName = MVDisplayName(n) || studentInfo.name;
+                        var m = document.getElementById('trainingInfoModal');
+                        if (m && m.style.display === 'flex') showTrainingInfo();
+                        updateUserTypeDisplay();
+                    }
+                });
+            }
         } else {
             throw new Error("无法解析用户数据");
         }

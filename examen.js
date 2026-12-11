@@ -699,7 +699,7 @@ function result(sec, score, save) {
     <div class="ex-actions"><button class="ex-btn" onclick="location.reload()"><i class="fas fa-redo"></i> ${T3({fr:'Nouvel examen', zh:'新的考试', en:'New exam'})}</button><button class="ex-btn sec" onclick="location.href='/francais/'">${T3({fr:'Retour', zh:'返回', en:'Back'})}</button></div></div>`;
   show('sResult');
   const pack = k => R[k] && { c: R[k].c, n: R[k].n, by: R[k].by };
-  if (save !== false) sb().from('fle_mock_exams').insert([{ user_id: String(S.user.userId || S.user.id || 'unknown'), user_name: S.user.name || T3({fr:'Élève', zh:'学生', en:'Student'}), global_level: global, score, duration_seconds: Math.round((Date.now() - S.t0) / 1000),
+  if (save !== false) sb().from('fle_mock_exams').insert([{ user_id: String(S.user.userId || S.user.id || 'unknown'), user_name: S.user.displayName || S.user.name || T3({fr:'Élève', zh:'学生', en:'Student'}), global_level: global, score, duration_seconds: Math.round((Date.now() - S.t0) / 1000),
     details: { sections: sec.map(s => ({ k: s.k, raw: s.raw, pct: Math.round(s.pct), w: s.w, level: lvOf(s) })), ai, listening: pack('listening'), reading: pack('reading'), grammar: R.grammar && { c: R.grammar.c, n: R.grammar.n, by: R.grammar.by, topics: R.grammar.topics }, oral: R.oral && { score: R.oral.score, tasks: R.oral.tasks.map(t => ({ code: t.code, score: t.score, level: t.level, skipped: t.skipped })) } } }]).then(r => r.error && console.warn('Sauvegarde ignorée :', r.error.message));
 }
 
@@ -770,6 +770,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   initHamburger();
   const u = verifyUser(); if (!u) return;
   S.user = u; $('userName').textContent = u.name || T3({fr:'Élève', zh:'学生', en:'Student'});
+  // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+  if (window.MVIdentity && window.supabaseAuth) {
+    window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), u.userId || u.id).then(function (n) {
+      if (n) { u.displayName = MVDisplayName(n) || u.name; $('userName').textContent = u.displayName || T3({fr:'Élève', zh:'学生', en:'Student'}); }
+    });
+  }
   for (let i = 0; i < 20 && !window.supabaseAuth; i++) await new Promise(r => setTimeout(r, 200));
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
   intro();

@@ -393,7 +393,7 @@ async function submitWriting() {
         // 保存历史
         await window.supabaseAuth.saveWritingHistory({
             user_id: currentUser.userId || currentUser.id || 'unknown',
-            user_name: currentUser.name || t3('Élève', '学生', 'Student'),
+            user_name: currentUser.displayName || currentUser.name || t3('Élève', '学生', 'Student'),
             topic_id: selectedTopic.id,
             topic_title: selectedTopic.title,
             task_type: currentTask,
@@ -702,6 +702,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     currentUser = user;
     document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+    if (window.MVIdentity && window.supabaseAuth) {
+        window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.userId || user.id).then(function (n) {
+            if (n) { user.displayName = MVDisplayName(n) || user.name; document.getElementById('userName').textContent = user.displayName || t3('Élève', '学生', 'Student'); }
+        });
+    }
     document.title = t3('Expression écrite · FLE - Mille Voiles', '写作 · 法语 - Mille Voiles', 'Writing · French - Mille Voiles');
 
     // 加载题目

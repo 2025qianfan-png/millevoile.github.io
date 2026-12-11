@@ -1779,7 +1779,7 @@ async function sendCourseEmailNotification(courseId, action, overrideCourse) {
                 meeting_link: meetingLinkForEmail,
                 meeting_block: meetingBlock,
                 duration: course.duration || 2,
-                teacher_name: teacher?.name || '-',
+                teacher_name: teacher ? dn(teacher) : '-',
                 teacher_email: teacher?.email || '-',
                 upcoming_courses: studentCourses,
                 subject: subjectText
@@ -2770,7 +2770,7 @@ function openUserModal(userId) {
     if (userId) {
         const u = allUsers.find(x => x.id === userId);
         if (!u) return;
-        document.getElementById('userModalTitle').textContent = t('um.title.edit') + u.name;
+        document.getElementById('userModalTitle').textContent = t('um.title.edit') + dn(u);
         document.getElementById('userId').value = u.id;
         document.getElementById('userName').value = u.name;
         document.getElementById('userFirstName').value = u.first_name || u.frist_name || '';
@@ -2955,7 +2955,7 @@ async function handleUserSubmit(e) {
 async function confirmDeleteUser(id) {
     const u = allUsers.find(x => x.id === id);
     if (!u) return;
-    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmDeleteUser', { name: u.name }), 'danger'))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmDeleteUser', { name: dn(u) }), 'danger'))) return;
 
     showLoading(t('msg.deleting'));
     (async () => {
@@ -3293,7 +3293,7 @@ async function resendSignEmail(id) {
     const reg = allPreRegs.find(r => r.id === id);
     if (!reg || !reg.email) return;
     if (reg.signed_at) { showToast(t('msg.alreadySigned'), 'info'); return; }
-    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmResendSign', { name: reg.name }), 'warning'))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmResendSign', { name: dn(reg) }), 'warning'))) return;
     showLoading(t('msg.validating'));
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
@@ -3335,7 +3335,7 @@ async function validatePreReg(id) {
         return;
     }
 
-    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmValidate', { name: reg.name }), 'warning'))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmValidate', { name: dn(reg) }), 'warning'))) return;
     if (!reg.password || reg.password.trim() === '') {
         showToast(t('msg.noPassword'), 'error');
         return;
@@ -3444,7 +3444,7 @@ async function validatePreReg(id) {
 async function rejectPreReg(id) {
     const reg = allPreRegs.find(r => r.id === id);
     if (!reg || reg.status !== 'pending') return;
-    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmReject', { name: reg.name }), 'warning'))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmReject', { name: dn(reg) }), 'warning'))) return;
 
     showLoading(t('msg.rejecting'));
     try {
@@ -3528,9 +3528,9 @@ function renderCiviqueCourses() {
     if (civiqueFilter.search) {
         const s = civiqueFilter.search;
         list = list.filter(c =>
-            (c.teacher?.name || '').toLowerCase().includes(s) ||
-            (c.students || []).some(stu => (stu.name || '').toLowerCase().includes(s)) ||
-            (c.student?.name || '').toLowerCase().includes(s)
+            ((c.teacher?.name || '') + ' ' + dn(c.teacher)).toLowerCase().includes(s) ||
+            (c.students || []).some(stu => ((stu.name || '') + ' ' + dn(stu)).toLowerCase().includes(s)) ||
+            ((c.student?.name || '') + ' ' + dn(c.student)).toLowerCase().includes(s)
         );
     }
 
@@ -3561,9 +3561,9 @@ function renderFrenchCourses() {
     if (frenchFilter.search) {
         const s = frenchFilter.search;
         list = list.filter(c =>
-            (c.teacher?.name || '').toLowerCase().includes(s) ||
-            (c.students || []).some(stu => (stu.name || '').toLowerCase().includes(s)) ||
-            (c.student?.name || '').toLowerCase().includes(s)
+            ((c.teacher?.name || '') + ' ' + dn(c.teacher)).toLowerCase().includes(s) ||
+            (c.students || []).some(stu => ((stu.name || '') + ' ' + dn(stu)).toLowerCase().includes(s)) ||
+            ((c.student?.name || '') + ' ' + dn(c.student)).toLowerCase().includes(s)
         );
     }
 
@@ -3770,7 +3770,7 @@ function renderGroupStudentsList(students, category) {
     const list = document.getElementById('groupStudentsList');
     list.innerHTML = students.map(s => {
         const credit = category === 'civique' ? (s.credit || 0) : (s.french_credit || 0);
-        return '<label class="student-checkbox" data-name="' + escapeHtml(s.name).toLowerCase() + '">' +
+        return '<label class="student-checkbox" data-name="' + escapeHtml((s.name || '') + ' ' + dn(s)).toLowerCase() + '">' +
             '<input type="checkbox" value="' + s.id + '" data-credit="' + credit + '">' +
             '<span class="student-name">' + escapeHtml(dn(s)) + '</span>' +
             '<span class="student-credit">' + credit + 'h</span>' +
@@ -4394,7 +4394,7 @@ function showDeleteCourseConfirm(id, category) {
     const typeText = category === 'civique' ? getCiviqueTypeText(course.course_type) : getFrenchTypeText(course.course_type);
     document.getElementById('deleteCourseType').textContent = typeText;
     document.getElementById('deleteCourseDate').textContent = formatDateTime(course.start_time);
-    document.getElementById('deleteCourseTeacher').textContent = course.teacher?.name || '—';
+    document.getElementById('deleteCourseTeacher').textContent = dn(course.teacher, '—');
     document.getElementById('deleteCourseStudent').textContent =
         (course.students || []).map(s => dn(s)).join(', ') || dn(course.student, '—');
 

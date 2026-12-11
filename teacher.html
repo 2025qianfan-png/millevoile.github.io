@@ -1147,6 +1147,14 @@ function escapeHtml(s) {
 }
 // Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
 function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
+// Créneau réservé : prénom + nom relus par student_id d'abord, nom stocké en repli.
+function slotStudentName(slot) {
+    try {
+        var info = (typeof studentInfoMap !== 'undefined' && slot && slot.student_id) ? studentInfoMap[slot.student_id] : null;
+        if (info) return dn(info, slot.student_name || '');
+    } catch (e) {}
+    return (slot && slot.student_name) || '';
+}
 
 
 // P3 三语：toast / 提示文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
@@ -1781,7 +1789,7 @@ function renderCourseCard(c) {
             (c.students || []).forEach(s => {
                 const hasComment = (s.teacher_comment || '').trim() !== '';
                 const icon = hasComment ? 'fa-edit' : 'fa-comment';
-                actions += `<button class="action-btn btn-material" style="background:#8e44ad;" onclick="openCommentModal('${c.id}', '${s.id}')"><i class="fas ${icon}"></i> ${escapeHtml(s.name)}</button>`;
+                actions += `<button class="action-btn btn-material" style="background:#8e44ad;" onclick="openCommentModal('${c.id}', '${s.id}')"><i class="fas ${icon}"></i> ${escapeHtml(dn(s))}</button>`;
             });
         } else {
             const hasComment = (c.teacher_comment || '').trim() !== '';
@@ -1812,7 +1820,7 @@ function renderCourseCard(c) {
     const studentCommentPreview = s.student_comment
         ? ` <span style="color:#2980b9; font-style:italic;">— ${t3('学生 : ', '学生：', 'Student: ')}${escapeHtml(s.student_comment.substring(0, 30))}${s.student_comment.length > 30 ? '…' : ''}"</span>`
         : '';
-    return `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;flex-wrap:wrap;${color}">${check} ${escapeHtml(s.name)}${ratingPreview}${teacherCommentPreview}${studentCommentPreview}</span>`;
+    return `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px;flex-wrap:wrap;${color}">${check} ${escapeHtml(dn(s))}${ratingPreview}${teacherCommentPreview}${studentCommentPreview}</span>`;
 }).join('');
         detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}"><i class="fas fa-users"></i> ${t3('Groupe', '小组', 'Group')} (${c.confirmedCount || 0}/${c.totalStudents || 0}) ${t3('présents', '人已确认', 'present')}</div>`;
         detailsHtml += `<div class="detail-item ${isFr ? 'francais' : ''}" style="flex-wrap:wrap;gap:6px;">${studentListHtml}</div>`;
@@ -1936,7 +1944,7 @@ function renderAvailabilities() {
                         : `<span class="slot-status" style="color:var(--green);"><i class="fas fa-check-circle"></i> ${t3('Disponible', '空闲', 'Available')}</span>
                            <button class="slot-btn delete" onclick="deleteSlot('${slot.id}')"><i class="fas fa-trash"></i> ${t3('Supprimer', '删除', 'Delete')}</button>`
                     }
-                    ${isBooked && slot.student_name ? `<span style="font-size:0.72rem;color:var(--medium-gray);width:100%;"><i class="fas fa-user-graduate"></i> ${escapeHtml(slot.student_name)}</span>` : ''}
+                    ${isBooked && slot.student_name ? `<span style="font-size:0.72rem;color:var(--medium-gray);width:100%;"><i class="fas fa-user-graduate"></i> ${escapeHtml(slotStudentName(slot))}</span>` : ''}
                 </div>
             </div>`;
         });
@@ -2051,7 +2059,7 @@ function renderCalendar() {
                 ' onclick="onSlotClick(event, \'' + s.id + '\')">' +
                 '<div class="cal-card-time">' + formatTimeShort(s.start_time) + '</div>' +
                 '<div class="cal-card-title">' + (s.status === 'booked' ? t3('📖 Réservé', '📖 已预订', '📖 Booked') : t3('✅ Disponible', '✅ 空闲', '✅ Available')) + '</div>' +
-                (s.student_name ? '<div class="cal-card-sub">' + escapeHtml(s.student_name) + '</div>' : '') +
+                (s.student_name ? '<div class="cal-card-sub">' + escapeHtml(slotStudentName(s)) + '</div>' : '') +
                 '</div>';
         });
 
@@ -2077,7 +2085,7 @@ function renderCalendar() {
                 ' onclick="openCourseDetailModal(\'' + c.id + '\')">' +
                 '<div class="cal-card-time">' + String(cd.getHours()).padStart(2, '0') + ':' + String(cd.getMinutes()).padStart(2, '0') + '</div>' +
                 '<div class="cal-card-title">' + typeText + '</div>' +
-                '<div class="cal-card-sub">' + escapeHtml((c.students || []).map(s => s.name).join(', ') || '—') + '</div>' +
+                '<div class="cal-card-sub">' + escapeHtml((c.students || []).map(s => dn(s)).join(', ') || '—') + '</div>' +
                 '</div>';
         });
 
@@ -2122,7 +2130,7 @@ function renderCalendarMobile(courses, slots, days) {
                     <i class="fas fa-clock"></i> ${formatTimeShort(s.start_time)} - ${formatTimeShort(s.end_time)}
                     ${isBooked ? ' · ' + t3('📖 Réservé', '📖 已预订', '📖 Booked') : ' · ' + t3('✅ Disponible', '✅ 空闲', '✅ Available')}
                 </div>
-                ${s.student_name ? `<div style="font-size:0.78rem;">${escapeHtml(s.student_name)}</div>` : ''}
+                ${s.student_name ? `<div style="font-size:0.78rem;">${escapeHtml(slotStudentName(s))}</div>` : ''}
             </div>`;
         });
 
@@ -2134,7 +2142,7 @@ function renderCalendarMobile(courses, slots, days) {
             html += `<div style="padding:8px 10px; border-left:3px solid ${color}; background:#fafbfc; border-radius:6px; margin-bottom:6px; cursor:pointer;" onclick="openCourseDetailModal('${c.id}')">
                 <div style="font-weight:600; color:${color}; font-size:0.9rem;">${typeText}</div>
                 <div style="font-size:0.8rem; color:#666;">
-                    ${String(cd.getHours()).padStart(2, '0')}:${String(cd.getMinutes()).padStart(2, '0')} · ${escapeHtml((c.students || []).map(s => s.name).join(', ') || '—')}
+                    ${String(cd.getHours()).padStart(2, '0')}:${String(cd.getMinutes()).padStart(2, '0')} · ${escapeHtml((c.students || []).map(s => dn(s)).join(', ') || '—')}
                 </div>
             </div>`;
         });
@@ -2362,7 +2370,7 @@ function openCommentModal(courseId, studentId) {
     if (studentId) {
         const s = (c.students || []).find(x => x.id === studentId);
         document.getElementById('commentModalTitle').innerHTML =
-            '<i class="fas fa-comment"></i> ' + t3('Commentaire — ', '评价 — ', 'Comment — ') + escapeHtml(s ? s.name : '');
+            '<i class="fas fa-comment"></i> ' + t3('Commentaire — ', '评价 — ', 'Comment — ') + escapeHtml(s ? dn(s) : '');
         document.getElementById('commentText').value = s ? (s.teacher_comment || '') : '';
     } else {
         document.getElementById('commentModalTitle').innerHTML =
@@ -2425,7 +2433,7 @@ function openCancelModal(id) {
     if (!c) return;
     pendingCancelId = id;
     document.getElementById('cancelCourseType').textContent = getCourseTypeText(c.category, c.course_type);
-    document.getElementById('cancelStudentName').textContent = (c.students || []).map(s => s.name).join(', ') || 'N/A';
+    document.getElementById('cancelStudentName').textContent = (c.students || []).map(s => dn(s)).join(', ') || 'N/A';
     document.getElementById('cancelCourseDate').textContent = formatDateTime(c.start_time);
 
     document.querySelectorAll('input[name="cancelReason"]').forEach(r => r.checked = false);
@@ -2665,7 +2673,7 @@ async function handleAvailSubmit(e) {
     try {
         await window.supabaseAuth.createTeacherAvailability({
             teacher_id: teacher.id,
-            teacher_name: teacher.name,
+            teacher_name: dn(teacher),
             start_time: formatLocalDateTime(startDT),
             end_time: formatLocalDateTime(endDT),
             duration: duration
@@ -2714,7 +2722,7 @@ function openCourseDetailModal(courseId) {
             </div>
             <div class="detail-item">
                 <span class="label">${t3('Élève', '学生', 'Student')}</span>
-                <div class="value">${escapeHtml((c.students || []).map(s => s.name).join(', ') || '—')}</div>
+                <div class="value">${escapeHtml((c.students || []).map(s => dn(s)).join(', ') || '—')}</div>
             </div>
             <div class="detail-item">
                 <span class="label">${t3('Statut', '状态', 'Status')}</span>
@@ -3062,7 +3070,7 @@ function getMyStudents() {
     const map = {};
     allCourses.filter(c => mods.includes(c.category)).forEach(c => {
         (c.students || []).forEach(s => {
-            if (!map[s.id]) map[s.id] = { id: s.id, name: s.name, courses: [] };
+            if (!map[s.id]) map[s.id] = { id: s.id, name: s.name, first_name: s.first_name, frist_name: s.frist_name, last_name: s.last_name, courses: [] };
             map[s.id].courses.push(c);
         });
     });
@@ -3088,7 +3096,7 @@ function getMyStudents() {
             st.state[cat] = (hasUpcoming || (raw != null && raw > 0)) ? 'active' : 'finished';
         });
         return st;
-    }).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    }).sort((a, b) => dn(a).localeCompare(dn(b)));
 }
 
 function studentMatches(s, status, cat) {
@@ -3134,7 +3142,7 @@ function renderStudents() {
 
     const term = studentSearchTerm.trim().toLowerCase();
     let list = all.filter(s => studentMatches(s, studentStatusFilter, studentCatFilter));
-    if (term) list = list.filter(s => (s.name || '').toLowerCase().includes(term));
+    if (term) list = list.filter(s => ((s.name || '') + ' ' + dn(s)).toLowerCase().includes(term));
     document.getElementById('studentsCount').textContent = list.length;
 
     if (list.length === 0) {
@@ -3217,7 +3225,7 @@ async function loadStudentHistory(studentId) {
     const tMap = {};
     if (tIds.length) {
         const tr = await supabase.from('users').select('*').in('id', tIds);
-        (tr.data || []).forEach(u => { tMap[u.id] = u.name; });
+        (tr.data || []).forEach(u => { tMap[u.id] = dn(u); });
     }
 
     return courses.map(c => ({
@@ -3396,13 +3404,13 @@ function refreshCfStudents() {
     const solo = document.getElementById('cfStudentSolo');
     const prevSolo = solo.value;
     solo.innerHTML = '<option value="">' + t3('— Choisir —', '— 请选择 —', '— Choose —') + '</option>' + candidates.map(s =>
-        `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${getCreditOf(s.info, category)}h)</option>`).join('');
+        `<option value="${escapeHtml(s.id)}">${escapeHtml(dn(s))} (${getCreditOf(s.info, category)}h)</option>`).join('');
     solo.value = validIds.includes(prevSolo) ? prevSolo : '';
 
     document.getElementById('cfGroupList').innerHTML = candidates.length ? candidates.map(s =>
-        `<label class="stu-pick" data-name="${escapeHtml((s.name || '').toLowerCase())}">
+        `<label class="stu-pick" data-name="${escapeHtml(((s.name || '') + ' ' + dn(s)).toLowerCase())}">
             <input type="checkbox" value="${escapeHtml(s.id)}" ${cfSelected.includes(s.id) ? 'checked' : ''}>
-            <span>${escapeHtml(s.name)}</span><span class="cr">${getCreditOf(s.info, category)}h</span>
+            <span>${escapeHtml(dn(s))}</span><span class="cr">${getCreditOf(s.info, category)}h</span>
         </label>`).join('') : '<div class="empty-state" style="padding:12px;"><p>' + t3('Aucun élève disponible', '暂无可选学生', 'No student available') + '</p></div>';
     updateCfSelCount();
 }
@@ -3631,7 +3639,7 @@ async function handleCourseFormSubmit(e) {
             if (!stu) { throw new Error(t3('Élève introuvable', '找不到该学生', 'Student not found')); }
             const need = oldIds.includes(sid) ? Math.max(0, duration - oldDur) : duration;
             const cur = stu[field] || 0;
-            if (need > cur) { short.push(`• ${stu.name} : ${cur}h disponibles, ${need}h nécessaires`); shortZh.push(`• ${stu.name} : ${cur}h 可用，需要 ${need}h`); shortEn.push(`• ${stu.name}: ${cur}h available, ${need}h required`); }
+            if (need > cur) { short.push(`• ${dn(stu)} : ${cur}h disponibles, ${need}h nécessaires`); shortZh.push(`• ${dn(stu)} : ${cur}h 可用，需要 ${need}h`); shortEn.push(`• ${dn(stu)}: ${cur}h available, ${need}h required`); }
         }
         if (short.length) {
             hideLoading();
@@ -3921,7 +3929,7 @@ async function sendCourseEmailNotification(courseId, action) {
                     date: date, time: time, end_time: endTime,
                     meeting_link: meetingLinkForEmail,
                     duration: course.duration || 2,
-                    student_name: students.map(s => s.name).join(', ') || '-',
+                    student_name: students.map(s => dn(s)).join(', ') || '-',
                     student_email: studentsWithEmail.map(s => s.email).join(', ') || '-',
                     upcoming_courses: teacherCourses,
                     subject: subjectText
@@ -3953,7 +3961,7 @@ async function sendCourseEmailNotification(courseId, action) {
                     meeting_link: meetingLinkForEmail,
                     meeting_block: meetingBlock,
                     duration: course.duration || 2,
-                    teacher_name: teacherUser ? teacherUser.name : '-',
+                    teacher_name: teacherUser ? dn(teacherUser) : '-',
                     teacher_email: teacherUser ? (teacherUser.email || '-') : '-',
                     upcoming_courses: studentCourses,
                     subject: subjectText

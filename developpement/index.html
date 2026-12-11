@@ -292,6 +292,8 @@
 </div>
 
 <script src="../lang.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supabase-config.js"></script>
 <script>
     // ============================================================
     // 字典翻译
@@ -447,6 +449,15 @@
             if (userData && userData.name) {
                 displayName = userData.name;
                 userDisplay.textContent = displayName + ' 👋';
+                // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+                if (window.MVIdentity && window.supabaseAuth && (userData.userId || userData.id)) {
+                    window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), userData.userId || userData.id).then(function (n) {
+                        if (n) {
+                            displayName = MVDisplayName(n) || userData.name;
+                            userDisplay.textContent = displayName + ' 👋';
+                        }
+                    });
+                }
                 // 显示功能名称
                 const type = new URLSearchParams(window.location.search).get('type') || '';
                 const featureName = getFeatureName(type);

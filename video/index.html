@@ -1342,6 +1342,17 @@
                     State.user = result.user;
                     State.role = result.role;
                     State.name = ((result.user.first_name || result.user.frist_name || '') + ' ' + (result.user.last_name || '')).trim() || result.user.name;
+                    // Affichage : prénom + nom (table users) d'abord, identifiant en repli.
+                    // Lecture seule pour l'affichage, la connexion reste inchangée.
+                    if (State.name === result.user.name) {
+                        try {
+                            const { data: uRow } = await getSupabaseClient().from('users').select('*').eq('name', result.user.name).maybeSingle();
+                            if (uRow) {
+                                const full = ((uRow.first_name || uRow.frist_name || '') + ' ' + (uRow.last_name || '')).trim();
+                                if (full) State.name = full;
+                            }
+                        } catch (e) { /* repli identifiant */ }
+                    }
 
                     console.log('✅ 登录成功:', State.name, '角色:', State.role);
 

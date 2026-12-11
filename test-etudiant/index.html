@@ -813,7 +813,7 @@ function renderResults(){
   const col=pctScore>=80?'var(--green)':pctScore>=60?'var(--orange)':'var(--red)';
   $('resBox').innerHTML=`<div class="res">
     <div class="chips">
-      <span class="chip" style="background:var(--blue);color:#fff"><i class="fas fa-user"></i> ${studentInfo.name||teT('Étudiant','学生','Student')}</span>
+      <span class="chip" style="background:var(--blue);color:#fff"><i class="fas fa-user"></i> ${studentInfo.displayName||studentInfo.name||teT('Étudiant','学生','Student')}</span>
       <span class="chip"><i class="fas fa-calendar"></i> ${new Date().toLocaleDateString(teLang()==='zh'?'zh-CN':teLang()==='en'?'en-GB':'fr-FR')}</span>
       <span class="chip" style="background:${passed?'var(--green)':'var(--red)'};color:#fff">${passed?teT('✅ Réussi','✅ 通过','✅ Passed'):teT('❌ Échoué','❌ 未通过','❌ Failed')}</span></div>
     <div class="ring" style="--p:${pctScore};--rc:${col}"><div><b>${score}</b><small>/ ${questions.length}</small></div></div>
@@ -1028,6 +1028,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     let u; try{u=JSON.parse(decodeURIComponent(atob(token)));}catch(e){u=JSON.parse(atob(token));}
     if(!u) throw new Error('invalid');
     studentInfo.name=u.name||u.userId||teT("Étudiant","学生","Student");
+    studentInfo.userId=u.userId||u.id||'';
+    studentInfo.displayName='';
+    // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+    if(window.MVIdentity&&window.supabaseAuth&&studentInfo.userId){
+      window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(),studentInfo.userId).then(function(n){
+        if(n) studentInfo.displayName=MVDisplayName(n)||studentInfo.name;
+      });
+    }
     studentInfo.type=u.type||"t";
     studentInfo.daysLeft=u.daysLeft!==undefined?u.daysLeft:(u.expiry?Math.ceil((u.expiry-Date.now())/864e5):-1);
     renderCards(); show('vSelect',teT('Test Civique','公民考试','Civic Test'));

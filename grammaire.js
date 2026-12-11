@@ -975,6 +975,12 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     currentUser = user;
     document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+    if (window.MVIdentity && window.supabaseAuth) {
+        window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.userId || user.id).then(function (n) {
+            if (n) { user.displayName = MVDisplayName(n) || user.name; document.getElementById('userName').textContent = user.displayName || t3('Élève', '学生', 'Student'); }
+        });
+    }
     document.title = t3('Grammaire · FLE - Mille Voiles', '语法 · 法语 - Mille Voiles', 'Grammar · French - Mille Voiles');
 
     await loadTopicsForLearn();

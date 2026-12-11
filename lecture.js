@@ -508,6 +508,12 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     currentUser = user;
     document.getElementById('userName').textContent = user.name || t3('Élève', '学生', 'Student');
+    // Affichage : prénom + nom d'abord, identifiant en repli (lecture seule par id, token inchangé)
+    if (window.MVIdentity && window.supabaseAuth) {
+        window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.userId || user.id).then(function (n) {
+            if (n) { user.displayName = MVDisplayName(n) || user.name; document.getElementById('userName').textContent = user.displayName || t3('Élève', '学生', 'Student'); }
+        });
+    }
     document.title = t3('Lecture · FLE - Mille Voiles', '阅读 · 法语 - Mille Voiles', 'Reading · French - Mille Voiles');
 
     await loadArticlesForLevel();

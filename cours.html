@@ -851,8 +851,8 @@
                     .from('courses')
                     .select(`
                         *,
-                        teacher:teacher_id(id, name, email),
-                        student:student_id(id, name, email)
+                        teacher:teacher_id(*),
+                        student:student_id(*)
                     `)
                     .eq('status', 'scheduled')
                     .gte('start_time', now)
@@ -884,8 +884,8 @@
             let formatted = '';
             courses.forEach((course, index) => {
                 const { date, time } = formatDateSimple(course.start_time);
-                const teacherName = course.teacher?.name || 'À déterminer';
-                const studentName = course.student?.name || 'À déterminer';
+                const teacherName = dn(course.teacher, 'À déterminer');
+                const studentName = dn(course.student, 'À déterminer');
                 const courseTypeName = getTypeDisplayText(course.course_type);
 
                 formatted += `${index + 1}. ${date} à ${time} `;
@@ -926,8 +926,8 @@
                     .from('courses')
                     .select(`
                         *,
-                        teacher:teacher_id(id, name, email),
-                        student:student_id(id, name, email)
+                        teacher:teacher_id(*),
+                        student:student_id(*)
                     `)
                     .eq('id', courseId)
                     .single();
@@ -993,14 +993,14 @@
                 if (hasTeacherEmail) {
                     const teacherParams = {
                         to_email: teacher.email,
-                        to_name: teacher.name || 'Enseignant',
-                        teacher_name: teacher.name || 'Enseignant',
+                        to_name: dn(teacher, 'Enseignant'),
+                        teacher_name: dn(teacher, 'Enseignant'),
                         action: actionLabel,
                         course_type: courseTypeName,
                         date: date,
                         time: time,
                         duration: course.duration || 2,
-                        student_name: student?.name || '-',
+                        student_name: student ? dn(student) : '-',
                         student_email: student?.email || '-',
                         upcoming_courses: teacherCoursesFormatted,
                         subject: `📚 [Enseignant] Mise à jour planning - ${date}`
@@ -1024,14 +1024,14 @@
                 if (hasStudentEmail) {
                     const studentParams = {
                         to_email: student.email,
-                        to_name: student.name || 'Élève',
-                        student_name: student.name || 'Élève',
+                        to_name: dn(student, 'Élève'),
+                        student_name: dn(student, 'Élève'),
                         action: actionLabel,
                         course_type: courseTypeName,
                         date: date,
                         time: time,
                         duration: course.duration || 2,
-                        teacher_name: teacher?.name || '-',
+                        teacher_name: teacher ? dn(teacher) : '-',
                         teacher_email: teacher?.email || '-',
                         upcoming_courses: studentCoursesFormatted,
                         subject: `📚 [Élève] Mise à jour planning - ${date}`
@@ -1528,7 +1528,7 @@
             var _ft = document.getElementById('filterTeacher');
             if (_ft && typeof allTeachers !== 'undefined' && allTeachers.length) {
                 var _v = _ft.value;
-                _ft.innerHTML = '<option value="">' + ct('filterAllTeachers') + '</option>' + allTeachers.map(function (t) { return '<option value="' + t.id + '">' + escapeHtml(t.name) + '</option>'; }).join('');
+                _ft.innerHTML = '<option value="">' + ct('filterAllTeachers') + '</option>' + allTeachers.map(function (t) { return '<option value="' + t.id + '">' + escapeHtml(dn(t)) + '</option>'; }).join('');
                 _ft.value = _v;
             }
             try { renderCoursesList(); } catch (e) {}
@@ -1563,7 +1563,7 @@
             }
             const currentCredit = Number(student.credit) || 0;
             if (currentCredit < hours) {
-                showToast(ct('toastCredit').replace('{name}', student.name).replace('{c}', currentCredit).replace('{h}', hours), 'error');
+                showToast(ct('toastCredit').replace('{name}', dn(student)).replace('{c}', currentCredit).replace('{h}', hours), 'error');
                 return false;
             }
             const newCredit = currentCredit - hours;
@@ -1598,6 +1598,8 @@
             if (!s) return '';
             return s.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
+        // Nom d'affichage : prénom + nom d'abord, identifiant (name) en repli.
+        function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
 
         function formatDateTime(dateStr) {
             if (!dateStr) return '-';
@@ -1724,8 +1726,8 @@
                             <span class="status-badge ${statusClass}">${statusText}</span>
                         </div>
                         <div class="course-details">
-                            <div class="detail-item"><i class="fas fa-user-graduate"></i> ${ct('studentLbl')} ${escapeHtml(s?.name || 'N/A')}</div>
-                            <div class="detail-item"><i class="fas fa-chalkboard-user"></i> ${ct('teacherLbl')} ${escapeHtml(t?.name || 'N/A')}</div>
+                            <div class="detail-item"><i class="fas fa-user-graduate"></i> ${ct('studentLbl')} ${escapeHtml(dn(s, 'N/A'))}</div>
+                            <div class="detail-item"><i class="fas fa-chalkboard-user"></i> ${ct('teacherLbl')} ${escapeHtml(dn(t, 'N/A'))}</div>
                             <div class="detail-item"><i class="fas fa-map-marker-alt"></i> ${ct('locationLbl')} ${c.location || ct('locationTbd')}</div>
                             <div class="detail-item"><i class="fas fa-clock"></i> ${ct('durationTpl').replace('{h}', c.duration || 2)}</div>
                             ${s && s.credit !== undefined && s.credit !== null && s.role === 'stu' ? `<div class="detail-item"><i class="fas fa-hourglass-half"></i> ${ct('creditsTpl').replace('{n}', s.credit)}</div>` : ''}
@@ -1755,8 +1757,8 @@
                 
                 const [coursesRes, studentsRes, teachersRes] = await Promise.all([
                     supabase.from('courses').select('*').order('start_time'),
-                    supabase.from('students').select('id, name, email, credit, role').eq('role', 'stu'),
-                    supabase.from('students').select('id, name, email').eq('role', 'teacher')
+                    supabase.from('students').select('*').eq('role', 'stu'),
+                    supabase.from('students').select('*').eq('role', 'teacher')
                 ]);
                 
                 if (coursesRes.error) throw coursesRes.error;
@@ -1768,7 +1770,7 @@
                 allTeachers = teachersRes.data || [];
 
                 filterTeacher.innerHTML = '<option value="">' + ct('filterAllTeachers') + '</option>' + 
-                    allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+                    allTeachers.map(t => `<option value="${t.id}">${escapeHtml(dn(t))}</option>`).join('');
                 
                 updateFilterOptions();
                 updateStats();
@@ -1802,8 +1804,8 @@
             
             const studentSelect = document.getElementById('studentId');
             const teacherSelect = document.getElementById('teacherId');
-            studentSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
-            teacherSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+            studentSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(dn(s))}</option>`).join('');
+            teacherSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(dn(t))}</option>`).join('');
             
             teacherSelect.onchange = function() {
                 const selectedTeacherId = this.value;
@@ -1837,8 +1839,8 @@
             
             const studentSelect = document.getElementById('studentId');
             const teacherSelect = document.getElementById('teacherId');
-            studentSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
-            teacherSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+            studentSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(dn(s))}</option>`).join('');
+            teacherSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(dn(t))}</option>`).join('');
             
             document.getElementById('studentId').value = course.student_id;
             document.getElementById('teacherId').value = course.teacher_id;
@@ -2132,8 +2134,8 @@
             pendingDeleteCourseId = courseId;
             document.getElementById('deleteCourseType').textContent = getTypeDisplayText(course.course_type);
             document.getElementById('deleteCourseDate').textContent = formatDateTime(course.start_time);
-            document.getElementById('deleteCourseTeacher').textContent = teacher?.name || 'N/A';
-            document.getElementById('deleteCourseStudent').textContent = student?.name || 'N/A';
+            document.getElementById('deleteCourseTeacher').textContent = dn(teacher, 'N/A');
+            document.getElementById('deleteCourseStudent').textContent = dn(student, 'N/A');
             
             deleteConfirmOverlay.classList.add('active');
         }
