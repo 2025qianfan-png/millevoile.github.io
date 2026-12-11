@@ -1765,6 +1765,27 @@ h1, h2, h3, h4, h5 {
     flex: 1;
 }
 
+/* Profil : carte un peu plus large, infos en lecture seule bien
+   distinctes des champs modifiables (fond clair + liseré). */
+#profileModal .modal-content {
+    max-width: 560px;
+}
+
+#profileModal .profile-info-section {
+    background: #fff;
+    border: 1px solid var(--light-gray);
+}
+
+#profileModal .profile-info-section input.readonly-field {
+    background: #f8fafc;
+    color: var(--dark-gray);
+}
+
+#profileModal .profile-edit-section {
+    background: #fffdf4;
+    border: 1px solid #ffe9a8;
+}
+
 /* ============================================
    Toast通知
    ============================================ */

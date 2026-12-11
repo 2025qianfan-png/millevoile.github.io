@@ -126,47 +126,6 @@ async function updateStudentPassword(userId, currentPassword, newPassword) {
     }
 }
 
-// ==================== 更新学生用户名 ====================
-// Seul son propre compte : on vérifie le mot de passe actuel et que le
-// nouveau nom n'est pas déjà pris (le nom sert d'identifiant de connexion).
-async function updateStudentName(userId, currentPassword, newName) {
-    try {
-        const supabase = window.supabaseAuth.getSupabaseClient();
-        const { data: user, error: fetchError } = await supabase
-            .from('users')
-            .select('password')
-            .eq('id', userId)
-            .single();
-        if (fetchError || !user) {
-            return { success: false, message: currentLang === 'fr' ? 'Utilisateur non trouvé' : currentLang === 'zh' ? '找不到该用户' : 'User not found' };
-        }
-        if ((user.password == null ? '' : String(user.password)).trim() !== (currentPassword == null ? '' : String(currentPassword)).trim()) {
-            return { success: false, message: (translations[currentLang] || translations.fr).currentPasswordError };
-        }
-        const checkResult = await supabase
-            .from('users')
-            .select('id')
-            .eq('name', newName)
-            .neq('id', userId)
-            .maybeSingle();
-        if (checkResult.data) {
-            return { success: false, message: (translations[currentLang] || translations.fr).nameTakenError };
-        }
-        const { data, error } = await supabase
-            .from('users')
-            .update({ name: newName })
-            .eq('id', userId)
-            .select()
-            .single();
-        if (error) {
-            return { success: false, message: currentLang === 'fr' ? 'Erreur lors de la mise à jour' : currentLang === 'zh' ? '更新时出错' : 'Error during update' };
-        }
-        return { success: true, data };
-    } catch (error) {
-        return { success: false, message: currentLang === 'fr' ? 'Erreur de connexion' : currentLang === 'zh' ? '连接错误' : 'Connection error' };
-    }
-}
-
 // ==================== 【新增】更新学生邮箱 ====================
 async function updateStudentEmailWrapper(userId, currentPassword, newEmail) {
     try {
@@ -277,9 +236,6 @@ const translations = {
         adminSpace: "Administration",
         teacherSpace: "Espace intervenant",
         studentSpace: "Espace étudiant",
-        spaceLabelStudent: "Espace étudiant",
-        spaceLabelTeacher: "Espace enseignant",
-        spaceLabelAdmin: "Espace administrateur",
         footerWechat: "WeChat: qfparis",
         navHome: "Accueil",
         navTests: "Tests en ligne",
@@ -401,12 +357,7 @@ const translations = {
         profileSuccessMessage: "Informations mises à jour avec succès",
         passwordMismatch: "Les mots de passe ne correspondent pas",
         currentPasswordError: "Mot de passe actuel incorrect",
-        mySpaceTitle: "Mes pages",
-        newUsernameLabel: "Nouveau nom d'utilisateur",
-        newUsernameHelp: "Laissez vide pour ne pas modifier",
-        nameTakenError: "Ce nom d'utilisateur est déjà utilisé",
         emailTakenError: "Cet email est déjà utilisé",
-        nameUpdated: "Nom d'utilisateur mis à jour",
         passwordUpdated: "Mot de passe mis à jour",
         emailUpdated: "Email mis à jour",
         loginRequired: "Connexion requise",
@@ -523,9 +474,6 @@ const translations = {
         adminSpace: "管理后台",
         teacherSpace: "教师空间",
         studentSpace: "学生空间",
-        spaceLabelStudent: "学生空间",
-        spaceLabelTeacher: "教师空间",
-        spaceLabelAdmin: "管理空间",
         footerWechat: "微信号: qfparis",
         navHome: "首页",
         navTests: "在线测试",
@@ -647,12 +595,7 @@ const translations = {
         profileSuccessMessage: "信息更新成功",
         passwordMismatch: "两次输入的密码不匹配",
         currentPasswordError: "当前密码错误",
-        mySpaceTitle: "我的页面",
-        newUsernameLabel: "新用户名",
-        newUsernameHelp: "留空则不修改",
-        nameTakenError: "该用户名已被使用",
         emailTakenError: "该邮箱已被使用",
-        nameUpdated: "用户名已更新",
         passwordUpdated: "密码已更新",
         emailUpdated: "邮箱已更新",
         loginRequired: "需要登录",
@@ -765,9 +708,6 @@ const translations = {
         adminSpace: "Administration",
         teacherSpace: "Teacher space",
         studentSpace: "Student space",
-        spaceLabelStudent: "Student space",
-        spaceLabelTeacher: "Teacher space",
-        spaceLabelAdmin: "Admin space",
         footerWechat: "WeChat: qfparis",
         navHome: "Home",
         navTests: "Online tests",
@@ -889,12 +829,7 @@ const translations = {
         profileSuccessMessage: "Information updated successfully",
         passwordMismatch: "The passwords do not match",
         currentPasswordError: "Current password is incorrect",
-        mySpaceTitle: "My pages",
-        newUsernameLabel: "New username",
-        newUsernameHelp: "Leave empty to keep unchanged",
-        nameTakenError: "This username is already taken",
         emailTakenError: "This email is already in use",
-        nameUpdated: "Username updated",
         passwordUpdated: "Password updated",
         emailUpdated: "Email updated",
         loginRequired: "Login required",
@@ -1109,19 +1044,6 @@ function generatePageToken(page, user) {
     return btoa(utf8String);
 }
 
-// ==================== Espace unique de l'utilisateur ====================
-// Une seule entrée « space » dans le menu utilisateur : le libellé dépend
-// du rôle (espace étudiant / enseignant / administrateur). La modale
-// qu'elle ouvre contient tout : infos personnelles, changement de mot de
-// passe et liens vers les pages de l'utilisateur.
-function getSpaceLabel(user) {
-    const t = translations[currentLang] || translations.fr;
-    const role = (user && user.role) || '';
-    if (role === 'admin') return t.spaceLabelAdmin || 'Espace administrateur';
-    if (role === 'teacher') return t.spaceLabelTeacher || 'Espace enseignant';
-    return t.spaceLabelStudent || 'Espace étudiant';
-}
-
 // ==================== 初始化认证UI ====================
 function initAuthUI() {
     const user = getCurrentUser();
@@ -1139,17 +1061,60 @@ function initAuthUI() {
         
         if (userDropdown) {
             const t = translations[currentLang] || translations.fr;
-            // Une seule entrée « space » (libellé selon le rôle : espace
-            // étudiant / enseignant / administrateur). Tout est dans la
-            // modale qu'elle ouvre : infos personnelles, mot de passe et
-            // liens vers les pages de l'utilisateur.
+            const userToken = generatePageToken('dashboard', user);
             let menuItems = '';
             
             menuItems += `
-                <a href="#" onclick="goToSpace()">
-                    <i class="fas fa-th-large"></i> <span>${getSpaceLabel(user)}</span>
+                <a href="#" onclick="showProfileModal()">
+                    <i class="fas fa-user-cog"></i> <span>${t.profileMenuItem || 'Mon profil'}</span>
                 </a>
             `;
+            
+            const studentTypes = ['t', 'm', 'r', 'n', 'etudiant', 'stu'];
+            if (studentTypes.includes(user.type) || studentTypes.includes(user.role)) {
+                const dashboardToken = generatePageToken('dashboard', user);
+                menuItems += `
+                    <a href="/dashboard-etudiant.html?token=${dashboardToken}&type=${user.type}" 
+                       class="progress-link"
+                       style="border-bottom: 1px solid var(--light-gray);">
+                        <i class="fas fa-chart-line" style="color: #6c5ce7;"></i> 
+                        <span style="font-weight: 600;">${t.learningProgressMenuItem || '📊 Mon apprentissage'}</span>
+                    </a>
+                `;
+            }
+            
+            if (roleMenuContainer) {
+                roleMenuContainer.innerHTML = '';
+                const userRole = user.role || user.type || '';
+                let roleMenuHtml = '';
+                
+                if (userRole === 'admin') {
+                    roleMenuHtml = `
+                        <a href="/admin.html?token=${userToken}" style="border-bottom: 1px solid var(--light-gray);">    <i class="fas fa-shield-alt"></i> 
+                            <span>${t.adminSpace || 'Administration'}</span>
+                        </a>
+                    `;
+                } else if (userRole === 'teacher') {
+                    roleMenuHtml = `
+                        <a href="/teacher.html?token=${encodeURIComponent(userToken)}" style="border-bottom: 1px solid var(--light-gray);">
+                            <i class="fas fa-chalkboard-user"></i> 
+                            <span>${t.teacherSpace || 'Espace intervenant'}</span>
+                        </a>
+                    `;
+               } else if (userRole === 'stu' || userRole === 'stu_all' || userRole === 'stu_fr') {
+                roleMenuHtml = `
+                    <a href="/student.html?token=${encodeURIComponent(userToken)}" style="border-bottom: 1px solid var(--light-gray);">
+                        <i class="fas fa-user-graduate"></i> 
+                        <span>${t.studentSpace || 'Espace étudiant'}</span>
+                    </a>
+                `;
+            }
+                
+                if (roleMenuHtml) {
+                    roleMenuContainer.innerHTML = roleMenuHtml;
+                    menuItems += roleMenuHtml;
+                }
+            }
             
             menuItems += `
                 <a href="#" onclick="logout()" class="logout-link" style="border-top: 1px solid var(--light-gray); margin-top: 4px; padding-top: 14px;">
@@ -1285,67 +1250,25 @@ async function handleLogin(event) {
     }
 }
 
-// ==================== Space unifié : une page, des onglets ====================
-// Le menu « Space » n'ouvre plus la modale profil : il va vers la page
-// unifiée space.html (infos personnelles + progression + cours, par rôle),
-// avec le même token que les autres pages protégées.
-function goToSpace() {
-    const user = getCurrentUser();
-    if (!user) return;
-    const dropdown = document.getElementById('userDropdown');
-    if (dropdown) dropdown.classList.remove('show');
-    const token = generatePageToken('space', user);
-    window.location.href = '/space.html?token=' + encodeURIComponent(token) + '&type=' + user.type;
-}
-
 // ==================== 显示个人资料模态框 ====================
 function showProfileModal() {
     const user = getCurrentUser();
     if (!user) return;
-    
-    document.getElementById('profileType').value = user.type;
-    document.getElementById('profileExpiry').value = user.expiryDate ? 
-        new Date(user.expiryDate).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'zh' ? 'zh-CN' : 'en-GB') : 
+
+    // Type : on lit le code brut (n / m / r / t) de la table users et on
+    // l'affiche avec le libellé du site (supabase-config getTypeLabel :
+    // n = DELF, r = DALF, m = TCF, t = TCF IRN), pas la lettre seule.
+    document.getElementById('profileType').value =
+        (window.supabaseAuth && typeof window.supabaseAuth.getTypeLabel === 'function')
+            ? window.supabaseAuth.getTypeLabel(user.type)
+            : (user.type || '-');
+    document.getElementById('profileExpiry').value = user.expiryDate ?
+        new Date(user.expiryDate).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'zh' ? 'zh-CN' : 'en-GB') :
         (currentLang === 'fr' ? 'Illimité' : currentLang === 'zh' ? '无限期' : 'Unlimited');
     document.getElementById('profileUsername').value = user.name;
     document.getElementById('profileEmail').value = user.email || '';
-    document.getElementById('newUsername').value = '';
-    renderProfileSpaceLinks();
-    document.getElementById('profileModalTitle').textContent = getSpaceLabel(user);
     document.getElementById('profileModal').classList.add('show');
     document.getElementById('userDropdown').classList.remove('show');
-}
-
-// ==================== Mon espace : liens vers les espaces de l'utilisateur ====================
-// (anciennement des entrées séparées du menu déroulant, fusionnées ici dans Mon profil)
-function renderProfileSpaceLinks() {
-    const container = document.getElementById('profileSpaceLinks');
-    if (!container) return;
-    const user = getCurrentUser();
-    if (!user) { container.innerHTML = ''; return; }
-    const t = translations[currentLang] || translations.fr;
-    const token = generatePageToken('dashboard', user);
-    const links = [];
-
-    const studentTypes = ['t', 'm', 'r', 'n', 'etudiant', 'stu'];
-    if (studentTypes.includes(user.type) || studentTypes.includes(user.role)) {
-        links.push('<a class="profile-space-link" href="/dashboard-etudiant.html?token=' + token + '&type=' + user.type + '">' +
-            '<i class="fas fa-chart-line"></i> <span>' + (t.learningProgressMenuItem || '📊 Mon apprentissage') + '</span></a>');
-    }
-
-    const userRole = user.role || user.type || '';
-    if (userRole === 'admin') {
-        links.push('<a class="profile-space-link" href="/admin.html?token=' + token + '">' +
-            '<i class="fas fa-shield-alt"></i> <span>' + (t.adminSpace || 'Administration') + '</span></a>');
-    } else if (userRole === 'teacher') {
-        links.push('<a class="profile-space-link" href="/teacher.html?token=' + encodeURIComponent(token) + '">' +
-            '<i class="fas fa-chalkboard-user"></i> <span>' + (t.teacherSpace || 'Espace intervenant') + '</span></a>');
-    } else if (userRole === 'stu' || userRole === 'stu_all' || userRole === 'stu_fr') {
-        links.push('<a class="profile-space-link" href="/student.html?token=' + encodeURIComponent(token) + '">' +
-            '<i class="fas fa-user-graduate"></i> <span>' + (t.studentSpace || 'Espace étudiant') + '</span></a>');
-    }
-
-    container.innerHTML = links.join('');
 }
 
 function closeProfileModal() {
@@ -1367,7 +1290,6 @@ async function updateProfile(event) {
     const newPassword = document.getElementById('newPassword').value.trim();
     const confirmPassword = document.getElementById('confirmPassword').value.trim();
     const newEmail = document.getElementById('newEmail').value.trim();
-    const newUsername = document.getElementById('newUsername').value.trim();
     
     const errorDiv = document.getElementById('profileError');
     const errorMessage = document.getElementById('profileErrorMessage');
@@ -1377,19 +1299,11 @@ async function updateProfile(event) {
     errorDiv.style.display = 'none';
     successDiv.style.display = 'none';
     
-    if (!newPassword && !newEmail && !newUsername) {
+    if (!newPassword && !newEmail) {
         errorDiv.style.display = 'flex';
         errorMessage.textContent = currentLang === 'fr' ? 
             'Veuillez modifier au moins un champ' : 
             currentLang === 'zh' ? '请至少修改一项' : 'Please change at least one field';
-        return;
-    }
-    
-    if (newUsername && newUsername.length < 2) {
-        errorDiv.style.display = 'flex';
-        errorMessage.textContent = currentLang === 'fr' ? 
-            "Le nom d'utilisateur doit contenir au moins 2 caractères" : 
-            currentLang === 'zh' ? '用户名至少需要2个字符' : 'The username must contain at least 2 characters';
         return;
     }
     
@@ -1435,18 +1349,6 @@ async function updateProfile(event) {
             } else {
                 user.email = newEmail;
                 changed.push(t.emailUpdated);
-                sessionStorage.setItem('currentUser', JSON.stringify(user));
-            }
-        }
-        
-        if (newUsername && newUsername !== user.name && !hasError) {
-            const nameResult = await updateStudentName(user.id, currentPassword, newUsername);
-            if (!nameResult.success) {
-                hasError = true;
-                errorMsg = nameResult.message;
-            } else {
-                user.name = newUsername;
-                changed.push(t.nameUpdated);
                 sessionStorage.setItem('currentUser', JSON.stringify(user));
             }
         }
@@ -1639,21 +1541,20 @@ function switchLanguage(lang) {
             const parent = span.closest('a');
             if (!parent) return;
             const html = parent.innerHTML;
-            if (html.includes('fa-th-large')) {
-                span.textContent = getSpaceLabel(user);
+            if (html.includes('fa-user-cog')) {
+                span.textContent = t.profileMenuItem || 'Mon profil';
+            } else if (html.includes('fa-chart-line')) {
+                span.textContent = t.learningProgressMenuItem || '📊 Mon apprentissage';
             } else if (html.includes('fa-sign-out-alt')) {
                 span.textContent = t.logoutMenuItem || 'Déconnexion';
+            } else if (html.includes('fa-shield-alt')) {
+                span.textContent = t.adminSpace || 'Administration';
+            } else if (html.includes('fa-chalkboard-user')) {
+                span.textContent = t.teacherSpace || 'Espace intervenant';
+            } else if (html.includes('fa-user-graduate')) {
+                span.textContent = t.studentSpace || 'Espace étudiant';
             }
         });
-    }
-
-    // La modale EST l'espace de l'utilisateur : on re-rend ses liens et
-    // son titre si elle est ouverte pendant le changement de langue.
-    const profileModal = document.getElementById('profileModal');
-    if (profileModal && profileModal.classList.contains('show')) {
-        renderProfileSpaceLinks();
-        const modalTitle = document.getElementById('profileModalTitle');
-        if (modalTitle) modalTitle.textContent = getSpaceLabel(user);
     }
     
     const feedbackTitle = document.getElementById('feedbackShowcaseTitle');
@@ -2104,7 +2005,6 @@ window.openLoginModal = openLoginModal;
 window.closeLoginModal = closeLoginModal;
 window.handleLogin = handleLogin;
 window.showProfileModal = showProfileModal;
-window.goToSpace = goToSpace;
 window.closeProfileModal = closeProfileModal;
 window.updateProfile = updateProfile;
 window.toggleUserMenu = toggleUserMenu;
