@@ -4,7 +4,7 @@
 const dict = {
     fr: {
         mainTitle: "Nos formations civiques",
-        mainSubtitle: "Association Mille Voiles / 千帆协会 - Préparez-vous à l'examen civique 2026",
+        mainSubtitle: "Association Mille Voiles - Préparez-vous à l'examen civique 2026",
         navBrand: "Mille Voiles",
         navBackText: "Retour",
         navDebutant: "Débutant",
@@ -12,7 +12,7 @@ const dict = {
         navAvance: "Avancé",
         heroTitle: "Choisissez la formation <span class=\"highlight\">adaptée à votre niveau</span>",
         heroDesc: "Trois parcours conçus pour vous accompagner pas à pas vers la réussite de l'examen civique.",
-        featuresTitle: "法国公民考试 · 培训",
+        featuresTitle: "Examen civique français · Formation",
         featuresSub: "À partir du 1er janvier 2026, toute demande de nationalité française, de carte de résident ou de carte de séjour pluriannuelle nécessite la réussite de l'examen civique. L'examen couvre l'histoire, la culture, les valeurs, les devoirs civiques et les compétences linguistiques. Avec une préparation adaptée, même un niveau de français modeste permet de réussir !",
         feature1Title: "🎓 Accompagnement personnalisé",
         feature1Desc: "Un programme sur mesure adapté à votre niveau de français et à votre progression.",
@@ -35,7 +35,7 @@ const dict = {
         audience6: "✅ Niveau de français débutant ou intermédiaire",
         ctaText: "<strong>Formation professionnelle + accompagnement personnalisé</strong>, pour réussir l'examen civique et franchir une nouvelle étape en France !",
         ctaBtn: "📩 Demander une évaluation gratuite",
-        cours1Title: "📘 初级课程 · Initiation",
+        cours1Title: "📘 Cours débutant · Initiation",
         cours1Price: "180€",
         cours1Subtitle: "👤 À qui s'adresse ce cours ?",
         cours1Audience: "Ce cours est conçu pour les personnes qui débutent totalement leur apprentissage :",
@@ -57,7 +57,7 @@ const dict = {
         cours1Module8: "✅ Révision générale et simulation",
         cours1Btn: "S'inscrire",
         cours1Next: "Voir le niveau suivant →",
-        cours2Title: "📘 中级课程 · Perfectionnement",
+        cours2Title: "📘 Cours intermédiaire · Perfectionnement",
         cours2Price: "100€",
         cours2Subtitle: "👤 À qui s'adresse ce cours ?",
         cours2Audience: "Ce cours est conçu pour les personnes qui ont déjà une base et souhaitent approfondir :",
@@ -79,7 +79,7 @@ const dict = {
         cours2Module8: "✅ Simulation d'examen complète",
         cours2Btn: "S'inscrire",
         cours2Next: "Voir le niveau suivant →",
-        cours3Title: "📘 高级课程 · Expertise",
+        cours3Title: "📘 Cours avancé · Expertise",
         cours3Price: "60€",
         cours3Subtitle: "👤 À qui s'adresse ce cours ?",
         cours3Audience: "Ce cours est conçu pour les personnes qui ont déjà une bonne maîtrise et veulent optimiser leurs chances :",
@@ -127,7 +127,6 @@ const dict = {
         fNav3: "Intermédiaire",
         fNav4: "Avancé",
         footerCopy: "© 2025-2026 Mille Voiles · Tous droits réservés",
-        footerCopyZh: "千帆协会 版权所有",
         modalTitle: "📩 Demande d'inscription",
         modalText: "Veuillez nous contacter par email ou WeChat pour vous inscrire à une formation.",
         modalCloseBtn: "Fermer"
@@ -257,7 +256,6 @@ const dict = {
         fNav3: "中级",
         fNav4: "高级",
         footerCopy: "© 2025-2026 千帆协会 · 版权所有",
-        footerCopyZh: "Association Mille Voiles · Tous droits réservés",
         modalTitle: "📩 报名咨询",
         modalText: "请通过邮件或微信联系我们报名课程。",
         modalCloseBtn: "关闭"
@@ -387,7 +385,6 @@ const dict = {
         fNav3: "Intermediate",
         fNav4: "Advanced",
         footerCopy: "© 2025-2026 Mille Voiles · All rights reserved",
-        footerCopyZh: "Mille Voiles Association · All rights reserved",
         modalTitle: "📩 Registration request",
         modalText: "Please contact us by email or WeChat to register for a course.",
         modalCloseBtn: "Close"
