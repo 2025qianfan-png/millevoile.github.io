@@ -65,6 +65,15 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
     display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem;
 }
 .back-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-2px); }
+.switch-space {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 8px 16px; flex-shrink: 0;
+    background: rgba(255,255,255,0.2); color: white;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 30px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    white-space: nowrap; transition: var(--transition);
+}
+.switch-space:hover { background: rgba(255,255,255,0.32); }
 
 .user-info {
     display: flex; align-items: center; gap: 8px;
@@ -783,6 +792,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <button class="lang-btn" id="langEnBtn" data-lang="en">EN</button>
 </div>
 <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> <span id="backBtnText">Retour</span></button>
+<a href="french-student.html" class="switch-space" id="switchFrancaisBtn" style="display:none;"><i class="fas fa-language"></i> <span data-i18n="switchFrancais">Français</span></a>
 <div class="user-info">
 <i class="fas fa-user-circle"></i>
 <span id="studentName">Chargement...</span>
@@ -1435,7 +1445,7 @@ const I18N = {
 
         selectOption: 'Sélectionnez',
         close: 'Fermer',
-        loading: 'Chargement...',
+        loading: 'Chargement...', switchFrancais: 'Français',
         errorLoading: 'Erreur de chargement',
 
         // 课程类型
@@ -1649,7 +1659,7 @@ const I18N = {
 
         selectOption: '请选择',
         close: '关闭',
-        loading: '加载中...',
+        loading: '加载中...', switchFrancais: '法语课程',
         errorLoading: '加载失败',
 
         course_ec: '1️⃣ 公民考试',
@@ -1845,7 +1855,7 @@ const I18N = {
         critExamPrepSub: 'Mock exams, past papers',
         selectOption: 'Select',
         close: 'Close',
-        loading: 'Loading...',
+        loading: 'Loading...', switchFrancais: 'French',
         errorLoading: 'Loading error',
         course_ec: '1️⃣ Civic exam',
         course_ec110: '📚 10-year card - Full',
@@ -2069,6 +2079,8 @@ async function init() {
         }
 
         document.getElementById('tabsNav').style.display = 'block';
+        // 互切门控：只有报了两门课的学生才显示去法语学生界面的按钮
+        if ((hasCivique && hasFrancais) || student.role === 'stu_all') document.getElementById('switchFrancaisBtn').style.display = '';
         if (!hasCivique) document.getElementById('tabCivique').classList.add('hidden');
         if (!hasFrancais) document.getElementById('tabFrancais').classList.add('hidden');
 

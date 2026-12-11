@@ -658,7 +658,7 @@
             <h1><i class="fas fa-chalkboard-user"></i> <span data-i18n="backend.teacherTitle">Espace Intervenant</span></h1>
             <div class="header-actions">
                 <a href="francais/" class="back-home" onclick="event.preventDefault();if(window.history.length>1){window.history.back();}else{window.location.href=(window.MVWithToken?MVWithToken('francais/'):'francais/');}"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
-                <a href="teacher.html" class="switch-space"><i class="fas fa-graduation-cap"></i> <span data-i18n="ft.switchCivique">Examen civique</span></a>
+                <a href="teacher.html" class="switch-space" id="switchCiviqueBtn" style="display:none;"><i class="fas fa-graduation-cap"></i> <span data-i18n="ft.switchCivique">Examen civique</span></a>
                 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
                 <div class="user-info">
                     <i class="fas fa-user-circle"></i>
@@ -1322,6 +1322,15 @@ function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallba
             }
             currentUser = user;
             document.getElementById('teacherName').textContent = user.name;
+            // 互切门控：按 id 查 users.modules，只有同时教公民考的老师才显示互切按钮；查不到不显示
+            try {
+                var _sb = window.supabaseAuth.getSupabaseClient();
+                var _r = await _sb.from('users').select('role,modules').eq('id', user.userId || user.id).single();
+                var _mods = (_r && _r.data && _r.data.modules) || [];
+                if (_mods.includes('civique') || (_r && _r.data && _r.data.role === 'admin')) {
+                    document.getElementById('switchCiviqueBtn').style.display = '';
+                }
+            } catch (e) { console.warn('互切权限查询失败:', e); }
             if (window.MVIdentity && window.supabaseAuth) {
                 window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.userId || user.id).then(function (n) {
                     if (n) document.getElementById('teacherName').textContent = dn(n, user.name);
