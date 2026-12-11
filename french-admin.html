@@ -105,6 +105,18 @@
             background: #c0392b;
             transform: translateY(-2px);
         }
+        .back-home {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .back-home:hover {
+            opacity: 0.8;
+        }
+        .back-home i {
+            margin-right: 6px;
+        }
 
         .main-nav {
             background: white;
@@ -771,11 +783,12 @@
         <div class="container">
             <h1><i class="fas fa-language"></i> <span data-i18n="backend.adminFrTitle">Administration Français</span></h1>
             <div class="header-actions">
+                <a href="francais/" class="back-home"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
+                <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button><button type="button" class="lang-btn" data-lang="en">EN</button></div>
                 <div class="user-info">
                     <i class="fas fa-user-circle"></i>
-                    <span id="adminName">Administrateur</span>
+                    <span id="adminName" data-i18n="fa.roleAdmin">Administrateur</span>
                 </div>
-                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="fa.logout">Déconnexion</span></button>
             </div>
         </div>
     </header>
@@ -1257,11 +1270,11 @@
     <!-- CONFIRM DIALOG -->
     <div class="confirm-dialog" id="confirmDialog">
         <div class="confirm-content">
-            <h3><i class="fas fa-exclamation-triangle"></i> Confirmer</h3>
+            <h3><i class="fas fa-exclamation-triangle"></i> <span data-i18n="fa.confirmTitle">Confirmer</span></h3>
             <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
             <div class="confirm-actions">
-                <button class="confirm-cancel" onclick="closeConfirmDialog()">Annuler</button>
-                <button class="confirm-delete" id="confirmDeleteBtn"><i class="fas fa-trash"></i> Confirmer</button>
+                <button class="confirm-cancel" data-i18n="fa.confirmCancel" onclick="closeConfirmDialog()">Annuler</button>
+                <button class="confirm-delete" id="confirmDeleteBtn"><i class="fas fa-trash"></i> <span data-i18n="fa.confirmOk">Confirmer</span></button>
             </div>
         </div>
     </div>
@@ -2163,6 +2176,9 @@
                 "fa.addBtn": "Ajouter",
                 "fa.allLevels": "Tous niveaux",
                 "fa.cancel": "Annuler",
+                "fa.confirmCancel": "Annuler",
+                "fa.confirmOk": "Confirmer",
+                "fa.confirmTitle": "Confirmer",
                 "fa.catGrammar": "📘 Grammaire",
                 "fa.catListening": "🎧 Compréhension orale",
                 "fa.catReading": "📕 Compréhension écrite",
@@ -2229,7 +2245,6 @@
                 "fa.roleTeacher": "Intervenant",
                 "fa.save": "Enregistrer",
                 "fa.loading": "Chargement...",
-                "fa.logout": "Déconnexion",
                 "fa.secCourses": "Gestion des cours",
                 "fa.secCoursesSub": "Cours de français pour tous niveaux",
                 "fa.secExams": "Gestion des examens",
@@ -2292,6 +2307,9 @@
                 "fa.addBtn": "添加",
                 "fa.allLevels": "所有级别",
                 "fa.cancel": "取消",
+                "fa.confirmCancel": "取消",
+                "fa.confirmOk": "确认",
+                "fa.confirmTitle": "确认",
                 "fa.catGrammar": "📘 语法",
                 "fa.catListening": "🎧 听力理解",
                 "fa.catReading": "📕 阅读理解",
@@ -2358,7 +2376,6 @@
                 "fa.roleTeacher": "授课老师",
                 "fa.save": "保存",
                 "fa.loading": "加载中…",
-                "fa.logout": "退出登录",
                 "fa.secCourses": "课程管理",
                 "fa.secCoursesSub": "各级别法语课程",
                 "fa.secExams": "考试管理",
@@ -2421,6 +2438,9 @@
                 "fa.addBtn": "Add",
                 "fa.allLevels": "All levels",
                 "fa.cancel": "Cancel",
+                "fa.confirmCancel": "Cancel",
+                "fa.confirmOk": "Confirm",
+                "fa.confirmTitle": "Confirmation",
                 "fa.catGrammar": "📘 Grammar",
                 "fa.catListening": "🎧 Listening",
                 "fa.catReading": "📕 Reading",
@@ -2487,7 +2507,6 @@
                 "fa.roleTeacher": "Teacher",
                 "fa.save": "Save",
                 "fa.loading": "Loading...",
-                "fa.logout": "Log out",
                 "fa.secCourses": "Course management",
                 "fa.secCoursesSub": "French courses for all levels",
                 "fa.secExams": "Exam management",
@@ -2562,15 +2581,6 @@
             if (okBtn) okBtn.innerHTML = '<i class="fas fa-trash"></i> ' + ok;
             document.getElementById('confirmDialog').style.display = 'flex';
         }
-
-        // ============================================================
-        // LOGOUT
-        // ============================================================
-        document.getElementById('logoutBtn').addEventListener('click', function() {
-            sessionStorage.clear();
-            localStorage.removeItem('french_user');
-            window.location.href = 'francais.html';
-        });
 
         // ============================================================
         // START
