@@ -1,13 +1,14 @@
 // ============================================================================
 // lang.js — Mille Voiles · 千帆协会 共享语言系统
 //
-// Règle unique : UNE seule clé, `siteLang` ('fr' | 'zh'), lue au chargement
+// Règle unique : UNE seule clé, `siteLang` ('fr' | 'zh' | 'en'), lue au chargement
 // de chaque page. Chaque page enregistre ensuite son propre dictionnaire
 // (MVLang.register) ; le dictionnaire partagé ci-dessous couvre la
 // navigation, le pied de page et les libellés communs.
 // - Le sélecteur de langue vit DANS la barre de navigation (jamais en
 //   barre sticky séparée). Si une page a une <nav class="main-nav"> sans
 //   sélecteur, lang.js en injecte un automatiquement.
+// - Langue anglaise ('en') : troisième langue, même clé siteLang.
 // - Chaîne manquante : on garde le texte d'origine (jamais de blanc), et
 //   un avertissement est émis en console pour compléter le dictionnaire.
 // - Les contenus pédagogiques ne sont pas traduits ici : les énoncés
@@ -25,7 +26,7 @@
     function getLang() {
         try {
             var saved = localStorage.getItem(KEY);
-            if (saved === 'fr' || saved === 'zh') return saved;
+            if (saved === 'fr' || saved === 'zh' || saved === 'en') return saved;
         } catch (e) { /* stockage indisponible : on reste en français */ }
         return 'fr';
     }
@@ -283,10 +284,126 @@
 
             'dev.title': '开发中',
             'dev.msg': '该板块正在开发中，敬请期待！'
+        },
+        en: {
+            'nav.home': 'Home',
+            'nav.back': 'Back',
+            'nav.cours': 'Courses',
+            'nav.users': 'Users',
+            'nav.french': 'French',
+            'nav.civique': 'Civic Exam',
+            'nav.flashcards': 'Flashcards',
+            'nav.valeurs': 'Values',
+            'nav.droits': 'Rights',
+            'nav.histoireCulture': 'History & Culture',
+            'nav.institutions': 'Institutions',
+            'nav.test': 'Test',
+            'nav.contact': 'Contact',
+            'nav.about': 'About',
+            'nav.formations': 'Our courses',
+            'nav.why': 'Why us',
+            'nav.login': 'Log in',
+            'nav.logout': 'Log out',
+            'btn.check': 'Check',
+            'btn.clear': 'Clear',
+            'btn.copy': 'Copy',
+            'btn.next': 'Next',
+            'btn.prev': 'Previous',
+            'btn.restart': 'Restart',
+            'btn.instructions': 'Instructions',
+            'btn.home': 'Home',
+            'btn.homeLong': 'Back to home',
+            'btn.close': 'Close',
+            'btn.cancel': 'Cancel',
+            'btn.save': 'Save',
+            'btn.submit': 'Submit',
+            'btn.start': 'Start',
+            'btn.back': 'Back',
+            'btn.login': 'Log in',
+            'btn.logout': 'Log out',
+            'btn.refresh': 'Refresh',
+            'common.loading': 'Loading...',
+            'footer.aboutTitle': 'About',
+            'footer.aboutText': 'Mille Voiles helps the Chinese community in France integrate, learn French and prepare for official exams.',
+            'footer.themesTitle': 'Topics',
+            'footer.contactTitle': 'Contact',
+            'footer.navTitle': 'Navigation',
+            'footer.copyShort': '© 2025 Mille Voiles Association / 千帆协会 - All rights reserved.',
+            'footer.legal': 'Legal notice',
+            'footer.privacy': 'Privacy policy',
+            'ex.ecouteTitle': '🎧 Listening comprehension',
+            'ex.grammaireTitle': '📘 French grammar',
+            'ex.lectureTitle': '📖 Reading comprehension',
+            'ex.ecritureTitle': '✍️ Writing',
+            'ex.examenTitle': '🏁 Mock exam',
+            'ex.examenSub': 'Full assessment: listening, reading, writing, speaking',
+            'ex.tcfOralTitle': 'TCF IRN · Speaking',
+            'ex.tcfOralSub': 'Practice the 3 tasks with an AI examiner',
+            'ex.task1': 'Task 1',
+            'ex.task2': 'Task 2',
+            'ex.task3': 'Task 3',
+            'ex.task1Sub': 'Introduction',
+            'ex.task2Sub': 'Interaction',
+            'ex.task3Sub': 'Opinion',
+            'ex.transcript': 'View transcript',
+            'ex.newSeries': 'New set',
+            'ex.history': 'History',
+            'ex.aiCorrection': 'AI correction',
+            'ex.chooseTopic': 'Choose a topic to start',
+            'ex.writePlaceholder': 'Select a topic and start writing...',
+            'ex.learn': 'Learn',
+            'ex.backToQuizList': 'Back to quiz list',
+            'ex.viewDetails': 'View details',
+            'ex.practice': 'Practise',
+            'ex.test': 'Test',
+            'test.instructions': 'Instructions',
+            'test.restart': 'Restart',
+            'test.home': 'Home',
+            'test.homeLong': 'Back to home',
+            'test.noLimit': '20 questions - No time limit',
+            'test.titleHistoire': 'French History and Culture',
+            'test.titleDroits': 'Rights and Obligations of Residents',
+            'test.titleInstallation': 'Everyday Life in France',
+            'test.titleInstitutions': 'Organisation of the Republic and European Institutions',
+            'test.titleValeurs': 'Values of the Republic and Secularism',
+            'test.titleAnnales': 'Past Papers Practice',
+            'test.titleSituation': 'Situational Exercises',
+            'test.titleGratuit': 'French Civic Test',
+            'test.subGratuit': 'Mock exam for the multi-year residence permit',
+            'test.titleEtudiant': 'Civic Test',
+            'test.chooseTitle': 'Choose your test',
+            'backend.teacherTitle': 'Teacher Space',
+            'backend.adminFrTitle': 'French Administration',
+            'backend.studentTitleFr': 'Student Space - French',
+            'backend.studentTitle': 'Student Space',
+            'backend.back': 'Back',
+            'backend.logout': 'Log out',
+            'backend.tabCivique': '📘 Civic Exam',
+            'backend.tabFrancais': '🇫🇷 French',
+            'backend.tabCalendar': '📅 Calendar',
+            'backend.tabStudents': '👨‍🎓 My students',
+            'backend.statUpcoming': '📅 Upcoming',
+            'backend.statInProgress': '🔄 In progress',
+            'backend.statCompleted': '✅ Completed',
+            'backend.statRemaining': '📚 Remaining',
+            'backend.statAvgStar': '⭐ Average score',
+            'backend.statHours': '📚 Hours taught',
+            'backend.statStudents': '👨‍🎓 Students',
+            'backend.coursesTitle': 'Course management',
+            'backend.coursesSub': 'Mille Voiles Association - Course planning and tracking',
+            'backend.statTotal': 'Total courses',
+            'backend.statMonth': 'This month',
+            'backend.statRate': 'Completion rate',
+            'backend.statAvg': 'Average score',
+            'error.title': 'Page not found',
+            'error.home': 'Back to home',
+            'dev.title': 'In development',
+            'dev.msg': 'This section is under development. Please come back soon!',
         }
     };
 
-    // Dictionnaires de page enregistrés via MVLang.register({fr:{},zh:{}})
+    // Dictionnaires de page enregistrés via MVLang.register({fr:{},zh:{},en:{}})
+    // ('en' facultatif : sans lui, la langue anglaise retombe sur le français).
     // (le dernier enregistré gagne en cas de clé en double).
     var pageDicts = [];
 
@@ -296,21 +413,22 @@
 
     // Recherche : dictionnaires de page d'abord, puis dictionnaire partagé,
     // puis l'autre langue (pour ne jamais laisser un blanc).
+    // Recherche : langue demandée d'abord (dictionnaires de page puis
+    // partagé), puis langues de secours — pour 'en' on retombe sur le
+    // français (langue d'origine du site, et langue des énoncés d'examen),
+    // puis le chinois. Ne laisse jamais un blanc.
+    var FALLBACKS = { fr: ['zh', 'en'], zh: ['fr', 'en'], en: ['fr', 'zh'] };
     function lookup(key, lang) {
-        var other = lang === 'fr' ? 'zh' : 'fr';
-        var i, v;
-        for (i = pageDicts.length - 1; i >= 0; i--) {
-            v = pageDicts[i][lang] && pageDicts[i][lang][key];
+        var langs = [lang].concat(FALLBACKS[lang] || ['fr', 'zh']);
+        var i, j, v;
+        for (j = 0; j < langs.length; j++) {
+            for (i = pageDicts.length - 1; i >= 0; i--) {
+                v = pageDicts[i][langs[j]] && pageDicts[i][langs[j]][key];
+                if (v !== undefined) return v;
+            }
+            v = shared[langs[j]] && shared[langs[j]][key];
             if (v !== undefined) return v;
         }
-        v = shared[lang] && shared[lang][key];
-        if (v !== undefined) return v;
-        for (i = pageDicts.length - 1; i >= 0; i--) {
-            v = pageDicts[i][other] && pageDicts[i][other][key];
-            if (v !== undefined) return v;
-        }
-        v = shared[other] && shared[other][key];
-        if (v !== undefined) return v;
         return undefined;
     }
 
@@ -329,12 +447,13 @@
         if (btn.getAttribute('data-lang')) return btn.getAttribute('data-lang');
         if (btn.id === 'langFr') return 'fr';
         if (btn.id === 'langZh') return 'zh';
+        if (btn.id === 'langEn') return 'en';
         return null;
     }
 
     function applyLang(lang) {
-        lang = (lang === 'fr' || lang === 'zh') ? lang : getLang();
-        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'fr';
+        lang = (lang === 'fr' || lang === 'zh' || lang === 'en') ? lang : getLang();
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : (lang === 'en' ? 'en' : 'fr');
 
         // 1) Attributs data-i18n / data-i18n-placeholder
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -352,6 +471,7 @@
         pageDicts.forEach(function (d) {
             Object.keys(d.fr || {}).forEach(function (k) { keys[k] = true; });
             Object.keys(d.zh || {}).forEach(function (k) { keys[k] = true; });
+            Object.keys(d.en || {}).forEach(function (k) { keys[k] = true; });
         });
         Object.keys(keys).forEach(function (key) {
             var el = document.getElementById(key);
@@ -380,10 +500,18 @@
         if (injectedStyle) return;
         injectedStyle = true;
         var st = document.createElement('style');
+        // Style unique et simple pour TOUS les sélecteurs de langue du site
+        // (FR / 中文 / EN) : mêmes taille, police, espacement, rayon et états,
+        // compact pour tenir sur une ligne en mobile sans couvrir le logo
+        // ni le hamburger. Injecté en dernier dans <head>, il prime sur les
+        // règles de même spécificité des pages.
         st.textContent = '.mv-lang-toggle{display:flex;gap:6px;align-items:center;margin-left:auto;flex-shrink:0}'
-            + '.mv-lang-toggle .lang-btn{background:transparent;border:1.5px solid currentColor;border-radius:30px;padding:4px 14px;font-weight:600;font-size:.8rem;color:inherit;cursor:pointer;opacity:.75}'
-            + '.mv-lang-toggle .lang-btn.active{background:#004080;border-color:#004080;color:#fff;opacity:1}'
-            + '.mv-lang-toggle .lang-btn:hover:not(.active){opacity:1}';
+            + '.lang-toggle,.language-toggle,.mv-lang-toggle{display:flex;gap:4px;align-items:center;flex-shrink:0}'
+            + '.lang-toggle .lang-btn,.language-toggle .lang-btn,.mv-lang-toggle .lang-btn{padding:5px 10px;font-size:.78rem;font-weight:600;min-width:44px;min-height:34px;border:1.5px solid currentColor;border-radius:30px;background:transparent;color:inherit;cursor:pointer;opacity:.75;white-space:nowrap;line-height:1.2}'
+            + '.lang-toggle .lang-btn i,.language-toggle .lang-btn i,.mv-lang-toggle .lang-btn i{display:none}'
+            + '.lang-toggle .lang-btn.active,.language-toggle .lang-btn.active,.mv-lang-toggle .lang-btn.active{background:#004080;border-color:#004080;color:#fff;opacity:1}'
+            + '.lang-toggle .lang-btn:hover:not(.active),.language-toggle .lang-btn:hover:not(.active),.mv-lang-toggle .lang-btn:hover:not(.active){opacity:1}'
+            + '@media (max-width:768px){.lang-toggle .lang-btn,.language-toggle .lang-btn,.mv-lang-toggle .lang-btn{padding:4px 8px;font-size:.75rem;min-width:40px;min-height:32px}}';
         document.head.appendChild(st);
     }
     function bindStaticSwitchers() {
@@ -393,6 +521,39 @@
             btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
         });
     }
+    // Ajoute un bouton EN à chaque sélecteur déjà présent en dur dans le
+    // HTML (FR / 中文), et normalise data-lang sur les boutons existants.
+    // Ne touche pas aux conteneurs sans bouton de langue (ex. bouton
+    // « Retour au site » des pages légales).
+    function ensureEnButtons() {
+        document.querySelectorAll('.lang-toggle, .language-toggle, .mv-lang-toggle').forEach(function (wrap) {
+            var btns = wrap.querySelectorAll('.lang-btn');
+            if (!btns.length) return;
+            var hasLang = false;
+            btns.forEach(function (b) {
+                if (b.getAttribute('data-lang') || b.id === 'langFr' || b.id === 'langZh'
+                    || (b.getAttribute('onclick') || '').indexOf('switchLanguage') >= 0) hasLang = true;
+            });
+            if (!hasLang) return;
+            btns.forEach(function (b) {
+                if (!b.getAttribute('data-lang')) {
+                    if (b.id === 'langFr') b.setAttribute('data-lang', 'fr');
+                    else if (b.id === 'langZh') b.setAttribute('data-lang', 'zh');
+                }
+            });
+            if (wrap.querySelector('[data-lang="en"]')) return;
+            var en = document.createElement('button');
+            en.type = 'button';
+            en.className = 'lang-btn';
+            if (!document.getElementById('langEn')) en.id = 'langEn';
+            en.setAttribute('data-lang', 'en');
+            en.setAttribute('aria-label', 'English');
+            en.textContent = 'EN';
+            en.addEventListener('click', function () { setLang('en'); });
+            wrap.appendChild(en);
+        });
+    }
+
     function injectSwitcher() {
         if (document.querySelector('.lang-btn, .language-toggle, .language-control')) return;
         var nav = document.querySelector('nav.main-nav');
@@ -400,7 +561,8 @@
         var wrap = document.createElement('div');
         wrap.className = 'lang-toggle mv-lang-toggle';
         wrap.innerHTML = '<button type="button" class="lang-btn" data-lang="fr">FR</button>'
-            + '<button type="button" class="lang-btn" data-lang="zh">中文</button>';
+            + '<button type="button" class="lang-btn" data-lang="zh">中文</button>'
+            + '<button type="button" class="lang-btn" data-lang="en">EN</button>';
         wrap.querySelectorAll('.lang-btn').forEach(function (btn) {
             btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
         });
@@ -415,7 +577,7 @@
     }
 
     function setLang(lang) {
-        if (lang !== 'fr' && lang !== 'zh') return;
+        if (lang !== 'fr' && lang !== 'zh' && lang !== 'en') return;
         saveLang(lang);
         applyLang(lang);
         fire(lang);
@@ -425,7 +587,7 @@
     // signalent le changement via cet événement : on applique alors les
     // dictionnaires partagés/enregistrés pour rester synchronisé.
     document.addEventListener('mv:langchange', function (e) {
-        if (e && e.detail && (e.detail.lang === 'fr' || e.detail.lang === 'zh')) applyLang(e.detail.lang);
+        if (e && e.detail && (e.detail.lang === 'fr' || e.detail.lang === 'zh' || e.detail.lang === 'en')) applyLang(e.detail.lang);
     });
 
 
@@ -451,6 +613,7 @@
         ensureSwitcherStyle();
         bindStaticSwitchers();
         injectSwitcher();
+        ensureEnButtons();
         applyLang(getLang());
         checkServiceWorker();
     }
