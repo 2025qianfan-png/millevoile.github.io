@@ -58,6 +58,12 @@ function verifyUser() {
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
+    // 法语课只允许法语角色：公民课学生 (role 'stu') 的 token 不能进法语考试页
+    if (!['stu_fr', 'stu_all', 'teacher', 'admin'].includes(userData.role)) {
+        showToast(t3('Accès réservé aux élèves de français', '仅限法语课学生', 'Reserved for French course students'), 'warning');
+        setTimeout(() => { window.location.href = '/francais/'; }, 1500);
+        return null;
+    }
     if (userData.expiry) {
         const expiryDate = new Date(userData.expiry);
         if (expiryDate < new Date()) {
