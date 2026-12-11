@@ -404,6 +404,18 @@
             visibility: visible;
         }
 
+        .flashcard .card-translation .card-zh {
+            display: block;
+        }
+
+        .flashcard .card-translation .card-en {
+            display: block;
+            font-size: 0.62em;
+            color: var(--medium-gray);
+            font-weight: 400;
+            margin-top: 0.35rem;
+        }
+
         .flashcard .card-hint {
             font-size: 0.85rem;
             color: var(--medium-gray);
@@ -779,6 +791,7 @@
         .icon-btn { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: none; background: var(--light-gray); color: var(--primary-blue); font-weight: 700; cursor: pointer; }
         .icon-btn:hover, .icon-btn.on { background: var(--primary-yellow); }
         .sentence-zh { margin: 0.5rem 0 0.1rem 2.9rem; color: var(--primary-blue); font-size: 0.95rem; }
+        .sentence-en { margin: 0.15rem 0 0.1rem 2.9rem; color: var(--medium-gray); font-size: 0.9rem; }
         .page-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
         .page-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: none; background: var(--light-gray); cursor: pointer; font-weight: 600; color: var(--primary-blue); }
         .page-num.active { background: var(--primary-blue); color: var(--white); }
@@ -792,7 +805,7 @@
             .sentence-row { flex-wrap: wrap; }
             .sentence-words { flex-basis: calc(100% - 3.2rem); }
             .sentence-actions { margin-left: auto; }
-            .sentence-zh { margin-left: 0.3rem; }
+            .sentence-zh, .sentence-en { margin-left: 0.3rem; }
         }
     </style>
 </head>
@@ -824,6 +837,11 @@
             <a href="#flashcards"><span data-i18n="nav.flashcards">Flashcards</span></a>
             <a href="../thematique-culture/"><span data-i18n="nav.histoireCulture">Histoire &amp; Culture</span></a>
             <a href="../examen-civique/#test"><span data-i18n="nav.test">Test</span></a>
+        </div>
+            <div class="lang-toggle mv-lang-toggle">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
     </nav>
 
@@ -868,7 +886,7 @@
                 <div class="card-type" id="cardType">NOM</div>
                 <div class="card-word" id="cardWord">—</div>
                 <div class="card-translation" id="cardTranslation">—</div>
-                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 朗读 · 滑动换词</span></div>
+                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 英文 + 朗读 · 滑动换词</span></div>
             </div>
 
 <div class="speak-row">
@@ -893,9 +911,9 @@
             <div class="sentence-viewport" id="sentenceContainer"></div>
 
             <div class="sentence-controls">
-                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 朗读 · 再点一下：标记「生词」</span></span>
+                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」</span></span>
                 <div class="btn-group">
-                    <button type="button" id="allZhBtn" class="action-small">显示全部中文</button>
+                    <button type="button" id="allZhBtn" class="action-small">显示全部翻译</button>
                     <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
                     <button id="nextPageBtn" class="action-small"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
                 </div>
@@ -1071,17 +1089,19 @@ function initHamburger() {
             "phrases": "phrases",
             "modeCards": "Cartes de mots",
             "modeSent": "Exercices de phrases",
-            "cardHint": "Cliquer : chinois + lecture · glisser pour changer de mot",
+            "cardHint": "Cliquer : chinois + anglais + lecture · glisser pour changer de mot",
             "speak": "Prononciation",
             "slow": "Lent",
             "autoSpeak": "Lecture auto au changement de mot",
             "sliderAria": "Aller à la carte numéro",
             "counterHint": "cliquer pour voir la traduction",
-            "sentHint": "Toucher un mot : chinois + lecture · retoucher : marquer « mot inconnu »",
-            "showAllZh": "Afficher tout le chinois",
-            "hideAllZh": "Masquer tout le chinois",
+            "sentHint": "Toucher un mot : chinois + anglais + lecture · retoucher : marquer « mot inconnu »",
+            "showAllZh": "Afficher toutes les traductions",
+            "hideAllZh": "Masquer toutes les traductions",
             "unknownTitle": "Mots inconnus :",
             "unknownNone": "Aucun marqué",
+                "playSentence": "Lire la phrase",
+                "showTrans": "Afficher la traduction de la phrase",
             "brand": "mille voiles",
             "themeValeurs": "Valeurs de la République",
             "themeInstitutions": "Institutions françaises",
@@ -1117,17 +1137,19 @@ function initHamburger() {
             "phrases": "句",
             "modeCards": "单词闪卡",
             "modeSent": "句子练习",
-            "cardHint": "点击：中文 + 朗读 · 滑动换词",
+            "cardHint": "点击：中文 + 英文 + 朗读 · 滑动换词",
             "speak": "发音",
             "slow": "慢速",
             "autoSpeak": "换词时自动朗读",
             "sliderAria": "跳到第几个单词",
             "counterHint": "点一下看中文翻译",
-            "sentHint": "点一下词：中文 + 朗读 · 再点一下：标记「生词」",
-            "showAllZh": "显示全部中文",
-            "hideAllZh": "隐藏全部中文",
+            "sentHint": "点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」",
+            "showAllZh": "显示全部翻译",
+            "hideAllZh": "隐藏全部翻译",
             "unknownTitle": "生词：",
             "unknownNone": "未标记",
+                "playSentence": "朗读整句",
+                "showTrans": "显示整句翻译",
             "brand": "千帆",
             "themeValeurs": "共和国价值观",
             "themeInstitutions": "法国制度",
@@ -1163,17 +1185,19 @@ function initHamburger() {
             "phrases": "sentences",
             "modeCards": "Word flashcards",
             "modeSent": "Sentence practice",
-            "cardHint": "Tap: Chinese + read aloud · swipe to change word",
+            "cardHint": "Tap: Chinese + English + read aloud · swipe to change word",
             "speak": "Pronounce",
             "slow": "Slow",
             "autoSpeak": "Auto read aloud on word change",
             "sliderAria": "Jump to word number",
             "counterHint": "tap to see the translation",
-            "sentHint": "Tap a word: Chinese + read aloud · tap again: mark as “unknown word”",
-            "showAllZh": "Show all Chinese",
-            "hideAllZh": "Hide all Chinese",
+            "sentHint": "Tap a word: Chinese + English + read aloud · tap again: mark as “unknown word”",
+            "showAllZh": "Show all translations",
+            "hideAllZh": "Hide all translations",
             "unknownTitle": "Unknown words:",
             "unknownNone": "None marked",
+                "playSentence": "Read the sentence aloud",
+                "showTrans": "Show the sentence translation",
             "brand": "mille voiles",
             "themeValeurs": "Values of the Republic",
             "themeInstitutions": "French institutions",
@@ -1203,8 +1227,16 @@ function initHamburger() {
             "pagerPrev": "Module 3 · Rights and citizenship",
             "pagerNext": "Module 5 · Everyday life in France"
         }
-    };
-        if (window.MVLang && MVLang.register) MVLang.register(FC_I18N);
+    };            if (window.MVLang && MVLang.register) {
+                // Les attributs sont data-i18n="fc.*" : enregistrer avec le préfixe,
+                // sinon lookup('fc.h1') ne trouve rien et l'interface ne change pas de langue.
+                const fcPrefixed = {};
+                ['fr', 'zh', 'en'].forEach(l => {
+                    fcPrefixed[l] = {};
+                    Object.keys(FC_I18N[l] || {}).forEach(k => { fcPrefixed[l]['fc.' + k] = FC_I18N[l][k]; });
+                });
+                MVLang.register(fcPrefixed);
+            }
         function fct(k) {
             const lang = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr');
             const b = FC_I18N[lang] || FC_I18N.fr;
@@ -1221,68 +1253,69 @@ function initHamburger() {
             const sl = $('cardSlider'); if (sl) sl.setAttribute('aria-label', fct('sliderAria'));
             if (words[cardIndex]) $('cardType').textContent = typeLabel(words[cardIndex].type);
             refreshZhBtn();
-            if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }
-            if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
-        }
+            if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }                if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
+                const sv = $('sentenceView');
+                if (sv && sv.style.display !== 'none' && typeof renderPage === 'function') renderPage();
+            }
         document.addEventListener('mv:langchange', applyFCLang);
     const words = [
-        { type:"Date", french:"1789 - Révolution française", chinese:"1789年 - 法国大革命" },
-        { type:"Date", french:"1789 - Déclaration des droits de l'homme", chinese:"1789年 - 人权宣言" },
-        { type:"Date", french:"1799 - Coup d'État de Napoléon", chinese:"1799年 - 拿破仑雾月政变" },
-        { type:"Date", french:"1804 - Premier Empire (Napoléon Ier)", chinese:"1804年 - 第一帝国（拿破仑一世）" },
-        { type:"Date", french:"1804 - Code civil", chinese:"1804年 - 民法典" },
-        { type:"Date", french:"1848 - Abolition de l'esclavage", chinese:"1848年 - 废除奴隶制" },
-        { type:"Date", french:"1881-1882 - Lois Jules Ferry", chinese:"1881-1882年 - 茹费理教育法" },
-        { type:"Date", french:"1905 - Loi de séparation Église-État", chinese:"1905年 - 政教分离法" },
-        { type:"Date", french:"1914-1918 - Première Guerre mondiale", chinese:"1914-1918年 - 第一次世界大战" },
-        { type:"Date", french:"1939-1945 - Seconde Guerre mondiale", chinese:"1939-1945年 - 第二次世界大战" },
-        { type:"Date", french:"18 juin 1940 - Appel du général de Gaulle", chinese:"1940年6月18日 - 戴高乐将军号召" },
-        { type:"Date", french:"6 juin 1944 - Débarquement de Normandie", chinese:"1944年6月6日 - 诺曼底登陆" },
-        { type:"Date", french:"août 1944 - Libération de Paris", chinese:"1944年8月 - 巴黎解放" },
-        { type:"Événement", french:"Shoah - Génocide des Juifs", chinese:"大屠杀 - 犹太种族灭绝" },
-        { type:"Date", french:"1940-1944 - Régime de Vichy", chinese:"1940-1944年 - 维希政权" },
-        { type:"Date", french:"1944 - Droit de vote des femmes", chinese:"1944年 - 妇女选举权" },
-        { type:"Date", french:"1945 - Création de la Sécurité sociale", chinese:"1945年 - 社会保险建立" },
-        { type:"Date", french:"1946-1958 - IVème République", chinese:"1946-1958年 - 第四共和国" },
-        { type:"Date", french:"1958 - Vème République", chinese:"1958年 - 第五共和国" },
-        { type:"Date", french:"1981 - Abolition de la peine de mort", chinese:"1981年 - 废除死刑" },
-        { type:"Date", french:"2000 - Quinquennat présidentiel", chinese:"2000年 - 总统任期五年" },
-        { type:"Date", french:"2013 - Mariage pour tous", chinese:"2013年 - 同性婚姻合法化" },
-        { type:"Date", french:"2024 - IVG dans la Constitution", chinese:"2024年 - 堕胎权入宪" },
-        { type:"Conflit", french:"1946-1954 - Guerre d'Indochine", chinese:"1946-1954年 - 印度支那战争" },
-        { type:"Conflit", french:"1954-1962 - Guerre d'Algérie", chinese:"1954-1962年 - 阿尔及利亚战争" },
-        { type:"Construction", french:"1951 - CECA", chinese:"1951年 - 欧洲煤钢共同体" },
-        { type:"Construction", french:"1957 - Traité de Rome", chinese:"1957年 - 罗马条约" },
-        { type:"Construction", french:"1992 - Traité de Maastricht", chinese:"1992年 - 马斯特里赫特条约" },
-        { type:"Construction", french:"2002 - Euro", chinese:"2002年 - 欧元启用" },
-        { type:"Démographie", french:"68,6 millions d'habitants", chinese:"6860万居民" },
-        { type:"Démographie", french:"81 % vivent en ville", chinese:"81%居住在城市" },
-        { type:"Tourisme", french:"1ère destination touristique mondiale", chinese:"世界第一大旅游目的地" },
-        { type:"Économie", french:"7ème puissance économique mondiale", chinese:"世界第七大经济体" },
-        { type:"Outre-mer", french:"Guadeloupe (Caraïbes)", chinese:"瓜德罗普（加勒比）" },
-        { type:"Outre-mer", french:"Martinique (Caraïbes)", chinese:"马提尼克（加勒比）" },
-        { type:"Outre-mer", french:"Guyane (Amérique du Sud)", chinese:"法属圭亚那（南美）" },
-        { type:"Outre-mer", french:"La Réunion (océan Indien)", chinese:"留尼汪（印度洋）" },
-        { type:"Outre-mer", french:"Mayotte (océan Indien)", chinese:"马约特（印度洋）" },
-        { type:"Écrivain", french:"Jean de La Fontaine", chinese:"让·德·拉封丹" },
-        { type:"Écrivain", french:"Molière", chinese:"莫里哀" },
-        { type:"Écrivain", french:"Victor Hugo", chinese:"维克多·雨果" },
-        { type:"Écrivain", french:"Baudelaire", chinese:"波德莱尔" },
-        { type:"Écrivain", french:"George Sand", chinese:"乔治·桑" },
-        { type:"Écrivain", french:"Simone de Beauvoir", chinese:"西蒙娜·德·波伏娃" },
-        { type:"Écrivain", french:"Albert Camus", chinese:"阿尔贝·加缪" },
-        { type:"Écrivain", french:"Marguerite Yourcenar", chinese:"玛格丽特·尤瑟纳尔" },
-        { type:"Peintre", french:"Eugène Delacroix", chinese:"欧仁·德拉克罗瓦" },
-        { type:"Peintre", french:"Paul Cézanne", chinese:"保罗·塞尚" },
-        { type:"Peintre", french:"Claude Monet", chinese:"克劳德·莫奈" },
-        { type:"Peintre", french:"Auguste Renoir", chinese:"奥古斯特·雷诺阿" },
-        { type:"Peintre", french:"Marc Chagall", chinese:"马克·夏加尔" },
-        { type:"Musicien", french:"Claude Debussy", chinese:"克劳德·德彪西" },
-        { type:"Musicien", french:"Edith Piaf", chinese:"伊迪丝·琵雅芙" },
-        { type:"Sculpteur", french:"Auguste Rodin", chinese:"奥古斯特·罗丹" },
-        { type:"Sculpteur", french:"Camille Claudel", chinese:"卡米尔·克洛岱尔" },
-        { type:"Géographie", french:"Pays frontaliers: Belgique, Luxembourg, Allemagne, Suisse, Italie, Monaco, Andorre, Espagne", chinese:"邻国:比利时/卢森堡/德国/瑞士/意大利/摩纳哥/安道尔/西班牙" },
-        { type:"Géographie", french:"Mers: Mer du Nord, Manche, Atlantique, Méditerranée", chinese:"海域:北海/英吉利海峡/大西洋/地中海" }
+        { type: "Date", french: "1789 - Révolution française", chinese: "1789年 - 法国大革命", english: "1789 - French Revolution" },
+        { type: "Date", french: "1789 - Déclaration des droits de l'homme", chinese: "1789年 - 人权宣言", english: "1789 - Declaration of the Rights of Man" },
+        { type: "Date", french: "1799 - Coup d'État de Napoléon", chinese: "1799年 - 拿破仑雾月政变", english: "1799 - Napoleon's coup d'état" },
+        { type: "Date", french: "1804 - Premier Empire (Napoléon Ier)", chinese: "1804年 - 第一帝国（拿破仑一世）", english: "1804 - First Empire (Napoleon I)" },
+        { type: "Date", french: "1804 - Code civil", chinese: "1804年 - 民法典", english: "1804 - Civil Code" },
+        { type: "Date", french: "1848 - Abolition de l'esclavage", chinese: "1848年 - 废除奴隶制", english: "1848 - Abolition of slavery" },
+        { type: "Date", french: "1881-1882 - Lois Jules Ferry", chinese: "1881-1882年 - 茹费理教育法", english: "1881-1882 - Jules Ferry education laws" },
+        { type: "Date", french: "1905 - Loi de séparation Église-État", chinese: "1905年 - 政教分离法", english: "1905 - Law on the separation of Church and State" },
+        { type: "Date", french: "1914-1918 - Première Guerre mondiale", chinese: "1914-1918年 - 第一次世界大战", english: "1914-1918 - First World War" },
+        { type: "Date", french: "1939-1945 - Seconde Guerre mondiale", chinese: "1939-1945年 - 第二次世界大战", english: "1939-1945 - Second World War" },
+        { type: "Date", french: "18 juin 1940 - Appel du général de Gaulle", chinese: "1940年6月18日 - 戴高乐将军号召", english: "18 June 1940 - General de Gaulle's Appeal" },
+        { type: "Date", french: "6 juin 1944 - Débarquement de Normandie", chinese: "1944年6月6日 - 诺曼底登陆", english: "6 June 1944 - Normandy landings (D-Day)" },
+        { type: "Date", french: "août 1944 - Libération de Paris", chinese: "1944年8月 - 巴黎解放", english: "August 1944 - Liberation of Paris" },
+        { type: "Événement", french: "Shoah - Génocide des Juifs", chinese: "大屠杀 - 犹太种族灭绝", english: "Shoah - Genocide of the Jews (the Holocaust)" },
+        { type: "Date", french: "1940-1944 - Régime de Vichy", chinese: "1940-1944年 - 维希政权", english: "1940-1944 - Vichy regime" },
+        { type: "Date", french: "1944 - Droit de vote des femmes", chinese: "1944年 - 妇女选举权", english: "1944 - Women's right to vote" },
+        { type: "Date", french: "1945 - Création de la Sécurité sociale", chinese: "1945年 - 社会保险建立", english: "1945 - Creation of Social Security" },
+        { type: "Date", french: "1946-1958 - IVème République", chinese: "1946-1958年 - 第四共和国", english: "1946-1958 - Fourth Republic" },
+        { type: "Date", french: "1958 - Vème République", chinese: "1958年 - 第五共和国", english: "1958 - Fifth Republic" },
+        { type: "Date", french: "1981 - Abolition de la peine de mort", chinese: "1981年 - 废除死刑", english: "1981 - Abolition of the death penalty" },
+        { type: "Date", french: "2000 - Quinquennat présidentiel", chinese: "2000年 - 总统任期五年", english: "2000 - Five-year presidential term" },
+        { type: "Date", french: "2013 - Mariage pour tous", chinese: "2013年 - 同性婚姻合法化", english: "2013 - Marriage for all (same-sex marriage legalised)" },
+        { type: "Date", french: "2024 - IVG dans la Constitution", chinese: "2024年 - 堕胎权入宪", english: "2024 - Abortion rights (IVG) in the Constitution" },
+        { type: "Conflit", french: "1946-1954 - Guerre d'Indochine", chinese: "1946-1954年 - 印度支那战争", english: "1946-1954 - Indochina War" },
+        { type: "Conflit", french: "1954-1962 - Guerre d'Algérie", chinese: "1954-1962年 - 阿尔及利亚战争", english: "1954-1962 - Algerian War" },
+        { type: "Construction", french: "1951 - CECA", chinese: "1951年 - 欧洲煤钢共同体", english: "1951 - ECSC (European Coal and Steel Community)" },
+        { type: "Construction", french: "1957 - Traité de Rome", chinese: "1957年 - 罗马条约", english: "1957 - Treaty of Rome" },
+        { type: "Construction", french: "1992 - Traité de Maastricht", chinese: "1992年 - 马斯特里赫特条约", english: "1992 - Maastricht Treaty" },
+        { type: "Construction", french: "2002 - Euro", chinese: "2002年 - 欧元启用", english: "2002 - Euro introduced" },
+        { type: "Démographie", french: "68,6 millions d'habitants", chinese: "6860万居民", english: "68.6 million inhabitants" },
+        { type: "Démographie", french: "81 % vivent en ville", chinese: "81%居住在城市", english: "81% live in cities" },
+        { type: "Tourisme", french: "1ère destination touristique mondiale", chinese: "世界第一大旅游目的地", english: "world's leading tourist destination" },
+        { type: "Économie", french: "7ème puissance économique mondiale", chinese: "世界第七大经济体", english: "world's seventh-largest economy" },
+        { type: "Outre-mer", french: "Guadeloupe (Caraïbes)", chinese: "瓜德罗普（加勒比）", english: "Guadeloupe (Caribbean)" },
+        { type: "Outre-mer", french: "Martinique (Caraïbes)", chinese: "马提尼克（加勒比）", english: "Martinique (Caribbean)" },
+        { type: "Outre-mer", french: "Guyane (Amérique du Sud)", chinese: "法属圭亚那（南美）", english: "French Guiana (South America)" },
+        { type: "Outre-mer", french: "La Réunion (océan Indien)", chinese: "留尼汪（印度洋）", english: "Réunion (Indian Ocean)" },
+        { type: "Outre-mer", french: "Mayotte (océan Indien)", chinese: "马约特（印度洋）", english: "Mayotte (Indian Ocean)" },
+        { type: "Écrivain", french: "Jean de La Fontaine", chinese: "让·德·拉封丹", english: "Jean de La Fontaine (writer)" },
+        { type: "Écrivain", french: "Molière", chinese: "莫里哀", english: "Molière (writer / playwright)" },
+        { type: "Écrivain", french: "Victor Hugo", chinese: "维克多·雨果", english: "Victor Hugo (writer)" },
+        { type: "Écrivain", french: "Baudelaire", chinese: "波德莱尔", english: "Baudelaire (poet / writer)" },
+        { type: "Écrivain", french: "George Sand", chinese: "乔治·桑", english: "George Sand (writer)" },
+        { type: "Écrivain", french: "Simone de Beauvoir", chinese: "西蒙娜·德·波伏娃", english: "Simone de Beauvoir (writer / philosopher)" },
+        { type: "Écrivain", french: "Albert Camus", chinese: "阿尔贝·加缪", english: "Albert Camus (writer)" },
+        { type: "Écrivain", french: "Marguerite Yourcenar", chinese: "玛格丽特·尤瑟纳尔", english: "Marguerite Yourcenar (writer)" },
+        { type: "Peintre", french: "Eugène Delacroix", chinese: "欧仁·德拉克罗瓦", english: "Eugène Delacroix (painter)" },
+        { type: "Peintre", french: "Paul Cézanne", chinese: "保罗·塞尚", english: "Paul Cézanne (painter)" },
+        { type: "Peintre", french: "Claude Monet", chinese: "克劳德·莫奈", english: "Claude Monet (painter)" },
+        { type: "Peintre", french: "Auguste Renoir", chinese: "奥古斯特·雷诺阿", english: "Auguste Renoir (painter)" },
+        { type: "Peintre", french: "Marc Chagall", chinese: "马克·夏加尔", english: "Marc Chagall (painter)" },
+        { type: "Musicien", french: "Claude Debussy", chinese: "克劳德·德彪西", english: "Claude Debussy (composer / musician)" },
+        { type: "Musicien", french: "Edith Piaf", chinese: "伊迪丝·琵雅芙", english: "Edith Piaf (singer / musician)" },
+        { type: "Sculpteur", french: "Auguste Rodin", chinese: "奥古斯特·罗丹", english: "Auguste Rodin (sculptor)" },
+        { type: "Sculpteur", french: "Camille Claudel", chinese: "卡米尔·克洛岱尔", english: "Camille Claudel (sculptor)" },
+        { type: "Géographie", french: "Pays frontaliers: Belgique, Luxembourg, Allemagne, Suisse, Italie, Monaco, Andorre, Espagne", chinese: "邻国:比利时/卢森堡/德国/瑞士/意大利/摩纳哥/安道尔/西班牙", english: "Bordering countries: Belgium, Luxembourg, Germany, Switzerland, Italy, Monaco, Andorra, Spain" },
+        { type: "Géographie", french: "Mers: Mer du Nord, Manche, Atlantique, Méditerranée", chinese: "海域:北海/英吉利海峡/大西洋/地中海", english: "Seas: North Sea, English Channel, Atlantic Ocean, Mediterranean Sea" }
     ];
 
     // ===== 模块四 句子 =====
@@ -1323,6 +1356,10 @@ function initHamburger() {
     // ===== 逐词释义（词组优先匹配）=====
     const dict = {"11":"11","14":"14","8":"8","a":"有；（助动词）已","à":"在；到；对","albert":"阿尔贝（人名）","angleterre":"英国","année":"年份","auguste":"奥古斯特（人名）","aujourd'hui":"今天","beauvoir":"波伏娃（姓）","camus":"加缪（姓）","capitale":"首都","célèbre":"著名的；庆祝","célèbre-t-on":"人们庆祝","cette":"这个","chaîne":"链；山脉","chanteuse":"女歌手","correspond":"对应；纪念","coule":"流经","dans":"在…里","date":"日期；始于","de":"的；从","débuté":"开始","département":"省","devenu":"成为","école":"学校","eiffel":"埃菲尔","en":"在；以","entre":"在…之间","espagne":"西班牙","est":"是","est-ce":"是否","est-il":"（他/它）是否","est-on":"我们是否处于","et":"和","était":"曾是","été":"曾经；已被","eu":"（avoir 的过去分词）","euro":"欧元","exécuté":"被处决","férié":"放假的","fête-t-on":"人们庆祝","fleuve":"河流","fondé":"创立","français":"法国的；法语","française":"法国的","france":"法国","gratuite":"免费的","guerre":"战争","hugo":"雨果（姓）","ier":"一世","île":"岛","italie":"意大利","jour":"日子","juillet":"七月","la":"（阴性冠词）","laïque":"世俗的","le":"（阳性冠词）","lieu":"地点","louvre":"卢浮宫","mai":"五月","mer":"海","molière":"莫里哀","mondiale":"世界的","monnaie":"货币","montagnes":"山","napoléon":"拿破仑","novembre":"十一月","obligatoire":"义务的；强制的","outre-mer":"海外","peintre":"画家","pendant":"在…期间","première":"第一","quand":"什么时候","que":"什么；…（连词）","quel":"哪个","quelle":"哪个","qui":"谁；…的人","quoi":"什么","rendu":"使变得","république":"共和国","révolution":"革命","rodin":"罗丹（姓）","roi":"国王","se":"自己（反身代词）","seconde":"第二","shoah":"纳粹大屠杀","simone":"西蒙娜（人名）","situe":"位于","située":"位于","tour":"塔","trouve":"位于","un":"一个","une":"一个","ve":"第五","victor":"维克多（人名）","ville":"城市","qu'est-ce":"什么是"};
     const phrases = {"qu'est-ce que":"什么是","qu'est-ce qu'une":"什么是一个","qu'est-ce qu'un":"什么是一个","qu'est-ce qui":"什么东西","est-ce que":"…吗（疑问句）","est-ce légal":"是否合法","se passe-t-il":"会发生什么","y a-t-il":"有（多少）","a eu lieu":"发生了","ont lieu":"举行","à quoi sert":"有什么用","à partir de":"从…起","combien de temps":"多长时间","depuis quand":"从什么时候起","de quand date":"是什么时候的","en cas de":"如果发生…","en cas d'accident":"发生事故时","en même temps":"同时","en tant que":"作为","au nom de":"以…名义","à la place d'une autre":"代替另一个人","à la fin de":"在…结束时","à la fin du":"在…结束时","il est interdit":"禁止","fait référence":"涉及","font partie de":"是…的成员","par terre":"在地上","parce qu'il":"因为他","jusqu'à quel âge":"到几岁","à quel âge":"几岁时","14 juillet":"7月14日（国庆日）","11 novembre":"11月11日（一战停战日）","8 mai":"5月8日（二战胜利日）","1er janvier":"1月1日","premier ministre":"总理","assemblée nationale":"国民议会","union européenne":"欧盟","commission européenne":"欧盟委员会","parlement européen":"欧洲议会","députés européens":"欧洲议会议员","élections européennes":"欧洲议会选举","élections législatives":"立法选举","élections municipales":"市镇选举","élections présidentielles":"总统选举","journée de l'europe":"欧洲日","traité de maastricht":"马斯特里赫特条约","état de droit":"法治国家","pouvoir exécutif":"行政权","pouvoir législatif":"立法权","autorité judiciaire":"司法机关","séparation des pouvoirs":"权力分立","suffrage universel":"普选","partis politiques":"政党","conseil municipal":"市议会","défenseur des droits":"权利捍卫者（独立官职）","monnaie unique":"单一货币","palais de l'élysée":"爱丽舍宫（总统府）","hôtel de matignon":"马提尼翁宫（总理府）","république française":"法兰西共和国","ve république":"第五共和国","révolution française":"法国大革命","fête nationale":"国庆节","hymne national":"国歌","drapeau français":"法国国旗","principe de laïcité":"世俗原则","charte de la laïcité":"世俗原则宪章","charte de l'environnement":"环境宪章","liberté d'expression":"言论自由","liberté d'association":"结社自由","liberté de circulation":"行动自由","liberté de la presse":"新闻自由","liberté individuelle":"个人自由","libertés individuelles":"个人自由","services publics":"公共服务","service public":"公共服务","agents publics":"公务人员","signes religieux":"宗教标志","titre de séjour":"居留证","déclaration des droits de l'homme et du citoyen":"《人权和公民权宣言》","peine de mort":"死刑","traite des êtres humains":"贩卖人口","dignité humaine":"人的尊严","droit de grève":"罢工权","droit syndical":"工会权利","droit de vote":"投票权","réseaux sociaux":"社交网络","ordre public":"公共秩序","intérêt général":"公共利益","personne en danger":"处于危险中的人","machine à laver":"洗衣机","napoléon ier":"拿破仑一世","seconde guerre mondiale":"第二次世界大战","première guerre mondiale":"第一次世界大战","jour férié":"法定假日","département d'outre-mer":"海外省","chaîne de montagnes":"山脉","tour eiffel":"埃菲尔铁塔","victor hugo":"维克多·雨果","simone de beauvoir":"西蒙娜·德·波伏娃","albert camus":"阿尔贝·加缪","auguste rodin":"奥古斯特·罗丹","carte vitale":"医保卡","mutuelle santé":"补充医疗互助保险","permis de conduire":"驾照","bail locatif":"房屋租约","congé parental d'éducation":"育儿假","conseil de prud'hommes":"劳资法庭","france travail":"法国就业署","contrat de travail":"劳动合同","allocations chômage":"失业金","école maternelle":"幼儿园","école élémentaire":"小学","école publique":"公立学校","instruction obligatoire":"义务教育","établissements scolaires":"学校","vacances scolaires":"学校假期","cantine scolaire":"学校食堂","parents d'élève":"学生家长","en situation de handicap":"有残疾的","autorité parentale":"亲权（父母监护权）","numéro d'urgence":"紧急电话号码","médecin traitant":"主治医生","assurance maladie":"医疗保险","accès aux soins":"就医","fait-elle référence":"它涉及","plus longtemps que":"比…时间更长"};
+    // ===== English glosses (shown together with Chinese on flip / tap) =====
+    const sentenceEn = {"En quelle année a débuté la Révolution française ?":"In what year did the French Revolution begin?","Qui était Napoléon Ier ?":"Who was Napoleon I?","Dans quelle République est-on aujourd'hui ?":"Which Republic are we in today?","Qu'est-ce que la Shoah ?":"What is the Shoah?","Qui a rendu l'école gratuite, laïque et obligatoire ?":"Who made school free, secular and compulsory?","Quand a eu lieu la Seconde Guerre mondiale ?":"When did the Second World War take place?","Quand a eu lieu la Première Guerre mondiale ?":"When did the First World War take place?","Le 11 novembre est un jour férié. À quoi correspond cette date ?":"11 November is a public holiday. What does this date correspond to?","Qui a fondé la Ve République ?":"Who founded the Fifth Republic?","Que célèbre-t-on le 14 juillet ?":"What is celebrated on 14 July?","Quel fleuve coule en France ?":"Which river flows in France?","Quelle est la capitale de la France ?":"What is the capital of France?","Quelle île est un département d'outre-mer français ?":"Which island is a French overseas department?","Quelle mer se situe entre la France et l'Angleterre ?":"Which sea lies between France and England?","Qui était Molière ?":"Who was Molière?","Qui était Victor Hugo ?":"Who was Victor Hugo?","Qui était Simone de Beauvoir ?":"Who was Simone de Beauvoir?","Qui était Albert Camus ?":"Who was Albert Camus?","Qu'est-ce que le Louvre ?":"What is the Louvre?","Dans quelle ville se trouve la tour Eiffel ?":"In which city is the Eiffel Tower located?","Quel roi de France a été exécuté pendant la Révolution ?":"Which king of France was executed during the Revolution?","En quelle année l'euro est-il devenu la monnaie française ?":"In what year did the euro become the French currency?","Que fête-t-on le 8 mai ?":"What is celebrated on 8 May?","Quelle chaîne de montagnes est située entre la France et l'Italie ?":"Which mountain range is located between France and Italy?","Quelle chaîne de montagnes est située entre la France et l'Espagne ?":"Which mountain range is located between France and Spain?","Quel peintre est français ?":"Which painter is French?","Qui était Auguste Rodin ?":"Who was Auguste Rodin?","Qui était une chanteuse française célèbre ?":"Who was a famous French female singer?"};
+    const dictEn = {"8":"8","11":"11","14":"14","a":"has; (auxiliary) has","à":"at; to; for","albert":"Albert (first name)","angleterre":"England","année":"year","auguste":"Auguste (first name)","aujourd'hui":"today","beauvoir":"Beauvoir (surname)","camus":"Camus (surname)","capitale":"capital (city)","célèbre":"famous; celebrates","célèbre-t-on":"is celebrated; do people celebrate","cette":"this","chaîne":"chain; mountain range","chanteuse":"female singer","correspond":"corresponds to; commemorates","coule":"flows","dans":"in","date":"date; dates from","de":"of; from","débuté":"begun; started","département":"department","devenu":"become","école":"school","eiffel":"Eiffel","en":"in; by","entre":"between; among","espagne":"Spain","est":"is","est-ce":"is it (question marker)","est-il":"is he/it","est-on":"are we; is one","et":"and","était":"was","été":"been","eu":"had (past participle of avoir)","euro":"euro","exécuté":"executed","férié":"public holiday; non-working","fête-t-on":"is celebrated; do people celebrate","fleuve":"river","fondé":"founded","français":"French","française":"French (feminine)","france":"France","gratuite":"free of charge (feminine)","guerre":"war","hugo":"Hugo (surname)","ier":"the First (Ier)","île":"island","italie":"Italy","jour":"day","juillet":"July","la":"(feminine article)","laïque":"secular","le":"(masculine article)","lieu":"place","louvre":"Louvre","mai":"May","mer":"sea","molière":"Molière","mondiale":"world; global (feminine)","monnaie":"currency","montagnes":"mountains","napoléon":"Napoleon","novembre":"November","obligatoire":"compulsory; mandatory","outre-mer":"overseas","peintre":"painter","pendant":"during","première":"first (feminine)","quand":"when","que":"what; that (conjunction)","quel":"which; what","quelle":"which; what (feminine)","qui":"who; who/that","quoi":"what","rendu":"made; rendered","république":"republic","révolution":"revolution","rodin":"Rodin (surname)","roi":"king","se":"oneself (reflexive pronoun)","seconde":"second (feminine)","shoah":"Holocaust; Shoah","simone":"Simone (first name)","situe":"is located","située":"located (feminine)","tour":"tower","trouve":"is located","un":"a; one (masculine)","une":"a; one (feminine)","ve":"fifth (Ve)","victor":"Victor (first name)","ville":"city; town","qu'est-ce":"what is"};
+    const phrasesEn = {"qu'est-ce que":"what is","qu'est-ce qu'une":"what is a","qu'est-ce qu'un":"what is a","qu'est-ce qui":"what (thing)","est-ce que":"question marker (is/do...?)","est-ce légal":"is it legal","se passe-t-il":"what happens","y a-t-il":"is/are there (how many)","a eu lieu":"took place","ont lieu":"take place / are held","à quoi sert":"what is it for","à partir de":"from / starting from","combien de temps":"how long","depuis quand":"since when","de quand date":"when does ... date from","en cas de":"in case of","en cas d'accident":"in case of an accident","en même temps":"at the same time","en tant que":"as","au nom de":"in the name of","à la place d'une autre":"in place of another person","à la fin de":"at the end of","à la fin du":"at the end of","il est interdit":"it is forbidden","fait référence":"refers to","font partie de":"are part of / are members of","par terre":"on the ground","parce qu'il":"because he","jusqu'à quel âge":"until what age","à quel âge":"at what age","14 juillet":"14 July (National Day)","11 novembre":"11 November (Armistice Day, end of WWI)","8 mai":"8 May (Victory Day, end of WWII)","1er janvier":"1 January","premier ministre":"Prime Minister","assemblée nationale":"National Assembly","union européenne":"European Union (EU)","commission européenne":"European Commission","parlement européen":"European Parliament","députés européens":"Members of the European Parliament (MEPs)","élections européennes":"European elections","élections législatives":"legislative elections","élections municipales":"municipal elections","élections présidentielles":"presidential elections","journée de l'europe":"Europe Day","traité de maastricht":"Maastricht Treaty","état de droit":"rule-of-law state","pouvoir exécutif":"executive power","pouvoir législatif":"legislative power","autorité judiciaire":"judicial authority","séparation des pouvoirs":"separation of powers","suffrage universel":"universal suffrage","partis politiques":"political parties","conseil municipal":"municipal council","défenseur des droits":"Defender of Rights (independent ombudsman)","monnaie unique":"single currency","palais de l'élysée":"Élysée Palace (presidential palace)","hôtel de matignon":"Hôtel de Matignon (Prime Minister's residence)","république française":"French Republic","ve république":"Fifth Republic","révolution française":"French Revolution","fête nationale":"National Day","hymne national":"national anthem","drapeau français":"French flag","principe de laïcité":"principle of secularism (laïcité)","charte de la laïcité":"Charter of Secularism","charte de l'environnement":"Charter for the Environment","liberté d'expression":"freedom of expression","liberté d'association":"freedom of association","liberté de circulation":"freedom of movement","liberté de la presse":"freedom of the press","liberté individuelle":"individual freedom","libertés individuelles":"individual freedoms","services publics":"public services","service public":"public service","agents publics":"public employees","signes religieux":"religious symbols","titre de séjour":"residence permit","déclaration des droits de l'homme et du citoyen":"Declaration of the Rights of Man and of the Citizen","peine de mort":"death penalty","traite des êtres humains":"human trafficking","dignité humaine":"human dignity","droit de grève":"right to strike","droit syndical":"trade union rights","droit de vote":"right to vote","réseaux sociaux":"social networks","ordre public":"public order","intérêt général":"public interest","personne en danger":"person in danger","machine à laver":"washing machine","napoléon ier":"Napoleon I","seconde guerre mondiale":"Second World War","première guerre mondiale":"First World War","jour férié":"public holiday","département d'outre-mer":"overseas department","chaîne de montagnes":"mountain range","tour eiffel":"Eiffel Tower","victor hugo":"Victor Hugo","simone de beauvoir":"Simone de Beauvoir","albert camus":"Albert Camus","auguste rodin":"Auguste Rodin","carte vitale":"Carte Vitale (health insurance card)","mutuelle santé":"supplementary health insurance (mutuelle)","permis de conduire":"driving licence","bail locatif":"rental lease","congé parental d'éducation":"parental leave","conseil de prud'hommes":"labour court (conseil de prud'hommes)","france travail":"France Travail (public employment service)","contrat de travail":"employment contract","allocations chômage":"unemployment benefits","école maternelle":"nursery school / kindergarten","école élémentaire":"elementary school","école publique":"public school","instruction obligatoire":"compulsory education","établissements scolaires":"schools","vacances scolaires":"school holidays","cantine scolaire":"school canteen","parents d'élève":"parents of a pupil","en situation de handicap":"with a disability","autorité parentale":"parental authority","numéro d'urgence":"emergency number","médecin traitant":"primary care doctor","assurance maladie":"health insurance","accès aux soins":"access to healthcare","fait-elle référence":"does it refer to","plus longtemps que":"longer than"};
 
     const UNIT = 4;
     const PER_PAGE = 10;
@@ -1411,7 +1448,9 @@ function initHamburger() {
         $('cardType').textContent = typeLabel(w.type);
         $('cardWord').textContent = w.french;
         $('cardWord').classList.toggle('long', w.french.length > 28);
-        cardTrans.textContent = w.chinese;
+        cardTrans.textContent = '';
+        cardTrans.appendChild(el('span', 'card-zh', w.chinese));
+        if (w.english) cardTrans.appendChild(el('span', 'card-en', w.english));
         cardTrans.classList.remove('visible');
         $('cardSlider').value = cardIndex + 1;
         store.set('card-' + UNIT, cardIndex);
@@ -1451,13 +1490,14 @@ function initHamburger() {
                 const keys = part.map(norm);
                 let key = keys.join(' ');
                 if (!own(phrases, key)) key = [keys[0].replace(ELISION, ''), ...keys.slice(1)].join(' ');
-                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], n };
+                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], en: phrasesEn[key] || '', n };
             }
             if (!hit) {
                 const full = norm(tokens[i]);
                 const base = full.replace(ELISION, '');
                 const zh = own(dict, full) ? dict[full] : (own(dict, base) ? dict[base] : '');
-                hit = { text: tokens[i], zh, n: 1 };
+                const en = own(dictEn, full) ? dictEn[full] : (own(dictEn, base) ? dictEn[base] : '');
+                hit = { text: tokens[i], zh, en, n: 1 };
             }
             out.push(hit);
             i += hit.n;
@@ -1490,7 +1530,7 @@ function initHamburger() {
                 const chip = el('button', 'word-chip', seg.text);
                 chip.type = 'button';
                 chip.dataset.key = key;
-                chip.appendChild(el('span', 'chip-translate', seg.zh || '（暂无释义）'));
+                chip.appendChild(el('span', 'chip-translate', (seg.zh || '（暂无释义）') + (seg.en ? ' · ' + seg.en : '')));
                 if (unknown.has(key)) chip.classList.add('unknown');
                 chip.addEventListener('click', () => {
                     speak(french);
@@ -1499,7 +1539,7 @@ function initHamburger() {
                         return;
                     }
                     if (unknown.has(key)) unknown.delete(key);
-                    else unknown.set(key, [french, seg.zh]);
+                    else unknown.set(key, [french, seg.zh, seg.en || '']);
                     box.querySelectorAll('.word-chip').forEach(c => c.classList.toggle('unknown', unknown.has(c.dataset.key)));
                     updateUnknownList();
                 });
@@ -1510,24 +1550,27 @@ function initHamburger() {
             const actions = el('div', 'sentence-actions');
             const play = el('button', 'icon-btn');
             play.type = 'button';
-            play.title = '朗读整句';
-            play.setAttribute('aria-label', '朗读整句');
+            play.title = fct('playSentence');
+            play.setAttribute('aria-label', fct('playSentence'));
             play.appendChild(el('i', 'fas fa-volume-up'));
             play.addEventListener('click', () => speak(sentence));
             const zhBtn = el('button', 'icon-btn zh-btn', '中');
             zhBtn.type = 'button';
-            zhBtn.title = '显示整句中文';
+            zhBtn.title = fct('showTrans');
             actions.append(play, zhBtn);
             row.appendChild(actions);
 
             const zh = el('div', 'sentence-zh', sentenceZh[sentence] || '');
+            const en = el('div', 'sentence-en', sentenceEn[sentence] || '');
             zh.hidden = !showAllZh;
+            en.hidden = !showAllZh;
             zhBtn.classList.toggle('on', showAllZh);
             zhBtn.addEventListener('click', () => {
                 zh.hidden = !zh.hidden;
+                en.hidden = zh.hidden;
                 zhBtn.classList.toggle('on', !zh.hidden);
             });
-            item.append(row, zh);
+            item.append(row, zh, en);
             box.appendChild(item);
         });
         $('pageNumbers').querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === page));
@@ -1547,8 +1590,8 @@ function initHamburger() {
     function updateUnknownList() {
         const box = $('unknownDisplay');
         box.textContent = unknown.size ? '' : fct('unknownNone');
-        unknown.forEach(([french, zh]) => {
-            const b = el('button', 'unknown-word', french + ' · ' + zh);
+        unknown.forEach(([french, zh, en]) => {
+            const b = el('button', 'unknown-word', french + ' · ' + zh + (en ? ' · ' + en : ''));
             b.type = 'button';
             b.addEventListener('click', () => speak(french));
             box.appendChild(b);

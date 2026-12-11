@@ -410,6 +410,18 @@
             visibility: visible;
         }
 
+        .flashcard .card-translation .card-zh {
+            display: block;
+        }
+
+        .flashcard .card-translation .card-en {
+            display: block;
+            font-size: 0.62em;
+            color: var(--medium-gray);
+            font-weight: 400;
+            margin-top: 0.35rem;
+        }
+
         .flashcard .card-hint {
             font-size: 0.85rem;
             color: var(--medium-gray);
@@ -868,6 +880,7 @@
         .icon-btn { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: none; background: var(--light-gray); color: var(--primary-blue); font-weight: 700; cursor: pointer; }
         .icon-btn:hover, .icon-btn.on { background: var(--primary-yellow); }
         .sentence-zh { margin: 0.5rem 0 0.1rem 2.9rem; color: var(--primary-blue); font-size: 0.95rem; }
+        .sentence-en { margin: 0.15rem 0 0.1rem 2.9rem; color: var(--medium-gray); font-size: 0.9rem; }
         .page-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
         .page-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: none; background: var(--light-gray); cursor: pointer; font-weight: 600; color: var(--primary-blue); }
         .page-num.active { background: var(--primary-blue); color: var(--white); }
@@ -881,7 +894,7 @@
             .sentence-row { flex-wrap: wrap; }
             .sentence-words { flex-basis: calc(100% - 3.2rem); }
             .sentence-actions { margin-left: auto; }
-            .sentence-zh { margin-left: 0.3rem; }
+            .sentence-zh, .sentence-en { margin-left: 0.3rem; }
         }
     </style>
 </head>
@@ -915,6 +928,11 @@
             <a href="#flashcards"><span data-i18n="nav.flashcards">Flashcards</span></a>
             <a href="../thematique-culture/"><span data-i18n="nav.histoireCulture">Histoire &amp; Culture</span></a>
             <a href="../examen-civique/#test"><span data-i18n="nav.test">Test</span></a>
+        </div>
+            <div class="lang-toggle mv-lang-toggle">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
     </nav>
 
@@ -964,7 +982,7 @@
                 <div class="card-type" id="cardType">NOM</div>
                 <div class="card-word" id="cardWord">—</div>
                 <div class="card-translation" id="cardTranslation">—</div>
-                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 朗读 · 滑动换词</span></div>
+                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 英文 + 朗读 · 滑动换词</span></div>
             </div>
 
 <div class="speak-row">
@@ -990,9 +1008,9 @@
             <div class="sentence-viewport" id="sentenceContainer"></div>
 
             <div class="sentence-controls">
-                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 朗读 · 再点一下：标记「生词」</span></span>
+                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」</span></span>
                 <div class="btn-group">
-                    <button type="button" id="allZhBtn" class="action-small">显示全部中文</button>
+                    <button type="button" id="allZhBtn" class="action-small">显示全部翻译</button>
                     <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
                     <button id="nextPageBtn" class="action-small"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
                 </div>
@@ -1167,17 +1185,19 @@ function initHamburger() {
             "phrases": "phrases",
             "modeCards": "Cartes de mots",
             "modeSent": "Exercices de phrases",
-            "cardHint": "Cliquer : chinois + lecture · glisser pour changer de mot",
+            "cardHint": "Cliquer : chinois + anglais + lecture · glisser pour changer de mot",
             "speak": "Prononciation",
             "slow": "Lent",
             "autoSpeak": "Lecture auto au changement de mot",
             "sliderAria": "Aller à la carte numéro",
             "counterHint": "cliquer pour voir la traduction",
-            "sentHint": "Toucher un mot : chinois + lecture · retoucher : marquer « mot inconnu »",
-            "showAllZh": "Afficher tout le chinois",
-            "hideAllZh": "Masquer tout le chinois",
+            "sentHint": "Toucher un mot : chinois + anglais + lecture · retoucher : marquer « mot inconnu »",
+            "showAllZh": "Afficher toutes les traductions",
+            "hideAllZh": "Masquer toutes les traductions",
             "unknownTitle": "Mots inconnus :",
             "unknownNone": "Aucun marqué",
+                "playSentence": "Lire la phrase",
+                "showTrans": "Afficher la traduction de la phrase",
             "brand": "mille voiles",
             "themeValeurs": "Valeurs de la République",
             "themeInstitutions": "Institutions françaises",
@@ -1212,17 +1232,19 @@ function initHamburger() {
             "phrases": "句",
             "modeCards": "单词闪卡",
             "modeSent": "句子练习",
-            "cardHint": "点击：中文 + 朗读 · 滑动换词",
+            "cardHint": "点击：中文 + 英文 + 朗读 · 滑动换词",
             "speak": "发音",
             "slow": "慢速",
             "autoSpeak": "换词时自动朗读",
             "sliderAria": "跳到第几个单词",
             "counterHint": "点一下看中文翻译",
-            "sentHint": "点一下词：中文 + 朗读 · 再点一下：标记「生词」",
-            "showAllZh": "显示全部中文",
-            "hideAllZh": "隐藏全部中文",
+            "sentHint": "点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」",
+            "showAllZh": "显示全部翻译",
+            "hideAllZh": "隐藏全部翻译",
             "unknownTitle": "生词：",
             "unknownNone": "未标记",
+                "playSentence": "朗读整句",
+                "showTrans": "显示整句翻译",
             "brand": "千帆",
             "themeValeurs": "共和国价值观",
             "themeInstitutions": "法国制度",
@@ -1257,17 +1279,19 @@ function initHamburger() {
             "phrases": "sentences",
             "modeCards": "Word flashcards",
             "modeSent": "Sentence practice",
-            "cardHint": "Tap: Chinese + read aloud · swipe to change word",
+            "cardHint": "Tap: Chinese + English + read aloud · swipe to change word",
             "speak": "Pronounce",
             "slow": "Slow",
             "autoSpeak": "Auto read aloud on word change",
             "sliderAria": "Jump to word number",
             "counterHint": "tap to see the translation",
-            "sentHint": "Tap a word: Chinese + read aloud · tap again: mark as “unknown word”",
-            "showAllZh": "Show all Chinese",
-            "hideAllZh": "Hide all Chinese",
+            "sentHint": "Tap a word: Chinese + English + read aloud · tap again: mark as “unknown word”",
+            "showAllZh": "Show all translations",
+            "hideAllZh": "Hide all translations",
             "unknownTitle": "Unknown words:",
             "unknownNone": "None marked",
+                "playSentence": "Read the sentence aloud",
+                "showTrans": "Show the sentence translation",
             "brand": "mille voiles",
             "themeValeurs": "Values of the Republic",
             "themeInstitutions": "French institutions",
@@ -1296,8 +1320,16 @@ function initHamburger() {
             "banner": "Module 5 · Everyday life in France",
             "pagerPrev": "Module 4 · History and geography"
         }
-    };
-        if (window.MVLang && MVLang.register) MVLang.register(FC_I18N);
+    };            if (window.MVLang && MVLang.register) {
+                // Les attributs sont data-i18n="fc.*" : enregistrer avec le préfixe,
+                // sinon lookup('fc.h1') ne trouve rien et l'interface ne change pas de langue.
+                const fcPrefixed = {};
+                ['fr', 'zh', 'en'].forEach(l => {
+                    fcPrefixed[l] = {};
+                    Object.keys(FC_I18N[l] || {}).forEach(k => { fcPrefixed[l]['fc.' + k] = FC_I18N[l][k]; });
+                });
+                MVLang.register(fcPrefixed);
+            }
         function fct(k) {
             const lang = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr');
             const b = FC_I18N[lang] || FC_I18N.fr;
@@ -1314,87 +1346,88 @@ function initHamburger() {
             const sl = $('cardSlider'); if (sl) sl.setAttribute('aria-label', fct('sliderAria'));
             if (words[cardIndex]) $('cardType').textContent = typeLabel(words[cardIndex].type);
             refreshZhBtn();
-            if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }
-            if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
-        }
+            if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }                if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
+                const sv = $('sentenceView');
+                if (sv && sv.style.display !== 'none' && typeof renderPage === 'function') renderPage();
+            }
         document.addEventListener('mv:langchange', applyFCLang);
     const words = [
-        { type:"Administration", french:"domiciliation", chinese:"住所登记" },
-        { type:"Administration", french:"adresse administrative", chinese:"行政地址" },
-        { type:"Droits", french:"droits civils", chinese:"公民权利" },
-        { type:"Fiscalité", french:"avis d'imposition", chinese:"税单" },
-        { type:"Logement", french:"justificatif de domicile", chinese:"住址证明" },
-        { type:"Logement", french:"quittance de loyer", chinese:"租金收据" },
-        { type:"Transport", french:"permis de conduire", chinese:"驾照" },
-        { type:"Transport", french:"carte grise", chinese:"车辆登记证" },
-        { type:"Transport", french:"assurance automobile", chinese:"汽车保险" },
-        { type:"Transport", french:"code de la route", chinese:"交通法规" },
-        { type:"Formation", french:"Compte Personnel de Formation (CPF)", chinese:"个人培训账户" },
-        { type:"Administration", french:"préfecture", chinese:"省政府" },
-        { type:"Séjour", french:"titre de séjour", chinese:"居留证" },
-        { type:"Séjour", french:"visa long séjour", chinese:"长期签证" },
-        { type:"Assurance", french:"responsabilité civile", chinese:"民事责任险" },
-        { type:"Logement", french:"assurance habitation", chinese:"住房保险" },
-        { type:"Fiscalité", french:"déclaration de revenus", chinese:"收入申报" },
-        { type:"Nationalité", french:"naturalisation", chinese:"入籍" },
-        { type:"Nationalité", french:"nationalité française", chinese:"法国国籍" },
-        { type:"État civil", french:"acte de naissance", chinese:"出生证明" },
-        { type:"État civil", french:"livret de famille", chinese:"户口本" },
-        { type:"Famille", french:"mariage civil", chinese:"世俗婚姻" },
-        { type:"Famille", french:"PACS", chinese:"民事互助契约" },
-        { type:"Décès", french:"certificat de décès", chinese:"死亡证明" },
-        { type:"Logement", french:"logement social", chinese:"社会住房" },
-        { type:"Logement", french:"bail", chinese:"租约" },
-        { type:"Logement", french:"bailleur", chinese:"房东" },
-        { type:"Logement", french:"locataire", chinese:"租户" },
-        { type:"Logement", french:"charges", chinese:"杂费" },
-        { type:"Logement", french:"préavis", chinese:"提前通知" },
-        { type:"Logement", french:"état des lieux", chinese:"房屋状况说明" },
-        { type:"Urgence", french:"SAMU", chinese:"紧急医疗救助" },
-        { type:"Urgence", french:"pompiers", chinese:"消防员" },
-        { type:"Sécurité", french:"gendarmerie", chinese:"宪兵队" },
-        { type:"Justice", french:"infraction", chinese:"违法" },
-        { type:"Santé", french:"médecin traitant", chinese:"主治医生" },
-        { type:"Santé", french:"médecin spécialiste", chinese:"专科医生" },
-        { type:"Santé", french:"pharmacien", chinese:"药剂师" },
-        { type:"Santé", french:"Assurance Maladie", chinese:"医疗保险" },
-        { type:"Santé", french:"complémentaire santé", chinese:"补充医疗保险" },
-        { type:"Santé", french:"mutuelle", chinese:"互助保险" },
-        { type:"Santé", french:"carte Vitale", chinese:"医保卡" },
-        { type:"Santé", french:"secret médical", chinese:"医疗保密" },
-        { type:"Santé", french:"vaccination", chinese:"疫苗接种" },
-        { type:"Santé", french:"prévention", chinese:"预防" },
-        { type:"Santé", french:"santé mentale", chinese:"心理健康" },
-        { type:"Emploi", french:"France Travail", chinese:"法国就业署" },
-        { type:"Emploi", french:"recherche d'emploi", chinese:"找工作" },
-        { type:"Emploi", french:"créer un CV", chinese:"创建简历" },
-        { type:"Emploi", french:"lettre de motivation", chinese:"动机信" },
-        { type:"Emploi", french:"entretien", chinese:"面试" },
-        { type:"Prestations", french:"RSA", chinese:"就业团结收入" },
-        { type:"Formation", french:"Mission locale", chinese:"青年就业服务" },
-        { type:"Administration", french:"OFII", chinese:"法国移民与融入局" },
-        { type:"Travail", french:"contrat de travail", chinese:"劳动合同" },
-        { type:"Travail", french:"CDI", chinese:"长期合同" },
-        { type:"Travail", french:"CDD", chinese:"定期合同" },
-        { type:"Travail", french:"temps plein", chinese:"全职" },
-        { type:"Travail", french:"temps partiel", chinese:"兼职" },
-        { type:"Travail", french:"licenciement", chinese:"解雇" },
-        { type:"Travail", french:"démission", chinese:"辞职" },
-        { type:"Travail", french:"SMIC", chinese:"法定最低工资" },
-        { type:"Travail", french:"bulletin de paie", chinese:"工资单" },
-        { type:"Travail", french:"congés payés", chinese:"带薪假期" },
-        { type:"Justice", french:"Conseil de Prud'hommes", chinese:"劳资法庭" },
-        { type:"Justice", french:"discrimination", chinese:"歧视" },
-        { type:"Travail", french:"Inspection du travail", chinese:"劳动监察局" },
-        { type:"Éducation", french:"école obligatoire", chinese:"义务教育" },
-        { type:"Éducation", french:"maternelle", chinese:"幼儿园" },
-        { type:"Éducation", french:"primaire", chinese:"小学" },
-        { type:"Éducation", french:"collège", chinese:"初中" },
-        { type:"Éducation", french:"lycée", chinese:"高中" },
-        { type:"Éducation", french:"baccalauréat", chinese:"业士文凭" },
-        { type:"Éducation", french:"école publique", chinese:"公立学校" },
-        { type:"Éducation", french:"école privée", chinese:"私立学校" },
-        { type:"Éducation", french:"bulletin scolaire", chinese:"成绩单" }
+        { type: "Administration", french: "domiciliation", chinese: "住所登记", english: "domiciliation (registered address service)" },
+        { type: "Administration", french: "adresse administrative", chinese: "行政地址", english: "administrative address" },
+        { type: "Droits", french: "droits civils", chinese: "公民权利", english: "civil rights" },
+        { type: "Fiscalité", french: "avis d'imposition", chinese: "税单", english: "tax notice / tax assessment" },
+        { type: "Logement", french: "justificatif de domicile", chinese: "住址证明", english: "proof of address" },
+        { type: "Logement", french: "quittance de loyer", chinese: "租金收据", english: "rent receipt" },
+        { type: "Transport", french: "permis de conduire", chinese: "驾照", english: "driving licence" },
+        { type: "Transport", french: "carte grise", chinese: "车辆登记证", english: "vehicle registration certificate" },
+        { type: "Transport", french: "assurance automobile", chinese: "汽车保险", english: "car insurance" },
+        { type: "Transport", french: "code de la route", chinese: "交通法规", english: "highway code / traffic rules" },
+        { type: "Formation", french: "Compte Personnel de Formation (CPF)", chinese: "个人培训账户", english: "Personal Training Account (CPF)" },
+        { type: "Administration", french: "préfecture", chinese: "省政府", english: "prefecture" },
+        { type: "Séjour", french: "titre de séjour", chinese: "居留证", english: "residence permit" },
+        { type: "Séjour", french: "visa long séjour", chinese: "长期签证", english: "long-stay visa" },
+        { type: "Assurance", french: "responsabilité civile", chinese: "民事责任险", english: "civil liability insurance" },
+        { type: "Logement", french: "assurance habitation", chinese: "住房保险", english: "home insurance" },
+        { type: "Fiscalité", french: "déclaration de revenus", chinese: "收入申报", english: "income tax return / declaration of income" },
+        { type: "Nationalité", french: "naturalisation", chinese: "入籍", english: "naturalisation" },
+        { type: "Nationalité", french: "nationalité française", chinese: "法国国籍", english: "French nationality" },
+        { type: "État civil", french: "acte de naissance", chinese: "出生证明", english: "birth certificate" },
+        { type: "État civil", french: "livret de famille", chinese: "户口本", english: "family record book (livret de famille)" },
+        { type: "Famille", french: "mariage civil", chinese: "世俗婚姻", english: "civil marriage" },
+        { type: "Famille", french: "PACS", chinese: "民事互助契约", english: "PACS (civil solidarity pact)" },
+        { type: "Décès", french: "certificat de décès", chinese: "死亡证明", english: "death certificate" },
+        { type: "Logement", french: "logement social", chinese: "社会住房", english: "social housing" },
+        { type: "Logement", french: "bail", chinese: "租约", english: "lease / rental agreement" },
+        { type: "Logement", french: "bailleur", chinese: "房东", english: "landlord" },
+        { type: "Logement", french: "locataire", chinese: "租户", english: "tenant" },
+        { type: "Logement", french: "charges", chinese: "杂费", english: "service charges / additional charges" },
+        { type: "Logement", french: "préavis", chinese: "提前通知", english: "notice period / advance notice" },
+        { type: "Logement", french: "état des lieux", chinese: "房屋状况说明", english: "inventory of fixtures / condition report" },
+        { type: "Urgence", french: "SAMU", chinese: "紧急医疗救助", english: "SAMU (emergency medical service)" },
+        { type: "Urgence", french: "pompiers", chinese: "消防员", english: "firefighters" },
+        { type: "Sécurité", french: "gendarmerie", chinese: "宪兵队", english: "gendarmerie (national police force)" },
+        { type: "Justice", french: "infraction", chinese: "违法", english: "offence / infraction" },
+        { type: "Santé", french: "médecin traitant", chinese: "主治医生", english: "GP / regular doctor (médecin traitant)" },
+        { type: "Santé", french: "médecin spécialiste", chinese: "专科医生", english: "specialist doctor" },
+        { type: "Santé", french: "pharmacien", chinese: "药剂师", english: "pharmacist" },
+        { type: "Santé", french: "Assurance Maladie", chinese: "医疗保险", english: "Health Insurance (Assurance Maladie)" },
+        { type: "Santé", french: "complémentaire santé", chinese: "补充医疗保险", english: "supplementary health insurance" },
+        { type: "Santé", french: "mutuelle", chinese: "互助保险", english: "mutual health insurance (mutuelle)" },
+        { type: "Santé", french: "carte Vitale", chinese: "医保卡", english: "Vitale card (health insurance card)" },
+        { type: "Santé", french: "secret médical", chinese: "医疗保密", english: "medical confidentiality" },
+        { type: "Santé", french: "vaccination", chinese: "疫苗接种", english: "vaccination" },
+        { type: "Santé", french: "prévention", chinese: "预防", english: "prevention" },
+        { type: "Santé", french: "santé mentale", chinese: "心理健康", english: "mental health" },
+        { type: "Emploi", french: "France Travail", chinese: "法国就业署", english: "France Travail (public employment service)" },
+        { type: "Emploi", french: "recherche d'emploi", chinese: "找工作", english: "job search" },
+        { type: "Emploi", french: "créer un CV", chinese: "创建简历", english: "to create a CV" },
+        { type: "Emploi", french: "lettre de motivation", chinese: "动机信", english: "cover letter" },
+        { type: "Emploi", french: "entretien", chinese: "面试", english: "interview" },
+        { type: "Prestations", french: "RSA", chinese: "就业团结收入", english: "RSA (active solidarity income benefit)" },
+        { type: "Formation", french: "Mission locale", chinese: "青年就业服务", english: "Mission locale (youth employment service)" },
+        { type: "Administration", french: "OFII", chinese: "法国移民与融入局", english: "OFII (French Office for Immigration and Integration)" },
+        { type: "Travail", french: "contrat de travail", chinese: "劳动合同", english: "employment contract" },
+        { type: "Travail", french: "CDI", chinese: "长期合同", english: "permanent contract (CDI)" },
+        { type: "Travail", french: "CDD", chinese: "定期合同", english: "fixed-term contract (CDD)" },
+        { type: "Travail", french: "temps plein", chinese: "全职", english: "full-time" },
+        { type: "Travail", french: "temps partiel", chinese: "兼职", english: "part-time" },
+        { type: "Travail", french: "licenciement", chinese: "解雇", english: "dismissal / redundancy" },
+        { type: "Travail", french: "démission", chinese: "辞职", english: "resignation" },
+        { type: "Travail", french: "SMIC", chinese: "法定最低工资", english: "SMIC (statutory minimum wage)" },
+        { type: "Travail", french: "bulletin de paie", chinese: "工资单", english: "payslip" },
+        { type: "Travail", french: "congés payés", chinese: "带薪假期", english: "paid leave" },
+        { type: "Justice", french: "Conseil de Prud'hommes", chinese: "劳资法庭", english: "labour tribunal (Conseil de Prud'hommes)" },
+        { type: "Justice", french: "discrimination", chinese: "歧视", english: "discrimination" },
+        { type: "Travail", french: "Inspection du travail", chinese: "劳动监察局", english: "Labour Inspectorate" },
+        { type: "Éducation", french: "école obligatoire", chinese: "义务教育", english: "compulsory schooling / compulsory education" },
+        { type: "Éducation", french: "maternelle", chinese: "幼儿园", english: "nursery school / kindergarten" },
+        { type: "Éducation", french: "primaire", chinese: "小学", english: "primary school" },
+        { type: "Éducation", french: "collège", chinese: "初中", english: "lower secondary school (collège)" },
+        { type: "Éducation", french: "lycée", chinese: "高中", english: "upper secondary school (lycée)" },
+        { type: "Éducation", french: "baccalauréat", chinese: "业士文凭", english: "baccalauréat (school-leaving diploma)" },
+        { type: "Éducation", french: "école publique", chinese: "公立学校", english: "public school / state school" },
+        { type: "Éducation", french: "école privée", chinese: "私立学校", english: "private school" },
+        { type: "Éducation", french: "bulletin scolaire", chinese: "成绩单", english: "school report / report card" }
     ];
 
     // ===== 模块五 句子 =====
@@ -1472,6 +1505,10 @@ function initHamburger() {
     // ===== 逐词释义（词组优先匹配）=====
     const dict = {"à":"在；到；对","absence":"缺勤","accepté":"被接受","accès":"获得；进入","accessible":"可获得的","adresser":"向…求助","affaires":"案件；事务","âge":"年龄","aide":"援助","allocations":"津贴；补助金","appeler":"呼叫","appelle":"叫做","après":"在…之后","assurance":"保险","auprès":"向（某机构）","autorise":"允许","autorité":"机关；权力","aux":"向；对（à + les）","avocat":"律师","avoir":"有；拥有","bail":"租约","cantine":"食堂","carte":"卡","cas":"情况","chômage":"失业","collège":"初中","commence":"开始","comment":"怎样","concernant":"关于","conditions":"条件","conduire":"驾驶","confidentialité":"保密","congé":"假期","conseil":"委员会；议会","contraception":"避孕","contrat":"合同","correcte":"正确的","dans":"在…里","de":"的；从","déclaré":"已申报的","déclarer":"申报；登记","demander":"申请；要求","des":"一些；…的","difficultés":"困难","diplôme":"文凭","divorce":"离婚","doit-on":"人们应当","domaine":"领域","droit":"权利；法律","du":"…的（de + le）","durée":"时长；期限","école":"学校","éducation":"教育","élémentaire":"初级的","élève":"学生","élèves":"学生","employeur":"雇主","en":"在；以","enfant":"孩子","enfants":"孩子；儿女","entreprise":"企业","est":"是","est-ce":"是否","est-elle":"（她/它）是否","établissements":"机构；学校","état":"国家","être":"是；被","examen":"考试","exerce":"行使","faut-il":"是否应该","fin":"结束","financières":"经济的","français":"法国的；法语","france":"法国","grève":"罢工","handicap":"残疾","hôpital":"医院","il":"他；它","inscription":"注册；加入","inscrire":"给…注册","inscrit":"已注册的","institution":"机构","instruction":"教育","interdit":"禁止","jusqu'à":"直到","la":"（阴性冠词）","le":"（阳性冠词）","légale":"法定的","les":"（复数冠词）","leur":"他们的","leurs":"他们的","lieu":"地点","locatif":"租赁的","longtemps":"长时间","lorsqu'un":"当一位","lycée":"高中","majorité":"成年","maladie":"疾病","manger":"吃饭","mariage":"婚姻","maternelle":"学前的","maximale":"最高的","médecin":"医生","mission":"任务","motif":"理由","mutuelle":"互助保险","naissance":"出生","ne":"不（否定词）","noël":"圣诞节","non":"非；不","numéro":"号码","objectif":"目的","obligation":"义务","obligatoire":"义务的；强制的","obligatoires":"强制的","obtient-on":"人们获得","ont":"有","où":"哪里","par":"由；通过","parental":"父母的","parentale":"父母的","parents":"父母","parlent":"说（语言）","pas":"不","passé":"通过的；参加的","passer":"参加（考试）","permet":"允许","permis":"许可证","personnes":"人们","peut":"可以","peuvent-ils":"他们能否","plus":"更；最","police":"警察","pompiers":"消防员","pour":"为了","premier":"第一","prévoit":"规定","prévue":"规定的","principe":"原则","problème":"问题","proposition":"说法；选项","prud'hommes":"劳资调解员","publique":"公立的；公共的","quand":"什么时候","que":"什么；…（连词）","quel":"哪个","quelle":"哪个","quelles":"哪些","quels":"哪些","qui":"谁；…的人","quoi":"什么","reconnu":"被承认","rendre":"前往（se rendre）","respectent":"遵守","risquent-ils":"他们面临","rôle":"作用","salarié":"雇员","samu":"医疗急救中心","sanction":"处罚","sans":"没有","santé":"健康","scolaire":"学校的","scolaires":"学校的","se":"自己（反身代词）","semaine":"星期","sert":"用于","situation":"处境","situations":"情况","smic":"法定最低工资","soins":"医疗护理","sont":"是","syndical":"工会的","temps":"时间","toucher":"领取","traitant":"主治的","traitées":"被处理的","travail":"工作","travaille":"工作","travailler":"工作","un":"一个","une":"一个","urgence":"紧急情况","urgences":"急诊","urgent":"紧急的","vacances":"假期","vaccinations":"疫苗接种","valide":"有效的","veut":"想要","vitale":"生命攸关的","vont":"去","qu'est-ce":"什么是","s'appelle":"叫做","s'adresser":"求助于","s'il":"如果它","qu'un":"（连词）一个","l'une":"其中之一","d'un":"一个…的"};
     const phrases = {"qu'est-ce que":"什么是","qu'est-ce qu'une":"什么是一个","qu'est-ce qu'un":"什么是一个","qu'est-ce qui":"什么东西","est-ce que":"…吗（疑问句）","est-ce légal":"是否合法","se passe-t-il":"会发生什么","y a-t-il":"有（多少）","a eu lieu":"发生了","ont lieu":"举行","à quoi sert":"有什么用","à partir de":"从…起","combien de temps":"多长时间","depuis quand":"从什么时候起","de quand date":"是什么时候的","en cas de":"如果发生…","en cas d'accident":"发生事故时","en même temps":"同时","en tant que":"作为","au nom de":"以…名义","à la place d'une autre":"代替另一个人","à la fin de":"在…结束时","à la fin du":"在…结束时","il est interdit":"禁止","fait référence":"涉及","font partie de":"是…的成员","par terre":"在地上","parce qu'il":"因为他","jusqu'à quel âge":"到几岁","à quel âge":"几岁时","14 juillet":"7月14日（国庆日）","11 novembre":"11月11日（一战停战日）","8 mai":"5月8日（二战胜利日）","1er janvier":"1月1日","premier ministre":"总理","assemblée nationale":"国民议会","union européenne":"欧盟","commission européenne":"欧盟委员会","parlement européen":"欧洲议会","députés européens":"欧洲议会议员","élections européennes":"欧洲议会选举","élections législatives":"立法选举","élections municipales":"市镇选举","élections présidentielles":"总统选举","journée de l'europe":"欧洲日","traité de maastricht":"马斯特里赫特条约","état de droit":"法治国家","pouvoir exécutif":"行政权","pouvoir législatif":"立法权","autorité judiciaire":"司法机关","séparation des pouvoirs":"权力分立","suffrage universel":"普选","partis politiques":"政党","conseil municipal":"市议会","défenseur des droits":"权利捍卫者（独立官职）","monnaie unique":"单一货币","palais de l'élysée":"爱丽舍宫（总统府）","hôtel de matignon":"马提尼翁宫（总理府）","république française":"法兰西共和国","ve république":"第五共和国","révolution française":"法国大革命","fête nationale":"国庆节","hymne national":"国歌","drapeau français":"法国国旗","principe de laïcité":"世俗原则","charte de la laïcité":"世俗原则宪章","charte de l'environnement":"环境宪章","liberté d'expression":"言论自由","liberté d'association":"结社自由","liberté de circulation":"行动自由","liberté de la presse":"新闻自由","liberté individuelle":"个人自由","libertés individuelles":"个人自由","services publics":"公共服务","service public":"公共服务","agents publics":"公务人员","signes religieux":"宗教标志","titre de séjour":"居留证","déclaration des droits de l'homme et du citoyen":"《人权和公民权宣言》","peine de mort":"死刑","traite des êtres humains":"贩卖人口","dignité humaine":"人的尊严","droit de grève":"罢工权","droit syndical":"工会权利","droit de vote":"投票权","réseaux sociaux":"社交网络","ordre public":"公共秩序","intérêt général":"公共利益","personne en danger":"处于危险中的人","machine à laver":"洗衣机","napoléon ier":"拿破仑一世","seconde guerre mondiale":"第二次世界大战","première guerre mondiale":"第一次世界大战","jour férié":"法定假日","département d'outre-mer":"海外省","chaîne de montagnes":"山脉","tour eiffel":"埃菲尔铁塔","victor hugo":"维克多·雨果","simone de beauvoir":"西蒙娜·德·波伏娃","albert camus":"阿尔贝·加缪","auguste rodin":"奥古斯特·罗丹","carte vitale":"医保卡","mutuelle santé":"补充医疗互助保险","permis de conduire":"驾照","bail locatif":"房屋租约","congé parental d'éducation":"育儿假","conseil de prud'hommes":"劳资法庭","france travail":"法国就业署","contrat de travail":"劳动合同","allocations chômage":"失业金","école maternelle":"幼儿园","école élémentaire":"小学","école publique":"公立学校","instruction obligatoire":"义务教育","établissements scolaires":"学校","vacances scolaires":"学校假期","cantine scolaire":"学校食堂","parents d'élève":"学生家长","en situation de handicap":"有残疾的","autorité parentale":"亲权（父母监护权）","numéro d'urgence":"紧急电话号码","médecin traitant":"主治医生","assurance maladie":"医疗保险","accès aux soins":"就医","fait-elle référence":"它涉及","plus longtemps que":"比…时间更长"};
+    // ===== English glosses (shown together with Chinese on flip / tap) =====
+    const sentenceEn = {"Quel numéro d'urgence permet d'appeler le SAMU ?":"Which emergency number lets you call the SAMU?","Quel numéro d'urgence permet d'appeler les pompiers ?":"Which emergency number lets you call the fire brigade?","Qu'est-ce que le SMIC ?":"What is the SMIC?","Quelle est la durée légale du temps de travail par semaine ?":"What is the legal working time per week?","À quoi sert la carte Vitale ?":"What is the carte Vitale for?","À quoi sert une mutuelle santé ?":"What is supplementary health insurance (mutuelle) for?","Jusqu'à quel âge l'école est-elle obligatoire ?":"Until what age is school compulsory?","Quel diplôme obtient-on à la fin du lycée ?":"What diploma do you obtain at the end of high school (lycée)?","Quel mariage est reconnu par l'État ?":"Which marriage is recognized by the State?","Où faut-il déclarer la naissance d'un enfant ?":"Where must a child's birth be declared?","Quelle est l'une des conditions pour passer l'examen du permis de conduire ?":"What is one of the conditions for taking the driving test?","Un bail locatif est valide s'il est :":"A rental lease is valid if it is:","Qui peut demander un congé parental d'éducation ?":"Who can request parental leave for raising a child?","Quelles sont les affaires traitées par le conseil de prud'hommes ?":"What cases are handled by the conseil de prud'hommes (labor court)?","Travailler sans être déclaré est :":"Working without being declared is:","Quelle est la mission de France Travail ?":"What is the mission of France Travail?","Qu'est-ce que l'école maternelle ?":"What is nursery school (école maternelle)?","Comment s'appelle le diplôme passé par les élèves à la fin du collège ?":"What is the diploma taken by students at the end of middle school (collège) called?","À quel âge commence l'instruction obligatoire des enfants ?":"At what age does compulsory education for children begin?","Quel est l'âge de la majorité ?":"What is the age of majority?","Quand ont lieu les vacances scolaires de Noël ?":"When are the Christmas school holidays?","Qu'est-ce qu'un numéro d'urgence ?":"What is an emergency number?","Concernant l'accès aux soins, quelle proposition est correcte ?":"Regarding access to care, which statement is correct?","En cas de problème de santé non urgent, à qui faut-il s'adresser en premier ?":"In the event of a non-urgent health problem, who should you contact first?","Quel est le rôle du médecin traitant ?":"What is the role of the primary care doctor (médecin traitant)?","Dans quelles situations doit-on se rendre aux urgences de l'hôpital ?":"In what situations should you go to the hospital emergency department?","Quel est l'objectif des vaccinations obligatoires ?":"What is the aim of compulsory vaccinations?","L'autorité parentale prévoit l'obligation :":"Parental authority includes the obligation:","Pour qui l'école est-elle obligatoire ?":"For whom is school compulsory?","Dans quels établissements scolaires vont les élèves après l'école élémentaire ?":"Which schools do students go to after elementary school?","Un enfant inscrit à l'école :":"A child enrolled at school:","Les enfants qui ne parlent pas français :":"Children who do not speak French:","Auprès de quelle institution les parents peuvent-ils inscrire leur enfant à l'école publique ?":"Which institution can parents contact to enroll their child in a public school?","En cas de divorce, qui exerce l'autorité parentale ?":"In the event of divorce, who exercises parental authority?","Quelle aide permet aux personnes qui ont des difficultés financières d'avoir un avocat ?":"Which aid enables people with financial difficulties to have a lawyer?","Quel numéro d'urgence permet d'appeler la police ?":"Which emergency number lets you call the police?","À qui est accessible la contraception ?":"Who has access to contraception?","Qu'est-ce que le principe de confidentialité dans le domaine de la santé ?":"What is the principle of confidentiality in healthcare?","L'inscription à l'Assurance maladie est :":"Registration with Health Insurance (Assurance maladie) is:","Lorsqu'un employeur veut qu'un salarié travaille plus longtemps que la durée prévue dans le contrat de travail :":"When an employer wants an employee to work longer than the time stipulated in the employment contract:","Dans une entreprise, le droit syndical permet :":"In a company, union rights allow:","Dans une entreprise, le droit de grève autorise :":"In a company, the right to strike authorizes:","Quelles sont les conditions pour toucher les allocations chômage ?":"What are the conditions for receiving unemployment benefits?","Les parents d'élève ont le droit de :":"Parents of students have the right to:","Qui peut manger à la cantine scolaire ?":"Who can eat in the school cafeteria?","À l'école, il est interdit aux parents de :":"At school, parents are prohibited from:","Quel motif d'absence est accepté par l'école ?":"What reason for absence is accepted by the school?","Des parents ne respectent pas l'obligation d'instruction pour leurs enfants. Quelle sanction maximale risquent-ils ?":"Parents do not respect the obligation to educate their children. What maximum penalty do they risk?","À l'école, un enfant en situation de handicap :":"At school, a child with a disability:"};
+    const dictEn = {"à":"at; to; for","absence":"absence","accepté":"accepted","accès":"access","accessible":"accessible; available","adresser":"to turn to; to address","affaires":"cases; affairs","âge":"age","aide":"help; aid","allocations":"benefits; allowances","appeler":"to call","appelle":"is called; calls","après":"after","assurance":"insurance","auprès":"to; from (an institution)","autorise":"allows; authorizes","autorité":"authority; power","aux":"to; for (à + les)","avocat":"lawyer","avoir":"to have; to own","bail":"lease","cantine":"canteen; cafeteria","carte":"card","cas":"case; situation","chômage":"unemployment","collège":"middle school","commence":"begins; starts","comment":"how","concernant":"concerning; about","conditions":"conditions","conduire":"to drive","confidentialité":"confidentiality; privacy","congé":"leave; holiday","conseil":"council; committee","contraception":"contraception","contrat":"contract","correcte":"correct","dans":"in","de":"of; from","déclaré":"declared; reported","déclarer":"to declare; to report","demander":"to apply for; to ask for","des":"some; of the","difficultés":"difficulties","diplôme":"diploma; qualification","divorce":"divorce","doit-on":"should one; must one","domaine":"field; area","droit":"right; law","du":"of the (de + le)","durée":"duration; term","école":"school","éducation":"education","élémentaire":"elementary; primary","élève":"pupil; student","élèves":"pupils; students","employeur":"employer","en":"in; by","enfant":"child","enfants":"children","entreprise":"company; business","est":"is","est-ce":"is it (question marker)","est-elle":"is she/it","établissements":"institutions; schools","état":"state","être":"to be","examen":"exam","exerce":"exercises; practises","faut-il":"should one; is it necessary","fin":"end","financières":"financial (feminine plural)","français":"French","france":"France","grève":"strike","handicap":"disability","hôpital":"hospital","il":"he; it","inscription":"registration; enrolment","inscrire":"to register; to enrol","inscrit":"registered","institution":"institution","instruction":"education; instruction","interdit":"forbidden; prohibited","jusqu'à":"until; up to","la":"(feminine article)","le":"(masculine article)","légale":"legal (feminine)","les":"(plural article)","leur":"their","leurs":"their (plural)","lieu":"place","locatif":"rental; relating to renting","longtemps":"for a long time","lorsqu'un":"when a","lycée":"high school","majorité":"legal age","maladie":"illness; disease","manger":"to eat","mariage":"marriage","maternelle":"nursery school; preschool","maximale":"maximum (feminine)","médecin":"doctor","mission":"mission; task","motif":"reason; grounds","mutuelle":"supplementary health insurance; mutual insurer","naissance":"birth","ne":"not (negation)","noël":"Christmas","non":"non-; not; no","numéro":"number","objectif":"objective; aim","obligation":"obligation; duty","obligatoire":"compulsory; mandatory","obligatoires":"compulsory; mandatory (plural)","obtient-on":"does one obtain; how to get","ont":"have","où":"where","par":"by; through","parental":"parental","parentale":"parental (feminine)","parents":"parents","parlent":"speak (a language)","pas":"not","passé":"taken; passed (exam)","passer":"to take (an exam)","permet":"allows","permis":"permit; licence","personnes":"people; persons","peut":"can; may","peuvent-ils":"can they","plus":"more; most","police":"police","pompiers":"firefighters","pour":"for","premier":"first","prévoit":"provides for; stipulates","prévue":"provided for; planned (feminine)","principe":"principle","problème":"problem","proposition":"statement; option","prud'hommes":"labour court councillors (prud'hommes)","publique":"state-run; public (feminine)","quand":"when","que":"what; that (conjunction)","quel":"which; what","quelle":"which; what (feminine)","quelles":"which; what (feminine plural)","quels":"which; what (masculine plural)","qui":"who; who/that","quoi":"what","reconnu":"recognized","rendre":"to go (se rendre)","respectent":"comply with; respect","risquent-ils":"do they risk; are they at risk of","rôle":"role","salarié":"employee","samu":"emergency medical service (SAMU)","sanction":"penalty; sanction","sans":"without","santé":"health","scolaire":"school (adjective)","scolaires":"school (adjective, plural)","se":"oneself (reflexive pronoun)","semaine":"week","sert":"is used for; serves","situation":"situation","situations":"situations","smic":"minimum wage (SMIC)","soins":"healthcare; treatment","sont":"are","syndical":"trade-union","temps":"time","toucher":"to receive (benefits)","traitant":"treating; attending (doctor)","traitées":"treated; processed","travail":"work","travaille":"works","travailler":"to work","un":"a; one (masculine)","une":"a; one (feminine)","urgence":"emergency","urgences":"emergency department","urgent":"urgent","vacances":"holidays; vacation","vaccinations":"vaccinations","valide":"valid","veut":"wants","vitale":"vital; life-saving (carte Vitale)","vont":"go","qu'est-ce":"what is","s'appelle":"is called","s'adresser":"to turn to; to contact","s'il":"if it/he","qu'un":"that a","l'une":"one of them (feminine); the one","d'un":"of a"};
+    const phrasesEn = {"qu'est-ce que":"what is","qu'est-ce qu'une":"what is a","qu'est-ce qu'un":"what is a","qu'est-ce qui":"what (thing)","est-ce que":"question marker (is/do...?)","est-ce légal":"is it legal","se passe-t-il":"what happens","y a-t-il":"is/are there (how many)","a eu lieu":"took place","ont lieu":"take place / are held","à quoi sert":"what is it for","à partir de":"from / starting from","combien de temps":"how long","depuis quand":"since when","de quand date":"when does ... date from","en cas de":"in case of","en cas d'accident":"in case of an accident","en même temps":"at the same time","en tant que":"as","au nom de":"in the name of","à la place d'une autre":"in place of another person","à la fin de":"at the end of","à la fin du":"at the end of","il est interdit":"it is forbidden","fait référence":"refers to","font partie de":"are part of / are members of","par terre":"on the ground","parce qu'il":"because he","jusqu'à quel âge":"until what age","à quel âge":"at what age","14 juillet":"14 July (National Day)","11 novembre":"11 November (Armistice Day, end of WWI)","8 mai":"8 May (Victory Day, end of WWII)","1er janvier":"1 January","premier ministre":"Prime Minister","assemblée nationale":"National Assembly","union européenne":"European Union (EU)","commission européenne":"European Commission","parlement européen":"European Parliament","députés européens":"Members of the European Parliament (MEPs)","élections européennes":"European elections","élections législatives":"legislative elections","élections municipales":"municipal elections","élections présidentielles":"presidential elections","journée de l'europe":"Europe Day","traité de maastricht":"Maastricht Treaty","état de droit":"rule-of-law state","pouvoir exécutif":"executive power","pouvoir législatif":"legislative power","autorité judiciaire":"judicial authority","séparation des pouvoirs":"separation of powers","suffrage universel":"universal suffrage","partis politiques":"political parties","conseil municipal":"municipal council","défenseur des droits":"Defender of Rights (independent ombudsman)","monnaie unique":"single currency","palais de l'élysée":"Élysée Palace (presidential palace)","hôtel de matignon":"Hôtel de Matignon (Prime Minister's residence)","république française":"French Republic","ve république":"Fifth Republic","révolution française":"French Revolution","fête nationale":"National Day","hymne national":"national anthem","drapeau français":"French flag","principe de laïcité":"principle of secularism (laïcité)","charte de la laïcité":"Charter of Secularism","charte de l'environnement":"Charter for the Environment","liberté d'expression":"freedom of expression","liberté d'association":"freedom of association","liberté de circulation":"freedom of movement","liberté de la presse":"freedom of the press","liberté individuelle":"individual freedom","libertés individuelles":"individual freedoms","services publics":"public services","service public":"public service","agents publics":"public employees","signes religieux":"religious symbols","titre de séjour":"residence permit","déclaration des droits de l'homme et du citoyen":"Declaration of the Rights of Man and of the Citizen","peine de mort":"death penalty","traite des êtres humains":"human trafficking","dignité humaine":"human dignity","droit de grève":"right to strike","droit syndical":"trade union rights","droit de vote":"right to vote","réseaux sociaux":"social networks","ordre public":"public order","intérêt général":"public interest","personne en danger":"person in danger","machine à laver":"washing machine","napoléon ier":"Napoleon I","seconde guerre mondiale":"Second World War","première guerre mondiale":"First World War","jour férié":"public holiday","département d'outre-mer":"overseas department","chaîne de montagnes":"mountain range","tour eiffel":"Eiffel Tower","victor hugo":"Victor Hugo","simone de beauvoir":"Simone de Beauvoir","albert camus":"Albert Camus","auguste rodin":"Auguste Rodin","carte vitale":"Carte Vitale (health insurance card)","mutuelle santé":"supplementary health insurance (mutuelle)","permis de conduire":"driving licence","bail locatif":"rental lease","congé parental d'éducation":"parental leave","conseil de prud'hommes":"labour court (conseil de prud'hommes)","france travail":"France Travail (public employment service)","contrat de travail":"employment contract","allocations chômage":"unemployment benefits","école maternelle":"nursery school / kindergarten","école élémentaire":"elementary school","école publique":"public school","instruction obligatoire":"compulsory education","établissements scolaires":"schools","vacances scolaires":"school holidays","cantine scolaire":"school canteen","parents d'élève":"parents of a pupil","en situation de handicap":"with a disability","autorité parentale":"parental authority","numéro d'urgence":"emergency number","médecin traitant":"primary care doctor","assurance maladie":"health insurance","accès aux soins":"access to healthcare","fait-elle référence":"does it refer to","plus longtemps que":"longer than"};
 
     const UNIT = 5;
     const PER_PAGE = 10;
@@ -1560,7 +1597,9 @@ function initHamburger() {
         $('cardType').textContent = typeLabel(w.type);
         $('cardWord').textContent = w.french;
         $('cardWord').classList.toggle('long', w.french.length > 28);
-        cardTrans.textContent = w.chinese;
+        cardTrans.textContent = '';
+        cardTrans.appendChild(el('span', 'card-zh', w.chinese));
+        if (w.english) cardTrans.appendChild(el('span', 'card-en', w.english));
         cardTrans.classList.remove('visible');
         $('cardSlider').value = cardIndex + 1;
         store.set('card-' + UNIT, cardIndex);
@@ -1600,13 +1639,14 @@ function initHamburger() {
                 const keys = part.map(norm);
                 let key = keys.join(' ');
                 if (!own(phrases, key)) key = [keys[0].replace(ELISION, ''), ...keys.slice(1)].join(' ');
-                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], n };
+                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], en: phrasesEn[key] || '', n };
             }
             if (!hit) {
                 const full = norm(tokens[i]);
                 const base = full.replace(ELISION, '');
                 const zh = own(dict, full) ? dict[full] : (own(dict, base) ? dict[base] : '');
-                hit = { text: tokens[i], zh, n: 1 };
+                const en = own(dictEn, full) ? dictEn[full] : (own(dictEn, base) ? dictEn[base] : '');
+                hit = { text: tokens[i], zh, en, n: 1 };
             }
             out.push(hit);
             i += hit.n;
@@ -1639,7 +1679,7 @@ function initHamburger() {
                 const chip = el('button', 'word-chip', seg.text);
                 chip.type = 'button';
                 chip.dataset.key = key;
-                chip.appendChild(el('span', 'chip-translate', seg.zh || '（暂无释义）'));
+                chip.appendChild(el('span', 'chip-translate', (seg.zh || '（暂无释义）') + (seg.en ? ' · ' + seg.en : '')));
                 if (unknown.has(key)) chip.classList.add('unknown');
                 chip.addEventListener('click', () => {
                     speak(french);
@@ -1648,7 +1688,7 @@ function initHamburger() {
                         return;
                     }
                     if (unknown.has(key)) unknown.delete(key);
-                    else unknown.set(key, [french, seg.zh]);
+                    else unknown.set(key, [french, seg.zh, seg.en || '']);
                     box.querySelectorAll('.word-chip').forEach(c => c.classList.toggle('unknown', unknown.has(c.dataset.key)));
                     updateUnknownList();
                 });
@@ -1659,24 +1699,27 @@ function initHamburger() {
             const actions = el('div', 'sentence-actions');
             const play = el('button', 'icon-btn');
             play.type = 'button';
-            play.title = '朗读整句';
-            play.setAttribute('aria-label', '朗读整句');
+            play.title = fct('playSentence');
+            play.setAttribute('aria-label', fct('playSentence'));
             play.appendChild(el('i', 'fas fa-volume-up'));
             play.addEventListener('click', () => speak(sentence));
             const zhBtn = el('button', 'icon-btn zh-btn', '中');
             zhBtn.type = 'button';
-            zhBtn.title = '显示整句中文';
+            zhBtn.title = fct('showTrans');
             actions.append(play, zhBtn);
             row.appendChild(actions);
 
             const zh = el('div', 'sentence-zh', sentenceZh[sentence] || '');
+            const en = el('div', 'sentence-en', sentenceEn[sentence] || '');
             zh.hidden = !showAllZh;
+            en.hidden = !showAllZh;
             zhBtn.classList.toggle('on', showAllZh);
             zhBtn.addEventListener('click', () => {
                 zh.hidden = !zh.hidden;
+                en.hidden = zh.hidden;
                 zhBtn.classList.toggle('on', !zh.hidden);
             });
-            item.append(row, zh);
+            item.append(row, zh, en);
             box.appendChild(item);
         });
         $('pageNumbers').querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === page));
@@ -1696,8 +1739,8 @@ function initHamburger() {
     function updateUnknownList() {
         const box = $('unknownDisplay');
         box.textContent = unknown.size ? '' : fct('unknownNone');
-        unknown.forEach(([french, zh]) => {
-            const b = el('button', 'unknown-word', french + ' · ' + zh);
+        unknown.forEach(([french, zh, en]) => {
+            const b = el('button', 'unknown-word', french + ' · ' + zh + (en ? ' · ' + en : ''));
             b.type = 'button';
             b.addEventListener('click', () => speak(french));
             box.appendChild(b);

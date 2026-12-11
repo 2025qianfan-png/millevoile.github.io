@@ -398,11 +398,21 @@
       margin-top: 0.8rem;
       font-weight: 500;
       visibility: hidden;
-    }
+    }        .flashcard .card-translation.visible {
+            visibility: visible;
+        }
 
-    .flashcard .card-translation.visible {
-      visibility: visible;
-    }
+        .flashcard .card-translation .card-zh {
+            display: block;
+        }
+
+        .flashcard .card-translation .card-en {
+            display: block;
+            font-size: 0.62em;
+            color: var(--medium-gray);
+            font-weight: 400;
+            margin-top: 0.35rem;
+        }
 
     .flashcard .card-hint {
       font-size: 0.85rem;
@@ -779,6 +789,7 @@
         .icon-btn { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: none; background: var(--light-gray); color: var(--primary-blue); font-weight: 700; cursor: pointer; }
         .icon-btn:hover, .icon-btn.on { background: var(--primary-yellow); }
         .sentence-zh { margin: 0.5rem 0 0.1rem 2.9rem; color: var(--primary-blue); font-size: 0.95rem; }
+        .sentence-en { margin: 0.15rem 0 0.1rem 2.9rem; color: var(--medium-gray); font-size: 0.9rem; }
         .page-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
         .page-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: none; background: var(--light-gray); cursor: pointer; font-weight: 600; color: var(--primary-blue); }
         .page-num.active { background: var(--primary-blue); color: var(--white); }
@@ -792,7 +803,7 @@
             .sentence-row { flex-wrap: wrap; }
             .sentence-words { flex-basis: calc(100% - 3.2rem); }
             .sentence-actions { margin-left: auto; }
-            .sentence-zh { margin-left: 0.3rem; }
+            .sentence-zh, .sentence-en { margin-left: 0.3rem; }
         }
     </style>
 </head>
@@ -825,7 +836,12 @@
       <a href="../thematique-droits/"><span data-i18n="nav.droits">Droits</span></a>
       <a href="../examen-civique/#test"><span data-i18n="nav.test">Test</span></a>
     </div>
-  </nav>
+          <div class="lang-toggle mv-lang-toggle">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </nav>
 
   <div class="breadcrumb">
     <div class="breadcrumb-links">
@@ -868,7 +884,7 @@
         <div class="card-type" id="cardType">NOM</div>
         <div class="card-word" id="cardWord">—</div>
         <div class="card-translation" id="cardTranslation">—</div>
-        <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 朗读 · 滑动换词</span></div>
+        <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 英文 + 朗读 · 滑动换词</span></div>
       </div>
 
 <div class="speak-row">
@@ -893,9 +909,9 @@
       <div class="sentence-viewport" id="sentenceContainer"></div>
 
       <div class="sentence-controls">
-        <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 朗读 · 再点一下：标记「生词」</span></span>
+        <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」</span></span>
         <div class="btn-group">
-                    <button type="button" id="allZhBtn" class="action-small">显示全部中文</button>
+                    <button type="button" id="allZhBtn" class="action-small">显示全部翻译</button>
           <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
           <button id="nextPageBtn" class="action-small"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
         </div>
@@ -1071,17 +1087,19 @@ function initHamburger() {
           "phrases": "phrases",
           "modeCards": "Cartes de mots",
           "modeSent": "Exercices de phrases",
-          "cardHint": "Cliquer : chinois + lecture · glisser pour changer de mot",
+          "cardHint": "Cliquer : chinois + anglais + lecture · glisser pour changer de mot",
           "speak": "Prononciation",
           "slow": "Lent",
           "autoSpeak": "Lecture auto au changement de mot",
           "sliderAria": "Aller à la carte numéro",
           "counterHint": "cliquer pour voir la traduction",
-          "sentHint": "Toucher un mot : chinois + lecture · retoucher : marquer « mot inconnu »",
-          "showAllZh": "Afficher tout le chinois",
-          "hideAllZh": "Masquer tout le chinois",
+          "sentHint": "Toucher un mot : chinois + anglais + lecture · retoucher : marquer « mot inconnu »",
+          "showAllZh": "Afficher toutes les traductions",
+          "hideAllZh": "Masquer toutes les traductions",
           "unknownTitle": "Mots inconnus :",
           "unknownNone": "Aucun marqué",
+                "playSentence": "Lire la phrase",
+                "showTrans": "Afficher la traduction de la phrase",
           "brand": "mille voiles",
           "themeValeurs": "Valeurs de la République",
           "themeInstitutions": "Institutions françaises",
@@ -1117,17 +1135,19 @@ function initHamburger() {
           "phrases": "句",
           "modeCards": "单词闪卡",
           "modeSent": "句子练习",
-          "cardHint": "点击：中文 + 朗读 · 滑动换词",
+          "cardHint": "点击：中文 + 英文 + 朗读 · 滑动换词",
           "speak": "发音",
           "slow": "慢速",
           "autoSpeak": "换词时自动朗读",
           "sliderAria": "跳到第几个单词",
           "counterHint": "点一下看中文翻译",
-          "sentHint": "点一下词：中文 + 朗读 · 再点一下：标记「生词」",
-          "showAllZh": "显示全部中文",
-          "hideAllZh": "隐藏全部中文",
+          "sentHint": "点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」",
+          "showAllZh": "显示全部翻译",
+          "hideAllZh": "隐藏全部翻译",
           "unknownTitle": "生词：",
           "unknownNone": "未标记",
+                "playSentence": "朗读整句",
+                "showTrans": "显示整句翻译",
           "brand": "千帆",
           "themeValeurs": "共和国价值观",
           "themeInstitutions": "法国制度",
@@ -1163,17 +1183,19 @@ function initHamburger() {
           "phrases": "sentences",
           "modeCards": "Word flashcards",
           "modeSent": "Sentence practice",
-          "cardHint": "Tap: Chinese + read aloud · swipe to change word",
+          "cardHint": "Tap: Chinese + English + read aloud · swipe to change word",
           "speak": "Pronounce",
           "slow": "Slow",
           "autoSpeak": "Auto read aloud on word change",
           "sliderAria": "Jump to word number",
           "counterHint": "tap to see the translation",
-          "sentHint": "Tap a word: Chinese + read aloud · tap again: mark as “unknown word”",
-          "showAllZh": "Show all Chinese",
-          "hideAllZh": "Hide all Chinese",
+          "sentHint": "Tap a word: Chinese + English + read aloud · tap again: mark as “unknown word”",
+          "showAllZh": "Show all translations",
+          "hideAllZh": "Hide all translations",
           "unknownTitle": "Unknown words:",
           "unknownNone": "None marked",
+                "playSentence": "Read the sentence aloud",
+                "showTrans": "Show the sentence translation",
           "brand": "mille voiles",
           "themeValeurs": "Values of the Republic",
           "themeInstitutions": "French institutions",
@@ -1203,8 +1225,16 @@ function initHamburger() {
           "pagerPrev": "Module 2 · Institutions and politics",
           "pagerNext": "Module 4 · History and geography"
       }
-  };
-      if (window.MVLang && MVLang.register) MVLang.register(FC_I18N);
+  };            if (window.MVLang && MVLang.register) {
+                // Les attributs sont data-i18n="fc.*" : enregistrer avec le préfixe,
+                // sinon lookup('fc.h1') ne trouve rien et l'interface ne change pas de langue.
+                const fcPrefixed = {};
+                ['fr', 'zh', 'en'].forEach(l => {
+                    fcPrefixed[l] = {};
+                    Object.keys(FC_I18N[l] || {}).forEach(k => { fcPrefixed[l]['fc.' + k] = FC_I18N[l][k]; });
+                });
+                MVLang.register(fcPrefixed);
+            }
       function fct(k) {
           const lang = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr');
           const b = FC_I18N[lang] || FC_I18N.fr;
@@ -1221,182 +1251,183 @@ function initHamburger() {
           const sl = $('cardSlider'); if (sl) sl.setAttribute('aria-label', fct('sliderAria'));
           if (words[cardIndex]) $('cardType').textContent = typeLabel(words[cardIndex].type);
           refreshZhBtn();
-          if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }
-          if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
-      }
+          if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }                if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
+                const sv = $('sentenceView');
+                if (sv && sv.style.display !== 'none' && typeof renderPage === 'function') renderPage();
+            }
       document.addEventListener('mv:langchange', applyFCLang);
   const words = [
-    { type:"Nom", french:"accès", chinese:"进入 / 获取" },
-    { type:"Nom", french:"acte", chinese:"行为 / 文件" },
-    { type:"Nom", french:"agression", chinese:"侵犯 / 攻击" },
-    { type:"Nom", french:"aide", chinese:"帮助" },
-    { type:"Nom", french:"assistance", chinese:"援助" },
-    { type:"Nom", french:"atteinte", chinese:"损害" },
-    { type:"Nom", french:"autorité", chinese:"权威 / 机关" },
-    { type:"Nom", french:"capacité", chinese:"能力" },
-    { type:"Nom", french:"caractéristique", chinese:"特点" },
-    { type:"Nom", french:"cadre", chinese:"范围 / 框架" },
-    { type:"Nom", french:"charte", chinese:"宪章" },
-    { type:"Nom", french:"citoyen", chinese:"公民" },
-    { type:"Nom", french:"choix", chinese:"选择" },
-    { type:"Nom", french:"collectivité", chinese:"集体 / 行政区" },
-    { type:"Nom", french:"contraception", chinese:"避孕" },
-    { type:"Nom", french:"constitution", chinese:"宪法" },
-    { type:"Nom", french:"crime", chinese:"重罪" },
-    { type:"Nom", french:"danger", chinese:"危险" },
-    { type:"Nom", french:"déchet", chinese:"垃圾" },
-    { type:"Nom", french:"déclaration", chinese:"声明 / 宣言" },
-    { type:"Nom", french:"défense", chinese:"防卫 / 辩护" },
-    { type:"Nom", french:"développement", chinese:"发展" },
-    { type:"Nom", french:"décision", chinese:"决定" },
-    { type:"Nom", french:"devoir", chinese:"义务" },
-    { type:"Nom", french:"difficulté", chinese:"困难" },
-    { type:"Nom", french:"discrimination", chinese:"歧视" },
-    { type:"Nom", french:"disposition", chinese:"条款 / 安排" },
-    { type:"Nom", french:"droit", chinese:"权利 / 法律" },
-    { type:"Nom", french:"école", chinese:"学校" },
-    { type:"Nom", french:"économie", chinese:"经济" },
-    { type:"Nom", french:"emploi", chinese:"就业" },
-    { type:"Nom", french:"enfant", chinese:"儿童" },
-    { type:"Nom", french:"ensemble", chinese:"整体" },
-    { type:"Nom", french:"environnement", chinese:"环境" },
-    { type:"Nom", french:"égalité", chinese:"平等" },
-    { type:"Nom", french:"état", chinese:"状态 / 国家" },
-    { type:"Nom", french:"exercice", chinese:"行使" },
-    { type:"Nom", french:"expression", chinese:"表达" },
-    { type:"Nom", french:"fait", chinese:"事实" },
-    { type:"Nom", french:"forme", chinese:"形式" },
-    { type:"Nom", french:"fonctionnement", chinese:"运作" },
-    { type:"Nom", french:"gendarmerie", chinese:"宪兵队" },
-    { type:"Nom", french:"génération", chinese:"代 / 产生" },
-    { type:"Nom", french:"grossesse", chinese:"怀孕" },
-    { type:"Nom", french:"gravité", chinese:"严重性" },
-    { type:"Nom", french:"harcèlement", chinese:"骚扰" },
-    { type:"Nom", french:"hôpital", chinese:"医院" },
-    { type:"Nom", french:"humain", chinese:"人类" },
-    { type:"Nom", french:"impôt", chinese:"税" },
-    { type:"Nom", french:"individu", chinese:"个人" },
-    { type:"Nom", french:"infraction", chinese:"违法" },
-    { type:"Nom", french:"intérêt", chinese:"利益" },
-    { type:"Nom", french:"intervention", chinese:"干预" },
-    { type:"Nom", french:"juré", chinese:"陪审员" },
-    { type:"Nom", french:"liberté", chinese:"自由" },
-    { type:"Nom", french:"loi", chinese:"法律" },
-    { type:"Nom", french:"moyen", chinese:"方法 / 手段" },
-    { type:"Nom", french:"meurtre", chinese:"谋杀" },
-    { type:"Nom", french:"nationalité", chinese:"国籍" },
-    { type:"Nom", french:"nature", chinese:"自然" },
-    { type:"Nom", french:"obligation", chinese:"义务" },
-    { type:"Nom", french:"organisation", chinese:"组织" },
-    { type:"Nom", french:"pays", chinese:"国家" },
-    { type:"Nom", french:"personne", chinese:"人" },
-    { type:"Nom", french:"plainte", chinese:"投诉 / 控告" },
-    { type:"Nom", french:"police", chinese:"警察" },
-    { type:"Nom", french:"pollution", chinese:"污染" },
-    { type:"Nom", french:"possibilité", chinese:"可能性" },
-    { type:"Nom", french:"pratique", chinese:"实践" },
-    { type:"Nom", french:"préambule", chinese:"序言" },
-    { type:"Nom", french:"procréation", chinese:"生育" },
-    { type:"Nom", french:"propriété", chinese:"财产" },
-    { type:"Nom", french:"protection", chinese:"保护" },
-    { type:"Nom", french:"prostitution", chinese:"卖淫" },
-    { type:"Nom", french:"république", chinese:"共和国" },
-    { type:"Nom", french:"respect", chinese:"尊重" },
-    { type:"Nom", french:"résident", chinese:"居民" },
-    { type:"Nom", french:"règle", chinese:"规则" },
-    { type:"Nom", french:"régime", chinese:"制度" },
-    { type:"Nom", french:"religion", chinese:"宗教" },
-    { type:"Nom", french:"route", chinese:"道路" },
-    { type:"Nom", french:"santé", chinese:"健康" },
-    { type:"Nom", french:"sécurité", chinese:"安全" },
-    { type:"Nom", french:"service", chinese:"服务" },
-    { type:"Nom", french:"société", chinese:"社会" },
-    { type:"Nom", french:"solidarité", chinese:"团结" },
-    { type:"Nom", french:"sûreté", chinese:"安全 / 安保" },
-    { type:"Nom", french:"témoin", chinese:"证人" },
-    { type:"Nom", french:"terrorisme", chinese:"恐怖主义" },
-    { type:"Nom", french:"titre", chinese:"标题 / 证件" },
-    { type:"Nom", french:"transport", chinese:"交通" },
-    { type:"Nom", french:"tribunal", chinese:"法院" },
-    { type:"Nom", french:"valeur", chinese:"价值" },
-    { type:"Nom", french:"victime", chinese:"受害者" },
-    { type:"Nom", french:"vie", chinese:"生命" },
-    { type:"Nom", french:"viol", chinese:"强奸" },
-    { type:"Nom", french:"violence", chinese:"暴力" },
-    { type:"Nom", french:"vitesse", chinese:"速度" },
-    { type:"Verbe", french:"aider", chinese:"帮助" },
-    { type:"Verbe", french:"appeler", chinese:"呼叫" },
-    { type:"Verbe", french:"assurer", chinese:"确保" },
-    { type:"Verbe", french:"avoir", chinese:"有" },
-    { type:"Verbe", french:"classer", chinese:"分类" },
-    { type:"Verbe", french:"comprendre", chinese:"理解" },
-    { type:"Verbe", french:"concerner", chinese:"涉及" },
-    { type:"Verbe", french:"constituer", chinese:"构成" },
-    { type:"Verbe", french:"correspondre", chinese:"对应" },
-    { type:"Verbe", french:"définir", chinese:"定义" },
-    { type:"Verbe", french:"demander", chinese:"请求" },
-    { type:"Verbe", french:"devenir", chinese:"成为" },
-    { type:"Verbe", french:"devoir", chinese:"必须" },
-    { type:"Verbe", french:"disposer", chinese:"拥有 / 安排" },
-    { type:"Verbe", french:"donner", chinese:"给予" },
-    { type:"Verbe", french:"exercer", chinese:"行使" },
-    { type:"Verbe", french:"financer", chinese:"资助" },
-    { type:"Verbe", french:"garantir", chinese:"保障" },
-    { type:"Verbe", french:"imposer", chinese:"强加" },
-    { type:"Verbe", french:"inclure", chinese:"包括" },
-    { type:"Verbe", french:"permettre", chinese:"允许" },
-    { type:"Verbe", french:"parler", chinese:"说话" },
-    { type:"Verbe", french:"participer", chinese:"参加" },
-    { type:"Verbe", french:"porter", chinese:"穿戴 / 携带" },
-    { type:"Verbe", french:"posséder", chinese:"拥有" },
-    { type:"Verbe", french:"protéger", chinese:"保护" },
-    { type:"Verbe", french:"punir", chinese:"惩罚" },
-    { type:"Verbe", french:"relever", chinese:"提高 / 指出" },
-    { type:"Verbe", french:"respecter", chinese:"尊重" },
-    { type:"Verbe", french:"résider", chinese:"居住" },
-    { type:"Verbe", french:"signaler", chinese:"报告" },
-    { type:"Verbe", french:"témoigner", chinese:"作证" },
-    { type:"Verbe", french:"utiliser", chinese:"使用" },
-    { type:"Verbe", french:"viser", chinese:"针对" },
-    { type:"Adjectif", french:"collectif", chinese:"集体的" },
-    { type:"Adjectif", french:"commun", chinese:"共同的" },
-    { type:"Adjectif", french:"conjugal", chinese:"夫妻的" },
-    { type:"Adjectif", french:"démocratique", chinese:"民主的" },
-    { type:"Adjectif", french:"difficile", chinese:"困难的" },
-    { type:"Adjectif", french:"digne", chinese:"有尊严的" },
-    { type:"Adjectif", french:"durable", chinese:"可持续的" },
-    { type:"Adjectif", french:"économique", chinese:"经济的" },
-    { type:"Adjectif", french:"égal", chinese:"平等的" },
-    { type:"Adjectif", french:"essentiel", chinese:"基本的" },
-    { type:"Adjectif", french:"fondamental", chinese:"根本的" },
-    { type:"Adjectif", french:"français", chinese:"法国的" },
-    { type:"Adjectif", french:"général", chinese:"一般的 / 总的" },
-    { type:"Adjectif", french:"grave", chinese:"严重的" },
-    { type:"Adjectif", french:"humain", chinese:"人类的" },
-    { type:"Adjectif", french:"illégal", chinese:"非法的" },
-    { type:"Adjectif", french:"indispensable", chinese:"必不可少的" },
-    { type:"Adjectif", french:"juridique", chinese:"法律的" },
-    { type:"Adjectif", french:"léger", chinese:"轻的" },
-    { type:"Adjectif", french:"légal", chinese:"合法的" },
-    { type:"Adjectif", french:"médical", chinese:"医学的" },
-    { type:"Adjectif", french:"politique", chinese:"政治的" },
-    { type:"Adjectif", french:"principal", chinese:"主要的" },
-    { type:"Adjectif", french:"public", chinese:"公共的" },
-    { type:"Adjectif", french:"réel", chinese:"真实的" },
-    { type:"Adjectif", french:"résidant", chinese:"居住的" },
-    { type:"Adjectif", french:"scolaire", chinese:"学校的" },
-    { type:"Adjectif", french:"social", chinese:"社会的" },
-    { type:"Adjectif", french:"supplémentaire", chinese:"额外的" },
-    { type:"Adjectif", french:"toute", chinese:"任何" },
-    { type:"Adjectif", french:"troisième", chinese:"第三" },
-    { type:"Adverbe", french:"ainsi", chinese:"因此" },
-    { type:"Adverbe", french:"aussi", chinese:"也" },
-    { type:"Adverbe", french:"d'abord", chinese:"首先" },
-    { type:"Adverbe", french:"également", chinese:"同样地" },
-    { type:"Adverbe", french:"enfin", chinese:"最后" },
-    { type:"Adverbe", french:"notamment", chinese:"特别是" },
-    { type:"Adverbe", french:"particulièrement", chinese:"尤其" },
-    { type:"Adverbe", french:"toutefois", chinese:"然而" }
+    { type: "Nom", french: "accès", chinese: "进入 / 获取", english: "access / entry" },
+    { type: "Nom", french: "acte", chinese: "行为 / 文件", english: "act / document" },
+    { type: "Nom", french: "agression", chinese: "侵犯 / 攻击", english: "assault / aggression" },
+    { type: "Nom", french: "aide", chinese: "帮助", english: "help / aid" },
+    { type: "Nom", french: "assistance", chinese: "援助", english: "assistance / aid" },
+    { type: "Nom", french: "atteinte", chinese: "损害", english: "harm / infringement" },
+    { type: "Nom", french: "autorité", chinese: "权威 / 机关", english: "authority" },
+    { type: "Nom", french: "capacité", chinese: "能力", english: "capacity / ability" },
+    { type: "Nom", french: "caractéristique", chinese: "特点", english: "characteristic / feature" },
+    { type: "Nom", french: "cadre", chinese: "范围 / 框架", english: "framework / scope" },
+    { type: "Nom", french: "charte", chinese: "宪章", english: "charter" },
+    { type: "Nom", french: "citoyen", chinese: "公民", english: "citizen" },
+    { type: "Nom", french: "choix", chinese: "选择", english: "choice" },
+    { type: "Nom", french: "collectivité", chinese: "集体 / 行政区", english: "community / local authority" },
+    { type: "Nom", french: "contraception", chinese: "避孕", english: "contraception" },
+    { type: "Nom", french: "constitution", chinese: "宪法", english: "constitution" },
+    { type: "Nom", french: "crime", chinese: "重罪", english: "crime (serious offence)" },
+    { type: "Nom", french: "danger", chinese: "危险", english: "danger" },
+    { type: "Nom", french: "déchet", chinese: "垃圾", english: "waste / rubbish" },
+    { type: "Nom", french: "déclaration", chinese: "声明 / 宣言", english: "declaration / statement" },
+    { type: "Nom", french: "défense", chinese: "防卫 / 辩护", english: "defence" },
+    { type: "Nom", french: "développement", chinese: "发展", english: "development" },
+    { type: "Nom", french: "décision", chinese: "决定", english: "decision" },
+    { type: "Nom", french: "devoir", chinese: "义务", english: "duty / obligation" },
+    { type: "Nom", french: "difficulté", chinese: "困难", english: "difficulty" },
+    { type: "Nom", french: "discrimination", chinese: "歧视", english: "discrimination" },
+    { type: "Nom", french: "disposition", chinese: "条款 / 安排", english: "provision / arrangement" },
+    { type: "Nom", french: "droit", chinese: "权利 / 法律", english: "right / law" },
+    { type: "Nom", french: "école", chinese: "学校", english: "school" },
+    { type: "Nom", french: "économie", chinese: "经济", english: "economy" },
+    { type: "Nom", french: "emploi", chinese: "就业", english: "employment / job" },
+    { type: "Nom", french: "enfant", chinese: "儿童", english: "child" },
+    { type: "Nom", french: "ensemble", chinese: "整体", english: "whole / entirety" },
+    { type: "Nom", french: "environnement", chinese: "环境", english: "environment" },
+    { type: "Nom", french: "égalité", chinese: "平等", english: "equality" },
+    { type: "Nom", french: "état", chinese: "状态 / 国家", english: "state / condition" },
+    { type: "Nom", french: "exercice", chinese: "行使", english: "exercise (of a right)" },
+    { type: "Nom", french: "expression", chinese: "表达", english: "expression" },
+    { type: "Nom", french: "fait", chinese: "事实", english: "fact" },
+    { type: "Nom", french: "forme", chinese: "形式", english: "form" },
+    { type: "Nom", french: "fonctionnement", chinese: "运作", english: "functioning / operation" },
+    { type: "Nom", french: "gendarmerie", chinese: "宪兵队", english: "gendarmerie (national police force)" },
+    { type: "Nom", french: "génération", chinese: "代 / 产生", english: "generation / production" },
+    { type: "Nom", french: "grossesse", chinese: "怀孕", english: "pregnancy" },
+    { type: "Nom", french: "gravité", chinese: "严重性", english: "seriousness / gravity" },
+    { type: "Nom", french: "harcèlement", chinese: "骚扰", english: "harassment" },
+    { type: "Nom", french: "hôpital", chinese: "医院", english: "hospital" },
+    { type: "Nom", french: "humain", chinese: "人类", english: "human being / humankind" },
+    { type: "Nom", french: "impôt", chinese: "税", english: "tax" },
+    { type: "Nom", french: "individu", chinese: "个人", english: "individual" },
+    { type: "Nom", french: "infraction", chinese: "违法", english: "offence / infraction" },
+    { type: "Nom", french: "intérêt", chinese: "利益", english: "interest" },
+    { type: "Nom", french: "intervention", chinese: "干预", english: "intervention" },
+    { type: "Nom", french: "juré", chinese: "陪审员", english: "juror" },
+    { type: "Nom", french: "liberté", chinese: "自由", english: "freedom / liberty" },
+    { type: "Nom", french: "loi", chinese: "法律", english: "law" },
+    { type: "Nom", french: "moyen", chinese: "方法 / 手段", english: "means / method" },
+    { type: "Nom", french: "meurtre", chinese: "谋杀", english: "murder" },
+    { type: "Nom", french: "nationalité", chinese: "国籍", english: "nationality" },
+    { type: "Nom", french: "nature", chinese: "自然", english: "nature" },
+    { type: "Nom", french: "obligation", chinese: "义务", english: "obligation" },
+    { type: "Nom", french: "organisation", chinese: "组织", english: "organisation" },
+    { type: "Nom", french: "pays", chinese: "国家", english: "country" },
+    { type: "Nom", french: "personne", chinese: "人", english: "person" },
+    { type: "Nom", french: "plainte", chinese: "投诉 / 控告", english: "complaint / formal complaint" },
+    { type: "Nom", french: "police", chinese: "警察", english: "police" },
+    { type: "Nom", french: "pollution", chinese: "污染", english: "pollution" },
+    { type: "Nom", french: "possibilité", chinese: "可能性", english: "possibility" },
+    { type: "Nom", french: "pratique", chinese: "实践", english: "practice" },
+    { type: "Nom", french: "préambule", chinese: "序言", english: "preamble" },
+    { type: "Nom", french: "procréation", chinese: "生育", english: "procreation / reproduction" },
+    { type: "Nom", french: "propriété", chinese: "财产", english: "property / ownership" },
+    { type: "Nom", french: "protection", chinese: "保护", english: "protection" },
+    { type: "Nom", french: "prostitution", chinese: "卖淫", english: "prostitution" },
+    { type: "Nom", french: "république", chinese: "共和国", english: "republic" },
+    { type: "Nom", french: "respect", chinese: "尊重", english: "respect" },
+    { type: "Nom", french: "résident", chinese: "居民", english: "resident" },
+    { type: "Nom", french: "règle", chinese: "规则", english: "rule" },
+    { type: "Nom", french: "régime", chinese: "制度", english: "system / regime" },
+    { type: "Nom", french: "religion", chinese: "宗教", english: "religion" },
+    { type: "Nom", french: "route", chinese: "道路", english: "road" },
+    { type: "Nom", french: "santé", chinese: "健康", english: "health" },
+    { type: "Nom", french: "sécurité", chinese: "安全", english: "safety / security" },
+    { type: "Nom", french: "service", chinese: "服务", english: "service" },
+    { type: "Nom", french: "société", chinese: "社会", english: "society" },
+    { type: "Nom", french: "solidarité", chinese: "团结", english: "solidarity" },
+    { type: "Nom", french: "sûreté", chinese: "安全 / 安保", english: "safety / security" },
+    { type: "Nom", french: "témoin", chinese: "证人", english: "witness" },
+    { type: "Nom", french: "terrorisme", chinese: "恐怖主义", english: "terrorism" },
+    { type: "Nom", french: "titre", chinese: "标题 / 证件", english: "title / document" },
+    { type: "Nom", french: "transport", chinese: "交通", english: "transport" },
+    { type: "Nom", french: "tribunal", chinese: "法院", english: "court / tribunal" },
+    { type: "Nom", french: "valeur", chinese: "价值", english: "value" },
+    { type: "Nom", french: "victime", chinese: "受害者", english: "victim" },
+    { type: "Nom", french: "vie", chinese: "生命", english: "life" },
+    { type: "Nom", french: "viol", chinese: "强奸", english: "rape" },
+    { type: "Nom", french: "violence", chinese: "暴力", english: "violence" },
+    { type: "Nom", french: "vitesse", chinese: "速度", english: "speed" },
+    { type: "Verbe", french: "aider", chinese: "帮助", english: "to help" },
+    { type: "Verbe", french: "appeler", chinese: "呼叫", english: "to call" },
+    { type: "Verbe", french: "assurer", chinese: "确保", english: "to ensure / to provide" },
+    { type: "Verbe", french: "avoir", chinese: "有", english: "to have" },
+    { type: "Verbe", french: "classer", chinese: "分类", english: "to classify" },
+    { type: "Verbe", french: "comprendre", chinese: "理解", english: "to understand" },
+    { type: "Verbe", french: "concerner", chinese: "涉及", english: "to concern / to involve" },
+    { type: "Verbe", french: "constituer", chinese: "构成", english: "to constitute / to form" },
+    { type: "Verbe", french: "correspondre", chinese: "对应", english: "to correspond" },
+    { type: "Verbe", french: "définir", chinese: "定义", english: "to define" },
+    { type: "Verbe", french: "demander", chinese: "请求", english: "to ask for / to request" },
+    { type: "Verbe", french: "devenir", chinese: "成为", english: "to become" },
+    { type: "Verbe", french: "devoir", chinese: "必须", english: "to have to / must" },
+    { type: "Verbe", french: "disposer", chinese: "拥有 / 安排", english: "to have / to arrange" },
+    { type: "Verbe", french: "donner", chinese: "给予", english: "to give" },
+    { type: "Verbe", french: "exercer", chinese: "行使", english: "to exercise" },
+    { type: "Verbe", french: "financer", chinese: "资助", english: "to fund / to finance" },
+    { type: "Verbe", french: "garantir", chinese: "保障", english: "to guarantee" },
+    { type: "Verbe", french: "imposer", chinese: "强加", english: "to impose" },
+    { type: "Verbe", french: "inclure", chinese: "包括", english: "to include" },
+    { type: "Verbe", french: "permettre", chinese: "允许", english: "to allow / to enable" },
+    { type: "Verbe", french: "parler", chinese: "说话", english: "to speak" },
+    { type: "Verbe", french: "participer", chinese: "参加", english: "to participate / to take part" },
+    { type: "Verbe", french: "porter", chinese: "穿戴 / 携带", english: "to wear / to carry" },
+    { type: "Verbe", french: "posséder", chinese: "拥有", english: "to own / to possess" },
+    { type: "Verbe", french: "protéger", chinese: "保护", english: "to protect" },
+    { type: "Verbe", french: "punir", chinese: "惩罚", english: "to punish" },
+    { type: "Verbe", french: "relever", chinese: "提高 / 指出", english: "to raise / to point out" },
+    { type: "Verbe", french: "respecter", chinese: "尊重", english: "to respect" },
+    { type: "Verbe", french: "résider", chinese: "居住", english: "to reside / to live" },
+    { type: "Verbe", french: "signaler", chinese: "报告", english: "to report" },
+    { type: "Verbe", french: "témoigner", chinese: "作证", english: "to testify" },
+    { type: "Verbe", french: "utiliser", chinese: "使用", english: "to use" },
+    { type: "Verbe", french: "viser", chinese: "针对", english: "to target / to aim at" },
+    { type: "Adjectif", french: "collectif", chinese: "集体的", english: "collective" },
+    { type: "Adjectif", french: "commun", chinese: "共同的", english: "common / shared" },
+    { type: "Adjectif", french: "conjugal", chinese: "夫妻的", english: "marital / conjugal" },
+    { type: "Adjectif", french: "démocratique", chinese: "民主的", english: "democratic" },
+    { type: "Adjectif", french: "difficile", chinese: "困难的", english: "difficult" },
+    { type: "Adjectif", french: "digne", chinese: "有尊严的", english: "dignified / worthy" },
+    { type: "Adjectif", french: "durable", chinese: "可持续的", english: "sustainable / lasting" },
+    { type: "Adjectif", french: "économique", chinese: "经济的", english: "economic" },
+    { type: "Adjectif", french: "égal", chinese: "平等的", english: "equal" },
+    { type: "Adjectif", french: "essentiel", chinese: "基本的", english: "essential / basic" },
+    { type: "Adjectif", french: "fondamental", chinese: "根本的", english: "fundamental" },
+    { type: "Adjectif", french: "français", chinese: "法国的", english: "French" },
+    { type: "Adjectif", french: "général", chinese: "一般的 / 总的", english: "general / overall" },
+    { type: "Adjectif", french: "grave", chinese: "严重的", english: "serious / grave" },
+    { type: "Adjectif", french: "humain", chinese: "人类的", english: "human" },
+    { type: "Adjectif", french: "illégal", chinese: "非法的", english: "illegal" },
+    { type: "Adjectif", french: "indispensable", chinese: "必不可少的", english: "essential / indispensable" },
+    { type: "Adjectif", french: "juridique", chinese: "法律的", english: "legal / juridical" },
+    { type: "Adjectif", french: "léger", chinese: "轻的", english: "light / slight" },
+    { type: "Adjectif", french: "légal", chinese: "合法的", english: "legal / lawful" },
+    { type: "Adjectif", french: "médical", chinese: "医学的", english: "medical" },
+    { type: "Adjectif", french: "politique", chinese: "政治的", english: "political" },
+    { type: "Adjectif", french: "principal", chinese: "主要的", english: "main / principal" },
+    { type: "Adjectif", french: "public", chinese: "公共的", english: "public" },
+    { type: "Adjectif", french: "réel", chinese: "真实的", english: "real" },
+    { type: "Adjectif", french: "résidant", chinese: "居住的", english: "residing / resident" },
+    { type: "Adjectif", french: "scolaire", chinese: "学校的", english: "school (adj.)" },
+    { type: "Adjectif", french: "social", chinese: "社会的", english: "social" },
+    { type: "Adjectif", french: "supplémentaire", chinese: "额外的", english: "additional / extra" },
+    { type: "Adjectif", french: "toute", chinese: "任何", english: "any / every" },
+    { type: "Adjectif", french: "troisième", chinese: "第三", english: "third" },
+    { type: "Adverbe", french: "ainsi", chinese: "因此", english: "thus / in this way" },
+    { type: "Adverbe", french: "aussi", chinese: "也", english: "also / too" },
+    { type: "Adverbe", french: "d'abord", chinese: "首先", english: "first of all" },
+    { type: "Adverbe", french: "également", chinese: "同样地", english: "also / likewise" },
+    { type: "Adverbe", french: "enfin", chinese: "最后", english: "finally" },
+    { type: "Adverbe", french: "notamment", chinese: "特别是", english: "in particular / notably" },
+    { type: "Adverbe", french: "particulièrement", chinese: "尤其", english: "especially / particularly" },
+    { type: "Adverbe", french: "toutefois", chinese: "然而", english: "however / nevertheless" }
   ];
 
   // ===== 模块三 句子 =====
@@ -1477,6 +1508,10 @@ function initHamburger() {
     // ===== 逐词释义（词组优先匹配）=====
     const dict = {"1789":"1789年","a":"有；（助动词）已","à":"在；到；对","a-t-elle":"她是否（有）","accident":"事故","actions":"行为","actuelle":"现行的","adopté":"被通过","adopter":"采取","agissant":"涉及","année":"年份","appelle":"叫做","assistance":"救助","attitude":"态度","au":"在；向（à + le）","autorisé":"被允许的","aux":"向；对（à + les）","avoir":"有；拥有","avortement":"堕胎","avorter":"堕胎","bouteille":"瓶子","cas":"情况","cassée":"坏掉的","ces":"这些","chaque":"每个","charte":"宪章","choix":"选择","citations":"引文","citoyen":"公民","citoyenneté":"公民身份","comment":"怎样","concernant":"关于","concerne":"涉及","consiste":"在于","constitue":"构成","constitution":"宪法","contient":"包含","correcte":"正确的","crime":"重罪","croire":"相信；信仰","danger":"危险","dans":"在…里","date":"日期；始于","de":"的；从","déchets":"垃圾","déclaration":"宣言","défendre":"辩护","délit":"轻罪","demander":"申请；要求","déposer":"丢放","des":"一些；…的","devant":"在…面前","devoirs":"义务","difficile":"困难的","dignité":"尊严","divorcer":"离婚","doit":"必须","doit-on":"人们应当","droit":"权利；法律","droits":"权利","du":"…的（de + le）","élections":"选举","en":"在；以","énonce":"阐明","environnement":"环境","est":"是","est-ce":"是否","est-il":"（他/它）是否","et":"和","établissant":"确立","état":"国家","été":"曾经；已被","être":"是；被","êtres":"生命体","exemple":"例子","expression":"表达；体现","face":"面对","faire":"做","fait-elle":"它是否作出","faut-il":"是否应该","femme":"女人；妻子","fondamental":"基本的","fondateur":"创始的；奠基的","française":"法国的","france":"法国","garantit":"保障","gendarmerie":"宪兵队","gendarmes":"宪兵","général":"总体的","grave":"严重的","grève":"罢工","homme":"人；男人","humaine":"人类的","humains":"人类的","illustre":"说明","individuelles":"个人的","individuels":"个人的","infraction":"违法行为","inscrite":"写入的","intérêt":"利益","jeter":"扔","justice":"司法","justifie-t-il":"它是否论证…正当","la":"（阴性冠词）","laquelle":"哪一个","laver":"洗","le":"（阳性冠词）","légal":"合法的","lequel":"哪一个","les":"（复数冠词）","liberté":"自由","libertés":"自由","limitation":"限制","limitées":"受限制的","limiter":"限制","limites":"限制","loi":"法律","lorsqu'on":"当人们","machine":"机器","maintien":"维护","majeure":"成年的","manifester":"示威","marié":"已婚的","marier":"结婚","mégot":"烟头","même":"相同的","modifier":"修改","mort":"死亡","motif":"理由","nationalité":"国籍","ne":"不（否定词）","nom":"名字；名义","obligation":"义务","ordre":"秩序","ordres":"命令","ou":"或者","par":"由；通过","parmi":"在…之中","pas":"不","peine":"刑罚","pendant":"在…期间","permet":"允许","personne":"人","personnes":"人们","peut":"可以","peut-il":"他能否","peut-on":"能否","peuvent-elles":"它们能否","plus":"更；最","plusieurs":"多个","pma":"医学辅助生育","police":"警察","policiers":"警察","possible":"可能的","pour":"为了","pourquoi":"为什么","presse":"新闻界","prévoit":"规定","proposition":"说法；选项","protéger":"保护","public":"公共的","que":"什么；…（连词）","quel":"哪个","quelle":"哪个","qui":"谁；…的人","quoi":"什么","recours":"诉诸","réduire":"减少","référence":"参照","religion":"宗教","représente":"代表","réseaux":"网络","résidant":"居住","respecte":"遵守","respectueuse":"尊重…的","restriction":"限制","révolution":"革命","risque":"面临","rôle":"作用","rue":"街道","se":"自己（反身代词）","ses":"他/她的（复数）","signifie":"意味着","sociaux":"社交的；社会的","son":"他/她的","sur":"在…上","témoin":"目击者","temps":"时间","terre":"地面","texte":"文件；文本","textes":"文件","toujours":"总是","toutes":"所有","traite":"贩卖","trier":"分类","trottoir":"人行道","un":"一个","une":"一个","utilisation":"使用","veille":"负责；监督","victime":"受害者","violences":"暴力","voter":"投票","qu'est-ce":"什么是","s'appelle":"叫做","s'agissant":"关于"};
     const phrases = {"qu'est-ce que":"什么是","qu'est-ce qu'une":"什么是一个","qu'est-ce qu'un":"什么是一个","qu'est-ce qui":"什么东西","est-ce que":"…吗（疑问句）","est-ce légal":"是否合法","se passe-t-il":"会发生什么","y a-t-il":"有（多少）","a eu lieu":"发生了","ont lieu":"举行","à quoi sert":"有什么用","à partir de":"从…起","combien de temps":"多长时间","depuis quand":"从什么时候起","de quand date":"是什么时候的","en cas de":"如果发生…","en cas d'accident":"发生事故时","en même temps":"同时","en tant que":"作为","au nom de":"以…名义","à la place d'une autre":"代替另一个人","à la fin de":"在…结束时","à la fin du":"在…结束时","il est interdit":"禁止","fait référence":"涉及","font partie de":"是…的成员","par terre":"在地上","parce qu'il":"因为他","jusqu'à quel âge":"到几岁","à quel âge":"几岁时","14 juillet":"7月14日（国庆日）","11 novembre":"11月11日（一战停战日）","8 mai":"5月8日（二战胜利日）","1er janvier":"1月1日","premier ministre":"总理","assemblée nationale":"国民议会","union européenne":"欧盟","commission européenne":"欧盟委员会","parlement européen":"欧洲议会","députés européens":"欧洲议会议员","élections européennes":"欧洲议会选举","élections législatives":"立法选举","élections municipales":"市镇选举","élections présidentielles":"总统选举","journée de l'europe":"欧洲日","traité de maastricht":"马斯特里赫特条约","état de droit":"法治国家","pouvoir exécutif":"行政权","pouvoir législatif":"立法权","autorité judiciaire":"司法机关","séparation des pouvoirs":"权力分立","suffrage universel":"普选","partis politiques":"政党","conseil municipal":"市议会","défenseur des droits":"权利捍卫者（独立官职）","monnaie unique":"单一货币","palais de l'élysée":"爱丽舍宫（总统府）","hôtel de matignon":"马提尼翁宫（总理府）","république française":"法兰西共和国","ve république":"第五共和国","révolution française":"法国大革命","fête nationale":"国庆节","hymne national":"国歌","drapeau français":"法国国旗","principe de laïcité":"世俗原则","charte de la laïcité":"世俗原则宪章","charte de l'environnement":"环境宪章","liberté d'expression":"言论自由","liberté d'association":"结社自由","liberté de circulation":"行动自由","liberté de la presse":"新闻自由","liberté individuelle":"个人自由","libertés individuelles":"个人自由","services publics":"公共服务","service public":"公共服务","agents publics":"公务人员","signes religieux":"宗教标志","titre de séjour":"居留证","déclaration des droits de l'homme et du citoyen":"《人权和公民权宣言》","peine de mort":"死刑","traite des êtres humains":"贩卖人口","dignité humaine":"人的尊严","droit de grève":"罢工权","droit syndical":"工会权利","droit de vote":"投票权","réseaux sociaux":"社交网络","ordre public":"公共秩序","intérêt général":"公共利益","personne en danger":"处于危险中的人","machine à laver":"洗衣机","napoléon ier":"拿破仑一世","seconde guerre mondiale":"第二次世界大战","première guerre mondiale":"第一次世界大战","jour férié":"法定假日","département d'outre-mer":"海外省","chaîne de montagnes":"山脉","tour eiffel":"埃菲尔铁塔","victor hugo":"维克多·雨果","simone de beauvoir":"西蒙娜·德·波伏娃","albert camus":"阿尔贝·加缪","auguste rodin":"奥古斯特·罗丹","carte vitale":"医保卡","mutuelle santé":"补充医疗互助保险","permis de conduire":"驾照","bail locatif":"房屋租约","congé parental d'éducation":"育儿假","conseil de prud'hommes":"劳资法庭","france travail":"法国就业署","contrat de travail":"劳动合同","allocations chômage":"失业金","école maternelle":"幼儿园","école élémentaire":"小学","école publique":"公立学校","instruction obligatoire":"义务教育","établissements scolaires":"学校","vacances scolaires":"学校假期","cantine scolaire":"学校食堂","parents d'élève":"学生家长","en situation de handicap":"有残疾的","autorité parentale":"亲权（父母监护权）","numéro d'urgence":"紧急电话号码","médecin traitant":"主治医生","assurance maladie":"医疗保险","accès aux soins":"就医","fait-elle référence":"它涉及","plus longtemps que":"比…时间更长"};
+    // ===== English glosses (shown together with Chinese on flip / tap) =====
+    const sentenceEn = {"Comment s'appelle la Constitution actuelle de la France ?":"What is France's current Constitution called?","Comment s'appelle le texte qui énonce les droits et devoirs des personnes résidant en France ?":"What is the name of the text that sets out the rights and duties of people residing in France?","Concernant les droits individuels, quelle proposition est correcte ?":"Regarding individual rights, which statement is correct?","De quelle année date la Déclaration des droits de l'homme et du citoyen ?":"From what year does the Declaration of the Rights of Man and of the Citizen date?","Lequel de ces droits est un droit fondamental ?":"Which of these rights is a fundamental right?","Parmi ces textes, lequel garantit les droits et libertés en France ?":"Among these texts, which one guarantees rights and freedoms in France?","Qu'est-ce que la liberté d'expression ?":"What is freedom of expression?","Quel droit permet à une personne de se défendre devant la justice ?":"Which right allows a person to defend themselves before the courts?","Quel est le texte fondateur établissant en France les droits et les devoirs de chaque citoyen ?":"What is the founding text establishing the rights and duties of each citizen in France?","Quel texte a été adopté pendant la Révolution française ?":"Which text was adopted during the French Revolution?","Quelle liberté permet à une personne de ne pas avoir de religion ?":"Which freedom allows a person not to have a religion?","Une femme peut avorter :":"A woman can have an abortion:","Est-il toujours possible de divorcer ?":"Is it always possible to get divorced?","La peine de mort est :":"The death penalty is:","Concernant les limites aux libertés individuelles, quelle proposition est correcte ?":"Regarding limits on individual freedoms, which statement is correct?","En France, est-ce légal d'être marié à plusieurs personnes en même temps ?":"In France, is it legal to be married to several people at the same time?","Faut-il réduire ses déchets ?":"Should you reduce your waste?","Jeter une bouteille dans la rue est :":"Throwing a bottle in the street is:","Pourquoi les libertés individuelles peuvent-elles être limitées ?":"Why can individual freedoms be limited?","Que doit faire une personne en cas d'accident ?":"What should a person do in the event of an accident?","Que permet la citoyenneté française ?":"What does French citizenship allow?","Que risque une personne qui ne respecte pas la loi ?":"What does a person who does not obey the law risk?","Quel est le rôle de la gendarmerie ?":"What is the role of the gendarmerie?","Quel est le rôle de la police ?":"What is the role of the police?","Qu'est-ce qu'une infraction ?":"What is an offense?","Comment peut-on réduire ses déchets ?":"How can you reduce your waste?","Déposer une machine à laver cassée sur le trottoir est :":"Leaving a broken washing machine on the sidewalk is:","En quoi consiste la traite des êtres humains ?":"What does human trafficking consist of?","Que doit faire une victime de violences ?":"What should a victim of violence do?","Quelle est l'infraction la plus grave ?":"What is the most serious offense?","À quelle liberté la PMA fait-elle référence ?":"To which freedom does PMA (medically assisted reproduction) refer?","Au nom de quoi l'État justifie-t-il la restriction des droits ?":"In the name of what does the State justify restricting rights?","Concernant le droit de se marier, quelle proposition est correcte ?":"Regarding the right to marry, which statement is correct?","Laquelle de ces citations est inscrite dans la Déclaration de 1789 ?":"Which of these quotations is included in the Declaration of 1789?","Le recours à l'avortement est-il autorisé ?":"Is recourse to abortion authorized?","Que contient la Constitution ?":"What does the Constitution contain?","Que garantit la liberté de la presse ?":"What does freedom of the press guarantee?","Que prévoit la Charte de l'environnement ?":"What does the Charter for the Environment provide for?","Que signifie la dignité humaine ?":"What does human dignity mean?","Que signifie le droit de manifester ?":"What does the right to demonstrate mean?","Que signifie PMA ?":"What does PMA mean?","Quel texte est le plus difficile à modifier ?":"Which text is the most difficult to amend?","Quelle liberté permet à une personne de croire en la religion de son choix ?":"Which freedom allows a person to believe in the religion of their choice?","Qu'est-ce que le droit de grève ?":"What is the right to strike?","Qu'est-ce que la Constitution ?":"What is the Constitution?","Qui peut demander à avorter ?":"Who can ask to have an abortion?","Une femme majeure de nationalité française a-t-elle le droit de voter aux élections ?":"Does an adult woman of French nationality have the right to vote in elections?","Concernant l'utilisation des réseaux sociaux, quelle proposition est correcte ?":"Regarding the use of social networks, which statement is correct?","Jeter un mégot par terre est :":"Throwing a cigarette butt on the ground is:","L'État peut-il limiter les droits et libertés ?":"Can the State limit rights and freedoms?","Parmi ces actions, laquelle permet d'adopter une attitude respectueuse de l'environnement ?":"Among these actions, which one makes it possible to adopt an environmentally friendly attitude?","Quelle proposition constitue une obligation ?":"Which statement constitutes an obligation?","Pour quel motif peut-on limiter la liberté d'expression ?":"On what grounds can freedom of expression be limited?","Pourquoi doit-on trier ses déchets ?":"Why should you sort your waste?","Que doit-on faire face aux ordres des policiers ou gendarmes ?":"What should you do when faced with orders from police officers or gendarmes?","Quel est un exemple d'assistance à personne en danger ?":"What is an example of assisting a person in danger?","Quel exemple illustre une limitation de liberté pour protéger l'intérêt général ?":"Which example illustrates a limitation of freedom to protect the general interest?","Quelle est l'attitude à avoir lorsqu'on est témoin de violences ?":"What attitude should you have when you witness violence?","Quelle obligation concerne toutes les personnes résidant en France ?":"Which obligation concerns all people residing in France?","Quelle proposition représente un exemple de crime ?":"Which statement is an example of a crime?","Quelle proposition représente un exemple de délit ?":"Which statement is an example of a misdemeanor?","Qui veille au maintien de l'ordre public ?":"Who ensures that public order is maintained?","S'agissant des déchets, quelle proposition est correcte ?":"Regarding waste, which statement is correct?"};
+    const dictEn = {"1789":"1789","a":"has; (auxiliary) has","à":"at; to; for","a-t-elle":"does she have","accident":"accident","actions":"actions; acts","actuelle":"current","adopté":"adopted; passed","adopter":"to adopt; to take","agissant":"concerning; acting","année":"year","appelle":"is called; calls","assistance":"assistance; help","attitude":"attitude","au":"at; to (à + le)","autorisé":"authorized; allowed","aux":"to; for (à + les)","avoir":"to have; to own","avortement":"abortion","avorter":"to have an abortion","bouteille":"bottle","cas":"case; situation","cassée":"broken","ces":"these","chaque":"each; every","charte":"charter","choix":"choice","citations":"quotations","citoyen":"citizen","citoyenneté":"citizenship","comment":"how","concernant":"concerning; about","concerne":"concerns; involves","consiste":"consists in; involves","constitue":"constitutes; forms","constitution":"constitution","contient":"contains","correcte":"correct","crime":"serious crime; felony","croire":"to believe; to have faith","danger":"danger","dans":"in","date":"date; dates from","de":"of; from","déchets":"waste; rubbish","déclaration":"declaration","défendre":"to defend","délit":"offence; misdemeanor","demander":"to apply for; to ask for","déposer":"to leave; to deposit","des":"some; of the","devant":"in front of; before","devoirs":"duties; obligations","difficile":"difficult","dignité":"dignity","divorcer":"to divorce","doit":"must","doit-on":"should one; must one","droit":"right; law","droits":"rights","du":"of the (de + le)","élections":"elections","en":"in; by","énonce":"sets out; states","environnement":"environment","est":"is","est-ce":"is it (question marker)","est-il":"is he/it","et":"and","établissant":"establishing","état":"state","été":"been","être":"to be","êtres":"beings; living beings","exemple":"example","expression":"expression; manifestation","face":"facing; in the face of","faire":"to do","fait-elle":"does it do/make","faut-il":"should one; is it necessary","femme":"woman; wife","fondamental":"fundamental","fondateur":"founding; foundational","française":"French (feminine)","france":"France","garantit":"guarantees","gendarmerie":"gendarmerie (national police force)","gendarmes":"gendarmes","général":"general; overall","grave":"serious","grève":"strike","homme":"human being; man","humaine":"human (feminine)","humains":"human","illustre":"illustrates","individuelles":"individual (feminine plural)","individuels":"individual (plural)","infraction":"offence; violation","inscrite":"written; enshrined","intérêt":"interest; benefit","jeter":"to throw","justice":"justice; courts","justifie-t-il":"does it justify","la":"(feminine article)","laquelle":"which one (feminine)","laver":"to wash","le":"(masculine article)","légal":"legal","lequel":"which one (masculine)","les":"(plural article)","liberté":"freedom; liberty","libertés":"freedoms","limitation":"limitation","limitées":"limited","limiter":"to limit","limites":"limits","loi":"law","lorsqu'on":"when one; when people","machine":"machine","maintien":"maintenance; keeping","majeure":"adult; of legal age (feminine)","manifester":"to demonstrate; to protest","marié":"married","marier":"to marry","mégot":"cigarette butt","même":"same","modifier":"to modify; to change","mort":"death","motif":"reason; grounds","nationalité":"nationality","ne":"not (negation)","nom":"name; behalf","obligation":"obligation; duty","ordre":"order","ordres":"orders","ou":"or","par":"by; through","parmi":"among","pas":"not","peine":"penalty; sentence","pendant":"during","permet":"allows","personne":"person","personnes":"people; persons","peut":"can; may","peut-il":"can he/it","peut-on":"can one","peuvent-elles":"can they (feminine)","plus":"more; most","plusieurs":"several","pma":"medically assisted reproduction","police":"police","policiers":"police officers","possible":"possible","pour":"for","pourquoi":"why","presse":"press; media","prévoit":"provides for; stipulates","proposition":"statement; option","protéger":"to protect","public":"public","que":"what; that (conjunction)","quel":"which; what","quelle":"which; what (feminine)","qui":"who; who/that","quoi":"what","recours":"recourse; appeal","réduire":"to reduce","référence":"reference","religion":"religion","représente":"represents","réseaux":"networks; social media","résidant":"residing; resident","respecte":"complies with; respects","respectueuse":"respectful of","restriction":"restriction","révolution":"revolution","risque":"risks; faces the risk of","rôle":"role","rue":"street","se":"oneself (reflexive pronoun)","ses":"his/her (plural)","signifie":"means","sociaux":"social (plural)","son":"his/her (masculine noun)","sur":"on","témoin":"witness","temps":"time","terre":"ground; earth","texte":"document; text","textes":"documents; texts","toujours":"always","toutes":"all (feminine plural)","traite":"trafficking","trier":"to sort","trottoir":"pavement; sidewalk","un":"a; one (masculine)","une":"a; one (feminine)","utilisation":"use","veille":"ensures; oversees","victime":"victim","violences":"violence; acts of violence","voter":"to vote","qu'est-ce":"what is","s'appelle":"is called","s'agissant":"concerning; regarding"};
+    const phrasesEn = {"qu'est-ce que":"what is","qu'est-ce qu'une":"what is a","qu'est-ce qu'un":"what is a","qu'est-ce qui":"what (thing)","est-ce que":"question marker (is/do...?)","est-ce légal":"is it legal","se passe-t-il":"what happens","y a-t-il":"is/are there (how many)","a eu lieu":"took place","ont lieu":"take place / are held","à quoi sert":"what is it for","à partir de":"from / starting from","combien de temps":"how long","depuis quand":"since when","de quand date":"when does ... date from","en cas de":"in case of","en cas d'accident":"in case of an accident","en même temps":"at the same time","en tant que":"as","au nom de":"in the name of","à la place d'une autre":"in place of another person","à la fin de":"at the end of","à la fin du":"at the end of","il est interdit":"it is forbidden","fait référence":"refers to","font partie de":"are part of / are members of","par terre":"on the ground","parce qu'il":"because he","jusqu'à quel âge":"until what age","à quel âge":"at what age","14 juillet":"14 July (National Day)","11 novembre":"11 November (Armistice Day, end of WWI)","8 mai":"8 May (Victory Day, end of WWII)","1er janvier":"1 January","premier ministre":"Prime Minister","assemblée nationale":"National Assembly","union européenne":"European Union (EU)","commission européenne":"European Commission","parlement européen":"European Parliament","députés européens":"Members of the European Parliament (MEPs)","élections européennes":"European elections","élections législatives":"legislative elections","élections municipales":"municipal elections","élections présidentielles":"presidential elections","journée de l'europe":"Europe Day","traité de maastricht":"Maastricht Treaty","état de droit":"rule-of-law state","pouvoir exécutif":"executive power","pouvoir législatif":"legislative power","autorité judiciaire":"judicial authority","séparation des pouvoirs":"separation of powers","suffrage universel":"universal suffrage","partis politiques":"political parties","conseil municipal":"municipal council","défenseur des droits":"Defender of Rights (independent ombudsman)","monnaie unique":"single currency","palais de l'élysée":"Élysée Palace (presidential palace)","hôtel de matignon":"Hôtel de Matignon (Prime Minister's residence)","république française":"French Republic","ve république":"Fifth Republic","révolution française":"French Revolution","fête nationale":"National Day","hymne national":"national anthem","drapeau français":"French flag","principe de laïcité":"principle of secularism (laïcité)","charte de la laïcité":"Charter of Secularism","charte de l'environnement":"Charter for the Environment","liberté d'expression":"freedom of expression","liberté d'association":"freedom of association","liberté de circulation":"freedom of movement","liberté de la presse":"freedom of the press","liberté individuelle":"individual freedom","libertés individuelles":"individual freedoms","services publics":"public services","service public":"public service","agents publics":"public employees","signes religieux":"religious symbols","titre de séjour":"residence permit","déclaration des droits de l'homme et du citoyen":"Declaration of the Rights of Man and of the Citizen","peine de mort":"death penalty","traite des êtres humains":"human trafficking","dignité humaine":"human dignity","droit de grève":"right to strike","droit syndical":"trade union rights","droit de vote":"right to vote","réseaux sociaux":"social networks","ordre public":"public order","intérêt général":"public interest","personne en danger":"person in danger","machine à laver":"washing machine","napoléon ier":"Napoleon I","seconde guerre mondiale":"Second World War","première guerre mondiale":"First World War","jour férié":"public holiday","département d'outre-mer":"overseas department","chaîne de montagnes":"mountain range","tour eiffel":"Eiffel Tower","victor hugo":"Victor Hugo","simone de beauvoir":"Simone de Beauvoir","albert camus":"Albert Camus","auguste rodin":"Auguste Rodin","carte vitale":"Carte Vitale (health insurance card)","mutuelle santé":"supplementary health insurance (mutuelle)","permis de conduire":"driving licence","bail locatif":"rental lease","congé parental d'éducation":"parental leave","conseil de prud'hommes":"labour court (conseil de prud'hommes)","france travail":"France Travail (public employment service)","contrat de travail":"employment contract","allocations chômage":"unemployment benefits","école maternelle":"nursery school / kindergarten","école élémentaire":"elementary school","école publique":"public school","instruction obligatoire":"compulsory education","établissements scolaires":"schools","vacances scolaires":"school holidays","cantine scolaire":"school canteen","parents d'élève":"parents of a pupil","en situation de handicap":"with a disability","autorité parentale":"parental authority","numéro d'urgence":"emergency number","médecin traitant":"primary care doctor","assurance maladie":"health insurance","accès aux soins":"access to healthcare","fait-elle référence":"does it refer to","plus longtemps que":"longer than"};
 
     const UNIT = 3;
     const PER_PAGE = 10;
@@ -1565,7 +1600,9 @@ function initHamburger() {
         $('cardType').textContent = typeLabel(w.type);
         $('cardWord').textContent = w.french;
         $('cardWord').classList.toggle('long', w.french.length > 28);
-        cardTrans.textContent = w.chinese;
+        cardTrans.textContent = '';
+        cardTrans.appendChild(el('span', 'card-zh', w.chinese));
+        if (w.english) cardTrans.appendChild(el('span', 'card-en', w.english));
         cardTrans.classList.remove('visible');
         $('cardSlider').value = cardIndex + 1;
         store.set('card-' + UNIT, cardIndex);
@@ -1605,13 +1642,14 @@ function initHamburger() {
                 const keys = part.map(norm);
                 let key = keys.join(' ');
                 if (!own(phrases, key)) key = [keys[0].replace(ELISION, ''), ...keys.slice(1)].join(' ');
-                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], n };
+                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], en: phrasesEn[key] || '', n };
             }
             if (!hit) {
                 const full = norm(tokens[i]);
                 const base = full.replace(ELISION, '');
                 const zh = own(dict, full) ? dict[full] : (own(dict, base) ? dict[base] : '');
-                hit = { text: tokens[i], zh, n: 1 };
+                const en = own(dictEn, full) ? dictEn[full] : (own(dictEn, base) ? dictEn[base] : '');
+                hit = { text: tokens[i], zh, en, n: 1 };
             }
             out.push(hit);
             i += hit.n;
@@ -1644,7 +1682,7 @@ function initHamburger() {
                 const chip = el('button', 'word-chip', seg.text);
                 chip.type = 'button';
                 chip.dataset.key = key;
-                chip.appendChild(el('span', 'chip-translate', seg.zh || '（暂无释义）'));
+                chip.appendChild(el('span', 'chip-translate', (seg.zh || '（暂无释义）') + (seg.en ? ' · ' + seg.en : '')));
                 if (unknown.has(key)) chip.classList.add('unknown');
                 chip.addEventListener('click', () => {
                     speak(french);
@@ -1653,7 +1691,7 @@ function initHamburger() {
                         return;
                     }
                     if (unknown.has(key)) unknown.delete(key);
-                    else unknown.set(key, [french, seg.zh]);
+                    else unknown.set(key, [french, seg.zh, seg.en || '']);
                     box.querySelectorAll('.word-chip').forEach(c => c.classList.toggle('unknown', unknown.has(c.dataset.key)));
                     updateUnknownList();
                 });
@@ -1664,24 +1702,27 @@ function initHamburger() {
             const actions = el('div', 'sentence-actions');
             const play = el('button', 'icon-btn');
             play.type = 'button';
-            play.title = '朗读整句';
-            play.setAttribute('aria-label', '朗读整句');
+            play.title = fct('playSentence');
+            play.setAttribute('aria-label', fct('playSentence'));
             play.appendChild(el('i', 'fas fa-volume-up'));
             play.addEventListener('click', () => speak(sentence));
             const zhBtn = el('button', 'icon-btn zh-btn', '中');
             zhBtn.type = 'button';
-            zhBtn.title = '显示整句中文';
+            zhBtn.title = fct('showTrans');
             actions.append(play, zhBtn);
             row.appendChild(actions);
 
             const zh = el('div', 'sentence-zh', sentenceZh[sentence] || '');
+            const en = el('div', 'sentence-en', sentenceEn[sentence] || '');
             zh.hidden = !showAllZh;
+            en.hidden = !showAllZh;
             zhBtn.classList.toggle('on', showAllZh);
             zhBtn.addEventListener('click', () => {
                 zh.hidden = !zh.hidden;
+                en.hidden = zh.hidden;
                 zhBtn.classList.toggle('on', !zh.hidden);
             });
-            item.append(row, zh);
+            item.append(row, zh, en);
             box.appendChild(item);
         });
         $('pageNumbers').querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === page));
@@ -1701,8 +1742,8 @@ function initHamburger() {
     function updateUnknownList() {
         const box = $('unknownDisplay');
         box.textContent = unknown.size ? '' : fct('unknownNone');
-        unknown.forEach(([french, zh]) => {
-            const b = el('button', 'unknown-word', french + ' · ' + zh);
+        unknown.forEach(([french, zh, en]) => {
+            const b = el('button', 'unknown-word', french + ' · ' + zh + (en ? ' · ' + en : ''));
             b.type = 'button';
             b.addEventListener('click', () => speak(french));
             box.appendChild(b);

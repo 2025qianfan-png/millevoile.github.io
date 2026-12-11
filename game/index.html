@@ -320,9 +320,10 @@
         }
         .epic-card h2 { font-size: 1.7rem; color: var(--primary-blue); font-weight: 800; margin-bottom: 8px; }
         .date-tag { background: #e9cf9a; display: inline-block; padding: 4px 18px; border-radius: 40px; margin-bottom: 18px; font-weight: 700; }
-        .fr-block, .zh-block { padding: 12px 18px; border-radius: 24px; margin: 12px 0; line-height: 1.55; }
+        .fr-block, .zh-block, .en-block { padding: 12px 18px; border-radius: 24px; margin: 12px 0; line-height: 1.55; }
         .fr-block { background: #eef3fc; color: #004080; }
         .zh-block { background: #fef8e7; color: #2c3e2f; }
+        .en-block { background: #eef7ee; color: #23402a; }
         .fun-block { background: #fcf2e0; padding: 16px; border-radius: 28px; border-left: 6px solid #f4b942; margin-top: 16px; }
         .close-epic { background: var(--primary-blue); border: none; width: 100%; padding: 12px; border-radius: 60px; color: white; font-weight: bold; margin-top: 24px; cursor: pointer; }
         @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
@@ -336,9 +337,26 @@
         }
 
         /* Barre supérieure : sélecteur de langue */
+        .game-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 16px;
+            border-radius: 30px;
+            border: 1.5px solid #004080;
+            background: transparent;
+            color: #004080;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .game-back-btn:hover { background: #004080; color: #fff; }
         .game-topbar {
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             max-width: 1600px;
             margin: 0 auto;
             padding: 14px 28px 0;
@@ -347,6 +365,7 @@
 </head>
 <body>
 <div class="game-topbar">
+    <button type="button" class="game-back-btn" id="gameBackBtn"><i class="fas fa-arrow-left"></i> <span data-i18n="backBtn">返回上一页</span></button>
     <div class="mv-lang-toggle">
         <button type="button" class="lang-btn" data-lang="fr">FR</button>
         <button type="button" class="lang-btn" data-lang="zh">中文</button>
@@ -359,7 +378,7 @@
         <div class="header-row">
             <div class="title-box">
                 <h1 data-i18n="gameTitle"><i class="fas fa-water"></i> 历史长河 · 法兰西岁月</h1>
-                <p data-i18n="gameSubtitle"><i class="fas fa-flag-checkered"></i> 中法双语 | 拖拽事件至正确日期 → 自动弹出史诗扩展 | 点击徽章重温历史 | 完整30个重大事件</p>
+                <p data-i18n="gameSubtitle"><i class="fas fa-flag-checkered"></i> 中法英三语 | 拖拽事件至正确日期 → 自动弹出史诗扩展 | 点击徽章重温历史 | 完整30个重大事件</p>
             </div>
             <div class="progress-master">
                 <div class="progress-digits">
@@ -468,37 +487,37 @@
 
     // ======================= 完整30个事件库... =========================================== 完整30个事件库（包含第五共和国改革、巴黎圣母院等，无删减） =======================
     const FULL_EVENTS = [
-        { name: "Révolution française / 法国大革命", rawDate: "1789", descFR: "1789 Prise de la Bastille, Déclaration des Droits de l'Homme, fin de l'Ancien Régime.", descZH: "1789年攻占巴士底狱，发布《人权宣言》，推翻封建专制。", funFactFR: "Les femmes marchèrent sur Versailles. La devise 'Liberté, Égalité, Fraternité' s'impose.", funFactZH: "凡尔赛妇女大游行，迫使国王迁回巴黎。‘自由、平等、博爱’成为法国格言。" },
-        { name: "Déclaration des droits de l'homme / 人权宣言", rawDate: "1789", descFR: "Texte fondamental des droits naturels, influencé par les Lumières.", descZH: "《人权和公民权宣言》，17条核心原则，现代宪法精神。", funFactFR: "Rédigé par La Fayette avec l'aide de Thomas Jefferson.", funFactZH: "拉法耶特侯爵起草，美国杰斐逊参与建议。" },
-        { name: "Coup d'État de Napoléon / 雾月政变", rawDate: "1799", descFR: "Napoléon Bonaparte renverse le Directoire, devient Premier consul.", descZH: "拿破仑发动雾月政变，结束督政府，开启执政府时代。", funFactFR: "Coup d'État des 9-10 novembre 1799.", funFactZH: "依靠军队和演说扭转局势，奠定拿破仑时代。" },
-        { name: "Premier Empire / 第一帝国", rawDate: "1804", descFR: "Napoléon Ier sacré empereur, conquêtes européennes et Code civil.", descZH: "拿破仑加冕称帝，法兰西第一帝国，称霸欧陆。", funFactFR: "Napoléon se couronne lui-même pour défier le pape.", funFactZH: "自戴皇冠，彰显权力高于教权。" },
-        { name: "Code civil / 拿破仑法典", rawDate: "1804", descFR: "Unification du droit civil, propriété privée, égalité civile.", descZH: "统一民法，确立私有财产权，影响欧洲立法。", funFactFR: "Toujours en vigueur, inspirant de nombreux codes civils.", funFactZH: "至今仍是法国法律基础，全球四十余国借鉴。" },
-        { name: "Abolition de l'esclavage / 废除奴隶制", rawDate: "1848", descFR: "Décret du 27 avril 1848, abolition définitive sous Victor Schœlcher.", descZH: "法国彻底废除殖民地奴隶制，维克多·舍尔彻推动。", funFactFR: "Première abolition en 1794 (rétablie par Napoléon en 1802).", funFactZH: "1848年终获彻底废除，人道主义胜利。" },
-        { name: "Lois Jules Ferry / 费里法案", rawDate: "1881-1882", descFR: "École gratuite, laïque et obligatoire (6-13 ans).", descZH: "免费、世俗、义务教育法案，奠定共和教育体系。", funFactFR: "Jules Ferry, fervent républicain, impose l'école publique.", funFactZH: "使法兰西成为教育强国，打击教会影响。" },
-        { name: "Loi de séparation Église-État / 政教分离法", rawDate: "1905", descFR: "Loi du 9 décembre 1905, laïcité et neutralité de l'État.", descZH: "1905年政教分离法，国家不资助宗教，世俗主义基石。", funFactFR: "Toujours au cœur du principe de laïcité française.", funFactZH: "法国世俗宪法的灵魂条款。" },
-        { name: "Première Guerre mondiale / 第一次世界大战", rawDate: "1914-1918", descFR: "Guerre industrielle meurtrière, 9 millions de morts, traité de Versailles.", descZH: "残酷工业战争，凡尔赛条约，深刻改变世界格局。", funFactFR: "Bataille de Verdun (1916) : 'Ils ne passeront pas'.", funFactZH: "凡尔登战役成为‘绞肉机’，法军誓死抵抗。" },
-        { name: "Seconde Guerre mondiale / 第二次世界大战", rawDate: "1939-1945", descFR: "Conflit planétaire, France occupée, Résistance, Libération.", descZH: "全球冲突，法国沦陷，维希政权，抵抗运动，最终解放。", funFactFR: "Le débarquement de Normandie (6 juin 1944) est un tournant.", funFactZH: "诺曼底登陆是人类史上最大规模登陆战。" },
-        { name: "Appel du 18 Juin / 戴高乐号召", rawDate: "18 juin 1940", descFR: "Le général de Gaulle lance depuis Londres l'appel à résister.", descZH: "戴高乐伦敦广播，号召继续抗战，自由法国象征。", funFactFR: "L'appel fut peu entendu mais devint mythe fondateur.", funFactZH: "成为法国永不屈服的标志。" },
-        { name: "Débarquement de Normandie / 诺曼底登陆", rawDate: "6 juin 1944", descFR: "Opération Overlord, libération de l'Europe occidentale.", descZH: "盟军登陆诺曼底，开辟第二战场，加速纳粹崩溃。", funFactFR: "Plus de 150 000 soldats débarquèrent le jour J.", funFactZH: "D-Day投入超过15万士兵。" },
-        { name: "Libération de Paris / 巴黎解放", rawDate: "août 1944", descFR: "Insurrection parisienne, entrée de la 2e DB, fin de l'occupation.", descZH: "巴黎起义与盟军会师，德军投降，巴黎重获自由。", funFactFR: "Hitler ordonna de détruire Paris, mais von Choltitz désobéit.", funFactZH: "德军将领违令保住巴黎文化瑰宝。" },
-        { name: "Shoah / 犹太人大屠杀", rawDate: "Shoah", descFR: "Génocide des Juifs par l'Allemagne nazie, 6 millions de morts.", descZH: "纳粹系统性灭绝犹太人，600万遇难，人类悲剧。", funFactFR: "Le mot 'Shoah' signifie 'catastrophe' en hébreu.", funFactZH: "法国维希政权参与迫害，成为集体记忆核心。" },
-        { name: "Création de l'ONU / 联合国成立", rawDate: "1945", descFR: "Organisation des Nations unies, paix et coopération internationale.", descZH: "联合国成立，维护全球和平与发展。", funFactFR: "La France est membre permanent du Conseil de sécurité.", funFactZH: "法国为安理会五大常任理事国之一。" },
-        { name: "Jean Moulin & CNR / 全国抵抗委员会", rawDate: "1943", descFR: "Jean Moulin unifie la Résistance, crée le CNR, mort pour la France.", descZH: "让·穆兰统一抵抗运动，创建全国抵抗委员会，后牺牲。", funFactFR: "Ses cendres transférées au Panthéon en 1964.", funFactZH: "穆兰成为法兰西抵抗英雄，入祀先贤祠。" },
-        { name: "Droit de vote des femmes / 女性选举权", rawDate: "1944", descFR: "Ordonnance du 21 avril 1944 : les Françaises deviennent électrices.", descZH: "1944年法国女性获得选举与被选举权。", funFactFR: "Premières élections municipales avec femmes en 1945.", funFactZH: "法国是西欧较晚赋予女性投票权的国家。" },
-        { name: "Vème République / 第五共和国", rawDate: "1958", descFR: "Constitution du 4 octobre 1958, régime semi-présidentiel, De Gaulle.", descZH: "戴高乐推动新宪法，建立半总统制，第五共和国延续至今。", funFactFR: "La Vᵉ République est le régime le plus long après la IIIᵉ.", funFactZH: "第五共和国是法国最长寿的共和政权。" },
-        { name: "Constitution de 1958 / 第五共和国宪法", rawDate: "1958", descFR: "Texte fondateur, renforcement du pouvoir exécutif, référendum.", descZH: "全民公投通过，强化总统权力，奠定现代法国架构。", funFactFR: "Rédigée par Michel Debré, approuvée à près de 80%.", funFactZH: "宪法赋予总统特殊权力，如第16条紧急状态。" },
-        { name: "Élection président au suffrage universel / 总统普选", rawDate: "1962", descFR: "Référendum de 1962 : le président élu au suffrage universel direct.", descZH: "修宪确立总统由全民直选，加强民主合法性。", funFactFR: "Première élection présidentielle directe en 1965.", funFactZH: "1965年第一次总统普选，戴高乐获胜。" },
-        { name: "Abolition de la peine de mort / 废除死刑", rawDate: "1981", descFR: "Loi Badinter (9 octobre 1981), abolition de la peine capitale.", descZH: "罗贝尔·巴丹戴尔推动，法国全面废除死刑。", funFactFR: "La dernière exécution en France date de 1977.", funFactZH: "法国成为欧洲废除死刑先驱。" },
-        { name: "Mariage pour tous / 同性婚姻合法", rawDate: "2013", descFR: "Loi Taubira, mariage et adoption pour les couples de même sexe.", descZH: "同性婚姻与领养权合法化，平权里程碑。", funFactFR: "La France est le 14e pays à légaliser.", funFactZH: "法案编号2013-404，激烈辩论后通过。" },
-        { name: "IVG inscrite dans la Constitution / 堕胎权入宪", rawDate: "2024", descFR: "Inscription de la liberté de l'IVG dans la Constitution (mars 2024).", descZH: "法国成为全球首个将自愿终止妊娠自由写入宪法的国家。", funFactFR: "Le Congrès a voté à 780 voix pour, 72 contre.", funFactZH: "2024年3月历史性表决，保障女性身体自主权。" },
-        { name: "Guerre d'Indochine / 印度支那战争", rawDate: "1946-1954", descFR: "Conflit de décolonisation, défaite de Diên Biên Phu (1954).", descZH: "越南独立战争，法军奠边府惨败。", funFactFR: "Les Vietminh transportèrent l'artillerie par des chemins impossibles.", funFactZH: "越军用自行车+人力将火炮拖上山地。" },
-        { name: "Guerre d'Algérie / 阿尔及利亚战争", rawDate: "1954-1962", descFR: "Indépendance algérienne, accords d'Évian, fin de l'Algérie française.", descZH: "阿尔及利亚独立战争，1962年埃维昂协议。", funFactFR: "La guerre provoque le retour de De Gaulle.", funFactZH: "战争直接导致第五共和国诞生。" },
-        { name: "Indépendance Afrique / 非洲独立年", rawDate: "1960", descFR: "Année de l'Afrique : 17 États d'Afrique francophone indépendants.", descZH: "17个法属非洲国家独立，殖民帝国瓦解。", funFactFR: "1960, tournant de la décolonisation.", funFactZH: "1960年被称为‘非洲独立年’，重塑国际版图。" },
-        { name: "CECA / 欧洲煤钢共同体", rawDate: "1951", descFR: "Traité de Paris, première communauté européenne, ancêtre de l'UE.", descZH: "欧洲一体化起点，法德和解关键一步。", funFactFR: "Robert Schuman et Jean Monnet, pères fondateurs.", funFactZH: "舒曼宣言，奠定欧盟雏形。" },
-        { name: "Traité de Rome / 罗马条约", rawDate: "1957", descFR: "Création de la CEE, marché commun, libre circulation.", descZH: "建立欧洲经济共同体，走向共同市场。", funFactFR: "Six pays signataires : France, Allemagne, Italie, Benelux.", funFactZH: "六国签署，为欧盟经济一体化基石。" },
-        { name: "Traité de Maastricht / 马斯特里赫特条约", rawDate: "1992", descFR: "Naissance de l'Union européenne, citoyenneté européenne, prélude à l'euro.", descZH: "欧盟正式成立，引入欧元框架。", funFactFR: "Référendum français approuvé à 51%.", funFactZH: "法国公投以微弱优势通过，开启欧洲新纪元。" },
-        { name: "Euro / 欧元流通", rawDate: "2002", descFR: "Mise en circulation des pièces et billets en euros, monnaie unique.", descZH: "欧元纸币硬币正式流通，经济一体化巅峰。", funFactFR: "12 pays adoptent l'euro en 2002, 20 aujourd'hui.", funFactZH: "欧元成为第二大国际储备货币。" },
-        { name: "Incendie Notre-Dame / 巴黎圣母院火灾", rawDate: "2019", descFR: "15 avril 2019, un violent incendie ravage la cathédrale Notre-Dame de Paris.", descZH: "2019年4月15日，巴黎圣母院发生严重火灾，尖顶倒塌。", funFactFR: "La restauration a permis de découvrir des vestiges médiévaux.", funFactZH: "修复工程发现中世纪古墓，计划2024年底重新开放。" }
+        { name: "Révolution française / 法国大革命", nameEN: "French Revolution", rawDate: "1789", descFR: "1789 Prise de la Bastille, Déclaration des Droits de l'Homme, fin de l'Ancien Régime.", descZH: "1789年攻占巴士底狱，发布《人权宣言》，推翻封建专制。", descEN: "1789: Storming of the Bastille, Declaration of the Rights of Man, end of the Ancien Régime.", funFactFR: "Les femmes marchèrent sur Versailles. La devise 'Liberté, Égalité, Fraternité' s'impose.", funFactZH: "凡尔赛妇女大游行，迫使国王迁回巴黎。‘自由、平等、博爱’成为法国格言。", funFactEN: "Women marched on Versailles. The motto 'Liberty, Equality, Fraternity' took hold." },
+        { name: "Déclaration des droits de l'homme / 人权宣言", nameEN: "Declaration of the Rights of Man", rawDate: "1789", descFR: "Texte fondamental des droits naturels, influencé par les Lumières.", descZH: "《人权和公民权宣言》，17条核心原则，现代宪法精神。", descEN: "Fundamental text on natural rights, influenced by the Enlightenment.", funFactFR: "Rédigé par La Fayette avec l'aide de Thomas Jefferson.", funFactZH: "拉法耶特侯爵起草，美国杰斐逊参与建议。", funFactEN: "Drafted by Lafayette with help from Thomas Jefferson." },
+        { name: "Coup d'État de Napoléon / 雾月政变", nameEN: "Napoleon's Coup d'État", rawDate: "1799", descFR: "Napoléon Bonaparte renverse le Directoire, devient Premier consul.", descZH: "拿破仑发动雾月政变，结束督政府，开启执政府时代。", descEN: "Napoleon Bonaparte overthrows the Directory and becomes First Consul.", funFactFR: "Coup d'État des 9-10 novembre 1799.", funFactZH: "依靠军队和演说扭转局势，奠定拿破仑时代。", funFactEN: "Coup d'État of 9–10 November 1799." },
+        { name: "Premier Empire / 第一帝国", nameEN: "First Empire", rawDate: "1804", descFR: "Napoléon Ier sacré empereur, conquêtes européennes et Code civil.", descZH: "拿破仑加冕称帝，法兰西第一帝国，称霸欧陆。", descEN: "Napoleon I crowned emperor; European conquests and the Civil Code.", funFactFR: "Napoléon se couronne lui-même pour défier le pape.", funFactZH: "自戴皇冠，彰显权力高于教权。", funFactEN: "Napoleon crowned himself to defy the Pope." },
+        { name: "Code civil / 拿破仑法典", nameEN: "Civil Code (Napoleonic Code)", rawDate: "1804", descFR: "Unification du droit civil, propriété privée, égalité civile.", descZH: "统一民法，确立私有财产权，影响欧洲立法。", descEN: "Unification of civil law, private property, civil equality.", funFactFR: "Toujours en vigueur, inspirant de nombreux codes civils.", funFactZH: "至今仍是法国法律基础，全球四十余国借鉴。", funFactEN: "Still in force, it inspired many civil codes around the world." },
+        { name: "Abolition de l'esclavage / 废除奴隶制", nameEN: "Abolition of Slavery", rawDate: "1848", descFR: "Décret du 27 avril 1848, abolition définitive sous Victor Schœlcher.", descZH: "法国彻底废除殖民地奴隶制，维克多·舍尔彻推动。", descEN: "Decree of 27 April 1848: definitive abolition under Victor Schœlcher.", funFactFR: "Première abolition en 1794 (rétablie par Napoléon en 1802).", funFactZH: "1848年终获彻底废除，人道主义胜利。", funFactEN: "First abolished in 1794, then restored by Napoleon in 1802." },
+        { name: "Lois Jules Ferry / 费里法案", nameEN: "Jules Ferry Laws", rawDate: "1881-1882", descFR: "École gratuite, laïque et obligatoire (6-13 ans).", descZH: "免费、世俗、义务教育法案，奠定共和教育体系。", descEN: "Free, secular and compulsory schooling (ages 6–13).", funFactFR: "Jules Ferry, fervent républicain, impose l'école publique.", funFactZH: "使法兰西成为教育强国，打击教会影响。", funFactEN: "Jules Ferry, a staunch republican, imposed public schooling." },
+        { name: "Loi de séparation Église-État / 政教分离法", nameEN: "Law on the Separation of Church and State", rawDate: "1905", descFR: "Loi du 9 décembre 1905, laïcité et neutralité de l'État.", descZH: "1905年政教分离法，国家不资助宗教，世俗主义基石。", descEN: "Law of 9 December 1905: secularism (laïcité) and state neutrality.", funFactFR: "Toujours au cœur du principe de laïcité française.", funFactZH: "法国世俗宪法的灵魂条款。", funFactEN: "Still at the heart of the French principle of laïcité." },
+        { name: "Première Guerre mondiale / 第一次世界大战", nameEN: "First World War", rawDate: "1914-1918", descFR: "Guerre industrielle meurtrière, 9 millions de morts, traité de Versailles.", descZH: "残酷工业战争，凡尔赛条约，深刻改变世界格局。", descEN: "A deadly industrial war, 9 million dead, Treaty of Versailles.", funFactFR: "Bataille de Verdun (1916) : 'Ils ne passeront pas'.", funFactZH: "凡尔登战役成为‘绞肉机’，法军誓死抵抗。", funFactEN: "Battle of Verdun (1916): 'They shall not pass.'" },
+        { name: "Seconde Guerre mondiale / 第二次世界大战", nameEN: "Second World War", rawDate: "1939-1945", descFR: "Conflit planétaire, France occupée, Résistance, Libération.", descZH: "全球冲突，法国沦陷，维希政权，抵抗运动，最终解放。", descEN: "Global conflict: France occupied, the Resistance, the Liberation.", funFactFR: "Le débarquement de Normandie (6 juin 1944) est un tournant.", funFactZH: "诺曼底登陆是人类史上最大规模登陆战。", funFactEN: "The Normandy landings (6 June 1944) were a turning point." },
+        { name: "Appel du 18 Juin / 戴高乐号召", nameEN: "Appeal of 18 June", rawDate: "18 juin 1940", descFR: "Le général de Gaulle lance depuis Londres l'appel à résister.", descZH: "戴高乐伦敦广播，号召继续抗战，自由法国象征。", descEN: "General de Gaulle broadcasts from London, calling for resistance.", funFactFR: "L'appel fut peu entendu mais devint mythe fondateur.", funFactZH: "成为法国永不屈服的标志。", funFactEN: "The appeal was little heard at the time but became a founding myth." },
+        { name: "Débarquement de Normandie / 诺曼底登陆", nameEN: "Normandy Landings (D-Day)", rawDate: "6 juin 1944", descFR: "Opération Overlord, libération de l'Europe occidentale.", descZH: "盟军登陆诺曼底，开辟第二战场，加速纳粹崩溃。", descEN: "Operation Overlord: the liberation of Western Europe.", funFactFR: "Plus de 150 000 soldats débarquèrent le jour J.", funFactZH: "D-Day投入超过15万士兵。", funFactEN: "More than 150,000 soldiers landed on D-Day." },
+        { name: "Libération de Paris / 巴黎解放", nameEN: "Liberation of Paris", rawDate: "août 1944", descFR: "Insurrection parisienne, entrée de la 2e DB, fin de l'occupation.", descZH: "巴黎起义与盟军会师，德军投降，巴黎重获自由。", descEN: "Paris uprising, entry of the 2nd Armoured Division, end of the occupation.", funFactFR: "Hitler ordonna de détruire Paris, mais von Choltitz désobéit.", funFactZH: "德军将领违令保住巴黎文化瑰宝。", funFactEN: "Hitler ordered Paris destroyed, but von Choltitz disobeyed." },
+        { name: "Shoah / 犹太人大屠杀", nameEN: "The Holocaust (Shoah)", rawDate: "Shoah", descFR: "Génocide des Juifs par l'Allemagne nazie, 6 millions de morts.", descZH: "纳粹系统性灭绝犹太人，600万遇难，人类悲剧。", descEN: "Genocide of the Jews by Nazi Germany: 6 million dead.", funFactFR: "Le mot 'Shoah' signifie 'catastrophe' en hébreu.", funFactZH: "法国维希政权参与迫害，成为集体记忆核心。", funFactEN: "The word 'Shoah' means 'catastrophe' in Hebrew." },
+        { name: "Création de l'ONU / 联合国成立", nameEN: "Creation of the United Nations", rawDate: "1945", descFR: "Organisation des Nations unies, paix et coopération internationale.", descZH: "联合国成立，维护全球和平与发展。", descEN: "The United Nations: peace and international cooperation.", funFactFR: "La France est membre permanent du Conseil de sécurité.", funFactZH: "法国为安理会五大常任理事国之一。", funFactEN: "France is a permanent member of the Security Council." },
+        { name: "Jean Moulin & CNR / 全国抵抗委员会", nameEN: "Jean Moulin & the National Council of the Resistance", rawDate: "1943", descFR: "Jean Moulin unifie la Résistance, crée le CNR, mort pour la France.", descZH: "让·穆兰统一抵抗运动，创建全国抵抗委员会，后牺牲。", descEN: "Jean Moulin unifies the Resistance, creates the CNR, and dies for France.", funFactFR: "Ses cendres transférées au Panthéon en 1964.", funFactZH: "穆兰成为法兰西抵抗英雄，入祀先贤祠。", funFactEN: "His ashes were transferred to the Panthéon in 1964." },
+        { name: "Droit de vote des femmes / 女性选举权", nameEN: "Women's Right to Vote", rawDate: "1944", descFR: "Ordonnance du 21 avril 1944 : les Françaises deviennent électrices.", descZH: "1944年法国女性获得选举与被选举权。", descEN: "Ordinance of 21 April 1944: French women become voters.", funFactFR: "Premières élections municipales avec femmes en 1945.", funFactZH: "法国是西欧较晚赋予女性投票权的国家。", funFactEN: "First municipal elections with women voting took place in 1945." },
+        { name: "Vème République / 第五共和国", nameEN: "Fifth Republic", rawDate: "1958", descFR: "Constitution du 4 octobre 1958, régime semi-présidentiel, De Gaulle.", descZH: "戴高乐推动新宪法，建立半总统制，第五共和国延续至今。", descEN: "Constitution of 4 October 1958: semi-presidential system under de Gaulle.", funFactFR: "La Vᵉ République est le régime le plus long après la IIIᵉ.", funFactZH: "第五共和国是法国最长寿的共和政权。", funFactEN: "The Fifth Republic is the longest-lived regime after the Third." },
+        { name: "Constitution de 1958 / 第五共和国宪法", nameEN: "Constitution of 1958", rawDate: "1958", descFR: "Texte fondateur, renforcement du pouvoir exécutif, référendum.", descZH: "全民公投通过，强化总统权力，奠定现代法国架构。", descEN: "Founding text: stronger executive power, adopted by referendum.", funFactFR: "Rédigée par Michel Debré, approuvée à près de 80%.", funFactZH: "宪法赋予总统特殊权力，如第16条紧急状态。", funFactEN: "Drafted by Michel Debré and approved by nearly 80% of voters." },
+        { name: "Élection président au suffrage universel / 总统普选", nameEN: "President Elected by Universal Suffrage", rawDate: "1962", descFR: "Référendum de 1962 : le président élu au suffrage universel direct.", descZH: "修宪确立总统由全民直选，加强民主合法性。", descEN: "1962 referendum: the president is elected by direct universal suffrage.", funFactFR: "Première élection présidentielle directe en 1965.", funFactZH: "1965年第一次总统普选，戴高乐获胜。", funFactEN: "First direct presidential election in 1965." },
+        { name: "Abolition de la peine de mort / 废除死刑", nameEN: "Abolition of the Death Penalty", rawDate: "1981", descFR: "Loi Badinter (9 octobre 1981), abolition de la peine capitale.", descZH: "罗贝尔·巴丹戴尔推动，法国全面废除死刑。", descEN: "Badinter Law (9 October 1981): abolition of capital punishment.", funFactFR: "La dernière exécution en France date de 1977.", funFactZH: "法国成为欧洲废除死刑先驱。", funFactEN: "The last execution in France took place in 1977." },
+        { name: "Mariage pour tous / 同性婚姻合法", nameEN: "Marriage for All (Same-Sex Marriage)", rawDate: "2013", descFR: "Loi Taubira, mariage et adoption pour les couples de même sexe.", descZH: "同性婚姻与领养权合法化，平权里程碑。", descEN: "Taubira Law: marriage and adoption for same-sex couples.", funFactFR: "La France est le 14e pays à légaliser.", funFactZH: "法案编号2013-404，激烈辩论后通过。", funFactEN: "France was the 14th country to legalise it." },
+        { name: "IVG inscrite dans la Constitution / 堕胎权入宪", nameEN: "Abortion Rights in the Constitution", rawDate: "2024", descFR: "Inscription de la liberté de l'IVG dans la Constitution (mars 2024).", descZH: "法国成为全球首个将自愿终止妊娠自由写入宪法的国家。", descEN: "Freedom to have an abortion written into the Constitution (March 2024).", funFactFR: "Le Congrès a voté à 780 voix pour, 72 contre.", funFactZH: "2024年3月历史性表决，保障女性身体自主权。", funFactEN: "Congress voted 780 in favour, 72 against." },
+        { name: "Guerre d'Indochine / 印度支那战争", nameEN: "Indochina War", rawDate: "1946-1954", descFR: "Conflit de décolonisation, défaite de Diên Biên Phu (1954).", descZH: "越南独立战争，法军奠边府惨败。", descEN: "Decolonisation conflict: defeat at Dien Bien Phu (1954).", funFactFR: "Les Vietminh transportèrent l'artillerie par des chemins impossibles.", funFactZH: "越军用自行车+人力将火炮拖上山地。", funFactEN: "The Viet Minh hauled artillery along impossible paths." },
+        { name: "Guerre d'Algérie / 阿尔及利亚战争", nameEN: "Algerian War", rawDate: "1954-1962", descFR: "Indépendance algérienne, accords d'Évian, fin de l'Algérie française.", descZH: "阿尔及利亚独立战争，1962年埃维昂协议。", descEN: "Algerian independence, the Évian Accords, end of French Algeria.", funFactFR: "La guerre provoque le retour de De Gaulle.", funFactZH: "战争直接导致第五共和国诞生。", funFactEN: "The war brought de Gaulle back to power." },
+        { name: "Indépendance Afrique / 非洲独立年", nameEN: "African Independence Year", rawDate: "1960", descFR: "Année de l'Afrique : 17 États d'Afrique francophone indépendants.", descZH: "17个法属非洲国家独立，殖民帝国瓦解。", descEN: "Year of Africa: 17 French-speaking African states become independent.", funFactFR: "1960, tournant de la décolonisation.", funFactZH: "1960年被称为‘非洲独立年’，重塑国际版图。", funFactEN: "1960 was a turning point in decolonisation." },
+        { name: "CECA / 欧洲煤钢共同体", nameEN: "European Coal and Steel Community", rawDate: "1951", descFR: "Traité de Paris, première communauté européenne, ancêtre de l'UE.", descZH: "欧洲一体化起点，法德和解关键一步。", descEN: "Treaty of Paris: the first European community, ancestor of the EU.", funFactFR: "Robert Schuman et Jean Monnet, pères fondateurs.", funFactZH: "舒曼宣言，奠定欧盟雏形。", funFactEN: "Robert Schuman and Jean Monnet, founding fathers." },
+        { name: "Traité de Rome / 罗马条约", nameEN: "Treaty of Rome", rawDate: "1957", descFR: "Création de la CEE, marché commun, libre circulation.", descZH: "建立欧洲经济共同体，走向共同市场。", descEN: "Creation of the EEC: common market and free movement.", funFactFR: "Six pays signataires : France, Allemagne, Italie, Benelux.", funFactZH: "六国签署，为欧盟经济一体化基石。", funFactEN: "Six signatory countries: France, Germany, Italy and the Benelux." },
+        { name: "Traité de Maastricht / 马斯特里赫特条约", nameEN: "Maastricht Treaty", rawDate: "1992", descFR: "Naissance de l'Union européenne, citoyenneté européenne, prélude à l'euro.", descZH: "欧盟正式成立，引入欧元框架。", descEN: "Birth of the European Union, European citizenship, prelude to the euro.", funFactFR: "Référendum français approuvé à 51%.", funFactZH: "法国公投以微弱优势通过，开启欧洲新纪元。", funFactEN: "The French referendum approved it by 51%." },
+        { name: "Euro / 欧元流通", nameEN: "The Euro in Circulation", rawDate: "2002", descFR: "Mise en circulation des pièces et billets en euros, monnaie unique.", descZH: "欧元纸币硬币正式流通，经济一体化巅峰。", descEN: "Euro coins and banknotes enter circulation: a single currency.", funFactFR: "12 pays adoptent l'euro en 2002, 20 aujourd'hui.", funFactZH: "欧元成为第二大国际储备货币。", funFactEN: "12 countries adopted the euro in 2002; 20 today." },
+        { name: "Incendie Notre-Dame / 巴黎圣母院火灾", nameEN: "Notre-Dame Fire", rawDate: "2019", descFR: "15 avril 2019, un violent incendie ravage la cathédrale Notre-Dame de Paris.", descZH: "2019年4月15日，巴黎圣母院发生严重火灾，尖顶倒塌。", descEN: "15 April 2019: a violent fire ravages Notre-Dame Cathedral in Paris.", funFactFR: "La restauration a permis de découvrir des vestiges médiévaux.", funFactZH: "修复工程发现中世纪古墓，计划2024年底重新开放。", funFactEN: "The restoration uncovered medieval remains." }
     ];
 
     // 严格历史顺序的时间轴 (30个日期)
@@ -527,7 +546,7 @@
         fr: {
             "pageTitle": "Le Fleuve de l'Histoire · La France à travers les âges | Maître de la chronologie · 30 événements",
             "gameTitle": "<i class=\"fas fa-water\"></i> Le Fleuve de l'Histoire · La France à travers les âges",
-            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> Bilingue FR-ZH | Glissez les événements vers la bonne date → une fiche détaillée s'ouvre | Cliquez sur un badge pour revoir l'histoire | 30 événements majeurs",
+            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> Trilingue FR-ZH-EN | Glissez les événements vers la bonne date → une fiche détaillée s'ouvre | Cliquez sur un badge pour revoir l'histoire | 30 événements majeurs",
             "progressLabel": "ÉVÉNEMENTS ANCRÉS",
             "msgHint": "✨ Glissez les cartes d'événements vers les étiquettes de date dorées : une fiche détaillée s'ouvre en cas de bonne réponse (30 événements) ✨",
             "poolTitle": "<i class=\"fas fa-dragon\"></i> Événements à placer",
@@ -542,11 +561,12 @@
             "msgNoneAnchored": "🏺 Aucun événement ancré : glissez les événements vers les bonnes dates (0/30)",
             "msgReset": "⟳ Chronologie réinitialisée : les 30 événements sont mélangés, relevez à nouveau le défi du fleuve de l'histoire ! ⟳",
             "closeBack": "Retour au fleuve",
+            "backBtn": "Retour",
         },
         zh: {
             "pageTitle": "历史长河 · 法兰西岁月 | 海军蓝时间轴大师 · 完整30事件",
             "gameTitle": "<i class=\"fas fa-water\"></i> 历史长河 · 法兰西岁月",
-            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> 中法双语 | 拖拽事件至正确日期 → 自动弹出史诗扩展 | 点击徽章重温历史 | 完整30个重大事件",
+            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> 中法英三语 | 拖拽事件至正确日期 → 自动弹出史诗扩展 | 点击徽章重温历史 | 完整30个重大事件",
             "progressLabel": "已锚定事件",
             "msgHint": "✨ 将事件卡片拖到金色日期标签上，正确匹配会弹出丰富历史扩展 (完整30个事件) ✨",
             "poolTitle": "<i class=\"fas fa-dragon\"></i> 待启航的事件",
@@ -561,11 +581,12 @@
             "msgNoneAnchored": "🏺 暂无锚定，拖拽事件至正确时间坐标 (0/30)",
             "msgReset": "⟳ 时间重置，30个事件重新洗牌，再次挑战历史长河！⟳",
             "closeBack": "返回长河",
+            "backBtn": "返回上一页",
         },
         en: {
             "pageTitle": "The River of History · France Through the Ages | Timeline Master · Complete 30 Events",
             "gameTitle": "<i class=\"fas fa-water\"></i> The River of History · France Through the Ages",
-            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> Bilingual FR-ZH | Drag events to the correct date → a detailed story pops up | Click a badge to revisit history | 30 major events",
+            "gameSubtitle": "<i class=\"fas fa-flag-checkered\"></i> Trilingual FR-ZH-EN | Drag events to the correct date → a detailed story pops up | Click a badge to revisit history | 30 major events",
             "progressLabel": "ANCHORED EVENTS",
             "msgHint": "✨ Drag the event cards onto the golden date labels: a detailed story pops up when you match correctly (30 events in total) ✨",
             "poolTitle": "<i class=\"fas fa-dragon\"></i> Events to place",
@@ -580,6 +601,7 @@
             "msgNoneAnchored": "🏺 No events anchored yet: drag events to the correct dates (0/30)",
             "msgReset": "⟳ Timeline reset: the 30 events are shuffled, take on the river of history again! ⟳",
             "closeBack": "Back to the river",
+            "backBtn": "Back",
         },
     };
     if (window.MVLang) MVLang.register(dict);
@@ -594,6 +616,7 @@
     function evName(ev) {
         const parts = ev.name.split('/');
         if (currentLang === 'zh') return (parts[1] || parts[0]).trim();
+        if (currentLang === 'en') return ev.nameEN || parts[0].trim();
         return parts[0].trim();
     }
     // Dernier message affiché (pour le ré-appliquer au changement de langue).
@@ -620,11 +643,12 @@
         const modalDiv = document.createElement("div"); modalDiv.className = "epic-modal";
         modalDiv.innerHTML = `
             <div class="epic-card">
-                <h2><i class="fas fa-landmark"></i> ${ev.name}</h2>
+                <h2><i class="fas fa-landmark"></i> ${ev.name}${ev.nameEN ? ' / ' + ev.nameEN : ''}</h2>
                 <div class="date-tag"><i class="far fa-calendar-alt"></i> ${ev.fixedOnMarker || ev.rawDate}</div>
                 <div class="fr-block"><strong>🇫🇷 Récit :</strong><br>${ev.descFR}</div>
                 <div class="zh-block"><strong>🇨🇳 历史详述：</strong><br>${ev.descZH}</div>
-                <div class="fun-block"><i class="fas fa-star-of-life"></i> <strong>📖 秘闻 · Anecdote</strong><br>✨ ${ev.funFactZH}<br>✨ ${ev.funFactFR}</div>
+                <div class="en-block"><strong>🇬🇧 In English:</strong><br>${ev.descEN || ''}</div>
+                <div class="fun-block"><i class="fas fa-star-of-life"></i> <strong>📖 秘闻 · Anecdote</strong><br>✨ ${ev.funFactZH}<br>✨ ${ev.funFactEN || ''}<br>✨ ${ev.funFactFR}</div>
                 <button class="close-epic"><i class="fas fa-compass"></i> ${t('closeBack')}</button>
             </div>
         `;
@@ -715,6 +739,12 @@
     window.addEventListener("mousemove", (e) => { if(!isDragging) return; const x = e.pageX - scrollDiv.offsetLeft; const walk = (x - dragStartX) * 1.2; scrollDiv.scrollLeft = scrollStart - walk; });
     document.body.addEventListener("dragover", e => e.preventDefault()); document.body.addEventListener("drop", e => e.preventDefault());
     scrollDiv.style.cursor = "grab";
+
+    document.getElementById("gameBackBtn").addEventListener("click", function () {
+        if (window.history.length > 1) { window.history.back(); return; }
+        const token = new URLSearchParams(window.location.search).get('token');
+        window.location.href = '../thematique-culture/' + (token ? '?token=' + encodeURIComponent(token) : '');
+    });
 
     function init() {
         renderTimeline();

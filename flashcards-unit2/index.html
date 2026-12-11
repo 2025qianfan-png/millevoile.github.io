@@ -404,11 +404,21 @@
       margin-top: 0.8rem;
       font-weight: 500;
       visibility: hidden;
-    }
+    }        .flashcard .card-translation.visible {
+            visibility: visible;
+        }
 
-    .flashcard .card-translation.visible {
-      visibility: visible;
-    }
+        .flashcard .card-translation .card-zh {
+            display: block;
+        }
+
+        .flashcard .card-translation .card-en {
+            display: block;
+            font-size: 0.62em;
+            color: var(--medium-gray);
+            font-weight: 400;
+            margin-top: 0.35rem;
+        }
 
     .flashcard .card-hint {
       font-size: 0.85rem;
@@ -869,6 +879,7 @@
         .icon-btn { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: none; background: var(--light-gray); color: var(--primary-blue); font-weight: 700; cursor: pointer; }
         .icon-btn:hover, .icon-btn.on { background: var(--primary-yellow); }
         .sentence-zh { margin: 0.5rem 0 0.1rem 2.9rem; color: var(--primary-blue); font-size: 0.95rem; }
+        .sentence-en { margin: 0.15rem 0 0.1rem 2.9rem; color: var(--medium-gray); font-size: 0.9rem; }
         .page-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
         .page-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: none; background: var(--light-gray); cursor: pointer; font-weight: 600; color: var(--primary-blue); }
         .page-num.active { background: var(--primary-blue); color: var(--white); }
@@ -882,7 +893,7 @@
             .sentence-row { flex-wrap: wrap; }
             .sentence-words { flex-basis: calc(100% - 3.2rem); }
             .sentence-actions { margin-left: auto; }
-            .sentence-zh { margin-left: 0.3rem; }
+            .sentence-zh, .sentence-en { margin-left: 0.3rem; }
         }
     </style>
 </head>
@@ -917,7 +928,12 @@
       <a href="../thematique-institutions/"><span data-i18n="nav.institutions">Institutions</span></a>
       <a href="../examen-civique/#test"><span data-i18n="nav.test">Test</span></a>
     </div>
-  </nav>
+          <div class="lang-toggle mv-lang-toggle">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </nav>
 
   <!-- Breadcrumb -->
   <div class="breadcrumb">
@@ -965,7 +981,7 @@
         <div class="card-type" id="cardType">NOM</div>
         <div class="card-word" id="cardWord">—</div>
         <div class="card-translation" id="cardTranslation">—</div>
-        <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 朗读 · 滑动换词</span></div>
+        <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 英文 + 朗读 · 滑动换词</span></div>
       </div>
 
 <div class="speak-row">
@@ -991,9 +1007,9 @@
       <div class="sentence-viewport" id="sentenceContainer"></div>
 
       <div class="sentence-controls">
-        <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 朗读 · 再点一下：标记「生词」</span></span>
+        <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」</span></span>
         <div class="btn-group">
-                    <button type="button" id="allZhBtn" class="action-small">显示全部中文</button>
+                    <button type="button" id="allZhBtn" class="action-small">显示全部翻译</button>
           <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
           <button id="nextPageBtn" class="action-small"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
         </div>
@@ -1171,17 +1187,19 @@ function initHamburger() {
             "phrases": "phrases",
             "modeCards": "Cartes de mots",
             "modeSent": "Exercices de phrases",
-            "cardHint": "Cliquer : chinois + lecture · glisser pour changer de mot",
+            "cardHint": "Cliquer : chinois + anglais + lecture · glisser pour changer de mot",
             "speak": "Prononciation",
             "slow": "Lent",
             "autoSpeak": "Lecture auto au changement de mot",
             "sliderAria": "Aller à la carte numéro",
             "counterHint": "cliquer pour voir la traduction",
-            "sentHint": "Toucher un mot : chinois + lecture · retoucher : marquer « mot inconnu »",
-            "showAllZh": "Afficher tout le chinois",
-            "hideAllZh": "Masquer tout le chinois",
+            "sentHint": "Toucher un mot : chinois + anglais + lecture · retoucher : marquer « mot inconnu »",
+            "showAllZh": "Afficher toutes les traductions",
+            "hideAllZh": "Masquer toutes les traductions",
             "unknownTitle": "Mots inconnus :",
             "unknownNone": "Aucun marqué",
+                "playSentence": "Lire la phrase",
+                "showTrans": "Afficher la traduction de la phrase",
             "brand": "mille voiles",
             "themeValeurs": "Valeurs de la République",
             "themeInstitutions": "Institutions françaises",
@@ -1217,17 +1235,19 @@ function initHamburger() {
             "phrases": "句",
             "modeCards": "单词闪卡",
             "modeSent": "句子练习",
-            "cardHint": "点击：中文 + 朗读 · 滑动换词",
+            "cardHint": "点击：中文 + 英文 + 朗读 · 滑动换词",
             "speak": "发音",
             "slow": "慢速",
             "autoSpeak": "换词时自动朗读",
             "sliderAria": "跳到第几个单词",
             "counterHint": "点一下看中文翻译",
-            "sentHint": "点一下词：中文 + 朗读 · 再点一下：标记「生词」",
-            "showAllZh": "显示全部中文",
-            "hideAllZh": "隐藏全部中文",
+            "sentHint": "点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」",
+            "showAllZh": "显示全部翻译",
+            "hideAllZh": "隐藏全部翻译",
             "unknownTitle": "生词：",
             "unknownNone": "未标记",
+                "playSentence": "朗读整句",
+                "showTrans": "显示整句翻译",
             "brand": "千帆",
             "themeValeurs": "共和国价值观",
             "themeInstitutions": "法国制度",
@@ -1263,17 +1283,19 @@ function initHamburger() {
             "phrases": "sentences",
             "modeCards": "Word flashcards",
             "modeSent": "Sentence practice",
-            "cardHint": "Tap: Chinese + read aloud · swipe to change word",
+            "cardHint": "Tap: Chinese + English + read aloud · swipe to change word",
             "speak": "Pronounce",
             "slow": "Slow",
             "autoSpeak": "Auto read aloud on word change",
             "sliderAria": "Jump to word number",
             "counterHint": "tap to see the translation",
-            "sentHint": "Tap a word: Chinese + read aloud · tap again: mark as “unknown word”",
-            "showAllZh": "Show all Chinese",
-            "hideAllZh": "Hide all Chinese",
+            "sentHint": "Tap a word: Chinese + English + read aloud · tap again: mark as “unknown word”",
+            "showAllZh": "Show all translations",
+            "hideAllZh": "Hide all translations",
             "unknownTitle": "Unknown words:",
             "unknownNone": "None marked",
+                "playSentence": "Read the sentence aloud",
+                "showTrans": "Show the sentence translation",
             "brand": "mille voiles",
             "themeValeurs": "Values of the Republic",
             "themeInstitutions": "French institutions",
@@ -1303,8 +1325,16 @@ function initHamburger() {
             "pagerPrev": "Module 1 · Values",
             "pagerNext": "Module 3 · Rights and citizenship"
         }
-    };
-        if (window.MVLang && MVLang.register) MVLang.register(FC_I18N);
+    };            if (window.MVLang && MVLang.register) {
+                // Les attributs sont data-i18n="fc.*" : enregistrer avec le préfixe,
+                // sinon lookup('fc.h1') ne trouve rien et l'interface ne change pas de langue.
+                const fcPrefixed = {};
+                ['fr', 'zh', 'en'].forEach(l => {
+                    fcPrefixed[l] = {};
+                    Object.keys(FC_I18N[l] || {}).forEach(k => { fcPrefixed[l]['fc.' + k] = FC_I18N[l][k]; });
+                });
+                MVLang.register(fcPrefixed);
+            }
         function fct(k) {
             const lang = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr');
             const b = FC_I18N[lang] || FC_I18N.fr;
@@ -1321,169 +1351,170 @@ function initHamburger() {
             const sl = $('cardSlider'); if (sl) sl.setAttribute('aria-label', fct('sliderAria'));
             if (words[cardIndex]) $('cardType').textContent = typeLabel(words[cardIndex].type);
             refreshZhBtn();
-            if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }
-            if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
-        }
+            if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }                if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
+                const sv = $('sentenceView');
+                if (sv && sv.style.display !== 'none' && typeof renderPage === 'function') renderPage();
+            }
         document.addEventListener('mv:langchange', applyFCLang);
     const words = [
-      { type:"Nom", french:"la démocratie", chinese:"民主" },
-      { type:"Nom", french:"le régime", chinese:"政体 / 制度" },
-      { type:"Nom", french:"le régime politique", chinese:"政治制度" },
-      { type:"Nom", french:"le pouvoir", chinese:"权力" },
-      { type:"Nom", french:"le peuple", chinese:"人民" },
-      { type:"Nom", french:"le suffrage", chinese:"选举 / 投票" },
-      { type:"Nom", french:"le suffrage universel", chinese:"普选" },
-      { type:"Nom", french:"le référendum", chinese:"全民公投" },
-      { type:"Nom", french:"l'État", chinese:"国家" },
-      { type:"Nom", french:"l'État de droit", chinese:"法治国家" },
-      { type:"Nom", french:"la loi", chinese:"法律" },
-      { type:"Nom", french:"les pouvoirs", chinese:"权力（复数）" },
-      { type:"Nom", french:"la pluralité", chinese:"多元性" },
-      { type:"Nom", french:"les partis politiques", chinese:"政党" },
-      { type:"Nom", french:"la diversité", chinese:"多样性" },
-      { type:"Nom", french:"la compétition", chinese:"竞争" },
-      { type:"Nom", french:"le droit", chinese:"权利 / 法律" },
-      { type:"Nom", french:"le droit de vote", chinese:"投票权" },
-      { type:"Nom", french:"un citoyen", chinese:"公民" },
-      { type:"Nom", french:"les listes électorales", chinese:"选民名单" },
-      { type:"Nom", french:"un résident", chinese:"居民" },
-      { type:"Nom", french:"une condition", chinese:"条件" },
-      { type:"Nom", french:"une élection", chinese:"选举" },
-      { type:"Nom", french:"les élections présidentielles", chinese:"总统选举" },
-      { type:"Nom", french:"les élections législatives", chinese:"立法选举" },
-      { type:"Nom", french:"les élections municipales", chinese:"市镇选举" },
-      { type:"Nom", french:"les élections départementales", chinese:"省级选举" },
-      { type:"Nom", french:"les élections régionales", chinese:"大区选举" },
-      { type:"Nom", french:"les élections européennes", chinese:"欧洲选举" },
-      { type:"Nom", french:"les élections sénatoriales", chinese:"参议院选举" },
-      { type:"Nom", french:"un député", chinese:"议员（国民议会）" },
-      { type:"Nom", french:"un sénateur", chinese:"参议员" },
-      { type:"Nom", french:"un conseiller", chinese:"顾问 / 议员" },
-      { type:"Nom", french:"un mandat", chinese:"任期 / 授权" },
-      { type:"Nom", french:"le Parlement européen", chinese:"欧洲议会" },
-      { type:"Nom", french:"un collège électoral", chinese:"选举团" },
-      { type:"Nom", french:"la procuration", chinese:"代理投票" },
-      { type:"Nom", french:"la République", chinese:"共和国" },
-      { type:"Nom", french:"la République française", chinese:"法兰西共和国" },
-      { type:"Nom", french:"la séparation", chinese:"分离" },
-      { type:"Nom", french:"la séparation des pouvoirs", chinese:"权力分立" },
-      { type:"Nom", french:"le pouvoir législatif", chinese:"立法权" },
-      { type:"Nom", french:"le pouvoir exécutif", chinese:"行政权" },
-      { type:"Nom", french:"le pouvoir judiciaire", chinese:"司法权" },
-      { type:"Nom", french:"le Parlement", chinese:"议会" },
-      { type:"Nom", french:"le Sénat", chinese:"参议院" },
-      { type:"Nom", french:"l'Assemblée nationale", chinese:"国民议会" },
-      { type:"Nom", french:"le gouvernement", chinese:"政府" },
-      { type:"Nom", french:"le Président", chinese:"总统" },
-      { type:"Nom", french:"le Président de la République", chinese:"共和国总统" },
-      { type:"Nom", french:"le Premier ministre", chinese:"总理" },
-      { type:"Nom", french:"le chef", chinese:"首脑 / 负责人" },
-      { type:"Nom", french:"les armées", chinese:"军队" },
-      { type:"Nom", french:"l'autorité judiciaire", chinese:"司法机关" },
-      { type:"Nom", french:"un juge", chinese:"法官" },
-      { type:"Nom", french:"un magistrat", chinese:"司法官" },
-      { type:"Nom", french:"la justice", chinese:"司法 / 正义" },
-      { type:"Nom", french:"la justice civile", chinese:"民事司法" },
-      { type:"Nom", french:"la justice pénale", chinese:"刑事司法" },
-      { type:"Nom", french:"la justice administrative", chinese:"行政司法" },
-      { type:"Nom", french:"une infraction", chinese:"违法行为" },
-      { type:"Nom", french:"un crime", chinese:"重罪" },
-      { type:"Nom", french:"un conflit", chinese:"冲突" },
-      { type:"Nom", french:"un litige", chinese:"诉讼 / 纠纷" },
-      { type:"Nom", french:"les collectivités territoriales", chinese:"地方行政区" },
-      { type:"Nom", french:"la décentralisation", chinese:"地方分权" },
-      { type:"Nom", french:"une commune", chinese:"市镇" },
-      { type:"Nom", french:"un département", chinese:"省" },
-      { type:"Nom", french:"une région", chinese:"大区" },
-      { type:"Nom", french:"un préfet", chinese:"省长" },
-      { type:"Nom", french:"les services", chinese:"服务 / 部门" },
-      { type:"Nom", french:"les services publics", chinese:"公共服务" },
-      { type:"Nom", french:"l'urbanisme", chinese:"城市规划" },
-      { type:"Nom", french:"le logement", chinese:"住房" },
-      { type:"Nom", french:"l'action sociale", chinese:"社会福利" },
-      { type:"Nom", french:"un collège", chinese:"初中" },
-      { type:"Nom", french:"un lycée", chinese:"高中" },
-      { type:"Nom", french:"la construction", chinese:"建设" },
-      { type:"Nom", french:"la construction européenne", chinese:"欧洲建设" },
-      { type:"Nom", french:"le traité", chinese:"条约" },
-      { type:"Nom", french:"le traité de Paris", chinese:"巴黎条约" },
-      { type:"Nom", french:"le traité de Rome", chinese:"罗马条约" },
-      { type:"Nom", french:"le traité de Maastricht", chinese:"马斯特里赫特条约" },
-      { type:"Nom", french:"la CECA", chinese:"欧洲煤钢共同体" },
-      { type:"Nom", french:"la CEE", chinese:"欧洲经济共同体" },
-      { type:"Nom", french:"l'Union européenne", chinese:"欧洲联盟" },
-      { type:"Nom", french:"la libre circulation", chinese:"自由流通" },
-      { type:"Nom", french:"les marchandises", chinese:"商品" },
-      { type:"Nom", french:"les personnes", chinese:"人员" },
-      { type:"Nom", french:"les capitaux", chinese:"资本" },
-      { type:"Nom", french:"l'euro", chinese:"欧元" },
-      { type:"Nom", french:"un État membre", chinese:"成员国" },
-      { type:"Nom", french:"le drapeau", chinese:"旗帜" },
-      { type:"Nom", french:"le drapeau européen", chinese:"欧洲旗" },
-      { type:"Nom", french:"les étoiles", chinese:"星星" },
-      { type:"Nom", french:"l'hymne", chinese:"颂歌 / 国歌" },
-      { type:"Nom", french:"la devise", chinese:"格言" },
-      { type:"Nom", french:"la Journée", chinese:"日 / 节日" },
-      { type:"Nom", french:"la Journée de l'Europe", chinese:"欧洲日" },
-      { type:"Nom", french:"le Conseil européen", chinese:"欧洲理事会" },
-      { type:"Nom", french:"le Conseil de l'Union européenne", chinese:"欧盟理事会" },
-      { type:"Nom", french:"la Commission européenne", chinese:"欧盟委员会" },
-      { type:"Nom", french:"un eurodéputé", chinese:"欧洲议员" },
-      { type:"Nom", french:"un parti", chinese:"政党" },
-      { type:"Verbe", french:"être", chinese:"是" },
-      { type:"Verbe", french:"avoir", chinese:"有" },
-      { type:"Verbe", french:"faire", chinese:"做" },
-      { type:"Verbe", french:"appartenir", chinese:"属于" },
-      { type:"Verbe", french:"se manifester", chinese:"表现 / 示威" },
-      { type:"Verbe", french:"reposer", chinese:"基于" },
-      { type:"Verbe", french:"garantir", chinese:"保障" },
-      { type:"Verbe", french:"impliquer", chinese:"包含 / 牵连" },
-      { type:"Verbe", french:"voter", chinese:"投票" },
-      { type:"Verbe", french:"élire", chinese:"选举" },
-      { type:"Verbe", french:"être élu", chinese:"被选举" },
-      { type:"Verbe", french:"être inscrit", chinese:"被登记" },
-      { type:"Verbe", french:"résider", chinese:"居住" },
-      { type:"Verbe", french:"participer", chinese:"参加" },
-      { type:"Verbe", french:"organiser", chinese:"组织" },
-      { type:"Verbe", french:"éviter", chinese:"避免" },
-      { type:"Verbe", french:"permettre", chinese:"允许" },
-      { type:"Verbe", french:"contrôler", chinese:"控制 / 监督" },
-      { type:"Verbe", french:"appliquer", chinese:"实施" },
-      { type:"Verbe", french:"respecter", chinese:"尊重" },
-      { type:"Verbe", french:"gouverner", chinese:"统治 / 管理" },
-      { type:"Verbe", french:"nommer", chinese:"任命" },
-      { type:"Verbe", french:"diriger", chinese:"领导" },
-      { type:"Verbe", french:"compter", chinese:"计数 / 重要" },
-      { type:"Verbe", french:"juger", chinese:"审判" },
-      { type:"Verbe", french:"rendre", chinese:"归还 / 作出" },
-      { type:"Verbe", french:"régler", chinese:"解决 / 结算" },
-      { type:"Verbe", french:"traiter", chinese:"处理" },
-      { type:"Verbe", french:"gérer", chinese:"管理" },
-      { type:"Verbe", french:"s'occuper", chinese:"负责 / 照顾" },
-      { type:"Verbe", french:"développer", chinese:"发展" },
-      { type:"Verbe", french:"créer", chinese:"创造" },
-      { type:"Verbe", french:"marquer", chinese:"标记" },
-      { type:"Verbe", french:"instaurer", chinese:"建立" },
-      { type:"Verbe", french:"quitter", chinese:"离开" },
-      { type:"Adjectif", french:"politique", chinese:"政治的" },
-      { type:"Adjectif", french:"fondamental", chinese:"基本的" },
-      { type:"Adjectif", french:"universel", chinese:"普遍的" },
-      { type:"Adjectif", french:"électoral", chinese:"选举的" },
-      { type:"Adjectif", french:"européen", chinese:"欧洲的" },
-      { type:"Adjectif", french:"national", chinese:"国家的" },
-      { type:"Adjectif", french:"législatif", chinese:"立法的" },
-      { type:"Adjectif", french:"exécutif", chinese:"行政的" },
-      { type:"Adjectif", french:"judiciaire", chinese:"司法的" },
-      { type:"Adjectif", french:"civil", chinese:"民事的" },
-      { type:"Adjectif", french:"pénal", chinese:"刑事的" },
-      { type:"Adjectif", french:"administratif", chinese:"行政的" },
-      { type:"Adjectif", french:"territorial", chinese:"领土的" },
-      { type:"Adjectif", french:"local", chinese:"地方的" },
-      { type:"Adjectif", french:"économique", chinese:"经济的" },
-      { type:"Adjectif", french:"commun", chinese:"共同的" },
-      { type:"Adjectif", french:"unique", chinese:"唯一的" },
-      { type:"Adjectif", french:"indirect", chinese:"间接的" },
-      { type:"Adjectif", french:"direct", chinese:"直接的" }
+      { type: "Nom", french: "la démocratie", chinese: "民主", english: "democracy" },
+      { type: "Nom", french: "le régime", chinese: "政体 / 制度", english: "regime / system" },
+      { type: "Nom", french: "le régime politique", chinese: "政治制度", english: "political system" },
+      { type: "Nom", french: "le pouvoir", chinese: "权力", english: "power" },
+      { type: "Nom", french: "le peuple", chinese: "人民", english: "the people" },
+      { type: "Nom", french: "le suffrage", chinese: "选举 / 投票", english: "voting / suffrage" },
+      { type: "Nom", french: "le suffrage universel", chinese: "普选", english: "universal suffrage" },
+      { type: "Nom", french: "le référendum", chinese: "全民公投", english: "referendum" },
+      { type: "Nom", french: "l'État", chinese: "国家", english: "the State" },
+      { type: "Nom", french: "l'État de droit", chinese: "法治国家", english: "rule-of-law state / state governed by the rule of law" },
+      { type: "Nom", french: "la loi", chinese: "法律", english: "law" },
+      { type: "Nom", french: "les pouvoirs", chinese: "权力（复数）", english: "powers" },
+      { type: "Nom", french: "la pluralité", chinese: "多元性", english: "plurality" },
+      { type: "Nom", french: "les partis politiques", chinese: "政党", english: "political parties" },
+      { type: "Nom", french: "la diversité", chinese: "多样性", english: "diversity" },
+      { type: "Nom", french: "la compétition", chinese: "竞争", english: "competition" },
+      { type: "Nom", french: "le droit", chinese: "权利 / 法律", english: "right / law" },
+      { type: "Nom", french: "le droit de vote", chinese: "投票权", english: "right to vote" },
+      { type: "Nom", french: "un citoyen", chinese: "公民", english: "citizen" },
+      { type: "Nom", french: "les listes électorales", chinese: "选民名单", english: "electoral rolls" },
+      { type: "Nom", french: "un résident", chinese: "居民", english: "resident" },
+      { type: "Nom", french: "une condition", chinese: "条件", english: "condition" },
+      { type: "Nom", french: "une élection", chinese: "选举", english: "election" },
+      { type: "Nom", french: "les élections présidentielles", chinese: "总统选举", english: "presidential elections" },
+      { type: "Nom", french: "les élections législatives", chinese: "立法选举", english: "legislative elections" },
+      { type: "Nom", french: "les élections municipales", chinese: "市镇选举", english: "municipal elections" },
+      { type: "Nom", french: "les élections départementales", chinese: "省级选举", english: "departmental elections" },
+      { type: "Nom", french: "les élections régionales", chinese: "大区选举", english: "regional elections" },
+      { type: "Nom", french: "les élections européennes", chinese: "欧洲选举", english: "European elections" },
+      { type: "Nom", french: "les élections sénatoriales", chinese: "参议院选举", english: "senatorial elections" },
+      { type: "Nom", french: "un député", chinese: "议员（国民议会）", english: "deputy (member of the National Assembly)" },
+      { type: "Nom", french: "un sénateur", chinese: "参议员", english: "senator" },
+      { type: "Nom", french: "un conseiller", chinese: "顾问 / 议员", english: "adviser / councillor" },
+      { type: "Nom", french: "un mandat", chinese: "任期 / 授权", english: "term of office / mandate" },
+      { type: "Nom", french: "le Parlement européen", chinese: "欧洲议会", english: "the European Parliament" },
+      { type: "Nom", french: "un collège électoral", chinese: "选举团", english: "electoral college" },
+      { type: "Nom", french: "la procuration", chinese: "代理投票", english: "proxy voting" },
+      { type: "Nom", french: "la République", chinese: "共和国", english: "the Republic" },
+      { type: "Nom", french: "la République française", chinese: "法兰西共和国", english: "the French Republic" },
+      { type: "Nom", french: "la séparation", chinese: "分离", english: "separation" },
+      { type: "Nom", french: "la séparation des pouvoirs", chinese: "权力分立", english: "separation of powers" },
+      { type: "Nom", french: "le pouvoir législatif", chinese: "立法权", english: "legislative power" },
+      { type: "Nom", french: "le pouvoir exécutif", chinese: "行政权", english: "executive power" },
+      { type: "Nom", french: "le pouvoir judiciaire", chinese: "司法权", english: "judicial power" },
+      { type: "Nom", french: "le Parlement", chinese: "议会", english: "Parliament" },
+      { type: "Nom", french: "le Sénat", chinese: "参议院", english: "the Senate" },
+      { type: "Nom", french: "l'Assemblée nationale", chinese: "国民议会", english: "the National Assembly" },
+      { type: "Nom", french: "le gouvernement", chinese: "政府", english: "government" },
+      { type: "Nom", french: "le Président", chinese: "总统", english: "President" },
+      { type: "Nom", french: "le Président de la République", chinese: "共和国总统", english: "President of the Republic" },
+      { type: "Nom", french: "le Premier ministre", chinese: "总理", english: "Prime Minister" },
+      { type: "Nom", french: "le chef", chinese: "首脑 / 负责人", english: "head / leader" },
+      { type: "Nom", french: "les armées", chinese: "军队", english: "the armed forces" },
+      { type: "Nom", french: "l'autorité judiciaire", chinese: "司法机关", english: "the judicial authority" },
+      { type: "Nom", french: "un juge", chinese: "法官", english: "judge" },
+      { type: "Nom", french: "un magistrat", chinese: "司法官", english: "magistrate" },
+      { type: "Nom", french: "la justice", chinese: "司法 / 正义", english: "justice" },
+      { type: "Nom", french: "la justice civile", chinese: "民事司法", english: "civil justice" },
+      { type: "Nom", french: "la justice pénale", chinese: "刑事司法", english: "criminal justice" },
+      { type: "Nom", french: "la justice administrative", chinese: "行政司法", english: "administrative justice" },
+      { type: "Nom", french: "une infraction", chinese: "违法行为", english: "offence / infraction" },
+      { type: "Nom", french: "un crime", chinese: "重罪", english: "crime (serious offence)" },
+      { type: "Nom", french: "un conflit", chinese: "冲突", english: "conflict" },
+      { type: "Nom", french: "un litige", chinese: "诉讼 / 纠纷", english: "litigation / dispute" },
+      { type: "Nom", french: "les collectivités territoriales", chinese: "地方行政区", english: "local authorities / territorial communities" },
+      { type: "Nom", french: "la décentralisation", chinese: "地方分权", english: "decentralisation" },
+      { type: "Nom", french: "une commune", chinese: "市镇", english: "municipality / commune" },
+      { type: "Nom", french: "un département", chinese: "省", english: "department" },
+      { type: "Nom", french: "une région", chinese: "大区", english: "region" },
+      { type: "Nom", french: "un préfet", chinese: "省长", english: "prefect" },
+      { type: "Nom", french: "les services", chinese: "服务 / 部门", english: "services / departments" },
+      { type: "Nom", french: "les services publics", chinese: "公共服务", english: "public services" },
+      { type: "Nom", french: "l'urbanisme", chinese: "城市规划", english: "urban planning" },
+      { type: "Nom", french: "le logement", chinese: "住房", english: "housing" },
+      { type: "Nom", french: "l'action sociale", chinese: "社会福利", english: "social welfare / social action" },
+      { type: "Nom", french: "un collège", chinese: "初中", english: "lower secondary school (collège)" },
+      { type: "Nom", french: "un lycée", chinese: "高中", english: "upper secondary school (lycée)" },
+      { type: "Nom", french: "la construction", chinese: "建设", english: "construction / building" },
+      { type: "Nom", french: "la construction européenne", chinese: "欧洲建设", english: "European integration / building of Europe" },
+      { type: "Nom", french: "le traité", chinese: "条约", english: "treaty" },
+      { type: "Nom", french: "le traité de Paris", chinese: "巴黎条约", english: "Treaty of Paris" },
+      { type: "Nom", french: "le traité de Rome", chinese: "罗马条约", english: "Treaty of Rome" },
+      { type: "Nom", french: "le traité de Maastricht", chinese: "马斯特里赫特条约", english: "Maastricht Treaty" },
+      { type: "Nom", french: "la CECA", chinese: "欧洲煤钢共同体", english: "ECSC (European Coal and Steel Community)" },
+      { type: "Nom", french: "la CEE", chinese: "欧洲经济共同体", english: "EEC (European Economic Community)" },
+      { type: "Nom", french: "l'Union européenne", chinese: "欧洲联盟", english: "the European Union" },
+      { type: "Nom", french: "la libre circulation", chinese: "自由流通", english: "free movement" },
+      { type: "Nom", french: "les marchandises", chinese: "商品", english: "goods" },
+      { type: "Nom", french: "les personnes", chinese: "人员", english: "people" },
+      { type: "Nom", french: "les capitaux", chinese: "资本", english: "capital" },
+      { type: "Nom", french: "l'euro", chinese: "欧元", english: "the euro" },
+      { type: "Nom", french: "un État membre", chinese: "成员国", english: "member state" },
+      { type: "Nom", french: "le drapeau", chinese: "旗帜", english: "flag" },
+      { type: "Nom", french: "le drapeau européen", chinese: "欧洲旗", english: "European flag" },
+      { type: "Nom", french: "les étoiles", chinese: "星星", english: "stars" },
+      { type: "Nom", french: "l'hymne", chinese: "颂歌 / 国歌", english: "anthem / national anthem" },
+      { type: "Nom", french: "la devise", chinese: "格言", english: "motto" },
+      { type: "Nom", french: "la Journée", chinese: "日 / 节日", english: "day / celebration day" },
+      { type: "Nom", french: "la Journée de l'Europe", chinese: "欧洲日", english: "Europe Day" },
+      { type: "Nom", french: "le Conseil européen", chinese: "欧洲理事会", english: "the European Council" },
+      { type: "Nom", french: "le Conseil de l'Union européenne", chinese: "欧盟理事会", english: "the Council of the European Union" },
+      { type: "Nom", french: "la Commission européenne", chinese: "欧盟委员会", english: "the European Commission" },
+      { type: "Nom", french: "un eurodéputé", chinese: "欧洲议员", english: "Member of the European Parliament" },
+      { type: "Nom", french: "un parti", chinese: "政党", english: "party" },
+      { type: "Verbe", french: "être", chinese: "是", english: "to be" },
+      { type: "Verbe", french: "avoir", chinese: "有", english: "to have" },
+      { type: "Verbe", french: "faire", chinese: "做", english: "to do / to make" },
+      { type: "Verbe", french: "appartenir", chinese: "属于", english: "to belong" },
+      { type: "Verbe", french: "se manifester", chinese: "表现 / 示威", english: "to manifest itself / to demonstrate" },
+      { type: "Verbe", french: "reposer", chinese: "基于", english: "to be based on / to rest on" },
+      { type: "Verbe", french: "garantir", chinese: "保障", english: "to guarantee" },
+      { type: "Verbe", french: "impliquer", chinese: "包含 / 牵连", english: "to involve / to implicate" },
+      { type: "Verbe", french: "voter", chinese: "投票", english: "to vote" },
+      { type: "Verbe", french: "élire", chinese: "选举", english: "to elect" },
+      { type: "Verbe", french: "être élu", chinese: "被选举", english: "to be elected" },
+      { type: "Verbe", french: "être inscrit", chinese: "被登记", english: "to be registered" },
+      { type: "Verbe", french: "résider", chinese: "居住", english: "to reside / to live" },
+      { type: "Verbe", french: "participer", chinese: "参加", english: "to participate / to take part" },
+      { type: "Verbe", french: "organiser", chinese: "组织", english: "to organise" },
+      { type: "Verbe", french: "éviter", chinese: "避免", english: "to avoid" },
+      { type: "Verbe", french: "permettre", chinese: "允许", english: "to allow / to enable" },
+      { type: "Verbe", french: "contrôler", chinese: "控制 / 监督", english: "to control / to supervise" },
+      { type: "Verbe", french: "appliquer", chinese: "实施", english: "to apply / to implement" },
+      { type: "Verbe", french: "respecter", chinese: "尊重", english: "to respect" },
+      { type: "Verbe", french: "gouverner", chinese: "统治 / 管理", english: "to govern / to manage" },
+      { type: "Verbe", french: "nommer", chinese: "任命", english: "to appoint" },
+      { type: "Verbe", french: "diriger", chinese: "领导", english: "to lead / to direct" },
+      { type: "Verbe", french: "compter", chinese: "计数 / 重要", english: "to count / to matter" },
+      { type: "Verbe", french: "juger", chinese: "审判", english: "to judge / to try" },
+      { type: "Verbe", french: "rendre", chinese: "归还 / 作出", english: "to return / to deliver (a judgment)" },
+      { type: "Verbe", french: "régler", chinese: "解决 / 结算", english: "to settle / to resolve" },
+      { type: "Verbe", french: "traiter", chinese: "处理", english: "to deal with / to handle" },
+      { type: "Verbe", french: "gérer", chinese: "管理", english: "to manage" },
+      { type: "Verbe", french: "s'occuper", chinese: "负责 / 照顾", english: "to be in charge of / to look after" },
+      { type: "Verbe", french: "développer", chinese: "发展", english: "to develop" },
+      { type: "Verbe", french: "créer", chinese: "创造", english: "to create" },
+      { type: "Verbe", french: "marquer", chinese: "标记", english: "to mark" },
+      { type: "Verbe", french: "instaurer", chinese: "建立", english: "to establish / to introduce" },
+      { type: "Verbe", french: "quitter", chinese: "离开", english: "to leave" },
+      { type: "Adjectif", french: "politique", chinese: "政治的", english: "political" },
+      { type: "Adjectif", french: "fondamental", chinese: "基本的", english: "fundamental / basic" },
+      { type: "Adjectif", french: "universel", chinese: "普遍的", english: "universal" },
+      { type: "Adjectif", french: "électoral", chinese: "选举的", english: "electoral" },
+      { type: "Adjectif", french: "européen", chinese: "欧洲的", english: "European" },
+      { type: "Adjectif", french: "national", chinese: "国家的", english: "national" },
+      { type: "Adjectif", french: "législatif", chinese: "立法的", english: "legislative" },
+      { type: "Adjectif", french: "exécutif", chinese: "行政的", english: "executive" },
+      { type: "Adjectif", french: "judiciaire", chinese: "司法的", english: "judicial" },
+      { type: "Adjectif", french: "civil", chinese: "民事的", english: "civil" },
+      { type: "Adjectif", french: "pénal", chinese: "刑事的", english: "criminal / penal" },
+      { type: "Adjectif", french: "administratif", chinese: "行政的", english: "administrative" },
+      { type: "Adjectif", french: "territorial", chinese: "领土的", english: "territorial" },
+      { type: "Adjectif", french: "local", chinese: "地方的", english: "local" },
+      { type: "Adjectif", french: "économique", chinese: "经济的", english: "economic" },
+      { type: "Adjectif", french: "commun", chinese: "共同的", english: "common / shared" },
+      { type: "Adjectif", french: "unique", chinese: "唯一的", english: "single / unique" },
+      { type: "Adjectif", french: "indirect", chinese: "间接的", english: "indirect" },
+      { type: "Adjectif", french: "direct", chinese: "直接的", english: "direct" }
     ];
 
     // ===== 模块二 句子 =====
@@ -1591,6 +1622,10 @@ function initHamburger() {
     // ===== 逐词释义（词组优先匹配）=====
     const dict = {"1er":"第一","2020":"2020年","2025":"2025年","a":"有；（助动词）已","à":"在；到；对","a-t-il":"是否（已）","a-t-on":"人们是否（有）","action":"行动；工作","administrative":"行政的","âge":"年龄","année":"年份","assemblée":"议会","au":"在；向（à + le）","aujourd'hui":"今天","auteur":"行为人；作者","autorité":"机关；权力","autre":"另一个","aux":"向；对（à + les）","célèbre-t-on":"人们庆祝","chef":"首脑","citoyens":"公民","combien":"多少","commis":"犯下","commission":"委员会","commune":"市镇","communes":"市镇","composé":"由…组成的","composent":"组成","concernant":"关于","concerne":"涉及","concernés":"相关的","condition":"条件","conseil":"委员会；议会","construction":"建设","correcte":"正确的","couleur":"颜色","crime":"重罪","dans":"在…里","de":"的；从","décider":"决定","défenseur":"捍卫者","démocratie":"民主","département":"省","départements":"省","depuis":"自从","députés":"国民议会议员","des":"一些；…的","détient":"掌握","devise":"格言","dirige":"领导","dirigeants":"领导人","doit":"必须","drapeau":"旗帜","droit":"权利；法律","droits":"权利","du":"…的（de + le）","durée":"时长；期限","élections":"选举","élit":"选举","élu":"当选的","élus":"当选的","élysée":"爱丽舍","en":"在；以","environ":"大约","est":"是","est-ce":"是否","est-il":"（他/它）是否","et":"和","état":"国家","états":"国家","été":"曾经；已被","euro":"欧元","europe":"欧洲","européen":"欧洲的","européenne":"欧洲的","européennes":"欧洲的","européens":"欧洲的","exécutif":"行政的","exercée":"被行使","existe-t-il":"是否存在","expression":"表达；体现","fin":"结束","fondamental":"基本的","fondateur":"创始的；奠基的","font":"做；构成","française":"法国的","france":"法国","fréquence":"频率","garantit":"保障","gouvernement":"政府","hôtel":"府邸","hymne":"国歌；颂歌","janvier":"一月","journée":"日","judiciaire":"司法的","juge":"法官","la":"（阴性冠词）","le":"（阳性冠词）","législatif":"立法的","législatives":"立法的","les":"（复数冠词）","loi":"法律","lois":"法律","lors":"在…时","maastricht":"马斯特里赫特","maire":"市长","mandat":"任期","matignon":"马提尼翁","membre":"成员","ministre":"部长","monnaie":"货币","municipal":"市镇的","municipales":"市镇的","nationale":"国家的","ne":"不（否定词）","nécessaire":"必要的","nomme":"任命","obligatoire":"义务的；强制的","organisation":"组织；结构","organisées":"被举行","où":"哪里","palais":"宫殿","par":"由；通过","parlement":"议会","partie":"部分","partir":"出发；从","partis":"政党","pas":"不","passe-t-il":"发生","pays":"国家","personne":"人","peut":"可以","peut-elle":"她能否","peut-il":"他能否","place":"位置；地位","politique":"政治的","politiques":"政治的","possède":"拥有","pour":"为了","pourquoi":"为什么","pouvoir":"权力","pouvoirs":"权力","préfet":"省长","premier":"第一","président":"总统","présidentielles":"总统的","principal":"主要的","principe":"原则","proposition":"说法；选项","quand":"什么时候","que":"什么；…（连词）","quel":"哪个","quelle":"哪个","quels":"哪些","qui":"谁；…的人","quitté":"离开；退出","quoi":"什么","régime":"政体；制度","régions":"大区","représente":"代表","république":"共和国","réside":"居住","respecte":"遵守","respecter":"遵守；尊重","rester":"留下","rôle":"作用","sanctionne":"惩处","se":"自己（反身代词）","sénateurs":"参议员","séparation":"分离","séparer":"分开","si":"如果","siège":"所在地；总部","signé":"签署","signifie":"意味着","son":"他/她的","sont":"是","sont-elles":"它们是否","suffrage":"选举","temps":"时间","tous":"所有","traité":"条约","trois":"三","un":"一个","une":"一个","union":"联盟","unique":"单一的","universel":"普遍的","utilisée":"使用的","vol":"盗窃","vote":"投票；表决","voter":"投票","y":"那里（il y a 有）","qu'est-ce":"什么是","n'est":"不是","d'un":"一个…的","d'une":"一个…的"};
     const phrases = {"qu'est-ce que":"什么是","qu'est-ce qu'une":"什么是一个","qu'est-ce qu'un":"什么是一个","qu'est-ce qui":"什么东西","est-ce que":"…吗（疑问句）","est-ce légal":"是否合法","se passe-t-il":"会发生什么","y a-t-il":"有（多少）","a eu lieu":"发生了","ont lieu":"举行","à quoi sert":"有什么用","à partir de":"从…起","combien de temps":"多长时间","depuis quand":"从什么时候起","de quand date":"是什么时候的","en cas de":"如果发生…","en cas d'accident":"发生事故时","en même temps":"同时","en tant que":"作为","au nom de":"以…名义","à la place d'une autre":"代替另一个人","à la fin de":"在…结束时","à la fin du":"在…结束时","il est interdit":"禁止","fait référence":"涉及","font partie de":"是…的成员","par terre":"在地上","parce qu'il":"因为他","jusqu'à quel âge":"到几岁","à quel âge":"几岁时","14 juillet":"7月14日（国庆日）","11 novembre":"11月11日（一战停战日）","8 mai":"5月8日（二战胜利日）","1er janvier":"1月1日","premier ministre":"总理","assemblée nationale":"国民议会","union européenne":"欧盟","commission européenne":"欧盟委员会","parlement européen":"欧洲议会","députés européens":"欧洲议会议员","élections européennes":"欧洲议会选举","élections législatives":"立法选举","élections municipales":"市镇选举","élections présidentielles":"总统选举","journée de l'europe":"欧洲日","traité de maastricht":"马斯特里赫特条约","état de droit":"法治国家","pouvoir exécutif":"行政权","pouvoir législatif":"立法权","autorité judiciaire":"司法机关","séparation des pouvoirs":"权力分立","suffrage universel":"普选","partis politiques":"政党","conseil municipal":"市议会","défenseur des droits":"权利捍卫者（独立官职）","monnaie unique":"单一货币","palais de l'élysée":"爱丽舍宫（总统府）","hôtel de matignon":"马提尼翁宫（总理府）","république française":"法兰西共和国","ve république":"第五共和国","révolution française":"法国大革命","fête nationale":"国庆节","hymne national":"国歌","drapeau français":"法国国旗","principe de laïcité":"世俗原则","charte de la laïcité":"世俗原则宪章","charte de l'environnement":"环境宪章","liberté d'expression":"言论自由","liberté d'association":"结社自由","liberté de circulation":"行动自由","liberté de la presse":"新闻自由","liberté individuelle":"个人自由","libertés individuelles":"个人自由","services publics":"公共服务","service public":"公共服务","agents publics":"公务人员","signes religieux":"宗教标志","titre de séjour":"居留证","déclaration des droits de l'homme et du citoyen":"《人权和公民权宣言》","peine de mort":"死刑","traite des êtres humains":"贩卖人口","dignité humaine":"人的尊严","droit de grève":"罢工权","droit syndical":"工会权利","droit de vote":"投票权","réseaux sociaux":"社交网络","ordre public":"公共秩序","intérêt général":"公共利益","personne en danger":"处于危险中的人","machine à laver":"洗衣机","napoléon ier":"拿破仑一世","seconde guerre mondiale":"第二次世界大战","première guerre mondiale":"第一次世界大战","jour férié":"法定假日","département d'outre-mer":"海外省","chaîne de montagnes":"山脉","tour eiffel":"埃菲尔铁塔","victor hugo":"维克多·雨果","simone de beauvoir":"西蒙娜·德·波伏娃","albert camus":"阿尔贝·加缪","auguste rodin":"奥古斯特·罗丹","carte vitale":"医保卡","mutuelle santé":"补充医疗互助保险","permis de conduire":"驾照","bail locatif":"房屋租约","congé parental d'éducation":"育儿假","conseil de prud'hommes":"劳资法庭","france travail":"法国就业署","contrat de travail":"劳动合同","allocations chômage":"失业金","école maternelle":"幼儿园","école élémentaire":"小学","école publique":"公立学校","instruction obligatoire":"义务教育","établissements scolaires":"学校","vacances scolaires":"学校假期","cantine scolaire":"学校食堂","parents d'élève":"学生家长","en situation de handicap":"有残疾的","autorité parentale":"亲权（父母监护权）","numéro d'urgence":"紧急电话号码","médecin traitant":"主治医生","assurance maladie":"医疗保险","accès aux soins":"就医","fait-elle référence":"它涉及","plus longtemps que":"比…时间更长"};
+    // ===== English glosses (shown together with Chinese on flip / tap) =====
+    const sentenceEn = {"Qui nomme le Premier ministre ?":"Who appoints the Prime Minister?","Le Parlement est composé :":"Parliament is made up of:","Qu'est-ce que le pouvoir exécutif ?":"What is executive power?","Les dirigeants sont élus par les citoyens dans :":"Leaders are elected by citizens in:","A-t-on le droit de ne pas respecter une loi ?":"Is it allowed not to obey a law?","Qui doit respecter la loi ?":"Who must obey the law?","Quel est le rôle de l'autorité judiciaire ?":"What is the role of the judicial authority?","Quel pouvoir détient un juge ?":"What power does a judge hold?","L'autorité judiciaire est exercée par :":"Judicial authority is exercised by:","Que se passe-t-il si un ministre ne respecte pas la loi ?":"What happens if a minister does not obey the law?","Qui est élu lors des élections législatives ?":"Who is elected in legislative elections?","Combien de députés composent l'Assemblée nationale ?":"How many deputies make up the National Assembly?","Quand sont élus les sénateurs ?":"When are senators elected?","Qui est élu lors des élections municipales ?":"Who is elected in municipal elections?","Qui est élu lors des élections présidentielles ?":"Who is elected in presidential elections?","À partir de quel âge a-t-on le droit de voter ?":"From what age are you allowed to vote?","Pour combien de temps est élu le président de la République française ?":"For how long is the President of the French Republic elected?","Pour combien de temps sont élus les députés ?":"For how long are deputies elected?","Pour combien de temps sont élus les sénateurs ?":"For how long are senators elected?","Qui possède le pouvoir exécutif ?":"Who holds executive power?","Quelle condition est nécessaire pour voter aux élections ?":"What condition is required to vote in elections?","Qui peut voter aux élections en France ?":"Who can vote in elections in France?","Que signifie « suffrage universel » ?":"What does \"universal suffrage\" mean?","Concernant les partis politiques, quelle proposition est correcte ?":"Regarding political parties, which statement is correct?","Quel est le rôle des députés ?":"What is the role of deputies?","La séparation des pouvoirs est un principe fondamental. Quels sont les trois pouvoirs concernés ?":"The separation of powers is a fundamental principle. What are the three powers concerned?","Qui possède le pouvoir législatif ?":"Who holds legislative power?","Qui sanctionne l'auteur d'un vol ?":"Who punishes the perpetrator of a theft?","Qui élit les députés ?":"Who elects deputies?","Qui vote les lois ?":"Who votes on laws?","Qui réside au palais de l'Élysée ?":"Who lives at the Élysée Palace?","Combien y a-t-il de départements en France ?":"How many departments are there in France?","Qui représente l'État dans un département ?":"Who represents the State in a department?","Qui dirige la commune ?":"Who runs the municipality?","Est-ce que le président de la République a tous les pouvoirs ?":"Does the President of the Republic have all the powers?","Qui est le préfet ?":"Who is the prefect?","Quel est le rôle du Parlement ?":"What is the role of Parliament?","Quel est le régime politique de la France aujourd'hui ?":"What is France's political system today?","Combien d'États font partie de l'Union européenne au 1er janvier 2025 ?":"How many states are part of the European Union as of 1 January 2025?","Quel État n'est pas membre de l'Union européenne ?":"Which state is not a member of the European Union?","Quelle condition est nécessaire pour voter aux élections européennes ?":"What condition is required to vote in European elections?","À quelle fréquence les élections européennes sont-elles organisées ?":"How often are European elections held?","Quel pays est un pays fondateur de l'Union européenne ?":"Which country is a founding country of the European Union?","Quelle est la monnaie utilisée en France ?":"What currency is used in France?","Qui élit les députés européens ?":"Who elects Members of the European Parliament?","Quand célèbre-t-on la journée de l'Europe ?":"When is Europe Day celebrated?","Qu'est-ce que l'État de droit ?":"What is the rule of law?","Le président de la République a commis un crime. Quelle proposition est correcte ?":"The President of the Republic has committed a crime. Which statement is correct?","La loi est l'expression de :":"The law is the expression of:","Quelle est la durée du mandat du conseil municipal et du maire ?":"What is the length of the term of office of the municipal council and the mayor?","Que garantit l'État de droit ?":"What does the rule of law guarantee?","Une personne peut-elle voter à la place d'une autre ?":"Can a person vote on behalf of another person?","Est-ce que le vote est obligatoire ?":"Is voting compulsory?","À la fin de son mandat, le président de la République peut-il décider de rester au pouvoir ?":"At the end of his term, can the President of the Republic decide to remain in power?","Qui dirige l'action du Gouvernement ?":"Who directs the action of the Government?","Quelle est l'organisation administrative de la France ?":"What is France's administrative organization?","Qu'est-ce que le pouvoir législatif ?":"What is legislative power?","Pourquoi séparer les trois pouvoirs dans une démocratie ?":"Why separate the three powers in a democracy?","Quel est le rôle du gouvernement ?":"What is the role of the government?","Qu'est-ce que l'Hôtel de Matignon ?":"What is the Hôtel de Matignon?","Quel est le rôle du président de la République ?":"What is the role of the President of the Republic?","Quel est le rôle du Premier ministre ?":"What is the role of the Prime Minister?","Qui est le chef du Gouvernement ?":"Who is the head of the Government?","Combien y a-t-il de régions en France ?":"How many regions are there in France?","Quel est le rôle du Défenseur des droits ?":"What is the role of the Defender of Rights?","Depuis quand l'euro est-il la monnaie unique ?":"Since when has the euro been the single currency?","Quel est le rôle principal du département ?":"What is the main role of the department?","Quel est le rôle principal des communes ?":"What is the main role of municipalities?","Combien de communes environ existe-t-il en France ?":"Approximately how many municipalities are there in France?","Quel traité concerne la construction de l'Union européenne ?":"Which treaty concerns the construction of the European Union?","Quel État a quitté l'Union européenne en 2020 ?":"Which state left the European Union in 2020?","Quelle est la devise de l'Union européenne ?":"What is the motto of the European Union?","Quel est l'hymne de l'Union européenne ?":"What is the anthem of the European Union?","De quoi est composé le drapeau européen ?":"What is the European flag made up of?","De quelle couleur est le drapeau européen ?":"What color is the European flag?","En quelle année le traité de Maastricht a-t-il été signé ?":"In what year was the Maastricht Treaty signed?","Où est le siège du Parlement européen ?":"Where is the seat of the European Parliament?","Où est le siège de la Commission européenne ?":"Where is the seat of the European Commission?"};
+    const dictEn = {"2020":"2020","2025":"2025","1er":"first","a":"has; (auxiliary) has","à":"at; to; for","a-t-il":"has he/it; did he/it","a-t-on":"do people have","action":"action; work","administrative":"administrative","âge":"age","année":"year","assemblée":"assembly","au":"at; to (à + le)","aujourd'hui":"today","auteur":"perpetrator; author","autorité":"authority; power","autre":"other; another","aux":"to; for (à + les)","célèbre-t-on":"is celebrated; do people celebrate","chef":"head; chief","citoyens":"citizens","combien":"how many; how much","commis":"committed","commission":"committee; commission","commune":"municipality; commune","communes":"municipalities; communes","composé":"composed of; made up of","composent":"make up; compose","concernant":"concerning; about","concerne":"concerns; involves","concernés":"concerned; involved","condition":"condition","conseil":"council; committee","construction":"construction; building","correcte":"correct","couleur":"color","crime":"serious crime; felony","dans":"in","de":"of; from","décider":"to decide","défenseur":"defender","démocratie":"democracy","département":"department","départements":"departments","depuis":"since","députés":"deputies; MPs","des":"some; of the","détient":"holds","devise":"motto","dirige":"leads; runs","dirigeants":"leaders","doit":"must","drapeau":"flag","droit":"right; law","droits":"rights","du":"of the (de + le)","durée":"duration; term","élections":"elections","élit":"elects","élu":"elected","élus":"elected (plural)","élysée":"Élysée","en":"in; by","environ":"about; approximately","est":"is","est-ce":"is it (question marker)","est-il":"is he/it","et":"and","état":"state","états":"states","été":"been","euro":"euro","europe":"Europe","européen":"European","européenne":"European (feminine)","européennes":"European (feminine plural)","européens":"European (plural)","exécutif":"executive","exercée":"exercised","existe-t-il":"does there exist; is there","expression":"expression; manifestation","fin":"end","fondamental":"fundamental","fondateur":"founding; foundational","font":"do; make up","française":"French (feminine)","france":"France","fréquence":"frequency","garantit":"guarantees","gouvernement":"government","hôtel":"mansion","hymne":"anthem; hymn","janvier":"January","journée":"day","judiciaire":"judicial","juge":"judge","la":"(feminine article)","le":"(masculine article)","législatif":"legislative","législatives":"legislative (feminine plural)","les":"(plural article)","loi":"law","lois":"laws","lors":"during; at the time of","maastricht":"Maastricht","maire":"mayor","mandat":"term of office; mandate","matignon":"Matignon","membre":"member","ministre":"minister","monnaie":"currency","municipal":"municipal","municipales":"municipal (feminine plural)","nationale":"national (feminine)","ne":"not (negation)","nécessaire":"necessary","nomme":"appoints","obligatoire":"compulsory; mandatory","organisation":"organization; structure","organisées":"organized; held","où":"where","palais":"palace","par":"by; through","parlement":"parliament","partie":"part","partir":"to leave; from (à partir de)","partis":"political parties","pas":"not","passe-t-il":"happens","pays":"country","personne":"person","peut":"can; may","peut-elle":"can she","peut-il":"can he/it","place":"place; position","politique":"political","politiques":"political (plural)","possède":"owns; has","pour":"for","pourquoi":"why","pouvoir":"power","pouvoirs":"powers","préfet":"prefect","premier":"first","président":"president","présidentielles":"presidential (feminine plural)","principal":"main; principal","principe":"principle","proposition":"statement; option","quand":"when","que":"what; that (conjunction)","quel":"which; what","quelle":"which; what (feminine)","quels":"which; what (masculine plural)","qui":"who; who/that","quitté":"left; quit","quoi":"what","régime":"regime; system","régions":"regions","représente":"represents","république":"republic","réside":"resides; lives","respecte":"complies with; respects","respecter":"to comply with; to respect","rester":"to stay; to remain","rôle":"role","sanctionne":"punishes; sanctions","se":"oneself (reflexive pronoun)","sénateurs":"senators","séparation":"separation","séparer":"to separate","si":"if","siège":"seat; headquarters","signé":"signed","signifie":"means","son":"his/her (masculine noun)","sont":"are","sont-elles":"are they (feminine)","suffrage":"vote; suffrage","temps":"time","tous":"all; everyone","traité":"treaty","trois":"three","un":"a; one (masculine)","une":"a; one (feminine)","union":"union","unique":"single; unique","universel":"universal","utilisée":"used","vol":"theft","vote":"vote; voting","voter":"to vote","y":"there (il y a = there is)","qu'est-ce":"what is","n'est":"is not","d'un":"of a","d'une":"of a (feminine)"};
+    const phrasesEn = {"qu'est-ce que":"what is","qu'est-ce qu'une":"what is a","qu'est-ce qu'un":"what is a","qu'est-ce qui":"what (thing)","est-ce que":"question marker (is/do...?)","est-ce légal":"is it legal","se passe-t-il":"what happens","y a-t-il":"is/are there (how many)","a eu lieu":"took place","ont lieu":"take place / are held","à quoi sert":"what is it for","à partir de":"from / starting from","combien de temps":"how long","depuis quand":"since when","de quand date":"when does ... date from","en cas de":"in case of","en cas d'accident":"in case of an accident","en même temps":"at the same time","en tant que":"as","au nom de":"in the name of","à la place d'une autre":"in place of another person","à la fin de":"at the end of","à la fin du":"at the end of","il est interdit":"it is forbidden","fait référence":"refers to","font partie de":"are part of / are members of","par terre":"on the ground","parce qu'il":"because he","jusqu'à quel âge":"until what age","à quel âge":"at what age","14 juillet":"14 July (National Day)","11 novembre":"11 November (Armistice Day, end of WWI)","8 mai":"8 May (Victory Day, end of WWII)","1er janvier":"1 January","premier ministre":"Prime Minister","assemblée nationale":"National Assembly","union européenne":"European Union (EU)","commission européenne":"European Commission","parlement européen":"European Parliament","députés européens":"Members of the European Parliament (MEPs)","élections européennes":"European elections","élections législatives":"legislative elections","élections municipales":"municipal elections","élections présidentielles":"presidential elections","journée de l'europe":"Europe Day","traité de maastricht":"Maastricht Treaty","état de droit":"rule-of-law state","pouvoir exécutif":"executive power","pouvoir législatif":"legislative power","autorité judiciaire":"judicial authority","séparation des pouvoirs":"separation of powers","suffrage universel":"universal suffrage","partis politiques":"political parties","conseil municipal":"municipal council","défenseur des droits":"Defender of Rights (independent ombudsman)","monnaie unique":"single currency","palais de l'élysée":"Élysée Palace (presidential palace)","hôtel de matignon":"Hôtel de Matignon (Prime Minister's residence)","république française":"French Republic","ve république":"Fifth Republic","révolution française":"French Revolution","fête nationale":"National Day","hymne national":"national anthem","drapeau français":"French flag","principe de laïcité":"principle of secularism (laïcité)","charte de la laïcité":"Charter of Secularism","charte de l'environnement":"Charter for the Environment","liberté d'expression":"freedom of expression","liberté d'association":"freedom of association","liberté de circulation":"freedom of movement","liberté de la presse":"freedom of the press","liberté individuelle":"individual freedom","libertés individuelles":"individual freedoms","services publics":"public services","service public":"public service","agents publics":"public employees","signes religieux":"religious symbols","titre de séjour":"residence permit","déclaration des droits de l'homme et du citoyen":"Declaration of the Rights of Man and of the Citizen","peine de mort":"death penalty","traite des êtres humains":"human trafficking","dignité humaine":"human dignity","droit de grève":"right to strike","droit syndical":"trade union rights","droit de vote":"right to vote","réseaux sociaux":"social networks","ordre public":"public order","intérêt général":"public interest","personne en danger":"person in danger","machine à laver":"washing machine","napoléon ier":"Napoleon I","seconde guerre mondiale":"Second World War","première guerre mondiale":"First World War","jour férié":"public holiday","département d'outre-mer":"overseas department","chaîne de montagnes":"mountain range","tour eiffel":"Eiffel Tower","victor hugo":"Victor Hugo","simone de beauvoir":"Simone de Beauvoir","albert camus":"Albert Camus","auguste rodin":"Auguste Rodin","carte vitale":"Carte Vitale (health insurance card)","mutuelle santé":"supplementary health insurance (mutuelle)","permis de conduire":"driving licence","bail locatif":"rental lease","congé parental d'éducation":"parental leave","conseil de prud'hommes":"labour court (conseil de prud'hommes)","france travail":"France Travail (public employment service)","contrat de travail":"employment contract","allocations chômage":"unemployment benefits","école maternelle":"nursery school / kindergarten","école élémentaire":"elementary school","école publique":"public school","instruction obligatoire":"compulsory education","établissements scolaires":"schools","vacances scolaires":"school holidays","cantine scolaire":"school canteen","parents d'élève":"parents of a pupil","en situation de handicap":"with a disability","autorité parentale":"parental authority","numéro d'urgence":"emergency number","médecin traitant":"primary care doctor","assurance maladie":"health insurance","accès aux soins":"access to healthcare","fait-elle référence":"does it refer to","plus longtemps que":"longer than"};
 
     const UNIT = 2;
     const PER_PAGE = 10;
@@ -1679,7 +1714,9 @@ function initHamburger() {
         $('cardType').textContent = typeLabel(w.type);
         $('cardWord').textContent = w.french;
         $('cardWord').classList.toggle('long', w.french.length > 28);
-        cardTrans.textContent = w.chinese;
+        cardTrans.textContent = '';
+        cardTrans.appendChild(el('span', 'card-zh', w.chinese));
+        if (w.english) cardTrans.appendChild(el('span', 'card-en', w.english));
         cardTrans.classList.remove('visible');
         $('cardSlider').value = cardIndex + 1;
         store.set('card-' + UNIT, cardIndex);
@@ -1719,13 +1756,14 @@ function initHamburger() {
                 const keys = part.map(norm);
                 let key = keys.join(' ');
                 if (!own(phrases, key)) key = [keys[0].replace(ELISION, ''), ...keys.slice(1)].join(' ');
-                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], n };
+                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], en: phrasesEn[key] || '', n };
             }
             if (!hit) {
                 const full = norm(tokens[i]);
                 const base = full.replace(ELISION, '');
                 const zh = own(dict, full) ? dict[full] : (own(dict, base) ? dict[base] : '');
-                hit = { text: tokens[i], zh, n: 1 };
+                const en = own(dictEn, full) ? dictEn[full] : (own(dictEn, base) ? dictEn[base] : '');
+                hit = { text: tokens[i], zh, en, n: 1 };
             }
             out.push(hit);
             i += hit.n;
@@ -1758,7 +1796,7 @@ function initHamburger() {
                 const chip = el('button', 'word-chip', seg.text);
                 chip.type = 'button';
                 chip.dataset.key = key;
-                chip.appendChild(el('span', 'chip-translate', seg.zh || '（暂无释义）'));
+                chip.appendChild(el('span', 'chip-translate', (seg.zh || '（暂无释义）') + (seg.en ? ' · ' + seg.en : '')));
                 if (unknown.has(key)) chip.classList.add('unknown');
                 chip.addEventListener('click', () => {
                     speak(french);
@@ -1767,7 +1805,7 @@ function initHamburger() {
                         return;
                     }
                     if (unknown.has(key)) unknown.delete(key);
-                    else unknown.set(key, [french, seg.zh]);
+                    else unknown.set(key, [french, seg.zh, seg.en || '']);
                     box.querySelectorAll('.word-chip').forEach(c => c.classList.toggle('unknown', unknown.has(c.dataset.key)));
                     updateUnknownList();
                 });
@@ -1778,24 +1816,27 @@ function initHamburger() {
             const actions = el('div', 'sentence-actions');
             const play = el('button', 'icon-btn');
             play.type = 'button';
-            play.title = '朗读整句';
-            play.setAttribute('aria-label', '朗读整句');
+            play.title = fct('playSentence');
+            play.setAttribute('aria-label', fct('playSentence'));
             play.appendChild(el('i', 'fas fa-volume-up'));
             play.addEventListener('click', () => speak(sentence));
             const zhBtn = el('button', 'icon-btn zh-btn', '中');
             zhBtn.type = 'button';
-            zhBtn.title = '显示整句中文';
+            zhBtn.title = fct('showTrans');
             actions.append(play, zhBtn);
             row.appendChild(actions);
 
             const zh = el('div', 'sentence-zh', sentenceZh[sentence] || '');
+            const en = el('div', 'sentence-en', sentenceEn[sentence] || '');
             zh.hidden = !showAllZh;
+            en.hidden = !showAllZh;
             zhBtn.classList.toggle('on', showAllZh);
             zhBtn.addEventListener('click', () => {
                 zh.hidden = !zh.hidden;
+                en.hidden = zh.hidden;
                 zhBtn.classList.toggle('on', !zh.hidden);
             });
-            item.append(row, zh);
+            item.append(row, zh, en);
             box.appendChild(item);
         });
         $('pageNumbers').querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === page));
@@ -1815,8 +1856,8 @@ function initHamburger() {
     function updateUnknownList() {
         const box = $('unknownDisplay');
         box.textContent = unknown.size ? '' : fct('unknownNone');
-        unknown.forEach(([french, zh]) => {
-            const b = el('button', 'unknown-word', french + ' · ' + zh);
+        unknown.forEach(([french, zh, en]) => {
+            const b = el('button', 'unknown-word', french + ' · ' + zh + (en ? ' · ' + en : ''));
             b.type = 'button';
             b.addEventListener('click', () => speak(french));
             box.appendChild(b);

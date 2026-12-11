@@ -410,6 +410,18 @@
             visibility: visible;
         }
 
+        .flashcard .card-translation .card-zh {
+            display: block;
+        }
+
+        .flashcard .card-translation .card-en {
+            display: block;
+            font-size: 0.62em;
+            color: var(--medium-gray);
+            font-weight: 400;
+            margin-top: 0.35rem;
+        }
+
         .flashcard .card-hint {
             font-size: 0.85rem;
             color: var(--medium-gray);
@@ -869,6 +881,7 @@
         .icon-btn { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: none; background: var(--light-gray); color: var(--primary-blue); font-weight: 700; cursor: pointer; }
         .icon-btn:hover, .icon-btn.on { background: var(--primary-yellow); }
         .sentence-zh { margin: 0.5rem 0 0.1rem 2.9rem; color: var(--primary-blue); font-size: 0.95rem; }
+        .sentence-en { margin: 0.15rem 0 0.1rem 2.9rem; color: var(--medium-gray); font-size: 0.9rem; }
         .page-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
         .page-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: none; background: var(--light-gray); cursor: pointer; font-weight: 600; color: var(--primary-blue); }
         .page-num.active { background: var(--primary-blue); color: var(--white); }
@@ -882,7 +895,7 @@
             .sentence-row { flex-wrap: wrap; }
             .sentence-words { flex-basis: calc(100% - 3.2rem); }
             .sentence-actions { margin-left: auto; }
-            .sentence-zh { margin-left: 0.3rem; }
+            .sentence-zh, .sentence-en { margin-left: 0.3rem; }
         }
     </style>
 </head>
@@ -916,6 +929,11 @@
             <a href="#flashcards"><span data-i18n="nav.flashcards">Flashcards</span></a>
             <a href="../thematique-valeurs/"><span data-i18n="nav.valeurs">Valeurs</span></a>
             <a href="../examen-civique/#test"><span data-i18n="nav.test">Test</span></a>
+        </div>
+            <div class="lang-toggle mv-lang-toggle">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="zh">中文</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
     </nav>
 
@@ -965,7 +983,7 @@
                 <div class="card-type" id="cardType">NOM</div>
                 <div class="card-word" id="cardWord">—</div>
                 <div class="card-translation" id="cardTranslation">—</div>
-                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 朗读 · 滑动换词</span></div>
+                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 英文 + 朗读 · 滑动换词</span></div>
             </div>
 
 <div class="speak-row">
@@ -991,9 +1009,9 @@
             <div class="sentence-viewport" id="sentenceContainer"></div>
 
             <div class="sentence-controls">
-                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 朗读 · 再点一下：标记「生词」</span></span>
+                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」</span></span>
                 <div class="btn-group">
-                    <button type="button" id="allZhBtn" class="action-small">显示全部中文</button>
+                    <button type="button" id="allZhBtn" class="action-small">显示全部翻译</button>
                     <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
                     <button id="nextPageBtn" class="action-small"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
                 </div>
@@ -1183,17 +1201,19 @@ function initHamburger() {
                 "phrases": "phrases",
                 "modeCards": "Cartes de mots",
                 "modeSent": "Exercices de phrases",
-                "cardHint": "Cliquer : chinois + lecture · glisser pour changer de mot",
+                "cardHint": "Cliquer : chinois + anglais + lecture · glisser pour changer de mot",
                 "speak": "Prononciation",
                 "slow": "Lent",
                 "autoSpeak": "Lecture auto au changement de mot",
                 "sliderAria": "Aller à la carte numéro",
                 "counterHint": "cliquer pour voir la traduction",
-                "sentHint": "Toucher un mot : chinois + lecture · retoucher : marquer « mot inconnu »",
-                "showAllZh": "Afficher tout le chinois",
-                "hideAllZh": "Masquer tout le chinois",
+                "sentHint": "Toucher un mot : chinois + anglais + lecture · retoucher : marquer « mot inconnu »",
+                "showAllZh": "Afficher toutes les traductions",
+                "hideAllZh": "Masquer toutes les traductions",
                 "unknownTitle": "Mots inconnus :",
                 "unknownNone": "Aucun marqué",
+                "playSentence": "Lire la phrase",
+                "showTrans": "Afficher la traduction de la phrase",
                 "brand": "mille voiles",
                 "themeValeurs": "Valeurs de la République",
                 "themeInstitutions": "Institutions françaises",
@@ -1228,17 +1248,19 @@ function initHamburger() {
                 "phrases": "句",
                 "modeCards": "单词闪卡",
                 "modeSent": "句子练习",
-                "cardHint": "点击：中文 + 朗读 · 滑动换词",
+                "cardHint": "点击：中文 + 英文 + 朗读 · 滑动换词",
                 "speak": "发音",
                 "slow": "慢速",
                 "autoSpeak": "换词时自动朗读",
                 "sliderAria": "跳到第几个单词",
                 "counterHint": "点一下看中文翻译",
-                "sentHint": "点一下词：中文 + 朗读 · 再点一下：标记「生词」",
-                "showAllZh": "显示全部中文",
-                "hideAllZh": "隐藏全部中文",
+                "sentHint": "点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」",
+                "showAllZh": "显示全部翻译",
+                "hideAllZh": "隐藏全部翻译",
                 "unknownTitle": "生词：",
                 "unknownNone": "未标记",
+                "playSentence": "朗读整句",
+                "showTrans": "显示整句翻译",
                 "brand": "千帆",
                 "themeValeurs": "共和国价值观",
                 "themeInstitutions": "法国制度",
@@ -1273,17 +1295,19 @@ function initHamburger() {
                 "phrases": "sentences",
                 "modeCards": "Word flashcards",
                 "modeSent": "Sentence practice",
-                "cardHint": "Tap: Chinese + read aloud · swipe to change word",
+                "cardHint": "Tap: Chinese + English + read aloud · swipe to change word",
                 "speak": "Pronounce",
                 "slow": "Slow",
                 "autoSpeak": "Auto read aloud on word change",
                 "sliderAria": "Jump to word number",
                 "counterHint": "tap to see the translation",
-                "sentHint": "Tap a word: Chinese + read aloud · tap again: mark as “unknown word”",
-                "showAllZh": "Show all Chinese",
-                "hideAllZh": "Hide all Chinese",
+                "sentHint": "Tap a word: Chinese + English + read aloud · tap again: mark as “unknown word”",
+                "showAllZh": "Show all translations",
+                "hideAllZh": "Hide all translations",
                 "unknownTitle": "Unknown words:",
                 "unknownNone": "None marked",
+                "playSentence": "Read the sentence aloud",
+                "showTrans": "Show the sentence translation",
                 "brand": "mille voiles",
                 "themeValeurs": "Values of the Republic",
                 "themeInstitutions": "French institutions",
@@ -1313,7 +1337,16 @@ function initHamburger() {
                 "pagerNext": "Module 2 · Institutions and politics"
             }
         };
-            if (window.MVLang && MVLang.register) MVLang.register(FC_I18N);
+            if (window.MVLang && MVLang.register) {
+                // Les attributs sont data-i18n="fc.*" : enregistrer avec le préfixe,
+                // sinon lookup('fc.h1') ne trouve rien et l'interface ne change pas de langue.
+                const fcPrefixed = {};
+                ['fr', 'zh', 'en'].forEach(l => {
+                    fcPrefixed[l] = {};
+                    Object.keys(FC_I18N[l] || {}).forEach(k => { fcPrefixed[l]['fc.' + k] = FC_I18N[l][k]; });
+                });
+                MVLang.register(fcPrefixed);
+            }
             function fct(k) {
                 const lang = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr');
                 const b = FC_I18N[lang] || FC_I18N.fr;
@@ -1332,99 +1365,101 @@ function initHamburger() {
                 refreshZhBtn();
                 if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }
                 if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
+                const sv = $('sentenceView');
+                if (sv && sv.style.display !== 'none' && typeof renderPage === 'function') renderPage();
             }
             document.addEventListener('mv:langchange', applyFCLang);
         const words = [
-            { type: "Nom", french: "la République", chinese: "共和国" },
-            { type: "Nom", french: "la devise", chinese: "格言 / 座右铭" },
-            { type: "Nom", french: "la liberté", chinese: "自由" },
-            { type: "Nom", french: "les libertés individuelles", chinese: "个人自由" },
-            { type: "Nom", french: "les libertés collectives", chinese: "集体自由" },
-            { type: "Nom", french: "l'égalité", chinese: "平等" },
-            { type: "Nom", french: "les droits civiques", chinese: "公民权利" },
-            { type: "Nom", french: "la discrimination", chinese: "歧视" },
-            { type: "Nom", french: "la fraternité", chinese: "博爱" },
-            { type: "Nom", french: "la solidarité", chinese: "团结" },
-            { type: "Nom", french: "l'association", chinese: "协会 / 社团" },
-            { type: "Nom", french: "la Constitution", chinese: "宪法" },
-            { type: "Nom", french: "la Révolution française", chinese: "法国大革命" },
-            { type: "Nom", french: "les bâtiments publics", chinese: "公共建筑" },
-            { type: "Nom", french: "la mairie", chinese: "市政府" },
-            { type: "Nom", french: "le drapeau tricolore", chinese: "三色旗" },
-            { type: "Nom", french: "l'hymne national", chinese: "国歌" },
-            { type: "Nom", french: "La Marseillaise", chinese: "马赛曲" },
-            { type: "Nom", french: "Marianne", chinese: "玛丽安娜(共和象征)" },
-            { type: "Nom", french: "le bonnet phrygien", chinese: "弗里吉亚帽" },
-            { type: "Nom", french: "la fête nationale", chinese: "国庆日" },
-            { type: "Nom", french: "le défilé militaire", chinese: "阅兵式" },
-            { type: "Nom", french: "le coq gaulois", chinese: "高卢雄鸡" },
-            { type: "Nom", french: "la laïcité", chinese: "世俗主义/政教分离" },
-            { type: "Nom", french: "la liberté de conscience", chinese: "信仰自由" },
-            { type: "Nom", french: "la neutralité", chinese: "中立" },
-            { type: "Nom", french: "la séparation des Églises et de l'État", chinese: "政教分离" },
-            { type: "Nom", french: "la loi", chinese: "法律" },
-            { type: "Nom", french: "l'espace public", chinese: "公共空间" },
-            { type: "Nom", french: "les services publics", chinese: "公共服务" },
-            { type: "Nom", french: "les usagers", chinese: "使用者/用户" },
-            { type: "Nom", french: "les agents publics", chinese: "公务人员" },
-            { type: "Nom", french: "les signes religieux", chinese: "宗教标志" },
-            { type: "Nom", french: "la dissimulation du visage", chinese: "遮盖面部" },
-            { type: "Nom", french: "les fonctionnaires", chinese: "公务员" },
-            { type: "Nom", french: "les entreprises privées", chinese: "私营企业" },
-            { type: "Nom", french: "la Charte de la laïcité", chinese: "世俗主义章程" },
-            { type: "Nom", french: "le prosélytisme", chinese: "劝诱改宗" },
-            { type: "Nom", french: "le blasphème", chinese: "亵渎" },
-            { type: "Verbe", french: "comprendre", chinese: "理解" },
-            { type: "Verbe", french: "respecter", chinese: "尊重" },
-            { type: "Verbe", french: "porter atteinte", chinese: "损害" },
-            { type: "Verbe", french: "signifier", chinese: "意味着" },
-            { type: "Verbe", french: "lutter", chinese: "斗争" },
-            { type: "Verbe", french: "punir", chinese: "惩罚" },
-            { type: "Verbe", french: "reposer", chinese: "基于" },
-            { type: "Verbe", french: "exprimer", chinese: "表达" },
-            { type: "Verbe", french: "créer", chinese: "创造" },
-            { type: "Verbe", french: "trouver", chinese: "找到" },
-            { type: "Verbe", french: "être", chinese: "是" },
-            { type: "Verbe", french: "interdire", chinese: "禁止" },
-            { type: "Verbe", french: "représenter", chinese: "代表" },
-            { type: "Verbe", french: "porter", chinese: "穿戴/携带" },
-            { type: "Verbe", french: "avoir lieu", chinese: "发生/举行" },
-            { type: "Verbe", french: "marquer", chinese: "标志着" },
-            { type: "Verbe", french: "croire", chinese: "相信" },
-            { type: "Verbe", french: "ne pas croire", chinese: "不相信" },
-            { type: "Verbe", french: "changer", chinese: "改变" },
-            { type: "Verbe", french: "impliquer", chinese: "包含/涉及" },
-            { type: "Verbe", french: "soutenir", chinese: "支持" },
-            { type: "Verbe", french: "financer", chinese: "资助" },
-            { type: "Verbe", french: "affirmer", chinese: "确认" },
-            { type: "Verbe", french: "autoriser", chinese: "允许" },
-            { type: "Verbe", french: "troubler", chinese: "扰乱" },
-            { type: "Verbe", french: "encadrer", chinese: "规范/监督" },
-            { type: "Verbe", french: "exiger", chinese: "要求" },
-            { type: "Verbe", french: "imposer", chinese: "强加" },
-            { type: "Verbe", french: "garantir", chinese: "保障" },
-            { type: "Adjectif", french: "individuelle", chinese: "个人的" },
-            { type: "Adjectif", french: "collective", chinese: "集体的" },
-            { type: "Adjectif", french: "civique", chinese: "公民的" },
-            { type: "Adjectif", french: "social", chinese: "社会的" },
-            { type: "Adjectif", french: "discriminatoire", chinese: "歧视性的" },
-            { type: "Adjectif", french: "public", chinese: "公共的" },
-            { type: "Adjectif", french: "officiel", chinese: "官方的" },
-            { type: "Adjectif", french: "national", chinese: "国家的" },
-            { type: "Adjectif", french: "français", chinese: "法国的" },
-            { type: "Adjectif", french: "tricolore", chinese: "三色的" },
-            { type: "Adjectif", french: "phrygien", chinese: "弗里吉亚的" },
-            { type: "Adjectif", french: "fondamental", chinese: "基本的" },
-            { type: "Adjectif", french: "constitutionnel", chinese: "宪法的" },
-            { type: "Adjectif", french: "laïque", chinese: "世俗的" },
-            { type: "Adjectif", french: "démocratique", chinese: "民主的" },
-            { type: "Adjectif", french: "indivisible", chinese: "不可分割的" },
-            { type: "Adjectif", french: "autorisé", chinese: "允许的" },
-            { type: "Adjectif", french: "interdit", chinese: "禁止的" },
-            { type: "Adjectif", french: "religieux", chinese: "宗教的" },
-            { type: "Adjectif", french: "ostensible", chinese: "明显的/炫耀的" },
-            { type: "Adjectif", french: "privé", chinese: "私人的" },
-            { type: "Adjectif", french: "strict", chinese: "严格的" }
+            { type: "Nom", french: "la République", chinese: "共和国", english: "the Republic" },
+            { type: "Nom", french: "la devise", chinese: "格言 / 座右铭", english: "motto / maxim" },
+            { type: "Nom", french: "la liberté", chinese: "自由", english: "liberty / freedom" },
+            { type: "Nom", french: "les libertés individuelles", chinese: "个人自由", english: "individual freedoms" },
+            { type: "Nom", french: "les libertés collectives", chinese: "集体自由", english: "collective freedoms" },
+            { type: "Nom", french: "l'égalité", chinese: "平等", english: "equality" },
+            { type: "Nom", french: "les droits civiques", chinese: "公民权利", english: "civic rights" },
+            { type: "Nom", french: "la discrimination", chinese: "歧视", english: "discrimination" },
+            { type: "Nom", french: "la fraternité", chinese: "博爱", english: "fraternity / brotherhood" },
+            { type: "Nom", french: "la solidarité", chinese: "团结", english: "solidarity" },
+            { type: "Nom", french: "l'association", chinese: "协会 / 社团", english: "association / society" },
+            { type: "Nom", french: "la Constitution", chinese: "宪法", english: "the Constitution" },
+            { type: "Nom", french: "la Révolution française", chinese: "法国大革命", english: "the French Revolution" },
+            { type: "Nom", french: "les bâtiments publics", chinese: "公共建筑", english: "public buildings" },
+            { type: "Nom", french: "la mairie", chinese: "市政府", english: "town hall / city hall" },
+            { type: "Nom", french: "le drapeau tricolore", chinese: "三色旗", english: "the tricolour flag" },
+            { type: "Nom", french: "l'hymne national", chinese: "国歌", english: "the national anthem" },
+            { type: "Nom", french: "La Marseillaise", chinese: "马赛曲", english: "La Marseillaise (French national anthem)" },
+            { type: "Nom", french: "Marianne", chinese: "玛丽安娜(共和象征)", english: "Marianne (symbol of the Republic)" },
+            { type: "Nom", french: "le bonnet phrygien", chinese: "弗里吉亚帽", english: "Phrygian cap" },
+            { type: "Nom", french: "la fête nationale", chinese: "国庆日", english: "national day" },
+            { type: "Nom", french: "le défilé militaire", chinese: "阅兵式", english: "military parade" },
+            { type: "Nom", french: "le coq gaulois", chinese: "高卢雄鸡", english: "Gallic rooster" },
+            { type: "Nom", french: "la laïcité", chinese: "世俗主义/政教分离", english: "secularism / separation of church and state" },
+            { type: "Nom", french: "la liberté de conscience", chinese: "信仰自由", english: "freedom of conscience" },
+            { type: "Nom", french: "la neutralité", chinese: "中立", english: "neutrality" },
+            { type: "Nom", french: "la séparation des Églises et de l'État", chinese: "政教分离", english: "separation of Churches and the State" },
+            { type: "Nom", french: "la loi", chinese: "法律", english: "law" },
+            { type: "Nom", french: "l'espace public", chinese: "公共空间", english: "public space" },
+            { type: "Nom", french: "les services publics", chinese: "公共服务", english: "public services" },
+            { type: "Nom", french: "les usagers", chinese: "使用者/用户", english: "users" },
+            { type: "Nom", french: "les agents publics", chinese: "公务人员", english: "public officials / public servants" },
+            { type: "Nom", french: "les signes religieux", chinese: "宗教标志", english: "religious symbols" },
+            { type: "Nom", french: "la dissimulation du visage", chinese: "遮盖面部", english: "concealment of the face" },
+            { type: "Nom", french: "les fonctionnaires", chinese: "公务员", english: "civil servants" },
+            { type: "Nom", french: "les entreprises privées", chinese: "私营企业", english: "private companies" },
+            { type: "Nom", french: "la Charte de la laïcité", chinese: "世俗主义章程", english: "Charter of Secularism" },
+            { type: "Nom", french: "le prosélytisme", chinese: "劝诱改宗", english: "proselytising" },
+            { type: "Nom", french: "le blasphème", chinese: "亵渎", english: "blasphemy" },
+            { type: "Verbe", french: "comprendre", chinese: "理解", english: "to understand" },
+            { type: "Verbe", french: "respecter", chinese: "尊重", english: "to respect" },
+            { type: "Verbe", french: "porter atteinte", chinese: "损害", english: "to harm / to infringe" },
+            { type: "Verbe", french: "signifier", chinese: "意味着", english: "to mean" },
+            { type: "Verbe", french: "lutter", chinese: "斗争", english: "to fight / to struggle" },
+            { type: "Verbe", french: "punir", chinese: "惩罚", english: "to punish" },
+            { type: "Verbe", french: "reposer", chinese: "基于", english: "to be based on / to rest on" },
+            { type: "Verbe", french: "exprimer", chinese: "表达", english: "to express" },
+            { type: "Verbe", french: "créer", chinese: "创造", english: "to create" },
+            { type: "Verbe", french: "trouver", chinese: "找到", english: "to find" },
+            { type: "Verbe", french: "être", chinese: "是", english: "to be" },
+            { type: "Verbe", french: "interdire", chinese: "禁止", english: "to forbid / to ban" },
+            { type: "Verbe", french: "représenter", chinese: "代表", english: "to represent" },
+            { type: "Verbe", french: "porter", chinese: "穿戴/携带", english: "to wear / to carry" },
+            { type: "Verbe", french: "avoir lieu", chinese: "发生/举行", english: "to take place" },
+            { type: "Verbe", french: "marquer", chinese: "标志着", english: "to mark" },
+            { type: "Verbe", french: "croire", chinese: "相信", english: "to believe" },
+            { type: "Verbe", french: "ne pas croire", chinese: "不相信", english: "to not believe" },
+            { type: "Verbe", french: "changer", chinese: "改变", english: "to change" },
+            { type: "Verbe", french: "impliquer", chinese: "包含/涉及", english: "to involve / to imply" },
+            { type: "Verbe", french: "soutenir", chinese: "支持", english: "to support" },
+            { type: "Verbe", french: "financer", chinese: "资助", english: "to fund / to finance" },
+            { type: "Verbe", french: "affirmer", chinese: "确认", english: "to affirm / to assert" },
+            { type: "Verbe", french: "autoriser", chinese: "允许", english: "to authorise / to allow" },
+            { type: "Verbe", french: "troubler", chinese: "扰乱", english: "to disturb / to disrupt" },
+            { type: "Verbe", french: "encadrer", chinese: "规范/监督", english: "to regulate / to supervise" },
+            { type: "Verbe", french: "exiger", chinese: "要求", english: "to require / to demand" },
+            { type: "Verbe", french: "imposer", chinese: "强加", english: "to impose" },
+            { type: "Verbe", french: "garantir", chinese: "保障", english: "to guarantee" },
+            { type: "Adjectif", french: "individuelle", chinese: "个人的", english: "individual" },
+            { type: "Adjectif", french: "collective", chinese: "集体的", english: "collective" },
+            { type: "Adjectif", french: "civique", chinese: "公民的", english: "civic" },
+            { type: "Adjectif", french: "social", chinese: "社会的", english: "social" },
+            { type: "Adjectif", french: "discriminatoire", chinese: "歧视性的", english: "discriminatory" },
+            { type: "Adjectif", french: "public", chinese: "公共的", english: "public" },
+            { type: "Adjectif", french: "officiel", chinese: "官方的", english: "official" },
+            { type: "Adjectif", french: "national", chinese: "国家的", english: "national" },
+            { type: "Adjectif", french: "français", chinese: "法国的", english: "French" },
+            { type: "Adjectif", french: "tricolore", chinese: "三色的", english: "tricolour" },
+            { type: "Adjectif", french: "phrygien", chinese: "弗里吉亚的", english: "Phrygian" },
+            { type: "Adjectif", french: "fondamental", chinese: "基本的", english: "fundamental / basic" },
+            { type: "Adjectif", french: "constitutionnel", chinese: "宪法的", english: "constitutional" },
+            { type: "Adjectif", french: "laïque", chinese: "世俗的", english: "secular" },
+            { type: "Adjectif", french: "démocratique", chinese: "民主的", english: "democratic" },
+            { type: "Adjectif", french: "indivisible", chinese: "不可分割的", english: "indivisible" },
+            { type: "Adjectif", french: "autorisé", chinese: "允许的", english: "authorised / allowed" },
+            { type: "Adjectif", french: "interdit", chinese: "禁止的", english: "forbidden / banned" },
+            { type: "Adjectif", french: "religieux", chinese: "宗教的", english: "religious" },
+            { type: "Adjectif", french: "ostensible", chinese: "明显的/炫耀的", english: "ostentatious / conspicuous" },
+            { type: "Adjectif", french: "privé", chinese: "私人的", english: "private" },
+            { type: "Adjectif", french: "strict", chinese: "严格的", english: "strict" }
         ];
 
         // ===== 模块一 句子 =====
@@ -1514,6 +1549,10 @@ function initHamburger() {
     // ===== 逐词释义（词组优先匹配）=====
     const dict = {"14":"14","1er":"第一","à":"在；到；对","a-t-elle":"她是否（有）","a-t-on":"人们是否（有）","agents":"工作人员","aller":"去","allons":"前进吧","animal":"动物","année":"年份","apparence":"外貌","application":"应用；依照","armes":"武器","article":"条款","association":"协会；结社","associations":"协会","aux":"向；对（à + les）","bataillons":"营；队伍","brûler":"焚烧","car":"因为","cela":"这；那","célébrer":"庆祝","certains":"某些","ces":"这些","cette":"这个","chacun":"每个人","changer":"改变","charte":"宪章","circulation":"通行；行动","citoyenne":"公民的","complétez":"请补全","concernant":"关于","constitue":"构成","constitution":"宪法","contre":"反对","correcte":"正确的","correspond":"对应；纪念","couleurs":"颜色","cours":"课程","croire":"相信；信仰","dans":"在…里","date":"日期；始于","de":"的；从","démocratique":"民主的","dépenses":"开支","des":"一些；…的","devise":"格言","différent":"不同的","discriminations":"歧视","dit":"说；规定","document":"文件","doit":"必须","doit-il":"它是否必须","drapeau":"旗帜","droit":"权利；法律","du":"…的（de + le）","école":"学校","égalité":"平等","églises":"教会","embaucher":"雇用","employeur":"雇主","en":"在；以","enfant":"孩子","enfants":"孩子；儿女","entreprise":"企业","est":"是","est-ce":"是否","et":"和","état":"国家","été":"曾经；已被","être":"是；被","expression":"表达；体现","exprimer":"表达","extraite":"摘录的","faire":"做","fait":"做；作出","femme":"女人；妻子","femmes":"女性","fête":"节日","financer":"资助；支付","formez":"组成","français":"法国的；法语","française":"法国的","france":"法国","fraternité":"博爱","garanti":"受保障的","garantit":"保障","handicap":"残疾","hommes":"男性","hymne":"国歌；颂歌","idées":"想法","il":"他；它","ils":"他们","impose-t-elle":"它是否要求","impôts":"税收","individuelle":"个人的","indivisible":"不可分割的","insulter":"侮辱","interdit":"禁止","internet":"互联网","juillet":"七月","la":"（阴性冠词）","laïcité":"世俗原则","langue":"语言","laquelle":"哪一个","le":"（阳性冠词）","lequel":"哪一个","les":"（复数冠词）","liberté":"自由","librement":"自由地","loi":"法律","lutter":"斗争","mairie":"市政府","marianne":"玛丽安娜","marseillaise":"马赛曲","métiers":"职业","mixtes":"男女混合的","mot":"词","national":"国家的","nationale":"国家的","ne":"不（否定词）","neutralité":"中立","neutres":"中立的","nom":"名字；名义","officielle":"官方的","officiellement":"正式地","officiels":"官方的","organisé":"被组织","où":"哪里","par":"由；通过","parce":"因为","parent":"家长","parmi":"在…之中","paroles":"歌词","participation":"参与","participe":"参加","pas":"不","patrie":"祖国","permet":"允许","permettent":"允许","personne":"人","peut":"可以","peut-elle":"她能否","peut-il":"他能否","peut-on":"能否","peuvent-ils":"他们能否","phrase":"句子","physique":"身体的","place":"位置；地位","porter":"佩戴","pour":"为了","pourquoi":"为什么","pratique":"实践","préfecture":"省政府","principe":"原则","proposition":"说法；选项","propositions":"说法；选项","public":"公共的","publics":"公共的","publique":"公立的；公共的","publiquement":"公开地","publiques":"公共的","quand":"什么时候","que":"什么；…（连词）","quel":"哪个","quelle":"哪个","quelles":"哪些","quelqu'un":"某人","quels":"哪些","qui":"谁；…的人","quoi":"什么","raison":"理由","refuse":"拒绝","refuser":"拒绝","régime":"政体；制度","religieuse":"宗教的","religieux":"宗教的","religion":"宗教","représente":"代表","républicaine":"共和的","république":"共和国","répudiation":"休妻","réservés":"专供；仅限","respecté":"被遵守","respecter":"遵守；尊重","retrouver":"找到","rôles":"作用","sa":"他/她的","séjour":"居留","selon":"根据","séparation":"分离","sert":"用于","service":"服务","ses":"他/她的（复数）","sexe":"性别","signes":"标志","signifie":"意味着","site":"网站","sociale":"社会的","son":"他/她的","sont":"是","sport":"体育","suivantes":"下列的","sur":"在…上","symbole":"象征","symboles":"象征","tant":"如此","titre":"证件","toute":"任何","traditionnellement":"传统上","très":"非常","tricolore":"三色的","un":"一个","une":"一个","usager":"使用者","usagers":"服务对象","valeurs":"价值观","ve":"第五","vis-à-vis":"对于","visibles":"显眼的","voir":"看到","vos":"你们的","votée":"表决通过的","qu'est-ce":"什么是","c'est":"这是","qu'il":"（连词）他","l'un":"其中之一","champs-élysées":"香榭丽舍大街"};
     const phrases = {"qu'est-ce que":"什么是","qu'est-ce qu'une":"什么是一个","qu'est-ce qu'un":"什么是一个","qu'est-ce qui":"什么东西","est-ce que":"…吗（疑问句）","est-ce légal":"是否合法","se passe-t-il":"会发生什么","y a-t-il":"有（多少）","a eu lieu":"发生了","ont lieu":"举行","à quoi sert":"有什么用","à partir de":"从…起","combien de temps":"多长时间","depuis quand":"从什么时候起","de quand date":"是什么时候的","en cas de":"如果发生…","en cas d'accident":"发生事故时","en même temps":"同时","en tant que":"作为","au nom de":"以…名义","à la place d'une autre":"代替另一个人","à la fin de":"在…结束时","à la fin du":"在…结束时","il est interdit":"禁止","fait référence":"涉及","font partie de":"是…的成员","par terre":"在地上","parce qu'il":"因为他","jusqu'à quel âge":"到几岁","à quel âge":"几岁时","14 juillet":"7月14日（国庆日）","11 novembre":"11月11日（一战停战日）","8 mai":"5月8日（二战胜利日）","1er janvier":"1月1日","premier ministre":"总理","assemblée nationale":"国民议会","union européenne":"欧盟","commission européenne":"欧盟委员会","parlement européen":"欧洲议会","députés européens":"欧洲议会议员","élections européennes":"欧洲议会选举","élections législatives":"立法选举","élections municipales":"市镇选举","élections présidentielles":"总统选举","journée de l'europe":"欧洲日","traité de maastricht":"马斯特里赫特条约","état de droit":"法治国家","pouvoir exécutif":"行政权","pouvoir législatif":"立法权","autorité judiciaire":"司法机关","séparation des pouvoirs":"权力分立","suffrage universel":"普选","partis politiques":"政党","conseil municipal":"市议会","défenseur des droits":"权利捍卫者（独立官职）","monnaie unique":"单一货币","palais de l'élysée":"爱丽舍宫（总统府）","hôtel de matignon":"马提尼翁宫（总理府）","république française":"法兰西共和国","ve république":"第五共和国","révolution française":"法国大革命","fête nationale":"国庆节","hymne national":"国歌","drapeau français":"法国国旗","principe de laïcité":"世俗原则","charte de la laïcité":"世俗原则宪章","charte de l'environnement":"环境宪章","liberté d'expression":"言论自由","liberté d'association":"结社自由","liberté de circulation":"行动自由","liberté de la presse":"新闻自由","liberté individuelle":"个人自由","libertés individuelles":"个人自由","services publics":"公共服务","service public":"公共服务","agents publics":"公务人员","signes religieux":"宗教标志","titre de séjour":"居留证","déclaration des droits de l'homme et du citoyen":"《人权和公民权宣言》","peine de mort":"死刑","traite des êtres humains":"贩卖人口","dignité humaine":"人的尊严","droit de grève":"罢工权","droit syndical":"工会权利","droit de vote":"投票权","réseaux sociaux":"社交网络","ordre public":"公共秩序","intérêt général":"公共利益","personne en danger":"处于危险中的人","machine à laver":"洗衣机","napoléon ier":"拿破仑一世","seconde guerre mondiale":"第二次世界大战","première guerre mondiale":"第一次世界大战","jour férié":"法定假日","département d'outre-mer":"海外省","chaîne de montagnes":"山脉","tour eiffel":"埃菲尔铁塔","victor hugo":"维克多·雨果","simone de beauvoir":"西蒙娜·德·波伏娃","albert camus":"阿尔贝·加缪","auguste rodin":"奥古斯特·罗丹","carte vitale":"医保卡","mutuelle santé":"补充医疗互助保险","permis de conduire":"驾照","bail locatif":"房屋租约","congé parental d'éducation":"育儿假","conseil de prud'hommes":"劳资法庭","france travail":"法国就业署","contrat de travail":"劳动合同","allocations chômage":"失业金","école maternelle":"幼儿园","école élémentaire":"小学","école publique":"公立学校","instruction obligatoire":"义务教育","établissements scolaires":"学校","vacances scolaires":"学校假期","cantine scolaire":"学校食堂","parents d'élève":"学生家长","en situation de handicap":"有残疾的","autorité parentale":"亲权（父母监护权）","numéro d'urgence":"紧急电话号码","médecin traitant":"主治医生","assurance maladie":"医疗保险","accès aux soins":"就医","fait-elle référence":"它涉及","plus longtemps que":"比…时间更长"};
+    // ===== English glosses (shown together with Chinese on flip / tap) =====
+    const sentenceEn = {"À quoi correspond la date du 14 juillet ?":"What does the date of 14 July correspond to?","Quel est l'un des symboles de la République française ?":"What is one of the symbols of the French Republic?","Le principe d'égalité signifie que :":"The principle of equality means that:","\"Liberté, égalité, fraternité\", c'est :":"\"Liberty, equality, fraternity\" is:","A-t-on le droit d'insulter publiquement quelqu'un parce qu'il est différent (handicap, apparence physique, sexe...) ?":"Is it allowed to publicly insult someone because they are different (disability, physical appearance, sex...)?","Certains métiers peuvent-ils être réservés aux hommes ?":"Can certain jobs be reserved for men?","De quand date la Constitution de la Ve République ?":"When does the Constitution of the Fifth Republic date from?","Le régime de la France est :":"France's system of government is:","Lequel de ces symboles représente officiellement la République française ?":"Which of these symbols officially represents the French Republic?","Où peut-on voir la devise de la République ?":"Where can the motto of the Republic be seen?","Quels sont des symboles officiels de la République française ?":"What are official symbols of the French Republic?","Qu'est-ce que l'égalité ?":"What is equality?","Que signifie la liberté ?":"What does liberty mean?","Que signifie le mot \"fraternité\" dans la devise française ?":"What does the word \"fraternity\" mean in the French motto?","Quel animal est un symbole de la France ?":"Which animal is a symbol of France?","Quel est l'un des rôles des associations ?":"What is one of the roles of associations?","Quel est le nom de l'hymne national ?":"What is the name of the national anthem?","Quel symbole de la République française est tricolore ?":"Which symbol of the French Republic is tricolor?","Quelle est la date de la fête nationale française ?":"What is the date of France's national holiday?","Quelle est la devise de la République française ?":"What is the motto of the French Republic?","Quelle est la langue officielle de la République française ?":"What is the official language of the French Republic?","Quelle est la place de la langue française dans la République ?":"What is the place of the French language in the Republic?","Quelle liberté permet à chacun d'exprimer ses idées ?":"Which freedom allows everyone to express their ideas?","Quelle proposition est correcte ? La liberté d'expression :":"Which statement is correct? Freedom of expression:","Quelles sont les couleurs du drapeau français ?":"What are the colors of the French flag?","Qu'est-ce que la Marseillaise ?":"What is the Marseillaise?","Qu'est-ce qui est traditionnellement organisé sur les Champs-Élysées le 14 juillet pour célébrer la fête nationale ?":"What is traditionally organized on the Champs-Élysées on 14 July to celebrate the national holiday?","Qui est Marianne ?":"Who is Marianne?","Une personne peut-elle changer librement de religion ?":"Can a person freely change religion?","\"La France est une République indivisible, ..., démocratique et sociale\". Complétez cette phrase extraite de l'article 1er de la Constitution :":"\"France is an indivisible, ..., democratic and social Republic\". Complete this sentence taken from Article 1 of the Constitution:","En quelle année la loi de séparation des Églises et de l'État a-t-elle été votée ?":"In what year was the law separating Churches and the State passed?","Que permet le principe de laïcité ?":"What does the principle of secularism (laïcité) allow?","Quel droit est garanti par la laïcité ?":"Which right is guaranteed by secularism (laïcité)?","Pourquoi le principe de laïcité doit-il être respecté à l'école ?":"Why must the principle of secularism (laïcité) be respected at school?","Qu'est-ce que la laïcité ?":"What is secularism (laïcité)?","Un enfant peut-il refuser d'aller à l'école pour une raison religieuse ?":"Can a child refuse to go to school for a religious reason?","Une personne a-t-elle le droit de ne pas croire en une religion ?":"Does a person have the right not to believe in a religion?","Parmi les propositions suivantes, laquelle constitue une participation citoyenne ?":"Among the following statements, which one constitutes civic participation?","Que garantit la liberté d'expression ?":"What does freedom of expression guarantee?","À quoi sert un titre de séjour ?":"What is a residence permit for?","La liberté de circulation permet à toute personne de :":"Freedom of movement allows everyone to:","Sur quel site internet peut-on retrouver le symbole de la République française ?":"On which website can the symbol of the French Republic be found?","Complétez ces paroles de la Marseillaise : \"Aux armes [...] ! Formez vos bataillons\"":"Complete these lyrics of the Marseillaise: \"Aux armes [...] ! Formez vos bataillons\"","Complétez les paroles de la Marseillaise : \"Allons enfants de la patrie [...]\"":"Complete the lyrics of the Marseillaise: \"Allons enfants de la patrie [...]\"","En application de la liberté individuelle, quelle proposition est correcte ? Une personne peut :":"Under individual liberty, which statement is correct? A person can:","Concernant la pratique de la religion, quelle proposition est correcte ?":"Regarding the practice of religion, which statement is correct?","En tant que parent, peut-on refuser que son enfant participe aux cours de sport à l'école car ils sont mixtes ?":"As a parent, can you refuse to let your child take part in sports classes at school because they are mixed-gender?","Quelle est la devise de la France ?":"What is France's motto?","La répudiation de sa femme est :":"Repudiating one's wife is:","Les impôts permettent de financer les dépenses publiques. Quelle proposition est correcte ?":"Taxes make it possible to finance public spending. Which statement is correct?","Peut-on brûler publiquement un drapeau français ?":"Can you publicly burn a French flag?","Que fait l'État pour lutter contre les discriminations ?":"What does the State do to fight discrimination?","Que représente Marianne ?":"What does Marianne represent?","Qu'est-ce que la liberté d'association ?":"What is freedom of association?","Qu'est-ce que la liberté ?":"What is liberty?","Sur quel document peut-on voir Marianne ?":"On which document can Marianne be seen?","Un employeur refuse d'embaucher des femmes dans son entreprise. Que dit la loi ?":"An employer refuses to hire women in his company. What does the law say?","Une des valeurs de la devise républicaine est l'égalité. Qu'est-ce que cela signifie ?":"One of the values in the Republic's motto is equality. What does that mean?","À l'école publique, qui peut porter des signes religieux très visibles ?":"In a public school, who may wear very visible religious symbols?","Selon le principe de laïcité, que signifie la neutralité de l'État ?":"Under the principle of secularism (laïcité), what does the neutrality of the State mean?","Que peut faire un usager du service public dans une mairie ?":"What can a user of a public service do at a town hall?","Qui doit respecter le principe de neutralité religieuse dans une préfecture ?":"Who must respect the principle of religious neutrality in a prefecture?","La laïcité impose-t-elle aux agents publics d'être neutres vis-à-vis des usagers ?":"Does secularism (laïcité) require public officials to be neutral toward users?","Que garantit le principe de laïcité ?":"What does the principle of secularism (laïcité) guarantee?","A-t-on le droit de changer de religion ?":"Is it allowed to change religion?","Que représente la laïcité ?":"What does secularism (laïcité) represent?","Qu'est-ce qui est interdit par la Charte de la laïcité à l'école ?":"What is prohibited by the Charter of Secularism (laïcité) at school?","Que dit l'article 1er de la Constitution française ?":"What does Article 1 of the French Constitution say?"};
+    const dictEn = {"14":"14","1er":"first","à":"at; to; for","a-t-elle":"does she have","a-t-on":"do people have","agents":"staff","aller":"to go","allons":"let's go","animal":"animal","année":"year","apparence":"appearance","application":"application; enforcement","armes":"weapons","article":"article; section","association":"association","associations":"associations","aux":"to; for (à + les)","bataillons":"battalions; troops","brûler":"to burn","car":"because; for","cela":"this; that","célébrer":"to celebrate","certains":"some; certain","ces":"these","cette":"this","chacun":"each person; everyone","changer":"to change","charte":"charter","circulation":"traffic; movement","citoyenne":"civic; citizen (feminine)","complétez":"complete (fill in)","concernant":"concerning; about","constitue":"constitutes; forms","constitution":"constitution","contre":"against","correcte":"correct","correspond":"corresponds to; commemorates","couleurs":"colors","cours":"course; class","croire":"to believe; to have faith","dans":"in","date":"date; dates from","de":"of; from","démocratique":"democratic","dépenses":"expenses; spending","des":"some; of the","devise":"motto","différent":"different","discriminations":"discrimination","dit":"says; states","document":"document","doit":"must","doit-il":"must he/it","drapeau":"flag","droit":"right; law","du":"of the (de + le)","école":"school","égalité":"equality","églises":"churches","embaucher":"to hire","employeur":"employer","en":"in; by","enfant":"child","enfants":"children","entreprise":"company; business","est":"is","est-ce":"is it (question marker)","et":"and","état":"state","été":"been","être":"to be","expression":"expression; manifestation","exprimer":"to express","extraite":"excerpted; taken from","faire":"to do","fait":"does; makes","femme":"woman; wife","femmes":"women","fête":"festival; holiday","financer":"to fund; to pay for","formez":"form (you form)","français":"French","française":"French (feminine)","france":"France","fraternité":"fraternity; brotherhood","garanti":"guaranteed","garantit":"guarantees","handicap":"disability","hommes":"men","hymne":"anthem; hymn","idées":"ideas","il":"he; it","ils":"they","impose-t-elle":"does it require","impôts":"taxes","individuelle":"individual","indivisible":"indivisible","insulter":"to insult","interdit":"forbidden; prohibited","internet":"internet","juillet":"July","la":"(feminine article)","laïcité":"secularism (laïcité)","langue":"language","laquelle":"which one (feminine)","le":"(masculine article)","lequel":"which one (masculine)","les":"(plural article)","liberté":"freedom; liberty","librement":"freely","loi":"law","lutter":"to fight; to struggle","mairie":"town hall; city hall","marianne":"Marianne","marseillaise":"La Marseillaise (national anthem)","métiers":"professions; trades","mixtes":"mixed-gender","mot":"word","national":"national","nationale":"national (feminine)","ne":"not (negation)","neutralité":"neutrality","neutres":"neutral","nom":"name; behalf","officielle":"official (feminine)","officiellement":"officially","officiels":"official","organisé":"organized","où":"where","par":"by; through","parce":"because","parent":"parent","parmi":"among","paroles":"lyrics; words","participation":"participation","participe":"takes part; participates","pas":"not","patrie":"homeland; fatherland","permet":"allows","permettent":"allow","personne":"person","peut":"can; may","peut-elle":"can she","peut-il":"can he/it","peut-on":"can one","peuvent-ils":"can they","phrase":"sentence","physique":"physical","place":"place; position","porter":"to wear","pour":"for","pourquoi":"why","pratique":"practice","préfecture":"prefecture","principe":"principle","proposition":"statement; option","propositions":"statements; options","public":"public","publics":"public","publique":"state-run; public (feminine)","publiquement":"publicly","publiques":"public (feminine plural)","quand":"when","que":"what; that (conjunction)","quel":"which; what","quelle":"which; what (feminine)","quelles":"which; what (feminine plural)","quelqu'un":"someone","quels":"which; what (masculine plural)","qui":"who; who/that","quoi":"what","raison":"reason","refuse":"refuses","refuser":"to refuse","régime":"regime; system","religieuse":"religious (feminine)","religieux":"religious","religion":"religion","représente":"represents","républicaine":"republican (feminine)","république":"republic","répudiation":"repudiation (of a wife)","réservés":"reserved; restricted to","respecté":"complied with; respected","respecter":"to comply with; to respect","retrouver":"to find","rôles":"roles","sa":"his/her (feminine noun)","séjour":"stay; residence","selon":"according to","séparation":"separation","sert":"is used for; serves","service":"service","ses":"his/her (plural)","sexe":"sex; gender","signes":"signs; symbols","signifie":"means","site":"website; site","sociale":"social (feminine)","son":"his/her (masculine noun)","sont":"are","sport":"sport","suivantes":"following","sur":"on","symbole":"symbol","symboles":"symbols","tant":"so; such","titre":"ID document","toute":"any; all (feminine)","traditionnellement":"traditionally","très":"very","tricolore":"tricolor","un":"a; one (masculine)","une":"a; one (feminine)","usager":"user","usagers":"users (of public services)","valeurs":"values","ve":"fifth (Ve)","vis-à-vis":"towards; with regard to","visibles":"visible; conspicuous","voir":"to see","vos":"your (plural/formal)","votée":"passed by vote; adopted","qu'est-ce":"what is","c'est":"it is; this is","qu'il":"that he/it","l'un":"one of them; the one","champs-élysées":"Champs-Élysées"};
+    const phrasesEn = {"qu'est-ce que":"what is","qu'est-ce qu'une":"what is a","qu'est-ce qu'un":"what is a","qu'est-ce qui":"what (thing)","est-ce que":"question marker (is/do...?)","est-ce légal":"is it legal","se passe-t-il":"what happens","y a-t-il":"is/are there (how many)","a eu lieu":"took place","ont lieu":"take place / are held","à quoi sert":"what is it for","à partir de":"from / starting from","combien de temps":"how long","depuis quand":"since when","de quand date":"when does ... date from","en cas de":"in case of","en cas d'accident":"in case of an accident","en même temps":"at the same time","en tant que":"as","au nom de":"in the name of","à la place d'une autre":"in place of another person","à la fin de":"at the end of","à la fin du":"at the end of","il est interdit":"it is forbidden","fait référence":"refers to","font partie de":"are part of / are members of","par terre":"on the ground","parce qu'il":"because he","jusqu'à quel âge":"until what age","à quel âge":"at what age","14 juillet":"14 July (National Day)","11 novembre":"11 November (Armistice Day, end of WWI)","8 mai":"8 May (Victory Day, end of WWII)","1er janvier":"1 January","premier ministre":"Prime Minister","assemblée nationale":"National Assembly","union européenne":"European Union (EU)","commission européenne":"European Commission","parlement européen":"European Parliament","députés européens":"Members of the European Parliament (MEPs)","élections européennes":"European elections","élections législatives":"legislative elections","élections municipales":"municipal elections","élections présidentielles":"presidential elections","journée de l'europe":"Europe Day","traité de maastricht":"Maastricht Treaty","état de droit":"rule-of-law state","pouvoir exécutif":"executive power","pouvoir législatif":"legislative power","autorité judiciaire":"judicial authority","séparation des pouvoirs":"separation of powers","suffrage universel":"universal suffrage","partis politiques":"political parties","conseil municipal":"municipal council","défenseur des droits":"Defender of Rights (independent ombudsman)","monnaie unique":"single currency","palais de l'élysée":"Élysée Palace (presidential palace)","hôtel de matignon":"Hôtel de Matignon (Prime Minister's residence)","république française":"French Republic","ve république":"Fifth Republic","révolution française":"French Revolution","fête nationale":"National Day","hymne national":"national anthem","drapeau français":"French flag","principe de laïcité":"principle of secularism (laïcité)","charte de la laïcité":"Charter of Secularism","charte de l'environnement":"Charter for the Environment","liberté d'expression":"freedom of expression","liberté d'association":"freedom of association","liberté de circulation":"freedom of movement","liberté de la presse":"freedom of the press","liberté individuelle":"individual freedom","libertés individuelles":"individual freedoms","services publics":"public services","service public":"public service","agents publics":"public employees","signes religieux":"religious symbols","titre de séjour":"residence permit","déclaration des droits de l'homme et du citoyen":"Declaration of the Rights of Man and of the Citizen","peine de mort":"death penalty","traite des êtres humains":"human trafficking","dignité humaine":"human dignity","droit de grève":"right to strike","droit syndical":"trade union rights","droit de vote":"right to vote","réseaux sociaux":"social networks","ordre public":"public order","intérêt général":"public interest","personne en danger":"person in danger","machine à laver":"washing machine","napoléon ier":"Napoleon I","seconde guerre mondiale":"Second World War","première guerre mondiale":"First World War","jour férié":"public holiday","département d'outre-mer":"overseas department","chaîne de montagnes":"mountain range","tour eiffel":"Eiffel Tower","victor hugo":"Victor Hugo","simone de beauvoir":"Simone de Beauvoir","albert camus":"Albert Camus","auguste rodin":"Auguste Rodin","carte vitale":"Carte Vitale (health insurance card)","mutuelle santé":"supplementary health insurance (mutuelle)","permis de conduire":"driving licence","bail locatif":"rental lease","congé parental d'éducation":"parental leave","conseil de prud'hommes":"labour court (conseil de prud'hommes)","france travail":"France Travail (public employment service)","contrat de travail":"employment contract","allocations chômage":"unemployment benefits","école maternelle":"nursery school / kindergarten","école élémentaire":"elementary school","école publique":"public school","instruction obligatoire":"compulsory education","établissements scolaires":"schools","vacances scolaires":"school holidays","cantine scolaire":"school canteen","parents d'élève":"parents of a pupil","en situation de handicap":"with a disability","autorité parentale":"parental authority","numéro d'urgence":"emergency number","médecin traitant":"primary care doctor","assurance maladie":"health insurance","accès aux soins":"access to healthcare","fait-elle référence":"does it refer to","plus longtemps que":"longer than"};
 
     const UNIT = 1;
     const PER_PAGE = 10;
@@ -1602,7 +1641,9 @@ function initHamburger() {
         $('cardType').textContent = typeLabel(w.type);
         $('cardWord').textContent = w.french;
         $('cardWord').classList.toggle('long', w.french.length > 28);
-        cardTrans.textContent = w.chinese;
+        cardTrans.textContent = '';
+        cardTrans.appendChild(el('span', 'card-zh', w.chinese));
+        if (w.english) cardTrans.appendChild(el('span', 'card-en', w.english));
         cardTrans.classList.remove('visible');
         $('cardSlider').value = cardIndex + 1;
         store.set('card-' + UNIT, cardIndex);
@@ -1642,13 +1683,14 @@ function initHamburger() {
                 const keys = part.map(norm);
                 let key = keys.join(' ');
                 if (!own(phrases, key)) key = [keys[0].replace(ELISION, ''), ...keys.slice(1)].join(' ');
-                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], n };
+                if (own(phrases, key)) hit = { text: part.join(' '), zh: phrases[key], en: phrasesEn[key] || '', n };
             }
             if (!hit) {
                 const full = norm(tokens[i]);
                 const base = full.replace(ELISION, '');
                 const zh = own(dict, full) ? dict[full] : (own(dict, base) ? dict[base] : '');
-                hit = { text: tokens[i], zh, n: 1 };
+                const en = own(dictEn, full) ? dictEn[full] : (own(dictEn, base) ? dictEn[base] : '');
+                hit = { text: tokens[i], zh, en, n: 1 };
             }
             out.push(hit);
             i += hit.n;
@@ -1681,7 +1723,7 @@ function initHamburger() {
                 const chip = el('button', 'word-chip', seg.text);
                 chip.type = 'button';
                 chip.dataset.key = key;
-                chip.appendChild(el('span', 'chip-translate', seg.zh || '（暂无释义）'));
+                chip.appendChild(el('span', 'chip-translate', (seg.zh || '（暂无释义）') + (seg.en ? ' · ' + seg.en : '')));
                 if (unknown.has(key)) chip.classList.add('unknown');
                 chip.addEventListener('click', () => {
                     speak(french);
@@ -1690,7 +1732,7 @@ function initHamburger() {
                         return;
                     }
                     if (unknown.has(key)) unknown.delete(key);
-                    else unknown.set(key, [french, seg.zh]);
+                    else unknown.set(key, [french, seg.zh, seg.en || '']);
                     box.querySelectorAll('.word-chip').forEach(c => c.classList.toggle('unknown', unknown.has(c.dataset.key)));
                     updateUnknownList();
                 });
@@ -1701,24 +1743,27 @@ function initHamburger() {
             const actions = el('div', 'sentence-actions');
             const play = el('button', 'icon-btn');
             play.type = 'button';
-            play.title = '朗读整句';
-            play.setAttribute('aria-label', '朗读整句');
+            play.title = fct('playSentence');
+            play.setAttribute('aria-label', fct('playSentence'));
             play.appendChild(el('i', 'fas fa-volume-up'));
             play.addEventListener('click', () => speak(sentence));
             const zhBtn = el('button', 'icon-btn zh-btn', '中');
             zhBtn.type = 'button';
-            zhBtn.title = '显示整句中文';
+            zhBtn.title = fct('showTrans');
             actions.append(play, zhBtn);
             row.appendChild(actions);
 
             const zh = el('div', 'sentence-zh', sentenceZh[sentence] || '');
+            const en = el('div', 'sentence-en', sentenceEn[sentence] || '');
             zh.hidden = !showAllZh;
+            en.hidden = !showAllZh;
             zhBtn.classList.toggle('on', showAllZh);
             zhBtn.addEventListener('click', () => {
                 zh.hidden = !zh.hidden;
+                en.hidden = zh.hidden;
                 zhBtn.classList.toggle('on', !zh.hidden);
             });
-            item.append(row, zh);
+            item.append(row, zh, en);
             box.appendChild(item);
         });
         $('pageNumbers').querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === page));
@@ -1738,8 +1783,8 @@ function initHamburger() {
     function updateUnknownList() {
         const box = $('unknownDisplay');
         box.textContent = unknown.size ? '' : fct('unknownNone');
-        unknown.forEach(([french, zh]) => {
-            const b = el('button', 'unknown-word', french + ' · ' + zh);
+        unknown.forEach(([french, zh, en]) => {
+            const b = el('button', 'unknown-word', french + ' · ' + zh + (en ? ' · ' + en : ''));
             b.type = 'button';
             b.addEventListener('click', () => speak(french));
             box.appendChild(b);
