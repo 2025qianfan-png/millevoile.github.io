@@ -63,26 +63,6 @@
       color: var(--brand-dark);
       border-bottom-color: var(--brand);
     }
-    .legal-page .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 40px;
-      padding: 10px 24px;
-      background: var(--brand-gradient);
-      color: var(--white);
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border-bottom: none;
-      transition: var(--transition);
-    }
-    .legal-page .back-link:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(26, 42, 92, 0.25);
-      color: var(--white);
-    }
     .legal-page .info-block {
       background: var(--white);
       border-radius: var(--radius);
@@ -96,15 +76,12 @@
     }
 
     .lang-switcher { justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; flex-wrap: wrap; }
-    .lang-switcher .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 30px; border: 1.5px solid #e0e6ed; background: transparent; color: #5a6b7e; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
-    .lang-switcher .back-btn:hover { border-color: var(--brand); color: var(--brand); }
   </style>
 </head>
 <body>
 
 <!-- LANGUAGE TOGGLE -->
 <div class="lang-toggle lang-switcher">
-  <button class="back-btn" onclick="window.location.href='../'" data-i18n="legal.backSite"><i class="fas fa-arrow-left"></i> Retour au site</button>
   <div class="mv-lang-toggle" role="group" aria-label="Langue / 语言 / Language">
     <button type="button" class="lang-btn active" id="langFr" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
     <button type="button" class="lang-btn" id="langZh" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
@@ -225,9 +202,6 @@
   <li data-i18n="legal.s15li2"><strong>WeChat :</strong> qfparis</li>
   <li data-i18n="legal.s15li3"><strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
 </ul>
-<a href="../" class="back-link" data-i18n="legal.backHome">
-      <i class="fas fa-arrow-left"></i> Retour à l’accueil
-    </a>
 
   </div>
 </section>
@@ -254,7 +228,6 @@ MVLang.register({
   "fr": {
     "legal.title": "Conditions générales · Mille Voiles",
     "legal.subhead": "Intégration · Formation · Innovation",
-    "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Retour au site",
     "legal.headerTitle": "Association Mille Voiles",
     "legal.copy": "© 2025-2026 Mille Voiles · Tous droits réservés",
     "footer.terms": "Conditions générales",
@@ -340,12 +313,10 @@ MVLang.register({
     "legal.s15li1": "<strong>E-mail :</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
     "legal.s15li2": "<strong>WeChat :</strong> qfparis",
     "legal.s15li3": "<strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France",
-    "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Retour à l’accueil"
   },
   "zh": {
     "legal.title": "通用条款 · 千帆协会",
     "legal.subhead": "融入 · 培训 · 创新",
-    "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> 返回网站",
     "legal.headerTitle": "千帆协会",
     "legal.copy": "© 2025-2026 千帆协会 · 版权所有",
     "footer.terms": "通用条款",
@@ -431,12 +402,10 @@ MVLang.register({
     "legal.s15li1": "<strong>电子邮箱：</strong><a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
     "legal.s15li2": "<strong>微信：</strong>qfparis",
     "legal.s15li3": "<strong>地址：</strong>36 allée des Plantes, 94800 Villejuif, France",
-    "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> 返回首页"
   },
   "en": {
     "legal.title": "Terms and Conditions · Mille Voiles",
     "legal.subhead": "Integration · Training · Innovation",
-    "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Back to site",
     "legal.headerTitle": "Mille Voiles Association",
     "legal.copy": "© 2025-2026 Mille Voiles · All rights reserved",
     "footer.terms": "Terms and Conditions",
@@ -522,7 +491,6 @@ MVLang.register({
     "legal.s15li1": "<strong>Email:</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
     "legal.s15li2": "<strong>WeChat:</strong> qfparis",
     "legal.s15li3": "<strong>Address:</strong> 36 allée des Plantes, 94800 Villejuif, France",
-    "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Back to home"
   }
 });
 </script>
