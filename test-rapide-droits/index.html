@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Test - Droits fondamentaux et obligations des résidents</title>
+<title data-i18n="tr.pageTitle">Test - Droits fondamentaux et obligations des résidents</title>
 <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
@@ -348,8 +348,8 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
 <footer class="test-footer">
   <div class="container">
     <p>© 2026 Association Mille Voiles</p>
-    <p id="footerTestInfo">Droits fondamentaux et obligations des résidents - 20 questions</p>
-    <p><a href="../examen-civique/">Retour au site principal</a></p>
+    <p id="footerTestInfo" data-i18n="tr.footerInfo">Droits fondamentaux et obligations des résidents - 20 questions</p>
+    <p><a href="../examen-civique/" data-i18n="tr.footerBack">Retour au site principal</a></p>
   </div>
 </footer>
 
@@ -409,7 +409,10 @@ if (window.MVLang && MVLang.register) MVLang.register({
         "tr.mapTitle": "Carte des Réponses", "tr.legUnanswered": "Non répondue",
         "tr.legCorrect": "Correcte", "tr.legIncorrect": "Incorrecte",
         "tr.newTest": "Nouveau test",
-        "tr.testType": "Test Droits et Obligations" },
+        "tr.testType": "Test Droits et Obligations",
+        "tr.footerBack": "Retour au site principal",
+        "tr.footerInfo": "Droits fondamentaux et obligations des résidents - 20 questions",
+        "tr.pageTitle": "Test - Droits fondamentaux et obligations des résidents" },
     zh: { "tr.qWord": "第", "tr.qOf": "/", "tr.progress": "进度：",
         "tr.prev": "上一题", "tr.validate": "确认答案",
         "tr.next": "下一题", "tr.finish": "交卷",
@@ -418,7 +421,10 @@ if (window.MVLang && MVLang.register) MVLang.register({
         "tr.mapTitle": "答题卡", "tr.legUnanswered": "未回答",
         "tr.legCorrect": "正确", "tr.legIncorrect": "错误",
         "tr.newTest": "再测一次",
-        "tr.testType": "权利与义务测试" },
+        "tr.testType": "权利与义务测试",
+        "tr.footerBack": "返回主站",
+        "tr.footerInfo": "居民的基本权利与义务 - 20 道题",
+        "tr.pageTitle": "测试 - 居民的基本权利与义务" },
     en: { "tr.qWord": "Question", "tr.qOf": "of", "tr.progress": "Progress:",
         "tr.prev": "Previous", "tr.validate": "Check the answer",
         "tr.next": "Next question", "tr.finish": "Submit the test",
@@ -427,7 +433,10 @@ if (window.MVLang && MVLang.register) MVLang.register({
         "tr.mapTitle": "Answer map", "tr.legUnanswered": "Unanswered",
         "tr.legCorrect": "Correct", "tr.legIncorrect": "Incorrect",
         "tr.newTest": "New test",
-        "tr.testType": "Rights and Obligations Test" }
+        "tr.testType": "Rights and Obligations Test",
+        "tr.footerBack": "Back to main site",
+        "tr.footerInfo": "Fundamental rights and obligations of residents - 20 questions",
+        "tr.pageTitle": "Test - Fundamental rights and obligations of residents" }
 });
 
 // ==================== 弹框（三语，共享 modal.js）====================
@@ -604,7 +613,7 @@ function startTest() {
             document.getElementById('testSubtitle').textContent = "Droits fondamentaux et devoirs des résidents";
             document.getElementById('testTypeInfo').textContent = T3({fr:'Test Droits et Obligations', zh:'权利与义务测试', en:'Rights and Obligations Test'});
             document.getElementById('footerTestInfo').textContent =
-                "Droits fondamentaux et obligations des résidents - 20 questions";
+                T3({fr: "Droits fondamentaux et obligations des résidents - 20 questions", zh: "居民的基本权利与义务 - 20 道题", en: "Fundamental rights and obligations of residents - 20 questions"});
 
             initializeTest();
 

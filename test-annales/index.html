@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Entraînement aux Annales - Examen Original</title>
+<title data-i18n="ta2.pageTitle">Entraînement aux Annales - Examen Original</title>
 <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
@@ -345,8 +345,8 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
 <footer class="test-footer">
   <div class="container">
     <p>© 2026 Association Mille Voiles</p>
-    <p id="footerTestInfo">Entraînement aux annales - Examen original</p>
-    <p><a href="../examen-civique/">Retour au site principal</a></p>
+    <p id="footerTestInfo" data-i18n="ta2.footerInfo">Entraînement aux annales - Examen original</p>
+    <p><a href="../examen-civique/" data-i18n="ta2.footerBack">Retour au site principal</a></p>
   </div>
 </footer>
 
@@ -380,7 +380,10 @@ var TA2_DICT_FR = {
   "legCorrect": "Correcte",
   "legIncorrect": "Incorrecte",
   "newTest": "Nouveau test",
-  "homeBtn": "Accueil"
+  "homeBtn": "Accueil",
+  "footerBack": "Retour au site principal",
+  "footerInfo": "Annales officielles - 20 questions",
+  "pageTitle": "Entraînement aux Annales - Examen Original"
 };
 var TA2_DICT_ZH = {
   "qWord": "题目",
@@ -395,7 +398,10 @@ var TA2_DICT_ZH = {
   "legCorrect": "正确",
   "legIncorrect": "错误",
   "newTest": "再测一次",
-  "homeBtn": "首页"
+  "homeBtn": "首页",
+  "footerBack": "返回主站",
+  "footerInfo": "官方真题 - 20 道题",
+  "pageTitle": "历年真题训练 - 原版考试"
 };
 var TA2_DICT_EN = {
   "qWord": "Question",
@@ -410,7 +416,10 @@ var TA2_DICT_EN = {
   "legCorrect": "Correct",
   "legIncorrect": "Incorrect",
   "newTest": "New test",
-  "homeBtn": "Home"
+  "homeBtn": "Home",
+  "footerBack": "Back to main site",
+  "footerInfo": "Official past papers - 20 questions",
+  "pageTitle": "Past papers training - Original exam"
 };
 if (window.MVLang && MVLang.register) MVLang.register({ fr: TA2_DICT_FR, zh: TA2_DICT_ZH, en: TA2_DICT_EN });
 let selectedQuestions = [];

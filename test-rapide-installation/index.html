@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Test - Travail, Santé, Éducation et Résidence en France</title>
+<title data-i18n="tr.pageTitle">Test - Travail, Santé, Éducation et Résidence en France</title>
 <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
@@ -348,8 +348,8 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
 <footer class="test-footer">
   <div class="container">
     <p>© 2026 Association Mille Voiles</p>
-    <p id="footerTestInfo">Vie pratique en France - 20 questions</p>
-    <p><a href="../examen-civique/">Retour au site principal</a></p>
+    <p id="footerTestInfo" data-i18n="tr.footerInfo">Vie pratique en France - 20 questions</p>
+    <p><a href="../examen-civique/" data-i18n="tr.footerBack">Retour au site principal</a></p>
   </div>
 </footer>
 
@@ -411,7 +411,10 @@ if (window.MVLang && MVLang.register) MVLang.register({
         "tr.mapTitle": "Carte des Réponses", "tr.legUnanswered": "Non répondue",
         "tr.legCorrect": "Correcte", "tr.legIncorrect": "Incorrecte",
         "tr.newTest": "Nouveau test",
-        "tr.testType": "Test Vie Pratique" },
+        "tr.testType": "Test Vie Pratique",
+        "tr.footerBack": "Retour au site principal",
+        "tr.footerInfo": "Vie pratique en France - 20 questions",
+        "tr.pageTitle": "Test - Travail, Santé, Éducation et Résidence en France" },
     zh: { "tr.qWord": "第", "tr.qOf": "/", "tr.progress": "进度：",
         "tr.prev": "上一题", "tr.validate": "确认答案",
         "tr.next": "下一题", "tr.finish": "交卷",
@@ -420,7 +423,10 @@ if (window.MVLang && MVLang.register) MVLang.register({
         "tr.mapTitle": "答题卡", "tr.legUnanswered": "未回答",
         "tr.legCorrect": "正确", "tr.legIncorrect": "错误",
         "tr.newTest": "再测一次",
-        "tr.testType": "日常生活测试" },
+        "tr.testType": "日常生活测试",
+        "tr.footerBack": "返回主站",
+        "tr.footerInfo": "在法国的日常生活 - 20 道题",
+        "tr.pageTitle": "测试 - 在法国的工作、健康、教育与居留" },
     en: { "tr.qWord": "Question", "tr.qOf": "of", "tr.progress": "Progress:",
         "tr.prev": "Previous", "tr.validate": "Check the answer",
         "tr.next": "Next question", "tr.finish": "Submit the test",
@@ -429,7 +435,10 @@ if (window.MVLang && MVLang.register) MVLang.register({
         "tr.mapTitle": "Answer map", "tr.legUnanswered": "Unanswered",
         "tr.legCorrect": "Correct", "tr.legIncorrect": "Incorrect",
         "tr.newTest": "New test",
-        "tr.testType": "Practical Life Test" }
+        "tr.testType": "Practical Life Test",
+        "tr.footerBack": "Back to main site",
+        "tr.footerInfo": "Practical life in France - 20 questions",
+        "tr.pageTitle": "Test - Work, health, education and residence in France" }
 });
 
 // ==================== 弹框（三语，共享 modal.js）====================
@@ -606,7 +615,7 @@ function startTest() {
             document.getElementById('testSubtitle').textContent = "Travail, santé, éducation et résidence";
             document.getElementById('testTypeInfo').textContent = T3({fr:'Test Vie Pratique', zh:'日常生活测试', en:'Practical Life Test'});
             document.getElementById('footerTestInfo').textContent =
-                "Vie pratique en France - 20 questions";
+                T3({fr: "Vie pratique en France - 20 questions", zh: "在法国的日常生活 - 20 道题", en: "Practical life in France - 20 questions"});
 
             initializeTest();
 
