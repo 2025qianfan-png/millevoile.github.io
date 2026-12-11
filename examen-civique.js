@@ -337,6 +337,9 @@ const translations = {
         nameLabel: "Nom d'utilisateur",
         passwordLabel: "Mot de passe",
         loginBtnText: "Se connecter",
+        loginNamePh: "Entrez votre nom",
+        loginPasswordPh: "Entrez votre mot de passe",
+        articleAlt: "Examen civique en France",
         loginHelp: "Contactez l'association si vous n'avez pas de compte",
         errorMessage: "Nom d'utilisateur ou mot de passe incorrect",
         profileModalTitle: "Mon Profil",
@@ -575,6 +578,9 @@ const translations = {
         nameLabel: "用户名",
         passwordLabel: "密码",
         loginBtnText: "登录",
+        loginNamePh: "请输入姓名",
+        loginPasswordPh: "请输入密码",
+        articleAlt: "法国公民考试",
         loginHelp: "如果您没有账户，请联系协会",
         errorMessage: "用户名或密码错误",
         profileModalTitle: "我的资料",
@@ -809,6 +815,9 @@ const translations = {
         nameLabel: "Username",
         passwordLabel: "Password",
         loginBtnText: "Login",
+        loginNamePh: "Enter your name",
+        loginPasswordPh: "Enter your password",
+        articleAlt: "French civic exam",
         loginHelp: "Contact the association if you don't have an account",
         errorMessage: "Incorrect username or password",
         profileModalTitle: "My Profile",
@@ -1597,6 +1606,12 @@ function switchLanguage(lang) {
         footerSituationLink.textContent = data.footerSituationLink || (lang === 'fr' ? 'Mises en situation' : lang === 'zh' ? '情景题专项' : 'Situational questions');
     }
 
+    // Placeholders de connexion + alt de l'image : en dur dans le HTML, on les cale sur la langue.
+    var _ln = document.getElementById('loginName'); if (_ln) _ln.placeholder = data.loginNamePh || 'Entrez votre nom';
+    var _lp = document.getElementById('loginPassword'); if (_lp) _lp.placeholder = data.loginPasswordPh || 'Entrez votre mot de passe';
+    var _ai = document.getElementById('articleImage'); if (_ai) _ai.alt = data.articleAlt || 'Examen civique en France';
+    document.title = (data.mainTitle || 'Examen Civique') + ' · Mille Voiles';
+
     // Titre / sous-titre vidéo : en dur dans le HTML (FR + ZH mélangés) -> on les cale sur la langue.
     const videoTitleEl = document.querySelector('.video-section .section-title h2');
     if (videoTitleEl) {
@@ -1642,8 +1657,7 @@ function fixTestButtons() {
 function toggleFAQAnswers(lang) {
     const faqContainers = document.querySelectorAll('.faq-answer > div');
     faqContainers.forEach(container => {
-        // Pas de réponses en anglais dans le HTML : en mode EN on montre le français (jamais le chinois).
-        const showId = lang === 'zh' ? 'Zh' : 'Fr';
+        const showId = lang === 'zh' ? 'Zh' : lang === 'en' ? 'En' : 'Fr';
         container.style.display = container.id && container.id.includes(showId) ? 'block' : 'none';
     });
 }
