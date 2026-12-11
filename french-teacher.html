@@ -647,12 +647,13 @@
         <div class="container">
             <h1><i class="fas fa-chalkboard-user"></i> <span data-i18n="backend.teacherTitle">Espace Intervenant</span></h1>
             <div class="header-actions">
-                <a href="francais.html" class="back-home" id="backHomeLink"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
+                <a href="francais.html" class="back-home"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
                 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
                 <div class="user-info">
                     <i class="fas fa-user-circle"></i>
                     <span class="user-name" id="teacherName">Chargement...</span>
                 </div>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="backend.logout">Déconnexion</span></button>
             </div>
         </div>
     </header>
@@ -718,22 +719,22 @@
     <div class="modal" id="editModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-edit"></i> Modifier le cours</h3>
+                <h3><i class="fas fa-edit"></i> <span data-i18n="ft.editTitle">Modifier le cours</span></h3>
                 <button class="close-modal" onclick="closeModal('editModal')">&times;</button>
             </div>
             <form id="editForm">
                 <input type="hidden" id="editCourseId">
                 <div class="form-group">
-                    <label><i class="fas fa-map-marker-alt"></i> Lieu</label>
-                    <input type="text" id="editLocation" placeholder="Salle, adresse...">
+                    <label><i class="fas fa-map-marker-alt"></i> <span data-i18n="ft.editLocation">Lieu</span></label>
+                    <input type="text" id="editLocation" data-i18n-placeholder="ft.editLocationPh" placeholder="Salle, adresse...">
                 </div>
                 <div class="form-group">
-                    <label><i class="fas fa-video"></i> Lien Google Meet</label>
+                    <label><i class="fas fa-video"></i> <span data-i18n="ft.editMeet">Lien Google Meet</span></label>
                     <input type="url" id="editMeetingLink" placeholder="https://meet.google.com/...">
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('editModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button type="button" class="cancel-btn" data-i18n="ft.cancel" onclick="closeModal('editModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="ft.save">Enregistrer</span></button>
                 </div>
             </form>
         </div>
@@ -743,24 +744,24 @@
     <div class="modal" id="materialModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-paperclip"></i> Partager un support</h3>
+                <h3><i class="fas fa-paperclip"></i> <span data-i18n="ft.materialTitle">Partager un support</span></h3>
                 <button class="close-modal" onclick="closeModal('materialModal')">&times;</button>
             </div>
             <form id="materialForm">
                 <input type="hidden" id="materialCourseId">
                 <div class="form-group">
-                    <label><i class="fas fa-link"></i> Lien du support</label>
+                    <label><i class="fas fa-link"></i> <span data-i18n="ft.materialLink">Lien du support</span></label>
                     <input type="url" id="materialLink" placeholder="https://...">
-                    <small style="color:#999; font-size:0.8rem;">Les étudiants pourront consulter ce lien</small>
+                    <small style="color:#999; font-size:0.8rem;" data-i18n="ft.materialHint">Les étudiants pourront consulter ce lien</small>
                 </div>
                 <div class="form-group">
-                    <label><i class="fas fa-comment"></i> Commentaire sur le cours</label>
-                    <textarea id="materialComment" rows="4" placeholder="Appréciation, points à améliorer, résumé du cours..."></textarea>
-                    <small style="color:#999; font-size:0.8rem;">Visible par l'étudiant</small>
+                    <label><i class="fas fa-comment"></i> <span data-i18n="ft.materialComment">Commentaire sur le cours</span></label>
+                    <textarea id="materialComment" rows="4" data-i18n-placeholder="ft.materialCommentPh" placeholder="Appréciation, points à améliorer, résumé du cours..."></textarea>
+                    <small style="color:#999; font-size:0.8rem;" data-i18n="ft.materialVisible">Visible par l'étudiant</small>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('materialModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button type="button" class="cancel-btn" data-i18n="ft.cancel" onclick="closeModal('materialModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="ft.save">Enregistrer</span></button>
                 </div>
             </form>
         </div>
@@ -770,41 +771,41 @@
     <div class="modal" id="cancelModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-ban"></i> Annuler le cours</h3>
+                <h3><i class="fas fa-ban"></i> <span data-i18n="ft.cancelTitle">Annuler le cours</span></h3>
                 <button class="close-modal" onclick="closeModal('cancelModal')">&times;</button>
             </div>
             <form id="cancelForm">
                 <input type="hidden" id="cancelCourseId">
                 <div id="cancelCourseInfo" style="margin-bottom:15px; padding:12px; background:#f5f5f5; border-radius:8px; font-size:0.9rem;">
-                    <p><strong>📚 Cours:</strong> <span id="cancelCourseType">-</span></p>
-                    <p><strong>👨‍🎓 Élève:</strong> <span id="cancelStudentName">-</span></p>
-                    <p><strong>📅 Date:</strong> <span id="cancelCourseDate">-</span></p>
+                    <p><strong>📚 <span data-i18n="ft.cancelCourse">Cours:</span></strong> <span id="cancelCourseType">-</span></p>
+                    <p><strong>👨‍🎓 <span data-i18n="ft.cancelStudent">Élève:</span></strong> <span id="cancelStudentName">-</span></p>
+                    <p><strong>📅 <span data-i18n="ft.cancelDate">Date:</span></strong> <span id="cancelCourseDate">-</span></p>
                 </div>
                 <div class="form-group">
-                    <label>Motif d'annulation</label>
+                    <label data-i18n="ft.cancelReason">Motif d'annulation</label>
                     <div class="cancel-reason-option" data-reason="student_leave">
                         <input type="radio" name="cancelReason" value="学生请假">
-                        <label>📖 学生请假</label>
+                        <label data-i18n="ft.reasonLeave">📖 学生请假</label>
                     </div>
                     <div class="cancel-reason-option" data-reason="teacher_busy">
                         <input type="radio" name="cancelReason" value="老师有事">
-                        <label>👨‍🏫 老师有事</label>
+                        <label data-i18n="ft.reasonBusy">👨‍🏫 老师有事</label>
                     </div>
                     <div class="cancel-reason-option" data-reason="student_absent">
                         <input type="radio" name="cancelReason" value="学生缺席">
-                        <label>❌ 学生缺席</label>
+                        <label data-i18n="ft.reasonAbsent">❌ 学生缺席</label>
                     </div>
                     <div class="cancel-reason-option" data-reason="other">
                         <input type="radio" name="cancelReason" value="其他">
-                        <label>📝 其他</label>
+                        <label data-i18n="ft.reasonOther">📝 其他</label>
                     </div>
                     <div class="custom-reason-input" id="customReasonContainer">
-                        <input type="text" id="customReason" placeholder="Précisez le motif...">
+                        <input type="text" id="customReason" data-i18n-placeholder="ft.customReasonPh" placeholder="Précisez le motif...">
                     </div>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('cancelModal')">Annuler</button>
-                    <button type="submit" class="save-btn" style="background:var(--red);"><i class="fas fa-trash"></i> Confirmer</button>
+                    <button type="button" class="cancel-btn" data-i18n="ft.cancel" onclick="closeModal('cancelModal')">Annuler</button>
+                    <button type="submit" class="save-btn" style="background:var(--red);"><i class="fas fa-trash"></i> <span data-i18n="ft.cancelConfirm">Confirmer</span></button>
                 </div>
             </form>
         </div>
@@ -814,7 +815,6 @@
     <div id="toastContainer"></div>
 
     <script src="lang.js"></script>
-<script src="modal.js"></script>
     <script>
         // ============================================================
         // 全局变量
@@ -835,6 +835,68 @@
                 return m;
             });
         }
+
+// P3 三语：toast / 提示文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+        function t3(fr, zh, en) {
+            var l = 'fr';
+            try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+            return l === 'zh' ? zh : (l === 'en' ? en : fr);
+        }
+
+        // P3 三语：弹框文案字典（MVLang.register，跟着 siteLang 走；切换语言时 lang.js 重跑 applyLang）
+        if (window.MVLang && MVLang.register) MVLang.register({
+            fr: {
+                'ft.editTitle': 'Modifier le cours', 'ft.editLocation': 'Lieu',
+                'ft.editLocationPh': 'Salle, adresse...', 'ft.editMeet': 'Lien Google Meet',
+                'ft.save': 'Enregistrer', 'ft.cancel': 'Annuler',
+                'ft.materialTitle': 'Partager un support', 'ft.materialLink': 'Lien du support',
+                'ft.materialHint': 'Les étudiants pourront consulter ce lien',
+                'ft.materialComment': 'Commentaire sur le cours',
+                'ft.materialCommentPh': "Appréciation, points à améliorer, résumé du cours...",
+                'ft.materialVisible': "Visible par l'étudiant",
+                'ft.cancelTitle': 'Annuler le cours', 'ft.cancelCourse': 'Cours:',
+                'ft.cancelStudent': 'Élève:', 'ft.cancelDate': 'Date:',
+                'ft.cancelReason': "Motif d'annulation",
+                'ft.reasonLeave': "📖 Congé de l'élève",
+                'ft.reasonBusy': "👨‍🏫 Indisponibilité de l'intervenant",
+                'ft.reasonAbsent': "❌ Absence de l'élève", 'ft.reasonOther': '📝 Autre',
+                'ft.customReasonPh': 'Précisez le motif...', 'ft.cancelConfirm': 'Confirmer'
+            },
+            zh: {
+                'ft.editTitle': '修改课程', 'ft.editLocation': '地点',
+                'ft.editLocationPh': '教室、地址…', 'ft.editMeet': 'Google Meet 链接',
+                'ft.save': '保存', 'ft.cancel': '取消',
+                'ft.materialTitle': '分享学习资料', 'ft.materialLink': '资料链接',
+                'ft.materialHint': '学生可以查看此链接',
+                'ft.materialComment': '课程评价',
+                'ft.materialCommentPh': '评价、改进点、课程总结…',
+                'ft.materialVisible': '学生可见',
+                'ft.cancelTitle': '取消课程', 'ft.cancelCourse': '课程：',
+                'ft.cancelStudent': '学生：', 'ft.cancelDate': '日期：',
+                'ft.cancelReason': '取消原因',
+                'ft.reasonLeave': '📖 学生请假',
+                'ft.reasonBusy': '👨‍🏫 老师有事',
+                'ft.reasonAbsent': '❌ 学生缺席', 'ft.reasonOther': '📝 其他',
+                'ft.customReasonPh': '请说明原因…', 'ft.cancelConfirm': '确认'
+            },
+            en: {
+                'ft.editTitle': 'Edit the course', 'ft.editLocation': 'Location',
+                'ft.editLocationPh': 'Room, address...', 'ft.editMeet': 'Google Meet link',
+                'ft.save': 'Save', 'ft.cancel': 'Cancel',
+                'ft.materialTitle': 'Share material', 'ft.materialLink': 'Material link',
+                'ft.materialHint': 'Students will be able to view this link',
+                'ft.materialComment': 'Comment on the course',
+                'ft.materialCommentPh': 'Feedback, points to improve, course summary...',
+                'ft.materialVisible': 'Visible to the student',
+                'ft.cancelTitle': 'Cancel the course', 'ft.cancelCourse': 'Course:',
+                'ft.cancelStudent': 'Student:', 'ft.cancelDate': 'Date:',
+                'ft.cancelReason': 'Cancellation reason',
+                'ft.reasonLeave': '📖 Student on leave',
+                'ft.reasonBusy': '👨‍🏫 Teacher unavailable',
+                'ft.reasonAbsent': '❌ Student absent', 'ft.reasonOther': '📝 Other',
+                'ft.customReasonPh': 'Please specify the reason...', 'ft.cancelConfirm': 'Confirm'
+            }
+        });
 
         function showToast(msg, type) {
             type = type || 'success';
@@ -1063,10 +1125,10 @@
                     .update({ teacher_started: true, actual_start: localTimeStr, status: 'in_progress' })
                     .eq('id', courseId);
                 if (error) throw error;
-                showToast('Cours démarré ✓', 'success');
+                showToast(t3('Cours démarré ✓', '课程已开始 ✓', 'Course started ✓'), 'success');
                 await loadData();
             } catch (e) {
-                showToast('Erreur', 'error');
+                showToast(t3('Erreur', '错误', 'Error'), 'error');
                 console.error(e);
             }
         }
@@ -1086,10 +1148,10 @@
                     .update({ actual_end: localTimeStr, status: 'completed' })
                     .eq('id', courseId);
                 if (error) throw error;
-                showToast('Cours terminé ✓', 'success');
+                showToast(t3('Cours terminé ✓', '课程已结束 ✓', 'Course ended ✓'), 'success');
                 await loadData();
             } catch (e) {
-                showToast('Erreur', 'error');
+                showToast(t3('Erreur', '错误', 'Error'), 'error');
                 console.error(e);
             }
         }
@@ -1117,11 +1179,11 @@
                 var result = await window.supabaseAuth.updateFrenchCourse(id, data);
                 if (result) {
                     closeModal('editModal');
-                    showToast('Cours modifié ✓', 'success');
+                    showToast(t3('Cours modifié ✓', '课程已修改 ✓', 'Course updated ✓'), 'success');
                     await loadData();
                 }
             } catch (e) {
-                showToast('Erreur', 'error');
+                showToast(t3('Erreur', '错误', 'Error'), 'error');
                 console.error(e);
             }
         });
@@ -1149,11 +1211,11 @@
                 var result = await window.supabaseAuth.updateFrenchCourse(id, data);
                 if (result) {
                     closeModal('materialModal');
-                    showToast('Support enregistré ✓', 'success');
+                    showToast(t3('Support enregistré ✓', '资料已保存 ✓', 'Material saved ✓'), 'success');
                     await loadData();
                 }
             } catch (e) {
-                showToast('Erreur', 'error');
+                showToast(t3('Erreur', '错误', 'Error'), 'error');
                 console.error(e);
             }
         });
@@ -1202,7 +1264,7 @@
                 if (custom) reason = custom;
             }
             if (!reason) {
-                showToast('Veuillez sélectionner un motif', 'error');
+                showToast(t3('Veuillez sélectionner un motif', '请选择原因', 'Please select a reason'), 'error');
                 return;
             }
             try {
@@ -1232,10 +1294,10 @@
                     .eq('id', courseId);
                 if (error) throw error;
                 closeModal('cancelModal');
-                showToast('Cours annulé ✓ (课时已退还)', 'success');
+                showToast(t3('Cours annulé ✓ (crédits restitués)', '课程已取消 ✓（课时已退还）', 'Course cancelled ✓ (credits refunded)'), 'success');
                 await loadData();
             } catch (e) {
-                showToast('Erreur', 'error');
+                showToast(t3('Erreur', '错误', 'Error'), 'error');
                 console.error(e);
             }
         });
@@ -1253,11 +1315,11 @@
         });
 
         // ============================================================
-        // RETOUR (confirmation personnalisée trilingue)
+        // LOGOUT
         // ============================================================
-        document.getElementById('backHomeLink').addEventListener('click', async function(e) {
-            e.preventDefault();
-            if (window.MV && !(await MV.confirm({fr:'Retourner à la page du cours ?', zh:'返回课程页面？', en:'Return to the course page?'}, '', 'warning'))) return;
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.clear();
+            localStorage.removeItem('french_user');
             window.location.href = 'francais.html';
         });
 

@@ -963,32 +963,32 @@
     <div class="modal" id="userModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="userModalTitle">Ajouter un utilisateur</h3>
+                <h3 id="userModalTitle" data-i18n="fa.userAddTitle">Ajouter un utilisateur</h3>
                 <button class="close-modal" onclick="closeModal('userModal')">&times;</button>
             </div>
             <form id="userForm">
                 <input type="hidden" id="userId">
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Nom *</label>
-                        <input type="text" id="userName" required placeholder="Nom d'utilisateur">
+                        <label data-i18n="fa.nameLabel">Nom *</label>
+                        <input type="text" id="userName" required data-i18n-placeholder="fa.userNamePh" placeholder="Nom d'utilisateur">
                     </div>
                     <div class="form-group">
-                        <label>Mot de passe *</label>
-                        <input type="password" id="userPassword" placeholder="Laisser vide pour ne pas changer">
+                        <label data-i18n="fa.pwdLabel">Mot de passe *</label>
+                        <input type="password" id="userPassword" data-i18n-placeholder="fa.pwdKeepPh" placeholder="Laisser vide pour ne pas changer">
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Rôle *</label>
+                        <label data-i18n="fa.roleLabel">Rôle *</label>
                         <select id="userRole" required>
-                            <option value="admin">Administrateur</option>
-                            <option value="teacher">Intervenant</option>
-                            <option value="stu" selected>Élève</option>
+                            <option value="admin" data-i18n="fa.roleAdmin">Administrateur</option>
+                            <option value="teacher" data-i18n="fa.roleTeacher">Intervenant</option>
+                            <option value="stu" selected data-i18n="fa.roleStudent">Élève</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Type (examen)</label>
+                        <label data-i18n="fa.userTypeLabel">Type (examen)</label>
                         <select id="userType">
                             <option value="n">🇫🇷 DELF</option>
                             <option value="r">📘 DALF</option>
@@ -999,7 +999,7 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Niveau</label>
+                        <label data-i18n="fa.levelLabel">Niveau</label>
                         <select id="userLevel">
                             <option value="A1">A1</option>
                             <option value="A2">A2</option>
@@ -1010,17 +1010,17 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>📚 Crédits (heures)</label>
-                        <input type="number" id="userCredit" min="0" step="1" value="0" placeholder="Ex: 10, 20">
+                        <label data-i18n="fa.creditLabel">📚 Crédits (heures)</label>
+                        <input type="number" id="userCredit" min="0" step="1" value="0" data-i18n-placeholder="fa.creditPh" placeholder="Ex: 10, 20">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Expiration</label>
+                    <label data-i18n="fa.expiryLabel">Expiration</label>
                     <input type="datetime-local" id="userTimer">
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('userModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button type="button" class="cancel-btn" data-i18n="fa.cancel" onclick="closeModal('userModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="fa.save">Enregistrer</span></button>
                 </div>
             </form>
         </div>
@@ -1030,35 +1030,35 @@
     <div class="modal" id="examModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="examModalTitle">Ajouter un examen</h3>
+                <h3 id="examModalTitle" data-i18n="fa.examAddTitle">Ajouter un examen</h3>
                 <button class="close-modal" onclick="closeModal('examModal')">&times;</button>
             </div>
             <form id="examForm">
                 <input type="hidden" id="examId">
                 <div class="form-row">
-                    <div class="form-group"><label>Nom *</label><input type="text" id="examName" required placeholder="DELF, DALF, TCF..."></div>
-                    <div class="form-group"><label>Nom complet</label><input type="text" id="examFullName" placeholder="Diplôme d'Études..."></div>
+                    <div class="form-group"><label data-i18n="fa.nameLabel">Nom *</label><input type="text" id="examName" required placeholder="DELF, DALF, TCF..."></div>
+                    <div class="form-group"><label data-i18n="fa.examFullName">Nom complet</label><input type="text" id="examFullName" data-i18n-placeholder="fa.examFullNamePh" placeholder="Diplôme d'Études..."></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Niveau *</label><input type="text" id="examLevel" required placeholder="A1 · A2 · B1 · B2"></div>
-                    <div class="form-group"><label>Durée</label><input type="text" id="examDuration" placeholder="2h30"></div>
+                    <div class="form-group"><label data-i18n="fa.levelReqLabel">Niveau *</label><input type="text" id="examLevel" required placeholder="A1 · A2 · B1 · B2"></div>
+                    <div class="form-group"><label data-i18n="fa.durationLabel">Durée</label><input type="text" id="examDuration" placeholder="2h30"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Prix</label><input type="text" id="examPrice" placeholder="~100-200€"></div>
-                    <div class="form-group"><label>Validité</label><input type="text" id="examValidity" placeholder="Valable à vie"></div>
+                    <div class="form-group"><label data-i18n="fa.priceLabel">Prix</label><input type="text" id="examPrice" placeholder="~100-200€"></div>
+                    <div class="form-group"><label data-i18n="fa.validityLabel">Validité</label><input type="text" id="examValidity" data-i18n-placeholder="fa.validityPh" placeholder="Valable à vie"></div>
                 </div>
-                <div class="form-group"><label>Description</label><textarea id="examDescription" rows="3" placeholder="Description de l'examen..."></textarea></div>
+                <div class="form-group"><label data-i18n="fa.descLabel">Description</label><textarea id="examDescription" rows="3" data-i18n-placeholder="fa.examDescPh" placeholder="Description de l'examen..."></textarea></div>
                 <div class="form-row">
-                    <div class="form-group"><label>Icône</label><input type="text" id="examIcon" placeholder="fa-certificate" value="fa-certificate"></div>
-                    <div class="form-group"><label>Couleur</label><input type="text" id="examColor" placeholder="#3498db" value="#3498db"></div>
+                    <div class="form-group"><label data-i18n="fa.iconLabel">Icône</label><input type="text" id="examIcon" placeholder="fa-certificate" value="fa-certificate"></div>
+                    <div class="form-group"><label data-i18n="fa.colorLabel">Couleur</label><input type="text" id="examColor" placeholder="#3498db" value="#3498db"></div>
                 </div>
                 <div class="form-group checkbox-group">
                     <input type="checkbox" id="examLocked">
-                    <label for="examLocked">Accès réservé (nécessite connexion)</label>
+                    <label for="examLocked" data-i18n="fa.lockedLabel">Accès réservé (nécessite connexion)</label>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('examModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button type="button" class="cancel-btn" data-i18n="fa.cancel" onclick="closeModal('examModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="fa.save">Enregistrer</span></button>
                 </div>
             </form>
         </div>
@@ -1068,67 +1068,67 @@
     <div class="modal" id="courseModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="courseModalTitle">Ajouter un cours</h3>
+                <h3 id="courseModalTitle" data-i18n="fa.courseAddTitle">Ajouter un cours</h3>
                 <button class="close-modal" onclick="closeModal('courseModal')">&times;</button>
             </div>
             <form id="courseForm">
                 <input type="hidden" id="courseId">
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Type *</label>
+                        <label data-i18n="fa.courseTypeLabel">Type *</label>
                         <select id="courseType" required>
-                            <option value="beginner">🌱 Débutant A1-A2</option>
-                            <option value="intermediate">📈 Intermédiaire B1-B2</option>
-                            <option value="advanced">🎯 Avancé C1-C2</option>
-                            <option value="business">💼 Français des affaires</option>
-                            <option value="delf">📝 Préparation DELF</option>
-                            <option value="dalf">📝 Préparation DALF</option>
-                            <option value="tcf">📝 Préparation TCF</option>
-                            <option value="tcf_irn">📝 Préparation TCF IRN</option>
+                            <option value="beginner" data-i18n="fa.ctBeginner">🌱 Débutant A1-A2</option>
+                            <option value="intermediate" data-i18n="fa.ctIntermediate">📈 Intermédiaire B1-B2</option>
+                            <option value="advanced" data-i18n="fa.ctAdvanced">🎯 Avancé C1-C2</option>
+                            <option value="business" data-i18n="fa.ctBusiness">💼 Français des affaires</option>
+                            <option value="delf" data-i18n="fa.ctDelf">📝 Préparation DELF</option>
+                            <option value="dalf" data-i18n="fa.ctDalf">📝 Préparation DALF</option>
+                            <option value="tcf" data-i18n="fa.ctTcf">📝 Préparation TCF</option>
+                            <option value="tcf_irn" data-i18n="fa.ctTcfIrn">📝 Préparation TCF IRN</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Titre</label>
-                        <input type="text" id="courseTitle" placeholder="Titre du cours">
+                        <label data-i18n="fa.courseTitleLabel">Titre</label>
+                        <input type="text" id="courseTitle" data-i18n-placeholder="fa.courseTitlePh" placeholder="Titre du cours">
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Élève *</label>
-                        <select id="courseStudent" required><option value="">Sélectionner un élève</option></select>
+                        <label data-i18n="fa.studentLabel">Élève *</label>
+                        <select id="courseStudent" required><option value="" data-i18n="fa.selectStudent">Sélectionner un élève</option></select>
                     </div>
                     <div class="form-group">
-                        <label>Intervenant *</label>
-                        <select id="courseTeacher" required><option value="">Sélectionner un intervenant</option></select>
+                        <label data-i18n="fa.teacherLabel">Intervenant *</label>
+                        <select id="courseTeacher" required><option value="" data-i18n="fa.selectTeacher">Sélectionner un intervenant</option></select>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Date et heure *</label>
+                        <label data-i18n="fa.datetimeLabel">Date et heure *</label>
                         <input type="datetime-local" id="courseStartTime" required>
                     </div>
                     <div class="form-group">
-                        <label>Durée (heures) *</label>
+                        <label data-i18n="fa.durationHLabel">Durée (heures) *</label>
                         <input type="number" id="courseDuration" value="2" min="1" max="8" required>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Lieu</label>
-                        <input type="text" id="courseLocation" placeholder="Salle, adresse...">
+                        <label data-i18n="fa.locationLabel">Lieu</label>
+                        <input type="text" id="courseLocation" data-i18n-placeholder="fa.locationPh" placeholder="Salle, adresse...">
                     </div>
                     <div class="form-group">
-                        <label>Lien Meet</label>
+                        <label data-i18n="fa.meetLabel">Lien Meet</label>
                         <input type="url" id="courseMeetingLink" placeholder="https://meet.google.com/...">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Description</label>
-                    <textarea id="courseDescription" rows="2" placeholder="Description du cours..."></textarea>
+                    <label data-i18n="fa.descLabel">Description</label>
+                    <textarea id="courseDescription" rows="2" data-i18n-placeholder="fa.courseDescPh" placeholder="Description du cours..."></textarea>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('courseModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button type="button" class="cancel-btn" data-i18n="fa.cancel" onclick="closeModal('courseModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="fa.save">Enregistrer</span></button>
                 </div>
             </form>
         </div>
@@ -1138,23 +1138,23 @@
     <div class="modal" id="statusModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-exchange-alt"></i> Changer le statut</h3>
+                <h3><i class="fas fa-exchange-alt"></i> <span data-i18n="fa.statusTitle">Changer le statut</span></h3>
                 <button class="close-modal" onclick="closeModal('statusModal')">&times;</button>
             </div>
             <form id="statusForm">
                 <input type="hidden" id="statusCourseId">
                 <div class="form-group">
-                    <label>Nouveau statut</label>
+                    <label data-i18n="fa.newStatusLabel">Nouveau statut</label>
                     <select id="statusSelect" required>
-                        <option value="scheduled">📅 Planifié</option>
-                        <option value="in_progress">🔄 En cours</option>
-                        <option value="completed">✅ Terminé</option>
-                        <option value="cancelled">❌ Annulé</option>
+                        <option value="scheduled" data-i18n="fa.stScheduled">📅 Planifié</option>
+                        <option value="in_progress" data-i18n="fa.stInProgress">🔄 En cours</option>
+                        <option value="completed" data-i18n="fa.stCompleted">✅ Terminé</option>
+                        <option value="cancelled" data-i18n="fa.stCancelled">❌ Annulé</option>
                     </select>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('statusModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Mettre à jour</button>
+                    <button type="button" class="cancel-btn" data-i18n="fa.cancel" onclick="closeModal('statusModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="fa.update">Mettre à jour</span></button>
                 </div>
             </form>
         </div>
@@ -1164,27 +1164,27 @@
     <div class="modal" id="resourceModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="resourceModalTitle">Ajouter une ressource</h3>
+                <h3 id="resourceModalTitle" data-i18n="fa.resourceAddTitle">Ajouter une ressource</h3>
                 <button class="close-modal" onclick="closeModal('resourceModal')">&times;</button>
             </div>
             <form id="resourceForm">
                 <input type="hidden" id="resourceId">
-                <div class="form-group"><label>Titre *</label><input type="text" id="resourceTitle" required placeholder="Titre de la ressource"></div>
+                <div class="form-group"><label data-i18n="fa.resTitleLabel">Titre *</label><input type="text" id="resourceTitle" required data-i18n-placeholder="fa.resTitlePh" placeholder="Titre de la ressource"></div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Catégorie</label>
+                        <label data-i18n="fa.categoryLabel">Catégorie</label>
                         <select id="resourceCategory">
-                            <option value="vocabulary">📖 Vocabulaire</option>
-                            <option value="grammar">📘 Grammaire</option>
-                            <option value="listening">🎧 Compréhension orale</option>
-                            <option value="reading">📕 Compréhension écrite</option>
-                            <option value="speaking">🗣️ Expression orale</option>
+                            <option value="vocabulary" data-i18n="fa.catVocab">📖 Vocabulaire</option>
+                            <option value="grammar" data-i18n="fa.catGrammar">📘 Grammaire</option>
+                            <option value="listening" data-i18n="fa.catListening">🎧 Compréhension orale</option>
+                            <option value="reading" data-i18n="fa.catReading">📕 Compréhension écrite</option>
+                            <option value="speaking" data-i18n="fa.catSpeaking">🗣️ Expression orale</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Niveau</label>
+                        <label data-i18n="fa.levelLabel">Niveau</label>
                         <select id="resourceLevel">
-                            <option value="">Tous niveaux</option>
+                            <option value="" data-i18n="fa.allLevels">Tous niveaux</option>
                             <option value="A1">A1</option>
                             <option value="A2">A2</option>
                             <option value="B1">B1</option>
@@ -1196,28 +1196,28 @@
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Type</label>
+                        <label data-i18n="fa.resTypeLabel">Type</label>
                         <select id="resourceType">
                             <option value="pdf">📄 PDF</option>
-                            <option value="video">🎬 Vidéo</option>
-                            <option value="audio">🎧 Audio</option>
-                            <option value="link">🔗 Lien</option>
-                            <option value="exercise">📝 Exercice interactif</option>
+                            <option value="video" data-i18n="fa.typeVideo">🎬 Vidéo</option>
+                            <option value="audio" data-i18n="fa.typeAudio">🎧 Audio</option>
+                            <option value="link" data-i18n="fa.typeLink">🔗 Lien</option>
+                            <option value="exercise" data-i18n="fa.typeExercise">📝 Exercice interactif</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Lien</label>
+                        <label data-i18n="fa.linkLabel">Lien</label>
                         <input type="url" id="resourceLink" placeholder="https://...">
                     </div>
                 </div>
-                <div class="form-group"><label>Contenu</label><textarea id="resourceContent" rows="3" placeholder="Description ou contenu..."></textarea></div>
+                <div class="form-group"><label data-i18n="fa.contentLabel">Contenu</label><textarea id="resourceContent" rows="3" data-i18n-placeholder="fa.contentPh" placeholder="Description ou contenu..."></textarea></div>
                 <div class="form-group checkbox-group">
                     <input type="checkbox" id="resourceIsFree" checked>
-                    <label for="resourceIsFree">Ressource gratuite</label>
+                    <label for="resourceIsFree" data-i18n="fa.freeLabel">Ressource gratuite</label>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('resourceModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button type="button" class="cancel-btn" data-i18n="fa.cancel" onclick="closeModal('resourceModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="fa.save">Enregistrer</span></button>
                 </div>
             </form>
         </div>
@@ -1227,27 +1227,27 @@
     <div class="modal" id="registrationModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Modifier l'inscription</h3>
+                <h3 data-i18n="fa.regTitle">Modifier l'inscription</h3>
                 <button class="close-modal" onclick="closeModal('registrationModal')">&times;</button>
             </div>
             <form id="registrationForm">
                 <input type="hidden" id="registrationId">
                 <div class="form-group">
-                    <label>Statut</label>
+                    <label data-i18n="fa.statusLabel">Statut</label>
                     <select id="registrationStatus">
-                        <option value="pending">⏳ En attente</option>
-                        <option value="confirmed">✅ Confirmée</option>
-                        <option value="completed">🎉 Terminée</option>
-                        <option value="cancelled">❌ Annulée</option>
+                        <option value="pending" data-i18n="fa.regPending">⏳ En attente</option>
+                        <option value="confirmed" data-i18n="fa.regConfirmed">✅ Confirmée</option>
+                        <option value="completed" data-i18n="fa.regCompleted">🎉 Terminée</option>
+                        <option value="cancelled" data-i18n="fa.regCancelled">❌ Annulée</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Notes</label>
-                    <textarea id="registrationNotes" rows="3" placeholder="Notes supplémentaires..."></textarea>
+                    <label data-i18n="fa.notesLabel">Notes</label>
+                    <textarea id="registrationNotes" rows="3" data-i18n-placeholder="fa.notesPh" placeholder="Notes supplémentaires..."></textarea>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('registrationModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                    <button type="button" class="cancel-btn" data-i18n="fa.cancel" onclick="closeModal('registrationModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-save"></i> <span data-i18n="fa.save">Enregistrer</span></button>
                 </div>
             </form>
         </div>
@@ -1696,7 +1696,7 @@
             var studentSelect = document.getElementById('courseStudent');
             if (studentSelect) {
                 var val = studentSelect.value;
-                studentSelect.innerHTML = '<option value="">Sélectionner un élève</option>';
+                studentSelect.innerHTML = '<option value="">' + t3('Sélectionner un élève', '请选择学生', 'Select a student') + '</option>';
                 for (var i = 0; i < students.length; i++) {
                     var s = students[i];
                     studentSelect.innerHTML += '<option value="' + s.id + '">' + escapeHtml(s.name) + ' (' + (s.credit ||
@@ -1709,7 +1709,7 @@
             var teacherSelect = document.getElementById('courseTeacher');
             if (teacherSelect) {
                 var val = teacherSelect.value;
-                teacherSelect.innerHTML = '<option value="">Sélectionner un intervenant</option>';
+                teacherSelect.innerHTML = '<option value="">' + t3('Sélectionner un intervenant', '请选择授课老师', 'Select a teacher') + '</option>';
                 for (var i = 0; i < teachers.length; i++) {
                     var t = teachers[i];
                     teacherSelect.innerHTML += '<option value="' + t.id + '">' + escapeHtml(t.name) + '</option>';
@@ -1725,8 +1725,8 @@
             document.getElementById('userId').value = '';
             document.getElementById('userForm').reset();
             document.getElementById('userPassword').required = true;
-            document.getElementById('userPassword').placeholder = 'Nouveau mot de passe';
-            document.getElementById('userModalTitle').textContent = 'Ajouter un utilisateur';
+            document.getElementById('userPassword').placeholder = t3('Nouveau mot de passe', '新密码', 'New password');
+            document.getElementById('userModalTitle').textContent = t3('Ajouter un utilisateur', '添加用户', 'Add a user');
             openModal('userModal');
         }
 
@@ -1746,9 +1746,9 @@
                 document.getElementById('userTimer').value = '';
             }
             document.getElementById('userPassword').required = false;
-            document.getElementById('userPassword').placeholder = 'Laisser vide pour ne pas changer';
+            document.getElementById('userPassword').placeholder = t3('Laisser vide pour ne pas changer', '留空表示不修改', 'Leave blank to keep unchanged');
             document.getElementById('userPassword').value = '';
-            document.getElementById('userModalTitle').textContent = 'Modifier l\'utilisateur';
+            document.getElementById('userModalTitle').textContent = t3("Modifier l'utilisateur", '修改用户', 'Edit user');
             openModal('userModal');
         }
 
@@ -1773,18 +1773,18 @@
                 result = res;
                 if (error) result = null;
             } else {
-                if (!data.password) { showToast('Le mot de passe est requis', 'error'); return; }
+                if (!data.password) { showToast(t3('Le mot de passe est requis', '需要填写密码', 'Password is required'), 'error'); return; }
                 var { data: res, error } = await supabase.from('french_users').insert([data]).select().single();
                 result = res;
                 if (error) result = null;
             }
             if (result) {
                 closeModal('userModal');
-                showToast(id ? 'Utilisateur modifié ✓' : 'Utilisateur créé ✓');
+                showToast(id ? t3('Utilisateur modifié ✓', '用户已修改 ✓', 'User updated ✓') : t3('Utilisateur créé ✓', '用户已创建 ✓', 'User created ✓'));
                 await loadUsers();
                 await updateStats();
             } else {
-                showToast('Erreur: nom peut-être déjà utilisé', 'error');
+                showToast(t3('Erreur: nom peut-être déjà utilisé', '错误：用户名可能已被使用', 'Error: name may already be in use'), 'error');
             }
         });
 
@@ -1794,7 +1794,7 @@
         function openAddExamModal() {
             document.getElementById('examId').value = '';
             document.getElementById('examForm').reset();
-            document.getElementById('examModalTitle').textContent = 'Ajouter un examen';
+            document.getElementById('examModalTitle').textContent = t3('Ajouter un examen', '添加考试', 'Add an exam');
             openModal('examModal');
         }
 
@@ -1812,7 +1812,7 @@
             document.getElementById('examIcon').value = exam.icon || 'fa-certificate';
             document.getElementById('examColor').value = exam.color || '#3498db';
             document.getElementById('examLocked').checked = exam.is_locked || false;
-            document.getElementById('examModalTitle').textContent = 'Modifier l\'examen';
+            document.getElementById('examModalTitle').textContent = t3("Modifier l'examen", '修改考试', 'Edit exam');
             openModal('examModal');
         }
 
@@ -1839,11 +1839,11 @@
             }
             if (result) {
                 closeModal('examModal');
-                showToast(id ? 'Examen modifié ✓' : 'Examen créé ✓');
+                showToast(id ? t3('Examen modifié ✓', '考试已修改 ✓', 'Exam updated ✓') : t3('Examen créé ✓', '考试已创建 ✓', 'Exam created ✓'));
                 await loadExams();
                 await updateStats();
             } else {
-                showToast('Erreur lors de l\'opération', 'error');
+                showToast(t3('Erreur lors de l\'opération', '操作时出错', 'Error during the operation'), 'error');
             }
         });
 
@@ -1853,7 +1853,7 @@
         function openAddCourseModal() {
             document.getElementById('courseId').value = '';
             document.getElementById('courseForm').reset();
-            document.getElementById('courseModalTitle').textContent = 'Ajouter un cours';
+            document.getElementById('courseModalTitle').textContent = t3('Ajouter un cours', '添加课程', 'Add a course');
             document.getElementById('courseMeetingLink').value = 'https://meet.google.com/gkv-cirp-iqo';
             document.getElementById('courseDuration').value = 2;
             setTimeout(function() { updateSelects(); }, 100);
@@ -1877,7 +1877,7 @@
     document.getElementById('courseLocation').value = course.location || '';
     document.getElementById('courseMeetingLink').value = course.meeting_link || 'https://meet.google.com/gkv-cirp-iqo';
     document.getElementById('courseDescription').value = course.description || '';
-    document.getElementById('courseModalTitle').textContent = 'Modifier le cours';
+    document.getElementById('courseModalTitle').textContent = t3('Modifier le cours', '修改课程', 'Edit the course');
     openModal('courseModal');
 }
         document.getElementById('courseForm').addEventListener('submit', async function(e) {
@@ -1891,7 +1891,7 @@
                 if (student && student.role === 'stu') {
                     var currentCredit = student.credit || 0;
                     if (currentCredit < duration) {
-                        showToast('课时不足！' + student.name + ' 仅有 ' + currentCredit + 'h，需要 ' + duration + 'h', 'error');
+                        showToast(t3('Crédits insuffisants ! ' + student.name + ' n\'a que ' + currentCredit + 'h, ' + duration + 'h nécessaires', '课时不足！' + student.name + ' 仅有 ' + currentCredit + 'h，需要 ' + duration + 'h', 'Insufficient credits! ' + student.name + ' has only ' + currentCredit + 'h, ' + duration + 'h required'), 'error');
                         return;
                     }
                 }
@@ -1919,12 +1919,12 @@
 
             if (result) {
                 closeModal('courseModal');
-                showToast(id ? 'Cours modifié ✓' : 'Cours créé ✓ (课时已扣减)');
+                showToast(id ? t3('Cours modifié ✓', '课程已修改 ✓', 'Course updated ✓') : t3('Cours créé ✓ (crédits déduits)', '课程已创建 ✓（课时已扣减）', 'Course created ✓ (credits deducted)'));
                 await loadCourses();
                 await loadUsers();
                 await updateStats();
             } else {
-                showToast('Erreur lors de l\'opération', 'error');
+                showToast(t3('Erreur lors de l\'opération', '操作时出错', 'Error during the operation'), 'error');
             }
         });
 
@@ -1948,12 +1948,12 @@
                 var result = await window.supabaseAuth.updateFrenchCourse(id, { status: newStatus });
                 if (result) {
                     closeModal('statusModal');
-                    showToast('Statut mis à jour ✓');
+                    showToast(t3('Statut mis à jour ✓', '状态已更新 ✓', 'Status updated ✓'));
                     await loadCourses();
                     await updateStats();
                 }
             } catch (err) {
-                showToast('Erreur', 'error');
+                showToast(t3('Erreur', '错误', 'Error'), 'error');
                 console.error(err);
             }
         });
@@ -1964,7 +1964,7 @@
         function openAddResourceModal() {
             document.getElementById('resourceId').value = '';
             document.getElementById('resourceForm').reset();
-            document.getElementById('resourceModalTitle').textContent = 'Ajouter une ressource';
+            document.getElementById('resourceModalTitle').textContent = t3('Ajouter une ressource', '添加资源', 'Add a resource');
             openModal('resourceModal');
         }
 
@@ -1979,7 +1979,7 @@
             document.getElementById('resourceLink').value = resource.link || '';
             document.getElementById('resourceContent').value = resource.content || '';
             document.getElementById('resourceIsFree').checked = resource.is_free !== false;
-            document.getElementById('resourceModalTitle').textContent = 'Modifier la ressource';
+            document.getElementById('resourceModalTitle').textContent = t3('Modifier la ressource', '修改资源', 'Edit resource');
             openModal('resourceModal');
         }
 
@@ -2010,11 +2010,11 @@
             }
             if (result) {
                 closeModal('resourceModal');
-                showToast(id ? 'Ressource modifiée ✓' : 'Ressource créée ✓');
+                showToast(id ? t3('Ressource modifiée ✓', '资源已修改 ✓', 'Resource updated ✓') : t3('Ressource créée ✓', '资源已创建 ✓', 'Resource created ✓'));
                 await loadResources();
                 await updateStats();
             } else {
-                showToast('Erreur lors de l\'opération', 'error');
+                showToast(t3('Erreur lors de l\'opération', '操作时出错', 'Error during the operation'), 'error');
             }
         });
 
@@ -2041,10 +2041,10 @@
             var supabase = window.supabaseAuth.getSupabaseClient();
             var { error } = await supabase.from('french_registrations').update(data).eq('id', id);
             if (error) {
-                showToast('Erreur', 'error');
+                showToast(t3('Erreur', '错误', 'Error'), 'error');
             } else {
                 closeModal('registrationModal');
-                showToast('Inscription mise à jour ✓');
+                showToast(t3('Inscription mise à jour ✓', '注册已更新 ✓', 'Registration updated ✓'));
                 await loadRegistrations();
                 await updateStats();
             }
@@ -2065,21 +2065,21 @@
                         success = !error;
                         if (success) { await loadUsers();
                             await updateStats();
-                            showToast('Utilisateur supprimé ✓', 'success'); }
+                            showToast(t3('Utilisateur supprimé ✓', '用户已删除 ✓', 'User deleted ✓'), 'success'); }
                         break;
                     }
                     case 'exam': {
                         success = await window.supabaseAuth.deleteFrenchExam(id);
                         if (success) { await loadExams();
                             await updateStats();
-                            showToast('Examen supprimé ✓', 'success'); }
+                            showToast(t3('Examen supprimé ✓', '考试已删除 ✓', 'Exam deleted ✓'), 'success'); }
                         break;
                     }
                     case 'cancel-course': {
                         // 取消课程 = 状态改为 cancelled + 退还课时
                         success = await window.supabaseAuth.deleteFrenchCourse(id); // 这个方法会退还课时
                         if (success) {
-                            showToast('Cours annulé ✓ (课时已退还)', 'success');
+                            showToast(t3('Cours annulé ✓ (crédits restitués)', '课程已取消 ✓（课时已退还）', 'Course cancelled ✓ (credits refunded)'), 'success');
                             await loadCourses();
                             await loadUsers();
                             await updateStats();
@@ -2090,7 +2090,7 @@
                         // 删除课程 = 物理删除 + 退还课时
                         success = await window.supabaseAuth.forceDeleteFrenchCourse(id);
                         if (success) {
-                            showToast('Cours supprimé définitivement ✓', 'success');
+                            showToast(t3('Cours supprimé définitivement ✓', '课程已永久删除 ✓', 'Course permanently deleted ✓'), 'success');
                             await loadCourses();
                             await loadUsers();
                             await updateStats();
@@ -2102,7 +2102,7 @@
                         success = !error;
                         if (success) { await loadResources();
                             await updateStats();
-                            showToast('Ressource supprimée ✓', 'success'); }
+                            showToast(t3('Ressource supprimée ✓', '资源已删除 ✓', 'Resource deleted ✓'), 'success'); }
                         break;
                     }
                     case 'registration': {
@@ -2110,24 +2110,24 @@
                         success = !error;
                         if (success) { await loadRegistrations();
                             await updateStats();
-                            showToast('Inscription supprimée ✓', 'success'); }
+                            showToast(t3('Inscription supprimée ✓', '注册已删除 ✓', 'Registration deleted ✓'), 'success'); }
                         break;
                     }
                     default: {
-                        showToast('Type non reconnu', 'error');
+                        showToast(t3('Type non reconnu', '类型无法识别', 'Unknown type'), 'error');
                         closeConfirmDialog();
                         return;
                     }
                 }
             } catch (err) {
                 console.error('删除失败:', err);
-                showToast('Erreur lors de la suppression', 'error');
+                showToast(t3('Erreur lors de la suppression', '删除时出错', 'Error while deleting'), 'error');
                 success = false;
             }
 
             closeConfirmDialog();
             if (!success && type !== '') {
-                showToast('Erreur lors de la suppression', 'error');
+                showToast(t3('Erreur lors de la suppression', '删除时出错', 'Error while deleting'), 'error');
             }
         });
 
@@ -2151,6 +2151,274 @@
             }
             return v == null ? '' : v;
         }
+
+        // P3 三语：toast / 提示文案跟着全局语言 siteLang 走（复用 faLang/faPick）
+        function t3(fr, zh, en) { return faPick({ fr: fr, zh: zh, en: en }); }
+
+        // P3 三语：弹框文案字典（MVLang.register，跟着 siteLang 走；切换语言时 lang.js 重跑 applyLang）
+        if (window.MVLang && MVLang.register) MVLang.register({
+            fr: {
+                "fa.allLevels": "Tous niveaux",
+                "fa.cancel": "Annuler",
+                "fa.catGrammar": "📘 Grammaire",
+                "fa.catListening": "🎧 Compréhension orale",
+                "fa.catReading": "📕 Compréhension écrite",
+                "fa.catSpeaking": "🗣️ Expression orale",
+                "fa.catVocab": "📖 Vocabulaire",
+                "fa.categoryLabel": "Catégorie",
+                "fa.colorLabel": "Couleur",
+                "fa.contentLabel": "Contenu",
+                "fa.contentPh": "Description ou contenu...",
+                "fa.courseAddTitle": "Ajouter un cours",
+                "fa.courseDescPh": "Description du cours...",
+                "fa.courseTitleLabel": "Titre",
+                "fa.courseTitlePh": "Titre du cours",
+                "fa.courseTypeLabel": "Type *",
+                "fa.creditLabel": "📚 Crédits (heures)",
+                "fa.creditPh": "Ex: 10, 20",
+                "fa.ctAdvanced": "🎯 Avancé C1-C2",
+                "fa.ctBeginner": "🌱 Débutant A1-A2",
+                "fa.ctBusiness": "💼 Français des affaires",
+                "fa.ctDalf": "📝 Préparation DALF",
+                "fa.ctDelf": "📝 Préparation DELF",
+                "fa.ctIntermediate": "📈 Intermédiaire B1-B2",
+                "fa.ctTcf": "📝 Préparation TCF",
+                "fa.ctTcfIrn": "📝 Préparation TCF IRN",
+                "fa.datetimeLabel": "Date et heure *",
+                "fa.descLabel": "Description",
+                "fa.durationHLabel": "Durée (heures) *",
+                "fa.durationLabel": "Durée",
+                "fa.examAddTitle": "Ajouter un examen",
+                "fa.examDescPh": "Description de l'examen...",
+                "fa.examFullName": "Nom complet",
+                "fa.examFullNamePh": "Diplôme d'Études...",
+                "fa.expiryLabel": "Expiration",
+                "fa.freeLabel": "Ressource gratuite",
+                "fa.iconLabel": "Icône",
+                "fa.levelLabel": "Niveau",
+                "fa.levelReqLabel": "Niveau *",
+                "fa.linkLabel": "Lien",
+                "fa.locationLabel": "Lieu",
+                "fa.locationPh": "Salle, adresse...",
+                "fa.lockedLabel": "Accès réservé (nécessite connexion)",
+                "fa.meetLabel": "Lien Meet",
+                "fa.nameLabel": "Nom *",
+                "fa.newStatusLabel": "Nouveau statut",
+                "fa.notesLabel": "Notes",
+                "fa.notesPh": "Notes supplémentaires...",
+                "fa.priceLabel": "Prix",
+                "fa.pwdKeepPh": "Laisser vide pour ne pas changer",
+                "fa.pwdLabel": "Mot de passe *",
+                "fa.regCancelled": "❌ Annulée",
+                "fa.regCompleted": "🎉 Terminée",
+                "fa.regConfirmed": "✅ Confirmée",
+                "fa.regPending": "⏳ En attente",
+                "fa.regTitle": "Modifier l'inscription",
+                "fa.resTitleLabel": "Titre *",
+                "fa.resTitlePh": "Titre de la ressource",
+                "fa.resTypeLabel": "Type",
+                "fa.resourceAddTitle": "Ajouter une ressource",
+                "fa.roleAdmin": "Administrateur",
+                "fa.roleLabel": "Rôle *",
+                "fa.roleStudent": "Élève",
+                "fa.roleTeacher": "Intervenant",
+                "fa.save": "Enregistrer",
+                "fa.selectStudent": "Sélectionner un élève",
+                "fa.selectTeacher": "Sélectionner un intervenant",
+                "fa.stCancelled": "❌ Annulé",
+                "fa.stCompleted": "✅ Terminé",
+                "fa.stInProgress": "🔄 En cours",
+                "fa.stScheduled": "📅 Planifié",
+                "fa.statusLabel": "Statut",
+                "fa.statusTitle": "Changer le statut",
+                "fa.studentLabel": "Élève *",
+                "fa.teacherLabel": "Intervenant *",
+                "fa.typeAudio": "🎧 Audio",
+                "fa.typeExercise": "📝 Exercice interactif",
+                "fa.typeLink": "🔗 Lien",
+                "fa.typeVideo": "🎬 Vidéo",
+                "fa.update": "Mettre à jour",
+                "fa.userAddTitle": "Ajouter un utilisateur",
+                "fa.userNamePh": "Nom d'utilisateur",
+                "fa.userTypeLabel": "Type (examen)",
+                "fa.validityLabel": "Validité",
+                "fa.validityPh": "Valable à vie"
+            },
+            zh: {
+                "fa.allLevels": "所有级别",
+                "fa.cancel": "取消",
+                "fa.catGrammar": "📘 语法",
+                "fa.catListening": "🎧 听力理解",
+                "fa.catReading": "📕 阅读理解",
+                "fa.catSpeaking": "🗣️ 口语表达",
+                "fa.catVocab": "📖 词汇",
+                "fa.categoryLabel": "类别",
+                "fa.colorLabel": "颜色",
+                "fa.contentLabel": "内容",
+                "fa.contentPh": "描述或内容…",
+                "fa.courseAddTitle": "添加课程",
+                "fa.courseDescPh": "课程描述…",
+                "fa.courseTitleLabel": "标题",
+                "fa.courseTitlePh": "课程标题",
+                "fa.courseTypeLabel": "类型 *",
+                "fa.creditLabel": "📚 课时（小时）",
+                "fa.creditPh": "例如：10、20",
+                "fa.ctAdvanced": "🎯 高级 C1-C2",
+                "fa.ctBeginner": "🌱 初级 A1-A2",
+                "fa.ctBusiness": "💼 商务法语",
+                "fa.ctDalf": "📝 DALF 备考",
+                "fa.ctDelf": "📝 DELF 备考",
+                "fa.ctIntermediate": "📈 中级 B1-B2",
+                "fa.ctTcf": "📝 TCF 备考",
+                "fa.ctTcfIrn": "📝 TCF IRN 备考",
+                "fa.datetimeLabel": "日期和时间 *",
+                "fa.descLabel": "描述",
+                "fa.durationHLabel": "时长（小时）*",
+                "fa.durationLabel": "时长",
+                "fa.examAddTitle": "添加考试",
+                "fa.examDescPh": "考试描述…",
+                "fa.examFullName": "全名",
+                "fa.examFullNamePh": "文凭名称…",
+                "fa.expiryLabel": "到期时间",
+                "fa.freeLabel": "免费资源",
+                "fa.iconLabel": "图标",
+                "fa.levelLabel": "级别",
+                "fa.levelReqLabel": "级别 *",
+                "fa.linkLabel": "链接",
+                "fa.locationLabel": "地点",
+                "fa.locationPh": "教室、地址…",
+                "fa.lockedLabel": "受限访问（需要登录）",
+                "fa.meetLabel": "Meet 链接",
+                "fa.nameLabel": "姓名 *",
+                "fa.newStatusLabel": "新状态",
+                "fa.notesLabel": "备注",
+                "fa.notesPh": "补充备注…",
+                "fa.priceLabel": "价格",
+                "fa.pwdKeepPh": "留空表示不修改",
+                "fa.pwdLabel": "密码 *",
+                "fa.regCancelled": "❌ 已取消",
+                "fa.regCompleted": "🎉 已完成",
+                "fa.regConfirmed": "✅ 已确认",
+                "fa.regPending": "⏳ 待处理",
+                "fa.regTitle": "修改注册",
+                "fa.resTitleLabel": "标题 *",
+                "fa.resTitlePh": "资源标题",
+                "fa.resTypeLabel": "类型",
+                "fa.resourceAddTitle": "添加资源",
+                "fa.roleAdmin": "管理员",
+                "fa.roleLabel": "角色 *",
+                "fa.roleStudent": "学生",
+                "fa.roleTeacher": "授课老师",
+                "fa.save": "保存",
+                "fa.selectStudent": "请选择学生",
+                "fa.selectTeacher": "请选择授课老师",
+                "fa.stCancelled": "❌ 已取消",
+                "fa.stCompleted": "✅ 已完成",
+                "fa.stInProgress": "🔄 进行中",
+                "fa.stScheduled": "📅 已安排",
+                "fa.statusLabel": "状态",
+                "fa.statusTitle": "更改状态",
+                "fa.studentLabel": "学生 *",
+                "fa.teacherLabel": "授课老师 *",
+                "fa.typeAudio": "🎧 音频",
+                "fa.typeExercise": "📝 互动练习",
+                "fa.typeLink": "🔗 链接",
+                "fa.typeVideo": "🎬 视频",
+                "fa.update": "更新",
+                "fa.userAddTitle": "添加用户",
+                "fa.userNamePh": "用户名",
+                "fa.userTypeLabel": "类型（考试）",
+                "fa.validityLabel": "有效期",
+                "fa.validityPh": "终身有效"
+            },
+            en: {
+                "fa.allLevels": "All levels",
+                "fa.cancel": "Cancel",
+                "fa.catGrammar": "📘 Grammar",
+                "fa.catListening": "🎧 Listening",
+                "fa.catReading": "📕 Reading",
+                "fa.catSpeaking": "🗣️ Speaking",
+                "fa.catVocab": "📖 Vocabulary",
+                "fa.categoryLabel": "Category",
+                "fa.colorLabel": "Colour",
+                "fa.contentLabel": "Content",
+                "fa.contentPh": "Description or content...",
+                "fa.courseAddTitle": "Add a course",
+                "fa.courseDescPh": "Course description...",
+                "fa.courseTitleLabel": "Title",
+                "fa.courseTitlePh": "Course title",
+                "fa.courseTypeLabel": "Type *",
+                "fa.creditLabel": "📚 Credits (hours)",
+                "fa.creditPh": "E.g.: 10, 20",
+                "fa.ctAdvanced": "🎯 Advanced C1-C2",
+                "fa.ctBeginner": "🌱 Beginner A1-A2",
+                "fa.ctBusiness": "💼 Business French",
+                "fa.ctDalf": "📝 DALF preparation",
+                "fa.ctDelf": "📝 DELF preparation",
+                "fa.ctIntermediate": "📈 Intermediate B1-B2",
+                "fa.ctTcf": "📝 TCF preparation",
+                "fa.ctTcfIrn": "📝 TCF IRN preparation",
+                "fa.datetimeLabel": "Date and time *",
+                "fa.descLabel": "Description",
+                "fa.durationHLabel": "Duration (hours) *",
+                "fa.durationLabel": "Duration",
+                "fa.examAddTitle": "Add an exam",
+                "fa.examDescPh": "Exam description...",
+                "fa.examFullName": "Full name",
+                "fa.examFullNamePh": "Diploma name...",
+                "fa.expiryLabel": "Expiry",
+                "fa.freeLabel": "Free resource",
+                "fa.iconLabel": "Icon",
+                "fa.levelLabel": "Level",
+                "fa.levelReqLabel": "Level *",
+                "fa.linkLabel": "Link",
+                "fa.locationLabel": "Location",
+                "fa.locationPh": "Room, address...",
+                "fa.lockedLabel": "Restricted access (login required)",
+                "fa.meetLabel": "Meet link",
+                "fa.nameLabel": "Name *",
+                "fa.newStatusLabel": "New status",
+                "fa.notesLabel": "Notes",
+                "fa.notesPh": "Additional notes...",
+                "fa.priceLabel": "Price",
+                "fa.pwdKeepPh": "Leave blank to keep unchanged",
+                "fa.pwdLabel": "Password *",
+                "fa.regCancelled": "❌ Cancelled",
+                "fa.regCompleted": "🎉 Completed",
+                "fa.regConfirmed": "✅ Confirmed",
+                "fa.regPending": "⏳ Pending",
+                "fa.regTitle": "Edit registration",
+                "fa.resTitleLabel": "Title *",
+                "fa.resTitlePh": "Resource title",
+                "fa.resTypeLabel": "Type",
+                "fa.resourceAddTitle": "Add a resource",
+                "fa.roleAdmin": "Administrator",
+                "fa.roleLabel": "Role *",
+                "fa.roleStudent": "Student",
+                "fa.roleTeacher": "Teacher",
+                "fa.save": "Save",
+                "fa.selectStudent": "Select a student",
+                "fa.selectTeacher": "Select a teacher",
+                "fa.stCancelled": "❌ Cancelled",
+                "fa.stCompleted": "✅ Completed",
+                "fa.stInProgress": "🔄 In progress",
+                "fa.stScheduled": "📅 Scheduled",
+                "fa.statusLabel": "Status",
+                "fa.statusTitle": "Change status",
+                "fa.studentLabel": "Student *",
+                "fa.teacherLabel": "Teacher *",
+                "fa.typeAudio": "🎧 Audio",
+                "fa.typeExercise": "📝 Interactive exercise",
+                "fa.typeLink": "🔗 Link",
+                "fa.typeVideo": "🎬 Video",
+                "fa.update": "Update",
+                "fa.userAddTitle": "Add a user",
+                "fa.userNamePh": "Username",
+                "fa.userTypeLabel": "Type (exam)",
+                "fa.validityLabel": "Validity",
+                "fa.validityPh": "Valid for life"
+            }
+        });
         function showConfirmDialog(message, type, id) {
             deleteTarget = { type: type, id: id };
             var l = faLang();

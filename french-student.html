@@ -686,7 +686,7 @@
         <div class="container">
             <h1><i class="fas fa-user-graduate"></i> <span id="pageTitle" data-i18n="backend.studentTitleFr">Espace Étudiant - Français</span></h1>
             <div class="header-actions">
-                <a href="francais.html" class="back-home" id="backHomeLink"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
+                <a href="francais.html" class="back-home"><i class="fas fa-arrow-left"></i> <span data-i18n="backend.back">Retour</span></a>
                 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
                 <div class="user-info">
                     <i class="fas fa-user-circle"></i>
@@ -695,6 +695,7 @@
                         <div class="user-credit" id="studentCredit">📚 0h</div>
                     </div>
                 </div>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="backend.logout">Déconnexion</span></button>
             </div>
         </div>
     </header>
@@ -756,13 +757,13 @@
     <div class="modal" id="ratingModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-star"></i> Évaluer le cours</h3>
+                <h3><i class="fas fa-star"></i> <span data-i18n="fs.ratingTitle">Évaluer le cours</span></h3>
                 <button class="close-modal" onclick="closeModal('ratingModal')">&times;</button>
             </div>
             <form id="ratingForm">
                 <input type="hidden" id="ratingCourseId">
                 <div class="form-group">
-                    <label>Votre note</label>
+                    <label data-i18n="fs.ratingLabel">Votre note</label>
                     <div class="rating-stars" id="ratingStars">
                         <span class="star" data-value="1">★</span>
                         <span class="star" data-value="2">★</span>
@@ -773,12 +774,12 @@
                     <input type="hidden" id="ratingValue">
                 </div>
                 <div class="form-group">
-                    <label>Commentaire (facultatif)</label>
-                    <textarea id="ratingComment" rows="3" placeholder="Votre retour sur ce cours..."></textarea>
+                    <label data-i18n="fs.ratingComment">Commentaire (facultatif)</label>
+                    <textarea id="ratingComment" rows="3" data-i18n-placeholder="fs.ratingCommentPh" placeholder="Votre retour sur ce cours..."></textarea>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('ratingModal')">Annuler</button>
-                    <button type="submit" class="save-btn"><i class="fas fa-paper-plane"></i> Envoyer</button>
+                    <button type="button" class="cancel-btn" data-i18n="fs.cancel" onclick="closeModal('ratingModal')">Annuler</button>
+                    <button type="submit" class="save-btn"><i class="fas fa-paper-plane"></i> <span data-i18n="fs.ratingSubmit">Envoyer</span></button>
                 </div>
             </form>
         </div>
@@ -788,37 +789,37 @@
     <div class="modal" id="cancelModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-ban"></i> Annuler le cours</h3>
+                <h3><i class="fas fa-ban"></i> <span data-i18n="fs.cancelTitle">Annuler le cours</span></h3>
                 <button class="close-modal" onclick="closeModal('cancelModal')">&times;</button>
             </div>
             <form id="cancelForm">
                 <input type="hidden" id="cancelCourseId">
                 <div id="cancelCourseInfo" style="margin-bottom:15px; padding:12px; background:#f5f5f5; border-radius:8px; font-size:0.9rem;">
-                    <p><strong>📚 Cours:</strong> <span id="cancelCourseType">-</span></p>
-                    <p><strong>👨‍🏫 Intervenant:</strong> <span id="cancelCourseTeacher">-</span></p>
-                    <p><strong>📅 Date:</strong> <span id="cancelCourseDate">-</span></p>
+                    <p><strong>📚 <span data-i18n="fs.cancelCourse">Cours:</span></strong> <span id="cancelCourseType">-</span></p>
+                    <p><strong>👨‍🏫 <span data-i18n="fs.cancelTeacher">Intervenant:</span></strong> <span id="cancelCourseTeacher">-</span></p>
+                    <p><strong>📅 <span data-i18n="fs.cancelDate">Date:</span></strong> <span id="cancelCourseDate">-</span></p>
                 </div>
                 <div class="form-group">
-                    <label>Motif d'annulation</label>
+                    <label data-i18n="fs.cancelReason">Motif d'annulation</label>
                     <div class="cancel-reason-option" data-reason="student_leave">
                         <input type="radio" name="cancelReason" value="学生请假" id="reasonLeave">
-                        <label for="reasonLeave">📖 学生请假</label>
+                        <label for="reasonLeave" data-i18n="fs.reasonLeave">📖 学生请假</label>
                     </div>
                     <div class="cancel-reason-option" data-reason="student_absent">
                         <input type="radio" name="cancelReason" value="学生缺席" id="reasonAbsent">
-                        <label for="reasonAbsent">❌ 学生缺席</label>
+                        <label for="reasonAbsent" data-i18n="fs.reasonAbsent">❌ 学生缺席</label>
                     </div>
                     <div class="cancel-reason-option" data-reason="other">
                         <input type="radio" name="cancelReason" value="其他" id="reasonOther">
-                        <label for="reasonOther">📝 其他</label>
+                        <label for="reasonOther" data-i18n="fs.reasonOther">📝 其他</label>
                     </div>
                     <div class="custom-reason-input" id="customReasonContainer">
-                        <input type="text" id="customReason" placeholder="Précisez le motif...">
+                        <input type="text" id="customReason" data-i18n-placeholder="fs.customReasonPh" placeholder="Précisez le motif...">
                     </div>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="cancel-btn" onclick="closeModal('cancelModal')">Annuler</button>
-                    <button type="submit" class="save-btn" style="background:var(--red);"><i class="fas fa-trash"></i> Confirmer</button>
+                    <button type="button" class="cancel-btn" data-i18n="fs.cancel" onclick="closeModal('cancelModal')">Annuler</button>
+                    <button type="submit" class="save-btn" style="background:var(--red);"><i class="fas fa-trash"></i> <span data-i18n="fs.cancelConfirm">Confirmer</span></button>
                 </div>
             </form>
         </div>
@@ -828,12 +829,12 @@
     <div class="modal" id="commentModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-comment"></i> Avis de l'intervenant</h3>
+                <h3><i class="fas fa-comment"></i> <span data-i18n="fs.commentTitle">Avis de l'intervenant</span></h3>
                 <button class="close-modal" onclick="closeModal('commentModal')">&times;</button>
             </div>
             <div id="commentContent" style="padding:10px 0; line-height:1.8; color:#555;"></div>
             <div class="form-actions">
-                <button class="cancel-btn" onclick="closeModal('commentModal')">Fermer</button>
+                <button class="cancel-btn" data-i18n="fs.close" onclick="closeModal('commentModal')">Fermer</button>
             </div>
         </div>
     </div>
@@ -842,7 +843,6 @@
     <div id="toastContainer"></div>
 
     <script src="lang.js"></script>
-<script src="modal.js"></script>
     <script>
         // ============================================================
         // 全局变量
@@ -856,6 +856,56 @@
         // ============================================================
         function escapeHtml(s) { if (!s) return ''; return s.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>':
                 '&gt;' }[m])); }
+
+// P3 三语：toast / 提示文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+        function t3(fr, zh, en) {
+            var l = 'fr';
+            try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+            return l === 'zh' ? zh : (l === 'en' ? en : fr);
+        }
+
+        // P3 三语：弹框文案字典（MVLang.register，跟着 siteLang 走；切换语言时 lang.js 重跑 applyLang）
+        if (window.MVLang && MVLang.register) MVLang.register({
+            fr: {
+                'fs.ratingTitle': 'Évaluer le cours', 'fs.ratingLabel': 'Votre note',
+                'fs.ratingComment': 'Commentaire (facultatif)',
+                'fs.ratingCommentPh': 'Votre retour sur ce cours...',
+                'fs.cancel': 'Annuler', 'fs.ratingSubmit': 'Envoyer',
+                'fs.cancelTitle': 'Annuler le cours', 'fs.cancelCourse': 'Cours:',
+                'fs.cancelTeacher': 'Intervenant:', 'fs.cancelDate': 'Date:',
+                'fs.cancelReason': "Motif d'annulation",
+                'fs.reasonLeave': "📖 Congé de l'élève", 'fs.reasonAbsent': "❌ Absence de l'élève",
+                'fs.reasonOther': '📝 Autre', 'fs.customReasonPh': 'Précisez le motif...',
+                'fs.cancelConfirm': 'Confirmer',
+                'fs.commentTitle': "Avis de l'intervenant", 'fs.close': 'Fermer'
+            },
+            zh: {
+                'fs.ratingTitle': '评价课程', 'fs.ratingLabel': '您的评分',
+                'fs.ratingComment': '评价（可选）',
+                'fs.ratingCommentPh': '请分享您对这节课的反馈…',
+                'fs.cancel': '取消', 'fs.ratingSubmit': '提交',
+                'fs.cancelTitle': '取消课程', 'fs.cancelCourse': '课程：',
+                'fs.cancelTeacher': '老师：', 'fs.cancelDate': '日期：',
+                'fs.cancelReason': '取消原因',
+                'fs.reasonLeave': '📖 学生请假', 'fs.reasonAbsent': '❌ 学生缺席',
+                'fs.reasonOther': '📝 其他', 'fs.customReasonPh': '请说明原因…',
+                'fs.cancelConfirm': '确认',
+                'fs.commentTitle': '老师评价', 'fs.close': '关闭'
+            },
+            en: {
+                'fs.ratingTitle': 'Rate the course', 'fs.ratingLabel': 'Your rating',
+                'fs.ratingComment': 'Comment (optional)',
+                'fs.ratingCommentPh': 'Your feedback on this course...',
+                'fs.cancel': 'Cancel', 'fs.ratingSubmit': 'Send',
+                'fs.cancelTitle': 'Cancel the course', 'fs.cancelCourse': 'Course:',
+                'fs.cancelTeacher': 'Teacher:', 'fs.cancelDate': 'Date:',
+                'fs.cancelReason': 'Cancellation reason',
+                'fs.reasonLeave': '📖 Student on leave', 'fs.reasonAbsent': '❌ Student absent',
+                'fs.reasonOther': '📝 Other', 'fs.customReasonPh': 'Please specify the reason...',
+                'fs.cancelConfirm': 'Confirm',
+                'fs.commentTitle': "Teacher's review", 'fs.close': 'Close'
+            }
+        });
 
         function showToast(msg, type) {
             type = type || 'success';
@@ -1066,10 +1116,10 @@
                     .eq('id', courseId);
 
                 if (error) throw error;
-                showToast('Présence confirmée ✓', 'success');
+                showToast(t3('Présence confirmée ✓', '出席已确认 ✓', 'Attendance confirmed ✓'), 'success');
                 await loadData();
             } catch (e) {
-                showToast('Erreur lors de la confirmation', 'error');
+                showToast(t3('Erreur lors de la confirmation', '确认时出错', 'Error confirming attendance'), 'error');
                 console.error(e);
             }
         }
@@ -1102,7 +1152,7 @@
             const comment = document.getElementById('ratingComment').value.trim();
 
             if (!rating || rating < 1 || rating > 5) {
-                showToast('Veuillez sélectionner une note', 'error');
+                showToast(t3('Veuillez sélectionner une note', '请选择一个评分', 'Please select a rating'), 'error');
                 return;
             }
 
@@ -1115,10 +1165,10 @@
 
                 if (error) throw error;
                 closeModal('ratingModal');
-                showToast('Merci pour votre évaluation !', 'success');
+                showToast(t3('Merci pour votre évaluation !', '感谢您的评价！', 'Thank you for your review!'), 'success');
                 await loadData();
             } catch (e) {
-                showToast('Erreur lors de l\'évaluation', 'error');
+                showToast(t3('Erreur lors de l\'évaluation', '评价时出错', 'Error submitting your review'), 'error');
                 console.error(e);
             }
         });
@@ -1174,7 +1224,7 @@
             }
 
             if (!reason) {
-                showToast('Veuillez sélectionner un motif', 'error');
+                showToast(t3('Veuillez sélectionner un motif', '请选择原因', 'Please select a reason'), 'error');
                 return;
             }
 
@@ -1216,11 +1266,11 @@
                 if (updateError) throw updateError;
 
                 closeModal('cancelModal');
-                showToast('Cours annulé ✓ (课时已退还)', 'success');
+                showToast(t3('Cours annulé ✓ (crédits restitués)', '课程已取消 ✓（课时已退还）', 'Course cancelled ✓ (credits refunded)'), 'success');
                 await loadData();
 
             } catch (e) {
-                showToast('Erreur lors de l\'annulation', 'error');
+                showToast(t3('Erreur lors de l\'annulation', '取消时出错', 'Error cancelling the course'), 'error');
                 console.error(e);
             }
         });
@@ -1238,11 +1288,11 @@
         });
 
         // ============================================================
-        // RETOUR (confirmation personnalisée trilingue)
+        // LOGOUT
         // ============================================================
-        document.getElementById('backHomeLink').addEventListener('click', async function(e) {
-            e.preventDefault();
-            if (window.MV && !(await MV.confirm({fr:'Retourner à la page du cours ?', zh:'返回课程页面？', en:'Return to the course page?'}, '', 'warning'))) return;
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.clear();
+            localStorage.removeItem('french_user');
             window.location.href = 'francais.html';
         });
 
