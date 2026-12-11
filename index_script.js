@@ -655,8 +655,9 @@ if (promoVideoEl) {
 // INIT
 // ============================================
 document.addEventListener('DOMContentLoaded', function() {
-  switchLanguage(currentLang);
+  // 汉堡先绑：语言切换抛错也不能让汉堡失效
   initHamburger();
+  try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[index] switchLanguage failed:', e); }
 });
 
 // 暴露给全局
