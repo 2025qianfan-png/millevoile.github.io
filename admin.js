@@ -3582,9 +3582,9 @@ function renderFrenchCourses() {
 
 function renderCourseCard(c, category) {
     const typeText = category === 'civique' ? getCiviqueTypeText(c.course_type) : getFrenchTypeText(c.course_type);
-    const teacherName = c.teacher?.name || '—';
+    const teacherName = dn(c.teacher, '—');
     const studentList = (c.students || []).map(s => dn(s));
-    const studentName = studentList.join(', ') || c.student?.name || '—';
+    const studentName = studentList.join(', ') || dn(c.student, '—');
 
     const statusMap = {
         'scheduled': '<span class="status-badge status-scheduled">' + t('filter.scheduled') + '</span>',
