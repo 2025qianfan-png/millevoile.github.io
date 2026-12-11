@@ -1546,7 +1546,7 @@
     }
     function refreshBtn(btn, input) {
         var shown = input.type === 'text';
-        btn.innerHTML = shown ? EYE_OFF : EYE;
+        btn.innerHTML = shown ? EYE : EYE_OFF;
         btn.setAttribute('aria-label', LABELS[curLang()][shown ? 'hide' : 'show']);
         btn.setAttribute('aria-pressed', shown ? 'true' : 'false');
         btn.title = btn.getAttribute('aria-label');
