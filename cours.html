@@ -870,7 +870,9 @@
 
                 const { data, error } = await query;
                 if (error) return [];
-                return data || [];
+                const rows = data || [];
+                await enrichNamesFromUsers(supabase, rows.flatMap(c => [c.teacher, c.student]));
+                return rows;
             } catch (error) {
                 return [];
             }
@@ -944,6 +946,7 @@
 
                 const teacher = course.teacher || null;
                 const student = course.student || null;
+                await enrichNamesFromUsers(supabase, [teacher, student]);
 
                 const hasTeacherEmail = teacher && teacher.email && teacher.email.trim() !== '';
                 const hasStudentEmail = student && student.email && student.email.trim() !== '';
@@ -1600,6 +1603,25 @@
         }
         // Nom d'affichage : prénom + nom d'abord, identifiant (name) en repli.
         function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
+        // Cette ancienne page lit les tables courses/students : teacher_id/student_id
+        // pointent sur students, où first_name/last_name peuvent manquer. Pour
+        // l'affichage uniquement, on relit prénom/nom dans users par identifiant
+        // (colonne name) ; introuvable ou vide = repli sur l'identifiant stocké.
+        // Les valeurs stockées et les liaisons ne sont pas modifiées.
+        async function enrichNamesFromUsers(supabase, people) {
+            try {
+                const list = (people || []).filter(p => p && p.name && !((p.first_name || p.frist_name || '') + (p.last_name || '')).trim());
+                if (!supabase || list.length === 0) return;
+                const names = [...new Set(list.map(p => p.name))];
+                const { data } = await supabase.from('users').select('*').in('name', names);
+                const byName = {};
+                (data || []).forEach(u => { byName[u.name] = u; });
+                list.forEach(p => {
+                    const u = byName[p.name];
+                    if (u) { p.first_name = u.first_name; p.frist_name = u.frist_name; p.last_name = u.last_name; }
+                });
+            } catch (e) { /* repli identifiant */ }
+        }
 
         function formatDateTime(dateStr) {
             if (!dateStr) return '-';
@@ -1768,6 +1790,7 @@
                 allCourses = coursesRes.data || [];
                 allStudents = studentsRes.data || [];
                 allTeachers = teachersRes.data || [];
+                await enrichNamesFromUsers(supabase, [...allStudents, ...allTeachers]);
 
                 filterTeacher.innerHTML = '<option value="">' + ct('filterAllTeachers') + '</option>' + 
                     allTeachers.map(t => `<option value="${t.id}">${escapeHtml(dn(t))}</option>`).join('');
