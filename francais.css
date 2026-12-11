@@ -1780,3 +1780,28 @@ body.menu-open {
         font-size: 1.1rem;
     }
 }
+
+/* ============================================
+   TARIFS
+   ============================================ */
+#tarifs {
+    padding: 50px 0 60px;
+}
+
+.pricing-card {
+    cursor: default;
+}
+
+.price-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--orange);
+    margin-top: auto;
+}
+
+.price-note {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 2px;
+}
