@@ -19,8 +19,8 @@ const CFG = {
 };
 const LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const LVX = ['Pré-A1', ...LV];
-const LVN = { 'Pré-A1': 'Débutant', A1: 'Découverte', A2: 'Survie', B1: 'Seuil', B2: 'Indépendant', C1: 'Autonome', C2: 'Maîtrise' };
-const NAMES = { listening: 'Compréhension orale', reading: 'Compréhension écrite', grammar: 'Grammaire', writing: 'Expression écrite', oral: 'Expression orale' };
+const LVN = { 'Pré-A1': { fr: 'Débutant', zh: '入门', en: 'Beginner' }, A1: { fr: 'Découverte', zh: '发现', en: 'Discovery' }, A2: { fr: 'Survie', zh: '生存', en: 'Survival' }, B1: { fr: 'Seuil', zh: '门槛', en: 'Threshold' }, B2: { fr: 'Indépendant', zh: '独立', en: 'Independent' }, C1: { fr: 'Autonome', zh: '自主', en: 'Autonomous' }, C2: { fr: 'Maîtrise', zh: '精通', en: 'Mastery' } };
+const NAMES = { listening: { fr: 'Compréhension orale', zh: '听力理解', en: 'Listening comprehension' }, reading: { fr: 'Compréhension écrite', zh: '阅读理解', en: 'Reading comprehension' }, grammar: { fr: 'Grammaire', zh: '语法', en: 'Grammar' }, writing: { fr: 'Expression écrite', zh: '书面表达', en: 'Written production' }, oral: { fr: 'Expression orale', zh: '口语表达', en: 'Speaking' } };
 const ORAL_MAX = { tache1: 180, tache2: 210, tache3: 210 };
 const $ = id => document.getElementById(id);
 const esc = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
@@ -29,6 +29,18 @@ const sb = () => window.supabaseAuth.getSupabaseClient();
 const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
 const S = { user: null, order: [], stage: -1, running: false, kind: null, plays: {}, listening: {}, reading: {}, grammar: {}, writing: {}, oral: null, res: {},
   ttsTok: 0, lTok: 0, lTimer: null, ttsPlaying: false, ttsPct: 0, oralBusy: false };
+
+// Langue d'interface (fr/zh/en) — meme cle siteLang que lang.js ; les contenus
+// pedagogiques (questions, sujets, consignes IA) restent en francais.
+function T3(v){
+  if(v&&typeof v==='object'){
+    var l='fr';
+    try{var s=(localStorage.getItem('siteLang')||'fr').toLowerCase();if(s.indexOf('zh')===0)l='zh';else if(s.indexOf('en')===0)l='en';}catch(e){}
+    return v[l]!=null?v[l]:(v.fr!=null?v.fr:'');
+  }
+  return v==null?'':v;
+}
+const nm = k => T3(NAMES[k]);
 
 function toast(m, t = 'info') {
   const c = $('toastContainer'), e = document.createElement('div');
@@ -46,7 +58,7 @@ function verifyUser() {
     return u;
   } catch (e) {
     document.querySelector('main').style.display = 'none';
-    toast('Veuillez vous connecter d\'abord', 'warning'); setTimeout(() => location.replace('/francais/'), 1500); return null;
+    toast(T3({fr:"Veuillez vous connecter d'abord", zh:"请先登录", en:"Please log in first"}), 'warning'); setTimeout(() => location.replace('/francais/'), 1500); return null;
   }
 }
 async function leave() { if (S.running && !(await MV.confirm({fr:'Quitter l\'examen ?', zh:'退出考试吗？', en:'Quit the exam?'}, {fr:'Votre progression sera perdue.', zh:'您的进度将会丢失。', en:'Your progress will be lost.'}, 'warning'))) return; S.running = false; stopAllAudio(); location.href = '/francais/'; }
@@ -57,16 +69,16 @@ function stopAllAudio() { stopTTS(); if (S.au) S.au.pause(); if ('speechSynthesi
 // ---------- Intro ----------
 function intro() {
   const nL = sum(CFG.listening.bank) + CFG.listening.ai.length, nR = sum(CFG.reading.lv), nG = sum(CFG.grammar.lv);
-  $('sIntro').innerHTML = `<div class="ex-card"><h2>Examen blanc de français</h2>
-  <p>Cet examen combine des questions de la banque d'exercices (A1 → C2) et des documents générés par l'IA. À la fin, l'IA analyse vos scores, leur poids dans l'examen et votre profil par niveau pour estimer votre niveau CECRL.</p>
+  $('sIntro').innerHTML = `<div class="ex-card"><h2>${T3({fr:'Examen blanc de français', zh:'法语模拟考试', en:'French mock exam'})}</h2>
+  <p>${T3({fr:"Cet examen combine des questions de la banque d'exercices (A1 → C2) et des documents générés par l'IA. À la fin, l'IA analyse vos scores, leur poids dans l'examen et votre profil par niveau pour estimer votre niveau CECRL.", zh:'本次考试结合题库题目（A1 → C2）和 AI 生成的材料。考试结束时，AI 将根据您的分数、各部分权重和各级别表现来评估您的 CECRL 水平。', en:'This exam combines questions from the exercise bank (A1 → C2) and AI-generated documents. At the end, the AI analyses your scores, their weight in the exam and your profile by level to estimate your CEFR level.'})}</p>
   <div class="ex-parts">
-   <div class="ex-part"><b>🎧 Compréhension orale</b>${nL} questions · lecture automatique, ${CFG.listening.plays} écoute(s) par document, sans retour en arrière</div>
-   <div class="ex-part"><b>📖 Compréhension écrite</b>${nR} questions</div>
-   <div class="ex-part"><b>📘 Grammaire</b>${nG} questions couvrant des points variés</div>
-   <div class="ex-part"><b>✍️ Expression écrite</b>1 sujet, corrigé par l'IA</div>
-   <div class="ex-part"><b>🎤 Expression orale</b>3 tâches (présentation, interaction, opinion) avec l'examinateur IA · micro requis</div></div>
-  <p style="font-size:.85rem;color:var(--text-light)">Durée estimée : 60–75 min. Aucune correction n'est affichée pendant l'examen. Ne fermez pas la page. Utilisez Chrome ou Edge pour la synthèse vocale.</p>
-  <div class="ex-actions"><button class="ex-btn" id="startBtn" onclick="startExam()"><i class="fas fa-play"></i> Commencer l'examen</button></div></div>`;
+   <div class="ex-part"><b>🎧 ${nm('listening')}</b>${nL} ${T3({fr:'questions · lecture automatique, ', zh:'道题 · 自动播放，', en:'questions · automatic playback, '})}${CFG.listening.plays} ${T3({fr:'écoute(s) par document, sans retour en arrière', zh:'次 / 每份材料，不可返回', en:'play(s) per document, no going back'})}</div>
+   <div class="ex-part"><b>📖 ${nm('reading')}</b>${nR} ${T3({fr:'questions', zh:'道题', en:'questions'})}</div>
+   <div class="ex-part"><b>📘 ${nm('grammar')}</b>${nG} ${T3({fr:'questions couvrant des points variés', zh:'道题，涵盖多个语法点', en:'questions covering a variety of points'})}</div>
+   <div class="ex-part"><b>✍️ ${nm('writing')}</b>${T3({fr:"1 sujet, corrigé par l'IA", zh:'1 个题目，由 AI 批改', en:'1 topic, corrected by AI'})}</div>
+   <div class="ex-part"><b>🎤 ${nm('oral')}</b>${T3({fr:"3 tâches (présentation, interaction, opinion) avec l'examinateur IA · micro requis", zh:'3 个任务（自我介绍、互动、发表观点），AI 考官 · 需要麦克风', en:'3 tasks (presentation, interaction, opinion) with the AI examiner · microphone required'})}</div></div>
+  <p style="font-size:.85rem;color:var(--text-light)">${T3({fr:"Durée estimée : 60–75 min. Aucune correction n'est affichée pendant l'examen. Ne fermez pas la page. Utilisez Chrome ou Edge pour la synthèse vocale.", zh:'预计时长：60–75 分钟。考试期间不显示任何批改。请勿关闭页面。语音合成请使用 Chrome 或 Edge 浏览器。', en:'Estimated duration: 60–75 min. No corrections are shown during the exam. Do not close the page. Use Chrome or Edge for speech synthesis.'})}</p>
+  <div class="ex-actions"><button class="ex-btn" id="startBtn" onclick="startExam()"><i class="fas fa-play"></i> ${T3({fr:"Commencer l'examen", zh:'开始考试', en:'Start the exam'})}</button></div></div>`;
 }
 
 // ---------- Banque (écoute / lecture) ----------
@@ -122,7 +134,7 @@ const FORMATS = ['dialogue entre deux personnes', 'annonce dans un lieu public',
 async function groqJSON(prompt, maxTokens = 6000, temp = .3) {
   const k = async n => { const { data } = await sb().from('app_config').select('value').eq('key', n).maybeSingle(); return data && data.value && data.value.trim(); };
   const key = (await k('groq_api_key')) || (await k('groq_api_key_oral'));
-  if (!key) throw new Error('Clé API non configurée');
+  if (!key) throw new Error(T3({fr:"Clé API non configurée", zh:"未配置 API 密钥", en:"API key not configured"}));
   const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
     body: JSON.stringify({ model: 'openai/gpt-oss-120b', temperature: temp, max_tokens: maxTokens, messages: [
@@ -172,7 +184,7 @@ async function buildListening() {
   if (ai.length < L.ai.length) {     // secours : compléter avec la banque (B1/B2)
     const lack = {}; L.ai.slice(ai.length).forEach(l => lack[l] = (lack[l] || 0) + 1);
     extra = pickBank(groups, lack, 2, used);
-    toast('Génération IA incomplète : questions complétées avec la banque', 'warning');
+    toast(T3({fr:"Génération IA incomplète : questions complétées avec la banque", zh:"AI 生成不完整：已用题库题目补齐", en:"AI generation incomplete: questions completed from the bank"}), 'warning');
   }
   return mkQ(byLevel([...bank, ...ai, ...extra]));
 }
@@ -202,7 +214,7 @@ async function buildGrammar() {
     try {
       const [ex, tp] = await Promise.all([sa.getGrammarExercises(l), sa.getGrammarTopics ? sa.getGrammarTopics(l).catch(() => []) : []]);
       const tm = {}; (tp || []).forEach(t => tm[t.id] = t);
-      return { l, list: (ex || []).filter(validG).map(e => ({ e, l, key: gKey(e), label: (tm[e.topic_id] && tm[e.topic_id].title) || e.topic_title || e.sub_category || e.category || 'Divers' })) };
+      return { l, list: (ex || []).filter(validG).map(e => ({ e, l, key: gKey(e), label: (tm[e.topic_id] && tm[e.topic_id].title) || e.topic_title || e.sub_category || e.category || T3({fr:"Divers", zh:"其他", en:"Other"}) })) };
     } catch (err) { console.warn('Grammaire', l, err); return { l, list: [] }; }
   }));
   const pool = {}; per.forEach(p => pool[p.l] = p.list);
@@ -239,24 +251,24 @@ async function pickOral() {
 }
 
 async function startExam() {
-  const steps = [['l', 'Écoute : tirage de la banque + génération des documents audio par l\'IA'], ['r', 'Lecture'], ['g', 'Grammaire'], ['w', 'Écriture'], ['o', 'Oral (3 tâches)']], done = new Set();
-  const paint = () => $('sIntro').innerHTML = `<div class="ex-card ex-wait"><div class="ex-spinner"></div><h2 style="margin-top:16px">Préparation de l'examen…</h2><p>Génération des questions par l'IA, cela peut prendre 10–30 secondes. Ne fermez pas la page.</p>
+  const steps = [['l', T3({fr:'Écoute : tirage de la banque + génération des documents audio par l\'IA', zh:'听力：从题库抽题 + AI 生成音频材料', en:'Listening: drawing from the bank + AI-generated audio documents'})], ['r', T3({fr:'Lecture', zh:'阅读', en:'Reading'})], ['g', T3({fr:'Grammaire', zh:'语法', en:'Grammar'})], ['w', T3({fr:'Écriture', zh:'写作', en:'Writing'})], ['o', T3({fr:'Oral (3 tâches)', zh:'口语（3 个任务）', en:'Speaking (3 tasks)'})]], done = new Set();
+  const paint = () => $('sIntro').innerHTML = `<div class="ex-card ex-wait"><div class="ex-spinner"></div><h2 style="margin-top:16px">${T3({fr:'Préparation de l\'examen…', zh:'正在准备考试…', en:'Preparing the exam…'})}</h2><p>${T3({fr:'Génération des questions par l\'IA, cela peut prendre 10–30 secondes. Ne fermez pas la page.', zh:'AI 正在生成题目，可能需要 10–30 秒。请勿关闭页面。', en:'The AI is generating the questions; this may take 10–30 seconds. Do not close the page.'})}</p>
     <ul class="ex-prep">${steps.map(([k, t]) => `<li class="${done.has(k) ? 'ok' : ''}">${done.has(k) ? '✅' : '<span class="ex-dotspin"></span>'} ${t}</li>`).join('')}</ul></div>`;
   const track = (k, p) => p.then(x => { done.add(k); paint(); return x; });
   paint();
   try {
-    const [l, r, g, w, o] = await Promise.all([track('l', buildListening()), track('r', buildReading()), track('g', buildGrammar().catch(e => { console.error(e); toast('Grammaire indisponible : ' + e.message, 'warning'); return { items: [] }; })), track('w', pickWriting()), track('o', pickOral())]);
+    const [l, r, g, w, o] = await Promise.all([track('l', buildListening()), track('r', buildReading()), track('g', buildGrammar().catch(e => { console.error(e); toast(T3({fr:"Grammaire indisponible : ", zh:"语法部分不可用：", en:"Grammar unavailable: "}) + e.message, 'warning'); return { items: [] }; })), track('w', pickWriting()), track('o', pickOral())]);
     S.listening = l; S.reading = r; S.grammar = g; S.writing = w; S.oral = o;
     S.order = [l.items.length && 'listening', r.items.length && 'reading', g.items.length && 'grammar', S.writing && 'writing', S.oral && 'oral'].filter(Boolean);
-    if (!S.order.length) { toast('Aucune question disponible dans la banque', 'error'); intro(); return; }
+    if (!S.order.length) { toast(T3({fr:"Aucune question disponible dans la banque", zh:"题库中没有可用题目", en:"No questions available in the bank"}), 'error'); intro(); return; }
     S.t0 = Date.now(); S.running = true; S.stage = -1; next();
-  } catch (e) { console.error(e); toast('Erreur : ' + e.message, 'error'); intro(); }
+  } catch (e) { console.error(e); toast(T3({fr:"Erreur : ", zh:"错误：", en:"Error: "}) + e.message, 'error'); intro(); }
 }
 function next() {
   stopAllAudio();
   S.stage++;
   $('steps').style.display = 'flex';
-  $('steps').innerHTML = S.order.map((k, i) => `<span class="ex-step ${i === S.stage ? 'on' : i < S.stage ? 'done' : ''}">${NAMES[k]}</span>`).join('');
+  $('steps').innerHTML = S.order.map((k, i) => `<span class="ex-step ${i === S.stage ? 'on' : i < S.stage ? 'done' : ''}">${nm(k)}</span>`).join('');
   const k = S.order[S.stage];
   if (!k) return finishExam();
   if (k === 'listening') { S.kind = k; S[k].i = 0; show('sQuiz'); listenIntro(); }
@@ -272,7 +284,7 @@ function renderQ() {
   if (K === 'listening') {
     if (S.curAudio !== t.id) { stopAllAudio(); S.curAudio = t.id; if (!t.tts) { S.au = S.au || new Audio(); S.au.src = t.audio_url; } }
     S.plays[t.id] = S.plays[t.id] || 0;
-    left = `<div class="audio-card"><div class="audio-header"><span class="audio-title">Document audio</span><span class="audio-title" id="plays"></span></div>
+    left = `<div class="audio-card"><div class="audio-header"><span class="audio-title">${T3({fr:'Document audio', zh:'音频材料', en:'Audio document'})}</span><span class="audio-title" id="plays"></span></div>
       ${t.image_url ? `<div class="audio-image"><img src="${esc(t.image_url)}" alt=""></div>` : ''}
       <div class="audio-player"><button class="btn-play" id="playBtn" onclick="togglePlay()"><i class="fas fa-play"></i></button>
       <div class="audio-progress"><div class="progress-bar"><div class="progress-fill" id="pf"></div></div></div></div></div>`;
@@ -280,13 +292,13 @@ function renderQ() {
     left = `<div class="audio-card"><h3 style="margin-bottom:8px">${esc(t.title || '')}</h3><div class="ex-article">${t.image_url ? `<img src="${esc(t.image_url)}" alt="">` : ''}${esc(t.content || '').replace(/\n/g, '<br>')}</div></div>`;
   }
   const q = it.q, fill = K === 'grammar' && q.type === 'fill_blank';
-  if (fill) body = `<div class="answer-area"><input class="ex-input" id="gInput" value="${esc(Q.ans[Q.i] || '')}" oninput="gType(this.value)" placeholder="Écrivez votre réponse…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+  if (fill) body = `<div class="answer-area"><input class="ex-input" id="gInput" value="${esc(Q.ans[Q.i] || '')}" oninput="gType(this.value)" placeholder="${T3({fr:'Écrivez votre réponse…', zh:'请写下您的答案…', en:'Write your answer…'})}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
   else body = `<div class="answer-area"><div class="options-grid">${opts(q).map((o, i) => `<div class="option-item ${Q.ans[Q.i] === i ? 'selected' : ''}" onclick="pick(${i})"><span class="option-label">${'ABCD'[i]}. ${K === 'grammar' ? esc(o) : esc(clean(o))}</span></div>`).join('')}</div></div>`;
   const panel = `<div class="exercise-panel" ${left ? '' : 'style="max-width:760px;margin:0 auto"'}>
-    <div class="exercise-header"><span class="exercise-counter">${NAMES[K]} — Question ${Q.i + 1} / ${Q.items.length}</span></div>
+    <div class="exercise-header"><span class="exercise-counter">${nm(K)} — ${T3({fr:'Question', zh:'题目', en:'Question'})} ${Q.i + 1} / ${Q.items.length}</span></div>
     <div class="question-text">${esc(q.question)}</div>${body}
-    <div class="exercise-actions"><button class="btn-next" onclick="go(-1)" ${Q.i ? '' : 'disabled'}><i class="fas fa-arrow-left"></i> Précédent</button>
-    <button class="btn-check" onclick="${last ? 'endQuiz()' : 'go(1)'}">${last ? '<i class="fas fa-flag-checkered"></i> Terminer' : 'Suivant <i class="fas fa-arrow-right"></i>'}</button></div>
+    <div class="exercise-actions"><button class="btn-next" onclick="go(-1)" ${Q.i ? '' : 'disabled'}><i class="fas fa-arrow-left"></i> ${T3({fr:'Précédent', zh:'上一题', en:'Previous'})}</button>
+    <button class="btn-check" onclick="${last ? 'endQuiz()' : 'go(1)'}">${last ? '<i class="fas fa-flag-checkered"></i> ' + T3({fr:'Terminer', zh:'交卷', en:'Finish'}) : T3({fr:'Suivant', zh:'下一题', en:'Next'}) + ' <i class="fas fa-arrow-right"></i>'}</button></div>
     <div class="ex-dots">${Q.items.map((_, i) => `<button class="ex-dot ${i === Q.i ? 'cur' : answered(Q.ans[i]) ? 'ans' : ''}" data-i="${i}" onclick="jump(${i})">${i + 1}</button>`).join('')}</div></div>`;
   $('sQuiz').innerHTML = left ? `<div class="ex-2"><div id="qLeft">${left}</div>${panel}</div>` : panel;
   if (K === 'listening') refreshPlay();
@@ -306,7 +318,7 @@ function refreshPlay() {
   const t = curText(), b = $('playBtn'), p = $('plays'), f = $('pf'); if (!b) return;
   const playing = t.tts ? S.ttsPlaying : (S.au && !S.au.paused);
   b.innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
-  if (p) p.textContent = `Écoutes restantes : ${CFG.maxPlays - (S.plays[t.id] || 0)}`;
+  if (p) p.textContent = `${T3({fr:'Écoutes restantes : ', zh:'剩余收听次数：', en:'Plays remaining: '})}${CFG.maxPlays - (S.plays[t.id] || 0)}`;
   if (f) f.style.width = (t.tts ? S.ttsPct : (S.au && S.au.duration ? S.au.currentTime / S.au.duration * 100 : 0)) + '%';
   if (!t.tts && S.au) {
     S.au.ontimeupdate = () => { const x = $('pf'); if (x && S.au.duration) x.style.width = S.au.currentTime / S.au.duration * 100 + '%'; };
@@ -341,14 +353,14 @@ function playScript(t, cb) {
 function togglePlay() {
   const t = curText(), a = S.au;
   if (t.tts) {
-    if (!('speechSynthesis' in window)) return toast('Synthèse vocale non disponible : utilisez Chrome ou Edge', 'error');
+    if (!('speechSynthesis' in window)) return toast(T3({fr:"Synthèse vocale non disponible : utilisez Chrome ou Edge", zh:"语音合成不可用：请使用 Chrome 或 Edge", en:"Speech synthesis unavailable: use Chrome or Edge"}), 'error');
     if (S.ttsPlaying) { stopTTS(); return refreshPlay(); }
-    if (S.plays[t.id] >= CFG.maxPlays) return toast('Nombre d\'écoutes maximal atteint', 'warning');
+    if (S.plays[t.id] >= CFG.maxPlays) return toast(T3({fr:"Nombre d'écoutes maximal atteint", zh:"已达到最大收听次数", en:"Maximum number of plays reached"}), 'warning');
     S.plays[t.id]++; playScript(t); return refreshPlay();
   }
   if (!a.paused) { a.pause(); return refreshPlay(); }
   if (a.currentTime === 0 || a.ended) {
-    if (S.plays[t.id] >= CFG.maxPlays) return toast('Nombre d\'écoutes maximal atteint', 'warning');
+    if (S.plays[t.id] >= CFG.maxPlays) return toast(T3({fr:"Nombre d'écoutes maximal atteint", zh:"已达到最大收听次数", en:"Maximum number of plays reached"}), 'warning');
     S.plays[t.id]++;
   }
   a.play(); refreshPlay();
@@ -357,39 +369,40 @@ function togglePlay() {
 // --- Écoute en lecture automatique : pas de bouton lecture, pas de retour en arrière
 function listenIntro() {
   const L = CFG.listening, n = S.listening.items.length;
-  $('sQuiz').innerHTML = `<div class="ex-card" style="max-width:720px;margin:0 auto"><h2>🎧 Compréhension orale</h2>
-    <p>${n} documents. Chaque document est lu <b>automatiquement ${L.plays} fois</b>. Vous avez ensuite <b>${L.answerSec} secondes</b> pour répondre (vous pouvez aussi répondre pendant l'audio).</p>
-    <ul class="ex-list"><li>Pas de bouton « lecture » et pas de retour en arrière.</li><li>Sans réponse à la fin du temps, on passe automatiquement au document suivant (la question compte comme fausse).</li><li>Vérifiez que le son de votre appareil est activé.</li></ul>
-    <div class="ex-actions"><button class="ex-btn" onclick="lStart()"><i class="fas fa-headphones"></i> Commencer l'écoute</button></div></div>`;
+  $('sQuiz').innerHTML = `<div class="ex-card" style="max-width:720px;margin:0 auto"><h2>🎧 ${nm('listening')}</h2>
+    <p>${n} ${T3({fr:'documents. Chaque document est lu', zh:'份材料。每份材料将', en:'documents. Each document is played'})} <b>${T3({fr:'automatiquement', zh:'自动播放', en:'automatically'})} ${L.plays} ${T3({fr:'fois', zh:'次', en:'time(s)'})}</b>. ${T3({fr:'Vous avez ensuite', zh:'之后您有', en:'You then have'})} <b>${L.answerSec} ${T3({fr:'secondes', zh:'秒', en:'seconds'})}</b> ${T3({fr:"pour répondre (vous pouvez aussi répondre pendant l'audio).", zh:'作答（也可以在播放时作答）。', en:'to answer (you can also answer during the audio).'})}</p>
+    <ul class="ex-list"><li>${T3({fr:'Pas de bouton « lecture » et pas de retour en arrière.', zh:'没有播放按钮，不可返回。', en:'No play button and no going back.'})}</li><li>${T3({fr:"Sans réponse à la fin du temps, on passe automatiquement au document suivant (la question compte comme fausse).", zh:'时间结束仍未作答，将自动进入下一份材料（该题计为错误）。', en:'If you do not answer in time, the next document starts automatically (the question counts as wrong).'})}</li><li>${T3({fr:"Vérifiez que le son de votre appareil est activé.", zh:'请确认您的设备声音已开启。', en:'Check that your device sound is on.'})}</li></ul>
+    <div class="ex-actions"><button class="ex-btn" onclick="lStart()"><i class="fas fa-headphones"></i> ${T3({fr:"Commencer l'écoute", zh:'开始听力', en:'Start listening'})}</button></div></div>`;
 }
+
 function lStart() { S.listening.i = 0; renderL(); }
 function lStat(h) { const e = $('lStat'); if (e) e.innerHTML = h; }
 function renderL() {
   const Q = S.listening, it = Q.items[Q.i], t = it.text, q = it.q, last = Q.i === Q.items.length - 1;
   stopAllAudio(); clearInterval(S.lTimer); const tok = ++S.lTok;
-  $('sQuiz').innerHTML = `<div class="ex-2"><div><div class="audio-card"><div class="audio-header"><span class="audio-title">Document audio ${Q.i + 1} / ${Q.items.length}</span></div>
+  $('sQuiz').innerHTML = `<div class="ex-2"><div><div class="audio-card"><div class="audio-header"><span class="audio-title">${T3({fr:'Document audio', zh:'音频材料', en:'Audio document'})} ${Q.i + 1} / ${Q.items.length}</span></div>
       ${t.image_url ? `<div class="audio-image"><img src="${esc(t.image_url)}" alt=""></div>` : ''}
       <div class="ex-lstat" id="lStat">⏳</div><div class="audio-progress" style="margin-top:10px"><div class="progress-bar"><div class="progress-fill" id="pf"></div></div></div></div></div>
-    <div class="exercise-panel"><div class="exercise-header"><span class="exercise-counter">${NAMES.listening} — Question ${Q.i + 1} / ${Q.items.length}</span></div>
+    <div class="exercise-panel"><div class="exercise-header"><span class="exercise-counter">${nm('listening')} — ${T3({fr:'Question', zh:'题目', en:'Question'})} ${Q.i + 1} / ${Q.items.length}</span></div>
       <div class="question-text">${esc(q.question)}</div>
       <div class="answer-area"><div class="options-grid" id="lOpts">${opts(q).map((o, i) => `<div class="option-item ${Q.ans[Q.i] === i ? 'selected' : ''}" onclick="pickL(${i})"><span class="option-label">${'ABCD'[i]}. ${esc(clean(o))}</span></div>`).join('')}</div></div>
-      <div class="exercise-actions"><button class="btn-check" onclick="lAdvance()">${last ? '<i class="fas fa-flag-checkered"></i> Terminer l\'écoute' : 'Question suivante <i class="fas fa-arrow-right"></i>'}</button></div>
-      <p style="font-size:.78rem;color:var(--text-muted);margin-top:10px">Pas de retour en arrière possible.</p></div></div>`;
+      <div class="exercise-actions"><button class="btn-check" onclick="lAdvance()">${last ? '<i class="fas fa-flag-checkered"></i> ' + T3({fr:'Terminer l\'écoute', zh:'结束听力', en:'Finish listening'}) : T3({fr:'Question suivante', zh:'下一题', en:'Next question'}) + ' <i class="fas fa-arrow-right"></i>'}</button></div>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:10px">${T3({fr:'Pas de retour en arrière possible.', zh:'不可返回。', en:'No going back.'})}</p></div></div>`;
   let n = 0; const plays = CFG.listening.plays;
   const playOnce = () => {
     if (tok !== S.lTok) return;
-    n++; lStat(`🔊 Écoute en cours${plays > 1 ? ` (${n}/${plays})` : ''}…`);
+    n++; lStat(`🔊 ${T3({fr:'Écoute en cours', zh:'正在播放', en:'Listening in progress'})}${plays > 1 ? ` (${n}/${plays})` : ''}…`);
     const f = $('pf'); if (f) f.style.width = '0%';
     const done = () => { if (tok !== S.lTok) return; if (n < plays) setTimeout(playOnce, 3000); else lCountdown(tok); };
     if (t.tts) {
-      if (!('speechSynthesis' in window)) return lStat('⚠️ Synthèse vocale indisponible (utilisez Chrome/Edge)'), lCountdown(tok);
+      if (!('speechSynthesis' in window)) return lStat(T3({fr:"⚠️ Synthèse vocale indisponible (utilisez Chrome/Edge)", zh:"⚠️ 语音合成不可用（请使用 Chrome/Edge）", en:"⚠️ Speech synthesis unavailable (use Chrome/Edge)"})), lCountdown(tok);
       playScript(t, done);
     } else {
       const a = S.au = S.au || new Audio(); a.onended = done; a.onerror = done;
       a.ontimeupdate = () => { const x = $('pf'); if (x && a.duration) x.style.width = a.currentTime / a.duration * 100 + '%'; };
       a.src = t.audio_url; a.currentTime = 0;
       const pr = a.play();
-      if (pr && pr.catch) pr.catch(() => { S.lRetry = playOnce; lStat('⚠️ Lecture bloquée par le navigateur <button class="ex-btn" style="padding:6px 16px;margin-left:8px" onclick="S.lRetry()">▶ Lancer</button>'); });
+      if (pr && pr.catch) pr.catch(() => { S.lRetry = playOnce; lStat(T3({fr:'⚠️ Lecture bloquée par le navigateur ', zh:'⚠️ 浏览器阻止了播放 ', en:'⚠️ Playback blocked by the browser '}) + '<button class="ex-btn" style="padding:6px 16px;margin-left:8px" onclick="S.lRetry()">▶ ' + T3({fr:'Lancer', zh:'播放', en:'Play'}) + '</button>'); });
     }
   };
   playOnce();
@@ -397,7 +410,7 @@ function renderL() {
 function lCountdown(tok) {
   if (tok !== S.lTok) return;
   const total = CFG.listening.answerSec; let s = total;
-  const show = () => { lStat(`⏳ Répondez : <b>${s} s</b>`); const f = $('pf'); if (f) f.style.width = s / total * 100 + '%'; };
+  const show = () => { lStat(`⏳ ${T3({fr:'Répondez : ', zh:'请作答：', en:'Answer: '})}<b>${s} s</b>`); const f = $('pf'); if (f) f.style.width = s / total * 100 + '%'; };
   show(); clearInterval(S.lTimer);
   S.lTimer = setInterval(() => { if (tok !== S.lTok) return clearInterval(S.lTimer); s--; show(); if (s <= 0) { clearInterval(S.lTimer); lAdvance(); } }, 1000);
 }
@@ -431,7 +444,7 @@ function scoreQuiz(Q, K) {
     if (g) { const tp = topics[it.topic] = topics[it.topic] || { c: 0, t: 0 }; tp.t++; if (ok) tp.c++; }
     if (ok) c++; else wrong.push({
       niveau: it.level, point: g ? it.topic : '', question: q.question,
-      reponse_eleve: !answered(a) ? '(sans réponse)' : (q.type === 'fill_blank' ? a : (g ? opts(q)[a] : clean(opts(q)[a]))),
+      reponse_eleve: !answered(a) ? T3({fr:"(sans réponse)", zh:"（未作答）", en:"(no answer)"}) : (q.type === 'fill_blank' ? a : (g ? opts(q)[a] : clean(opts(q)[a]))),
       bonne_reponse: g ? (q.type === 'multiple_choice' && /^[A-D]$/i.test(String(q.correct_answer).trim()) ? opts(q)[ci(q)] : q.correct_answer) : clean(opts(q)[ci(q)] ?? q.correct_answer),
       explication: q.explanation || '', transcription: transcriptOf(it.text), src: it.src });
   });
@@ -447,13 +460,13 @@ async function endQuiz() {
 // ---------- Écriture ----------
 function enterWriting() {
   const { topic: t } = S.writing; show('sWriting');
-  $('sWriting').innerHTML = `<div class="ex-2"><div class="ex-card"><h2>✍️ ${esc(t.title)}</h2><p>${esc(t.description)}</p><p style="margin-top:10px"><b>📏 ${t.word_min}-${t.word_max} mots</b></p></div>
-  <div class="ex-card"><textarea class="ex-area" id="wArea" placeholder="Écrivez votre texte ici…" oninput="wc()"></textarea>
-  <div class="ex-actions"><span id="wCount" style="align-self:center;font-weight:600">0 mot</span><span style="flex:1"></span>
-  <button class="ex-btn sec" onclick="endWriting(true)">Passer</button><button class="ex-btn" onclick="endWriting()">Valider et continuer</button></div></div></div>`;
+  $('sWriting').innerHTML = `<div class="ex-2"><div class="ex-card"><h2>✍️ ${esc(t.title)}</h2><p>${esc(t.description)}</p><p style="margin-top:10px"><b>📏 ${t.word_min}-${t.word_max} ${T3({fr:'mots', zh:'词', en:'words'})}</b></p></div>
+  <div class="ex-card"><textarea class="ex-area" id="wArea" placeholder="${T3({fr:'Écrivez votre texte ici…', zh:'请在这里写下您的文本…', en:'Write your text here…'})}" oninput="wc()"></textarea>
+  <div class="ex-actions"><span id="wCount" style="align-self:center;font-weight:600">${T3({fr:'0 mot', zh:'0 词', en:'0 words'})}</span><span style="flex:1"></span>
+  <button class="ex-btn sec" onclick="endWriting(true)">${T3({fr:'Passer', zh:'跳过', en:'Skip'})}</button><button class="ex-btn" onclick="endWriting()">${T3({fr:'Valider et continuer', zh:'确认并继续', en:'Submit and continue'})}</button></div></div></div>`;
 }
 const words = s => s.trim() ? s.trim().split(/\s+/).length : 0;
-function wc() { $('wCount').textContent = words($('wArea').value) + ' mots'; }
+function wc() { $('wCount').textContent = words($('wArea').value) + ' ' + T3({fr:'mots', zh:'词', en:'words'}); }
 async function endWriting(skip) {
   const txt = $('wArea').value;
   if (skip && !(await MV.confirm({fr:'Passer l\'écriture ?', zh:'跳过写作吗？', en:'Skip the writing task?'}, {fr:'Elle comptera 0.', zh:'该部分将计 0 分。', en:'It will count as 0.'}, 'warning'))) return;
@@ -503,41 +516,41 @@ function oralTimerStart(T) {
 function enterOral() { show('sOral'); renderOralTask(); }
 function renderOralTask() {
   const o = S.oral, T = curT(), t = T.topic, inf = T.info, last = o.i === o.tasks.length - 1, max = ORAL_MAX[T.code] || 180;
-  $('sOral').innerHTML = `<div class="ex-card ex-oralhead"><div><h2>🎤 Tâche ${o.i + 1} / ${o.tasks.length} · ${esc(inf.task_name_fr || T.code)}</h2><p>${esc(inf.task_description_fr || '')}</p></div>
-    <div class="ex-badges"><span class="ex-badge"><i class="fas fa-clock"></i> ${esc(inf.duration_minutes || Math.round(max / 60))} min</span>${inf.framework_fr ? `<span class="ex-badge"><i class="fas fa-route"></i> ${esc(inf.framework_fr)}</span>` : ''}</div></div>
+  $('sOral').innerHTML = `<div class="ex-card ex-oralhead"><div><h2>🎤 ${T3({fr:'Tâche', zh:'任务', en:'Task'})} ${o.i + 1} / ${o.tasks.length} · ${esc(inf.task_name_fr || T.code)}</h2><p>${esc(inf.task_description_fr || '')}</p></div>
+    <div class="ex-badges"><span class="ex-badge"><i class="fas fa-clock"></i> ${esc(inf.duration_minutes || Math.round(max / 60))} ${T3({fr:'min', zh:'分钟', en:'min'})}</span>${inf.framework_fr ? `<span class="ex-badge"><i class="fas fa-route"></i> ${esc(inf.framework_fr)}</span>` : ''}</div></div>
   <div class="ex-2"><div class="ex-card"><h2>${esc(t.title_fr)}</h2>
-    ${t.scenario_fr ? `<div class="ex-scn"><b>🎭 Scénario</b><p>${esc(t.scenario_fr)}</p>${CFG.oralShowZh && t.scenario_zh ? `<p class="ex-zh">${esc(t.scenario_zh)}</p>` : ''}</div>` : ''}
-    <div class="ex-scn"><b>📌 ${T.code === 'tache2' ? 'Votre mission' : 'Question de l\'examinateur'}</b><p>« ${esc(t.prompt_fr)} »</p>${CFG.oralShowZh && t.prompt_zh ? `<p class="ex-zh">${esc(t.prompt_zh)}</p>` : ''}</div>
-    ${CFG.oralShowFocus && t.examiner_focus_fr ? `<div class="ex-scn"><b>🎯 Ce que l'examinateur cherche</b><p>${esc(t.examiner_focus_fr)}</p></div>` : ''}
-    <p style="margin-top:8px;font-size:.82rem;color:var(--text-muted)">Cliquez sur le micro pour répondre, puis sur « Arrêter ». L'examinateur vous relancera comme au vrai examen.</p></div>
+    ${t.scenario_fr ? `<div class="ex-scn"><b>🎭 ${T3({fr:'Scénario', zh:'情景', en:'Scenario'})}</b><p>${esc(t.scenario_fr)}</p>${CFG.oralShowZh && t.scenario_zh ? `<p class="ex-zh">${esc(t.scenario_zh)}</p>` : ''}</div>` : ''}
+    <div class="ex-scn"><b>📌 ${T.code === 'tache2' ? T3({fr:'Votre mission', zh:'您的任务', en:'Your task'}) : T3({fr:'Question de l\'examinateur', zh:'考官提问', en:'Examiner question'})}</b><p>« ${esc(t.prompt_fr)} »</p>${CFG.oralShowZh && t.prompt_zh ? `<p class="ex-zh">${esc(t.prompt_zh)}</p>` : ''}</div>
+    ${CFG.oralShowFocus && t.examiner_focus_fr ? `<div class="ex-scn"><b>🎯 ${T3({fr:"Ce que l'examinateur cherche", zh:'考官关注的要点', en:'What the examiner is looking for'})}</b><p>${esc(t.examiner_focus_fr)}</p></div>` : ''}
+    <p style="margin-top:8px;font-size:.82rem;color:var(--text-muted)">${T3({fr:'Cliquez sur le micro pour répondre, puis sur « Arrêter ». L\'examinateur vous relancera comme au vrai examen.', zh:'点击麦克风回答，然后点击“停止”。考官会像在真实考试中一样继续提问。', en:'Click the microphone to answer, then click “Stop”. The examiner will prompt you again, as in the real exam.'})}</p></div>
   <div class="ex-card"><div class="ex-timer" id="oTimerBar"><i class="fas fa-clock"></i> <span id="oTimer">0:00</span> <small>/ ${Math.floor(max / 60)}:${String(max % 60).padStart(2, '0')}</small></div>
     <div class="ex-chat" id="chat"></div><div id="oStatus" style="font-size:.85rem;min-height:22px"></div>
-    <div class="ex-actions"><button class="ex-btn" id="micBtn" onclick="toggleMic()"><i class="fas fa-microphone"></i> Parler</button><button class="ex-btn sec" onclick="resetOral()"><i class="fas fa-redo"></i> Recommencer</button><span style="flex:1"></span>
-    <button class="ex-btn sec" onclick="nextOral(true)">Passer</button><button class="ex-btn" onclick="nextOral()">${last ? 'Terminer l\'oral' : 'Tâche suivante <i class="fas fa-arrow-right"></i>'}</button></div></div></div>`;
+    <div class="ex-actions"><button class="ex-btn" id="micBtn" onclick="toggleMic()"><i class="fas fa-microphone"></i> ${T3({fr:'Parler', zh:'说话', en:'Speak'})}</button><button class="ex-btn sec" onclick="resetOral()"><i class="fas fa-redo"></i> ${T3({fr:'Recommencer', zh:'重新开始', en:'Restart'})}</button><span style="flex:1"></span>
+    <button class="ex-btn sec" onclick="nextOral(true)">${T3({fr:'Passer', zh:'跳过', en:'Skip'})}</button><button class="ex-btn" onclick="nextOral()">${last ? T3({fr:'Terminer l\'oral', zh:'结束口语', en:'Finish speaking'}) : T3({fr:'Tâche suivante', zh:'下一个任务', en:'Next task'}) + ' <i class="fas fa-arrow-right"></i>'}</button></div></div></div>`;
   drawChat(); oralTimerStart(T); oralOpen(T);
 }
 async function oralOpen(T) {
   if (T.chat.length) return;
-  const st = $('oStatus'); st.textContent = '🤖 L\'examinateur vous parle…'; S.oralBusy = true;
+  const st = $('oStatus'); st.textContent = T3({fr:"🤖 L'examinateur vous parle…", zh:"🤖 考官正在跟您说话…", en:"🤖 The examiner is speaking to you…"}); S.oralBusy = true;
   try {
     const r = extractTextAndMood(await window.supabaseAuth.examinerReplyOral(T.code, T.topic.prompt_fr, T.topic.title_fr, T.topic.scenario_fr || '', '', []));
-    if (!r.text || r.text.length < 3) throw new Error('Réponse IA vide');
+    if (!r.text || r.text.length < 3) throw new Error(T3({fr:"Réponse IA vide", zh:"AI 回复为空", en:"Empty AI reply"}));
     if (curT() !== T) return;
-    T.examiner = r.examiner; T.chat.push({ role: 'ai', text: r.text, mood: r.mood }); drawChat(); speak(r.text, T.examiner); $('oStatus').textContent = '🎤 À vous de répondre. Appuyez sur le micro.';
+    T.examiner = r.examiner; T.chat.push({ role: 'ai', text: r.text, mood: r.mood }); drawChat(); speak(r.text, T.examiner); $('oStatus').textContent = T3({fr:"🎤 À vous de répondre. Appuyez sur le micro.", zh:"🎤 轮到您回答了。请按麦克风。", en:"🎤 Your turn. Press the microphone."});
   } catch (e) { console.error(e); const s = $('oStatus'); if (s) s.textContent = '❌ ' + e.message; }
   finally { S.oralBusy = false; }
 }
 function drawChat() {
   const c = $('chat'); if (!c) return; const T = curT();
-  c.innerHTML = T.chat.length ? T.chat.map((m, i) => `<div class="ex-msg ${m.role}"><small>${m.role === 'user' ? 'Vous' : 'Examinateur'}</small><br>${esc(m.text)}${m.role === 'ai' ? ` <button class="ex-replay" onclick="replayMsg(${i})" title="Réécouter">🔊</button>` : ''}</div>`).join('') : '<p style="text-align:center;color:var(--text-muted);margin-top:90px"><i class="fas fa-comments"></i> L\'examinateur va commencer…</p>';
+  c.innerHTML = T.chat.length ? T.chat.map((m, i) => `<div class="ex-msg ${m.role}"><small>${m.role === 'user' ? T3({fr:'Vous', zh:'您', en:'You'}) : T3({fr:'Examinateur', zh:'考官', en:'Examiner'})}</small><br>${esc(m.text)}${m.role === 'ai' ? ` <button class="ex-replay" onclick="replayMsg(${i})" title="${T3({fr:'Réécouter', zh:'重听', en:'Listen again'})}">🔊</button>` : ''}</div>`).join('') : '<p style="text-align:center;color:var(--text-muted);margin-top:90px"><i class="fas fa-comments"></i> ' + T3({fr:"L'examinateur va commencer…", zh:'考官马上开始…', en:'The examiner is about to start…'}) + '</p>';
   c.scrollTop = c.scrollHeight;
 }
 function replayMsg(i) { const T = curT(), m = T.chat[i]; if (m && m.role === 'ai') speak(m.text, T.examiner); }
-function micUI(rec) { const b = $('micBtn'); if (b) b.innerHTML = rec ? '<i class="fas fa-stop"></i> Arrêter' : '<i class="fas fa-microphone"></i> Parler'; }
+function micUI(rec) { const b = $('micBtn'); if (b) b.innerHTML = rec ? '<i class="fas fa-stop"></i> ' + T3({fr:'Arrêter', zh:'停止', en:'Stop'}) : '<i class="fas fa-microphone"></i> ' + T3({fr:'Parler', zh:'说话', en:'Speak'}); }
 function micCleanup() { clearInterval(REC.iv); clearTimeout(REC.to); if (REC.ctx) REC.ctx.close().catch(() => {}); REC.iv = REC.to = REC.ctx = null; }
 async function toggleMic() {
   const T = curT();
-  if (REC.mr && REC.mr.state === 'recording') { REC.mr.stop(); micUI(false); $('oStatus').textContent = '⏳ Traitement…'; return; }
+  if (REC.mr && REC.mr.state === 'recording') { REC.mr.stop(); micUI(false); $('oStatus').textContent = T3({fr:"⏳ Traitement…", zh:"⏳ 处理中…", en:"⏳ Processing…"}); return; }
   if (S.oralBusy) return;
   try {
     speechSynthesis.cancel();
@@ -551,34 +564,34 @@ async function toggleMic() {
       REC.ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = REC.ctx.createAnalyser(); REC.ctx.createMediaStreamSource(st).connect(an);
       const arr = new Uint8Array(an.frequencyBinCount);
       REC.iv = setInterval(() => { an.getByteFrequencyData(arr); if (arr.reduce((a, b) => a + b, 0) / arr.length > 15) REC.spoke = true; }, 200);
-      REC.to = setTimeout(() => { if (!REC.spoke && $('oStatus')) $('oStatus').textContent = '🤫 L\'examinateur attend votre réponse…'; }, 5000);
+      REC.to = setTimeout(() => { if (!REC.spoke && $('oStatus')) $('oStatus').textContent = T3({fr:"🤫 L'examinateur attend votre réponse…", zh:"🤫 考官在等您的回答…", en:"🤫 The examiner is waiting for your answer…"}); }, 5000);
     } catch (e) { /* détection de silence facultative */ }
-    mr.start(); if (!T.t0) T.t0 = Date.now(); micUI(true); $('oStatus').textContent = '🔴 Enregistrement…';
-  } catch (e) { toast('Micro non autorisé', 'error'); }
+    mr.start(); if (!T.t0) T.t0 = Date.now(); micUI(true); $('oStatus').textContent = T3({fr:"🔴 Enregistrement…", zh:"🔴 录音中…", en:"🔴 Recording…"});
+  } catch (e) { toast(T3({fr:"Micro non autorisé", zh:"未授权使用麦克风", en:"Microphone not allowed"}), 'error'); }
 }
 async function oralTurn(T, blob) {
   S.oralBusy = true; const st = () => $('oStatus');
   try {
     const txt = await window.supabaseAuth.transcribeAudioOral(blob);
-    if (!txt || txt.trim().length < 2) { if (st()) st().textContent = '❌ Aucune parole détectée'; return; }
-    T.chat.push({ role: 'user', text: txt }); if (curT() === T) drawChat(); if (st()) st().textContent = '🤖 L\'examinateur répond…';
+    if (!txt || txt.trim().length < 2) { if (st()) st().textContent = T3({fr:"❌ Aucune parole détectée", zh:"❌ 未检测到语音", en:"❌ No speech detected"}); return; }
+    T.chat.push({ role: 'user', text: txt }); if (curT() === T) drawChat(); if (st()) st().textContent = T3({fr:"🤖 L'examinateur répond…", zh:"🤖 考官正在回复…", en:"🤖 The examiner is replying…"});
     const r = extractTextAndMood(await window.supabaseAuth.examinerReplyOral(T.code, T.topic.prompt_fr, T.topic.title_fr, T.topic.scenario_fr || '', '', T.chat));
-    if (!r.text || r.text.length < 3) throw new Error('Réponse IA vide');
-    T.chat.push({ role: 'ai', text: r.text, mood: r.mood }); if (curT() === T) { drawChat(); speak(r.text, T.examiner); if (st()) st().textContent = '🎤 À vous. Appuyez sur le micro.'; }
+    if (!r.text || r.text.length < 3) throw new Error(T3({fr:"Réponse IA vide", zh:"AI 回复为空", en:"Empty AI reply"}));
+    T.chat.push({ role: 'ai', text: r.text, mood: r.mood }); if (curT() === T) { drawChat(); speak(r.text, T.examiner); if (st()) st().textContent = T3({fr:"🎤 À vous. Appuyez sur le micro.", zh:"🎤 轮到您了。请按麦克风。", en:"🎤 Your turn. Press the microphone."}); }
   } catch (e) { console.error(e); if (st()) st().textContent = '❌ ' + e.message; }
   finally { S.oralBusy = false; }
 }
 async function resetOral() {
   const T = curT();
-  if (REC.mr && REC.mr.state === 'recording') return toast('Arrêtez d\'abord l\'enregistrement', 'warning');
-  if (S.oralBusy) return toast('Patientez un instant…', 'warning');
+  if (REC.mr && REC.mr.state === 'recording') return toast(T3({fr:"Arrêtez d'abord l'enregistrement", zh:"请先停止录音", en:"Stop the recording first"}), 'warning');
+  if (S.oralBusy) return toast(T3({fr:"Patientez un instant…", zh:"请稍等…", en:"Please wait a moment…"}), 'warning');
   if (T.chat.length > 1 && !(await MV.confirm({fr:'Effacer la conversation de cette tâche ?', zh:'清除本任务的对话吗？', en:'Clear this task\'s conversation?'}, '', 'warning'))) return;
   speechSynthesis.cancel(); T.chat = []; T.t0 = null; T.examiner = null; drawChat(); oralTimerStart(T); oralOpen(T);
 }
 async function nextOral(skip) {
   const o = S.oral, T = curT(), n = T.chat.filter(m => m.role === 'user').length, last = o.i === o.tasks.length - 1;
-  if (REC.mr && REC.mr.state === 'recording') return toast('Arrêtez d\'abord l\'enregistrement', 'warning');
-  if (S.oralBusy) return toast('Patientez un instant…', 'warning');
+  if (REC.mr && REC.mr.state === 'recording') return toast(T3({fr:"Arrêtez d'abord l'enregistrement", zh:"请先停止录音", en:"Stop the recording first"}), 'warning');
+  if (S.oralBusy) return toast(T3({fr:"Patientez un instant…", zh:"请稍等…", en:"Please wait a moment…"}), 'warning');
   if (skip) { if (!(await MV.confirm({fr:'Passer cette tâche ?', zh:'跳过本任务吗？', en:'Skip this task?'}, {fr:'Elle comptera 0.', zh:'该任务将计 0 分。', en:'It will count as 0.'}, 'warning'))) return; T.skipped = true; }
   else if (!n) { if (!(await MV.confirm({fr:'Vous n\'avez pas parlé. Cette tâche comptera 0. Continuer ?', zh:'您还没有开口说话，本任务将计 0 分，继续吗？', en:'You have not spoken yet. This task will count as 0. Continue?'}, '', 'warning'))) return; T.skipped = true; }
   T.dur = T.t0 ? Math.round((Date.now() - T.t0) / 1000) : 0; oralTimerStop(); speechSynthesis.cancel();
@@ -599,9 +612,9 @@ function buildSections() {
   ['listening', 'reading', 'grammar'].forEach(k => { const r = R[k]; if (r) out.push({ k, raw: `${r.c}/${r.n}`, pct: r.pct, w: W[k], level: r.level, by: r.by }); });
   if (S.writing) {
     const r = R.writing;
-    if (!(r && r.error)) out.push({ k: 'writing', raw: r && r.score != null ? `${r.score}/20` : 'Non rédigé', pct: r && r.score != null ? r.score / 20 * 100 : 0, w: W.writing, level: r ? (r.level || lvFromScore(r.score) || 'Pré-A1') : 'Pré-A1', skipped: !r });
+    if (!(r && r.error)) out.push({ k: 'writing', raw: r && r.score != null ? `${r.score}/20` : T3({fr:"Non rédigé", zh:"未作答", en:"Not written"}), pct: r && r.score != null ? r.score / 20 * 100 : 0, w: W.writing, level: r ? (r.level || lvFromScore(r.score) || 'Pré-A1') : 'Pré-A1', skipped: !r });
   }
-  if (S.oral && R.oral && R.oral.score != null) out.push({ k: 'oral', raw: `${R.oral.score}/20 (moy. ${R.oral.tasks.length} tâches)`, pct: R.oral.score / 20 * 100, w: W.oral, level: R.oral.level, skipped: R.oral.allSkipped });
+  if (S.oral && R.oral && R.oral.score != null) out.push({ k: 'oral', raw: `${R.oral.score}/20 (${T3({fr:'moy. ', zh:'平均', en:'avg. '})}${R.oral.tasks.length} ${T3({fr:'tâches', zh:'个任务', en:'tasks'})})`, pct: R.oral.score / 20 * 100, w: W.oral, level: R.oral.level, skipped: R.oral.allSkipped });
   return out;
 }
 const globalScore = sec => { const tw = sec.reduce((a, s) => a + s.w, 0); return tw ? Math.round(sec.reduce((a, s) => a + s.pct * s.w, 0) / tw) : 0; };
@@ -610,17 +623,17 @@ const byStr = by => LV.filter(l => by[l] && by[l].t).map(l => `${l} ${by[l].c}/$
 
 async function finishExam() {
   S.running = false; stopAllAudio(); show('sEval'); $('steps').style.display = 'none';
-  const msg = t => $('sEval').innerHTML = `<div class="ex-card ex-wait"><i class="fas fa-spinner fa-spin"></i><h2 style="margin-top:14px">Évaluation en cours…</h2><p>${t}</p></div>`;
+  const msg = t => $('sEval').innerHTML = `<div class="ex-card ex-wait"><i class="fas fa-spinner fa-spin"></i><h2 style="margin-top:14px">${T3({fr:'Évaluation en cours…', zh:'正在评估…', en:'Evaluation in progress…'})}</h2><p>${t}</p></div>`;
   const w = S.writing, o = S.oral, R = S.res;
   if (w && words(w.text) >= 3) {
-    msg('Correction de votre production écrite…');
+    msg(T3({fr:"Correction de votre production écrite…", zh:"正在批改您的书面表达…", en:"Correcting your written production…"}));
     try { R.writing = { ...parseEval(await window.supabaseAuth.callAI(window.supabaseAuth.getWritingPrompt(w.task, w.topic.title, w.topic.word_min, w.topic.word_max), w.text)), words: words(w.text) }; }
     catch (e) { console.error(e); R.writing = { error: e.message }; }
   }
   if (o) {
     for (let k = 0; k < o.tasks.length; k++) {
       const T = o.tasks[k]; if (T.skipped) continue;
-      msg(`Évaluation de l'oral — tâche ${k + 1} / ${o.tasks.length}…`);
+      msg(`${T3({fr:'Évaluation de l\'oral — tâche ', zh:'正在评估口语 — 任务 ', en:'Evaluating speaking — task '})}${k + 1} / ${o.tasks.length}…`);
       for (let i = 0; i < 2 && !T.res; i++) {
         try { T.res = await window.supabaseAuth.evaluateOralAnswer(T.code, T.topic.prompt_fr, T.chat, T.dur); }
         catch (e) { console.error(e); await new Promise(r => setTimeout(r, 3000)); }
@@ -631,10 +644,10 @@ async function finishExam() {
     R.oral = { tasks: o.tasks.map(T => ({ code: T.code, title: T.topic.title_fr, skipped: T.skipped, score: T.res ? T.res.score : null, level: T.res ? T.res.level : null, feedback: T.res ? T.res.feedback : '' })), score: sc, level: sc == null ? null : (lvFromScore(sc) || 'Pré-A1'), allSkipped: o.tasks.every(T => T.skipped) };
   }
 
-  msg('Analyse de vos résultats et rédaction du bilan…');
+  msg(T3({fr:"Analyse de vos résultats et rédaction du bilan…", zh:"正在分析您的成绩并撰写总结…", en:"Analysing your results and writing the report…"}));
   const sec = buildSections(), tw = sec.reduce((a, s) => a + s.w, 0), score = globalScore(sec), data = { score_global_pondere: `${score}/100`, epreuves: [] };
   sec.forEach(s => {
-    const e = { epreuve: NAMES[s.k], score_brut: s.raw, pourcentage: Math.round(s.pct) + '%', poids_dans_examen: Math.round(s.w / tw * 100) + '%', points_apportes_au_score_global: +(s.pct * s.w / tw).toFixed(1) };
+    const e = { epreuve: NAMES[s.k].fr, score_brut: s.raw, pourcentage: Math.round(s.pct) + '%', poids_dans_examen: Math.round(s.w / tw * 100) + '%', points_apportes_au_score_global: +(s.pct * s.w / tw).toFixed(1) };
     const r = R[s.k];
     if (r && r.by) {
       e.reussite_par_niveau_des_questions = Object.fromEntries(LV.filter(l => r.by[l].t).map(l => [l, `${r.by[l].c}/${r.by[l].t}`]));
@@ -655,37 +668,38 @@ async function finishExam() {
     `5. Les niveaux par compétence et le niveau global doivent être cohérents avec ton analyse écrite.\n` +
     `Réponds UNIQUEMENT avec ce JSON (niveaux parmi Pré-A1, A1, A2, B1, B2, C1, C2) :\n` +
     `{"niveau_global":"B1","confiance":"faible|moyenne|élevée","niveau_par_competence":{"listening":"","reading":"","grammar":"","writing":"","oral":""},"calcul_niveau":"3-5 phrases en français expliquant comment tu passes des scores/poids/niveaux au niveau global","resume":"3-4 phrases en français","resume_zh":"2-3 phrases en chinois","points_forts":["..."],"points_faibles":["..."],"analyse":{"listening":"1-2 phrases","reading":"","grammar":"","writing":"","oral":""},"plan_etude":["4 conseils concrets"],"prediction_tcf":"1-2 phrases sur le TCF/DELF visé"}`;
-  try { R.ai = await groqJSON(prompt, 6000, .2); } catch (e) { console.error(e); R.ai = null; toast('Bilan IA indisponible, résultat local affiché', 'warning'); }
+  try { R.ai = await groqJSON(prompt, 6000, .2); } catch (e) { console.error(e); R.ai = null; toast(T3({fr:"Bilan IA indisponible, résultat local affiché", zh:"AI 总结不可用，显示本地结果", en:"AI report unavailable, showing local result"}), 'warning'); }
   result(sec, score);
 }
 
 // ---------- Résultat ----------
-function result(sec, score) {
+function result(sec, score, save) {
+  S._sec = sec; S._score = score;
   const R = S.res, ai = R.ai, tw = sec.reduce((a, s) => a + s.w, 0) || 1;
   const global = (ai && validLv(ai.niveau_global) && ai.niveau_global) || localGlobal(sec);
   const lvOf = s => (ai && ai.niveau_par_competence && validLv(ai.niveau_par_competence[s.k]) && ai.niveau_par_competence[s.k]) || s.level;
   const li = a => a && a.length ? `<ul class="ex-list">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const ex = ['listening', 'reading', 'grammar'].filter(k => R[k] && R[k].wrong.length)
-    .map(k => `<details><summary>${NAMES[k]} — erreurs (${R[k].wrong.length})</summary>${R[k].wrong.map(w => `<div class="ex-box"><b>[${w.niveau}${w.point ? ' · ' + esc(w.point) : ''}] ${esc(w.question)}</b>\nVotre réponse : ${esc(w.reponse_eleve)}\nBonne réponse : ${esc(w.bonne_reponse)}${w.explication ? '\n💡 ' + esc(w.explication) : ''}${w.transcription ? '\n🎧 Transcription : ' + esc(w.transcription) : ''}</div>`).join('')}</details>`).join('');
+    .map(k => `<details><summary>${nm(k)} — ${T3({fr:'erreurs', zh:'错误', en:'errors'})} (${R[k].wrong.length})</summary>${R[k].wrong.map(w => `<div class="ex-box"><b>[${w.niveau}${w.point ? ' · ' + esc(w.point) : ''}] ${esc(w.question)}</b>\n${T3({fr:'Votre réponse : ', zh:'您的答案：', en:'Your answer: '})}${esc(w.reponse_eleve)}\n${T3({fr:'Bonne réponse : ', zh:'正确答案：', en:'Correct answer: '})}${esc(w.bonne_reponse)}${w.explication ? '\n💡 ' + esc(w.explication) : ''}${w.transcription ? '\n🎧 ' + T3({fr:'Transcription : ', zh:'听力原文：', en:'Transcript: '}) + esc(w.transcription) : ''}</div>`).join('')}</details>`).join('');
   const gt = R.grammar && R.grammar.topics ? Object.entries(R.grammar.topics).map(([k, v]) => `<span class="ex-chip ${v.c === v.t ? 'ok' : v.c === 0 ? 'ko' : ''}">${esc(k)} ${v.c}/${v.t}</span>`).join('') : '';
-  $('sResult').innerHTML = `<div class="ex-card ex-hero"><p style="color:var(--text-muted)">Votre niveau estimé</p><div class="ex-level">${global}</div>
-    <p><b>${LVN[global] || ''}</b> · Score global pondéré ${score}/100${ai && ai.confiance ? ` · fiabilité ${esc(ai.confiance)}` : ''}</p>
-    <div class="ex-skills">${sec.map(s => `<div class="ex-skill"><span>${NAMES[s.k]}</span><b>${lvOf(s)}</b><small>${esc(s.raw)} · ${Math.round(s.pct)} %</small></div>`).join('')}</div></div>
-  <div class="ex-card"><h2>📊 Scores et pondération</h2><div style="overflow-x:auto"><table class="ex-table"><thead><tr><th>Épreuve</th><th>Score</th><th>%</th><th>Poids</th><th>Points</th><th>Niveau</th></tr></thead><tbody>
-    ${sec.map(s => `<tr><td>${NAMES[s.k]}${s.by ? `<br><small>${byStr(s.by)}</small>` : ''}</td><td>${esc(s.raw)}</td><td>${Math.round(s.pct)} %</td><td>${Math.round(s.w / tw * 100)} %</td><td>${(s.pct * s.w / tw).toFixed(1)}</td><td><b>${lvOf(s)}</b></td></tr>`).join('')}
-    <tr class="tot"><td colspan="4"><b>Total pondéré</b></td><td><b>${score}</b> / 100</td><td><b>${global}</b></td></tr></tbody></table></div>
-    ${gt ? `<p style="margin-top:12px"><b>Grammaire par point :</b></p><div class="ex-chips">${gt}</div>` : ''}</div>
-  ${ai ? `<div class="ex-card"><h2>🧠 Bilan de l'IA</h2>${ai.calcul_niveau ? `<p><b>Comment le niveau est établi :</b> ${esc(ai.calcul_niveau)}</p>` : ''}<p style="margin-top:8px">${esc(ai.resume)}</p>${ai.resume_zh ? `<p style="margin-top:8px;color:var(--text-light)">${esc(ai.resume_zh)}</p>` : ''}
-    <h3 style="margin-top:14px">✅ Points forts</h3>${li(ai.points_forts)}<h3 style="margin-top:10px">🔧 À améliorer</h3>${li(ai.points_faibles)}
-    <h3 style="margin-top:10px">📚 Plan d'étude</h3>${li(ai.plan_etude)}${ai.prediction_tcf ? `<p style="margin-top:10px"><b>🎯</b> ${esc(ai.prediction_tcf)}</p>` : ''}
-    ${ai.analyse ? Object.keys(ai.analyse).map(k => ai.analyse[k] ? `<p style="margin-top:6px"><b>${NAMES[k] || k} :</b> ${esc(ai.analyse[k])}</p>` : '').join('') : ''}</div>` : ''}
-  <div class="ex-card"><h2>🔍 Détails</h2>${ex}
-    ${R.writing && R.writing.feedback ? `<details><summary>Expression écrite — texte et correction</summary><div class="ex-box">${esc(S.writing.text)}</div><div class="ex-box">${esc(R.writing.feedback)}</div></details>` : ''}
-    ${S.oral ? S.oral.tasks.map((T, i) => `<details><summary>Expression orale — tâche ${i + 1} : ${esc(T.topic.title_fr)}${T.skipped ? ' (non passée)' : T.res && T.res.score != null ? ` · ${T.res.score}/20` : ''}</summary>${T.skipped ? '' : `<div class="ex-box">${esc(T.chat.map(m => (m.role === 'user' ? 'Vous : ' : 'Examinateur : ') + m.text).join('\n'))}</div><div class="ex-box">${esc(T.res ? T.res.feedback : 'Évaluation indisponible')}</div>`}</details>`).join('') : ''}
-    <div class="ex-actions"><button class="ex-btn" onclick="location.reload()"><i class="fas fa-redo"></i> Nouvel examen</button><button class="ex-btn sec" onclick="location.href='/francais/'">Retour</button></div></div>`;
+  $('sResult').innerHTML = `<div class="ex-card ex-hero"><p style="color:var(--text-muted)">${T3({fr:'Votre niveau estimé', zh:'您的预估水平', en:'Your estimated level'})}</p><div class="ex-level">${global}</div>
+    <p><b>${T3(LVN[global]) || ''}</b> · ${T3({fr:'Score global pondéré', zh:'加权总分', en:'Weighted overall score'})} ${score}/100${ai && ai.confiance ? ` · ${T3({fr:'fiabilité', zh:'可信度', en:'reliability'})} ${esc(ai.confiance)}` : ''}</p>
+    <div class="ex-skills">${sec.map(s => `<div class="ex-skill"><span>${nm(s.k)}</span><b>${lvOf(s)}</b><small>${esc(s.raw)} · ${Math.round(s.pct)} %</small></div>`).join('')}</div></div>
+  <div class="ex-card"><h2>📊 ${T3({fr:'Scores et pondération', zh:'分数与权重', en:'Scores and weighting'})}</h2><div style="overflow-x:auto"><table class="ex-table"><thead><tr><th>${T3({fr:'Épreuve', zh:'考试部分', en:'Section'})}</th><th>${T3({fr:'Score', zh:'分数', en:'Score'})}</th><th>%</th><th>${T3({fr:'Poids', zh:'权重', en:'Weight'})}</th><th>${T3({fr:'Points', zh:'得分', en:'Points'})}</th><th>${T3({fr:'Niveau', zh:'水平', en:'Level'})}</th></tr></thead><tbody>
+    ${sec.map(s => `<tr><td>${nm(s.k)}${s.by ? `<br><small>${byStr(s.by)}</small>` : ''}</td><td>${esc(s.raw)}</td><td>${Math.round(s.pct)} %</td><td>${Math.round(s.w / tw * 100)} %</td><td>${(s.pct * s.w / tw).toFixed(1)}</td><td><b>${lvOf(s)}</b></td></tr>`).join('')}
+    <tr class="tot"><td colspan="4"><b>${T3({fr:'Total pondéré', zh:'加权总分', en:'Weighted total'})}</b></td><td><b>${score}</b> / 100</td><td><b>${global}</b></td></tr></tbody></table></div>
+    ${gt ? `<p style="margin-top:12px"><b>${T3({fr:'Grammaire par point :', zh:'按语法点统计：', en:'Grammar by topic:'})}</b></p><div class="ex-chips">${gt}</div>` : ''}</div>
+  ${ai ? `<div class="ex-card"><h2>🧠 ${T3({fr:"Bilan de l'IA", zh:'AI 总结', en:'AI report'})}</h2>${ai.calcul_niveau ? `<p><b>${T3({fr:'Comment le niveau est établi :', zh:'水平如何确定：', en:'How the level is determined:'})}</b> ${esc(ai.calcul_niveau)}</p>` : ''}<p style="margin-top:8px">${esc(ai.resume)}</p>${ai.resume_zh ? `<p style="margin-top:8px;color:var(--text-light)">${esc(ai.resume_zh)}</p>` : ''}
+    <h3 style="margin-top:14px">✅ ${T3({fr:'Points forts', zh:'优点', en:'Strengths'})}</h3>${li(ai.points_forts)}<h3 style="margin-top:10px">🔧 ${T3({fr:'À améliorer', zh:'需要改进', en:'To improve'})}</h3>${li(ai.points_faibles)}
+    <h3 style="margin-top:10px">📚 ${T3({fr:"Plan d'étude", zh:'学习计划', en:'Study plan'})}</h3>${li(ai.plan_etude)}${ai.prediction_tcf ? `<p style="margin-top:10px"><b>🎯</b> ${esc(ai.prediction_tcf)}</p>` : ''}
+    ${ai.analyse ? Object.keys(ai.analyse).map(k => ai.analyse[k] ? `<p style="margin-top:6px"><b>${nm(k) || k} :</b> ${esc(ai.analyse[k])}</p>` : '').join('') : ''}</div>` : ''}
+  <div class="ex-card"><h2>🔍 ${T3({fr:'Détails', zh:'详情', en:'Details'})}</h2>${ex}
+    ${R.writing && R.writing.feedback ? `<details><summary>${T3({fr:'Expression écrite — texte et correction', zh:'书面表达 — 文本与批改', en:'Written production — text and correction'})}</summary><div class="ex-box">${esc(S.writing.text)}</div><div class="ex-box">${esc(R.writing.feedback)}</div></details>` : ''}
+    ${S.oral ? S.oral.tasks.map((T, i) => `<details><summary>${T3({fr:'Expression orale — tâche', zh:'口语表达 — 任务', en:'Speaking — task'})} ${i + 1} : ${esc(T.topic.title_fr)}${T.skipped ? ' (' + T3({fr:'non passée', zh:'未参加', en:'not taken'}) + ')' : T.res && T.res.score != null ? ` · ${T.res.score}/20` : ''}</summary>${T.skipped ? '' : `<div class="ex-box">${esc(T.chat.map(m => (m.role === 'user' ? T3({fr:'Vous : ', zh:'您：', en:'You: '}) : T3({fr:'Examinateur : ', zh:'考官：', en:'Examiner: '})) + m.text).join('\n'))}</div><div class="ex-box">${esc(T.res ? T.res.feedback : T3({fr:'Évaluation indisponible', zh:'评估不可用', en:'Evaluation unavailable'}))}</div>`}</details>`).join('') : ''}
+    <div class="ex-actions"><button class="ex-btn" onclick="location.reload()"><i class="fas fa-redo"></i> ${T3({fr:'Nouvel examen', zh:'新的考试', en:'New exam'})}</button><button class="ex-btn sec" onclick="location.href='/francais/'">${T3({fr:'Retour', zh:'返回', en:'Back'})}</button></div></div>`;
   show('sResult');
   const pack = k => R[k] && { c: R[k].c, n: R[k].n, by: R[k].by };
-  sb().from('fle_mock_exams').insert([{ user_id: String(S.user.userId || S.user.id || 'unknown'), user_name: S.user.name || 'Élève', global_level: global, score, duration_seconds: Math.round((Date.now() - S.t0) / 1000),
+  if (save !== false) sb().from('fle_mock_exams').insert([{ user_id: String(S.user.userId || S.user.id || 'unknown'), user_name: S.user.name || T3({fr:'Élève', zh:'学生', en:'Student'}), global_level: global, score, duration_seconds: Math.round((Date.now() - S.t0) / 1000),
     details: { sections: sec.map(s => ({ k: s.k, raw: s.raw, pct: Math.round(s.pct), w: s.w, level: lvOf(s) })), ai, listening: pack('listening'), reading: pack('reading'), grammar: R.grammar && { c: R.grammar.c, n: R.grammar.n, by: R.grammar.by, topics: R.grammar.topics }, oral: R.oral && { score: R.oral.score, tasks: R.oral.tasks.map(t => ({ code: t.code, score: t.score, level: t.level, skipped: t.skipped })) } } }]).then(r => r.error && console.warn('Sauvegarde ignorée :', r.error.message));
 }
 
@@ -736,10 +750,26 @@ function initHamburger() {
     });
 }
 
+// Changement de langue : re-rendre l'écran courant (sans perdre l'état ; pas de
+// re-rendu pendant l'écoute auto ni pendant l'oral — appliqué à l'étape suivante).
+document.addEventListener('mv:langchange', function(){
+  if ($('sIntro') && $('sIntro').style.display !== 'none') { intro(); return; }
+  if ($('sQuiz') && $('sQuiz').style.display !== 'none') {
+    if (S.kind === 'reading' || S.kind === 'grammar') renderQ();
+    return;
+  }
+  if ($('sWriting') && $('sWriting').style.display !== 'none') {
+    var v = $('wArea') ? $('wArea').value : '';
+    enterWriting(); if ($('wArea')) { $('wArea').value = v; wc(); }
+    return;
+  }
+  if ($('sResult') && $('sResult').style.display !== 'none' && S._sec) { result(S._sec, S._score, false); return; }
+});
+
 document.addEventListener('DOMContentLoaded', async () => {
   initHamburger();
   const u = verifyUser(); if (!u) return;
-  S.user = u; $('userName').textContent = u.name || 'Élève';
+  S.user = u; $('userName').textContent = u.name || T3({fr:'Élève', zh:'学生', en:'Student'});
   for (let i = 0; i < 20 && !window.supabaseAuth; i++) await new Promise(r => setTimeout(r, 200));
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
   intro();
