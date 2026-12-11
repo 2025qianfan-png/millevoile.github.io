@@ -34,7 +34,11 @@
             padding: 0;
         }
 
-        html,
+        /* NAV-20261211-fix2: overflow-x:hidden must NOT be on html —
+           on iOS Safari it turns html into the scroll container and
+           breaks position:sticky on .main-nav, so the nav stops
+           following. examen-civique hides overflow on body only and
+           its nav follows — match it. */
         body {
             overflow-x: hidden;
         }
@@ -99,17 +103,18 @@
         .lang-btn {
             background: var(--white);
             border: none;
-            padding: 8px 16px;
+            padding: 6px 12px;
             border-radius: 20px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 0.9rem;
             box-shadow: var(--shadow);
             transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 8px;
-            min-width: 70px;
-            min-height: 44px;
+            gap: 6px;
+            min-width: 60px;
+            min-height: 38px;
             justify-content: center;
         }
 
@@ -135,18 +140,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
+            padding: 8px 20px;
         }
 
         .logo {
             font-family: 'Montserrat', sans-serif;
             font-weight: 700;
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             color: var(--primary-blue);
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .logo i {
@@ -159,10 +164,10 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 5px;
-            width: 44px;
-            height: 44px;
-            min-width: 44px;
+            gap: 4px;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
             background: transparent;
             border: none;
             cursor: pointer;
@@ -173,15 +178,15 @@
 
         .hamburger span {
             display: block;
-            width: 22px;
-            height: 2.5px;
+            width: 20px;
+            height: 2px;
             background-color: var(--primary-blue);
             border-radius: 2px;
             transition: transform 0.3s ease, opacity 0.3s ease;
         }
 
         .hamburger.active span:nth-child(1) {
-            transform: translateY(7.5px) rotate(45deg);
+            transform: translateY(6px) rotate(45deg);
         }
 
         .hamburger.active span:nth-child(2) {
@@ -189,7 +194,7 @@
         }
 
         .hamburger.active span:nth-child(3) {
-            transform: translateY(-7.5px) rotate(-45deg);
+            transform: translateY(-6px) rotate(-45deg);
         }
 
         body.menu-open {
@@ -659,7 +664,7 @@
                 left: 50%;
                 transform: translateX(-50%);
                 z-index: 1;
-                font-size: 1.15rem;
+                font-size: 1.05rem;
                 max-width: 48vw;
                 overflow: hidden;
                 white-space: nowrap;
@@ -720,9 +725,10 @@
             }
 
             .lang-btn {
-                padding: 6px 10px;
-                font-size: 0.8rem;
-                min-width: 44px;
+                padding: 5px 8px;
+                font-size: 0.75rem;
+                min-width: 40px;
+                min-height: 36px;
             }
 
             .lang-btn i {
