@@ -809,6 +809,7 @@
     </div>
 </div>
 
+<script src="lang.js"></script>
 <script>
 // =====================================================================
 //  TRADUCTIONS
@@ -977,7 +978,7 @@ const LANG = {
 // =====================================================================
 //  CONFIGURATION
 // =====================================================================
-let currentLang = 'fr';
+let currentLang = (window.MVLang ? MVLang.get() : 'fr');
 let selectedHours = 16;
 let selectedPrice = 200;
 let selectedPayment = null;
@@ -999,6 +1000,8 @@ let nameCheckTimeout = null;
 // =====================================================================
 function setLang(lang) {
     currentLang = lang;
+    try { localStorage.setItem('siteLang', lang); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
     const t = LANG[lang];
 
     document.querySelectorAll('.lang-toggle button').forEach(b => {
@@ -1673,6 +1676,8 @@ form.addEventListener('submit', async function(e) {
 //  INIT
 // =====================================================================
 document.addEventListener('DOMContentLoaded', function() {
+    // Langue du site (siteLang)
+    setLang(currentLang);
     let attempts = 0;
     const checkSupabase = setInterval(() => {
         attempts++;

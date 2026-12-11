@@ -153,6 +153,15 @@
         width: 100%;
     }
 
+    /* Sélecteur de langue dans la navigation (lang.js, clé siteLang) */
+    .main-nav .language-control {
+        margin: 12px 0 0;
+    }
+    .main-nav .lang-btn {
+        padding: 6px 18px;
+        width: auto;
+    }
+
     .back-home {
         display: inline-flex;
         align-items: center;
@@ -853,14 +862,6 @@
             <a href="thematique-culture.html" class="back-home">
                 <i class="fas fa-arrow-left"></i> Retour à l'accueil
             </a>
-        </div>
-    </nav>
-
-
-
-    <!-- Main Content - 以下是您原有的所有内容，完全保持不变 -->
-    <main class="main-content" id="mainContent">
-        <div class="container">
             <!-- Language Control -->
             <div class="language-control">
                 <button class="lang-btn active" data-lang="fr">
@@ -870,6 +871,14 @@
                     <i class="fas fa-language"></i> 中文
                 </button>
             </div>
+        </div>
+    </nav>
+
+
+
+    <!-- Main Content - 以下是您原有的所有内容，完全保持不变 -->
+    <main class="main-content" id="mainContent">
+        <div class="container">
 
             <!-- Table Section - 完全不变 -->
             <section class="table-section">
@@ -1453,6 +1462,7 @@
         </div>
     </footer>
 
+    <script src="lang.js"></script>
     <script>
         
         // ============ 未登录 → 404（优先执行）============
@@ -1576,7 +1586,7 @@
         };
 
         let currentStudent = null;
-        let currentLanguage = 'fr';
+        let currentLanguage = (window.MVLang ? MVLang.get() : 'fr');
         
         // Mindmap zoom functionality - 保持不变
         let zoomLevel1 = 1;
@@ -1630,7 +1640,7 @@ function() {
     if (mainContent) mainContent.style.display = 'block';
     
     // 初始化语言
-    updateLanguage('fr');
+    updateLanguage(currentLanguage);
     
     // 初始化思维导图光标
     if (mindmapContainer1) mindmapContainer1.style.cursor = 'grab';
@@ -1662,6 +1672,10 @@ function() {
                 
                 // 更新当前语言
                 currentLanguage = this.getAttribute('data-lang');
+
+                try { localStorage.setItem('siteLang', currentLanguage); } catch (e) {}
+
+                try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: currentLanguage } })); } catch (e) {}
                 
                 // 更新所有内容
                 updateLanguage(currentLanguage);

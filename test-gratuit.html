@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <!-- EmailJS库 -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="lang.js"></script>
 <script>
       // 禁止右键
     document.addEventListener('contextmenu', function (e) {
@@ -1402,17 +1403,18 @@ h1, h2, h3, h4 {
 <!-- Test Header -->
 <header class="test-header" style="display: none;">
   <div class="container">
-    <h1>Test Civique Français</h1>
-    <p>Examen blanc pour la carte de séjour pluriannuelle</p>
+    <h1 data-i18n="test.titleGratuit">Test Civique Français</h1>
+    <p data-i18n="test.subGratuit">Examen blanc pour la carte de séjour pluriannuelle</p>
     <div class="header-actions">
+      <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
       <button class="btn" onclick="showInstructions()">
-        <i class="fas fa-info-circle"></i> Instructions
+        <i class="fas fa-info-circle"></i> <span data-i18n="test.instructions">Instructions</span>
       </button>
       <button class="btn" onclick="restartTest()">
-        <i class="fas fa-redo"></i> Recommencer
+        <i class="fas fa-redo"></i> <span data-i18n="test.restart">Recommencer</span>
       </button>
       <button class="btn btn-primary" onclick="goBackToHome()">
-        <i class="fas fa-home"></i> Retour à l'accueil
+        <i class="fas fa-home"></i> <span data-i18n="test.homeLong">Retour à l'accueil</span>
       </button>
     </div>
   </div>
@@ -1505,7 +1507,7 @@ h1, h2, h3, h4 {
     <i class="fas fa-redo"></i> Refaire le test
   </button>
   <button class="btn btn-primary" onclick="goBackToHome()">
-    <i class="fas fa-home"></i> Retour à l'accueil
+    <i class="fas fa-home"></i> <span data-i18n="test.homeLong">Retour à l'accueil</span>
   </button>
 </div>
     </div>

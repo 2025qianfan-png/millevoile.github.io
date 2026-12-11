@@ -3,6 +3,7 @@
 <head>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="lang.js"></script>
 <script src="question_multia.js"></script>
 <script src="question_resident.js"></script>
 <script src="question_nat.js"></script>
@@ -398,8 +399,9 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
 <header class="app-h">
   <div class="ht"><h1 id="title">Test Civique</h1><p id="subtitle"></p></div>
   <div class="ha">
-    <button class="btn sm g" id="btnInfo" style="display:none" onclick="showInstructions()"><i class="fas fa-info-circle"></i><span class="hd-t"> Instructions</span></button>
-    <button class="btn sm p" id="btnHome" style="display:none" onclick="goSelect()"><i class="fas fa-home"></i><span class="hd-t"> Accueil</span></button>
+    <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
+    <button class="btn sm g" id="btnInfo" style="display:none" onclick="showInstructions()"><i class="fas fa-info-circle"></i><span class="hd-t" data-i18n="test.instructions">Instructions</span></button>
+    <button class="btn sm p" id="btnHome" style="display:none" onclick="goSelect()"><i class="fas fa-home"></i><span class="hd-t" data-i18n="test.home">Accueil</span></button>
   </div>
 </header>
 
@@ -408,7 +410,7 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
   <section class="view on" id="vSelect">
     <div class="hero"><div class="wrap">
       <span class="eyebrow">Association Mille Voiles</span>
-      <h2>Choisissez votre test</h2>
+      <h2 data-i18n="test.chooseTitle">Choisissez votre test</h2>
       <p id="selMsg"></p>
       <div class="pill" id="daysPill" style="display:none"><i class="fas fa-calendar-check"></i> <span id="daysTxt"></span></div>
     </div></div>
