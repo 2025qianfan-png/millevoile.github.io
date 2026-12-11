@@ -3,6 +3,7 @@
 // ============================================
 const dict = {
   fr: {
+    pageTitle: "Association Mille Voiles",
     titleMain: "Association Mille Voiles",
     slogan: "Intégration · Formation · Innovation",
     navHome: "Accueil",
@@ -53,14 +54,14 @@ const dict = {
     card3Title: "IA & Computer Science",
     card3Desc: "Ateliers programmation, initiation à l'intelligence artificielle, data science et outils numériques pour tous.",
     card3Btn: "Voir la formation",
-    card4Title: "中文培训 · Chinois",
+    card4Title: "Chinois",
     card4Desc: "Cours de chinois mandarin pour tous niveaux : initiation, conversation, préparation aux examens HSK et chinois des affaires.",
     card4Btn: "Voir la formation",
 
     aboutTag: "À PROPOS",
     aboutTitle: "Qui sommes-nous ?",
     aboutSub: "Une association franco-chinoise dédiée à la formation et à l'intégration",
-    aboutP1: "<strong>Mille Voiles (千帆协会)</strong> est une association loi 1901 à but non lucratif, créée à Paris en 2025. Elle a pour mission de favoriser l'intégration sociale, la formation tout au long de la vie et le développement personnel des membres de la communauté chinoise en France, ainsi que de toutes les personnes intéressées par les échanges culturels franco-chinois.",
+    aboutP1: "<strong>Mille Voiles</strong> est une association loi 1901 à but non lucratif, créée à Paris en 2025. Elle a pour mission de favoriser l'intégration sociale, la formation tout au long de la vie et le développement personnel des membres de la communauté chinoise en France, ainsi que de toutes les personnes intéressées par les échanges culturels franco-chinois.",
     aboutP2: "Nous proposons des programmes de formation structurés : préparation à l'examen civique français, cours de français (préparation DELF/DALF), ateliers d'intelligence artificielle et compétences numériques, ainsi que des cours de chinois pour tous les âges et tous les niveaux.",
     aboutP3: "Notre équipe réunit des compétences pédagogiques, scientifiques et interculturelles. Nous comprenons les défis réels auxquels sont confrontés les Chinois en France dans leurs études, leur travail et leur vie quotidienne, et nous nous engageons à offrir un accompagnement de qualité, personnalisé et professionnel.",
     value1: "Solidarité",
@@ -108,6 +109,7 @@ const dict = {
     devBtn: "Fermer"
   },
   zh: {
+    pageTitle: "千帆协会",
     titleMain: "千帆协会",
     slogan: "融入 · 培训 · 创新",
     navHome: "首页",
@@ -158,14 +160,14 @@ const dict = {
     card3Title: "人工智能与计算机科学",
     card3Desc: "编程工作坊、人工智能入门、数据科学及面向所有人的数字工具。",
     card3Btn: "查看课程",
-    card4Title: "中文培训 · Chinois",
+    card4Title: "中文培训",
     card4Desc: "面向所有水平的普通话课程：入门、会话、HSK备考和商务中文。",
     card4Btn: "查看课程",
 
     aboutTag: "关于我们",
     aboutTitle: "我们是谁？",
     aboutSub: "一家专注于培训与融入的法中协会",
-    aboutP1: "<strong>千帆协会（Mille Voiles）</strong> 是一家依据法国《1901年协会法》于2025年在巴黎成立的非营利组织。协会致力于促进在法华人及所有关注中法文化交流人士的社会融入、终身学习与个人发展。",
+    aboutP1: "<strong>千帆协会</strong> 是一家依据法国《1901年协会法》于2025年在巴黎成立的非营利组织。协会致力于促进在法华人及所有关注中法文化交流人士的社会融入、终身学习与个人发展。",
     aboutP2: "我们围绕实际需求，提供系统化的培训项目：法国公民考试辅导、法语课程（涵盖 DELF/DALF 备考）、人工智能与数字技能培训，以及面向不同年龄和水平的中文教育课程。",
     aboutP3: "协会团队兼具教学经验、科研背景和跨文化实践经验，深刻理解华人在法国学习、工作与融入过程中的实际需求，坚持以专业、务实、开放的理念，为每位学员提供高质量、个性化的支持。",
     value1: "团结互助",
@@ -213,6 +215,7 @@ const dict = {
     devBtn: "关闭"
   },
   en: {
+    pageTitle: "Mille Voiles Association",
     titleMain: "Mille Voiles Association",
     slogan: "Integration \u00b7 Training \u00b7 Innovation",
     navHome: "Home",
@@ -263,14 +266,14 @@ const dict = {
     card3Title: "AI & Computer Science",
     card3Desc: "Programming workshops, introduction to artificial intelligence, data science and digital tools for everyone.",
     card3Btn: "See the course",
-    card4Title: "Chinese training \u00b7 \u4E2D\u6587",
+    card4Title: "Chinese training",
     card4Desc: "Mandarin Chinese courses for all levels: beginners, conversation, HSK exam preparation and business Chinese.",
     card4Btn: "See the course",
 
     aboutTag: "ABOUT US",
     aboutTitle: "Who are we?",
     aboutSub: "A Franco-Chinese association dedicated to training and integration",
-    aboutP1: "<strong>Mille Voiles (\u5343\u5E06\u534F\u4F1A)</strong> is a non-profit association under the French law of 1901, created in Paris in 2025. Its mission is to promote social integration, lifelong learning and personal development for members of the Chinese community in France, as well as for anyone interested in Franco-Chinese cultural exchange.",
+    aboutP1: "<strong>Mille Voiles</strong> is a non-profit association under the French law of 1901, created in Paris in 2025. Its mission is to promote social integration, lifelong learning and personal development for members of the Chinese community in France, as well as for anyone interested in Franco-Chinese cultural exchange.",
     aboutP2: "We offer structured training programmes: preparation for the French civic exam, French courses (DELF/DALF preparation), artificial intelligence and digital skills workshops, and Chinese courses for all ages and all levels.",
     aboutP3: "Our team brings together teaching, scientific and intercultural skills. We understand the real challenges faced by Chinese people in France in their studies, work and daily life, and we are committed to providing quality, personalised and professional support.",
     value1: "Solidarity",
@@ -329,6 +332,8 @@ let currentLang = (window.MVLang ? MVLang.get() : 'fr');
 if (window.MVLang) MVLang.register(dict);
 document.addEventListener('mv:langchange', function (e) {
   currentLang = e.detail.lang;
+  var t = dict[currentLang] || dict.fr;
+  if (t.pageTitle) document.title = t.pageTitle;
   if (typeof updateVideoUI === 'function') updateVideoUI();
 });
 
@@ -344,6 +349,7 @@ function switchLanguage(lang) {
       el.innerHTML = data[key];
     }
   });
+  if (data.pageTitle) document.title = data.pageTitle;
 
   if (typeof updateVideoUI === 'function') updateVideoUI();
 
