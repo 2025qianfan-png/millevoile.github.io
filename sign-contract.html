@@ -296,7 +296,7 @@
 
       var url = URL.createObjectURL(blob);
       var a = $('dlLink'); a.href = url;
-      a.download = 'contrat_signe_' + String(reg.name || '').replace(/[^A-Za-z0-9]+/g, '_') + '.pdf';
+      a.download = 'contrat_signe_' + String(((reg.first_name || reg.frist_name || '') + ' ' + (reg.last_name || '')).trim() || reg.name || '').replace(/[^A-Za-z0-9]+/g, '_') + '.pdf';
       $('mainArea').classList.add('hidden');
       $('doneCard').classList.remove('hidden');
       window.scrollTo(0, 0);

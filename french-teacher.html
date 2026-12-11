@@ -816,6 +816,8 @@
 
     <script src="lang.js"></script>
     <script>
+// Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
+function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
         // ============================================================
         // 全局变量
         // ============================================================
@@ -1051,7 +1053,7 @@
                 html += '</div>';
 
                 html += '<div class="course-details">';
-                html += '<span><i class="fas fa-user"></i> ' + escapeHtml(c.student ? c.student.name : 'N/A') + '</span>';
+                html += '<span><i class="fas fa-user"></i> ' + escapeHtml(c.student ? dn(c.student) : 'N/A') + '</span>';
                 html += '<span><i class="fas fa-calendar"></i> ' + formatDate(c.start_time) + '</span>';
                 html += '<span><i class="fas fa-clock"></i> ' + (c.duration || 2) + 'h</span>';
                 if (c.location) html += '<span><i class="fas fa-map-marker-alt"></i> ' + escapeHtml(c.location) + '</span>';
@@ -1230,7 +1232,7 @@
             if (!course) return;
             document.getElementById('cancelCourseId').value = courseId;
             document.getElementById('cancelCourseType').textContent = getCourseTypeLabel(course.course_type);
-            document.getElementById('cancelStudentName').textContent = course.student ? course.student.name : 'N/A';
+            document.getElementById('cancelStudentName').textContent = course.student ? dn(course.student) : 'N/A';
             document.getElementById('cancelCourseDate').textContent = formatDate(course.start_time);
             document.querySelectorAll('#cancelForm input[name="cancelReason"]').forEach(function(r) { r.checked = false; });
             document.getElementById('customReason').value = '';
@@ -1310,6 +1312,11 @@
             }
             currentUser = user;
             document.getElementById('teacherName').textContent = user.name;
+            if (window.MVIdentity && window.supabaseAuth) {
+                window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.userId || user.id).then(function (n) {
+                    if (n) document.getElementById('teacherName').textContent = dn(n, user.name);
+                });
+            }
             await loadData();
         });
 

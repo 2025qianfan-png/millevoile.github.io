@@ -1145,6 +1145,9 @@ function escapeHtml(s) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
 }
+// Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
+function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
+
 
 // P3 三语：toast / 提示文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
 function t3(fr, zh, en) {
@@ -1415,7 +1418,7 @@ async function init() {
         if (error || !fullTeacher) throw new Error(t3('Utilisateur introuvable', '找不到该用户', 'User not found'));
 
         teacher = fullTeacher;
-        document.getElementById('teacherName').textContent = teacher.name || 'Enseignant';
+        document.getElementById('teacherName').textContent = dn(teacher, 'Enseignant');
 
         // 根据 modules 显示 Tab
         const modules = teacher.modules || [];
@@ -1506,7 +1509,7 @@ async function loadAllData() {
         if (studentIds.size > 0) {
             const usersRes = await supabase
                 .from('users')
-                .select('id, name')
+                .select('*')
                 .in('id', Array.from(studentIds));
             (usersRes.data || []).forEach(u => { usersMap[u.id] = u; });
         }
@@ -1702,7 +1705,7 @@ function renderCourseCard(c) {
     const isFr = c.category === 'francais';
     const typeText = getCourseTypeText(c.category, c.course_type);
     const timeRange = formatTimeRange(c.start_time, c.duration);
-    const studentName = (c.students || []).map(s => s.name).join(', ') || 'N/A';
+    const studentName = (c.students || []).map(s => dn(s)).join(', ') || 'N/A';
 
     // 状态
     let statusText, statusClass;
@@ -3031,10 +3034,10 @@ async function loadStudentInfo(ids) {
         // ⚠️ 不使用 select('*')，避免把学生的密码等敏感字段带到老师浏览器
         let res = await supabase
             .from('users')
-            .select('id, name, email, role, type, french_type, level, credit, french_credit, timer, french_timer')
+            .select('*')
             .in('id', ids);
         if (res.error) {
-            res = await supabase.from('users').select('id, name, role, credit, french_credit').in('id', ids);
+            res = await supabase.from('users').select('*').in('id', ids);
         }
         (res.data || []).forEach(u => { studentInfoMap[u.id] = u; });
     } catch (e) {
@@ -3155,7 +3158,7 @@ function renderStudents() {
             ? `<div><i class="fas fa-calendar-check"></i> ${t3('Prochain cours : ', '下次课程：', 'Next class: ')}${escapeHtml(formatDateTime(s.nextCourse.start_time))}</div>`
             : `<div><i class="fas fa-calendar"></i> ${t3('Aucun cours planifié', '暂无已安排的课程', 'No class scheduled')}</div>`;
         return `<div class="stu-card">
-            <h4><i class="fas fa-user-circle" style="color:var(--green);"></i> ${escapeHtml(s.name || '—')}</h4>
+            <h4><i class="fas fa-user-circle" style="color:var(--green);"></i> ${escapeHtml(dn(s, '—'))}</h4>
             <div class="stu-badges">${badges}</div>
             <div class="stu-meta">${last}${next}<div><i class="fas fa-check-circle"></i> ${s.doneCount} ${t3('cours terminé(s) avec vous', '节已完成课程', 'completed class(es) with you')}</div></div>
             <div class="stu-actions">
@@ -3213,7 +3216,7 @@ async function loadStudentHistory(studentId) {
     const tIds = [...new Set(courses.map(c => c.teacher_id).filter(Boolean))];
     const tMap = {};
     if (tIds.length) {
-        const tr = await supabase.from('users').select('id, name').in('id', tIds);
+        const tr = await supabase.from('users').select('*').in('id', tIds);
         (tr.data || []).forEach(u => { tMap[u.id] = u.name; });
     }
 
@@ -3230,7 +3233,7 @@ async function openStudentProfile(studentId) {
     const info = st.info || {};
     const mods = getTeacherModules();
 
-    document.getElementById('spTitle').innerHTML = '<i class="fas fa-user-graduate"></i> ' + escapeHtml(st.name || t3('Élève', '学生', 'Student'));
+    document.getElementById('spTitle').innerHTML = '<i class="fas fa-user-graduate"></i> ' + escapeHtml(dn(st, t3('Élève', '学生', 'Student')));
     document.getElementById('spDashBtn').onclick = () => openStudentDashboard(studentId);
     document.getElementById('spPlanBtn').onclick = () => { closeAllModals(); openCourseForm(null, { studentId: studentId }); };
 
@@ -3246,7 +3249,9 @@ async function openStudentProfile(studentId) {
     const body = document.getElementById('spBody');
     body.innerHTML = `
         <div class="sp-grid">
-            <div class="sp-item"><div class="label">${t3('Nom', '姓名', 'Name')}</div><div class="value">${escapeHtml(st.name || '—')}</div></div>
+            <div class="sp-item"><div class="label">${t3('Identifiant', '登录账号', 'Username')}</div><div class="value">${escapeHtml(st.name || '—')}</div></div>
+            <div class="sp-item"><div class="label">${t3('Prénom', '名字', 'First name')}</div><div class="value">${escapeHtml(st.first_name || st.frist_name || '—')}</div></div>
+            <div class="sp-item"><div class="label">${t3('Nom', '姓氏', 'Last name')}</div><div class="value">${escapeHtml(st.last_name || '—')}</div></div>
             <div class="sp-item"><div class="label">Email</div><div class="value">${escapeHtml(info.email || '—')}</div></div>
             <div class="sp-item"><div class="label">${t3('Niveau', '水平', 'Level')}</div><div class="value">${escapeHtml(info.level || '—')}</div></div>
             <div class="sp-item"><div class="label">${t3('Cours terminés avec vous', '和您已完成的课程', 'Classes completed with you')}</div><div class="value">${st.doneCount}</div></div>
@@ -3613,7 +3618,7 @@ async function handleCourseFormSubmit(e) {
 
         // ---------- 5. 课时检查（实时读取；不足则禁止，老师无权透支/归零） ----------
         const { data: fresh, error: freshErr } = await supabase
-            .from('users').select('id, name, credit, french_credit').in('id', studentIds);
+            .from('users').select('*').in('id', studentIds);
         if (freshErr) throw freshErr;
         const freshMap = {};
         (fresh || []).forEach(u => { freshMap[u.id] = u; });
@@ -3857,7 +3862,7 @@ async function sendCourseEmailNotification(courseId, action) {
         const userIds = [course.teacher_id, ...studentIds].filter(Boolean);
         if (userIds.length === 0) return { success: false, skipped: true, reason: 'no_users' };
 
-        const { data: users } = await supabase.from('users').select('id, name, email').in('id', userIds);
+        const { data: users } = await supabase.from('users').select('*').in('id', userIds);
         const userMap = {};
         (users || []).forEach(u => { userMap[u.id] = u; });
 
@@ -3908,8 +3913,8 @@ async function sendCourseEmailNotification(courseId, action) {
             try {
                 await emailjs.send(EMAILJS_COURSE.SERVICE_ID, EMAILJS_COURSE.TEACHER_TEMPLATE_ID, {
                     to_email: teacherUser.email,
-                    to_name: teacherUser.name || 'Enseignant',
-                    teacher_name: teacherUser.name || 'Enseignant',
+                    to_name: dn(teacherUser, 'Enseignant'),
+                    teacher_name: dn(teacherUser, 'Enseignant'),
                     action: actionLabel,
                     course_type: courseTypeName,
                     course_category: categoryLabel,
@@ -3939,8 +3944,8 @@ async function sendCourseEmailNotification(courseId, action) {
             try {
                 await emailjs.send(EMAILJS_COURSE.SERVICE_ID, EMAILJS_COURSE.STUDENT_TEMPLATE_ID, {
                     to_email: student.email,
-                    to_name: student.name || 'Élève',
-                    student_name: student.name || 'Élève',
+                    to_name: dn(student, 'Élève'),
+                    student_name: dn(student, 'Élève'),
                     action: actionLabel,
                     course_type: courseTypeName,
                     course_category: categoryLabel,

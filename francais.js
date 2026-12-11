@@ -94,16 +94,19 @@ const dict = {
         fNav4: "Ressources",
         footerCopy: "© 2025-2026 Mille Voiles · Tous droits réservés",
         loginModalTitle: "Connexion Élève",
-        nameLabel: "Nom d'utilisateur",
+        nameLabel: "Identifiant",
         passwordLabel: "Mot de passe",
         loginBtnText: "Se connecter",
         loginHelp: "Contactez l'association si vous n'avez pas de compte",
-        errorMessage: "Nom d'utilisateur ou mot de passe incorrect",
+        errorMessage: "Identifiant ou mot de passe incorrect",
         profileModalTitle: "Mon Profil",
         infoSectionTitle: "Informations du compte",
         typeLabel: "Type",
         expiryLabel: "Accès jusqu'au",
-        usernameLabel: "Nom",
+        usernameLabel: "Identifiant",
+        firstNameLabel: "Prénom",
+        lastNameLabel: "Nom",
+        nameUpdated: "Prénom et nom mis à jour",
         editSectionTitle: "Modifier le mot de passe",
         currentPasswordLabel: "Mot de passe actuel",
         newPasswordLabel: "Nouveau mot de passe",
@@ -137,7 +140,7 @@ const dict = {
         pageTitle: "Français · FLE - Association Mille Voiles",
         feedbackTag: "AVIS ÉTUDIANTS",
         loadingSpinner: "<i class=\"fas fa-spinner fa-spin\"></i> Chargement...",
-        loginNamePh: "Entrez votre nom",
+        loginNamePh: "Entrez votre identifiant",
         loginPasswordPh: "Entrez votre mot de passe",
         currentPasswordPh: "Mot de passe actuel",
         newPasswordPh: "Nouveau mot de passe",
@@ -253,16 +256,19 @@ const dict = {
         fNav4: "学习资源",
         footerCopy: "© 2025-2026 千帆协会 · 版权所有",
         loginModalTitle: "学员登录",
-        nameLabel: "用户名",
+        nameLabel: "登录账号",
         passwordLabel: "密码",
         loginBtnText: "登录",
         loginHelp: "如果没有账户请联系协会",
-        errorMessage: "用户名或密码错误",
+        errorMessage: "登录账号或密码错误",
         profileModalTitle: "我的账户",
         infoSectionTitle: "账户信息",
         typeLabel: "类型",
         expiryLabel: "有效期至",
-        usernameLabel: "姓名",
+        usernameLabel: "登录账号",
+        firstNameLabel: "名字（Prénom）",
+        lastNameLabel: "姓氏（Nom）",
+        nameUpdated: "名字和姓氏已更新",
         editSectionTitle: "修改密码",
         currentPasswordLabel: "当前密码",
         newPasswordLabel: "新密码",
@@ -296,7 +302,7 @@ const dict = {
         pageTitle: "法语 · FLE - 千帆协会",
         feedbackTag: "学生评价",
         loadingSpinner: "<i class=\"fas fa-spinner fa-spin\"></i> 加载中...",
-        loginNamePh: "请输入用户名",
+        loginNamePh: "请输入登录账号",
         loginPasswordPh: "请输入密码",
         currentPasswordPh: "当前密码",
         newPasswordPh: "新密码",
@@ -349,7 +355,7 @@ const dict = {
         pageTitle: "French · FLE - Mille Voiles Association",
         feedbackTag: "STUDENT REVIEWS",
         loadingSpinner: "<i class=\"fas fa-spinner fa-spin\"></i> Loading...",
-        loginNamePh: "Enter your name",
+        loginNamePh: "Enter your username",
         loginPasswordPh: "Enter your password",
         currentPasswordPh: "Current password",
         newPasswordPh: "New password",
@@ -438,7 +444,7 @@ const dict = {
         fNav4: "Resources",
         footerCopy: "© 2025-2026 Mille Voiles · All rights reserved",
         loginModalTitle: "Student Log in",
-        nameLabel: "Username",
+        nameLabel: "Username (identifiant)",
         passwordLabel: "Password",
         loginBtnText: "Log in",
         loginHelp: "Contact the association if you do not have an account",
@@ -447,7 +453,10 @@ const dict = {
         infoSectionTitle: "Account information",
         typeLabel: "Type",
         expiryLabel: "Access until",
-        usernameLabel: "Name",
+        usernameLabel: "Username (identifiant)",
+        firstNameLabel: "First name",
+        lastNameLabel: "Last name",
+        nameUpdated: "First and last name updated",
         editSectionTitle: "Change password",
         currentPasswordLabel: "Current password",
         newPasswordLabel: "New password",
@@ -597,6 +606,11 @@ function updateUIForUser() {
         userInfo.style.display = 'flex';
         navLogin.style.display = 'none';
         welcomeMsg.textContent = user.name || L('welcomeFallback');
+        if (window.MVIdentity && window.supabaseAuth) {
+            window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.userId || user.id).then(function (n) {
+                if (n) welcomeMsg.textContent = MVDisplayName(n) || user.name || L('welcomeFallback');
+            });
+        }
 
         const profileType = document.getElementById('profileType');
         if (profileType) {
@@ -675,7 +689,7 @@ async function handleLogin(event) {
     localStorage.setItem('french_user', JSON.stringify(currentUser));
     closeLoginModal();
     updateUIForUser();
-    showToast(L('welcomeToast').replace('{name}', user.name), 'success');
+    showToast(L('welcomeToast').replace('{name}', window.MVDisplayName ? MVDisplayName(user) : user.name), 'success');
     renderAllSections();
 }
 
@@ -706,6 +720,16 @@ function showProfileModal() {
             currentUser.role === 'teacher' ? L('profileRoleTeacher') : L('profileRoleStudent');
         document.getElementById('profileExpiry').value = currentUser.expiry ? new Date(currentUser.expiry).toLocaleDateString(dateLocale()) : L('unlimited');
         document.getElementById('profileUsername').value = currentUser.name || '';
+        var _pf = document.getElementById('profileFirstName'); if (_pf) _pf.value = '';
+        var _pl = document.getElementById('profileLastName'); if (_pl) _pl.value = '';
+        if (window.MVIdentity && window.supabaseAuth) {
+            window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), currentUser.userId || currentUser.id).then(function (n) {
+                if (!n) return;
+                if (_pf) _pf.value = n.first_name || '';
+                if (_pl) _pl.value = n.last_name || '';
+                currentUser._firstName = n.first_name || ''; currentUser._lastName = n.last_name || '';
+            });
+        }
     }
 
     document.getElementById('profileError').style.display = 'none';
@@ -723,9 +747,32 @@ async function updateProfile(event) {
     const confirmPwd = document.getElementById('confirmPassword').value;
     const errorEl = document.getElementById('profileError');
     const successEl = document.getElementById('profileSuccess');
+    const newFirstName = (document.getElementById('profileFirstName') || {}).value ? document.getElementById('profileFirstName').value.trim() : '';
+    const newLastName = (document.getElementById('profileLastName') || {}).value ? document.getElementById('profileLastName').value.trim() : '';
+    const me = currentUser || getCurrentUser();
+    const namesChanged = !!me && (newFirstName !== (me._firstName || '') || newLastName !== (me._lastName || ''));
 
     errorEl.style.display = 'none';
     successEl.style.display = 'none';
+
+    if (!newPwd && namesChanged) {
+        try {
+            const supabase = window.supabaseAuth.getSupabaseClient();
+            const res = window.MVIdentity
+                ? await window.MVIdentity.update(supabase, 'users', { first_name: newFirstName || null, last_name: newLastName || null }, me.userId || me.id)
+                : await supabase.from('users').update({ first_name: newFirstName || null, last_name: newLastName || null }).eq('id', me.userId || me.id);
+            if (res.error) throw res.error;
+            me._firstName = newFirstName; me._lastName = newLastName; currentUser = me;
+            if (window.MVIdentity) window.MVIdentity.rememberNames(me.userId || me.id, newFirstName, newLastName, me.name);
+            updateUIForUser();
+            successEl.textContent = L('nameUpdated');
+            successEl.style.display = 'block';
+        } catch (e) {
+            errorEl.textContent = L('errorMessage');
+            errorEl.style.display = 'block';
+        }
+        return;
+    }
 
     if (newPwd.length < 6) {
         errorEl.textContent = L('pwdTooShort');
@@ -751,8 +798,11 @@ async function updateProfile(event) {
             errorEl.style.display = 'block';
             return;
         }
-        const updated = await window.supabaseAuth.updateFrenchUser(user.userId || user.id, { password: newPwd });
+        const updated = await window.supabaseAuth.updateFrenchUser(user.userId || user.id, { password: newPwd, first_name: newFirstName || null, last_name: newLastName || null });
         if (!updated) throw new Error('update failed');
+        user._firstName = newFirstName; user._lastName = newLastName; currentUser = user;
+        if (window.MVIdentity) window.MVIdentity.rememberNames(user.userId || user.id, newFirstName, newLastName, user.name);
+        updateUIForUser();
         successEl.textContent = L('pwdUpdated');
         successEl.style.display = 'block';
     } catch (e) {

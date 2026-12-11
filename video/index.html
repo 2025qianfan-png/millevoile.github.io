@@ -686,11 +686,11 @@
         <div id="loginPanel" class="login-panel">
             <div class="icon"><i class="fas fa-sailboat"></i></div>
             <h2 data-i18n="brandTitle">⛵ 千帆课堂</h2>
-            <p class="subtitle" data-i18n="loginSubtitle">输入用户名和密码登录</p>
+            <p class="subtitle" data-i18n="loginSubtitle">输入登录账号和密码登录</p>
 
             <div class="form-group">
-                <label for="loginName" data-i18n="loginNameLabel"><i class="fas fa-user"></i> 用户名</label>
-                <input type="text" id="loginName" placeholder="请输入用户名" autocomplete="username" data-i18n-placeholder="loginNamePh">
+                <label for="loginName" data-i18n="loginNameLabel"><i class="fas fa-user"></i> 登录账号</label>
+                <input type="text" id="loginName" placeholder="请输入登录账号" autocomplete="username" data-i18n-placeholder="loginNamePh">
             </div>
             <div class="form-group">
                 <label for="loginPassword" data-i18n="loginPasswordLabel"><i class="fas fa-lock"></i> 密码</label>
@@ -884,10 +884,10 @@
             "headerSub": "Association <span>Mille Voiles</span> · Classe en ligne",
             "roomLoading": "Chargement…",
             "exitBtn": "<i class=\"fas fa-sign-out-alt\"></i> Quitter",
-            "loginSubtitle": "Entrez votre nom d'utilisateur et votre mot de passe",
-            "loginNameLabel": "<i class=\"fas fa-user\"></i> Nom d'utilisateur",
+            "loginSubtitle": "Entrez votre identifiant et votre mot de passe",
+            "loginNameLabel": "<i class=\"fas fa-user\"></i> Identifiant",
             "loginPasswordLabel": "<i class=\"fas fa-lock\"></i> Mot de passe",
-            "loginNamePh": "Entrez votre nom d'utilisateur",
+            "loginNamePh": "Entrez votre identifiant",
             "loginPasswordPh": "Entrez votre mot de passe",
             "loginBtn": "<i class=\"fas fa-sign-in-alt\"></i> Connexion",
             "loginVerifying": "<i class=\"fas fa-spinner fa-spin\"></i> Vérification…",
@@ -910,10 +910,10 @@
             "footerBrand": "<i class=\"fas fa-sailboat\"></i> ⛵ Classe Mille Voiles · Association Mille Voiles",
             "footerCopy": "© 2025 Tous droits réservés",
             "errUserNotFound": "Utilisateur introuvable ou erreur de requête",
-            "errBadCredentials": "Nom d'utilisateur ou mot de passe incorrect",
+            "errBadCredentials": "Identifiant ou mot de passe incorrect",
             "errNoPermission": "Vous n'avez pas accès à la visioconférence, réservée aux enseignants et aux élèves",
             "errConnection": "Échec de la connexion, veuillez réessayer",
-            "loginEnterName": "Veuillez entrer votre nom d'utilisateur",
+            "loginEnterName": "Veuillez entrer votre identifiant",
             "loginEnterPassword": "Veuillez entrer votre mot de passe",
             "loginFailed": "Échec de la connexion, veuillez réessayer",
             "welcomeTeacher": "👨‍🏫 Bienvenue, professeur {name} !",
@@ -980,10 +980,10 @@
             "headerSub": "Association <span>Mille Voiles</span> · 在线课堂",
             "roomLoading": "加载中...",
             "exitBtn": "<i class=\"fas fa-sign-out-alt\"></i> 退出",
-            "loginSubtitle": "输入用户名和密码登录",
-            "loginNameLabel": "<i class=\"fas fa-user\"></i> 用户名",
+            "loginSubtitle": "输入登录账号和密码登录",
+            "loginNameLabel": "<i class=\"fas fa-user\"></i> 登录账号",
             "loginPasswordLabel": "<i class=\"fas fa-lock\"></i> 密码",
-            "loginNamePh": "请输入用户名",
+            "loginNamePh": "请输入登录账号",
             "loginPasswordPh": "请输入密码",
             "loginBtn": "<i class=\"fas fa-sign-in-alt\"></i> 登录",
             "loginVerifying": "<i class=\"fas fa-spinner fa-spin\"></i> 验证中...",
@@ -1006,10 +1006,10 @@
             "footerBrand": "<i class=\"fas fa-sailboat\"></i> ⛵ 千帆课堂 · Association Mille Voiles",
             "footerCopy": "© 2025 保留所有权利",
             "errUserNotFound": "用户不存在或查询失败",
-            "errBadCredentials": "用户名或密码错误",
+            "errBadCredentials": "登录账号或密码错误",
             "errNoPermission": "您没有权限访问视频会议，仅限老师和学生",
             "errConnection": "连接失败，请重试",
-            "loginEnterName": "请输入用户名",
+            "loginEnterName": "请输入登录账号",
             "loginEnterPassword": "请输入密码",
             "loginFailed": "登录失败，请重试",
             "welcomeTeacher": "👨‍🏫 欢迎老师{name}！",
@@ -1077,7 +1077,7 @@
             "roomLoading": "Loading…",
             "exitBtn": "<i class=\"fas fa-sign-out-alt\"></i> Leave",
             "loginSubtitle": "Enter your username and password to log in",
-            "loginNameLabel": "<i class=\"fas fa-user\"></i> Username",
+            "loginNameLabel": "<i class=\"fas fa-user\"></i> Username (identifiant)",
             "loginPasswordLabel": "<i class=\"fas fa-lock\"></i> Password",
             "loginNamePh": "Enter your username",
             "loginPasswordPh": "Enter your password",
@@ -1341,7 +1341,7 @@
                     // ✅ 登录成功
                     State.user = result.user;
                     State.role = result.role;
-                    State.name = result.user.name;
+                    State.name = ((result.user.first_name || result.user.frist_name || '') + ' ' + (result.user.last_name || '')).trim() || result.user.name;
 
                     console.log('✅ 登录成功:', State.name, '角色:', State.role);
 

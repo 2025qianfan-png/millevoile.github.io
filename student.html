@@ -1894,6 +1894,9 @@ function escapeHtml(s) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
 }
+// Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
+function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
+
 
 // 只允许 http/https 链接，避免 javascript: 等危险协议
 function safeUrl(u) {
@@ -2052,7 +2055,7 @@ async function init() {
 
         if (error || !fullStudent) throw new Error(t('errUserNotFound'));
         student = fullStudent;
-        document.getElementById('studentName').textContent = student.name || 'Étudiant';
+        document.getElementById('studentName').textContent = dn(student, 'Étudiant');
         updateCreditBadge();
 
         // 根据 modules 显示 Tabs
@@ -2203,7 +2206,7 @@ async function loadAllData() {
         // ============================================================
         const soloRes = await supabase
             .from('courses_v2')
-            .select('*, teacher:teacher_id(id, name)')
+            .select('*, teacher:teacher_id(*)')
             .eq('student_id', student.id)
             .order('start_time', { ascending: true });
 
@@ -2235,7 +2238,7 @@ async function loadAllData() {
         if (csIds.length > 0) {
             const grpRes = await supabase
                 .from('courses_v2')
-                .select('*, teacher:teacher_id(id, name)')
+                .select('*, teacher:teacher_id(*)')
                 .in('id', csIds)
                 .order('start_time', { ascending: true });
             if (!grpRes.error) groupCourses = grpRes.data || [];
@@ -2269,7 +2272,7 @@ async function loadAllData() {
         // ============================================================
         const availRes = await supabase
             .from('teacher_availabilities')
-            .select('*, teacher:teacher_id(id, name)')
+            .select('*, teacher:teacher_id(*)')
             .eq('status', 'available')
             .gt('start_time', new Date().toISOString())
             .order('start_time', { ascending: true });
@@ -2471,7 +2474,7 @@ function renderCourseCard(c) {
 
     const isFr = c.category === 'francais';
     const typeText = getCourseTypeText(c.category, c.course_type);
-    const teacherName = c.teacher?.name || t('noTeacher');
+    const teacherName = dn(c.teacher, t('noTeacher'));
     const timeRange = formatTimeRange(c.start_time, c.duration);
 
     // ============================================================
@@ -2730,14 +2733,14 @@ async function sendCourseEmailNotificationToTeacher(courseId, action, studentNam
         // 3. 拿老师
         const { data: teacher } = await supabase
             .from('users')
-            .select('id, name, email')
+            .select('*')
             .eq('id', course.teacher_id)
             .single();
 
         // 4. 拿学生
         const { data: stu } = await supabase
             .from('users')
-            .select('id, name, email')
+            .select('*')
             .eq('id', course.student_id)
             .single();
 
@@ -2769,14 +2772,14 @@ async function sendCourseEmailNotificationToTeacher(courseId, action, studentNam
         // 8. 发邮件
         const params = {
             to_email: teacher.email,
-            to_name: teacher.name || 'Enseignant',
-            teacher_name: teacher.name || 'Enseignant',
+            to_name: dn(teacher, 'Enseignant'),
+            teacher_name: dn(teacher, 'Enseignant'),
             action: actionLabel,
             course_type: courseTypeName,
             date: date,
             time: time,
             duration: course.duration || 2,
-            student_name: stu?.name || studentName || '-',
+            student_name: dn(stu) || studentName || '-',
             student_email: stu?.email || '-',
             upcoming_courses: formattedCourses,
             subject: `📚 [Enseignant] Cours ${actionLabel} - ${date}`
@@ -3138,7 +3141,7 @@ function openCancelCourseModal(courseId) {
 
     pendingCancelCourseId = courseId;
     document.getElementById('cancelCourseType').textContent = getCourseTypeText(c.category, c.course_type);
-    document.getElementById('cancelCourseTeacher').textContent = c.teacher?.name || t('noTeacher');
+    document.getElementById('cancelCourseTeacher').textContent = dn(c.teacher, t('noTeacher'));
     document.getElementById('cancelCourseDate').textContent = formatDateTime(c.start_time);
 
     document.querySelectorAll('input[name="cancelReason"]').forEach(r => r.checked = false);
@@ -3220,7 +3223,7 @@ function openCancelBookingModal(courseId) {
 
     pendingCancelBookingId = courseId;
     document.getElementById('cancelBookingCourseType').textContent = getCourseTypeText(c.category, c.course_type);
-    document.getElementById('cancelBookingTeacher').textContent = c.teacher?.name || t('noTeacher');
+    document.getElementById('cancelBookingTeacher').textContent = dn(c.teacher, t('noTeacher'));
     document.getElementById('cancelBookingDate').textContent = formatDateTime(c.start_time);
 
     document.getElementById('cancelBookingModal').style.display = 'flex';
@@ -3341,7 +3344,7 @@ function renderAvailabilities() {
     const byTeacher = {};
     slots.forEach(s => {
         const tid = s.teacher_id;
-        if (!byTeacher[tid]) byTeacher[tid] = { name: s.teacher?.name || t('noTeacher'), slots: [] };
+        if (!byTeacher[tid]) byTeacher[tid] = { name: dn(s.teacher, t('noTeacher')), slots: [] };
         byTeacher[tid].slots.push(s);
     });
 
@@ -3438,7 +3441,7 @@ function openBookingModal(slotId) {
     pendingBookingSlot = slot;
 
     // 信息框
-    document.getElementById('bookingTeacherName').textContent = slot.teacher?.name || t('noTeacher');
+    document.getElementById('bookingTeacherName').textContent = dn(slot.teacher, t('noTeacher'));
     document.getElementById('bookingDate').textContent = formatDateTime(slot.start_time);
     document.getElementById('bookingDuration').textContent = slot.duration || 2;
 
@@ -3672,7 +3675,7 @@ async function confirmBooking() {
             .update({
                 status: 'booked',
                 student_id: student.id,
-                student_name: student.name,
+                student_name: dn(student),
                 course_id: course.id,
                 booked_at: new Date().toISOString(),
                 updated_at: new Date().toISOString()
@@ -3769,7 +3772,7 @@ function openFeedbackModal() {
     document.getElementById('feedbackCiviqueGroup').style.display = isFr ? 'none' : '';
     document.getElementById('feedbackFrancaisGroup').style.display = isFr ? '' : 'none';
 
-    document.getElementById('feedbackName').value = student.name || '';
+    document.getElementById('feedbackName').value = dn(student);
     document.getElementById('feedbackScore').value = '';
     document.getElementById('feedbackComment').value = '';
     document.getElementById('feedbackPublic').checked = true;
@@ -3947,7 +3950,7 @@ function renderCalendar() {
                 ' onclick="onCalendarSlotClick(\'' + s.id + '\')">' +
                 '<div class="cal-card-time">' + formatTimeShort(s.start_time) + '</div>' +
                 '<div class="cal-card-title">' + t('available') + '</div>' +
-                '<div class="cal-card-sub">' + escapeHtml(s.teacher?.name || '—') + '</div>' +
+                '<div class="cal-card-sub">' + escapeHtml(dn(s.teacher, '—')) + '</div>' +
                 '</div>';
         });
 
@@ -3970,7 +3973,7 @@ function renderCalendar() {
                 ' onclick="onCalendarCourseClick(\'' + c.id + '\')">' +
                 '<div class="cal-card-time">' + String(cd.getHours()).padStart(2, '0') + ':' + String(cd.getMinutes()).padStart(2, '0') + '</div>' +
                 '<div class="cal-card-title">' + typeText + '</div>' +
-                '<div class="cal-card-sub">' + escapeHtml(c.teacher?.name || '—') + '</div>' +
+                '<div class="cal-card-sub">' + escapeHtml(dn(c.teacher, '—')) + '</div>' +
                 '</div>';
         });
 
@@ -4013,7 +4016,7 @@ function renderCalendarMobile(courses, slots, days) {
                 <div style="font-size:0.8rem; color:#666;">
                     <i class="fas fa-clock"></i> ${formatTimeShort(s.start_time)} - ${formatTimeShort(s.end_time)} · ✅ ${t('available')}
                 </div>
-                <div style="font-size:0.78rem;">${escapeHtml(s.teacher?.name || '—')}</div>
+                <div style="font-size:0.78rem;">${escapeHtml(dn(s.teacher, '—'))}</div>
             </div>`;
         });
 
@@ -4025,7 +4028,7 @@ function renderCalendarMobile(courses, slots, days) {
             html += `<div style="padding:8px 10px; border-left:3px solid ${color}; background:#fafbfc; border-radius:6px; margin-bottom:6px; cursor:pointer;" onclick="onCalendarCourseClick('${c.id}')">
                 <div style="font-weight:600; color:${color}; font-size:0.9rem;">${typeText}</div>
                 <div style="font-size:0.8rem; color:#666;">
-                    ${String(cd.getHours()).padStart(2, '0')}:${String(cd.getMinutes()).padStart(2, '0')} · ${escapeHtml(c.teacher?.name || '—')}
+                    ${String(cd.getHours()).padStart(2, '0')}:${String(cd.getMinutes()).padStart(2, '0')} · ${escapeHtml(dn(c.teacher, '—'))}
                 </div>
             </div>`;
         });

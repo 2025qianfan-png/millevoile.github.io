@@ -844,6 +844,8 @@
 
     <script src="lang.js"></script>
     <script>
+// Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
+function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
         // ============================================================
         // 全局变量
         // ============================================================
@@ -1058,7 +1060,7 @@
                             <span class="course-status ${getStatusClass(c.status)}">${getStatusLabel(c.status)}</span>
                         </div>
                         <div class="course-details">
-                            <span><i class="fas fa-user"></i> ${escapeHtml(c.teacher?.name || 'N/A')}</span>
+                            <span><i class="fas fa-user"></i> ${escapeHtml(dn(c.teacher, 'N/A'))}</span>
                             <span><i class="fas fa-calendar"></i> ${formatDate(c.start_time)}</span>
                             <span><i class="fas fa-clock"></i> ${c.duration || 2}h</span>
                             ${c.location ? `<span><i class="fas fa-map-marker-alt"></i> ${escapeHtml(c.location)}</span>` : ''}
@@ -1182,7 +1184,7 @@
 
             document.getElementById('cancelCourseId').value = courseId;
             document.getElementById('cancelCourseType').textContent = getCourseTypeLabel(course.course_type);
-            document.getElementById('cancelCourseTeacher').textContent = course.teacher?.name || 'N/A';
+            document.getElementById('cancelCourseTeacher').textContent = dn(course.teacher, 'N/A');
             document.getElementById('cancelCourseDate').textContent = formatDate(course.start_time);
 
             // 重置表单
@@ -1271,7 +1273,7 @@
             }
 
             currentUser = user;
-            document.getElementById('studentName').textContent = user.name;
+            document.getElementById('studentName').textContent = dn(user);
             document.getElementById('studentCredit').textContent = `📚 ${user.credit || 0}h`;
 
             // 获取最新用户数据（含课时）
@@ -1279,11 +1281,14 @@
                 const supabase = window.supabaseAuth.getSupabaseClient();
                 const { data } = await supabase
                     .from('users')
-                    .select('french_credit')
+                    .select('*')
                     .eq('id', user.userId)
                     .single();
                 if (data) {
                     currentUser.credit = data.french_credit || 0;
+                    currentUser.first_name = data.first_name || data.frist_name || currentUser.first_name || '';
+                    currentUser.last_name = data.last_name || currentUser.last_name || '';
+                    document.getElementById('studentName').textContent = dn(currentUser);
                     document.getElementById('studentCredit').textContent = `📚 ${data.french_credit || 0}h`;
                 }
             } catch (e) {

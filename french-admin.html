@@ -860,7 +860,7 @@
                     <div class="table-wrapper">
                         <table>
                             <thead>
-                                <tr><th data-i18n="fa.thName">Nom</th><th data-i18n="fa.thRole">Rôle</th><th data-i18n="fa.thType">Type</th><th data-i18n="fa.thLevel">Niveau</th><th data-i18n="fa.thCredits">📚 Crédits</th><th data-i18n="fa.thPassword">🔑 Mot de passe</th><th data-i18n="fa.thExpiry">Expiration</th><th data-i18n="fa.thActions">Actions</th></tr>
+                                <tr><th data-i18n="fa.identifiantLabel">Identifiant</th><th data-i18n="fa.thRole">Rôle</th><th data-i18n="fa.thType">Type</th><th data-i18n="fa.thLevel">Niveau</th><th data-i18n="fa.thCredits">📚 Crédits</th><th data-i18n="fa.thPassword">🔑 Mot de passe</th><th data-i18n="fa.thExpiry">Expiration</th><th data-i18n="fa.thActions">Actions</th></tr>
                             </thead>
                             <tbody id="usersTableBody">
                                 <tr><td colspan="8" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
@@ -983,12 +983,22 @@
                 <input type="hidden" id="userId">
                 <div class="form-row">
                     <div class="form-group">
-                        <label data-i18n="fa.nameLabel">Nom *</label>
-                        <input type="text" id="userName" required data-i18n-placeholder="fa.userNamePh" placeholder="Nom d'utilisateur">
+                        <label data-i18n="fa.identifiantLabel">Identifiant *</label>
+                        <input type="text" id="userName" required data-i18n-placeholder="fa.userNamePh" placeholder="Identifiant" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
                     </div>
                     <div class="form-group">
                         <label data-i18n="fa.pwdLabel">Mot de passe *</label>
                         <input type="password" id="userPassword" data-i18n-placeholder="fa.pwdKeepPh" placeholder="Laisser vide pour ne pas changer">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="fa.firstNameLabel">Prénom</label>
+                        <input type="text" id="userFirstName">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="fa.lastNameLabel">Nom</label>
+                        <input type="text" id="userLastName">
                     </div>
                 </div>
                 <div class="form-row">
@@ -1379,7 +1389,7 @@
                 var data = JSON.parse(jsonStr);
                 if (data.role !== 'admin') { window.location.href = 'francais.html'; return; }
                 currentAdmin = data;
-                document.getElementById('adminName').textContent = data.name;
+                document.getElementById('adminName').textContent = dn(data);
             } catch (e) { window.location.href = 'francais.html'; return; }
 
             // Tabs
@@ -1428,7 +1438,7 @@
                 for (var i = 0; i < data.length; i++) {
                     var u = data[i];
                     html += '<tr>';
-                    html += '<td><strong>' + escapeHtml(u.name) + '</strong></td>';
+                    html += '<td><strong>' + escapeHtml(u.name) + '</strong>' + ((u.first_name || u.frist_name || u.last_name) ? '<div style="font-size:0.78rem;color:#888;">' + escapeHtml(dn(u)) + '</div>' : '') + '</td>';
                     html += '<td>' + getRoleBadge(u.role) + '</td>';
                     html += '<td><span class="type-tag ' + getTypeClass(u.type) + '">' + getTypeLabel(u.type) + '</span></td>';
                     html += '<td>' + (u.level || '-') + '</td>';
@@ -1533,8 +1543,8 @@
                     var c = data[i];
                     html += '<tr>';
                     html += '<td>' + (typeMap[c.course_type] || c.course_type) + '</td>';
-                    html += '<td>' + escapeHtml(c.student ? c.student.name : 'N/A') + '</td>';
-                    html += '<td>' + escapeHtml(c.teacher ? c.teacher.name : 'N/A') + '</td>';
+                    html += '<td>' + escapeHtml(c.student ? dn(c.student) : 'N/A') + '</td>';
+                    html += '<td>' + escapeHtml(c.teacher ? dn(c.teacher) : 'N/A') + '</td>';
                     html += '<td>' + (c.start_time ? formatDate(c.start_time) : '-') + '</td>';
                     html += '<td>' + (c.duration || 2) + 'h</td>';
                     html += '<td>' + getStatusBadge(c.status) + '</td>';
@@ -1634,7 +1644,7 @@
                 var supabase = window.supabaseAuth.getSupabaseClient();
                 var { data, error } = await supabase
                     .from('french_registrations')
-                    .select('*, student:student_id(id, name), exam:french_exams(id, name)')
+                    .select('*, student:student_id(*), exam:french_exams(id, name)')
                     .order('registration_date', { ascending: false });
                 if (error) throw error;
                 allRegistrations = data || [];
@@ -1651,7 +1661,7 @@
                 for (var i = 0; i < data.length; i++) {
                     var r = data[i];
                     html += '<tr>';
-                    html += '<td>' + escapeHtml(r.student ? r.student.name : 'N/A') + '</td>';
+                    html += '<td>' + escapeHtml(r.student ? dn(r.student) : 'N/A') + '</td>';
                     html += '<td>' + escapeHtml(r.exam ? r.exam.name : 'N/A') + '</td>';
                     html += '<td>' + formatDate(r.registration_date) + '</td>';
                     html += '<td>' + (statusMap[r.status] || r.status) + '</td>';
@@ -1714,7 +1724,7 @@
                 studentSelect.innerHTML = '<option value="">' + t3('Sélectionner un élève', '请选择学生', 'Select a student') + '</option>';
                 for (var i = 0; i < students.length; i++) {
                     var s = students[i];
-                    studentSelect.innerHTML += '<option value="' + s.id + '">' + escapeHtml(s.name) + ' (' + (s.french_credit ||
+                    studentSelect.innerHTML += '<option value="' + s.id + '">' + escapeHtml(dn(s)) + ' (' + (s.french_credit ||
                         0) + 'h)</option>';
                 }
                 if (val) studentSelect.value = val;
@@ -1727,7 +1737,7 @@
                 teacherSelect.innerHTML = '<option value="">' + t3('Sélectionner un intervenant', '请选择授课老师', 'Select a teacher') + '</option>';
                 for (var i = 0; i < teachers.length; i++) {
                     var t = teachers[i];
-                    teacherSelect.innerHTML += '<option value="' + t.id + '">' + escapeHtml(t.name) + '</option>';
+                    teacherSelect.innerHTML += '<option value="' + t.id + '">' + escapeHtml(dn(t)) + '</option>';
                 }
                 if (val) teacherSelect.value = val;
             }
@@ -1750,6 +1760,8 @@
             if (!user) return;
             document.getElementById('userId').value = user.id;
             document.getElementById('userName').value = user.name;
+            document.getElementById('userFirstName').value = user.first_name || user.frist_name || '';
+            document.getElementById('userLastName').value = user.last_name || '';
             document.getElementById('userRole').value = user.role || 'stu_fr';
             document.getElementById('userType').value = user.type || 'n';
             document.getElementById('userLevel').value = user.level || 'A1';
@@ -1772,6 +1784,8 @@
             var id = document.getElementById('userId').value;
             var data = {
                 name: document.getElementById('userName').value.trim(),
+                first_name: document.getElementById('userFirstName').value.trim() || null,
+                last_name: document.getElementById('userLastName').value.trim() || null,
                 role: document.getElementById('userRole').value,
                 type: document.getElementById('userType').value,
                 level: document.getElementById('userLevel').value,
@@ -1787,6 +1801,15 @@
             if (modules.indexOf('francais') === -1) modules.push('francais');
             data.modules = modules;
 
+            // Identifiant unique (hors l'utilisateur en cours d'édition)
+            if (window.MVIdentity && window.MVIdentity.checkTaken) {
+                var chk = await window.MVIdentity.checkTaken(window.supabaseAuth.getSupabaseClient(), data.name, id || null);
+                var originalName = existingUser ? existingUser.name : null;
+                if (chk.taken && data.name !== originalName) {
+                    showToast(t3('Cet identifiant existe déjà', '该登录账号已存在', 'This username already exists'), 'error');
+                    return;
+                }
+            }
             var result;
             if (id) {
                 result = await window.supabaseAuth.updateFrenchUser(id, data);
@@ -1800,7 +1823,7 @@
                 await loadUsers();
                 await updateStats();
             } else {
-                showToast(t3('Erreur: nom peut-être déjà utilisé', '错误：用户名可能已被使用', 'Error: name may already be in use'), 'error');
+                showToast(t3('Erreur: identifiant peut-être déjà utilisé', '错误：登录账号可能已被使用', 'Error: username may already be in use'), 'error');
             }
         });
 
@@ -1896,6 +1919,9 @@
     document.getElementById('courseModalTitle').textContent = t3('Modifier le cours', '修改课程', 'Edit the course');
     openModal('courseModal');
 }
+// Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
+function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
+
         document.getElementById('courseForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             var id = document.getElementById('courseId').value;
@@ -2223,6 +2249,9 @@
                 "fa.lockedLabel": "Accès réservé (nécessite connexion)",
                 "fa.meetLabel": "Lien Meet",
                 "fa.nameLabel": "Nom *",
+                "fa.identifiantLabel": "Identifiant *",
+                "fa.firstNameLabel": "Prénom",
+                "fa.lastNameLabel": "Nom",
                 "fa.newStatusLabel": "Nouveau statut",
                 "fa.notesLabel": "Notes",
                 "fa.notesPh": "Notes supplémentaires...",
@@ -2298,7 +2327,7 @@
                 "fa.typeVideo": "🎬 Vidéo",
                 "fa.update": "Mettre à jour",
                 "fa.userAddTitle": "Ajouter un utilisateur",
-                "fa.userNamePh": "Nom d'utilisateur",
+                "fa.userNamePh": "Identifiant",
                 "fa.userTypeLabel": "Type (examen)",
                 "fa.validityLabel": "Validité",
                 "fa.validityPh": "Valable à vie"
@@ -2354,6 +2383,9 @@
                 "fa.lockedLabel": "受限访问（需要登录）",
                 "fa.meetLabel": "Meet 链接",
                 "fa.nameLabel": "姓名 *",
+                "fa.identifiantLabel": "登录账号 *",
+                "fa.firstNameLabel": "名字（Prénom）",
+                "fa.lastNameLabel": "姓氏（Nom）",
                 "fa.newStatusLabel": "新状态",
                 "fa.notesLabel": "备注",
                 "fa.notesPh": "补充备注…",
@@ -2429,7 +2461,7 @@
                 "fa.typeVideo": "🎬 视频",
                 "fa.update": "更新",
                 "fa.userAddTitle": "添加用户",
-                "fa.userNamePh": "用户名",
+                "fa.userNamePh": "登录账号",
                 "fa.userTypeLabel": "类型（考试）",
                 "fa.validityLabel": "有效期",
                 "fa.validityPh": "终身有效"
@@ -2485,6 +2517,9 @@
                 "fa.lockedLabel": "Restricted access (login required)",
                 "fa.meetLabel": "Meet link",
                 "fa.nameLabel": "Name *",
+                "fa.identifiantLabel": "Username (identifiant) *",
+                "fa.firstNameLabel": "First name",
+                "fa.lastNameLabel": "Last name",
                 "fa.newStatusLabel": "New status",
                 "fa.notesLabel": "Notes",
                 "fa.notesPh": "Additional notes...",
@@ -2560,7 +2595,7 @@
                 "fa.typeVideo": "🎬 Video",
                 "fa.update": "Update",
                 "fa.userAddTitle": "Add a user",
-                "fa.userNamePh": "Username",
+                "fa.userNamePh": "Username (identifiant)",
                 "fa.userTypeLabel": "Type (exam)",
                 "fa.validityLabel": "Validity",
                 "fa.validityPh": "Valid for life"

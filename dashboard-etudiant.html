@@ -992,6 +992,8 @@
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
+// Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
+function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
 // ============================================================
 // 全局变量
 // ============================================================
@@ -1454,13 +1456,19 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             studentInfo.name = userData.name || userData.userId || userData.student_name || 'Étudiant';
+            studentInfo.displayName = studentInfo.name;
+            if (window.MVIdentity && window.supabaseAuth && (userData.id || userData.userId || userData.student_id)) {
+                window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), userData.id || userData.userId || userData.student_id).then(function (n) {
+                    if (n) { studentInfo.displayName = dn(n, studentInfo.name); document.getElementById('studentNameDisplay').textContent = studentInfo.displayName; }
+                });
+            }
             studentInfo.type = type || userData.type || userData.userType || 't';
             studentInfo.id = userData.id || userData.userId || userData.student_id || null;
             studentInfo.daysLeft = (userData.daysLeft ?? userData.days_left ?? -1);   // 0 = 已过期（原来会被当成“无限期”）
             readOnly = !!userData.viewedByTeacher;
             if (readOnly) applyReadOnlyMode();
 
-            document.getElementById('studentNameDisplay').textContent = studentInfo.name;
+            document.getElementById('studentNameDisplay').textContent = studentInfo.displayName || dn(studentInfo);
             document.getElementById('studentTypeDisplay').textContent = getTypeLabel(studentInfo.type);
 
             if (studentInfo.daysLeft > 0) {
@@ -1485,7 +1493,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (saved) {
                 const data = JSON.parse(saved);
                 studentInfo = data.studentInfo || { name: 'Étudiant', type: 't' };
-                document.getElementById('studentNameDisplay').textContent = studentInfo.name;
+                document.getElementById('studentNameDisplay').textContent = studentInfo.displayName || dn(studentInfo);
                 document.getElementById('studentTypeDisplay').textContent = getTypeLabel(studentInfo.type);
                 loadAllData();
             } else {

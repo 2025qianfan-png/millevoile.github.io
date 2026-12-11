@@ -110,7 +110,7 @@ const I18N = {
         'btn.confirm': 'Confirmer',
         'btn.delete': 'Supprimer',
 
-        'search.name': 'Rechercher par nom...',
+        'search.name': 'Rechercher par identifiant, prénom ou nom...',
         'search.generic': 'Rechercher...',
 
         'filter.all': 'Tous',
@@ -134,7 +134,10 @@ const I18N = {
         'filter.completed': '✅ Terminé',
         'filter.cancelled': '❌ Annulé',
 
-        'th.name': 'Nom',
+        'th.name': 'Identifiant',
+        'th.firstName': 'Prénom',
+        'th.lastName': 'Nom',
+        'th.displayName': 'Prénom Nom',
         'th.role': 'Rôle',
         'th.modules': 'Modules',
         'th.type': 'Type',
@@ -168,7 +171,9 @@ const I18N = {
         'module.civique': '📘 Civique',
         'module.francais': '🇫🇷 Français',
         'form.typeFrench': "Type d'examen français",
-        'form.name': 'Nom *',
+        'form.name': 'Identifiant *',
+        'form.firstName': 'Prénom',
+        'form.lastName': 'Nom',
         'form.email': 'Email',
         'form.password': 'Mot de passe',
         'form.passwordHint': '(vide=inchangé)',
@@ -285,7 +290,7 @@ const I18N = {
         'msg.validating': 'Validation...',
         'msg.rejecting': 'Rejet...',
         'msg.cancelling': 'Annulation...',
-        'msg.nameRequired': 'Nom requis',
+        'msg.nameRequired': 'Identifiant requis',
         'msg.passwordRequired': 'Mot de passe requis',
         'msg.userModified': 'Utilisateur modifié ✓',
         'msg.userCreated': 'Utilisateur créé ✓',
@@ -296,7 +301,7 @@ const I18N = {
         'msg.preRegModified': 'Pré-inscription modifiée ✓',
         'msg.confirmValidate': "Valider la pré-inscription de {name} ?\n\nL'utilisateur sera ajouté à la base.",
         'msg.noPassword': "Pré-inscription sans mot de passe. Corrigez-la d'abord.",
-        'msg.nameExists': 'Ce nom existe déjà',
+        'msg.nameExists': 'Cet identifiant existe déjà',
         'msg.validatedEmail': '✅ Validé + email envoyé',
         'msg.validatedNoSend': '✅ Validé (email non envoyé)',
         'msg.validatedNoEmail': "✅ Validé (pas d'email)",
@@ -460,7 +465,7 @@ const I18N = {
         'btn.confirm': '确认',
         'btn.delete': '删除',
 
-        'search.name': '按姓名搜索...',
+        'search.name': '按登录账号、名字或姓氏搜索...',
         'search.generic': '搜索...',
 
         'filter.all': '全部',
@@ -484,7 +489,10 @@ const I18N = {
         'filter.completed': '✅ 已完成',
         'filter.cancelled': '❌ 已取消',
 
-        'th.name': '姓名',
+        'th.name': '登录账号',
+        'th.firstName': '名字',
+        'th.lastName': '姓氏',
+        'th.displayName': '名字 姓氏',
         'th.role': '角色',
         'th.modules': '模块',
         'th.type': '类型',
@@ -518,7 +526,9 @@ const I18N = {
         'module.civique': '📘 公民课',
         'module.francais': '🇫🇷 法语课',
 
-        'form.name': '姓名 *',
+        'form.name': '登录账号 *',
+        'form.firstName': '名字（Prénom）',
+        'form.lastName': '姓氏（Nom）',
         'form.email': '邮箱',
         'form.password': '密码',
         'form.passwordHint': '（留空=不修改）',
@@ -631,7 +641,7 @@ const I18N = {
         'msg.validating': '审核中...',
         'msg.rejecting': '拒绝中...',
         'msg.cancelling': '取消中...',
-        'msg.nameRequired': '请填写姓名',
+        'msg.nameRequired': '请填写登录账号',
         'msg.passwordRequired': '请填写密码',
         'msg.userModified': '用户已修改 ✓',
         'msg.userCreated': '用户已创建 ✓',
@@ -642,7 +652,7 @@ const I18N = {
         'msg.preRegModified': '预注册已修改 ✓',
         'msg.confirmValidate': '确认通过 {name} 的预注册吗？\n\n该用户将被添加到数据库。',
         'msg.noPassword': '该预注册没有密码，请先补充。',
-        'msg.nameExists': '该姓名已存在',
+        'msg.nameExists': '该登录账号已存在',
         'msg.validatedEmail': '✅ 已通过，并已发送邮件',
         'msg.validatedNoSend': '✅ 已通过（邮件未发送）',
         'msg.validatedNoEmail': '✅ 已通过（无邮箱）',
@@ -794,7 +804,7 @@ const I18N = {
         'btn.close': 'Close',
         'btn.confirm': 'Confirm',
         'btn.delete': 'Delete',
-        'search.name': 'Search by name...',
+        'search.name': 'Search by username, first or last name...',
         'search.generic': 'Search...',
         'filter.all': 'All',
         'filter.admin': '👑 Admins',
@@ -816,7 +826,10 @@ const I18N = {
         'filter.scheduled': '📅 Scheduled',
         'filter.completed': '✅ Finished',
         'filter.cancelled': '❌ Cancelled',
-        'th.name': 'Name',
+        'th.name': 'Username (identifiant)',
+        'th.firstName': 'First name',
+        'th.lastName': 'Last name',
+        'th.displayName': 'First Last name',
         'th.role': 'Role',
         'th.modules': 'Modules',
         'th.type': 'Type',
@@ -848,7 +861,9 @@ const I18N = {
         'module.civique': '📘 Civic Exam',
         'module.francais': '🇫🇷 French',
         'form.typeFrench': 'French exam type',
-        'form.name': 'Name *',
+        'form.name': 'Username (identifiant) *',
+        'form.firstName': 'First name',
+        'form.lastName': 'Last name',
         'form.email': 'Email',
         'form.password': 'Password',
         'form.passwordHint': '(empty = unchanged)',
@@ -958,7 +973,7 @@ const I18N = {
         'msg.validating': 'Validating...',
         'msg.rejecting': 'Rejecting...',
         'msg.cancelling': 'Cancelling...',
-        'msg.nameRequired': 'Name required',
+        'msg.nameRequired': 'Username required',
         'msg.passwordRequired': 'Password required',
         'msg.userModified': 'User updated ✓',
         'msg.userCreated': 'User created ✓',
@@ -969,7 +984,7 @@ const I18N = {
         'msg.preRegModified': 'Pre-registration updated ✓',
         'msg.confirmValidate': 'Confirm the pre-registration of {name}?\n\nThe user will be added to the database.',
         'msg.noPassword': 'Pre-registration without a password. Please fix it first.',
-        'msg.nameExists': 'This name already exists',
+        'msg.nameExists': 'This username already exists',
         'msg.validatedEmail': '✅ Approved + email sent',
         'msg.validatedNoSend': '✅ Approved (email not sent)',
         'msg.validatedNoEmail': '✅ Approved (no email)',
@@ -1224,6 +1239,9 @@ function escapeHtml(s) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
 }
+// Nom d'affichage : prénom + nom, repli sur l'identifiant (name).
+function dn(u, fallback) { return window.MVDisplayName ? MVDisplayName(u, fallback) : ((u && u.name) || fallback || ''); }
+
 
 function showToast(msg, type = 'success') {
     const container = document.getElementById('toastContainer');
@@ -1618,7 +1636,7 @@ async function sendCourseEmailNotification(courseId, action, overrideCourse) {
 
         const { data: users } = await supabase
             .from('users')
-            .select('id, name, email')
+            .select('*')
             .in('id', userIds);
 
         const userMap = {};
@@ -1702,8 +1720,8 @@ async function sendCourseEmailNotification(courseId, action, overrideCourse) {
 
             const teacherParams = {
                 to_email: teacher.email,
-                to_name: teacher.name || 'Enseignant',
-                teacher_name: teacher.name || 'Enseignant',
+                to_name: dn(teacher, 'Enseignant'),
+                teacher_name: dn(teacher, 'Enseignant'),
                 action: actionLabel,
                 course_type: courseTypeName,
                 course_category: categoryLabel,
@@ -1712,7 +1730,7 @@ async function sendCourseEmailNotification(courseId, action, overrideCourse) {
                 end_time: endTime,
                 meeting_link: meetingLinkForEmail,
                 duration: course.duration || 2,
-                student_name: students.map(s => s.name).join(', ') || '-',
+                student_name: students.map(s => dn(s)).join(', ') || '-',
                 student_email: studentsWithEmail.map(s => s.email).join(', ') || '-',
                 upcoming_courses: teacherCourses,
                 subject: subjectText
@@ -1750,8 +1768,8 @@ async function sendCourseEmailNotification(courseId, action, overrideCourse) {
 
             const studentParams = {
                 to_email: student.email,
-                to_name: student.name || 'Élève',
-                student_name: student.name || 'Élève',
+                to_name: dn(student, 'Élève'),
+                student_name: dn(student, 'Élève'),
                 action: actionLabel,
                 course_type: courseTypeName,
                 course_category: categoryLabel,
@@ -1808,7 +1826,7 @@ async function init() {
     }
 
     currentAdmin = tokenData;
-    document.getElementById('currentAdminName').textContent = tokenData.name || 'Admin';
+    document.getElementById('currentAdminName').textContent = (window.MVDisplayName ? MVDisplayName(tokenData) : tokenData.name) || 'Admin';
 
     const params = new URLSearchParams(window.location.search);
     currentMode = params.get('from') || 'all';
@@ -2213,7 +2231,7 @@ function renderMeetingLinksList() {
             <div class="meeting-link-row" data-teacher-id="${t2.id}">
                 <div class="meeting-link-name">
                     <i class="fas fa-chalkboard-user"></i>
-                    <strong>${escapeHtml(t2.name)}</strong>
+                    <strong>${escapeHtml(dn(t2))}</strong>
                 </div>
                 <div class="meeting-link-input">
                     <input type="url"
@@ -2428,7 +2446,7 @@ async function loadAllData() {
             supabase.from('users').select('*').order('created_at', { ascending: false }),
             supabase.from('pre_registrations').select('*').order('created_at', { ascending: false }),
             supabase.from('courses_v2').select('*').order('start_time', { ascending: true }),
-            supabase.from('student_exams').select('*, student:student_id(id,name)').order('exam_date', { ascending: false })
+            supabase.from('student_exams').select('*, student:student_id(*)').order('exam_date', { ascending: false })
         ]);
 
         allUsers = usersRes.data || [];
@@ -2501,7 +2519,7 @@ async function refreshCourses() {
 
 async function refreshExams() {
     const supabase = window.supabaseAuth.getSupabaseClient();
-    const { data, error } = await supabase.from('student_exams').select('*, student:student_id(id,name)').order('exam_date', { ascending: false });
+    const { data, error } = await supabase.from('student_exams').select('*, student:student_id(*)').order('exam_date', { ascending: false });
     if (error) throw error;
     allStudentExams = data || [];
     renderStudentExams();
@@ -2535,7 +2553,7 @@ async function attachUsersToCourses() {
 
     if (ids.size === 0) return;
 
-    const { data } = await supabase.from('users').select('id, name').in('id', Array.from(ids));
+    const { data } = await supabase.from('users').select('*').in('id', Array.from(ids));
     const userMap = {};
     (data || []).forEach(u => { userMap[u.id] = u; });
 
@@ -2581,7 +2599,7 @@ function handleUserSearch() {
 
 function applyUserFilters() {
     filteredUsers = allUsers.filter(u => {
-        if (userSearchTerm && !(u.name || '').toLowerCase().includes(userSearchTerm)) return false;
+        if (userSearchTerm && !((u.name || '') + ' ' + (u.first_name || u.frist_name || '') + ' ' + (u.last_name || '')).toLowerCase().includes(userSearchTerm)) return false;
         if (userFilter !== 'all') {
             if (userFilter === 'expired') return isExpired(u);
             if (userFilter.startsWith('role-')) {
@@ -2690,7 +2708,7 @@ function renderUsersTable() {
         }
 
         return '<tr class="' + rowClass + '">' +
-            '<td' + L('th.name') + '><strong>' + escapeHtml(u.name) + '</strong></td>' +
+            '<td' + L('th.name') + '><strong>' + escapeHtml(u.name) + '</strong>' + ((u.first_name || u.frist_name || u.last_name) ? '<div style="font-size:0.78rem;color:#888;">' + escapeHtml(((u.first_name || u.frist_name || '') + ' ' + (u.last_name || '')).trim()) + '</div>' : '') + '</td>' +
             '<td' + L('th.role') + '>' + roleBadge + '</td>' +
             '<td' + L('th.modules') + '>' + moduleHtml + '</td>' +
             '<td' + L('th.type') + '>' + typeHtml + '</td>' +
@@ -2749,6 +2767,8 @@ function openUserModal(userId) {
         document.getElementById('userModalTitle').textContent = t('um.title.edit') + u.name;
         document.getElementById('userId').value = u.id;
         document.getElementById('userName').value = u.name;
+        document.getElementById('userFirstName').value = u.first_name || u.frist_name || '';
+        document.getElementById('userLastName').value = u.last_name || '';
         document.getElementById('userEmail').value = u.email || '';
         document.getElementById('userPassword').value = '';
         document.getElementById('userRole').value = u.role || 'user';
@@ -2861,6 +2881,8 @@ async function handleUserSubmit(e) {
 
     const data = {
     name: name,
+    first_name: document.getElementById('userFirstName').value.trim() || null,
+    last_name: document.getElementById('userLastName').value.trim() || null,
     email: email || null,
     role: role,
     modules: modules,
@@ -2893,13 +2915,24 @@ async function handleUserSubmit(e) {
     showLoading(id ? t('msg.modifying') : t('msg.creating'));
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
+        // Identifiant unique (hors l'utilisateur en cours d'édition)
+        if (window.MVIdentity && window.MVIdentity.checkTaken) {
+            const chk = await window.MVIdentity.checkTaken(supabase, name, id || null);
+            // En édition sans changement d'identifiant, checkTaken peut
+            // retrouver sa propre pré-inscription : on ne bloque que si
+            // l'identifiant a changé ou s'il s'agit d'une création.
+            const original = id ? (allUsers.find(x => String(x.id) === String(id)) || {}).name : null;
+            if (chk.taken && name !== original) { showToast(t('msg.nameExists'), 'error'); hideLoading(); return; }
+        }
         let result;
         if (id) {
-            result = await supabase.from('users').update(data).eq('id', id).select().single();
+            result = window.MVIdentity ? await window.MVIdentity.update(supabase, 'users', data, id, { selectSingle: true })
+                : await supabase.from('users').update(data).eq('id', id).select().single();
         } else {
             if (!password) { showToast(t('msg.passwordRequired'), 'error'); hideLoading(); return; }
             data.created_at = new Date().toISOString();
-            result = await supabase.from('users').insert([data]).select().single();
+            result = window.MVIdentity ? await window.MVIdentity.insert(supabase, 'users', data, { selectSingle: true })
+                : await supabase.from('users').insert([data]).select().single();
         }
         if (result.error) throw result.error;
         closeModal('userModal');
@@ -2979,7 +3012,7 @@ function renderPreRegTable() {
         const isEditable = reg.status === 'pending';
 
         return '<tr' + (reg.status === 'pending' ? ' style="background:rgba(255,214,51,0.06);"' : '') + '>' +
-            '<td' + L('th.name') + '><strong>' + escapeHtml(reg.name) + '</strong></td>' +
+            '<td' + L('th.name') + '><strong>' + escapeHtml(reg.name) + '</strong>' + ((reg.first_name || reg.frist_name || reg.last_name) ? '<div style="font-size:0.78rem;color:#888;">' + escapeHtml(((reg.first_name || reg.frist_name || '') + ' ' + (reg.last_name || '')).trim()) + '</div>' : '') + '</td>' +
             '<td' + L('th.type') + '><span class="user-type type-' + (reg.type || 'n') + '">' + typeText + '</span></td>' +
             '<td' + L('th.role') + '>' + roleText + '</td>' +
             '<td' + L('th.inscription') + '>' + formatDateShort(reg.created_at) + '</td>' +
@@ -3023,6 +3056,8 @@ function showPreRegDetail(id) {
     const statusMap = { 'pending': t('status.pending'), 'validated': t('status.validated'), 'rejected': t('status.rejected') };
 
     document.getElementById('dName').textContent = reg.name || '—';
+    document.getElementById('dFirstName').textContent = reg.first_name || reg.frist_name || '—';
+    document.getElementById('dLastName').textContent = reg.last_name || '—';
     document.getElementById('dType').textContent = typeMap[reg.type] || reg.type || '—';
     document.getElementById('dRole').textContent = roleMap[reg.role] || reg.role || '—';
     document.getElementById('dCreated').textContent = formatDateTime(reg.created_at);
@@ -3075,6 +3110,8 @@ function openEditPreRegModal(id) {
 
     document.getElementById('editPreRegId').value = reg.id;
     document.getElementById('editPreRegName').value = reg.name || '';
+    document.getElementById('editPreRegFirstName').value = reg.first_name || reg.frist_name || '';
+    document.getElementById('editPreRegLastName').value = reg.last_name || '';
     document.getElementById('editPreRegEmail').value = reg.email || '';
     document.getElementById('editPreRegPassword').value = '';
     document.getElementById('editPreRegType').value = reg.type || 'n';
@@ -3115,6 +3152,8 @@ async function handleEditPreRegSubmit(e) {
 
     const data = {
         name: name,
+        first_name: document.getElementById('editPreRegFirstName').value.trim() || null,
+        last_name: document.getElementById('editPreRegLastName').value.trim() || null,
         email: document.getElementById('editPreRegEmail').value.trim() || null,
         type: document.getElementById('editPreRegType').value,
         role: document.getElementById('editPreRegRole').value || null,
@@ -3146,7 +3185,13 @@ async function handleEditPreRegSubmit(e) {
     showLoading(t('msg.modifying'));
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
-        const { error } = await supabase.from('pre_registrations').update(data).eq('id', id);
+        if (name !== reg.name && window.MVIdentity && window.MVIdentity.checkTaken) {
+            const chk = await window.MVIdentity.checkTaken(supabase, name);
+            if (chk.taken) { showToast(t('msg.nameExists'), 'error'); hideLoading(); return; }
+        }
+        const upd = window.MVIdentity ? await window.MVIdentity.update(supabase, 'pre_registrations', data, id)
+            : await supabase.from('pre_registrations').update(data).eq('id', id);
+        const error = upd.error;
         if (error) throw error;
         closeModal('editPreRegModal');
         await refreshPreRegs();
@@ -3169,7 +3214,7 @@ function preRegNeedsContract(reg) {
 }
 
 function contractFileName(reg) {
-    const slug = String(reg.name || '')
+    const slug = String(((reg.first_name || reg.frist_name || '') + ' ' + (reg.last_name || '')).trim() || reg.name || '')
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
     return 'contrat_' + reg.id + (slug ? '_' + slug : '') + '.pdf';
@@ -3252,7 +3297,7 @@ async function resendSignEmail(id) {
             const { error } = await supabase.from('pre_registrations').update({ sign_token: token }).eq('id', id);
             if (error) throw error;
         }
-        await sendActivationEmail(reg.email, reg.name, reg.type, reg.role, reg.password, null, buildSignUrl(token));
+        await sendActivationEmail(reg.email, dn(reg), reg.type, reg.role, reg.password, null, buildSignUrl(token));
         showToast(t('msg.signResent'), 'success');
         await refreshPreRegs();
     } catch (e) {
@@ -3305,6 +3350,8 @@ async function validatePreReg(id) {
 
         const studentData = {
             name: reg.name,
+            first_name: reg.first_name || reg.frist_name || null,
+            last_name: reg.last_name || null,
             password: reg.password,
             email: reg.email || null,
             role: reg.role || 'stu',
@@ -3318,7 +3365,9 @@ async function validatePreReg(id) {
             created_at: reg.created_at || new Date().toISOString()
         };
 
-        const { error: insertErr } = await supabase.from('users').insert([studentData]);
+        const insRes = window.MVIdentity ? await window.MVIdentity.insert(supabase, 'users', studentData)
+            : await supabase.from('users').insert([studentData]);
+        const insertErr = insRes.error;
         if (insertErr) {
             if (insertErr.code === '23505') {
                 showToast(t('msg.nameExists'), 'error');
@@ -3368,7 +3417,7 @@ async function validatePreReg(id) {
 
         if (reg.email) {
             try {
-                await sendActivationEmail(reg.email, reg.name, reg.type, reg.role, reg.password, contract && contract.url, signUrl);
+                await sendActivationEmail(reg.email, dn(reg), reg.type, reg.role, reg.password, contract && contract.url, signUrl);
                 showToast(t('msg.validatedEmail'), 'success');
             } catch (e) {
                 showToast(t('msg.validatedNoSend'), 'warning');
@@ -3426,7 +3475,7 @@ function buildCiviqueFilterOptions() {
     const curTeacher = teacherSelect.value;
     const teachers = allUsers.filter(u => u.role === 'teacher' && (u.modules || []).includes('civique'));
     teacherSelect.innerHTML = '<option value="">' + t('filter.allTeachers') + '</option>' +
-        teachers.map(t2 => '<option value="' + t2.id + '">' + escapeHtml(t2.name) + '</option>').join('');
+        teachers.map(t2 => '<option value="' + t2.id + '">' + escapeHtml(dn(t2)) + '</option>').join('');
     teacherSelect.value = curTeacher;
 }
 
@@ -3441,7 +3490,7 @@ function buildFrenchFilterOptions() {
     const curTeacher = teacherSelect.value;
     const teachers = allUsers.filter(u => u.role === 'teacher' && (u.modules || []).includes('francais'));
     teacherSelect.innerHTML = '<option value="">' + t('filter.allTeachers') + '</option>' +
-        teachers.map(t2 => '<option value="' + t2.id + '">' + escapeHtml(t2.name) + '</option>').join('');
+        teachers.map(t2 => '<option value="' + t2.id + '">' + escapeHtml(dn(t2)) + '</option>').join('');
     teacherSelect.value = curTeacher;
 }
 
@@ -3528,7 +3577,7 @@ function renderFrenchCourses() {
 function renderCourseCard(c, category) {
     const typeText = category === 'civique' ? getCiviqueTypeText(c.course_type) : getFrenchTypeText(c.course_type);
     const teacherName = c.teacher?.name || '—';
-    const studentList = (c.students || []).map(s => s.name);
+    const studentList = (c.students || []).map(s => dn(s));
     const studentName = studentList.join(', ') || c.student?.name || '—';
 
     const statusMap = {
@@ -3629,12 +3678,12 @@ function openCourseModal(category, courseId) {
         students = allUsers.filter(u => u.role === 'stu_fr' || u.role === 'stu_all');
     }
     soloSelect.innerHTML = '<option value="">' + t('form.select') + '</option>' +
-        students.map(s => '<option value="' + s.id + '">' + escapeHtml(s.name) + ' (' + (category === 'civique' ? (s.credit || 0) : (s.french_credit || 0)) + 'h)</option>').join('');
+        students.map(s => '<option value="' + s.id + '">' + escapeHtml(dn(s)) + ' (' + (category === 'civique' ? (s.credit || 0) : (s.french_credit || 0)) + 'h)</option>').join('');
 
     const teacherSelect = document.getElementById('courseTeacher');
     const teachers = allUsers.filter(u => u.role === 'teacher' && (u.modules || []).includes(category));
     teacherSelect.innerHTML = '<option value="">' + t('form.select') + '</option>' +
-        teachers.map(t2 => '<option value="' + t2.id + '">' + escapeHtml(t2.name) + '</option>').join('');
+        teachers.map(t2 => '<option value="' + t2.id + '">' + escapeHtml(dn(t2)) + '</option>').join('');
 
     renderGroupStudentsList(students, category);
 
@@ -3717,7 +3766,7 @@ function renderGroupStudentsList(students, category) {
         const credit = category === 'civique' ? (s.credit || 0) : (s.french_credit || 0);
         return '<label class="student-checkbox" data-name="' + escapeHtml(s.name).toLowerCase() + '">' +
             '<input type="checkbox" value="' + s.id + '" data-credit="' + credit + '">' +
-            '<span class="student-name">' + escapeHtml(s.name) + '</span>' +
+            '<span class="student-name">' + escapeHtml(dn(s)) + '</span>' +
             '<span class="student-credit">' + credit + 'h</span>' +
             '</label>';
     }).join('');
@@ -3752,7 +3801,7 @@ function updateSelectedStudentsSummary() {
     summary.style.display = 'block';
     chips.innerHTML = groupSelectedStudents.map(id => {
         const u = allUsers.find(x => x.id === id);
-        return '<span class="student-chip">' + escapeHtml(u?.name || '?') + '<span class="remove" data-id="' + id + '">×</span></span>';
+        return '<span class="student-chip">' + escapeHtml(dn(u, '?')) + '<span class="remove" data-id="' + id + '">×</span></span>';
     }).join('');
 
     chips.querySelectorAll('.remove').forEach(btn => {
@@ -3964,7 +4013,7 @@ async function handleCourseSubmit(e) {
             if (!stu) continue;
             const current = stu[field] || 0;
             if (current < duration) {
-                insufficient.push({ name: stu.name, current, needed: duration, diff: duration - current });
+                insufficient.push({ name: dn(stu), current, needed: duration, diff: duration - current });
             }
         }
         if (insufficient.length > 0) {
@@ -4002,7 +4051,7 @@ async function handleCourseSubmit(e) {
                 if (additionalHours <= 0) continue;
                 const current = stu[field] || 0;
                 if (current < additionalHours) {
-                    insufficient.push({ name: stu.name, current, needed: additionalHours, diff: additionalHours - current });
+                    insufficient.push({ name: dn(stu), current, needed: additionalHours, diff: additionalHours - current });
                 }
             }
             if (insufficient.length > 0) {
@@ -4341,7 +4390,7 @@ function showDeleteCourseConfirm(id, category) {
     document.getElementById('deleteCourseDate').textContent = formatDateTime(course.start_time);
     document.getElementById('deleteCourseTeacher').textContent = course.teacher?.name || '—';
     document.getElementById('deleteCourseStudent').textContent =
-        (course.students || []).map(s => s.name).join(', ') || course.student?.name || '—';
+        (course.students || []).map(s => dn(s)).join(', ') || dn(course.student, '—');
 
     document.getElementById('deleteConfirmOverlay').classList.add('active');
 }
@@ -4465,7 +4514,7 @@ function renderStudentExams() {
             : '—';
 
         return '<tr>' +
-            '<td' + L('th.student') + '><strong>' + escapeHtml(e.student?.name || '—') + '</strong></td>' +
+            '<td' + L('th.student') + '><strong>' + escapeHtml(dn(e.student, '—')) + '</strong></td>' +
             '<td' + L('th.category') + '>' + (catMap[e.exam_category] || e.exam_category || '—') + '</td>' +
             '<td' + L('th.examType') + '>' + getStudentExamTypeLabel(e.exam_type) + '</td>' +
             '<td' + L('th.date') + '>' + formatDateShort(e.exam_date) + '</td>' +
@@ -4494,7 +4543,7 @@ function openStudentExamModal(id) {
     const studentSelect = document.getElementById('studentExamStudent');
     const students = allUsers.filter(u => u.role === 'stu' || u.role === 'stu_fr' || u.role === 'stu_all');
     studentSelect.innerHTML = '<option value="">' + t('form.select') + '</option>' +
-        students.map(s => '<option value="' + s.id + '">' + escapeHtml(s.name) + '</option>').join('');
+        students.map(s => '<option value="' + s.id + '">' + escapeHtml(dn(s)) + '</option>').join('');
 
     updateStudentExamTypes();
 
@@ -4614,7 +4663,7 @@ function buildCalendarFilterOptions() {
         const cur = teacherSelect.value;
         const teachers = allUsers.filter(u => u.role === 'teacher');
         teacherSelect.innerHTML = '<option value="">' + t('cal.filter.allTeachers') + '</option>' +
-            teachers.map(x => '<option value="' + x.id + '">' + escapeHtml(x.name) + '</option>').join('');
+            teachers.map(x => '<option value="' + x.id + '">' + escapeHtml(dn(x)) + '</option>').join('');
         if (cur) teacherSelect.value = cur;
     }
 
@@ -4623,7 +4672,7 @@ function buildCalendarFilterOptions() {
         const cur = studentSelect.value;
         const students = allUsers.filter(u => u.role === 'stu' || u.role === 'stu_fr' || u.role === 'stu_all');
         studentSelect.innerHTML = '<option value="">' + t('cal.filter.allStudents') + '</option>' +
-            students.map(x => '<option value="' + x.id + '">' + escapeHtml(x.name) + '</option>').join('');
+            students.map(x => '<option value="' + x.id + '">' + escapeHtml(dn(x)) + '</option>').join('');
         if (cur) studentSelect.value = cur;
     }
 }
@@ -4752,7 +4801,7 @@ function renderCalendar() {
                 ' style="top:' + top + 'px;height:' + height + 'px;' + colStyle + '">' +
                 '<div class="cal-course-time">' + String(cd.getHours()).padStart(2, '0') + ':' + String(cd.getMinutes()).padStart(2, '0') + '</div>' +
                 '<div class="cal-course-title">' + typeText + '</div>' +
-                '<div class="cal-course-sub">' + escapeHtml(c.teacher?.name || '—') + '</div>' +
+                '<div class="cal-course-sub">' + escapeHtml(dn(c.teacher, '—')) + '</div>' +
                 '</div>';
         });
         html += '</div>';
@@ -4788,7 +4837,7 @@ function renderCalendarMobile(courses, days) {
                     '<div class="cal-mobile-time">' + String(cd.getHours()).padStart(2, '0') + ':' + String(cd.getMinutes()).padStart(2, '0') + '</div>' +
                     '<div class="cal-mobile-info">' +
                     '<div class="cal-mobile-title">' + typeText + '</div>' +
-                    '<div class="cal-mobile-sub">' + escapeHtml(c.teacher?.name || '—') + ' · ' + (c.duration || 2) + 'h</div>' +
+                    '<div class="cal-mobile-sub">' + escapeHtml(dn(c.teacher, '—')) + ' · ' + (c.duration || 2) + 'h</div>' +
                     '</div></div>';
             });
         }
@@ -4819,7 +4868,7 @@ function openCourseDetailModal(courseId, category) {
     const modeText = course.course_mode === 'group' ? t('cm.mode.group') : t('cm.mode.solo');
     const studentText = course.course_mode === 'group'
         ? modeText + ' (' + (course.max_students || '?') + ')'
-        : (course.student?.name || '—');
+        : dn(course.student, '—');
 
     const titleEl = document.getElementById('courseDetailTitle');
     if (titleEl) titleEl.textContent = t('cd.title') + ' — ' + typeText;
@@ -4832,7 +4881,7 @@ function openCourseDetailModal(courseId, category) {
         '<div class="detail-item"><span class="label">' + t('th.type') + '</span><div class="value">' + typeText + '</div></div>' +
         '<div class="detail-item"><span class="label">' + t('th.date') + '</span><div class="value">' + formatDateTime(course.start_time) + '</div></div>' +
         '<div class="detail-item"><span class="label">' + t('cm.duration') + '</span><div class="value">' + (course.duration || 2) + ' h</div></div>' +
-        '<div class="detail-item"><span class="label">' + t('cm.teacher') + '</span><div class="value">' + escapeHtml(course.teacher?.name || '—') + '</div></div>' +
+        '<div class="detail-item"><span class="label">' + t('cm.teacher') + '</span><div class="value">' + escapeHtml(dn(course.teacher, '—')) + '</div></div>' +
         '<div class="detail-item"><span class="label">' + t('cm.student') + '</span><div class="value">' + escapeHtml(studentText) + '</div></div>' +
         '<div class="detail-item"><span class="label">' + t('th.status') + '</span><div class="value">' + (statusMap[course.status] || course.status || '—') + '</div></div>' +
         '<div class="detail-item"><span class="label">' + t('cm.location') + '</span><div class="value">' + escapeHtml(course.location || '—') + '</div></div>' +

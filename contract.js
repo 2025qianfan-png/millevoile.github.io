@@ -125,7 +125,9 @@
         const priceWords = numberToFrench(price);
         const priceWordsCap = priceWords.charAt(0).toUpperCase() + priceWords.slice(1);
         const rhythm = hours % 2 === 0 ? (hours / 2) + ' séances de 2 heures' : 'selon le planning convenu';
-        const name = clean(reg.name);
+        const _first = clean(reg.first_name || reg.frist_name || '');
+        const _last = clean(reg.last_name || '');
+        const name = (_first + ' ' + _last).trim() || clean(reg.name);
 
         const traineeRows = [
             ['Nom et prénom :', '**' + name + '**'],
@@ -369,7 +371,7 @@
         return {
             pageSize: 'A4',
             pageMargins: [71, 85, 71, 68],
-            info: { title: 'Contrat de formation – ' + clean(reg.name), author: o.name },
+            info: { title: 'Contrat de formation – ' + (clean((reg.first_name || reg.frist_name || '') + ' ' + (reg.last_name || '')).trim() || clean(reg.name)), author: o.name },
             defaultStyle: { font: 'Roboto', fontSize: 10, lineHeight: 1.25, color: '#111' },
             styles: { h3: { fontSize: 11.5, bold: true, color: BLUE, margin: [0, 12, 0, 4] } },
             header: function () {

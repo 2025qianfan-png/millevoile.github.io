@@ -748,12 +748,25 @@
         checkServiceWorker();
     }
 
+    // Nom d'affichage : first_name + last_name, repli sur l'identifiant (name).
+    function displayName(u, fallback) {
+        if (window.MVIdentity && window.MVIdentity.displayName) return window.MVIdentity.displayName(u, fallback);
+        if (!u) return fallback || '';
+        if (typeof u === 'string') return u;
+        var first = String(u.first_name || u.frist_name || u.firstName || '').trim();
+        var last = String(u.last_name || u.lastName || '').trim();
+        var full = (first + ' ' + last).trim();
+        return full || String(u.name || fallback || '').trim();
+    }
+    if (!window.MVDisplayName) window.MVDisplayName = displayName;
+
     window.MVLang = {
         get: getLang,
         set: setLang,
         apply: applyLang,
         register: register,
-        shared: shared
+        shared: shared,
+        displayName: displayName
     };
     // Compatibilité : les anciens onclick="switchLanguage('fr')" continuent
     // de fonctionner, mais passent désormais par la clé unique siteLang.

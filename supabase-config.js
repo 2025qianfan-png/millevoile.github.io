@@ -37,6 +37,139 @@ function getSupabaseClient() {
     return supabaseClient;
 }
 
+
+// ============================================================
+// Identité : `name` = identifiant de connexion (colonne inchangée,
+// jamais renommée) ; prénom/nom d'affichage = first_name + last_name.
+// Tolérance base de données : si first_name/last_name n'existent pas
+// encore (SQL pas encore exécuté), les écritures réessaient sans ces
+// colonnes au lieu d'échouer ; si la colonne a été créée avec la faute
+// de frappe `frist_name`, elle est utilisée en repli pour le prénom.
+// Dès que les vraies colonnes existent, elles sont utilisées.
+// ============================================================
+function mvFirstName(u) {
+    if (!u) return '';
+    var v = u.first_name != null && String(u.first_name).trim() !== '' ? u.first_name
+        : (u.frist_name != null && String(u.frist_name).trim() !== '' ? u.frist_name
+        : (u.firstName != null ? u.firstName : ''));
+    return String(v == null ? '' : v).trim();
+}
+function mvLastName(u) {
+    if (!u) return '';
+    var v = u.last_name != null && String(u.last_name).trim() !== '' ? u.last_name
+        : (u.lastName != null ? u.lastName : '');
+    return String(v == null ? '' : v).trim();
+}
+function mvDisplayName(u, fallback) {
+    if (!u) return fallback || '';
+    if (typeof u === 'string') return u;
+    var full = (mvFirstName(u) + ' ' + mvLastName(u)).trim();
+    if (full) return full;
+    return String(u.name || u.identifiant || fallback || '').trim();
+}
+function mvNormalizeIdentity(u) {
+    if (u && typeof u === 'object') {
+        if (u.first_name == null && u.frist_name != null) u.first_name = u.frist_name;
+        if (u.first_name == null) u.first_name = '';
+        if (u.last_name == null) u.last_name = '';
+    }
+    return u;
+}
+function mvIsMissingNameColumnError(err) {
+    if (!err) return false;
+    var msg = String(err.message || err.details || '');
+    if (err.code === '23505') return false; // doublon : jamais masqué
+    return err.code === '42703' || err.code === 'PGRST204' ||
+        /first_name|frist_name|last_name/.test(msg) && /(does not exist|not find|schema cache|column)/i.test(msg);
+}
+function mvNameVariants(data) {
+    var hasFirst = Object.prototype.hasOwnProperty.call(data, 'first_name');
+    var hasLast = Object.prototype.hasOwnProperty.call(data, 'last_name');
+    if (!hasFirst && !hasLast) return [data];
+    var variants = [data];
+    if (hasFirst) {
+        var v2 = Object.assign({}, data); v2.frist_name = v2.first_name; delete v2.first_name; variants.push(v2);
+        var v3 = Object.assign({}, data); delete v3.first_name; variants.push(v3);
+    }
+    var v4 = Object.assign({}, data); delete v4.first_name; delete v4.last_name;
+    if (JSON.stringify(v4) !== JSON.stringify(variants[variants.length - 1])) variants.push(v4);
+    return variants;
+}
+async function mvInsertIdentity(supabase, table, data, opts) {
+    opts = opts || {};
+    var variants = mvNameVariants(data);
+    var last = null;
+    for (var i = 0; i < variants.length; i++) {
+        var q = supabase.from(table).insert([variants[i]]);
+        if (opts.selectSingle) q = q.select().single();
+        else if (opts.select) q = q.select();
+        var res = await q;
+        last = res;
+        if (!res.error) { res.persistedNames = i === 0 || (i === 1 && Object.prototype.hasOwnProperty.call(variants[i], 'frist_name')); return res; }
+        if (!mvIsMissingNameColumnError(res.error)) return res;
+    }
+    return last;
+}
+async function mvUpdateIdentity(supabase, table, data, id, opts) {
+    opts = opts || {};
+    var variants = mvNameVariants(data);
+    var last = null;
+    for (var i = 0; i < variants.length; i++) {
+        if (Object.keys(variants[i]).length === 0) return { data: null, error: null, persistedNames: false };
+        var q = supabase.from(table).update(variants[i]).eq('id', id);
+        if (opts.selectSingle) q = q.select().single();
+        else if (opts.select) q = q.select();
+        var res = await q;
+        last = res;
+        if (!res.error) { res.persistedNames = i === 0 || (i === 1 && Object.prototype.hasOwnProperty.call(variants[i], 'frist_name')); return res; }
+        if (!mvIsMissingNameColumnError(res.error)) return res;
+    }
+    return last;
+}
+async function mvCheckIdentifiantTaken(supabase, identifiant, excludeUserId) {
+    var name = String(identifiant || '').trim();
+    if (!name) return { taken: false, error: null };
+    var q = supabase.from('users').select('id').eq('name', name);
+    if (excludeUserId != null && excludeUserId !== '') q = q.neq('id', excludeUserId);
+    var r1 = await q.limit(1);
+    if (r1.error) return { taken: null, error: r1.error };
+    if (r1.data && r1.data.length) return { taken: true, error: null };
+    // Pré-inscriptions en attente/validées : l'identifiant est déjà réservé.
+    try {
+        var r2 = await supabase.from('pre_registrations').select('id, status').eq('name', name).limit(5);
+        if (!r2.error && r2.data && r2.data.some(function (r) { return r.status !== 'rejected'; })) {
+            return { taken: true, error: null };
+        }
+    } catch (e) { /* table absente : on ne bloque pas */ }
+    return { taken: false, error: null };
+}
+var mvNamesCache = {};
+// Affichage uniquement : relit prénom/nom en base par id, sans toucher
+// ni à la connexion, ni au token, ni au stockage de session existants.
+async function mvFetchNames(supabase, userId) {
+    if (!supabase || userId == null || userId === '') return null;
+    var key = String(userId);
+    if (mvNamesCache[key]) return mvNamesCache[key];
+    try {
+        var res = await supabase.from('users').select('*').eq('id', userId).maybeSingle();
+        if (res.error || !res.data) return null;
+        var names = { name: res.data.name || '', first_name: mvFirstName(res.data), last_name: mvLastName(res.data) };
+        mvNamesCache[key] = names;
+        return names;
+    } catch (e) { return null; }
+}
+function mvRememberNames(userId, first, last, name) {
+    if (userId == null || userId === '') return;
+    mvNamesCache[String(userId)] = { name: name || '', first_name: first || '', last_name: last || '' };
+}
+window.MVIdentity = {
+    firstName: mvFirstName, lastName: mvLastName, displayName: mvDisplayName,
+    normalize: mvNormalizeIdentity, isMissingNameColumnError: mvIsMissingNameColumnError,
+    insert: mvInsertIdentity, update: mvUpdateIdentity, checkTaken: mvCheckIdentifiantTaken,
+    fetchNames: mvFetchNames, rememberNames: mvRememberNames
+};
+window.MVDisplayName = mvDisplayName;
+
 // ============================================================
 // 工具函数
 // ============================================================
@@ -259,11 +392,7 @@ async function getFrenchTeachers() {
 async function createUser(userData) {
     try {
         var supabase = getSupabaseClient();
-        var result = await supabase
-            .from('users')
-            .insert([userData])
-            .select()
-            .single();
+        var result = await mvInsertIdentity(supabase, 'users', userData, { selectSingle: true });
         if (result.error) throw result.error;
         return result.data;
     } catch (error) {
@@ -278,12 +407,7 @@ function createFrenchUser(userData) {
 async function updateUser(id, userData) {
     try {
         var supabase = getSupabaseClient();
-        var result = await supabase
-            .from('users')
-            .update(userData)
-            .eq('id', id)
-            .select()
-            .single();
+        var result = await mvUpdateIdentity(supabase, 'users', userData, id, { selectSingle: true });
         if (result.error) throw result.error;
         return result.data;
     } catch (error) {
@@ -570,7 +694,7 @@ async function getCourses(options) {
             if (userIdsArr.length > 0) {
                 var usersRes = await supabase
                     .from('users')
-                    .select('id, name, email')
+                    .select('*')
                     .in('id', userIdsArr);
 
                 (usersRes.data || []).forEach(function(u) {
@@ -956,7 +1080,7 @@ async function getAllTeachersAvailableSlots() {
             if (teacherIds.length > 0) {
                 var usersResult = await supabase
                     .from('users')
-                    .select('id, name')
+                    .select('*')
                     .in('id', teacherIds);
 
                 if (usersResult.data) {
@@ -2838,6 +2962,10 @@ async function evaluateOralAnswer(taskCode, topicPrompt, history, durationSec) {
 window.supabaseAuth = {
     // 工具
     getSupabaseClient: getSupabaseClient,
+    displayName: mvDisplayName,
+    firstName: mvFirstName,
+    lastName: mvLastName,
+    identity: window.MVIdentity,
     getTypeLabel: getTypeLabel,
     getTypeClass: getTypeClass,
 

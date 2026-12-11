@@ -334,21 +334,24 @@ const translations = {
         faq2Q: "Combien de questions dans l'examen officiel ?",
         faq3Q: "L'examen civique remplace-t-il le test de langue ?",
         loginModalTitle: "Connexion Élève",
-        nameLabel: "Nom d'utilisateur",
+        nameLabel: "Identifiant",
         passwordLabel: "Mot de passe",
         loginBtnText: "Se connecter",
-        loginNamePh: "Entrez votre nom",
+        loginNamePh: "Entrez votre identifiant",
         loginPasswordPh: "Entrez votre mot de passe",
         articleAlt: "Examen civique en France",
         loginHelp: "Contactez l'association si vous n'avez pas de compte",
         preRegisterLink: "Pas encore de compte ? Pré-inscrivez-vous en ligne",
-        errorMessage: "Nom d'utilisateur ou mot de passe incorrect",
+        errorMessage: "Identifiant ou mot de passe incorrect",
         profileModalTitle: "Mon Profil",
         infoSectionTitle: "Informations du compte",
         editSectionTitle: "Modifier mes informations",
         typeLabel: "Type",
         expiryLabel: "Accès jusqu'au",
-        usernameLabel: "Nom d'utilisateur",
+        usernameLabel: "Identifiant",
+        firstNameLabel: "Prénom",
+        lastNameLabel: "Nom",
+        nameUpdated: "Prénom et nom mis à jour",
         currentEmailLabel: "Email actuel",
         currentPasswordLabel: "Mot de passe actuel",
         newEmailLabel: "Nouvel email",
@@ -581,21 +584,24 @@ const translations = {
         faq2Q: "官方考试有多少道题？",
         faq3Q: "公民考试会取代语言测试吗？",
         loginModalTitle: "学生登录",
-        nameLabel: "用户名",
+        nameLabel: "登录账号",
         passwordLabel: "密码",
         loginBtnText: "登录",
-        loginNamePh: "请输入姓名",
+        loginNamePh: "请输入登录账号",
         loginPasswordPh: "请输入密码",
         articleAlt: "法国公民考试",
         loginHelp: "如果您没有账户，请联系协会",
         preRegisterLink: "还没有账户？在线预注册",
-        errorMessage: "用户名或密码错误",
+        errorMessage: "登录账号或密码错误",
         profileModalTitle: "我的资料",
         infoSectionTitle: "账户信息",
         editSectionTitle: "修改我的信息",
         typeLabel: "类型",
         expiryLabel: "访问有效期至",
-        usernameLabel: "用户名",
+        usernameLabel: "登录账号",
+        firstNameLabel: "名字（Prénom）",
+        lastNameLabel: "姓氏（Nom）",
+        nameUpdated: "名字和姓氏已更新",
         currentEmailLabel: "当前邮箱",
         currentPasswordLabel: "当前密码",
         newEmailLabel: "新邮箱",
@@ -824,10 +830,10 @@ const translations = {
         faq2Q: "How many questions are in the official exam?",
         faq3Q: "Does the civic exam replace the language test?",
         loginModalTitle: "Student Login",
-        nameLabel: "Username",
+        nameLabel: "Username (identifiant)",
         passwordLabel: "Password",
         loginBtnText: "Login",
-        loginNamePh: "Enter your name",
+        loginNamePh: "Enter your username",
         loginPasswordPh: "Enter your password",
         articleAlt: "French civic exam",
         loginHelp: "Contact the association if you don't have an account",
@@ -838,7 +844,10 @@ const translations = {
         editSectionTitle: "Edit my information",
         typeLabel: "Type",
         expiryLabel: "Access until",
-        usernameLabel: "Username",
+        usernameLabel: "Username (identifiant)",
+        firstNameLabel: "First name",
+        lastNameLabel: "Last name",
+        nameUpdated: "First and last name updated",
         currentEmailLabel: "Current email",
         currentPasswordLabel: "Current password",
         newEmailLabel: "New email",
@@ -1084,6 +1093,11 @@ function initAuthUI() {
         loginLink.style.display = 'none';
         userInfo.style.display = 'flex';
         welcomeMessage.textContent = user.name;
+        if (window.MVIdentity && window.supabaseAuth) {
+            window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.id).then(function (n) {
+                if (n) welcomeMessage.textContent = MVDisplayName(n) || user.name;
+            });
+        }
         enableProtectedLinks(user);
         
         if (userDropdown) {
@@ -1262,7 +1276,7 @@ async function handleLogin(event) {
         initAuthUI();
         showToast(
             currentLang === 'fr' ? 'Connexion réussie' : currentLang === 'zh' ? '登录成功' : 'Login successful',
-            currentLang === 'fr' ? `Bienvenue ${userData.name}` : currentLang === 'zh' ? `欢迎 ${userData.name}` : `Welcome ${userData.name}`,
+            currentLang === 'fr' ? `Bienvenue ${window.MVDisplayName ? MVDisplayName(student) : userData.name}` : currentLang === 'zh' ? `欢迎 ${window.MVDisplayName ? MVDisplayName(student) : userData.name}` : `Welcome ${window.MVDisplayName ? MVDisplayName(student) : userData.name}`,
             'success'
         );
     } catch (error) {
@@ -1306,6 +1320,16 @@ function showProfileModal() {
         new Date(user.expiryDate).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'zh' ? 'zh-CN' : 'en-GB') :
         (currentLang === 'fr' ? 'Illimité' : currentLang === 'zh' ? '无限期' : 'Unlimited');
     document.getElementById('profileUsername').value = user.name;
+    var _pf = document.getElementById('profileFirstName'); if (_pf) _pf.value = '';
+    var _pl = document.getElementById('profileLastName'); if (_pl) _pl.value = '';
+    if (window.MVIdentity && window.supabaseAuth) {
+        window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), user.id).then(function (n) {
+            if (!n) return;
+            if (_pf) _pf.value = n.first_name || '';
+            if (_pl) _pl.value = n.last_name || '';
+            user._firstName = n.first_name || ''; user._lastName = n.last_name || '';
+        });
+    }
     document.getElementById('profileEmail').value = user.email || '';
     document.getElementById('profileModal').classList.add('show');
     document.getElementById('userDropdown').classList.remove('show');
@@ -1330,6 +1354,9 @@ async function updateProfile(event) {
     const newPassword = document.getElementById('newPassword').value.trim();
     const confirmPassword = document.getElementById('confirmPassword').value.trim();
     const newEmail = document.getElementById('newEmail').value.trim();
+    const newFirstName = (document.getElementById('profileFirstName') || {}).value ? document.getElementById('profileFirstName').value.trim() : '';
+    const newLastName = (document.getElementById('profileLastName') || {}).value ? document.getElementById('profileLastName').value.trim() : '';
+    const namesChanged = newFirstName !== (user._firstName || '') || newLastName !== (user._lastName || '');
     
     const errorDiv = document.getElementById('profileError');
     const errorMessage = document.getElementById('profileErrorMessage');
@@ -1339,7 +1366,7 @@ async function updateProfile(event) {
     errorDiv.style.display = 'none';
     successDiv.style.display = 'none';
     
-    if (!newPassword && !newEmail) {
+    if (!newPassword && !newEmail && !namesChanged) {
         errorDiv.style.display = 'flex';
         errorMessage.textContent = currentLang === 'fr' ? 
             'Veuillez modifier au moins un champ' : 
@@ -1393,6 +1420,25 @@ async function updateProfile(event) {
             }
         }
         
+        if (namesChanged && !hasError) {
+            try {
+                const supabase = window.supabaseAuth.getSupabaseClient();
+                const nameRes = window.MVIdentity
+                    ? await window.MVIdentity.update(supabase, 'users', { first_name: newFirstName || null, last_name: newLastName || null }, user.id)
+                    : await supabase.from('users').update({ first_name: newFirstName || null, last_name: newLastName || null }).eq('id', user.id);
+                if (nameRes.error) throw nameRes.error;
+                user._firstName = newFirstName;
+                user._lastName = newLastName;
+                if (window.MVIdentity) window.MVIdentity.rememberNames(user.id, newFirstName, newLastName, user.name);
+                var _wm = document.getElementById('welcomeMessage');
+                if (_wm) _wm.textContent = (newFirstName + ' ' + newLastName).trim() || user.name;
+                changed.push(t.nameUpdated || t.profileSuccessMessage);
+            } catch (e) {
+                hasError = true;
+                errorMsg = currentLang === 'fr' ? 'Erreur lors de la mise à jour' : currentLang === 'zh' ? '更新时出错' : 'Error during update';
+            }
+        }
+
         if (newPassword && !hasError) {
             const pwdResult = await updateStudentPassword(user.id, currentPassword, newPassword);
             if (!pwdResult.success) {
@@ -1625,7 +1671,7 @@ function switchLanguage(lang) {
     }
 
     // Placeholders de connexion + alt de l'image : en dur dans le HTML, on les cale sur la langue.
-    var _ln = document.getElementById('loginName'); if (_ln) _ln.placeholder = data.loginNamePh || 'Entrez votre nom';
+    var _ln = document.getElementById('loginName'); if (_ln) _ln.placeholder = data.loginNamePh || 'Entrez votre identifiant';
     var _lp = document.getElementById('loginPassword'); if (_lp) _lp.placeholder = data.loginPasswordPh || 'Entrez votre mot de passe';
     var _ai = document.getElementById('articleImage'); if (_ai) _ai.alt = data.articleAlt || 'Examen civique en France';
     document.title = (data.mainTitle || 'Examen Civique') + ' · Mille Voiles';

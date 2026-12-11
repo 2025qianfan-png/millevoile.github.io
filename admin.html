@@ -446,8 +446,12 @@
 <input type="hidden" id="userId">
 
 <div class="form-row">
-<div class="form-group"><label data-i18n="form.name">Nom *</label><input type="text" id="userName" required></div>
+<div class="form-group"><label data-i18n="form.name">Identifiant *</label><input type="text" id="userName" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 <div class="form-group"><label data-i18n="form.email">Email</label><input type="email" id="userEmail"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label data-i18n="form.firstName">Prénom</label><input type="text" id="userFirstName"></div>
+<div class="form-group"><label data-i18n="form.lastName">Nom</label><input type="text" id="userLastName"></div>
 </div>
 
 <div class="form-row">
@@ -553,7 +557,9 @@
 <button class="close-modal" onclick="closeModal('detailModal')">&times;</button>
 </div>
 <div class="detail-grid">
-<div class="detail-item"><span class="label" data-i18n="th.name">Nom</span><div class="value" id="dName">-</div></div>
+<div class="detail-item"><span class="label" data-i18n="th.name">Identifiant</span><div class="value" id="dName">-</div></div>
+<div class="detail-item"><span class="label" data-i18n="th.firstName">Prénom</span><div class="value" id="dFirstName">-</div></div>
+<div class="detail-item"><span class="label" data-i18n="th.lastName">Nom</span><div class="value" id="dLastName">-</div></div>
 <div class="detail-item"><span class="label" data-i18n="th.type">Type</span><div class="value" id="dType">-</div></div>
 <div class="detail-item"><span class="label" data-i18n="th.role">Rôle</span><div class="value" id="dRole">-</div></div>
 <div class="detail-item"><span class="label" data-i18n="th.inscription">Inscription</span><div class="value" id="dCreated">-</div></div>
@@ -590,8 +596,12 @@
 <form id="editPreRegForm">
 <input type="hidden" id="editPreRegId">
 <div class="form-row">
-<div class="form-group"><label data-i18n="form.name">Nom *</label><input type="text" id="editPreRegName" required></div>
+<div class="form-group"><label data-i18n="form.name">Identifiant *</label><input type="text" id="editPreRegName" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 <div class="form-group"><label data-i18n="form.email">Email</label><input type="email" id="editPreRegEmail"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label data-i18n="form.firstName">Prénom</label><input type="text" id="editPreRegFirstName"></div>
+<div class="form-group"><label data-i18n="form.lastName">Nom</label><input type="text" id="editPreRegLastName"></div>
 </div>
 <div class="form-row">
 <div class="form-group"><label data-i18n="form.password">Mot de passe</label><input type="text" id="editPreRegPassword" data-i18n-placeholder="form.passwordHint2" placeholder="Vide=inchangé"></div>
