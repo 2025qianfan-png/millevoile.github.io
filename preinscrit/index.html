@@ -755,15 +755,20 @@
                         <span class="sub" id="pack16h">16 heures</span>
                         <span class="price">200 €</span>
                     </div>
-                    <div class="pack-card" data-hours="8" data-price="100" onclick="selectPack('8','100')">
+                    <div class="pack-card" data-hours="8" data-price="120" onclick="selectPack('8','120')">
                         <span class="name"><span id="packMedium">Intermédiaire</span></span>
                         <span class="sub" id="pack8h">8 heures</span>
-                        <span class="price">100 €</span>
+                        <span class="price">120 €</span>
                     </div>
-                    <div class="pack-card" data-hours="4" data-price="50" onclick="selectPack('4','50')">
+                    <div class="pack-card" data-hours="4" data-price="70" onclick="selectPack('4','70')">
                         <span class="name"><span id="packExpress">Express</span></span>
                         <span class="sub" id="pack4h">4 heures</span>
-                        <span class="price">50 €</span>
+                        <span class="price">70 €</span>
+                    </div>
+                    <div class="pack-card" data-hours="2" data-price="35" onclick="selectPack('2','35')">
+                        <span class="name"><span id="packCustom">À la carte</span></span>
+                        <span class="sub" id="packCustomSub">35 € / séance · 2 h · dès 4 séances : 25 € / h</span>
+                        <span class="price">35 €</span>
                     </div>
                 </div>
                 <div class="hint" id="packHint">12,50 € / heure</div>
@@ -860,6 +865,8 @@ const LANG = {
         packComplete: 'Complet',
         packMedium: 'Intermédiaire',
         packExpress: 'Express',
+        packCustom: 'À la carte',
+        packCustomSub: '35 € / séance · 2 h · dès 4 séances : 25 € / h',
         packHint: '12,50 € / heure',
         totalLabel: 'Total',
         orderLabel: 'Numéro de commande',
@@ -951,6 +958,8 @@ const LANG = {
         packComplete: '全能',
         packMedium: '中级',
         packExpress: '速通',
+        packCustom: '自选',
+        packCustomSub: '35 € / 节 · 2 小时 · 4 节以上 25 € / 小时',
         packHint: '12,50 € / 小时',
         totalLabel: '总计',
         orderLabel: '订单编号',
@@ -1042,6 +1051,8 @@ const LANG = {
         packComplete: 'Full',
         packMedium: 'Intermediate',
         packExpress: 'Express',
+        packCustom: 'À la carte',
+        packCustomSub: '€35 / lesson · 2 h · from 4 lessons: €25 / h',
         packHint: '€12.50 / hour',
         totalLabel: 'Total',
         orderLabel: 'Order number',
@@ -1164,6 +1175,8 @@ function setLang(lang) {
     document.getElementById('packComplete').textContent = t.packComplete;
     document.getElementById('packMedium').textContent = t.packMedium;
     document.getElementById('packExpress').textContent = t.packExpress;
+    document.getElementById('packCustom').textContent = t.packCustom;
+    document.getElementById('packCustomSub').textContent = t.packCustomSub;
     document.getElementById('packHint').textContent = t.packHint;
     document.getElementById('pack16h').textContent = t.pack16h;
     document.getElementById('pack8h').textContent = t.pack8h;
