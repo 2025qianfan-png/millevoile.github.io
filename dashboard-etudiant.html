@@ -1058,7 +1058,21 @@ const i18n = {
         type_institutions: 'Institutions',
         type_vie_pratique: 'Vie pratique',
         type_culture_francaise: 'Culture française',
-        type_situation_module: 'Mises en situation'
+        type_situation_module: 'Mises en situation',
+        toastError: 'Erreur', toastSuccess: 'Succès', toastSuccessCheck: '✅ Succès',
+        toastWarning: '⚠️ Attention', toastInfo: 'ℹ️ Info', toastInfoPlain: 'Info',
+        toastLoadFail: 'Impossible de charger les données. Veuillez vous reconnecter.',
+        toastLoginFirst: 'Veuillez vous connecter d\'abord.',
+        toastTestsLoaded: '{n} test(s) chargé(s).',
+        toastNoTest: 'Aucun test enregistré.',
+        toastLoadFailShort: 'Impossible de charger les données.',
+        toastMastered: 'Question maîtrisée!',
+        toastNotMastered: 'Question non maîtrisée.',
+        toastUpdateFail: 'Impossible de mettre à jour.',
+        toastErrDeleted: 'Erreur supprimée!',
+        toastDeleteFail: 'Impossible de supprimer.',
+        toastAllDeleted: 'Toutes les erreurs ont été supprimées!',
+        toastRefreshing: 'Rafraîchissement des données...'
     },
     zh: {
         refresh: '刷新', test: '测试', home: '首页', close: '关闭',
@@ -1103,7 +1117,21 @@ const i18n = {
         type_institutions: '政治机构',
         type_vie_pratique: '实际生活',
         type_culture_francaise: '法国文化',
-        type_situation_module: '情景题'
+        type_situation_module: '情景题',
+        toastError: '错误', toastSuccess: '成功', toastSuccessCheck: '✅ 成功',
+        toastWarning: '⚠️ 注意', toastInfo: 'ℹ️ 提示', toastInfoPlain: '提示',
+        toastLoadFail: '无法加载数据，请重新登录。',
+        toastLoginFirst: '请先登录。',
+        toastTestsLoaded: '已加载 {n} 次测试。',
+        toastNoTest: '暂无测试记录。',
+        toastLoadFailShort: '无法加载数据。',
+        toastMastered: '题目已掌握！',
+        toastNotMastered: '题目未掌握。',
+        toastUpdateFail: '无法更新。',
+        toastErrDeleted: '错题已删除！',
+        toastDeleteFail: '无法删除。',
+        toastAllDeleted: '所有错题已全部删除！',
+        toastRefreshing: '正在刷新数据…'
     },
     en: {
         refresh: 'Refresh',
@@ -1171,6 +1199,20 @@ const i18n = {
         type_vie_pratique: 'Practical life',
         type_culture_francaise: 'French culture',
         type_situation_module: 'Situational exercises',
+        toastError: 'Error', toastSuccess: 'Success', toastSuccessCheck: '✅ Success',
+        toastWarning: '⚠️ Warning', toastInfo: 'ℹ️ Info', toastInfoPlain: 'Info',
+        toastLoadFail: 'Unable to load data. Please log in again.',
+        toastLoginFirst: 'Please log in first.',
+        toastTestsLoaded: '{n} test(s) loaded.',
+        toastNoTest: 'No tests recorded.',
+        toastLoadFailShort: 'Unable to load data.',
+        toastMastered: 'Question mastered!',
+        toastNotMastered: 'Question not mastered.',
+        toastUpdateFail: 'Unable to update.',
+        toastErrDeleted: 'Error deleted!',
+        toastDeleteFail: 'Unable to delete.',
+        toastAllDeleted: 'All errors have been deleted!',
+        toastRefreshing: 'Refreshing data...'
     }
 };
 
@@ -1345,7 +1387,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         } catch (error) {
             console.error('❌ Token解析失败:', error);
-            showToast('Erreur', 'Impossible de charger les données. Veuillez vous reconnecter.', 'error');
+            showToast(t('toastError'), t('toastLoadFail'), 'error');
             setTimeout(() => { window.location.href = 'examen-civique.html'; }, 2000);
         }
     } else {
@@ -1358,7 +1400,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('studentTypeDisplay').textContent = getTypeLabel(studentInfo.type);
                 loadAllData();
             } else {
-                showToast('⚠️ Attention', 'Veuillez vous connecter d\'abord.', 'warning');
+                showToast(t('toastWarning'), t('toastLoginFirst'), 'warning');
                 setTimeout(() => { window.location.href = 'examen-civique.html'; }, 2000);
             }
         } catch (e) {
@@ -1450,14 +1492,14 @@ async function loadAllData() {
         checkStreak();
 
         if (allScores.length > 0) {
-            showToast('✅ Succès', `${allScores.length} test(s) chargé(s).`, 'success');
+            showToast(t('toastSuccessCheck'), t('toastTestsLoaded').replace('{n}', allScores.length), 'success');
         } else {
-            showToast('ℹ️ Info', 'Aucun test enregistré.', 'info');
+            showToast(t('toastInfo'), t('toastNoTest'), 'info');
         }
 
     } catch (error) {
         console.error('❌ 加载数据失败:', error);
-        showToast('Erreur', 'Impossible de charger les données.', 'error');
+        showToast(t('toastError'), t('toastLoadFailShort'), 'error');
     } finally {
         showLoading(false);
     }
@@ -2360,10 +2402,10 @@ async function toggleMastered(mistakeId, mastered) {
             renderQuiz();
         }
         saveMistakesToLocal();
-        showToast('Succès', mastered ? 'Question maîtrisée!' : 'Question non maîtrisée.', 'success');
+        showToast(t('toastSuccess'), mastered ? t('toastMastered') : t('toastNotMastered'), 'success');
     } catch (error) {
         console.error('更新状态失败:', error);
-        showToast('Erreur', 'Impossible de mettre à jour.', 'error');
+        showToast(t('toastError'), t('toastUpdateFail'), 'error');
     }
 }
 
@@ -2384,10 +2426,10 @@ async function deleteMistake(mistakeId) {
             renderQuiz();
         }
         saveMistakesToLocal();
-        showToast('Succès', 'Erreur supprimée!', 'success');
+        showToast(t('toastSuccess'), t('toastErrDeleted'), 'success');
     } catch (error) {
         console.error('删除失败:', error);
-        showToast('Erreur', 'Impossible de supprimer.', 'error');
+        showToast(t('toastError'), t('toastDeleteFail'), 'error');
     }
 }
 
@@ -2408,10 +2450,10 @@ async function clearAllMistakes() {
             renderQuiz();
         }
         saveMistakesToLocal();
-        showToast('Succès', 'Toutes les erreurs ont été supprimées!', 'success');
+        showToast(t('toastSuccess'), t('toastAllDeleted'), 'success');
     } catch (error) {
         console.error('清空失败:', error);
-        showToast('Erreur', 'Impossible de supprimer.', 'error');
+        showToast(t('toastError'), t('toastDeleteFail'), 'error');
     }
 }
 
@@ -2480,7 +2522,7 @@ function switchTab(tabId) {
     closeMenu();
 }
 function refreshData() {
-    showToast('Info', 'Rafraîchissement des données...', 'info');
+    showToast(t('toastInfoPlain'), t('toastRefreshing'), 'info');
     loadAllData();
 }
 
