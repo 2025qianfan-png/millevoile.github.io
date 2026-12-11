@@ -814,7 +814,7 @@ function renderResults(){
   $('resBox').innerHTML=`<div class="res">
     <div class="chips">
       <span class="chip" style="background:var(--blue);color:#fff"><i class="fas fa-user"></i> ${studentInfo.name||teT('Étudiant','学生','Student')}</span>
-      <span class="chip"><i class="fas fa-calendar"></i> ${new Date().toLocaleDateString('fr-FR')}</span>
+      <span class="chip"><i class="fas fa-calendar"></i> ${new Date().toLocaleDateString(teLang()==='zh'?'zh-CN':teLang()==='en'?'en-GB':'fr-FR')}</span>
       <span class="chip" style="background:${passed?'var(--green)':'var(--red)'};color:#fff">${passed?teT('✅ Réussi','✅ 通过','✅ Passed'):teT('❌ Échoué','❌ 未通过','❌ Failed')}</span></div>
     <div class="ring" style="--p:${pctScore};--rc:${col}"><div><b>${score}</b><small>/ ${questions.length}</small></div></div>
     <div class="stext" style="color:${passed?'var(--green)':'var(--red)'}">${passed?teT('🎉 Félicitations ! Vous avez réussi !','🎉 恭喜！您通过了测试！','🎉 Congratulations! You passed!'):teT('💔 Désolé, vous n\'avez pas réussi.','💔 抱歉，您没有通过测试。','💔 Sorry, you did not pass.')}</div>
@@ -995,7 +995,7 @@ async function showScoreHistory(){
     const sc=await window.supabaseAuth.getStudentScores(studentInfo.name), st=await window.supabaseAuth.getScoreStats(studentInfo.name);
     if(!sc.length) return showToast({fr:'ℹ️ Aucun historique',zh:'ℹ️ 没有历史记录',en:'ℹ️ No history'},{fr:'Pas encore de scores',zh:'还没有成绩记录',en:'No scores yet'},'info');
     const rows=sc.map((s,i)=>{const d=new Date(s.test_date||s.created_at),p=s.percentage||Math.round(s.score/s.total*100),ok=s.passed||s.score>=32;
-      return `<tr><td>${i+1}</td><td>${d.toLocaleDateString('fr-FR')} ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</td><td><b>${s.score}/${s.total}</b></td><td class="${p>=80?'hi':p>=60?'me':'lo'}"><b>${p}%</b></td><td class="${ok?'hi':'lo'}">${ok?'✅':'❌'}</td></tr>`;}).join('');
+      return `<tr><td>${i+1}</td><td>${d.toLocaleDateString(teLang()==='zh'?'zh-CN':teLang()==='en'?'en-GB':'fr-FR')} ${d.toLocaleTimeString(teLang()==='zh'?'zh-CN':teLang()==='en'?'en-GB':'fr-FR',{hour:'2-digit',minute:'2-digit'})}</td><td><b>${s.score}/${s.total}</b></td><td class="${p>=80?'hi':p>=60?'me':'lo'}"><b>${p}%</b></td><td class="${ok?'hi':'lo'}">${ok?'✅':'❌'}</td></tr>`;}).join('');
     modal({wide:true,type:'info',buttons:[{t:teT('Fermer','关闭','Close'),c:'p'}],html:`<h3 style="margin-bottom:6px"><i class="fas fa-history"></i> ${teT('Historique','成绩历史','History')}</h3>
       <div class="kp"><div><b>${st.total}</b><small>${teT('Tests','次数','Tests')}</small></div><div><b>${st.average}%</b><small>${teT('Moyenne','平均','Average')}</small></div><div><b>${st.best}%</b><small>${teT('Meilleur','最高','Best')}</small></div><div><b>${st.passed}/${st.total}</b><small>${teT('Réussites','通过','Passed')}</small></div></div>
       <div style="max-height:45dvh;overflow:auto"><table><thead><tr><th>#</th><th>Date</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`});
