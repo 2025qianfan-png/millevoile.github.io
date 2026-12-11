@@ -1459,8 +1459,9 @@ function initHamburger() {
     // ============ 404 逻辑结束 ============
     
     // Langue du site (siteLang), pas de retour forcé au français
-    switchLanguage(currentLang);
-    initHamburger();
+    // 汉堡先绑：语言切换抛错也不能让汉堡失效
+    try { initHamburger(); } catch (e) { if (window.console) console.error('[thematique] initHamburger failed:', e); }
+    try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[thematique] switchLanguage failed:', e); }
     
     // 有 token：设置所有按钮的真实链接
     const testBtn = document.getElementById('testBtn');

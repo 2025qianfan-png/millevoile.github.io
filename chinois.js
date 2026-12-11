@@ -659,9 +659,10 @@ function initHamburger() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    switchLanguage(currentLang);
-    checkAuth();
-    initHamburger();
+    // 汉堡先绑：语言切换 / 登录检查抛错也不能让汉堡失效
+    try { initHamburger(); } catch (e) { if (window.console) console.error('[chinois] initHamburger failed:', e); }
+    try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[chinois] switchLanguage failed:', e); }
+    try { checkAuth(); } catch (e) { if (window.console) console.error('[chinois] checkAuth failed:', e); }
 });
 
 // 暴露函数给 HTML

@@ -530,8 +530,9 @@ function initHamburger() {
 // 初始化
 // ============================================================
 document.addEventListener('DOMContentLoaded', function() {
-    switchLanguage(currentLang);
-    initHamburger();
+    // 汉堡先绑：语言切换抛错也不能让汉堡失效
+    try { initHamburger(); } catch (e) { if (window.console) console.error('[cours-civique] initHamburger failed:', e); }
+    try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[cours-civique] switchLanguage failed:', e); }
 });
 
 // 暴露函数给 HTML

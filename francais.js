@@ -1129,11 +1129,12 @@ function initHamburger() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    switchLanguage(currentLang);
-    checkAuth();
-    renderAllSections();
-    loadFeedbacks();
-    initHamburger();
+    // 汉堡先绑：语言切换 / 登录检查 / 渲染抛错也不能让汉堡失效
+    try { initHamburger(); } catch (e) { if (window.console) console.error('[francais] initHamburger failed:', e); }
+    try { switchLanguage(currentLang); } catch (e) { if (window.console) console.error('[francais] switchLanguage failed:', e); }
+    try { checkAuth(); } catch (e) { if (window.console) console.error('[francais] checkAuth failed:', e); }
+    try { renderAllSections(); } catch (e) { if (window.console) console.error('[francais] renderAllSections failed:', e); }
+    try { loadFeedbacks(); } catch (e) { if (window.console) console.error('[francais] loadFeedbacks failed:', e); }
 });
 
 // ============================================================
