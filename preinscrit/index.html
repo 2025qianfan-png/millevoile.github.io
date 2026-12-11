@@ -893,7 +893,9 @@ const LANG = {
         errorNameInvalid: '⛔ Nom invalide',
         errorNameInvalidMsg: 'Veuillez saisir votre nom.',
         errorGeneric: 'Erreur',
-        errorGenericMsg: 'Une erreur est survenue. Veuillez réessayer.'
+        errorGenericMsg: 'Une erreur est survenue. Veuillez réessayer.',
+        optional: '(facultatif)',
+        noPack: 'Aucun forfait'
     },
     zh: {
         title: '预注册',
@@ -972,7 +974,90 @@ const LANG = {
         errorNameInvalid: '⛔ 姓名无效',
         errorNameInvalidMsg: '请输入您的姓名。',
         errorGeneric: '错误',
-        errorGenericMsg: '发生错误，请重试。'
+        errorGenericMsg: '发生错误，请重试。',
+        optional: '(选填)',
+        noPack: '未选套餐'
+    },
+    en: {
+        title: 'Pre-registration',
+        subtitle: 'Mille Voiles Association',
+        status: 'Awaiting validation by the administrator',
+        back: 'Back to home',
+        roleLabel: 'I am',
+        roleUser: 'Member',
+        roleUserDesc: 'Access to resources',
+        roleStu: 'Student',
+        roleStuDesc: 'Access + course tracking',
+        nameLabel: 'Full name',
+        nameHint: '✏️ Automatic name check - required before submitting',
+        nameChecking: '⏳ Checking name...',
+        nameAvailable: '✅ This name is available',
+        nameTaken: '⛔ This name is already taken! Please change it or use the suggestion.',
+        nameError: '❌ Error while checking',
+        blockingTitle: '⛔ ACTION REQUIRED: Name already taken',
+        blockingDesc: 'The name you entered is already used by another user.',
+        blockingSolution: '💡 Use the suggestion below or change your name.',
+        suggestionText: '💡 Use <strong>{name}</strong> instead?',
+        useSuggestion: 'Use',
+        passLabel: 'Password',
+        confirmLabel: 'Confirm',
+        emailLabel: 'Email address',
+        emailHint: 'Used for communications and account activation',
+        typeLabel: 'Exam type',
+        typeN: 'Naturalisation',
+        typeNSub: 'Civic exam',
+        typeR: '10-year card',
+        typeRSub: 'Renewal exam',
+        typeM: 'Multi-year',
+        typeMSub: 'Renewal exam',
+        timerLabel: 'Expiry date',
+        timerHint: '📅 Choose the expiry date',
+        timerAuto: '✅ Automatic date: today + 6 months',
+        birthLabel: 'Date of birth',
+        placeLabel: 'Place of birth',
+        addressLabel: 'Postal address',
+        phoneLabel: 'Phone',
+        packLabel: '📚 Choose your package',
+        packComplete: 'Full',
+        packMedium: 'Intermediate',
+        packExpress: 'Express',
+        packHint: '€12.50 / hour',
+        totalLabel: 'Total',
+        orderLabel: 'Order number',
+        orderHint: 'For members who have already paid',
+        paymentLabel: 'Payment method',
+        cguLabel: 'I accept the <a href="#" onclick="showCGU(); return false;">terms and conditions</a> and I certify that the information provided is accurate',
+        submitText: 'Send my pre-registration',
+        footer: '© 2025 Mille Voiles Association — All rights reserved',
+        successTitle: '✅ Pre-registration sent!',
+        successMsg: 'Your request has been recorded.',
+        successStatus: 'Awaiting validation',
+        successInfo: 'An administrator will validate your account shortly.',
+        successBtn: 'Back to home',
+        errorMissing: 'Missing fields',
+        errorMissingMsg: 'Please fill in all required fields (*)',
+        errorPass: 'Password too short',
+        errorPassMsg: 'Minimum 6 characters',
+        errorMatch: 'Passwords do not match',
+        errorMatchMsg: 'The passwords do not match',
+        errorStudent: 'Missing student fields',
+        errorStudentMsg: 'Date of birth and address required',
+        errorEmail: 'Invalid email',
+        errorEmailMsg: 'A valid email address is required',
+        errorPack: 'No package selected',
+        errorPackMsg: 'Please choose a package',
+        errorCgu: 'Terms not accepted',
+        errorCguMsg: 'You must accept the terms and conditions',
+        errorNameNotChecked: '⛔ Name not checked',
+        errorNameNotCheckedMsg: 'Wait for the check to finish before submitting.',
+        errorNameTaken: '⛔ Name already taken',
+        errorNameTakenMsg: 'This name is already taken. Use the suggestion below.',
+        errorNameInvalid: '⛔ Invalid name',
+        errorNameInvalidMsg: 'Please enter your name.',
+        errorGeneric: 'Error',
+        errorGenericMsg: 'An error occurred. Please try again.',
+        optional: '(optional)',
+        noPack: 'No package'
     }
 };
 
@@ -1008,7 +1093,7 @@ function setLang(lang) {
     currentLang = lang;
     try { localStorage.setItem('siteLang', lang); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
-    const t = LANG[lang];
+    const t = LANG[lang] || LANG.fr;
 
     document.querySelectorAll('.lang-toggle button').forEach(b => {
         b.classList.toggle('active', b.dataset.lang === lang);
@@ -1037,9 +1122,9 @@ function setLang(lang) {
     document.getElementById('typeM').textContent = t.typeM;
     document.getElementById('typeMSub').textContent = t.typeMSub;
     document.getElementById('timerLabel').innerHTML = t.timerLabel + ' <span class="required">*</span>';
-    document.getElementById('orderLabel').innerHTML = t.orderLabel + ' <span class="optional">(facultatif)</span>';
+    document.getElementById('orderLabel').innerHTML = t.orderLabel + ' <span class="optional">' + t.optional + '</span>';
     document.getElementById('orderHint').textContent = t.orderHint;
-    document.getElementById('paymentLabel').innerHTML = t.paymentLabel + ' <span class="optional">(facultatif)</span>';
+    document.getElementById('paymentLabel').innerHTML = t.paymentLabel + ' <span class="optional">' + t.optional + '</span>';
     document.getElementById('birthLabel').innerHTML = t.birthLabel + ' <span class="required">*</span>';
     document.getElementById('placeLabel').textContent = t.placeLabel;
     document.getElementById('addressLabel').innerHTML = t.addressLabel + ' <span class="required">*</span>';
@@ -1064,6 +1149,11 @@ function setLang(lang) {
     updateNameStatusMessage();
 }
 
+// Le bouton EN injecté par lang.js passe par mv:langchange : ré-appliquer la langue de la page.
+document.addEventListener('mv:langchange', function (e) {
+    if (e && e.detail && e.detail.lang && e.detail.lang !== currentLang) setLang(e.detail.lang);
+});
+
 // =====================================================================
 //  PAYMENT SELECTION
 // =====================================================================
@@ -1083,7 +1173,7 @@ function updateTimerHint() {
     const roleCard = document.querySelector('.role-card.active');
     const role = roleCard ? roleCard.dataset.role : null;
     const hint = document.getElementById('timerHint');
-    const t = LANG[currentLang];
+    const t = LANG[currentLang] || LANG.fr;
 
     if (role === 'stu') {
         hint.textContent = t.timerAuto;
@@ -1181,9 +1271,9 @@ function updatePrice() {
     const priceBox = document.getElementById('priceBox');
 
     const typeMap = {
-        'n': { fr: 'Naturalisation', zh: '入籍' },
-        'r': { fr: 'Carte 10 ans', zh: '十年居留' },
-        'm': { fr: 'Pluriannuelle', zh: '多年居留' }
+        'n': { fr: 'Naturalisation', zh: '入籍', en: 'Naturalisation' },
+        'r': { fr: 'Carte 10 ans', zh: '十年居留', en: '10-year card' },
+        'm': { fr: 'Pluriannuelle', zh: '多年居留', en: 'Multi-year' }
     };
 
     if (!typeCard || !role || role === 'user') {
@@ -1194,13 +1284,13 @@ function updatePrice() {
     priceBox.classList.add('show');
 
     const type = typeCard.dataset.type;
-    const t = LANG[currentLang];
+    const t = LANG[currentLang] || LANG.fr;
     const typeLabel = typeMap[type] || { fr: type, zh: type };
-    const label = currentLang === 'fr' ? typeLabel.fr : typeLabel.zh;
+    const label = typeLabel[currentLang] || typeLabel.fr;
 
     if (selectedHours === 0) {
         amountEl.textContent = '0 €';
-        detailEl.textContent = label + ' · Aucun forfait';
+        detailEl.textContent = label + ' · ' + t.noPack;
     } else {
         amountEl.textContent = selectedPrice + ' €';
         detailEl.textContent = label + ' · ' + selectedHours + ' h · ' + selectedPrice + ' €';
@@ -1269,7 +1359,7 @@ function updateNameStatusMessage() {
     const suggestionBox = document.getElementById('suggestionBox');
     const blockingMsg = document.getElementById('blockingMessage');
     const nameInput = document.getElementById('fullName');
-    const t = LANG[currentLang];
+    const t = LANG[currentLang] || LANG.fr;
     const name = nameInput.value.trim();
 
     // 先隐藏所有
@@ -1479,7 +1569,7 @@ const successOverlay = document.getElementById('successOverlay');
 form.addEventListener('submit', async function(e) {
     e.preventDefault();
 
-    const t = LANG[currentLang];
+    const t = LANG[currentLang] || LANG.fr;
 
     // === VÉRIFICATION OBLIGATOIRE DU NOM ===
     const nameValidation = isNameValidForSubmit();
