@@ -111,7 +111,7 @@
 <section class="error-page">
   <div>
     <div class="error-code">404</div>
-    <h1>Page introuvable</h1>
+    <h1 data-i18n="error.title">Page introuvable</h1>
 
     <p>
       La page que vous recherchez n'existe pas, a été déplacée ou est temporairement indisponible.
@@ -126,7 +126,7 @@
     </p>
 
     <a href="index.html" class="btn-primary">
-      <i class="fas fa-home"></i> Retour à l'accueil
+      <i class="fas fa-home"></i> <span data-i18n="error.home">Retour à l'accueil</span>
     </a>
 
     <div class="redirect-notice">
@@ -152,6 +152,7 @@
   </div>
 </footer>
 
+<script src="lang.js"></script>
 <script>
   // ============ 自动跳转倒计时 ============
   (function() {

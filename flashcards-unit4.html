@@ -795,7 +795,7 @@
             <h1>法语闪卡 <span class="badge">模块四</span></h1>
         </div>
         <div class="header-actions">
-            <a href="examen-civique.html" class="header-btn"><i class="fas fa-home"></i> Accueil</a>
+            <a href="examen-civique.html" class="header-btn"><i class="fas fa-home"></i> <span data-i18n="nav.home">Accueil</span></a>
         </div>
     </header>
 
@@ -810,16 +810,16 @@
             <span>Mille Voiles</span>
         </a>
         <div class="nav-links" id="navLinks">
-            <a href="examen-civique.html">Accueil</a>
-            <a href="#flashcards">Flashcards</a>
-            <a href="thematique-culture.html">Histoire &amp; Culture</a>
-            <a href="examen-civique.html#test">Test</a>
+            <a href="examen-civique.html"><span data-i18n="nav.home">Accueil</span></a>
+            <a href="#flashcards"><span data-i18n="nav.flashcards">Flashcards</span></a>
+            <a href="thematique-culture.html"><span data-i18n="nav.histoireCulture">Histoire &amp; Culture</span></a>
+            <a href="examen-civique.html#test"><span data-i18n="nav.test">Test</span></a>
         </div>
     </nav>
 
     <div class="breadcrumb">
         <div class="breadcrumb-links">
-            <a href="examen-civique.html">Accueil</a>
+            <a href="examen-civique.html"><span data-i18n="nav.home">Accueil</span></a>
             <i class="fas fa-chevron-right"></i>
             <a href="thematique-culture.html">Histoire, Géographie et Culture</a>
             <i class="fas fa-chevron-right"></i>
@@ -886,8 +886,8 @@
                 <span class="hint"><i class="fas fa-info-circle"></i> 点一下词：中文 + 朗读 · 再点一下：标记「生词」</span>
                 <div class="btn-group">
                     <button type="button" id="allZhBtn" class="action-small">显示全部中文</button>
-                    <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> Précédent</button>
-                    <button id="nextPageBtn" class="action-small">Suivant <i class="fas fa-chevron-right"></i></button>
+                    <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
+                    <button id="nextPageBtn" class="action-small"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
 
@@ -896,7 +896,7 @@
             <div class="unknown-panel">
                 <strong><i class="fas fa-exclamation-triangle"></i> Mots inconnus :</strong>
                 <span id="unknownDisplay">Aucun marqué</span>
-                <button id="resetUnknownBtn" class="action-small danger" style="float:right;background:#e74c3c;color:white;">Effacer</button>
+                <button id="resetUnknownBtn" class="action-small danger" style="float:right;background:#e74c3c;color:white;"><span data-i18n="btn.clear">Effacer</span></button>
             </div>
         </div>
 
@@ -914,11 +914,11 @@
     <footer class="main-footer">
         <div class="footer-content">
             <div class="footer-column">
-                <h4>À propos</h4>
-                <p style="font-size:0.9rem;opacity:0.8;">L'association Mille Voiles accompagne les communautés chinoises en France dans leurs démarches d'intégration, d'apprentissage du français et de préparation aux examens officiels.</p>
+                <h4 data-i18n="footer.aboutTitle">À propos</h4>
+                <p style="font-size:0.9rem;opacity:0.8;" data-i18n="footer.aboutText">L'association Mille Voiles accompagne les communautés chinoises en France dans leurs démarches d'intégration, d'apprentissage du français et de préparation aux examens officiels.</p>
             </div>
             <div class="footer-column">
-                <h4>Thématiques</h4>
+                <h4 data-i18n="footer.themesTitle">Thématiques</h4>
                 <ul class="footer-links">
                     <li><a href="thematique-valeurs.html"><i class="fas fa-chevron-right"></i> Valeurs de la République</a></li>
                     <li><a href="thematique-institutions.html"><i class="fas fa-chevron-right"></i> Institutions françaises</a></li>
@@ -927,7 +927,7 @@
                 </ul>
             </div>
             <div class="footer-column">
-                <h4>Contact</h4>
+                <h4 data-i18n="footer.contactTitle">Contact</h4>
                 <p style="font-size:0.9rem;opacity:0.8;">
                     <i class="fas fa-envelope" style="color:var(--primary-yellow);"></i> 2025qianfan@gmail.com<br>
                     <i class="fas fa-map-marker-alt" style="color:var(--primary-yellow);"></i> 94800 Villejuif
@@ -935,11 +935,12 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés.</p>
+            <p data-i18n="footer.copyShort">&copy; 2025 Association Mille Voiles / 千帆协会 - Tous droits réservés.</p>
         </div>
     </footer>
 </div>
 
+<script src="lang.js"></script>
 <script>
     // ============ 1. 未登录 → 404（优先执行）============
 (function() {

@@ -19,7 +19,7 @@
                 <img src="images/logo.png" alt="Mille Voiles" onerror="this.style.display='none'">
             </div>
             <div class="header-text">
-                <h1>✍️ Expression écrite</h1>
+                <h1 data-i18n="ex.ecritureTitle">✍️ Expression écrite</h1>
                 <p>Entraînez-vous aux 3 tâches du DELF avec correction IA</p>
             </div>
         </div>
@@ -35,7 +35,7 @@
             <span></span>
         </button>
         <a href="francais.html" class="nav-brand">
-            <i class="fas fa-arrow-left"></i> Retour
+            <i class="fas fa-arrow-left"></i> <span data-i18n="nav.back">Retour</span>
         </a>
         <div class="nav-links" id="navLinks">
             <span class="user-badge"><i class="fas fa-user-circle"></i> <span id="userName">Élève</span></span>
@@ -110,23 +110,23 @@
                         </div>
                     </div>
 
-                    <textarea id="writingArea" placeholder="Sélectionnez un sujet et commencez à écrire..." disabled></textarea>
+                    <textarea id="writingArea" placeholder="Sélectionnez un sujet et commencez à écrire..." data-i18n-placeholder="ex.writePlaceholder" disabled></textarea>
 
                     <div class="writing-actions">
                         <button class="btn-primary" onclick="submitWriting()">
-                            <i class="fas fa-paper-plane"></i> Soumettre
+                            <i class="fas fa-paper-plane"></i> <span data-i18n="btn.submit">Soumettre</span>
                         </button>
                         <button class="btn-secondary" onclick="clearWriting()">
-                            <i class="fas fa-eraser"></i> Effacer
+                            <i class="fas fa-eraser"></i> <span data-i18n="btn.clear">Effacer</span>
                         </button>
                         <button class="btn-secondary" onclick="openHistory()">
-                            <i class="fas fa-history"></i> Historique
+                            <i class="fas fa-history"></i> <span data-i18n="ex.history">Historique</span>
                         </button>
                     </div>
 
                     <div class="writing-tips" id="writingTips">
                         <i class="fas fa-lightbulb"></i>
-                        <span id="tipText">Choisissez un sujet pour commencer</span>
+                        <span id="tipText" data-i18n="ex.chooseTopic">Choisissez un sujet pour commencer</span>
                     </div>
                 </div>
 
@@ -135,7 +135,7 @@
                     <div class="feedback-header" onclick="toggleFeedback()">
                         <div class="feedback-header-left">
                             <i class="fas fa-robot"></i>
-                            <h3>Correction IA</h3>
+                            <h3 data-i18n="ex.aiCorrection">Correction IA</h3>
                         </div>
                         <div class="feedback-header-right">
                             <span class="feedback-level" id="feedbackLevel">-</span>
@@ -147,8 +147,8 @@
                         <!-- 由 JS 渲染 -->
                     </div>
                     <div class="feedback-actions">
-                        <button class="btn-secondary" onclick="copyFeedback()"><i class="fas fa-copy"></i> Copier</button>
-                        <button class="btn-secondary" onclick="closeFeedback()"><i class="fas fa-times"></i> Fermer</button>
+                        <button class="btn-secondary" onclick="copyFeedback()"><i class="fas fa-copy"></i> <span data-i18n="btn.copy">Copier</span></button>
+                        <button class="btn-secondary" onclick="closeFeedback()"><i class="fas fa-times"></i> <span data-i18n="btn.close">Fermer</span></button>
                     </div>
                 </div>
 
@@ -174,7 +174,7 @@
 <div id="historyModal" class="modal">
     <div class="modal-content history-modal">
         <div class="modal-header">
-            <h3><i class="fas fa-history"></i> Historique</h3>
+            <h3><i class="fas fa-history"></i> <span data-i18n="ex.history">Historique</span></h3>
             <button class="close-modal" onclick="closeHistory()">&times;</button>
         </div>
         <div class="modal-body">
@@ -212,6 +212,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="lang.js"></script>
 <script src="ecriture.js"></script>
 </body>
 </html>

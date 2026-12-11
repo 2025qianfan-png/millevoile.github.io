@@ -19,7 +19,7 @@
                 <img src="images/logo.png" alt="Mille Voiles" onerror="this.style.display='none'">
             </div>
             <div class="header-text">
-                <h1>📘 Grammaire française</h1>
+                <h1 data-i18n="ex.grammaireTitle">📘 Grammaire française</h1>
                 <p>Maîtrisez la grammaire du A1 au C2 avec des leçons, exercices et quiz</p>
             </div>
         </div>
@@ -35,7 +35,7 @@
             <span></span>
         </button>
         <a href="francais.html" class="nav-brand">
-            <i class="fas fa-arrow-left"></i> Retour
+            <i class="fas fa-arrow-left"></i> <span data-i18n="nav.back">Retour</span>
         </a>
         <div class="nav-links" id="navLinks">
             <span class="user-badge"><i class="fas fa-user-circle"></i> <span id="userName">Élève</span></span>
@@ -64,13 +64,13 @@
         <!-- MODE TABS -->
         <div class="mode-tabs">
             <button class="mode-tab active" data-mode="apprendre" onclick="switchMode('apprendre')">
-                <i class="fas fa-book-open"></i> Apprendre
+                <i class="fas fa-book-open"></i> <span data-i18n="ex.learn">Apprendre</span>
             </button>
             <button class="mode-tab" data-mode="entrainer" onclick="switchMode('entrainer')">
-                <i class="fas fa-pencil-alt"></i> S'entraîner
+                <i class="fas fa-pencil-alt"></i> <span data-i18n="ex.practice">S'entraîner</span>
             </button>
             <button class="mode-tab" data-mode="tester" onclick="switchMode('tester')">
-                <i class="fas fa-trophy"></i> Tester
+                <i class="fas fa-trophy"></i> <span data-i18n="ex.test">Tester</span>
             </button>
         </div>
 
@@ -203,9 +203,9 @@
                             <span>❌ Erreurs : <strong id="resultWrong">2</strong></span>
                         </div>
                         <div class="result-actions">
-                            <button class="btn-primary" onclick="showQuizDetails()"><i class="fas fa-list"></i> Voir les détails</button>
-                            <button class="btn-secondary" onclick="resetQuiz()"><i class="fas fa-redo"></i> Recommencer</button>
-                            <button class="btn-secondary" onclick="backToQuizList()"><i class="fas fa-arrow-left"></i> Retour aux quiz</button>
+                            <button class="btn-primary" onclick="showQuizDetails()"><i class="fas fa-list"></i> <span data-i18n="ex.viewDetails">Voir les détails</span></button>
+                            <button class="btn-secondary" onclick="resetQuiz()"><i class="fas fa-redo"></i> <span data-i18n="btn.restart">Recommencer</span></button>
+                            <button class="btn-secondary" onclick="backToQuizList()"><i class="fas fa-arrow-left"></i> <span data-i18n="ex.backToQuizList">Retour aux quiz</span></button>
                         </div>
                     </div>
 
@@ -213,7 +213,7 @@
                     <div class="quiz-details" id="quizDetails" style="display:none;">
                         <h4><i class="fas fa-list"></i> Détail des réponses</h4>
                         <div id="quizDetailsList"></div>
-                        <button class="btn-secondary" onclick="closeQuizDetails()"><i class="fas fa-arrow-left"></i> Retour</button>
+                        <button class="btn-secondary" onclick="closeQuizDetails()"><i class="fas fa-arrow-left"></i> <span data-i18n="nav.back">Retour</span></button>
                     </div>
                 </div>
             </div>
@@ -227,6 +227,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="lang.js"></script>
 <script src="grammaire.js"></script>
 </body>
 </html>

@@ -49,6 +49,8 @@
             'nav.civique': 'Civique',
             'nav.flashcards': 'Flashcards',
             'nav.valeurs': 'Valeurs',
+            'nav.droits': 'Droits',
+            'nav.histoireCulture': 'Histoire & Culture',
             'nav.institutions': 'Institutions',
             'nav.test': 'Test',
             'nav.contact': 'Contact',
@@ -59,6 +61,8 @@
             'nav.logout': 'Déconnexion',
 
             'btn.check': 'Vérifier',
+            'btn.clear': 'Effacer',
+            'btn.copy': 'Copier',
             'btn.next': 'Suivant',
             'btn.prev': 'Précédent',
             'btn.restart': 'Recommencer',
@@ -92,6 +96,24 @@
             'ex.examenTitle': '🏁 Examen blanc',
             'ex.examenSub': 'Évaluation complète : écoute, lecture, écriture, oral',
             'ex.tcfOralTitle': 'TCF IRN · Expression orale',
+            'ex.tcfOralSub': 'Entraînement aux 3 tâches avec examinateur IA',
+            'ex.task1': 'Tâche 1',
+            'ex.task2': 'Tâche 2',
+            'ex.task3': 'Tâche 3',
+            'ex.task1Sub': 'Présentation',
+            'ex.task2Sub': 'Interaction',
+            'ex.task3Sub': 'Opinion',
+            'ex.transcript': 'Voir la transcription',
+            'ex.newSeries': 'Nouvelle série',
+            'ex.history': 'Historique',
+            'ex.aiCorrection': 'Correction IA',
+            'ex.chooseTopic': 'Choisissez un sujet pour commencer',
+            'ex.writePlaceholder': 'Sélectionnez un sujet et commencez à écrire...',
+            'ex.learn': 'Apprendre',
+            'ex.backToQuizList': 'Retour aux quiz',
+            'ex.viewDetails': 'Voir les détails',
+            'ex.practice': "S'entraîner",
+            'ex.test': 'Tester',
 
             'test.instructions': 'Instructions',
             'test.restart': 'Recommencer',
@@ -111,6 +133,7 @@
             'test.chooseTitle': 'Choisissez votre test',
 
             'backend.teacherTitle': 'Espace Intervenant',
+            'backend.adminFrTitle': 'Administration Français',
             'backend.studentTitleFr': 'Espace Étudiant - Français',
             'backend.studentTitle': 'Espace Étudiant',
             'backend.back': 'Retour',
@@ -145,6 +168,8 @@
             'nav.civique': '公民考试',
             'nav.flashcards': '闪卡',
             'nav.valeurs': '价值观',
+            'nav.droits': '权利',
+            'nav.histoireCulture': '历史与文化',
             'nav.institutions': '机构',
             'nav.test': '测试',
             'nav.contact': '联系我们',
@@ -155,6 +180,8 @@
             'nav.logout': '退出登录',
 
             'btn.check': '核对',
+            'btn.clear': '清除',
+            'btn.copy': '复制',
             'btn.next': '下一步',
             'btn.prev': '上一步',
             'btn.restart': '重新开始',
@@ -188,6 +215,24 @@
             'ex.examenTitle': '🏁 模拟考试',
             'ex.examenSub': '全面评估：听力、阅读、写作、口语',
             'ex.tcfOralTitle': 'TCF IRN · 口语表达',
+            'ex.tcfOralSub': '3 项任务口语训练，AI 考官陪练',
+            'ex.task1': '任务 1',
+            'ex.task2': '任务 2',
+            'ex.task3': '任务 3',
+            'ex.task1Sub': '自我介绍',
+            'ex.task2Sub': '互动交流',
+            'ex.task3Sub': '表达观点',
+            'ex.transcript': '查看文本',
+            'ex.newSeries': '换一组题',
+            'ex.history': '历史记录',
+            'ex.aiCorrection': 'AI 批改',
+            'ex.chooseTopic': '先选择一个题目开始',
+            'ex.writePlaceholder': '选择题目后开始写作...',
+            'ex.learn': '学习',
+            'ex.backToQuizList': '返回测验列表',
+            'ex.viewDetails': '查看详情',
+            'ex.practice': '练习',
+            'ex.test': '测试',
 
             'test.instructions': '说明',
             'test.restart': '重新开始',
@@ -207,6 +252,7 @@
             'test.chooseTitle': '选择您的测试',
 
             'backend.teacherTitle': '教师空间',
+            'backend.adminFrTitle': '法语管理后台',
             'backend.studentTitleFr': '法语学生空间',
             'backend.studentTitle': '学生空间',
             'backend.back': '返回',
@@ -324,19 +370,27 @@
     // en barre séparée. Style minimal, neutre, limité au sélecteur injecté.
     // ------------------------------------------------------------------
     var injectedStyle = false;
+    function ensureSwitcherStyle() {
+        if (injectedStyle) return;
+        injectedStyle = true;
+        var st = document.createElement('style');
+        st.textContent = '.mv-lang-toggle{display:flex;gap:6px;align-items:center;margin-left:auto;flex-shrink:0}'
+            + '.mv-lang-toggle .lang-btn{background:transparent;border:1.5px solid currentColor;border-radius:30px;padding:4px 14px;font-weight:600;font-size:.8rem;color:inherit;cursor:pointer;opacity:.75}'
+            + '.mv-lang-toggle .lang-btn.active{background:#004080;border-color:#004080;color:#fff;opacity:1}'
+            + '.mv-lang-toggle .lang-btn:hover:not(.active){opacity:1}';
+        document.head.appendChild(st);
+    }
+    function bindStaticSwitchers() {
+        // Sélecteurs posés en dur dans le HTML (ex. en-têtes de test) :
+        // on les branche sur MVLang.set, sauf s'ils ont déjà un onclick.
+        document.querySelectorAll('.mv-lang-toggle .lang-btn:not([onclick])').forEach(function (btn) {
+            btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
+        });
+    }
     function injectSwitcher() {
         if (document.querySelector('.lang-btn, .language-toggle, .language-control')) return;
         var nav = document.querySelector('nav.main-nav');
         if (!nav) return;
-        if (!injectedStyle) {
-            injectedStyle = true;
-            var st = document.createElement('style');
-            st.textContent = '.mv-lang-toggle{display:flex;gap:6px;align-items:center;margin-left:auto;flex-shrink:0}'
-                + '.mv-lang-toggle .lang-btn{background:transparent;border:1.5px solid currentColor;border-radius:30px;padding:4px 14px;font-weight:600;font-size:.8rem;color:inherit;cursor:pointer;opacity:.75}'
-                + '.mv-lang-toggle .lang-btn.active{background:#004080;border-color:#004080;color:#fff;opacity:1}'
-                + '.mv-lang-toggle .lang-btn:hover:not(.active){opacity:1}';
-            document.head.appendChild(st);
-        }
         var wrap = document.createElement('div');
         wrap.className = 'lang-toggle mv-lang-toggle';
         wrap.innerHTML = '<button type="button" class="lang-btn" data-lang="fr">FR</button>'
@@ -369,6 +423,8 @@
     });
 
     function init() {
+        ensureSwitcherStyle();
+        bindStaticSwitchers();
         injectSwitcher();
         applyLang(getLang());
     }

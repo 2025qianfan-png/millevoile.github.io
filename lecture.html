@@ -19,7 +19,7 @@
                 <img src="images/logo.png" alt="Mille Voiles" onerror="this.style.display='none'">
             </div>
             <div class="header-text">
-                <h1>📖 Compréhension écrite</h1>
+                <h1 data-i18n="ex.lectureTitle">📖 Compréhension écrite</h1>
                 <p>Entraînez-vous avec des textes authentiques du TCF</p>
             </div>
         </div>
@@ -35,7 +35,7 @@
             <span></span>
         </button>
         <a href="francais.html" class="nav-brand">
-            <i class="fas fa-arrow-left"></i> Retour
+            <i class="fas fa-arrow-left"></i> <span data-i18n="nav.back">Retour</span>
         </a>
         <div class="nav-links" id="navLinks">
             <span class="user-badge"><i class="fas fa-user-circle"></i> <span id="userName">Élève</span></span>
@@ -60,7 +60,7 @@
             </div>
             <span class="progress-badge" id="progressBadge">📊 0%</span>
             <button class="btn-shuffle" onclick="reshuffleArticles()">
-                <i class="fas fa-dice"></i> Nouvelle série
+                <i class="fas fa-dice"></i> <span data-i18n="ex.newSeries">Nouvelle série</span>
             </button>
         </div>
 
@@ -116,8 +116,8 @@
                             <div class="feedback-explanation" id="feedbackExplanation"></div>
                         </div>
                         <div class="exercise-actions">
-                            <button class="btn-check" id="btnCheck" onclick="checkAnswer()"><i class="fas fa-check"></i> Vérifier</button>
-                            <button class="btn-next" id="btnNext" onclick="nextQuestion()"><i class="fas fa-arrow-right"></i> Suivant</button>
+                            <button class="btn-check" id="btnCheck" onclick="checkAnswer()"><i class="fas fa-check"></i> <span data-i18n="btn.check">Vérifier</span></button>
+                            <button class="btn-next" id="btnNext" onclick="nextQuestion()"><i class="fas fa-arrow-right"></i> <span data-i18n="btn.next">Suivant</span></button>
                         </div>
                     </div>
 
@@ -150,6 +150,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="lang.js"></script>
 <script src="lecture.js"></script>
 </body>
 </html>
