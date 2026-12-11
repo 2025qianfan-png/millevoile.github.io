@@ -777,7 +777,7 @@
                     </div>
                     <div class="pack-card" data-hours="2" data-price="35" onclick="selectCustomPack()">
                         <span class="name"><span id="packCustom">À la carte</span></span>
-                        <span class="sub" id="packCustomSub">35 € / séance · 2 h · dès 4 séances : 25 € / h</span>
+                        <span class="sub" id="packCustomSub">35 € / séance · 2 h · 5–8 séances : 30 € / séance · 9 et + : 25 € / séance</span>
                         <span class="custom-lessons" id="customLessonsWrap">
                             <label for="customLessons" id="customLessonsLabel">Nombre de séances (1–20)</label>
                             <input type="number" id="customLessons" min="1" max="20" step="1" value="1" inputmode="numeric" onclick="event.stopPropagation()" oninput="onCustomLessonsInput()" onchange="onCustomLessonsChange()">
@@ -881,7 +881,7 @@ const LANG = {
         packMedium: 'Intermédiaire',
         packExpress: 'Express',
         packCustom: 'À la carte',
-        packCustomSub: '35 € / séance · 2 h · dès 4 séances : 25 € / h',
+        packCustomSub: '35 € / séance · 2 h · 5–8 séances : 30 € / séance · 9 et + : 25 € / séance',
         customLessonsLabel: 'Nombre de séances (1–20)',
         packHint: '12,50 € / heure',
         totalLabel: 'Total',
@@ -976,7 +976,7 @@ const LANG = {
         packMedium: '中级',
         packExpress: '速通',
         packCustom: '自选',
-        packCustomSub: '35 € / 节 · 2 小时 · 4 节以上 25 € / 小时',
+        packCustomSub: '35 € / 节 · 2 小时 · 5–8 节：30 € / 节 · 9 节以上：25 € / 节',
         customLessonsLabel: '课时数（1–20 节）',
         packHint: '12,50 € / 小时',
         totalLabel: '总计',
@@ -1071,7 +1071,7 @@ const LANG = {
         packMedium: 'Intermediate',
         packExpress: 'Express',
         packCustom: 'À la carte',
-        packCustomSub: '€35 / lesson · 2 h · from 4 lessons: €25 / h',
+        packCustomSub: '€35 / lesson · 2 h · 5–8 lessons: €30 / lesson · 9+: €25 / lesson',
         customLessonsLabel: 'Number of lessons (1–20)',
         packHint: '€12.50 / hour',
         totalLabel: 'Total',
@@ -1365,9 +1365,10 @@ function selectPack(hours, price) {
 
 // =====================================================================
 //  À LA CARTE : l'élève saisit lui-même le nombre de séances (1–20)
-//  1–3 séances : 35 € / séance (2 h chacune)
-//  4 séances et + : 25 € / heure (nombre total d'heures × 25 €)
-//  Ex : 2 séances = 4 h = 70 € ; 5 séances = 10 h × 25 € = 250 €
+//  1–4 séances : 35 € / séance
+//  5–8 séances : 30 € / séance
+//  9 séances et + : 25 € / séance
+//  Ex : 2 séances = 70 € ; 6 séances = 180 € ; 10 séances = 250 €
 // =====================================================================
 function customPackCalc(n) {
     n = parseInt(n, 10);
@@ -1375,7 +1376,8 @@ function customPackCalc(n) {
     if (n < 1) n = 1;
     if (n > 20) n = 20;
     const hours = n * 2;
-    const price = n <= 3 ? n * 35 : hours * 25;
+    const unit = n <= 4 ? 35 : (n <= 8 ? 30 : 25);
+    const price = n * unit;
     return { lessons: n, hours: hours, price: price };
 }
 
