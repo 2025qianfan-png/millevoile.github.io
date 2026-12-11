@@ -781,7 +781,7 @@
         <div class="cgu">
             <input type="checkbox" id="cgu" required>
             <label for="cgu" id="cguLabel">
-                J'accepte les <a href="#" onclick="alert('Conditions Générales d\'Utilisation'); return false;">conditions générales</a> et je certifie que les informations fournies sont exactes <span class="required">*</span>
+                J'accepte les <a href="#" onclick="showCGU(); return false;">conditions générales</a> et je certifie que les informations fournies sont exactes <span class="required">*</span>
             </label>
         </div>
 
@@ -810,6 +810,7 @@
 </div>
 
 <script src="../lang.js"></script>
+<script src="../modal.js"></script>
 <script>
 // =====================================================================
 //  TRADUCTIONS
@@ -863,7 +864,7 @@ const LANG = {
         orderLabel: 'Numéro de commande',
         orderHint: 'Pour les membres ayant déjà effectué un paiement',
         paymentLabel: 'Moyen de paiement',
-        cguLabel: 'J\'accepte les <a href="#" onclick="alert(\'Conditions Générales d\'Utilisation\'); return false;">conditions générales</a> et je certifie que les informations fournies sont exactes',
+        cguLabel: 'J\'accepte les <a href="#" onclick="showCGU(); return false;">conditions générales</a> et je certifie que les informations fournies sont exactes',
         submitText: 'Envoyer ma pré-inscription',
         footer: '© 2025 Association Mille Voiles — Tous droits réservés',
         successTitle: '✅ Pré-inscription envoyée !',
@@ -942,7 +943,7 @@ const LANG = {
         orderLabel: '订单编号',
         orderHint: '已付款的会员可填写',
         paymentLabel: '付款方式',
-        cguLabel: '我接受<a href="#" onclick="alert(\'使用条款\'); return false;">使用条款</a>并确认所填信息属实',
+        cguLabel: '我接受<a href="#" onclick="showCGU(); return false;">使用条款</a>并确认所填信息属实',
         submitText: '提交预注册',
         footer: '© 2025 千帆协会 — 保留所有权利',
         successTitle: '✅ 预注册已提交！',
@@ -998,6 +999,11 @@ let nameCheckTimeout = null;
 // =====================================================================
 //  LANGUE
 // =====================================================================
+// CGU：用个性化弹框代替系统 alert，文案跟着语言切换走
+function showCGU() {
+    MV.alert({ fr: 'Conditions Générales d\'Utilisation', zh: '使用条款', en: 'Terms of Use' }, '', 'info');
+}
+
 function setLang(lang) {
     currentLang = lang;
     try { localStorage.setItem('siteLang', lang); } catch (e) {}

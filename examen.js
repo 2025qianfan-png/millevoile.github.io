@@ -49,7 +49,7 @@ function verifyUser() {
     toast('Veuillez vous connecter d\'abord', 'warning'); setTimeout(() => location.replace('/francais/'), 1500); return null;
   }
 }
-function leave() { if (!S.running || confirm('Quitter l\'examen ? Votre progression sera perdue.')) { S.running = false; stopAllAudio(); location.href = '/francais/'; } }
+async function leave() { if (S.running && !(await MV.confirm({fr:'Quitter l\'examen ?', zh:'退出考试吗？', en:'Quit the exam?'}, {fr:'Votre progression sera perdue.', zh:'您的进度将会丢失。', en:'Your progress will be lost.'}, 'warning'))) return; S.running = false; stopAllAudio(); location.href = '/francais/'; }
 window.addEventListener('beforeunload', e => { if (S.running) { e.preventDefault(); e.returnValue = ''; } });
 function show(id) { ['sIntro', 'sQuiz', 'sWriting', 'sOral', 'sEval', 'sResult'].forEach(s => $(s).style.display = s === id ? 'block' : 'none'); scrollTo(0, 0); }
 function stopAllAudio() { stopTTS(); if (S.au) S.au.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
@@ -438,9 +438,9 @@ function scoreQuiz(Q, K) {
   const n = Q.items.length;
   return { c, n, pct: n ? c / n * 100 : 0, by, topics, wrong, level: c === 0 ? 'Pré-A1' : estLevel(by, c, n) };
 }
-function endQuiz() {
+async function endQuiz() {
   const Q = S[S.kind], miss = Q.ans.filter(a => !answered(a)).length;
-  if (miss && !confirm(`${miss} question(s) sans réponse. Terminer cette épreuve ?`)) return;
+  if (miss && !(await MV.confirm({fr:'Terminer l\'épreuve ?', zh:'结束本场考试吗？', en:'Finish this section?'}, {fr:`${miss} question(s) sans réponse. Terminer cette épreuve ?`, zh:`还有 ${miss} 道题未回答，结束本场考试吗？`, en:`${miss} question(s) unanswered. Finish this section anyway?`}, 'warning'))) return;
   S.res[S.kind] = scoreQuiz(Q, S.kind); next();
 }
 
@@ -454,10 +454,10 @@ function enterWriting() {
 }
 const words = s => s.trim() ? s.trim().split(/\s+/).length : 0;
 function wc() { $('wCount').textContent = words($('wArea').value) + ' mots'; }
-function endWriting(skip) {
+async function endWriting(skip) {
   const txt = $('wArea').value;
-  if (skip && !confirm('Passer l\'écriture ? Elle comptera 0.')) return;
-  if (!skip && words(txt) < 10 && !confirm('Votre texte est très court. Continuer quand même ?')) return;
+  if (skip && !(await MV.confirm({fr:'Passer l\'écriture ?', zh:'跳过写作吗？', en:'Skip the writing task?'}, {fr:'Elle comptera 0.', zh:'该部分将计 0 分。', en:'It will count as 0.'}, 'warning'))) return;
+  if (!skip && words(txt) < 10 && !(await MV.confirm({fr:'Votre texte est très court. Continuer quand même ?', zh:'您的文本非常短，仍要继续吗？', en:'Your text is very short. Continue anyway?'}, '', 'warning'))) return;
   S.writing.text = skip ? '' : txt; next();
 }
 
@@ -568,19 +568,19 @@ async function oralTurn(T, blob) {
   } catch (e) { console.error(e); if (st()) st().textContent = '❌ ' + e.message; }
   finally { S.oralBusy = false; }
 }
-function resetOral() {
+async function resetOral() {
   const T = curT();
   if (REC.mr && REC.mr.state === 'recording') return toast('Arrêtez d\'abord l\'enregistrement', 'warning');
   if (S.oralBusy) return toast('Patientez un instant…', 'warning');
-  if (T.chat.length > 1 && !confirm('Effacer la conversation de cette tâche ?')) return;
+  if (T.chat.length > 1 && !(await MV.confirm({fr:'Effacer la conversation de cette tâche ?', zh:'清除本任务的对话吗？', en:'Clear this task\'s conversation?'}, '', 'warning'))) return;
   speechSynthesis.cancel(); T.chat = []; T.t0 = null; T.examiner = null; drawChat(); oralTimerStart(T); oralOpen(T);
 }
-function nextOral(skip) {
+async function nextOral(skip) {
   const o = S.oral, T = curT(), n = T.chat.filter(m => m.role === 'user').length, last = o.i === o.tasks.length - 1;
   if (REC.mr && REC.mr.state === 'recording') return toast('Arrêtez d\'abord l\'enregistrement', 'warning');
   if (S.oralBusy) return toast('Patientez un instant…', 'warning');
-  if (skip) { if (!confirm('Passer cette tâche ? Elle comptera 0.')) return; T.skipped = true; }
-  else if (!n) { if (!confirm('Vous n\'avez pas parlé. Cette tâche comptera 0. Continuer ?')) return; T.skipped = true; }
+  if (skip) { if (!(await MV.confirm({fr:'Passer cette tâche ?', zh:'跳过本任务吗？', en:'Skip this task?'}, {fr:'Elle comptera 0.', zh:'该任务将计 0 分。', en:'It will count as 0.'}, 'warning'))) return; T.skipped = true; }
+  else if (!n) { if (!(await MV.confirm({fr:'Vous n\'avez pas parlé. Cette tâche comptera 0. Continuer ?', zh:'您还没有开口说话，本任务将计 0 分，继续吗？', en:'You have not spoken yet. This task will count as 0. Continue?'}, '', 'warning'))) return; T.skipped = true; }
   T.dur = T.t0 ? Math.round((Date.now() - T.t0) / 1000) : 0; oralTimerStop(); speechSynthesis.cancel();
   if (last) next(); else { o.i++; renderOralTask(); scrollTo(0, 0); }
 }

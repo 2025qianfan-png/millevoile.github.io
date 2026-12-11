@@ -680,8 +680,8 @@ function copyReport() {
 }
 window.copyReport = copyReport;
 
-function resetPractice() {
-    if (chatMessages.length > 0 && !confirm('Effacer la conversation ?')) return;
+async function resetPractice() {
+    if (chatMessages.length > 0 && !(await MV.confirm({fr:'Effacer la conversation ?', zh:'清除对话吗？', en:'Clear the conversation?'}, '', 'warning'))) return;
     chatMessages = [];
     practiceStartTime = null;
     currentExaminer = null;

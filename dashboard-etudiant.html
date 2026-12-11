@@ -7,6 +7,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="lang.js"></script>
+    <script src="modal.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -2297,7 +2298,7 @@ async function toggleMastered(mistakeId, mastered) {
 
 async function deleteMistake(mistakeId) {
     if (readOnly) return;
-    if (!confirm(currentLang === 'fr' ? 'Supprimer cette erreur ?' : '删除此错题？')) return;
+    if (!(await MV.confirm({fr:'Supprimer cette erreur ?', zh:'删除此错题？', en:'Delete this mistake?'}, '', 'danger'))) return;
     try {
         if (window.supabaseAuth && window.supabaseAuth.deleteMistake) {
             await window.supabaseAuth.deleteMistake(mistakeId);
@@ -2321,7 +2322,7 @@ async function deleteMistake(mistakeId) {
 
 async function clearAllMistakes() {
     if (readOnly) return;
-    if (!confirm(currentLang === 'fr' ? 'Supprimer toutes les erreurs ?' : '删除所有错题？')) return;
+    if (!(await MV.confirm({fr:'Supprimer toutes les erreurs ?', zh:'删除所有错题？', en:'Delete all mistakes?'}, '', 'danger'))) return;
     try {
         if (window.supabaseAuth && window.supabaseAuth.clearAllMistakes) {
             await window.supabaseAuth.clearAllMistakes(studentInfo.name);
@@ -2424,9 +2425,9 @@ function goToTest() {
     window.location.href = testUrl;
 }
 
-function goBackToHome() {
+async function goBackToHome() {
     if (readOnly) { window.close(); return; }
-    if (confirm(currentLang === 'fr' ? 'Retourner à l\'accueil ?' : '返回主页？')) {
+    if (await MV.confirm({fr:'Retourner à l\'accueil ?', zh:'返回主页？', en:'Return to the home page?'}, '', 'warning')) {
         window.location.href = 'examen-civique.html';
     }
 }

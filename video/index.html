@@ -12,6 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
     </script>
     <script src="../lang.js"></script>
+    <script src="../modal.js"></script>
     <style>
         /* ============================================================
                CSS 样式
@@ -1153,8 +1154,8 @@
             // ============================================================
             //  11. 退出
             // ============================================================
-        DOM.exitBtn.addEventListener('click', () => {
-    if (confirm('确定要退出课堂吗？')) {
+        DOM.exitBtn.addEventListener('click', async () => {
+    if (await MV.confirm({fr:'Quitter la classe ?', zh:'确定要退出课堂吗？', en:'Leave the class?'}, '', 'warning')) {
         // 挂断视频
         hangup();
         

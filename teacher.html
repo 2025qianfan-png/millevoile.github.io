@@ -1120,6 +1120,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 
 
 <script src="lang.js"></script>
+<script src="modal.js"></script>
 <script>
 // ============================================================
 // 全局状态
@@ -2061,14 +2062,14 @@ function onCellClick(el) {
 window.onCellClick = onCellClick;
 
 // 点空闲块 → 询问删除/释放
-function onSlotClick(event, slotId) {
+async function onSlotClick(event, slotId) {
     event.stopPropagation();
     const slot = allAvailabilities.find(s => s.id === slotId);
     if (!slot) return;
     if (slot.status === 'booked') {
-        if (confirm('Libérer ce créneau réservé ?')) releaseSlot(slotId);
+        if (await MV.confirm({fr:'Libérer ce créneau réservé ?', zh:'释放这个已预订的时段吗？', en:'Release this booked slot?'}, '', 'warning')) releaseSlot(slotId);
     } else {
-        if (confirm('Supprimer ce créneau ?')) deleteSlot(slotId);
+        if (await MV.confirm({fr:'Supprimer ce créneau ?', zh:'删除这个时段吗？', en:'Delete this slot?'}, '', 'danger')) deleteSlot(slotId);
     }
 }
 window.onSlotClick = onSlotClick;
@@ -2114,7 +2115,7 @@ window.startCourse = startCourse;
 // 操作：结束课程
 // ============================================================
 async function endCourse(id) {
-    if (!confirm('Terminer ce cours ?')) return;
+    if (!(await MV.confirm({fr:'Terminer ce cours ?', zh:'结束这节课吗？', en:'End this course?'}, '', 'warning'))) return;
     const localTime = formatLocalDateTime(new Date());
 
     try {
@@ -2143,7 +2144,7 @@ window.endCourse = endCourse;
 // 操作：强制结束
 // ============================================================
 async function forceEndCourse(id) {
-    if (!confirm('Ce cours n\'a pas été démarré. Forcer la fin ?')) return;
+    if (!(await MV.confirm({fr:'Ce cours n\'a pas été démarré. Forcer la fin ?', zh:'这节课尚未开始，强制结束吗？', en:'This course has not started. Force end?'}, '', 'warning'))) return;
     const localTime = formatLocalDateTime(new Date());
 
     try {
@@ -2419,7 +2420,7 @@ function openAvailModal() {
 }
 
 async function deleteSlot(id) {
-    if (!confirm('Supprimer ce créneau ?')) return;
+    if (!(await MV.confirm({fr:'Supprimer ce créneau ?', zh:'删除这个时段吗？', en:'Delete this slot?'}, '', 'danger'))) return;
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
         const { error } = await supabase
@@ -2436,7 +2437,7 @@ async function deleteSlot(id) {
 window.deleteSlot = deleteSlot;
 
 async function releaseSlot(id) {
-    if (!confirm('Libérer ce créneau ? Le cours associé sera annulé.')) return;
+    if (!(await MV.confirm({fr:'Libérer ce créneau ?', zh:'释放这个时段吗？', en:'Release this slot?'}, {fr:'Le cours associé sera annulé.', zh:'关联课程将被取消。', en:'The associated course will be cancelled.'}, 'warning'))) return;
 
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
@@ -3527,16 +3528,17 @@ async function handleCourseFormSubmit(e) {
         (fresh || []).forEach(u => { freshMap[u.id] = u; });
 
         const short = [];
+        const shortZh = [];
         for (const sid of studentIds) {
             const stu = freshMap[sid];
             if (!stu) { throw new Error('Élève introuvable'); }
             const need = oldIds.includes(sid) ? Math.max(0, duration - oldDur) : duration;
             const cur = stu[field] || 0;
-            if (need > cur) short.push(`• ${stu.name} : ${cur}h disponibles, ${need}h nécessaires`);
+            if (need > cur) { short.push(`• ${stu.name} : ${cur}h disponibles, ${need}h nécessaires`); shortZh.push(`• ${stu.name} : ${cur}h 可用，需要 ${need}h`); }
         }
         if (short.length) {
             hideLoading();
-            alert('⚠️ Crédits insuffisants :\n\n' + short.join('\n') + '\n\nContactez l\'administrateur pour recharger le solde.');
+            await MV.alert({fr:'Crédits insuffisants', zh:'课时不足', en:'Insufficient credits'}, {fr:'⚠️ Crédits insuffisants :\n\n' + short.join('\n') + '\n\nContactez l\'administrateur pour recharger le solde.', zh:'⚠️ 课时不足：\n\n' + shortZh.join('\n') + '\n\n请联系管理员充值。', en:'⚠️ Insufficient credits:\n\n' + short.join('\n') + '\n\nPlease contact the administrator to top up.'}, 'warning');
             return;
         }
 

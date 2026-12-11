@@ -7,7 +7,7 @@ console.log('🚀 Admin.js 初始化...');
 
 if (typeof window.supabaseAuth === 'undefined') {
     console.error('❌ supabase-config.js 未加载');
-    alert('系统配置加载失败，请刷新页面');
+    MV.alert({fr:'Erreur', zh:'错误', en:'Error'}, {fr:'Échec du chargement de la configuration système, veuillez actualiser la page.', zh:'系统配置加载失败，请刷新页面', en:'Failed to load the system configuration. Please refresh the page.'}, 'error');
 }
 
 // ============================================================
@@ -2447,10 +2447,10 @@ async function handleUserSubmit(e) {
     }
 }
 
-function confirmDeleteUser(id) {
+async function confirmDeleteUser(id) {
     const u = allUsers.find(x => x.id === id);
     if (!u) return;
-    if (!confirm(t('msg.confirmDeleteUser', { name: u.name }))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmDeleteUser', { name: u.name }), 'danger'))) return;
 
     showLoading(t('msg.deleting'));
     (async () => {
@@ -2782,7 +2782,7 @@ async function resendSignEmail(id) {
     const reg = allPreRegs.find(r => r.id === id);
     if (!reg || !reg.email) return;
     if (reg.signed_at) { showToast(t('msg.alreadySigned'), 'info'); return; }
-    if (!confirm(t('msg.confirmResendSign', { name: reg.name }))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmResendSign', { name: reg.name }), 'warning'))) return;
     showLoading(t('msg.validating'));
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
@@ -2824,7 +2824,7 @@ async function validatePreReg(id) {
         return;
     }
 
-    if (!confirm(t('msg.confirmValidate', { name: reg.name }))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmValidate', { name: reg.name }), 'warning'))) return;
     if (!reg.password || reg.password.trim() === '') {
         showToast(t('msg.noPassword'), 'error');
         return;
@@ -2929,7 +2929,7 @@ async function validatePreReg(id) {
 async function rejectPreReg(id) {
     const reg = allPreRegs.find(r => r.id === id);
     if (!reg || reg.status !== 'pending') return;
-    if (!confirm(t('msg.confirmReject', { name: reg.name }))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmReject', { name: reg.name }), 'warning'))) return;
 
     showLoading(t('msg.rejecting'));
     try {
@@ -3517,7 +3517,7 @@ async function handleCourseSubmit(e) {
             msg += currentLang === 'fr'
                 ? '\nContinuer quand même ? Les crédits seront mis à 0.'
                 : '\n仍要继续吗？课时将被归零。';
-            if (!confirm(msg)) return;
+            if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, msg, 'warning'))) return;
         }
     } else {
         const oldCourse = category === 'civique'
@@ -3559,7 +3559,7 @@ async function handleCourseSubmit(e) {
                 msg += currentLang === 'fr'
                     ? '\nContinuer quand même ? Les crédits seront mis à 0.'
                     : '\n仍要继续吗？课时将被归零。';
-                if (!confirm(msg)) return;
+                if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, msg, 'warning'))) return;
             }
         }
     }
@@ -4124,7 +4124,7 @@ async function handleStudentExamSubmit(e) {
 async function deleteStudentExam(id) {
     const e = allStudentExams.find(x => x.id === id);
     if (!e) return;
-    if (!confirm(t('msg.confirmDeleteExam'))) return;
+    if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, t('msg.confirmDeleteExam'), 'danger'))) return;
 
     showLoading(t('msg.deleting'));
     try {

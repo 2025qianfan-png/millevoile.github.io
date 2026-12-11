@@ -290,9 +290,9 @@ function updateWordCount() {
 // ============================================================
 // 清空写作区
 // ============================================================
-function clearWriting() {
+async function clearWriting() {
     if (!writingArea.value.trim()) return;
-    if (confirm('Effacer votre texte ?')) {
+    if (await MV.confirm({fr:'Effacer votre texte ?', zh:'清除您的文本吗？', en:'Clear your text?'}, '', 'warning')) {
         writingArea.value = '';
         updateWordCount();
         document.getElementById('feedbackPanel').style.display = 'none';
@@ -610,7 +610,7 @@ function closeViewHistory() {
 // 删除历史
 // ============================================================
 async function deleteHistoryItem(id) {
-    if (!confirm('Supprimer cette production ?')) return;
+    if (!(await MV.confirm({fr:'Supprimer cette production ?', zh:'删除这篇习作吗？', en:'Delete this writing?'}, '', 'danger'))) return;
     try {
         await window.supabaseAuth.deleteWritingHistory(id);
         showToast('Supprimé', 'success');
