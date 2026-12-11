@@ -1250,18 +1250,31 @@ async function handleLogin(event) {
     }
 }
 
+// Libellé du type d'utilisateur (rôle) dans la langue courante.
+// users.role : admin = administrateur, teacher = enseignant,
+// stu / stu_all / stu_fr / user = étudiant.
+function getUserRoleLabel(role) {
+    const r = (role || 'user').toLowerCase();
+    if (r === 'admin') {
+        return currentLang === 'fr' ? 'Administrateur' : currentLang === 'zh' ? '管理员' : 'Administrator';
+    }
+    if (r === 'teacher') {
+        return currentLang === 'fr' ? 'Enseignant' : currentLang === 'zh' ? '教师' : 'Teacher';
+    }
+    return currentLang === 'fr' ? 'Étudiant' : currentLang === 'zh' ? '学生' : 'Student';
+}
+
 // ==================== 显示个人资料模态框 ====================
 function showProfileModal() {
     const user = getCurrentUser();
     if (!user) return;
 
-    // Type : on lit le code brut (n / m / r / t) de la table users et on
-    // l'affiche avec le libellé du site (supabase-config getTypeLabel :
-    // n = DELF, r = DALF, m = TCF, t = TCF IRN), pas la lettre seule.
-    document.getElementById('profileType').value =
-        (window.supabaseAuth && typeof window.supabaseAuth.getTypeLabel === 'function')
-            ? window.supabaseAuth.getTypeLabel(user.type)
-            : (user.type || '-');
+    // Type : le type d'utilisateur (rôle), pas le type d'examen.
+    // On lit users.role : admin / teacher / stu / stu_all / stu_fr / user.
+    // Le champ reste en lecture seule (readonly dans le HTML) : il ne
+    // peut pas être modifié. Le type d'examen (n/m/r/t : DELF, DALF,
+    // TCF, TCF IRN) ne s'affiche plus ici.
+    document.getElementById('profileType').value = getUserRoleLabel(user.role);
     document.getElementById('profileExpiry').value = user.expiryDate ?
         new Date(user.expiryDate).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'zh' ? 'zh-CN' : 'en-GB') :
         (currentLang === 'fr' ? 'Illimité' : currentLang === 'zh' ? '无限期' : 'Unlimited');
