@@ -651,3 +651,350 @@
         init();
     }
 })();
+
+/* ============================================================================
+   MVTranslate — 学生评论实时翻译（Google Reviews 样式）
+   ----------------------------------------------------------------------------
+   自动生效，无需各页改代码。lang.js 全站加载，本模块启动后自动扫描：
+     1. .feedback-card-comment —— 公开学生评价（examen-civique / francais，
+        数据来自 Supabase student_feedback 表，is_public=true）
+     2. #teacherCommentContent —— 学生页老师评语弹窗（student.html）
+     3. .detail-item 里的 Élève: "..." / Vous: "..." —— 教师页课程卡片
+   每条评论下面加一个小小的翻译按钮（简约链接样式，照谷歌评论的样子）。
+   默认只显示原文，绝不自动翻译；学生想看就点一下，实时翻成当前界面
+   语言（siteLang）；再点一下切回原文。新加载、新写出来的评论由
+   MutationObserver 自动补按钮。
+   翻译接口：Google 翻译免费接口（translate.googleapis.com，client=gtx，
+   无需 API key、不花钱、允许浏览器跨域，2026-12-11 实测法↔中双向可用）；
+   失败时回退 MyMemory 免费接口；两者都失败则保留原文并提示。
+   离线时不可用。评论原文一个字都不改、不上传、不保存。
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    var LABELS = {
+        fr: { translate: 'Traduire', showOriginal: "Voir l'original", translating: 'Traduction…', byGoogle: 'Traduit par Google', byMyMemory: 'Traduit par MyMemory', failed: 'Traduction impossible, réessayez', already: 'Ce commentaire est déjà dans cette langue' },
+        zh: { translate: '翻译', showOriginal: '显示原文', translating: '翻译中…', byGoogle: '由 Google 翻译', byMyMemory: '由 MyMemory 翻译', failed: '翻译失败，请检查网络后重试', already: '该评论已是当前语言' },
+        en: { translate: 'Translate', showOriginal: 'Show original', translating: 'Translating…', byGoogle: 'Translated by Google', byMyMemory: 'Translated by MyMemory', failed: 'Translation failed, check your connection and retry', already: 'This comment is already in this language' }
+    };
+    var TARGET = { fr: 'fr', zh: 'zh-CN', en: 'en' };
+
+    function getLang() {
+        try {
+            if (window.MVLang && typeof window.MVLang.get === 'function') return window.MVLang.get();
+            var s = localStorage.getItem('siteLang');
+            if (s === 'fr' || s === 'zh' || s === 'en') return s;
+        } catch (e) { /* ignore */ }
+        return 'fr';
+    }
+    function L() { return LABELS[getLang()] || LABELS.fr; }
+    function targetCode() { return TARGET[getLang()] || 'fr'; }
+
+    var cache = {};
+
+    /* ---------- 翻译引擎 ---------- */
+    function decodeEntities(s) {
+        try {
+            var ta = document.createElement('textarea');
+            ta.innerHTML = s;
+            return ta.value;
+        } catch (e) { return s; }
+    }
+
+    function guessSource(text) {
+        if (/[\u4e00-\u9fff]/.test(text)) return 'zh-CN';
+        if (/[àâäéèêëîïôöùûüçœæ]/i.test(text) || /\b(le|la|les|de|des|une|est|pour|avec|vous|merci|très)\b/i.test(text)) return 'fr';
+        return 'en';
+    }
+
+    function splitChunks(text, maxLen) {
+        if (text.length <= maxLen) return [text];
+        var parts = text.match(/[^。.!?！？\n]+[。.!?！？\n]?/g) || [text];
+        var chunks = [], cur = '';
+        parts.forEach(function (p) {
+            if ((cur + p).length > maxLen && cur) { chunks.push(cur); cur = p; }
+            else cur += p;
+        });
+        if (cur) chunks.push(cur);
+        return chunks.length ? chunks : [text];
+    }
+
+    function googleTranslate(text, target) {
+        var chunks = splitChunks(text, 1200);
+        var jobs = chunks.map(function (chunk) {
+            var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' + encodeURIComponent(target) + '&dt=t&q=' + encodeURIComponent(chunk);
+            return fetch(url).then(function (r) {
+                if (!r.ok) throw new Error('gtx http ' + r.status);
+                return r.json();
+            }).then(function (data) {
+                var out = '';
+                if (data && data[0]) data[0].forEach(function (seg) { if (seg && seg[0]) out += seg[0]; });
+                return { text: out, detected: (data && data[2]) || '' };
+            });
+        });
+        return Promise.all(jobs).then(function (parts) {
+            return { text: parts.map(function (p) { return p.text; }).join(''), detected: parts[0] ? parts[0].detected : '', provider: 'google' };
+        });
+    }
+
+    function myMemoryTranslate(text, target) {
+        var src = guessSource(text);
+        if (src === target) return Promise.resolve({ text: text, detected: src, provider: 'mymemory', same: true });
+        var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(src + '|' + target);
+        return fetch(url).then(function (r) {
+            if (!r.ok) throw new Error('mymemory http ' + r.status);
+            return r.json();
+        }).then(function (data) {
+            var t = data && data.responseData && data.responseData.translatedText;
+            if (!t || /QUERY LENGTH LIMIT EXCEEDED|NO QUERY SPECIFIED/i.test(t)) throw new Error('mymemory empty');
+            return { text: decodeEntities(t), detected: src, provider: 'mymemory' };
+        });
+    }
+
+    function translateText(text, target) {
+        var key = target + '::' + text;
+        if (cache[key]) return Promise.resolve(cache[key]);
+        return googleTranslate(text, target).then(function (res) {
+            if (!res.text || res.text.trim() === '') throw new Error('gtx empty');
+            var norm = function (c) { return (c || '').toLowerCase().replace('_', '-'); };
+            if (norm(res.detected) === norm(target) || res.text.trim() === text.trim()) res.same = true;
+            cache[key] = res;
+            return res;
+        }).catch(function () {
+            return myMemoryTranslate(text, target).then(function (res) {
+                if (!res.text || res.text.trim() === '') throw new Error('mymemory empty');
+                if (res.text.trim() === text.trim()) res.same = true;
+                cache[key] = res;
+                return res;
+            });
+        });
+    }
+
+    /* ---------- 样式（自带，不依赖各页变量） ---------- */
+    var CSS = [
+        '.mv-translate-btn{background:none;border:0;padding:0;margin:6px 0 0;color:#6b7c8d;cursor:pointer;font-size:.8rem;line-height:1.4;font-style:normal;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;gap:4px;font-family:inherit}',
+        '.mv-translate-btn:hover{color:#004080}',
+        '.mv-translate-btn:disabled{opacity:.6;cursor:wait;text-decoration:none}',
+        '.mv-translate-note{display:block;font-size:.72rem;color:#9aa5b1;margin-top:4px}'
+    ].join('\n');
+    function ensureStyle() {
+        if (document.getElementById('mv-translate-style')) return;
+        var st = document.createElement('style');
+        st.id = 'mv-translate-style';
+        st.textContent = CSS;
+        (document.head || document.documentElement).appendChild(st);
+    }
+
+    /* ---------- 按钮行为 ---------- */
+    function setBtnLabel(btn, mode) {
+        var lab = L();
+        if (mode === 'loading') { btn.textContent = '🌐 ' + lab.translating; btn.disabled = true; }
+        else if (mode === 'translated') { btn.textContent = '🌐 ' + lab.showOriginal; btn.disabled = false; }
+        else { btn.textContent = '🌐 ' + lab.translate; btn.disabled = false; }
+    }
+
+    function showNote(scope, text) {
+        if (!scope) return;
+        var note = scope.querySelector('.mv-translate-note');
+        if (!note) {
+            note = document.createElement('span');
+            note.className = 'mv-translate-note';
+            scope.appendChild(note);
+        }
+        note.textContent = text || '';
+        note.style.display = text ? 'block' : 'none';
+    }
+
+    function resetButton(btn, span) {
+        try {
+            var orig = decodeURIComponent(span.getAttribute('data-mv-original') || '');
+            if (orig) span.textContent = orig;
+        } catch (e) { /* ignore */ }
+        btn.setAttribute('data-mv-state', 'orig');
+        setBtnLabel(btn, 'orig');
+        var scope = btn.closest('.mv-comment-scope') || btn.parentElement;
+        showNote(scope, '');
+    }
+
+    function onTranslateClick(btn, span) {
+        try {
+            var scope = btn.closest('.mv-comment-scope') || btn.parentElement;
+            var state = btn.getAttribute('data-mv-state') || 'orig';
+            if (state === 'loading') return;
+            if (state === 'translated') { resetButton(btn, span); return; }
+            var orig = '';
+            try { orig = decodeURIComponent(span.getAttribute('data-mv-original') || ''); } catch (e) { orig = span.textContent; }
+            if (!orig || !orig.trim()) return;
+            btn.setAttribute('data-mv-state', 'loading');
+            setBtnLabel(btn, 'loading');
+            translateText(orig, targetCode()).then(function (res) {
+                var lab = L();
+                if (res.same) {
+                    showNote(scope, lab.already);
+                    setBtnLabel(btn, 'orig');
+                    btn.setAttribute('data-mv-state', 'orig');
+                    setTimeout(function () { if (btn.getAttribute('data-mv-state') === 'orig') showNote(scope, ''); }, 2500);
+                    return;
+                }
+                span.textContent = res.text;
+                btn.setAttribute('data-mv-state', 'translated');
+                setBtnLabel(btn, 'translated');
+                showNote(scope, res.provider === 'mymemory' ? lab.byMyMemory : lab.byGoogle);
+            }).catch(function (err) {
+                if (window.console) console.warn('[MVTranslate] failed:', err && err.message);
+                showNote(scope, L().failed);
+                setBtnLabel(btn, 'orig');
+                btn.setAttribute('data-mv-state', 'orig');
+            });
+        } catch (e) {
+            if (window.console) console.warn('[MVTranslate] click failed:', e);
+        }
+    }
+
+    function makeButton(span) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mv-translate-btn';
+        btn.setAttribute('data-mv-state', 'orig');
+        setBtnLabel(btn, 'orig');
+        btn.addEventListener('click', function () { onTranslateClick(btn, span); });
+        return btn;
+    }
+
+    /* ---------- 扫描与注入 ---------- */
+    function wrapTextNode(node) {
+        var text = (node.nodeValue || '').replace(/^\s+|\s+$/g, '');
+        if (!text) return null;
+        var span = document.createElement('span');
+        span.className = 'mv-comment-text';
+        span.setAttribute('data-mv-original', encodeURIComponent(text));
+        span.textContent = text;
+        node.parentNode.replaceChild(span, node);
+        return span;
+    }
+
+    function attachToFeedbackCard(box) {
+        if (box.getAttribute('data-mv-bound')) return;
+        box.setAttribute('data-mv-bound', '1');
+        box.classList.add('mv-comment-scope');
+        var span = null;
+        Array.prototype.slice.call(box.childNodes).forEach(function (n) {
+            if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) {
+                var s = wrapTextNode(n);
+                if (s && !span) span = s;
+            }
+        });
+        if (!span) return;
+        box.appendChild(makeButton(span));
+    }
+
+    function attachToTeacherModal() {
+        var host = document.getElementById('teacherCommentContent');
+        if (!host) return;
+        if (host.querySelector('.mv-translate-btn')) return; // 已绑定，等内容换掉再重绑
+        var commentDiv = null;
+        Array.prototype.slice.call(host.children).forEach(function (el) {
+            if (commentDiv) return;
+            if (el.tagName !== 'DIV') return;
+            if (el.querySelector && el.querySelector('.fa-comment-slash')) return; // 无评语占位
+            if (el.textContent && el.textContent.trim()) commentDiv = el;
+        });
+        if (!commentDiv) return;
+        host.classList.add('mv-comment-scope');
+        var span = null;
+        Array.prototype.slice.call(commentDiv.childNodes).forEach(function (n) {
+            if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) {
+                var s = wrapTextNode(n);
+                if (s && !span) span = s;
+            }
+        });
+        if (!span) return;
+        host.appendChild(makeButton(span));
+    }
+
+    function attachToDetailItem(item) {
+        if (item.getAttribute('data-mv-bound')) return;
+        var done = false;
+        Array.prototype.slice.call(item.childNodes).forEach(function (n) {
+            if (done || n.nodeType !== 3) return;
+            var m = (n.nodeValue || '').match(/["“]([^"”]+)["”]/);
+            if (!m) return;
+            var before = document.createTextNode((n.nodeValue || '').slice(0, m.index) + '“');
+            var span = document.createElement('span');
+            span.className = 'mv-comment-text';
+            span.setAttribute('data-mv-original', encodeURIComponent(m[1]));
+            span.textContent = m[1];
+            var after = document.createTextNode('”' + (n.nodeValue || '').slice(m.index + m[0].length));
+            var parent = n.parentNode;
+            parent.insertBefore(before, n);
+            parent.insertBefore(span, n);
+            parent.insertBefore(after, n);
+            parent.removeChild(n);
+            item.classList.add('mv-comment-scope');
+            item.appendChild(makeButton(span));
+            done = true;
+        });
+        if (done) item.setAttribute('data-mv-bound', '1');
+    }
+
+    function scan(root) {
+        try {
+            ensureStyle();
+            var doc = root || document;
+            var boxes = doc.querySelectorAll ? doc.querySelectorAll('.feedback-card-comment') : [];
+            Array.prototype.forEach.call(boxes, attachToFeedbackCard);
+            attachToTeacherModal();
+            var items = doc.querySelectorAll ? doc.querySelectorAll('.detail-item') : [];
+            Array.prototype.forEach.call(items, function (item) {
+                var txt = item.textContent || '';
+                if (txt.indexOf('Élève:') >= 0 || txt.indexOf('Vous:') >= 0) attachToDetailItem(item);
+            });
+        } catch (e) {
+            if (window.console) console.warn('[MVTranslate] scan failed:', e);
+        }
+    }
+
+    function resetAll() {
+        try {
+            Array.prototype.forEach.call(document.querySelectorAll('.mv-translate-btn'), function (btn) {
+                var scope = btn.closest('.mv-comment-scope');
+                var span = scope ? scope.querySelector('.mv-comment-text') : null;
+                if (span) resetButton(btn, span);
+                else setBtnLabel(btn, 'orig');
+            });
+            scan(document);
+        } catch (e) { /* ignore */ }
+    }
+
+    /* ---------- 启动 ---------- */
+    var scanTimer = null;
+    function scheduleScan() {
+        if (scanTimer) return;
+        scanTimer = setTimeout(function () { scanTimer = null; scan(document); }, 120);
+    }
+    try {
+        if (document.documentElement) {
+            var observer = new MutationObserver(function (muts) {
+                for (var i = 0; i < muts.length; i++) {
+                    if (muts[i].addedNodes && muts[i].addedNodes.length) { scheduleScan(); break; }
+                }
+            });
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+        document.addEventListener('mv:langchange', resetAll);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { scan(document); });
+        } else {
+            scan(document);
+        }
+    } catch (e) {
+        if (window.console) console.warn('[MVTranslate] init failed:', e);
+    }
+
+    window.MVTranslate = {
+        translate: translateText,
+        refresh: function () { scan(document); },
+        getTarget: targetCode
+    };
+})();
+
