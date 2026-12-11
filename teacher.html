@@ -713,11 +713,12 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <!-- ============ HEADER ============ -->
 <header class="main-header" id="mainHeader">
 <div class="container">
-<h1><i class="fas fa-chalkboard-user"></i> <span id="headerTitle">Espace Intervenant</span></h1>
+<h1><i class="fas fa-chalkboard-user"></i> <span id="headerTitle" data-i18n="backend.teacherTitle">Espace Intervenant</span></h1>
 <div class="header-actions">
-<button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i><span class="btn-label"> Retour</span></button>
+<button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i><span class="btn-label" data-i18n="backend.back"> Retour</span></button>
+<div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
 <div class="user-info"><i class="fas fa-user-circle"></i> <span id="teacherName">Chargement...</span></div>
-<button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span class="btn-label"> Déconnexion</span></button>
+<button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span class="btn-label" data-i18n="backend.logout"> Déconnexion</span></button>
 </div>
 </div>
 </header>
@@ -729,16 +730,16 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 </button>
 <div class="container">
 <button class="admin-tab active" data-cat="civique" id="tabCivique">
-<i class="fas fa-graduation-cap"></i> <span class="tab-label">📘 Civique</span>
+<i class="fas fa-graduation-cap"></i> <span class="tab-label" data-i18n="backend.tabCivique">📘 Civique</span>
 </button>
 <button class="admin-tab" data-cat="francais" id="tabFrancais">
-<i class="fas fa-language"></i> <span class="tab-label">🇫🇷 Français</span>
+<i class="fas fa-language"></i> <span class="tab-label" data-i18n="backend.tabFrancais">🇫🇷 Français</span>
 </button>
 <button class="admin-tab" data-cat="calendar" id="tabCalendar">
-<i class="fas fa-calendar-alt"></i> <span class="tab-label">📅 Calendrier</span>
+<i class="fas fa-calendar-alt"></i> <span class="tab-label" data-i18n="backend.tabCalendar">📅 Calendrier</span>
 </button>
 <button class="admin-tab" data-cat="students" id="tabStudents">
-<i class="fas fa-user-graduate"></i> <span class="tab-label">👨‍🎓 Mes élèves</span>
+<i class="fas fa-user-graduate"></i> <span class="tab-label" data-i18n="backend.tabStudents">👨‍🎓 Mes élèves</span>
 </button>
 </div>
 </nav>
@@ -754,22 +755,22 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="stat-card" id="statCard1">
 <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
 <div class="stat-number" id="statUpcoming">0</div>
-<div class="stat-label">📅 À venir</div>
+<div class="stat-label" data-i18n="backend.statUpcoming">📅 À venir</div>
 </div>
 <div class="stat-card" id="statCard2">
 <div class="stat-icon"><i class="fas fa-users"></i></div>
 <div class="stat-number" id="statStudents">0</div>
-<div class="stat-label">👨‍🎓 Élèves</div>
+<div class="stat-label" data-i18n="backend.statStudents">👨‍🎓 Élèves</div>
 </div>
 <div class="stat-card" id="statCard3">
 <div class="stat-icon"><i class="fas fa-star"></i></div>
 <div class="stat-number" id="statRating">0</div>
-<div class="stat-label">⭐ Note moyenne</div>
+<div class="stat-label" data-i18n="backend.statAvgStar">⭐ Note moyenne</div>
 </div>
 <div class="stat-card" id="statCard4">
 <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
 <div class="stat-number" id="statCompleted">0</div>
-<div class="stat-label">✅ Terminés</div>
+<div class="stat-label" data-i18n="backend.statCompleted">✅ Terminés</div>
 </div>
 </div>
 
@@ -1118,6 +1119,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div id="toastContainer"></div>
 
 
+<script src="lang.js"></script>
 <script>
 // ============================================================
 // 全局状态

@@ -58,7 +58,7 @@ let calendarFilter = {
     studentId: '',
     status: 'all'
 };
-let currentLang = localStorage.getItem('adminLang') || 'fr';
+let currentLang = (window.MVLang ? MVLang.get() : 'fr');
 
 // ============================================================
 // 🔥 双语字典
@@ -729,7 +729,8 @@ function getMonday(d) {
 
 function setLang(lang) {
     currentLang = lang;
-    localStorage.setItem('adminLang', lang);
+    try { localStorage.setItem('siteLang', lang); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
     applyLanguage();
 }
 window.setLang = setLang;

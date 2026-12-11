@@ -1226,11 +1226,12 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div id="toastContainer"></div>
 
 <!-- JS 在下一段 -->
+<script src="lang.js"></script>
  <script>
 // ============================================================
 // 全局状态
 // ============================================================
-let currentLang = localStorage.getItem('studentLang') || 'fr';
+let currentLang = (window.MVLang ? MVLang.get() : 'fr');
 let student = null;                    // { id, name, modules, credit, french_credit, ... }
 let allCourses = [];                   // 学员所有课
 let allAvailabilities = [];            // 全部可预约空闲时间段
@@ -1922,7 +1923,8 @@ function applyLanguage() {
 
 function setLang(lang) {
     currentLang = lang;
-    localStorage.setItem('studentLang', lang);
+    try { localStorage.setItem('siteLang', lang); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
     applyLanguage();
     renderStats();
     renderCourses();

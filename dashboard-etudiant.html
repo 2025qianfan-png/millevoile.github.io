@@ -6,6 +6,7 @@
     <title>📊 Tableau de bord · Mille Voiles</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
+    <script src="lang.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -995,7 +996,7 @@ let studentInfo = { name: '', type: '', id: '', daysLeft: -1 };
 let allScores = [];
 let allMistakes = [];
 let filteredMistakes = [];
-let currentLang = 'fr';
+let currentLang = (window.MVLang ? MVLang.get() : 'fr');
 let chartInstance = null;
 let quizQuestions = [];
 let quizIndex = 0;
@@ -1128,6 +1129,8 @@ function getTestTypeName(type) {
 
 function setLang(lang) {
     currentLang = lang;
+    try { localStorage.setItem('siteLang', lang); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
@@ -1292,7 +1295,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    setLang('fr');
+    setLang(currentLang);
 });
 
 function saveSession() {
