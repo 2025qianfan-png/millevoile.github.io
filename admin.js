@@ -1616,6 +1616,24 @@ async function sendCourseEmailNotification(courseId, action, overrideCourse) {
             course = data;
         }
 
+        // 防误发：历史已上完/已过去的课不发提醒（避免约新课时误触发旧课通知）
+        const courseStartMs = new Date(course.start_time).getTime();
+        if (!isNaN(courseStartMs) && courseStartMs <= Date.now()) {
+            console.log('ℹ️ 课程已过去，跳过邮件提醒:', courseId, course.start_time);
+            return { success: true, skipped: false, sentCount: 0, reason: 'past_course_no_notification' };
+        }
+        if ((action === 'create' || action === 'update') && course.status !== 'scheduled' && course.status !== 'in_progress') {
+            console.log('ℹ️ 课程状态非已安排，跳过邮件提醒:', courseId, course.status);
+            return { success: true, skipped: false, sentCount: 0, reason: 'status_no_notification' };
+        }
+        // 防重复：同一节课同一动作 60 秒内只发一次
+        const dedupeKey = String(courseId) + '|' + action + '|' + course.start_time;
+        window.__mvCourseEmailSent = window.__mvCourseEmailSent || {};
+        if (window.__mvCourseEmailSent[dedupeKey] && Date.now() - window.__mvCourseEmailSent[dedupeKey] < 60000) {
+            return { success: true, skipped: false, sentCount: 0, reason: 'duplicate_suppressed' };
+        }
+        window.__mvCourseEmailSent[dedupeKey] = Date.now();
+
         // ============================================================
         // 3. 拿学生列表（course_students + legacy student_id）
         // ============================================================
@@ -1642,7 +1660,7 @@ async function sendCourseEmailNotification(courseId, action, overrideCourse) {
         const userMap = {};
         (users || []).forEach(u => { userMap[u.id] = u; });
 
-        const teacher = userMap[course.teacher_id] || null;
+        const teacher = (userMap[course.teacher_id] && String(userMap[course.teacher_id].id) === String(course.teacher_id)) ? userMap[course.teacher_id] : null;
         const students = studentIds.map(id => userMap[id]).filter(Boolean);
         const studentsWithEmail = students.filter(s => s.email && s.email.trim() !== '');
         const hasTeacherEmail = teacher && teacher.email && teacher.email.trim() !== '';

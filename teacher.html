@@ -3863,6 +3863,24 @@ async function sendCourseEmailNotification(courseId, action) {
         const { data: course, error } = await supabase.from('courses_v2').select('*').eq('id', courseId).maybeSingle();
         if (error || !course) return { success: false, skipped: true, reason: 'course_not_found' };
 
+        // 防误发：历史已上完/已过去的课不发提醒（避免约新课时误触发旧课通知）
+        const courseStartMs = new Date(course.start_time).getTime();
+        if (!isNaN(courseStartMs) && courseStartMs <= Date.now()) {
+            console.log('ℹ️ 课程已过去，跳过邮件提醒:', courseId, course.start_time);
+            return { success: true, skipped: false, sentCount: 0, reason: 'past_course_no_notification' };
+        }
+        if ((action === 'create' || action === 'update') && course.status !== 'scheduled' && course.status !== 'in_progress') {
+            console.log('ℹ️ 课程状态非已安排，跳过邮件提醒:', courseId, course.status);
+            return { success: true, skipped: false, sentCount: 0, reason: 'status_no_notification' };
+        }
+        // 防重复：同一节课同一动作 60 秒内只发一次
+        const dedupeKey = String(courseId) + '|' + action + '|' + course.start_time;
+        window.__mvCourseEmailSent = window.__mvCourseEmailSent || {};
+        if (window.__mvCourseEmailSent[dedupeKey] && Date.now() - window.__mvCourseEmailSent[dedupeKey] < 60000) {
+            return { success: true, skipped: false, sentCount: 0, reason: 'duplicate_suppressed' };
+        }
+        window.__mvCourseEmailSent[dedupeKey] = Date.now();
+
         const { data: courseStudents } = await supabase.from('course_students').select('student_id').eq('course_id', courseId);
         let studentIds = (courseStudents || []).map(cs => cs.student_id);
         if (studentIds.length === 0 && course.student_id) studentIds = [course.student_id];
@@ -3874,7 +3892,7 @@ async function sendCourseEmailNotification(courseId, action) {
         const userMap = {};
         (users || []).forEach(u => { userMap[u.id] = u; });
 
-        const teacherUser = userMap[course.teacher_id] || null;
+        const teacherUser = (userMap[course.teacher_id] && String(userMap[course.teacher_id].id) === String(course.teacher_id)) ? userMap[course.teacher_id] : null;
         const students = studentIds.map(id => userMap[id]).filter(Boolean);
         const studentsWithEmail = students.filter(s => s.email && s.email.trim() !== '');
         const hasTeacherEmail = teacherUser && teacherUser.email && teacherUser.email.trim() !== '';
