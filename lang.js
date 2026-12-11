@@ -1336,7 +1336,7 @@
             if (!line) return;
             var m = line.match(/^(✅|❌)?\s*([A-Da-d])\s*[).]\s*(✅|❌)?\s*(.*)$/);
             // 块头：字母后跟 ) 或 .；避免把正文里 "A. ..." 误判——块头字母须递进
-            if (m && (!cur || 'ABCD'.indexOf(m[2].toUpperCase()) > 'ABCD'.indexOf(cur.letter))) {
+            if (m && !blocks.some(function (b) { return b.letter === m[2].toUpperCase(); })) {
                 cur = { letter: m[2].toUpperCase(), mark: m[1] || m[3] || '', head: (m[4] || '').trim(), seg: { fr: [], zh: [], en: [] } };
                 blocks.push(cur); curLang = null;
                 return;
