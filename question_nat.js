@@ -7253,6 +7253,627 @@ const question_nat = [
   ],
   "explanation_en": "A) ❌\nEN: Incorrect. Even if the child has done something very wrong, physical punishment is not allowed. The law makes no exception based on the seriousness of the fault. Educational violence is prohibited in all cases.\n\nB) ❌\nEN: Incorrect. The law prohibits physical violence against children, even at home. The family home is not a lawless zone. Children have the right to an education without violence, wherever they are.\n\nC) ✅\nEN: Correct. Since the law of 10 July 2019 (on the prohibition of ordinary educational violence), France prohibits all physical or psychological violence against children. Article 371-1 of the Civil Code states that parental authority must be exercised without physical or psychological violence. Corporal punishment is therefore prohibited.\n\nD) ❌\nEN: Incorrect. The school cannot authorise parents to physically punish their children. The school itself cannot use physical punishment. The prohibition is absolute, and no agreement can lift it."
 }
+,
+{
+  "id": "si0209",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X est infirmière dans un hôpital public. Un patient refuse d'être soigné par elle parce qu'elle est une femme. Que doit faire l'hôpital ?",
+  "options": [
+    "Expliquer au patient que le personnel soignant est choisi pour ses compétences, pas selon son sexe",
+    "Remplacer Madame X par un infirmier pour satisfaire le patient",
+    "Demander à Madame X de changer de service définitivement",
+    "Refuser tout soin au patient sans explication"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Expliquer au patient que le personnel soignant est choisi pour ses compétences, pas selon son sexe - Correct ! On ne choisit pas un soignant selon son sexe, mais selon ses compétences.\n中：不能按性别挑医护人员，要按能力。\n\n❌ B. Remplacer Madame X par un infirmier pour satisfaire le patient - Faux. L'égalité entre les femmes et les hommes s'applique aussi à l'hôpital.\n中：男女平等在医院同样适用。\n\n❌ C. Demander à Madame X de changer de service définitivement - Faux. Ce serait pénaliser Madame X pour une exigence discriminatoire.\n中：这等于因歧视性要求惩罚X女士。\n\n❌ D. Refuser tout soin au patient sans explication - Faux. Le patient a droit aux soins ; il faut lui expliquer la règle.\n中：病人有接受治疗的权利，应向他说明规则。",
+  "question_zh": "X女士是公立医院的护士。一名病人因为她是女性而拒绝她护理。医院应该怎么做？",
+  "question_en": "Mrs X is a nurse in a public hospital. A patient refuses to be treated by her because she is a woman. What should the hospital do?",
+  "options_zh": [
+    "向病人说明医护人员按能力选派，不按性别",
+    "把X女士换成男护士来满足病人",
+    "让X女士永久调离该科室",
+    "不作解释拒绝给病人治疗"
+  ],
+  "options_en": [
+    "Explain to the patient that care staff are chosen for their skills, not their sex",
+    "Replace Mrs X with a male nurse to satisfy the patient",
+    "Ask Mrs X to change department permanently",
+    "Refuse all care to the patient without explanation"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Care staff are not chosen by sex, but by skills.\n\nB) ❌\nEN: Wrong. Equality between women and men also applies in hospitals.\n\nC) ❌\nEN: Wrong. That would penalise Mrs X for a discriminatory demand.\n\nD) ❌\nEN: Wrong. The patient has a right to care; the rule must be explained to him."
+},
+{
+  "id": "si0211",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z se présente au guichet de la mairie en portant un signe religieux visible. L'agent refuse de traiter sa demande. Que dit la loi ?",
+  "options": [
+    "L'agent a raison : la laïcité interdit tout signe religieux dans une mairie",
+    "Madame Z doit d'abord obtenir une autorisation du maire",
+    "L'agent a tort : la neutralité s'impose aux agents publics, pas aux usagers",
+    "L'agent peut refuser seulement si d'autres usagers se plaignent"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'agent a raison : la laïcité interdit tout signe religieux dans une mairie - Faux. La laïcité n'interdit pas aux usagers de porter un signe religieux.\n中：世俗原则不禁止办事群众佩戴宗教标志。\n\n❌ B. Madame Z doit d'abord obtenir une autorisation du maire - Faux. Aucune autorisation du maire n'est nécessaire pour exercer sa liberté de conscience.\n中：行使信仰自由不需要市长批准。\n\n✅ C. L'agent a tort : la neutralité s'impose aux agents publics, pas aux usagers - Correct ! La neutralité s'impose aux agents publics ; les usagers gardent leur liberté de conscience.\n中：中立义务约束公务员，群众保留信仰自由。\n\n❌ D. L'agent peut refuser seulement si d'autres usagers se plaignent - Faux. Le refus ne dépend pas des plaintes des autres usagers.\n中：能否受理不取决于其他人的投诉。",
+  "question_zh": "Z女士佩戴明显的宗教标志到市政府窗口办事，工作人员拒绝受理。法律怎么规定？",
+  "question_en": "Mrs Z goes to the town hall counter wearing a visible religious symbol. The official refuses to process her request. What does the law say?",
+  "options_zh": [
+    "工作人员是对的：世俗原则禁止在市政府佩戴宗教标志",
+    "Z女士须先获得市长批准",
+    "工作人员错了：中立义务约束公务员，不约束办事群众",
+    "只有其他办事者投诉时工作人员才能拒绝"
+  ],
+  "options_en": [
+    "The official is right: secularism forbids all religious symbols in a town hall",
+    "Mrs Z must first obtain the mayor's authorisation",
+    "The official is wrong: neutrality binds public officials, not users",
+    "The official may refuse only if other users complain"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Secularism does not forbid users from wearing a religious symbol.\n\nB) ❌\nEN: Wrong. No mayor's authorisation is needed to exercise freedom of conscience.\n\nC) ✅\nEN: Correct! Neutrality binds public officials; users keep their freedom of conscience.\n\nD) ❌\nEN: Wrong. Processing does not depend on other users' complaints."
+},
+{
+  "id": "si0212",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y reçoit un message sur un réseau social l'incitant à insulter les fidèles d'une religion. Il partage ce message publiquement. Que dit la loi ?",
+  "options": [
+    "La liberté d'expression protège tous les messages, sans limite",
+    "Il ne risque rien car il n'est pas l'auteur du message",
+    "Il doit seulement supprimer le message si la plateforme le demande",
+    "Partager un message incitant à la haine est interdit et puni par la loi"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La liberté d'expression protège tous les messages, sans limite - Faux. La liberté d'expression s'arrête à l'incitation à la haine.\n中：言论自由不包括煽动仇恨。\n\n❌ B. Il ne risque rien car il n'est pas l'auteur du message - Faux. Relayer un tel message engage aussi la responsabilité.\n中：转发同样要承担责任。\n\n❌ C. Il doit seulement supprimer le message si la plateforme le demande - Faux. L'interdiction existe indépendamment de la demande de la plateforme.\n中：无论平台是否要求，转发本身都违法。\n\n✅ D. Partager un message incitant à la haine est interdit et puni par la loi - Correct ! L'incitation à la haine est interdite, y compris par le partage.\n中：煽动仇恨违法，转发也算。",
+  "question_zh": "Y先生在社交网络收到一条煽动辱骂某宗教信徒的消息，并公开转发。法律怎么规定？",
+  "question_en": "Mr Y receives a social media message inciting him to insult followers of a religion. He shares it publicly. What does the law say?",
+  "options_zh": [
+    "言论自由无限制地保护所有消息",
+    "他不是作者，所以没有风险",
+    "只有平台要求时他才需要删除",
+    "转发煽动仇恨的消息违法，会受处罚"
+  ],
+  "options_en": [
+    "Freedom of expression protects all messages without limit",
+    "He risks nothing because he is not the author",
+    "He only has to delete it if the platform asks",
+    "Sharing a message inciting hatred is forbidden and punishable"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Freedom of expression stops at incitement to hatred.\n\nB) ❌\nEN: Wrong. Relaying such a message also engages responsibility.\n\nC) ❌\nEN: Wrong. The ban exists regardless of the platform's request.\n\nD) ✅\nEN: Correct! Incitement to hatred is forbidden, including by sharing."
+},
+{
+  "id": "si0214",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z est témoin d'un collègue qui refuse de serrer la main des femmes au travail en invoquant sa religion. L'employeur peut-il intervenir ?",
+  "options": [
+    "Non, la religion du salarié s'impose à l'entreprise",
+    "Oui : l'employeur doit garantir l'égalité de traitement entre les salariés",
+    "Non, si le collègue est compétent dans son travail",
+    "Oui, mais seulement si des clientes se plaignent"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Non, la religion du salarié s'impose à l'entreprise - Faux. La liberté religieuse ne s'impose pas au détriment de l'égalité au travail.\n中：宗教自由不能凌驾于工作平等之上。\n\n✅ B. Oui : l'employeur doit garantir l'égalité de traitement entre les salariés - Correct ! L'employeur doit garantir l'égalité de traitement entre les salariés.\n中：雇主必须保证员工平等待遇。\n\n❌ C. Non, si le collègue est compétent dans son travail - Faux. La compétence ne justifie pas une inégalité de traitement.\n中：能力强不能成为不平等待遇的理由。\n\n❌ D. Oui, mais seulement si des clientes se plaignent - Faux. L'employeur n'a pas à attendre une plainte pour agir.\n中：雇主不必等投诉才能行动。",
+  "question_zh": "Z先生的同事以宗教为由拒绝与女同事握手。雇主可以介入吗？",
+  "question_en": "Mr Z sees a colleague refuse to shake women's hands at work, citing his religion. Can the employer intervene?",
+  "options_zh": [
+    "不可以，员工的宗教凌驾于企业之上",
+    "可以：雇主必须保证员工平等待遇",
+    "如果该同事工作能力强就不可以",
+    "可以，但只有女客户投诉时才行"
+  ],
+  "options_en": [
+    "No, the employee's religion prevails over the company",
+    "Yes: the employer must guarantee equal treatment among employees",
+    "No, if the colleague is competent at his job",
+    "Yes, but only if female clients complain"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Religious freedom does not prevail over equality at work.\n\nB) ✅\nEN: Correct! The employer must guarantee equal treatment among employees.\n\nC) ❌\nEN: Wrong. Competence does not justify unequal treatment.\n\nD) ❌\nEN: Wrong. The employer does not need to wait for a complaint to act."
+},
+{
+  "id": "si0215",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z loue un appartement. Le propriétaire refuse de lui rendre sa caution sans justification, alors que l'état des lieux de sortie est conforme. Que peut faire Monsieur Z ?",
+  "options": [
+    "Changer la serrure et rester dans l'appartement",
+    "Ne plus payer ses autres factures en compensation",
+    "Saisir la commission départementale de conciliation, puis le juge si besoin",
+    "Rien, le propriétaire décide seul du remboursement"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Changer la serrure et rester dans l'appartement - Faux. On ne peut pas se faire justice soi-même.\n中：不能私下自行解决。\n\n❌ B. Ne plus payer ses autres factures en compensation - Faux. Compenser soi-même ses factures est interdit.\n中：自行抵扣账单是禁止的。\n\n✅ C. Saisir la commission départementale de conciliation, puis le juge si besoin - Correct ! Le dépôt de garantie doit être restitué dans les délais légaux ; en cas de litige, on saisit la commission de conciliation.\n中：押金须按法定期限退还；有争议先找调解委员会。\n\n❌ D. Rien, le propriétaire décide seul du remboursement - Faux. Le propriétaire ne décide pas seul, la loi fixe les délais.\n中：房东不能一人决定，法律规定了期限。",
+  "question_zh": "Z先生租了一套公寓。退房验房无问题，房东却无理由拒绝退押金。Z先生可以怎么做？",
+  "question_en": "Mr Z rents a flat. The landlord refuses to return his deposit without justification, although the exit inventory is in order. What can Mr Z do?",
+  "options_zh": [
+    "换锁并继续住在公寓里",
+    "停付其他账单来抵扣",
+    "找省级调解委员会，必要时再上法院",
+    "什么都做不了，房东一人决定"
+  ],
+  "options_en": [
+    "Change the lock and stay in the flat",
+    "Stop paying his other bills in compensation",
+    "Refer the matter to the departmental conciliation commission, then a judge if needed",
+    "Nothing, the landlord alone decides on repayment"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. One must not take the law into one's own hands.\n\nB) ❌\nEN: Wrong. Offsetting bills oneself is forbidden.\n\nC) ✅\nEN: Correct! The deposit must be returned within legal deadlines; in a dispute, refer to the conciliation commission.\n\nD) ❌\nEN: Wrong. The landlord does not decide alone; the law sets deadlines."
+},
+{
+  "id": "si0217",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y a reçu une amende pour stationnement interdit. Elle estime qu'elle est injustifiée. Que peut-elle faire ?",
+  "options": [
+    "Contester l'amende dans le délai indiqué, en suivant la procédure écrite sur l'avis",
+    "Ne pas payer et ignorer les courriers",
+    "Aller menacer l'agent qui a mis l'amende",
+    "Payer la moitié de l'amende seulement"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Contester l'amende dans le délai indiqué, en suivant la procédure écrite sur l'avis - Correct ! Une amende se conteste par la procédure officielle et dans les délais.\n中：罚单要按官方程序在期限内申诉。\n\n❌ B. Ne pas payer et ignorer les courriers - Faux. Ignorer une amende aggrave la sanction.\n中：置之不理只会加重处罚。\n\n❌ C. Aller menacer l'agent qui a mis l'amende - Faux. Menacer un agent est interdit et puni.\n中：威胁工作人员违法。\n\n❌ D. Payer la moitié de l'amende seulement - Faux. On ne peut pas payer une partie seulement de l'amende.\n中：不能只交一部分罚款。",
+  "question_zh": "Y女士收到违停罚单，认为不合理。她可以怎么做？",
+  "question_en": "Mrs Y received a fine for prohibited parking. She thinks it is unjustified. What can she do?",
+  "options_zh": [
+    "按罚单上写的程序在期限内申诉",
+    "不交钱，也不理会信件",
+    "去威胁开罚单的工作人员",
+    "只交一半罚款"
+  ],
+  "options_en": [
+    "Contest the fine within the stated deadline, following the procedure on the notice",
+    "Not pay and ignore the letters",
+    "Go and threaten the officer who issued the fine",
+    "Pay only half the fine"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! A fine is contested through the official procedure and within deadlines.\n\nB) ❌\nEN: Wrong. Ignoring a fine makes the penalty worse.\n\nC) ❌\nEN: Wrong. Threatening an officer is forbidden and punishable.\n\nD) ❌\nEN: Wrong. One cannot pay only part of the fine."
+},
+{
+  "id": "si0219",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X découvre que son voisin a installé une caméra qui filme en permanence l'intérieur de son jardin. Que peut-elle faire ?",
+  "options": [
+    "Détruire la caméra elle-même pendant la nuit",
+    "Installer à son tour une caméra filmant chez le voisin",
+    "Demander au voisin de retirer la caméra, puis saisir la mairie, la CNIL ou le juge",
+    "Rien, chacun peut filmer ce qu'il veut depuis chez lui"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Détruire la caméra elle-même pendant la nuit - Faux. Détruire le bien d'autrui est interdit, même en cas de litige.\n中：即使有纠纷，毁坏他人财物也违法。\n\n❌ B. Installer à son tour une caméra filmant chez le voisin - Faux. Répondre par la même atteinte à la vie privée est interdit.\n中：以同样侵犯隐私的方式报复违法。\n\n✅ C. Demander au voisin de retirer la caméra, puis saisir la mairie, la CNIL ou le juge - Correct ! On cherche d'abord le dialogue, puis les autorités compétentes.\n中：先沟通，不行找主管部门。\n\n❌ D. Rien, chacun peut filmer ce qu'il veut depuis chez lui - Faux. Filmer l'espace privé d'autrui porte atteinte à la vie privée.\n中：拍摄他人私人空间侵犯隐私。",
+  "question_zh": "X女士发现邻居装了摄像头，常年拍摄她家花园内部。她可以怎么做？",
+  "question_en": "Mrs X discovers her neighbour has installed a camera permanently filming inside her garden. What can she do?",
+  "options_zh": [
+    "夜里自己砸掉摄像头",
+    "也装摄像头拍邻居家",
+    "请邻居拆除，不行找市政府、CNIL或法官",
+    "什么都做不了，各人可从自家拍任何东西"
+  ],
+  "options_en": [
+    "Destroy the camera herself at night",
+    "Install a camera filming the neighbour's home in return",
+    "Ask the neighbour to remove it, then refer to the town hall, the CNIL or a judge",
+    "Nothing, everyone may film whatever they want from home"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Destroying others' property is forbidden, even in a dispute.\n\nB) ❌\nEN: Wrong. Responding with the same privacy violation is forbidden.\n\nC) ✅\nEN: Correct! First seek dialogue, then the competent authorities.\n\nD) ❌\nEN: Wrong. Filming others' private space violates privacy."
+},
+{
+  "id": "si0221",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, bénéficiaire de la complémentaire santé solidaire, demande un rendez-vous chez un dentiste. Celui-ci refuse de la recevoir à cause de sa couverture santé. Que dit la loi ?",
+  "options": [
+    "Ce refus est une discrimination interdite : Madame X peut saisir l'assurance maladie ou le Défenseur des droits",
+    "Le dentiste peut refuser les patients selon leur couverture santé",
+    "Madame X doit payer un supplément pour être acceptée",
+    "Madame X doit renoncer aux soins dentaires"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Ce refus est une discrimination interdite : Madame X peut saisir l'assurance maladie ou le Défenseur des droits - Correct ! C'est un refus de soins discriminatoire, des recours existent.\n中：这是歧视性拒诊，有救济渠道。\n\n❌ B. Le dentiste peut refuser les patients selon leur couverture santé - Faux. Refuser un patient à cause de sa couverture santé est interdit.\n中：因医保类型拒绝病人违法。\n\n❌ C. Madame X doit payer un supplément pour être acceptée - Faux. Aucun supplément ne peut être exigé pour ce motif.\n中：不能以此为由要求额外付费。\n\n❌ D. Madame X doit renoncer aux soins dentaires - Faux. Le droit aux soins vaut pour tous.\n中：所有人都有接受治疗的权利。",
+  "question_zh": "X女士享有补充团结医疗保险，向牙医预约时因医保类型被拒绝。法律怎么规定？",
+  "question_en": "Mrs X, covered by the solidarity complementary health insurance, asks a dentist for an appointment. He refuses because of her health cover. What does the law say?",
+  "options_zh": [
+    "这种拒绝是违法歧视：可找医保机构或权利捍卫者",
+    "牙医可按医保类型拒绝病人",
+    "X女士须多付钱才能被接受",
+    "X女士只能放弃牙科治疗"
+  ],
+  "options_en": [
+    "This refusal is forbidden discrimination: Mrs X can contact health insurance or the Defender of Rights",
+    "The dentist may refuse patients according to their health cover",
+    "Mrs X must pay extra to be accepted",
+    "Mrs X must give up dental care"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! This is discriminatory refusal of care; remedies exist.\n\nB) ❌\nEN: Wrong. Refusing a patient because of health cover is forbidden.\n\nC) ❌\nEN: Wrong. No extra payment may be demanded for this reason.\n\nD) ❌\nEN: Wrong. The right to care applies to everyone."
+},
+{
+  "id": "si0222",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, en fauteuil roulant, veut entrer dans un café ouvert au public. L'entrée comporte une marche sans rampe et le gérant refuse de l'aider en disant que ce n'est pas son problème. Que dit la loi ?",
+  "options": [
+    "Le gérant a raison, les commerces privés choisissent leurs clients",
+    "Les établissements recevant du public doivent être accessibles aux personnes handicapées",
+    "Monsieur Z doit venir accompagné d'une personne valide",
+    "L'accessibilité ne concerne que les bâtiments publics"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Le gérant a raison, les commerces privés choisissent leurs clients - Faux. Un commerce ouvert au public ne peut pas exclure les personnes handicapées.\n中：对公众开放的商家不能排斥残疾人。\n\n✅ B. Les établissements recevant du public doivent être accessibles aux personnes handicapées - Correct ! L'accessibilité des établissements recevant du public est une obligation légale.\n中：接待公众场所无障碍是法律义务。\n\n❌ C. Monsieur Z doit venir accompagné d'une personne valide - Faux. L'autonomie des personnes handicapées doit être respectée.\n中：应尊重残疾人的自主。\n\n❌ D. L'accessibilité ne concerne que les bâtiments publics - Faux. L'obligation d'accessibilité vise aussi les commerces recevant du public.\n中：无障碍义务也适用于接待公众的商家。",
+  "question_zh": "坐轮椅的Z先生想进一家对公众开放的咖啡馆。入口有台阶无坡道，老板拒绝帮忙说这不关他的事。法律怎么规定？",
+  "question_en": "Mr Z, in a wheelchair, wants to enter a café open to the public. The entrance has a step with no ramp and the manager refuses to help, saying it is not his problem. What does the law say?",
+  "options_zh": [
+    "老板对，私人商家可挑选顾客",
+    "接待公众的场所必须方便残疾人进入",
+    "Z先生须由健全人陪同",
+    "无障碍只涉及公共建筑"
+  ],
+  "options_en": [
+    "The manager is right, private businesses choose their customers",
+    "Establishments open to the public must be accessible to disabled people",
+    "Mr Z must come with an able-bodied person",
+    "Accessibility concerns only public buildings"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A business open to the public cannot exclude disabled people.\n\nB) ✅\nEN: Correct! Accessibility of establishments open to the public is a legal duty.\n\nC) ❌\nEN: Wrong. Disabled people's autonomy must be respected.\n\nD) ❌\nEN: Wrong. Accessibility duties also apply to businesses open to the public."
+},
+{
+  "id": "si0223",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y passe un entretien d'embauche. Le recruteur lui demande si elle compte avoir un enfant bientôt. Que dit la loi ?",
+  "options": [
+    "La question est autorisée pour organiser les congés",
+    "Madame Y doit répondre honnêtement pour être embauchée",
+    "La question est interdite car elle n'a aucun lien avec le poste",
+    "La question est autorisée seulement pour les femmes"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La question est autorisée pour organiser les congés - Faux. Organiser les congés ne justifie pas une question sur la vie privée.\n中：安排假期不能成为问隐私的理由。\n\n❌ B. Madame Y doit répondre honnêtement pour être embauchée - Faux. La candidate n'a pas à révéler ses projets familiaux.\n中：候选人不必透露家庭计划。\n\n✅ C. La question est interdite car elle n'a aucun lien avec le poste - Correct ! Les questions d'entretien doivent porter sur les aptitudes au poste.\n中：面试问题应围绕岗位能力。\n\n❌ D. La question est autorisée seulement pour les femmes - Faux. Poser cette question aux femmes serait une discrimination.\n中：只问女性构成歧视。",
+  "question_zh": "Y女士参加招聘面试，招聘人员问她是否打算很快生孩子。法律怎么规定？",
+  "question_en": "Mrs Y is at a job interview. The recruiter asks whether she plans to have a child soon. What does the law say?",
+  "options_zh": [
+    "为安排假期可以问",
+    "Y女士须如实回答才能被录用",
+    "该问题与岗位无关，属于禁止提问",
+    "只对女性可以问"
+  ],
+  "options_en": [
+    "The question is allowed to organise leave",
+    "Mrs Y must answer honestly to be hired",
+    "The question is forbidden as it has no link with the job",
+    "The question is allowed only for women"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Organising leave does not justify a private-life question.\n\nB) ❌\nEN: Wrong. The candidate need not reveal family plans.\n\nC) ✅\nEN: Correct! Interview questions must concern job skills.\n\nD) ❌\nEN: Wrong. Asking women this would be discrimination."
+},
+{
+  "id": "si0225",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z, arbitre de football, est insultée par un spectateur qui crie qu'une femme ne peut pas arbitrer un match d'hommes. Que peut faire le club ?",
+  "options": [
+    "Signaler les insultes et soutenir Madame Z, car les propos sexistes sont interdits",
+    "Remplacer Madame Z pour calmer le spectateur",
+    "Rien, les spectateurs peuvent tout dire dans un stade",
+    "Interdire à Madame Z d'arbitrer les matchs d'hommes"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Signaler les insultes et soutenir Madame Z, car les propos sexistes sont interdits - Correct ! Le club doit réagir face aux propos discriminatoires.\n中：俱乐部应应对歧视言论。\n\n❌ B. Remplacer Madame Z pour calmer le spectateur - Faux. Céder à l'insulte pénaliserait la victime.\n中：向辱骂屈服会惩罚受害者。\n\n❌ C. Rien, les spectateurs peuvent tout dire dans un stade - Faux. Les insultes sexistes sont interdites aussi dans un stade.\n中：球场里性别歧视辱骂同样违法。\n\n❌ D. Interdire à Madame Z d'arbitrer les matchs d'hommes - Faux. Interdire les femmes d'arbitrer serait une discrimination.\n中：禁止女性执法构成歧视。",
+  "question_zh": "足球裁判Z女士被观众辱骂，称女人不能吹罚男子比赛。俱乐部可以怎么做？",
+  "question_en": "Mrs Z, a football referee, is insulted by a spectator shouting that a woman cannot referee a men's match. What can the club do?",
+  "options_zh": [
+    "举报辱骂并支持Z女士，因为性别歧视言论违法",
+    "换下Z女士安抚观众",
+    "什么都不做，球场里观众什么都能说",
+    "禁止Z女士吹罚男子比赛"
+  ],
+  "options_en": [
+    "Report the insults and support Mrs Z, as sexist remarks are forbidden",
+    "Replace Mrs Z to calm the spectator",
+    "Nothing, spectators may say anything in a stadium",
+    "Ban Mrs Z from refereeing men's matches"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The club must react to discriminatory remarks.\n\nB) ❌\nEN: Wrong. Giving in to insults would penalise the victim.\n\nC) ❌\nEN: Wrong. Sexist insults are forbidden in stadiums too.\n\nD) ❌\nEN: Wrong. Banning women from refereeing would be discrimination."
+},
+{
+  "id": "si0226",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y travaille dans une entreprise privée. Il demande une salle pour prier pendant sa pause déjeuner. Que dit la loi ?",
+  "options": [
+    "L'entreprise doit toujours fournir une salle de prière",
+    "L'employeur peut accepter ou refuser selon l'organisation du travail, sans discriminer",
+    "La prière est interdite partout en France",
+    "Monsieur Y peut imposer ses horaires de prière à ses collègues"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'entreprise doit toujours fournir une salle de prière - Faux. Aucune obligation de fournir une salle de prière n'existe en entreprise privée.\n中：私营企业没有提供祈祷室的义务。\n\n✅ B. L'employeur peut accepter ou refuser selon l'organisation du travail, sans discriminer - Correct ! L'employeur organise le travail et doit éviter toute discrimination.\n中：雇主安排工作且须避免歧视。\n\n❌ C. La prière est interdite partout en France - Faux. La liberté de culte est protégée en France.\n中：法国保护宗教信仰自由。\n\n❌ D. Monsieur Y peut imposer ses horaires de prière à ses collègues - Faux. La pratique religieuse ne doit pas s'imposer aux collègues.\n中：宗教活动不能强加给同事。",
+  "question_zh": "Y先生在私营企业工作，要求午休时用一间房祈祷。法律怎么规定？",
+  "question_en": "Mr Y works in a private company. He asks for a room to pray during his lunch break. What does the law say?",
+  "options_zh": [
+    "企业必须提供祈祷室",
+    "雇主可根据工作安排同意或拒绝，但不得歧视",
+    "法国全境禁止祈祷",
+    "Y先生可把祈祷时间强加给同事"
+  ],
+  "options_en": [
+    "The company must always provide a prayer room",
+    "The employer may accept or refuse depending on work organisation, without discriminating",
+    "Prayer is forbidden everywhere in France",
+    "Mr Y may impose his prayer times on colleagues"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. There is no duty to provide a prayer room in a private company.\n\nB) ✅\nEN: Correct! The employer organises work and must avoid discrimination.\n\nC) ❌\nEN: Wrong. Freedom of worship is protected in France.\n\nD) ❌\nEN: Wrong. Religious practice must not be imposed on colleagues."
+},
+{
+  "id": "si0227",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X envoie des candidatures avec son nom. Elle ne reçoit aucune réponse, alors qu'un ami obtient des entretiens avec le même CV sous un nom français. Que peut-elle faire ?",
+  "options": [
+    "Changer légalement de nom, c'est la seule solution",
+    "Insulter les entreprises sur les réseaux sociaux",
+    "Saisir le Défenseur des droits pour discrimination à l'embauche",
+    "Renoncer à travailler en France"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Changer légalement de nom, c'est la seule solution - Faux. Nul n'a à changer de nom pour être traité également.\n中：没人需要改名才能获平等待遇。\n\n❌ B. Insulter les entreprises sur les réseaux sociaux - Faux. Insulter les entreprises ne règle pas la discrimination.\n中：辱骂企业解决不了歧视。\n\n✅ C. Saisir le Défenseur des droits pour discrimination à l'embauche - Correct ! Le Défenseur des droits peut enquêter sur une discrimination à l'embauche.\n中：权利捍卫者可调查招聘歧视。\n\n❌ D. Renoncer à travailler en France - Faux. Le droit au travail vaut pour tous sans distinction d'origine.\n中：工作权利不分出身，人人享有。",
+  "question_zh": "X女士用自己的名字投简历毫无回音，朋友用法国名字投同样的简历却得到面试。她可以怎么做？",
+  "question_en": "Mrs X sends applications under her name and gets no reply, while a friend gets interviews with the same CV under a French name. What can she do?",
+  "options_zh": [
+    "合法改名是唯一办法",
+    "在社交网络辱骂这些企业",
+    "向权利捍卫者投诉招聘歧视",
+    "放弃在法国工作"
+  ],
+  "options_en": [
+    "Legally change her name, it is the only solution",
+    "Insult the companies on social media",
+    "Refer the matter to the Defender of Rights for hiring discrimination",
+    "Give up working in France"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. No one must change their name to be treated equally.\n\nB) ❌\nEN: Wrong. Insulting companies does not solve discrimination.\n\nC) ✅\nEN: Correct! The Defender of Rights can investigate hiring discrimination.\n\nD) ❌\nEN: Wrong. The right to work applies to all regardless of origin."
+},
+{
+  "id": "si0229",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, propriétaire d'un bar, refuse de servir un client parce qu'il porte un turban. Il explique que ses autres clients n'aiment pas cela. Que dit la loi ?",
+  "options": [
+    "Le refus est interdit : c'est une discrimination dans l'accès aux biens et services",
+    "Le propriétaire choisit librement ses clients",
+    "Le refus est autorisé si la majorité des clients est d'accord",
+    "Le client doit retirer son turban pour être servi"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Le refus est interdit : c'est une discrimination dans l'accès aux biens et services - Correct ! Refuser un client à cause de sa religion est une discrimination punie par la loi.\n中：因宗教拒绝顾客是违法歧视。\n\n❌ B. Le propriétaire choisit librement ses clients - Faux. La liberté du commerçant s'arrête à la discrimination.\n中：商家自由止于歧视。\n\n❌ C. Le refus est autorisé si la majorité des clients est d'accord - Faux. L'accord des autres clients ne rend pas le refus légal.\n中：其他顾客同意不能使拒绝合法。\n\n❌ D. Le client doit retirer son turban pour être servi - Faux. Le client garde sa liberté de conscience dans un commerce.\n中：顾客在商家内保留信仰自由。",
+  "question_zh": "酒吧老板Z先生因顾客戴头巾拒绝接待，称其他顾客不喜欢。法律怎么规定？",
+  "question_en": "Mr Z, a bar owner, refuses to serve a client because he wears a turban. He says his other clients dislike it. What does the law say?",
+  "options_zh": [
+    "拒绝违法：这是获取商品服务方面的歧视",
+    "老板可自由挑选顾客",
+    "多数顾客同意就可以拒绝",
+    "顾客须摘下头巾才能被接待"
+  ],
+  "options_en": [
+    "The refusal is forbidden: it is discrimination in access to goods and services",
+    "The owner freely chooses his clients",
+    "The refusal is allowed if most clients agree",
+    "The client must remove his turban to be served"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Refusing a client because of religion is punishable discrimination.\n\nB) ❌\nEN: Wrong. A trader's freedom stops at discrimination.\n\nC) ❌\nEN: Wrong. Other clients' agreement does not make refusal legal.\n\nD) ❌\nEN: Wrong. The client keeps freedom of conscience in a business."
+},
+{
+  "id": "si0230",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, adjoint au maire, refuse de célébrer le mariage de deux femmes en invoquant ses convictions personnelles. Que dit la loi ?",
+  "options": [
+    "Il peut refuser si ses convictions sont sincères",
+    "Il ne peut pas refuser : le mariage est ouvert aux couples de même sexe et l'officier d'état civil doit appliquer la loi",
+    "Il peut refuser si le maire est d'accord",
+    "Il peut demander au couple de se marier dans une autre commune"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Il peut refuser si ses convictions sont sincères - Faux. Les convictions personnelles d'un élu ne priment pas sur la loi.\n中：民选官员的个人信念不能凌驾法律。\n\n✅ B. Il ne peut pas refuser : le mariage est ouvert aux couples de même sexe et l'officier d'état civil doit appliquer la loi - Correct ! Le mariage pour tous est la loi ; l'officier d'état civil doit l'appliquer à tous.\n中：同性婚姻是法律，户籍官员须对所有人执行。\n\n❌ C. Il peut refuser si le maire est d'accord - Faux. L'accord du maire ne rend pas le refus légal.\n中：市长同意不能使拒绝合法。\n\n❌ D. Il peut demander au couple de se marier dans une autre commune - Faux. Le couple a le droit de se marier dans sa commune.\n中：这对伴侣有权在自己市镇结婚。",
+  "question_zh": "副市长Z先生以个人信念为由拒绝为两名女性主持婚礼。法律怎么规定？",
+  "question_en": "Mr Z, a deputy mayor, refuses to officiate the marriage of two women, citing his personal convictions. What does the law say?",
+  "options_zh": [
+    "信念真诚就可以拒绝",
+    "不能拒绝：同性伴侣可结婚，户籍官员须执行法律",
+    "市长同意就可以拒绝",
+    "可让这对伴侣去别的市镇结婚"
+  ],
+  "options_en": [
+    "He may refuse if his convictions are sincere",
+    "He may not refuse: marriage is open to same-sex couples and the registrar must apply the law",
+    "He may refuse if the mayor agrees",
+    "He may ask the couple to marry in another commune"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. An elected official's personal convictions do not prevail over the law.\n\nB) ✅\nEN: Correct! Marriage for all is the law; the registrar must apply it to everyone.\n\nC) ❌\nEN: Wrong. The mayor's agreement does not make refusal legal.\n\nD) ❌\nEN: Wrong. The couple has the right to marry in their commune."
+},
+{
+  "id": "si0232",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, caissière, découvre que son collègue homme gagne plus qu'elle pour le même poste et la même ancienneté. Que peut-elle faire ?",
+  "options": [
+    "Rien, l'employeur fixe librement chaque salaire",
+    "Arrêter de travailler sans prévenir",
+    "Publier les salaires de tous ses collègues",
+    "Demander des explications à l'employeur et saisir l'inspection du travail si besoin"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Rien, l'employeur fixe librement chaque salaire - Faux. L'égalité de rémunération limite la liberté de l'employeur.\n中：同酬原则限制雇主自由。\n\n❌ B. Arrêter de travailler sans prévenir - Faux. Arrêter sans prévenir peut être sanctionné.\n中：擅自停工可被处罚。\n\n❌ C. Publier les salaires de tous ses collègues - Faux. Divulguer les données des collègues n'est pas la bonne voie.\n中：泄露同事信息不是正确途径。\n\n✅ D. Demander des explications à l'employeur et saisir l'inspection du travail si besoin - Correct ! Des recours existent : employeur, inspection du travail, juge.\n中：有救济渠道：雇主、劳动监察、法官。",
+  "question_zh": "收银员Y女士发现同岗位、同工龄的男同事工资比她高。她可以怎么做？",
+  "question_en": "Mrs Y, a cashier, discovers her male colleague earns more for the same job and seniority. What can she do?",
+  "options_zh": [
+    "什么都做不了，雇主可自由定工资",
+    "不打招呼停工",
+    "公布所有同事的工资",
+    "向雇主要求解释，必要时找劳动监察部门"
+  ],
+  "options_en": [
+    "Nothing, the employer freely sets each salary",
+    "Stop working without warning",
+    "Publish all her colleagues' salaries",
+    "Ask the employer for explanations and contact the labour inspectorate if needed"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Equal pay limits the employer's freedom.\n\nB) ❌\nEN: Wrong. Stopping without warning can be sanctioned.\n\nC) ❌\nEN: Wrong. Disclosing colleagues' data is not the right path.\n\nD) ✅\nEN: Correct! Remedies exist: employer, labour inspectorate, judge."
+},
+{
+  "id": "si0233",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X veut inscrire son fils dans un club de sport. Le club refuse les enfants dont les parents sont divorcés, au nom de ses valeurs. Que dit la loi ?",
+  "options": [
+    "Le refus fondé sur la situation familiale est une discrimination interdite",
+    "Le club privé peut choisir ses membres selon ses valeurs",
+    "Le refus est autorisé si le club est religieux",
+    "Les parents doivent se remarier pour inscrire l'enfant"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Le refus fondé sur la situation familiale est une discrimination interdite - Correct ! La situation familiale est un critère de discrimination interdit.\n中：家庭状况是禁止的歧视标准。\n\n❌ B. Le club privé peut choisir ses membres selon ses valeurs - Faux. Même un club privé ouvert au public ne peut pas discriminer.\n中：即使私人俱乐部对公众开放也不能歧视。\n\n❌ C. Le refus est autorisé si le club est religieux - Faux. Le caractère religieux ne justifie pas cette discrimination.\n中：宗教性质不能证明这种歧视合理。\n\n❌ D. Les parents doivent se remarier pour inscrire l'enfant - Faux. L'enfant ne doit pas subir la situation de ses parents.\n中：孩子不应承受父母状况的后果。",
+  "question_zh": "X先生想给儿子报体育俱乐部，俱乐部以价值观为由拒绝父母离异的孩子。法律怎么规定？",
+  "question_en": "Mr X wants to enrol his son in a sports club. The club refuses children whose parents are divorced, in the name of its values. What does the law say?",
+  "options_zh": [
+    "基于家庭状况的拒绝是违法歧视",
+    "私人俱乐部可按价值观选会员",
+    "宗教俱乐部可以拒绝",
+    "父母须复婚孩子才能报名"
+  ],
+  "options_en": [
+    "Refusal based on family situation is forbidden discrimination",
+    "A private club may choose members by its values",
+    "Refusal is allowed if the club is religious",
+    "Parents must remarry to enrol the child"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Family situation is a forbidden discrimination criterion.\n\nB) ❌\nEN: Wrong. Even a private club open to the public cannot discriminate.\n\nC) ❌\nEN: Wrong. Religious character does not justify this discrimination.\n\nD) ❌\nEN: Wrong. The child must not bear the parents' situation."
+},
+{
+  "id": "si0234",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z, locataire, reçoit la visite du propriétaire qui veut entrer chez elle sans prévenir pour vérifier l'appartement. Que dit la loi ?",
+  "options": [
+    "Le propriétaire peut entrer quand il veut chez son locataire",
+    "Le propriétaire doit prévenir et obtenir l'accord de Madame Z, sauf urgence",
+    "Madame Z doit le laisser entrer immédiatement",
+    "Madame Z doit quitter l'appartement le jour même"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Le propriétaire peut entrer quand il veut chez son locataire - Faux. Le logement du locataire est protégé, le propriétaire n'y entre pas librement.\n中：租客住所受保护，房东不能自由进入。\n\n✅ B. Le propriétaire doit prévenir et obtenir l'accord de Madame Z, sauf urgence - Correct ! Le respect de la vie privée impose de prévenir et d'obtenir l'accord.\n中：尊重隐私要求提前通知并征得同意。\n\n❌ C. Madame Z doit le laisser entrer immédiatement - Faux. La locataire peut refuser une visite non annoncée.\n中：租客可拒绝未通知的来访。\n\n❌ D. Madame Z doit quitter l'appartement le jour même - Faux. Aucune obligation de quitter le logement dans ce cas.\n中：此情况无须搬离。",
+  "question_zh": "租客Z女士的房东想不通知就进屋检查公寓。法律怎么规定？",
+  "question_en": "Mrs Z, a tenant, is visited by her landlord who wants to enter without warning to check the flat. What does the law say?",
+  "options_zh": [
+    "房东可随时进入租客家",
+    "除紧急情况外，房东须提前通知并征得同意",
+    "Z女士须立即让他进",
+    "Z女士须当天搬走"
+  ],
+  "options_en": [
+    "The landlord may enter his tenant's home whenever he wants",
+    "The landlord must give notice and obtain Mrs Z's agreement, except in emergency",
+    "Mrs Z must let him in immediately",
+    "Mrs Z must leave the flat the same day"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The tenant's home is protected; the landlord cannot enter freely.\n\nB) ✅\nEN: Correct! Respect for privacy requires notice and agreement.\n\nC) ❌\nEN: Wrong. The tenant may refuse an unannounced visit.\n\nD) ❌\nEN: Wrong. There is no duty to leave in this case."
+},
+{
+  "id": "si0236",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y est réveillée chaque nuit par la musique très forte de son voisin après minuit. Quelle est la bonne démarche ?",
+  "options": [
+    "Couper l'électricité du voisin",
+    "Mettre sa propre musique encore plus fort",
+    "Déménager sans rien dire",
+    "D'abord en parler au voisin, puis saisir la mairie ou la police si cela continue"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Couper l'électricité du voisin - Faux. Couper l'électricité d'autrui est interdit.\n中：切断他人用电违法。\n\n❌ B. Mettre sa propre musique encore plus fort - Faux. Répondre par plus de bruit aggrave le conflit.\n中：以更大噪音回应会激化冲突。\n\n❌ C. Déménager sans rien dire - Faux. La victime n'a pas à déménager.\n中：受害者无须搬走。\n\n✅ D. D'abord en parler au voisin, puis saisir la mairie ou la police si cela continue - Correct ! Le tapage nocturne est puni ; on cherche d'abord le dialogue, puis les autorités.\n中：夜间噪音违法；先沟通，再找主管部门。",
+  "question_zh": "Y女士每晚午夜后被邻居的吵闹音乐吵醒。正确做法是什么？",
+  "question_en": "Mrs Y is woken every night by her neighbour's very loud music after midnight. What is the right approach?",
+  "options_zh": [
+    "切断邻居的电",
+    "把自己的音乐放得更响",
+    "什么都不说搬走",
+    "先与邻居沟通，持续则找市政府或警察"
+  ],
+  "options_en": [
+    "Cut off the neighbour's electricity",
+    "Play her own music even louder",
+    "Move away without saying anything",
+    "First talk to the neighbour, then contact the town hall or police if it continues"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Cutting others' electricity is forbidden.\n\nB) ❌\nEN: Wrong. Responding with more noise worsens the conflict.\n\nC) ❌\nEN: Wrong. The victim does not have to move.\n\nD) ✅\nEN: Correct! Night noise is punishable; first dialogue, then authorities."
+},
+{
+  "id": "si0237",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z a travaillé des heures supplémentaires que son employeur refuse de payer. Que peut-il faire ?",
+  "options": [
+    "Réclamer le paiement, puis saisir le conseil de prud'hommes si besoin",
+    "Prendre du matériel de l'entreprise en compensation",
+    "Rien, l'employeur décide seul des salaires",
+    "Menacer son employeur devant ses collègues"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Réclamer le paiement, puis saisir le conseil de prud'hommes si besoin - Correct ! Le conseil de prud'hommes règle les litiges de salaire.\n中：劳动法庭处理工资纠纷。\n\n❌ B. Prendre du matériel de l'entreprise en compensation - Faux. Se payer soi-même en matériel est interdit.\n中：自行拿物品抵偿违法。\n\n❌ C. Rien, l'employeur décide seul des salaires - Faux. Les heures supplémentaires doivent être payées selon la loi.\n中：加班费须依法支付。\n\n❌ D. Menacer son employeur devant ses collègues - Faux. Les menaces sont interdites et punies.\n中：威胁违法。",
+  "question_zh": "Z先生加了班，雇主拒绝支付加班费。他可以怎么做？",
+  "question_en": "Mr Z worked overtime that his employer refuses to pay. What can he do?",
+  "options_zh": [
+    "要求支付，必要时找劳动法庭",
+    "拿公司物品抵偿",
+    "什么都做不了，雇主一人决定工资",
+    "当着同事威胁雇主"
+  ],
+  "options_en": [
+    "Claim payment, then refer to the labour court if needed",
+    "Take company equipment in compensation",
+    "Nothing, the employer alone decides salaries",
+    "Threaten his employer in front of colleagues"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The labour court settles salary disputes.\n\nB) ❌\nEN: Wrong. Paying oneself in equipment is forbidden.\n\nC) ❌\nEN: Wrong. Overtime must be paid according to law.\n\nD) ❌\nEN: Wrong. Threats are forbidden and punishable."
+}
 ]
 
 // ------------------------------------------------------------------
