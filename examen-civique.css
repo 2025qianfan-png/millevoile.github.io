@@ -2882,3 +2882,58 @@ button.faq-question { width: 100%; border: 0; font: inherit; color: inherit; tex
 @media (max-width: 600px) {
     .main-nav .logo #logoText { display: inline-block; }
 }
+
+/* ============================================
+   Tarifs (section prix formations civiques)
+   ============================================ */
+.pricing-section {
+    padding: 20px 0 60px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.pricing-card .course-level {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    padding: 4px 18px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--white);
+    background: var(--primary-blue);
+}
+
+.pricing-card .price-tag {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--orange);
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.pricing-card .price-note {
+    font-size: 0.85rem;
+    color: var(--medium-gray);
+}
+
+@media (max-width: 1024px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 30px auto 0;
+    }
+}

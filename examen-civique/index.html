@@ -105,7 +105,7 @@
         <div class="container">
             <div class="section-title">
                 <h2 id="videoTitle">🎬 Découvrez l'examen civique en vidéo</h2>
-                <p>Découvrez l'examen civique en vidéo et familiarisez-vous avec son contenu</p>
+                <p id="videoSubtitle">Découvrez l'examen civique en vidéo et familiarisez-vous avec son contenu</p>
             </div>
 
             <!-- Le "slot" garde la place dans la page quand la vidéo passe en fenêtre flottante -->
@@ -159,10 +159,10 @@
             </div>
             <div class="course-grid">
                 <div class="course-card featured">
-                    <div class="course-level beginner">Débutant</div>
+                    <div class="course-level beginner" id="course1Level">Débutant</div>
                     <div class="course-icon"><i class="fas fa-seedling"></i></div>
-                    <div class="featured-badge">⭐ Populaire</div>
-                    <h3 id="course1Title">📘 初级课程 · Initiation</h3>
+                    <div class="featured-badge" id="course1Badge">⭐ Populaire</div>
+                    <h3 id="course1Title">📘 Initiation</h3>
                     <div class="course-detail">
                         <span><i class="fas fa-clock"></i> <span id="course1Duration">8 séances · 16 heures</span></span>
                         <span><i class="fas fa-users"></i> <span id="course1Group">Groupe 4-8 pers.</span></span>
@@ -181,9 +181,9 @@
                 </div>
 
                 <div class="course-card">
-                    <div class="course-level intermediate">Intermédiaire</div>
+                    <div class="course-level intermediate" id="course2Level">Intermédiaire</div>
                     <div class="course-icon"><i class="fas fa-rocket"></i></div>
-                    <h3 id="course2Title">📘 中级课程 · Perfectionnement</h3>
+                    <h3 id="course2Title">📘 Perfectionnement</h3>
                     <div class="course-detail">
                         <span><i class="fas fa-clock"></i> <span id="course2Duration">4 séances · 8 heures</span></span>
                         <span><i class="fas fa-users"></i> <span id="course2Group">Groupe 4-8 pers.</span></span>
@@ -202,9 +202,9 @@
                 </div>
 
                 <div class="course-card">
-                    <div class="course-level advanced">Avancé</div>
+                    <div class="course-level advanced" id="course3Level">Avancé</div>
                     <div class="course-icon"><i class="fas fa-crown"></i></div>
-                    <h3 id="course3Title">📘 高级课程 · Expertise</h3>
+                    <h3 id="course3Title">📘 Expertise</h3>
                     <div class="course-detail">
                         <span><i class="fas fa-clock"></i> <span id="course3Duration">2 séances · 4 heures</span></span>
                         <span><i class="fas fa-users"></i> <span id="course3Group">Groupe 2-6 pers.</span></span>
@@ -238,6 +238,63 @@
                         <span id="preRegisterBtnText">Je m'inscris maintenant</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== TARIFS 公民考培训费用 ==================== -->
+    <section class="pricing-section" id="tarifs">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="pricingTitle">Des formules simples et claires</h2>
+                <p id="pricingSubtitle">Des forfaits tout compris ou des cours &agrave; la carte, &agrave; vous de choisir</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="course-card pricing-card">
+                    <div class="course-level beginner" id="price1Level">Forfait &middot; 8 s&eacute;ances</div>
+                    <div class="course-icon"><i class="fas fa-seedling"></i></div>
+                    <h3 id="price1Title">D&eacute;butant</h3>
+                    <p id="price1Desc">Pour bien d&eacute;marrer : toutes les bases de l'examen civique, pas &agrave; pas.</p>
+                    <div class="course-detail">
+                        <span><i class="fas fa-clock"></i> <span id="price1Hours">16 heures &middot; 2 h / s&eacute;ance</span></span>
+                    </div>
+                    <div class="price-tag" id="price1Price">200 &euro;</div>
+                </div>
+                <div class="course-card pricing-card">
+                    <div class="course-level intermediate" id="price2Level">Forfait &middot; 4 s&eacute;ances</div>
+                    <div class="course-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 id="price2Title">Interm&eacute;diaire</h3>
+                    <p id="price2Desc">Pour consolider vos connaissances et surmonter les points difficiles de l'examen.</p>
+                    <div class="course-detail">
+                        <span><i class="fas fa-clock"></i> <span id="price2Hours">8 heures &middot; 2 h / s&eacute;ance</span></span>
+                    </div>
+                    <div class="price-tag" id="price2Price">120 &euro;</div>
+                </div>
+                <div class="course-card pricing-card">
+                    <div class="course-level advanced" id="price3Level">Forfait &middot; 2 s&eacute;ances</div>
+                    <div class="course-icon"><i class="fas fa-crown"></i></div>
+                    <h3 id="price3Title">Avanc&eacute;</h3>
+                    <p id="price3Desc">Synth&egrave;se intensive et pr&eacute;paration finale avant l'examen.</p>
+                    <div class="course-detail">
+                        <span><i class="fas fa-clock"></i> <span id="price3Hours">4 heures &middot; 2 h / s&eacute;ance</span></span>
+                    </div>
+                    <div class="price-tag" id="price3Price">70 &euro;</div>
+                </div>
+                <div class="course-card pricing-card">
+                    <div class="course-level advanced" id="price4Level">Sur mesure</div>
+                    <div class="course-icon"><i class="fas fa-sliders"></i></div>
+                    <h3 id="price4Title">&Agrave; la carte</h3>
+                    <p id="price4Desc">Vous choisissez le nombre de s&eacute;ances, selon vos besoins et votre rythme.</p>
+                    <div class="course-detail">
+                        <span><i class="fas fa-tag"></i> <span id="price4Rate">35 &euro; / s&eacute;ance &middot; 2 h</span></span>
+                    </div>
+                    <div class="course-detail">
+                        <span><i class="fas fa-percent"></i> <span id="price4Bulk">D&egrave;s 4 s&eacute;ances : 25 &euro; / heure</span></span>
+                    </div>
+                    <div class="price-tag" id="price4Price">35 &euro;</div>
+                    <div class="price-note" id="price4Note">/ s&eacute;ance</div>
                 </div>
             </div>
         </div>
@@ -407,7 +464,7 @@
                 <div class="situation-card">
                     <div class="situation-card-header">
                         <div class="situation-icon"><i class="fas fa-comment-dots"></i></div>
-                        <div class="situation-badge">⭐ Nouveau</div>
+                        <div class="situation-badge" id="situationBadge">⭐ Nouveau</div>
                     </div>
                     <div class="situation-card-body">
                         <h3 id="situationCardTitle">Mises en situation</h3>
