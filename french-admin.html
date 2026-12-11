@@ -775,7 +775,7 @@
                     <i class="fas fa-user-circle"></i>
                     <span id="adminName">Administrateur</span>
                 </div>
-                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="fa.logout">Déconnexion</span></button>
             </div>
         </div>
     </header>
@@ -797,57 +797,57 @@
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-users"></i></div>
                     <div class="stat-number" id="totalUsers">0</div>
-                    <div class="stat-label">Utilisateurs</div>
+                    <div class="stat-label" data-i18n="fa.statUsers">Utilisateurs</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-certificate"></i></div>
                     <div class="stat-number" id="totalExams">0</div>
-                    <div class="stat-label">Examens</div>
+                    <div class="stat-label" data-i18n="fa.statExams">Examens</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
                     <div class="stat-number" id="totalCourses">0</div>
-                    <div class="stat-label">Cours</div>
+                    <div class="stat-label" data-i18n="fa.statCourses">Cours</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-book-open"></i></div>
                     <div class="stat-number" id="totalResources">0</div>
-                    <div class="stat-label">Ressources</div>
+                    <div class="stat-label" data-i18n="fa.statResources">Ressources</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-file-signature"></i></div>
                     <div class="stat-number" id="totalRegistrations">0</div>
-                    <div class="stat-label">Inscriptions</div>
+                    <div class="stat-label" data-i18n="fa.statRegs">Inscriptions</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
                     <div class="stat-number" id="totalProgress">0</div>
-                    <div class="stat-label">Progrès</div>
+                    <div class="stat-label" data-i18n="fa.statProgress">Progrès</div>
                 </div>
             </div>
 
             <div class="tab-buttons">
-                <button class="tab-btn active" data-tab="users"><i class="fas fa-users"></i> Utilisateurs</button>
-                <button class="tab-btn" data-tab="exams"><i class="fas fa-certificate"></i> Examens</button>
-                <button class="tab-btn" data-tab="courses"><i class="fas fa-calendar-check"></i> Cours</button>
-                <button class="tab-btn" data-tab="resources"><i class="fas fa-book-open"></i> Ressources</button>
-                <button class="tab-btn" data-tab="registrations"><i class="fas fa-file-signature"></i> Inscriptions</button>
+                <button class="tab-btn active" data-tab="users"><i class="fas fa-users"></i> <span data-i18n="fa.statUsers">Utilisateurs</span></button>
+                <button class="tab-btn" data-tab="exams"><i class="fas fa-certificate"></i> <span data-i18n="fa.statExams">Examens</span></button>
+                <button class="tab-btn" data-tab="courses"><i class="fas fa-calendar-check"></i> <span data-i18n="fa.statCourses">Cours</span></button>
+                <button class="tab-btn" data-tab="resources"><i class="fas fa-book-open"></i> <span data-i18n="fa.statResources">Ressources</span></button>
+                <button class="tab-btn" data-tab="registrations"><i class="fas fa-file-signature"></i> <span data-i18n="fa.statRegs">Inscriptions</span></button>
             </div>
 
             <!-- TAB: USERS -->
             <div class="tab-content active" id="tab-users">
                 <div class="section-header">
                     <div>
-                        <h2>Gestion des utilisateurs</h2>
-                        <span class="subtitle">Administrateurs · Intervenants · Élèves</span>
+                        <h2 data-i18n="fa.secUsers">Gestion des utilisateurs</h2>
+                        <span class="subtitle" data-i18n="fa.secUsersSub">Administrateurs · Intervenants · Élèves</span>
                     </div>
-                    <button class="btn-add" onclick="openAddUserModal()"><i class="fas fa-plus"></i> Ajouter</button>
+                    <button class="btn-add" onclick="openAddUserModal()"><i class="fas fa-plus"></i> <span data-i18n="fa.addBtn">Ajouter</span></button>
                 </div>
                 <div class="table-container">
                     <div class="table-wrapper">
                         <table>
                             <thead>
-                                <tr><th>Nom</th><th>Rôle</th><th>Type</th><th>Niveau</th><th>📚 Crédits</th><th>🔑 Mot de passe</th><th>Expiration</th><th>Actions</th></tr>
+                                <tr><th data-i18n="fa.thName">Nom</th><th data-i18n="fa.thRole">Rôle</th><th data-i18n="fa.thType">Type</th><th data-i18n="fa.thLevel">Niveau</th><th data-i18n="fa.thCredits">📚 Crédits</th><th data-i18n="fa.thPassword">🔑 Mot de passe</th><th data-i18n="fa.thExpiry">Expiration</th><th data-i18n="fa.thActions">Actions</th></tr>
                             </thead>
                             <tbody id="usersTableBody">
                                 <tr><td colspan="8" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
@@ -861,16 +861,16 @@
             <div class="tab-content" id="tab-exams">
                 <div class="section-header">
                     <div>
-                        <h2>Gestion des examens</h2>
-                        <span class="subtitle">DELF · DALF · TCF · TCF IRN</span>
+                        <h2 data-i18n="fa.secExams">Gestion des examens</h2>
+                        <span class="subtitle" data-i18n="fa.secExamsSub">DELF · DALF · TCF · TCF IRN</span>
                     </div>
-                    <button class="btn-add" onclick="openAddExamModal()"><i class="fas fa-plus"></i> Ajouter</button>
+                    <button class="btn-add" onclick="openAddExamModal()"><i class="fas fa-plus"></i> <span data-i18n="fa.addBtn">Ajouter</span></button>
                 </div>
                 <div class="table-container">
                     <div class="table-wrapper">
                         <table>
                             <thead>
-                                <tr><th>Nom</th><th>Niveau</th><th>Durée</th><th>Prix</th><th>Validité</th><th>Accès</th><th>Actions</th></tr>
+                                <tr><th data-i18n="fa.thName">Nom</th><th data-i18n="fa.thLevel">Niveau</th><th data-i18n="fa.thDuration">Durée</th><th data-i18n="fa.thPrice">Prix</th><th data-i18n="fa.thValidity">Validité</th><th data-i18n="fa.thAccess">Accès</th><th data-i18n="fa.thActions">Actions</th></tr>
                             </thead>
                             <tbody id="examsTableBody">
                                 <tr><td colspan="7" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
@@ -884,16 +884,16 @@
             <div class="tab-content" id="tab-courses">
                 <div class="section-header">
                     <div>
-                        <h2>Gestion des cours</h2>
-                        <span class="subtitle">Cours de français pour tous niveaux</span>
+                        <h2 data-i18n="fa.secCourses">Gestion des cours</h2>
+                        <span class="subtitle" data-i18n="fa.secCoursesSub">Cours de français pour tous niveaux</span>
                     </div>
-                    <button class="btn-add" onclick="openAddCourseModal()"><i class="fas fa-plus"></i> Ajouter</button>
+                    <button class="btn-add" onclick="openAddCourseModal()"><i class="fas fa-plus"></i> <span data-i18n="fa.addBtn">Ajouter</span></button>
                 </div>
                 <div class="table-container">
                     <div class="table-wrapper">
                         <table>
                             <thead>
-                                <tr><th>Type</th><th>Élève</th><th>Intervenant</th><th>Date</th><th>Durée</th><th>Statut</th><th>Actions</th></tr>
+                                <tr><th data-i18n="fa.thType">Type</th><th data-i18n="fa.thStudent">Élève</th><th data-i18n="fa.thTeacher">Intervenant</th><th data-i18n="fa.thDate">Date</th><th data-i18n="fa.thDuration">Durée</th><th data-i18n="fa.thStatus">Statut</th><th data-i18n="fa.thActions">Actions</th></tr>
                             </thead>
                             <tbody id="coursesTableBody">
                                 <tr><td colspan="7" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
@@ -907,16 +907,16 @@
             <div class="tab-content" id="tab-resources">
                 <div class="section-header">
                     <div>
-                        <h2>Gestion des ressources</h2>
-                        <span class="subtitle">Supports pédagogiques</span>
+                        <h2 data-i18n="fa.secResources">Gestion des ressources</h2>
+                        <span class="subtitle" data-i18n="fa.secResourcesSub">Supports pédagogiques</span>
                     </div>
-                    <button class="btn-add" onclick="openAddResourceModal()"><i class="fas fa-plus"></i> Ajouter</button>
+                    <button class="btn-add" onclick="openAddResourceModal()"><i class="fas fa-plus"></i> <span data-i18n="fa.addBtn">Ajouter</span></button>
                 </div>
                 <div class="table-container">
                     <div class="table-wrapper">
                         <table>
                             <thead>
-                                <tr><th>Titre</th><th>Catégorie</th><th>Niveau</th><th>Type</th><th>Gratuit</th><th>Actions</th></tr>
+                                <tr><th data-i18n="fa.thTitle">Titre</th><th data-i18n="fa.thCategory">Catégorie</th><th data-i18n="fa.thLevel">Niveau</th><th data-i18n="fa.thType">Type</th><th data-i18n="fa.thFree">Gratuit</th><th data-i18n="fa.thActions">Actions</th></tr>
                             </thead>
                             <tbody id="resourcesTableBody">
                                 <tr><td colspan="6" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
@@ -930,15 +930,15 @@
             <div class="tab-content" id="tab-registrations">
                 <div class="section-header">
                     <div>
-                        <h2>Inscriptions aux examens</h2>
-                        <span class="subtitle">Suivi des inscriptions</span>
+                        <h2 data-i18n="fa.secRegs">Inscriptions aux examens</h2>
+                        <span class="subtitle" data-i18n="fa.secRegsSub">Suivi des inscriptions</span>
                     </div>
                 </div>
                 <div class="table-container">
                     <div class="table-wrapper">
                         <table>
                             <thead>
-                                <tr><th>Élève</th><th>Examen</th><th>Date inscription</th><th>Statut</th><th>Actions</th></tr>
+                                <tr><th data-i18n="fa.thStudent">Élève</th><th data-i18n="fa.thExam">Examen</th><th data-i18n="fa.thRegDate">Date inscription</th><th data-i18n="fa.thStatus">Statut</th><th data-i18n="fa.thActions">Actions</th></tr>
                             </thead>
                             <tbody id="registrationsTableBody">
                                 <tr><td colspan="5" class="loading"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="fa.loading">Chargement...</span></td></tr>
@@ -953,7 +953,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025-2026 Association Mille Voiles / 千帆协会 - Administration Français</p>
+            <p data-i18n="fa.footer">&copy; 2025-2026 Association Mille Voiles - Administration Français</p>
         </div>
     </footer>
 
@@ -1303,10 +1303,10 @@
         }
 
         function getRoleBadge(role) {
-            var map = { 'admin': '<span class="badge badge-admin">👑 Admin</span>', 'teacher': '<span class="badge badge-teacher">👨‍🏫 Intervenant</span>',
-                'stu': '<span class="badge badge-stu">🎓 Élève</span>',
-                'stu_fr': '<span class="badge badge-stu">🎓 Élève</span>',
-                'stu_all': '<span class="badge badge-stu">🎓 Élève</span>' };
+            var map = { 'admin': '<span class="badge badge-admin">👑 ' + t3('Admin', '管理员', 'Admin') + '</span>', 'teacher': '<span class="badge badge-teacher">👨‍🏫 ' + t3('Intervenant', '授课老师', 'Teacher') + '</span>',
+                'stu': '<span class="badge badge-stu">🎓 ' + t3('Élève', '学生', 'Student') + '</span>',
+                'stu_fr': '<span class="badge badge-stu">🎓 ' + t3('Élève', '学生', 'Student') + '</span>',
+                'stu_all': '<span class="badge badge-stu">🎓 ' + t3('Élève', '学生', 'Student') + '</span>' };
             return map[role] || role;
         }
 
@@ -1421,7 +1421,7 @@
                     html += '<td>' + (u.level || '-') + '</td>';
                     html += '<td>' + getCreditBadge(u.french_credit, u.role) + '</td>';
                     html += '<td><span class="password-cell">' + escapeHtml(u.password || '—') + '</span></td>';
-                    html += '<td>' + (u.french_timer ? formatDate(u.french_timer) : 'Illimité') + '</td>';
+                    html += '<td>' + (u.french_timer ? formatDate(u.french_timer) : t3('Illimité', '无期限', 'Unlimited')) + '</td>';
                     html += '<td>';
                     html += '<button class="action-btn btn-edit" data-id="' + u.id +
                     '" data-action="edit-user"><i class="fas fa-edit"></i></button>';
@@ -2160,6 +2160,7 @@
         // P3 三语：弹框文案字典（MVLang.register，跟着 siteLang 走；切换语言时 lang.js 重跑 applyLang）
         if (window.MVLang && MVLang.register) MVLang.register({
             fr: {
+                "fa.addBtn": "Ajouter",
                 "fa.allLevels": "Tous niveaux",
                 "fa.cancel": "Annuler",
                 "fa.catGrammar": "📘 Grammaire",
@@ -2195,6 +2196,7 @@
                 "fa.examFullName": "Nom complet",
                 "fa.examFullNamePh": "Diplôme d'Études...",
                 "fa.expiryLabel": "Expiration",
+                "fa.footer": "© 2025-2026 Association Mille Voiles - Administration Français",
                 "fa.freeLabel": "Ressource gratuite",
                 "fa.iconLabel": "Icône",
                 "fa.levelLabel": "Niveau",
@@ -2227,16 +2229,54 @@
                 "fa.roleTeacher": "Intervenant",
                 "fa.save": "Enregistrer",
                 "fa.loading": "Chargement...",
+                "fa.logout": "Déconnexion",
+                "fa.secCourses": "Gestion des cours",
+                "fa.secCoursesSub": "Cours de français pour tous niveaux",
+                "fa.secExams": "Gestion des examens",
+                "fa.secExamsSub": "DELF · DALF · TCF · TCF IRN",
+                "fa.secRegs": "Inscriptions aux examens",
+                "fa.secRegsSub": "Suivi des inscriptions",
+                "fa.secResources": "Gestion des ressources",
+                "fa.secResourcesSub": "Supports pédagogiques",
+                "fa.secUsers": "Gestion des utilisateurs",
+                "fa.secUsersSub": "Administrateurs · Intervenants · Élèves",
                 "fa.selectStudent": "Sélectionner un élève",
                 "fa.selectTeacher": "Sélectionner un intervenant",
                 "fa.stCancelled": "❌ Annulé",
                 "fa.stCompleted": "✅ Terminé",
                 "fa.stInProgress": "🔄 En cours",
                 "fa.stScheduled": "📅 Planifié",
+                "fa.statCourses": "Cours",
+                "fa.statExams": "Examens",
+                "fa.statProgress": "Progrès",
+                "fa.statRegs": "Inscriptions",
+                "fa.statResources": "Ressources",
+                "fa.statUsers": "Utilisateurs",
                 "fa.statusLabel": "Statut",
                 "fa.statusTitle": "Changer le statut",
                 "fa.studentLabel": "Élève *",
                 "fa.teacherLabel": "Intervenant *",
+                "fa.thAccess": "Accès",
+                "fa.thActions": "Actions",
+                "fa.thCategory": "Catégorie",
+                "fa.thCredits": "📚 Crédits",
+                "fa.thDate": "Date",
+                "fa.thDuration": "Durée",
+                "fa.thExam": "Examen",
+                "fa.thExpiry": "Expiration",
+                "fa.thFree": "Gratuit",
+                "fa.thLevel": "Niveau",
+                "fa.thName": "Nom",
+                "fa.thPassword": "🔑 Mot de passe",
+                "fa.thPrice": "Prix",
+                "fa.thRegDate": "Date inscription",
+                "fa.thRole": "Rôle",
+                "fa.thStatus": "Statut",
+                "fa.thStudent": "Élève",
+                "fa.thTeacher": "Intervenant",
+                "fa.thTitle": "Titre",
+                "fa.thType": "Type",
+                "fa.thValidity": "Validité",
                 "fa.typeAudio": "🎧 Audio",
                 "fa.typeExercise": "📝 Exercice interactif",
                 "fa.typeLink": "🔗 Lien",
@@ -2249,6 +2289,7 @@
                 "fa.validityPh": "Valable à vie"
             },
             zh: {
+                "fa.addBtn": "添加",
                 "fa.allLevels": "所有级别",
                 "fa.cancel": "取消",
                 "fa.catGrammar": "📘 语法",
@@ -2284,6 +2325,7 @@
                 "fa.examFullName": "全名",
                 "fa.examFullNamePh": "文凭名称…",
                 "fa.expiryLabel": "到期时间",
+                "fa.footer": "© 2025-2026 千帆协会 - 法语管理",
                 "fa.freeLabel": "免费资源",
                 "fa.iconLabel": "图标",
                 "fa.levelLabel": "级别",
@@ -2316,16 +2358,54 @@
                 "fa.roleTeacher": "授课老师",
                 "fa.save": "保存",
                 "fa.loading": "加载中…",
+                "fa.logout": "退出登录",
+                "fa.secCourses": "课程管理",
+                "fa.secCoursesSub": "各级别法语课程",
+                "fa.secExams": "考试管理",
+                "fa.secExamsSub": "DELF · DALF · TCF · TCF IRN",
+                "fa.secRegs": "考试报名",
+                "fa.secRegsSub": "报名跟进",
+                "fa.secResources": "资源管理",
+                "fa.secResourcesSub": "教学资料",
+                "fa.secUsers": "用户管理",
+                "fa.secUsersSub": "管理员 · 授课老师 · 学生",
                 "fa.selectStudent": "请选择学生",
                 "fa.selectTeacher": "请选择授课老师",
                 "fa.stCancelled": "❌ 已取消",
                 "fa.stCompleted": "✅ 已完成",
                 "fa.stInProgress": "🔄 进行中",
                 "fa.stScheduled": "📅 已安排",
+                "fa.statCourses": "课程",
+                "fa.statExams": "考试",
+                "fa.statProgress": "进度",
+                "fa.statRegs": "报名",
+                "fa.statResources": "资源",
+                "fa.statUsers": "用户",
                 "fa.statusLabel": "状态",
                 "fa.statusTitle": "更改状态",
                 "fa.studentLabel": "学生 *",
                 "fa.teacherLabel": "授课老师 *",
+                "fa.thAccess": "权限",
+                "fa.thActions": "操作",
+                "fa.thCategory": "类别",
+                "fa.thCredits": "📚 课时",
+                "fa.thDate": "日期",
+                "fa.thDuration": "时长",
+                "fa.thExam": "考试",
+                "fa.thExpiry": "有效期",
+                "fa.thFree": "免费",
+                "fa.thLevel": "级别",
+                "fa.thName": "姓名",
+                "fa.thPassword": "🔑 密码",
+                "fa.thPrice": "价格",
+                "fa.thRegDate": "报名日期",
+                "fa.thRole": "角色",
+                "fa.thStatus": "状态",
+                "fa.thStudent": "学生",
+                "fa.thTeacher": "授课老师",
+                "fa.thTitle": "标题",
+                "fa.thType": "类型",
+                "fa.thValidity": "有效期",
                 "fa.typeAudio": "🎧 音频",
                 "fa.typeExercise": "📝 互动练习",
                 "fa.typeLink": "🔗 链接",
@@ -2338,6 +2418,7 @@
                 "fa.validityPh": "终身有效"
             },
             en: {
+                "fa.addBtn": "Add",
                 "fa.allLevels": "All levels",
                 "fa.cancel": "Cancel",
                 "fa.catGrammar": "📘 Grammar",
@@ -2373,6 +2454,7 @@
                 "fa.examFullName": "Full name",
                 "fa.examFullNamePh": "Diploma name...",
                 "fa.expiryLabel": "Expiry",
+                "fa.footer": "© 2025-2026 Mille Voiles Association - French Administration",
                 "fa.freeLabel": "Free resource",
                 "fa.iconLabel": "Icon",
                 "fa.levelLabel": "Level",
@@ -2405,16 +2487,54 @@
                 "fa.roleTeacher": "Teacher",
                 "fa.save": "Save",
                 "fa.loading": "Loading...",
+                "fa.logout": "Log out",
+                "fa.secCourses": "Course management",
+                "fa.secCoursesSub": "French courses for all levels",
+                "fa.secExams": "Exam management",
+                "fa.secExamsSub": "DELF · DALF · TCF · TCF IRN",
+                "fa.secRegs": "Exam registrations",
+                "fa.secRegsSub": "Registration tracking",
+                "fa.secResources": "Resource management",
+                "fa.secResourcesSub": "Teaching materials",
+                "fa.secUsers": "User management",
+                "fa.secUsersSub": "Administrators · Teachers · Students",
                 "fa.selectStudent": "Select a student",
                 "fa.selectTeacher": "Select a teacher",
                 "fa.stCancelled": "❌ Cancelled",
                 "fa.stCompleted": "✅ Completed",
                 "fa.stInProgress": "🔄 In progress",
                 "fa.stScheduled": "📅 Scheduled",
+                "fa.statCourses": "Courses",
+                "fa.statExams": "Exams",
+                "fa.statProgress": "Progress",
+                "fa.statRegs": "Registrations",
+                "fa.statResources": "Resources",
+                "fa.statUsers": "Users",
                 "fa.statusLabel": "Status",
                 "fa.statusTitle": "Change status",
                 "fa.studentLabel": "Student *",
                 "fa.teacherLabel": "Teacher *",
+                "fa.thAccess": "Access",
+                "fa.thActions": "Actions",
+                "fa.thCategory": "Category",
+                "fa.thCredits": "📚 Credits",
+                "fa.thDate": "Date",
+                "fa.thDuration": "Duration",
+                "fa.thExam": "Exam",
+                "fa.thExpiry": "Expiry",
+                "fa.thFree": "Free",
+                "fa.thLevel": "Level",
+                "fa.thName": "Name",
+                "fa.thPassword": "🔑 Password",
+                "fa.thPrice": "Price",
+                "fa.thRegDate": "Registration date",
+                "fa.thRole": "Role",
+                "fa.thStatus": "Status",
+                "fa.thStudent": "Student",
+                "fa.thTeacher": "Teacher",
+                "fa.thTitle": "Title",
+                "fa.thType": "Type",
+                "fa.thValidity": "Validity",
                 "fa.typeAudio": "🎧 Audio",
                 "fa.typeExercise": "📝 Interactive exercise",
                 "fa.typeLink": "🔗 Link",
