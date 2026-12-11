@@ -1341,9 +1341,9 @@
                 blocks.push(cur); curLang = null;
                 return;
             }
-            var t = line.match(/^(FR|EN)\s*[:：]\s*(.*)$/i) || line.match(/^(中)\s*[:：]\s*(.*)$/);
+            var t = line.match(/^(FR|EN|ZH)\s*[:：]\s*(.*)$/i) || line.match(/^(中)\s*[:：]\s*(.*)$/);
             if (t && cur) {
-                curLang = t[1] === '中' ? 'zh' : t[1].toLowerCase();
+                curLang = (t[1] === '中' || t[1].toUpperCase() === 'ZH') ? 'zh' : t[1].toLowerCase();
                 if (t[2]) cur.seg[curLang].push(t[2].trim());
                 return;
             }
