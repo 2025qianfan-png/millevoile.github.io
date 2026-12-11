@@ -1491,15 +1491,30 @@ async function recordMistakeToDB(studentInfo, question, userAnswer, testType) {
         // 已有记录 → 更新
         if (findResult.data) {
             var newTimes = (findResult.data.times_wrong || 0) + 1;
-            var updateResult = await supabase
-                .from('mistakes')
-                .update({
+            var updateData = {
                     times_wrong: newTimes,
                     user_answer: userAnswerIdx,
                     correct_answer: correctAnswer,   // 🔥 顺便纠正
                     updated_at: new Date().toISOString(),
                     mastered: false
-                })
+                };
+            // Ancienne erreur sans traduction : si la question porte
+            // maintenant les champs traduits, rafraîchir l'explication
+            // (JSON) pour que l'anglais s'affiche dans le centre d'apprentissage.
+            if (question.explanation_en || question.explanation_zh || question.question_zh || question.question_en) {
+                updateData.explanation = JSON.stringify({
+                    explanation: question.explanation || question['解释'] || '',
+                    explanation_zh: question.explanation_zh || '',
+                    explanation_en: question.explanation_en || '',
+                    question_zh: question.question_zh || '',
+                    question_en: question.question_en || '',
+                    options_zh: question.options_zh || null,
+                    options_en: question.options_en || null
+                });
+            }
+            var updateResult = await supabase
+                .from('mistakes')
+                .update(updateData)
                 .eq('id', findResult.data.id)
                 .select('id')
                 .single();

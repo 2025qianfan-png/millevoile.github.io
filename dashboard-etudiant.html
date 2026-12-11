@@ -1100,6 +1100,11 @@ const i18n = {
         toastMasteredNo: 'Question non maîtrisée.',
         toastDeleted: 'Erreur supprimée!',
         toastCleared: 'Toutes les erreurs ont été supprimées!',
+        summaryTotal: 'Total : {n} question(s)', summaryErrors: 'Erreurs : {n} fois',
+        daysUnit: 'jours', unlimited: 'Illimité', expired: 'Expiré',
+        typeAll: 'Tous', typeStay: 'Titre de séjour', typeResident: 'Résident',
+        chartThreshold: 'Seuil 32/40', chartThresholdTip: 'Seuil : 80 % (32/40)',
+        otherTheme: 'Autre', studentWord: 'Étudiant',
     },
     zh: {
         pageTitle: '学习看板 · 千帆协会',
@@ -1182,6 +1187,11 @@ const i18n = {
         toastMasteredNo: '本题未掌握。',
         toastDeleted: '错题已删除！',
         toastCleared: '所有错题已删除！',
+        summaryTotal: '共 {n} 道题', summaryErrors: '错误：{n} 次',
+        daysUnit: '天', unlimited: '无期限', expired: '已过期',
+        typeAll: '全部', typeStay: '居留卡', typeResident: '居民卡',
+        chartThreshold: '通过线 32/40', chartThresholdTip: '通过线：80%（32/40）',
+        otherTheme: '其他', studentWord: '学生',
     },
     en: {
         pageTitle: 'Dashboard · Mille Voiles',
@@ -1290,6 +1300,11 @@ const i18n = {
         toastMasteredNo: 'Question not mastered.',
         toastDeleted: 'Mistake deleted!',
         toastCleared: 'All mistakes have been deleted!',
+        summaryTotal: 'Total: {n} question(s)', summaryErrors: 'Mistakes: {n} time(s)',
+        daysUnit: 'days', unlimited: 'Unlimited', expired: 'Expired',
+        typeAll: 'All', typeStay: 'Residence permit', typeResident: 'Resident',
+        chartThreshold: 'Pass mark 32/40', chartThresholdTip: 'Pass mark: 80% (32/40)',
+        otherTheme: 'Other', studentWord: 'Student',
     }
 };
 if (window.MVLang) MVLang.register(i18n);
@@ -1327,6 +1342,111 @@ function getTestTypeName(type) {
     return t(key);
 }
 
+
+// Thèmes (catégories de la banque) : libellés traduits, la valeur stockée ne change pas
+const THEME_LABELS = {
+    'Mises en situation': { zh: '情景题', en: 'Real-life situations' },
+    'Territoires et géographie': { zh: '领土与地理', en: 'Territories and geography' },
+    'Grandes périodes et personnages historiques': { zh: '历史时期与人物', en: 'Historical periods and figures' },
+    'Devise et symboles de la République': { zh: '共和国格言与象征', en: 'Motto and symbols of the Republic' },
+    'Devise et symboles': { zh: '格言与象征', en: 'Motto and symbols' },
+    'Droits fondamentaux': { zh: '基本权利', en: 'Fundamental rights' },
+    'Démocratie et droit de vote': { zh: '民主与投票权', en: 'Democracy and voting rights' },
+    'Institutions': { zh: '政治机构', en: 'Institutions' },
+    'Laïcité': { zh: '世俗原则', en: 'Secularism (laïcité)' },
+    'Travail': { zh: '工作', en: 'Work' },
+    'Obligations et devoirs des personnes résidant en France': { zh: '在法居民的义务', en: 'Obligations of residents in France' },
+    'Obligations et devoirs': { zh: '义务与责任', en: 'Obligations and duties' },
+    'Autorité parentale et système éducatif': { zh: '父母权威与教育制度', en: 'Parental authority and education system' },
+    'Accès aux soins': { zh: '医疗保障', en: 'Access to healthcare' },
+    "S'installer et résider en France": { zh: '在法国定居与居留', en: 'Settling and living in France' },
+    'Patrimoine français': { zh: '法国遗产', en: 'French heritage' },
+    'UnionEuropéenne': { fr: 'Union européenne', zh: '欧盟', en: 'European Union' },
+    'Union européenne': { zh: '欧盟', en: 'European Union' },
+    'Autre': { zh: '其他', en: 'Other' }
+};
+function themeLabel(theme) {
+    const key = theme || 'Autre';
+    const m = THEME_LABELS[key];
+    if (m && m[currentLang]) return m[currentLang];
+    return key;
+}
+function difficultyLabel(difficulty) {
+    const d = String(difficulty || '').toLowerCase();
+    if (d.includes('facile') || d.includes('easy') || d.includes('simple') || d.includes('简单')) return t('easy');
+    if (d.includes('difficile') || d.includes('hard') || d.includes('困难')) return t('hard');
+    return t('medium');
+}
+function dateLocale() {
+    return currentLang === 'zh' ? 'zh-CN' : (currentLang === 'en' ? 'en-GB' : 'fr-FR');
+}
+
+// ------------------------------------------------------------------
+// Anciennes erreurs : l'enregistrement ne contient que l'explication
+// mélangée FR/中 (pas d'anglais, pas de traduction de l'énoncé).
+// En chinois/anglais, on charge la banque de questions À LA DEMANDE
+// (une seule fois) et on complète les champs de traduction par
+// question_id (repli : texte exact de la question), puis on réaffiche.
+// En français, la banque n'est jamais chargée.
+// ------------------------------------------------------------------
+let bankLoadPromise = null;
+function mistakeTranslationState(m) {
+    let j = {};
+    if (m && typeof m.explanation === 'string' && m.explanation.charAt(0) === '{') {
+        try { j = JSON.parse(m.explanation) || {}; } catch (e) { j = {}; }
+    }
+    return {
+        question_zh: m.question_zh || j.question_zh || '',
+        question_en: m.question_en || j.question_en || '',
+        explanation_en: m.explanation_en || j.explanation_en || ''
+    };
+}
+function ensureBankTranslations() {
+    if (currentLang === 'fr' || !allMistakes.length) return;
+    const need = allMistakes.some(m => {
+        const st = mistakeTranslationState(m);
+        return currentLang === 'en' ? !st.explanation_en || !st.question_en : !st.question_zh;
+    });
+    if (!need) return;
+    if (!bankLoadPromise) {
+        bankLoadPromise = ['question_multia.js', 'question_resident.js', 'question_nat.js']
+            .reduce((chain, src) => chain.then(() => new Promise(resolve => {
+                const sc = document.createElement('script');
+                sc.src = src;
+                sc.onload = () => resolve();
+                sc.onerror = () => resolve();
+                document.head.appendChild(sc);
+            })), Promise.resolve())
+            .then(() => {
+                const bank = []
+                    .concat(window.question_multi || [])
+                    .concat(window.question_resident || [])
+                    .concat(window.question_nat || []);
+                const byId = {}, byQuestion = {};
+                bank.forEach(q => {
+                    if (q.id) byId[q.id] = q;
+                    if (q.question && !byQuestion[q.question]) byQuestion[q.question] = q;
+                });
+                allMistakes.forEach(m => {
+                    const q = byId[m.question_id] || byId[m.id] || byQuestion[m.question];
+                    if (!q) return;
+                    if (!m.question_zh && q.question_zh) m.question_zh = q.question_zh;
+                    if (!m.question_en && q.question_en) m.question_en = q.question_en;
+                    if (!m.options_zh && q.options_zh) m.options_zh = q.options_zh;
+                    if (!m.options_en && q.options_en) m.options_en = q.options_en;
+                    if (!m.explanation_en && q.explanation_en) m.explanation_en = q.explanation_en;
+                    if (!m.explanation_zh && q.explanation_zh) m.explanation_zh = q.explanation_zh;
+                });
+            })
+            .catch(e => console.warn('Banque de questions non chargée:', e));
+    }
+    bankLoadPromise.then(() => {
+        renderMistakesList();
+        // Ré-extraire aussi le feedback déjà affiché (错题重练) dans la langue courante
+        try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: currentLang } })); } catch (e) {}
+    });
+}
+
 function setLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : (lang === 'en' ? 'en' : 'fr');
@@ -1349,9 +1469,14 @@ function setLang(lang) {
     }
     const _rb = document.getElementById('btnRefresh'); if (_rb) _rb.title = t('refresh');
     const _tb = document.getElementById('btnTest'); if (_tb) _tb.title = t('test');
-    const _hb = document.getElementById('btnHome'); if (_hb) _hb.title = t('home');
+    const _hb = document.getElementById('btnHome'); if (_hb) _hb.title = readOnly ? t('close') : t('home');
+    const _td = document.getElementById('studentTypeDisplay'); if (_td && studentInfo.type) _td.textContent = getTypeLabel(studentInfo.type);
+    updateDaysLeftDisplay();
+    updateQuizFeedbackLabels();
     updateFilterOptionsText();
+    populateFilterOptions();
     updateStatsLabels();
+    ensureBankTranslations();
     updateQuizBadge();
     checkStreak();
     updateMenuLabel();
@@ -1471,13 +1596,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('studentNameDisplay').textContent = studentInfo.displayName || dn(studentInfo);
             document.getElementById('studentTypeDisplay').textContent = getTypeLabel(studentInfo.type);
 
-            if (studentInfo.daysLeft > 0) {
-                document.getElementById('daysLeftDisplay').textContent = studentInfo.daysLeft + ' jours';
-            } else if (studentInfo.daysLeft === -1) {
-                document.getElementById('daysLeftDisplay').textContent = 'Illimité';
-            } else {
-                document.getElementById('daysLeftDisplay').textContent = 'Expiré';
-            }
+            updateDaysLeftDisplay();
 
             saveSession();
             loadAllData();
@@ -1525,7 +1644,7 @@ function applyReadOnlyMode() {
     document.getElementById('quizTabBtn').style.display = 'none';
     const lbl = document.getElementById('btnHomeLabel');
     if (lbl) { lbl.dataset.i18n = 'close'; lbl.textContent = t('close'); }
-    document.getElementById('btnHome').title = 'Fermer';
+    document.getElementById('btnHome').title = t('close');
 }
 
 // ---------- 汉堡菜单 ----------
@@ -1554,12 +1673,37 @@ document.addEventListener('click', function (e) {
 
 function getTypeLabel(type) {
     const map = {
-        't': 'Tous',
-        'm': 'Titre Séjour',
-        'n': 'Nationalité',
-        'r': 'Résident'
+        't': t('typeAll'),
+        'm': t('typeStay'),
+        'n': t('type_nationality'),
+        'r': t('typeResident')
     };
     return map[type] || type || '-';
+}
+
+function updateDaysLeftDisplay() {
+    const el = document.getElementById('daysLeftDisplay');
+    if (!el || studentInfo.daysLeft === undefined || studentInfo.daysLeft === null) return;
+    if (studentInfo.daysLeft > 0) el.textContent = studentInfo.daysLeft + ' ' + t('daysUnit');
+    else if (studentInfo.daysLeft === -1) el.textContent = t('unlimited');
+    else el.textContent = t('expired');
+}
+
+// Feedback 错题重练 déjà affiché : titres suivent le changement de langue
+let quizFeedbackKind = '';
+function updateQuizFeedbackLabels() {
+    const title = document.getElementById('quizFeedbackTitle');
+    if (title && quizFeedbackKind) title.textContent = t(quizFeedbackKind === 'correct' ? 'quizCorrect' : 'quizWrong');
+    const ca = document.getElementById('quizCorrectAnswerLabel');
+    if (ca) ca.textContent = t('correctAnswerLabel');
+    const next = document.getElementById('quizNextBtn');
+    if (next && next.style.display !== 'none') next.innerHTML = '<i class="fas fa-arrow-right"></i> ' + t('quizNext');
+    const th = document.getElementById('quizThemeTag');
+    if (th && quizQuestions[quizIndex]) th.innerHTML = '<i class="fas fa-tag"></i> ' + esc(themeLabel(quizQuestions[quizIndex].category || quizQuestions[quizIndex].theme || 'Autre'));
+    const df = document.getElementById('quizDiffTag');
+    if (df && quizQuestions[quizIndex]) df.textContent = difficultyLabel(quizQuestions[quizIndex].difficulty);
+    const wc = document.getElementById('quizWrongTag');
+    if (wc && quizQuestions[quizIndex]) wc.innerHTML = '<i class="fas fa-times-circle"></i> ' + (quizQuestions[quizIndex].times_wrong || 0) + 'x ' + t('quizWrongCount');
 }
 
 // ============================================================
@@ -1587,6 +1731,7 @@ async function loadAllData() {
         populateFilterOptions();
         updateQuizBadge();
         checkStreak();
+        ensureBankTranslations();
 
         if (allScores.length > 0) {
             showToast(t('toastSuccessCheck'), t('toastTestsLoaded').replace('{n}', allScores.length), 'success');
@@ -1789,8 +1934,8 @@ function renderHistoryTable() {
 
     sorted.forEach((score, index) => {
         const date = new Date(score.test_date || score.created_at || Date.now());
-        const dateStr = date.toLocaleDateString('fr-FR') + ' ' +
-                       date.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+        const dateStr = date.toLocaleDateString(dateLocale()) + ' ' +
+                       date.toLocaleTimeString(dateLocale(), {hour: '2-digit', minute: '2-digit'});
         const passed = score.passed || (score.score && score.score >= 32);
         const percentage = score.percentage || (score.score && score.total ? Math.round((score.score / score.total) * 100) : 0);
         const typeName = getTestTypeName(score.test_type);
@@ -1844,7 +1989,7 @@ function renderChart() {
 
     const labels = fortyTests.map((s, i) => {
         const d = new Date(s.test_date || s.created_at || Date.now());
-        return d.toLocaleDateString('fr-FR', {day:'2-digit', month:'short'});
+        return d.toLocaleDateString(dateLocale(), {day:'2-digit', month:'short'});
     });
     const data = fortyTests.map(s => s.percentage || (s.score && s.total ? Math.round((s.score/s.total)*100) : 0));
 
@@ -1854,9 +1999,9 @@ function renderChart() {
         chartInstance = new Chart(ctx, {
             type: 'line',
             data: {
-                labels: ['Aucune donnée'],
+                labels: [t('noData')],
                 datasets: [{
-                    label: 'Score',
+                    label: t('score'),
                     data: [0],
                     borderColor: '#94a3b8',
                     tension: 0.3,
@@ -1880,7 +2025,7 @@ function renderChart() {
             labels: labels,
             datasets: [
                 {
-                    label: 'Score (%)',
+                    label: t('score') + ' (%)',
                     data: data,
                     borderColor: '#004080',
                     backgroundColor: 'rgba(0,64,128,0.06)',
@@ -1894,7 +2039,7 @@ function renderChart() {
                     borderWidth: 3,
                 },
                 {
-                    label: 'Seuil (32/40)',
+                    label: t('chartThreshold'),
                     data: labels.map(() => 80),
                     borderColor: '#e74c3c',
                     borderDash: [8, 6],
@@ -1920,8 +2065,8 @@ function renderChart() {
                         pointStyle: 'line',
                         generateLabels: function(chart) {
                             return [
-                                { text: 'Score', fillStyle: '#004080', strokeStyle: '#004080', hidden: false, pointStyle: 'circle' },
-                                { text: 'Seuil 32/40', fillStyle: '#e74c3c', strokeStyle: '#e74c3c', hidden: false, pointStyle: 'line' }
+                                { text: t('score'), fillStyle: '#004080', strokeStyle: '#004080', hidden: false, pointStyle: 'circle' },
+                                { text: t('chartThreshold'), fillStyle: '#e74c3c', strokeStyle: '#e74c3c', hidden: false, pointStyle: 'line' }
                             ];
                         }
                     }
@@ -1929,13 +2074,13 @@ function renderChart() {
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            if (context.datasetIndex === 1) return 'Seuil: 80% (32/40)';
+                            if (context.datasetIndex === 1) return t('chartThresholdTip');
                             return context.parsed.y + '%';
                         },
                         afterBody: function(tooltipItems) {
                             const score = tooltipItems[0]?.parsed?.y;
                             if (score !== undefined) {
-                                return score >= 80 ? '✅ Réussi' : '❌ Échoué';
+                                return score >= 80 ? '✅ ' + t('passedLabel') : '❌ ' + t('failedLabel');
                             }
                             return '';
                         }
@@ -1948,12 +2093,12 @@ function renderChart() {
                     max: 100,
                     grid: { color: '#f0f2f6' },
                     ticks: { callback: function(value) { return value + '%'; }, stepSize: 20 },
-                    title: { display: true, text: 'Score (%)', color: '#666', font: { size: 11 } }
+                    title: { display: true, text: t('score') + ' (%)', color: '#666', font: { size: 11 } }
                 },
                 x: {
                     grid: { display: false },
                     ticks: { maxTicksLimit: 12, font: { size: 10 } },
-                    title: { display: true, text: 'Date du test', color: '#666', font: { size: 11 } }
+                    title: { display: true, text: t('date'), color: '#666', font: { size: 11 } }
                 }
             }
         }
@@ -1989,8 +2134,8 @@ function renderMistakesList() {
     html += `
         <div class="stat-summary-box">
             <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-                <span><strong>📊 Total:</strong> ${totalUnique} questions</span>
-                <span><strong>❌ Erreurs:</strong> ${totalWrong} fois</span>
+                <span><strong>📊 ${t('summaryTotal').replace('{n}', totalUnique)}</strong></span>
+                <span><strong>❌ ${t('summaryErrors').replace('{n}', totalWrong)}</strong></span>
                 <span><strong>✅ ${t('masteredLabel')}:</strong> ${masteredCount}</span>
                 <span><strong>📝 ${t('toReview')}:</strong> ${totalUnique - masteredCount}</span>
             </div>
@@ -2008,8 +2153,8 @@ function renderMistakesList() {
         html += `
             <div class="mistake-card ${isMastered ? 'mastered' : ''}">
                 <div class="meta">
-                    <span class="theme-tag"><i class="fas fa-tag"></i> ${esc(mistake.category || mistake.theme || 'Autre')}</span>
-                    <span class="difficulty-tag ${difficultyClass}">${esc(mistake.difficulty || 'Moyen')}</span>
+                    <span class="theme-tag"><i class="fas fa-tag"></i> ${esc(themeLabel(mistake.category || mistake.theme || 'Autre'))}</span>
+                    <span class="difficulty-tag ${difficultyClass}">${esc(difficultyLabel(mistake.difficulty))}</span>
                     <span style="color: var(--red); font-weight: 600; font-size: 0.8rem;"><i class="fas fa-times-circle"></i> ${timesWrong} ${t('wrongUnit')}${(currentLang !== 'zh' && timesWrong > 1) ? 's' : ''}</span>
                     ${isMastered ? `<span style="background: var(--green); color: white; padding: 3px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600;"><i class="fas fa-check"></i> ${t('masteredLabel')}</span>` : ''}
                 </div>
@@ -2098,6 +2243,7 @@ function renderQuiz() {
     quizIndex = 0;
     quizAnswered = false;
     quizLastCorrect = false;
+    quizFeedbackKind = '';
 
     renderQuizQuestion();
 }
@@ -2156,9 +2302,9 @@ function renderQuizQuestion() {
             </div>
             
             <div class="quiz-meta-tags">
-                <span class="tag tag-theme"><i class="fas fa-tag"></i> ${esc(q.category || q.theme || 'Autre')}</span>
-                <span class="tag ${diffClass}"><i class="fas fa-signal"></i> ${esc(q.difficulty || 'Moyen')}</span>
-                <span class="tag tag-wrong"><i class="fas fa-times-circle"></i> ${q.times_wrong || 0}x ${t('quizWrongCount')}</span>
+                <span class="tag tag-theme" id="quizThemeTag"><i class="fas fa-tag"></i> ${esc(themeLabel(q.category || q.theme || 'Autre'))}</span>
+                <span class="tag ${diffClass}" id="quizDiffTag">${esc(difficultyLabel(q.difficulty))}</span>
+                <span class="tag tag-wrong" id="quizWrongTag"><i class="fas fa-times-circle"></i> ${q.times_wrong || 0}x ${t('quizWrongCount')}</span>
             </div>
             
             <div class="quiz-question-number">${t('quizQuestionWord')} ${current}/${total}</div>
@@ -2212,8 +2358,9 @@ async function selectQuizOption(selectedIndex) {
         // ✅ 答对：标记为已掌握
         // ============================================================
         feedback.className = 'quiz-feedback show success';
+        quizFeedbackKind = 'correct';
         feedback.innerHTML = `
-            <div class="feedback-title">${t('quizCorrect')}</div>
+            <div class="feedback-title" id="quizFeedbackTitle">${t('quizCorrect')}</div>
             ${q.explanation ? `<div class="feedback-detail">💡 ${MVExplain(q)}</div>` : ''}
         `;
 
@@ -2249,9 +2396,10 @@ async function selectQuizOption(selectedIndex) {
         // ❌ 答错：重新 insert，触发器自动 +1
         // ============================================================
         feedback.className = 'quiz-feedback show error';
+        quizFeedbackKind = 'wrong';
         feedback.innerHTML = `
-            <div class="feedback-title">${t('quizWrong')}</div>
-            <div class="feedback-detail">✅ ${t('correctAnswerLabel')}: ${optionLetters[q.correct_answer]}. ${esc(q.options[q.correct_answer])}</div>
+            <div class="feedback-title" id="quizFeedbackTitle">${t('quizWrong')}</div>
+            <div class="feedback-detail">✅ <span id="quizCorrectAnswerLabel">${t('correctAnswerLabel')}</span>: ${optionLetters[q.correct_answer]}. ${esc(q.options[q.correct_answer])}</div>
             ${q.explanation ? `<div class="feedback-detail">💡 ${MVExplain(q)}</div>` : ''}
         `;
 
@@ -2265,7 +2413,13 @@ async function selectQuizOption(selectedIndex) {
                     difficulty:  q.difficulty || 'moyen',
                     options:     q.options,
                     answer:      q.correct_answer,
-                    explanation: q.explanation || ''
+                    explanation: q.explanation || '',
+                    explanation_en: q.explanation_en || '',
+                    explanation_zh: q.explanation_zh || '',
+                    question_zh: q.question_zh || '',
+                    question_en: q.question_en || '',
+                    options_zh: q.options_zh || null,
+                    options_en: q.options_en || null
                 };
                 await window.supabaseAuth.recordMistake(
                     studentInfo,
@@ -2397,7 +2551,7 @@ function renderStatsTab() {
             const percentage = Math.round((count / maxCount) * 100);
             html += `
                 <div style="display: flex; align-items: center; margin-bottom: 8px;">
-                    <span style="width: 120px; flex-shrink: 0; font-size: 0.85rem; color: var(--dark-gray);">${esc(theme)}</span>
+                    <span style="width: 120px; flex-shrink: 0; font-size: 0.85rem; color: var(--dark-gray);">${esc(themeLabel(theme))}</span>
                     <div style="flex: 1; height: 18px; background: #e0e0e0; border-radius: 10px; overflow: hidden; margin: 0 10px;">
                         <div style="height: 100%; width: ${percentage}%; background: var(--primary-blue); border-radius: 10px;"></div>
                     </div>
@@ -2446,6 +2600,8 @@ function renderStatsTab() {
 // ============================================================
 function populateFilterOptions() {
     const themeSelect = document.getElementById('filterTheme');
+    if (!themeSelect) return;
+    const prev = themeSelect.value;
     themeSelect.innerHTML = '<option value="all">' + t('allThemes') + '</option>';
 
     const themes = [...new Set(allMistakes.map(m => m.category || m.theme || 'Autre'))];
@@ -2453,9 +2609,10 @@ function populateFilterOptions() {
     themes.forEach(theme => {
         const option = document.createElement('option');
         option.value = theme;
-        option.textContent = theme;
+        option.textContent = themeLabel(theme);
         themeSelect.appendChild(option);
     });
+    if (prev && [...themeSelect.options].some(o => o.value === prev)) themeSelect.value = prev;
 }
 
 function applyFilters() {
