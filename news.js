@@ -155,7 +155,7 @@
     }).join('');
     var dots = document.getElementById('newsDots');
     dots.innerHTML = items.map(function (_, i) {
-      return '<button type="button" class="news-dot" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>';
+      return '<button type="button" class="news-dot" data-i="' + i + '" aria-label="' + (i + 1) + '">' + (i + 1) + '</button>';
     }).join('');
     dots.querySelectorAll('.news-dot').forEach(function (d) {
       d.addEventListener('click', function () { go(parseInt(d.dataset.i, 10)); restartAuto(); });
@@ -179,10 +179,13 @@
   }
   function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
   function restartAuto() {
+    // Défilement automatique lent (9 s par actualité). Tout clic
+    // (bouton numéroté, flèche, balayage) reste sur l'actualité
+    // choisie et relance le compte à rebours depuis zéro.
     stopAuto();
     if (items.length < 2) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    timer = setInterval(function () { go(index + 1); }, 6000);
+    timer = setInterval(function () { go(index + 1); }, 9000);
   }
   function initHome() {
     var section = document.getElementById('newsSection');
