@@ -14,9 +14,9 @@
   var BUCKET = 'site-news-images';
   var LANGS = ['fr', 'zh', 'en'];
   var LABELS = {
-    fr: { tag: 'ACTUALITÉS', title: 'Actualités Mille Voiles', prev: 'Actualité précédente', next: 'Actualité suivante', more: 'En savoir plus' },
-    zh: { tag: '新闻速递', title: '千帆协会新闻速递', prev: '上一条新闻', next: '下一条新闻', more: '了解更多' },
-    en: { tag: 'NEWS', title: 'Mille Voiles News', prev: 'Previous news item', next: 'Next news item', more: 'Learn more' }
+    fr: { tag: 'ACTUALITÉS', title: 'Actualités Mille Voiles', nav: 'Actualités', prev: 'Actualité précédente', next: 'Actualité suivante', more: 'En savoir plus' },
+    zh: { tag: '新闻速递', title: '千帆协会新闻速递', nav: '新闻速递', prev: '上一条新闻', next: '下一条新闻', more: '了解更多' },
+    en: { tag: 'NEWS', title: 'Mille Voiles News', nav: 'News', prev: 'Previous news item', next: 'Next news item', more: 'Learn more' }
   };
 
   function headers(extra) {
@@ -123,8 +123,10 @@
   function render() {
     var section = document.getElementById('newsSection');
     if (!section) return;
+    var navLink = document.getElementById('navNewsLink');
     if (!items.length) {
       section.hidden = true; stopAuto();
+      if (navLink) navLink.hidden = true;
       var emptyTrack = document.getElementById('newsTrack');
       var emptyDots = document.getElementById('newsDots');
       if (emptyTrack) emptyTrack.innerHTML = '';
@@ -134,6 +136,9 @@
     lang = currentLang();
     var L = LABELS[lang];
     section.hidden = false;
+    if (navLink) navLink.hidden = false;
+    var navLabel = document.getElementById('navNews');
+    if (navLabel) navLabel.textContent = L.nav;
     var tag = document.getElementById('newsTag'), title = document.getElementById('newsTitle');
     if (tag) tag.textContent = L.tag;
     if (title) title.textContent = L.title;
