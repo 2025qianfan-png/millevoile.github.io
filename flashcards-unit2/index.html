@@ -892,6 +892,55 @@
             .sentence-actions { margin-left: auto; }
             .sentence-translation { margin-left: 0.3rem; }
         }
+    
+        /* ===== 手机端：模块切换收进汉堡抽屉 ===== */
+        .nav-module-links { display: none; }
+        @media (max-width: 768px) {
+            .module-tabs { display: none; }
+            .nav-module-links {
+                display: block; width: 100%;
+                margin-top: 14px; padding-top: 8px;
+                border-top: 2px solid #eef1f6;
+            }
+            .nav-links .nav-module-link {
+                justify-content: flex-start; gap: 8px; flex-wrap: wrap;
+                min-height: 48px; padding: 12px 10px; border-radius: 10px;
+            }
+            .nav-links .nav-module-link strong {
+                color: var(--primary-blue); font-family: 'Montserrat', sans-serif;
+                white-space: nowrap;
+            }
+            .nav-links .nav-module-link span {
+                color: var(--medium-gray); font-size: 0.85rem;
+            }
+            .nav-links .nav-module-link.active { background: var(--primary-blue); color: var(--white); }
+            .nav-links .nav-module-link.active strong { color: var(--white); }
+            .nav-links .nav-module-link.active span { color: var(--primary-yellow); }
+            .main-nav .lang-toggle { flex: 0 0 auto; }
+            .main-nav .logo span { overflow: hidden; text-overflow: ellipsis; }
+            .main-header .logo-area { flex-wrap: wrap; }
+            .breadcrumb-links { flex-wrap: wrap; row-gap: 4px; }
+            .mode-switch { width: 100%; }
+            .mode-btn {
+                flex: 1; min-width: 0; min-height: 44px;
+                white-space: normal; line-height: 1.25; text-align: center;
+            }
+            .action-small {
+                min-height: 44px; display: inline-flex;
+                align-items: center; justify-content: center; gap: 6px;
+            }
+            .icon-btn { width: 2.75rem; height: 2.75rem; }
+            .page-num { width: 2.75rem; height: 2.75rem; }
+            .sentence-actions { gap: 0.5rem; }
+            .unknown-panel #resetUnknownBtn { float: none !important; margin-top: 0.6rem; }
+        }
+        @media (max-width: 480px) {
+            .main-nav { padding: 8px 10px; gap: 6px; }
+            .main-nav .logo { font-size: 0.9rem; gap: 5px; }
+            .header-btn { min-height: 44px; }
+            .mode-btn { font-size: 0.78rem; padding: 0.5rem 0.4rem; min-height: 48px; }
+            .app-card .unit-banner h2 { font-size: 1.05rem; line-height: 1.4; }
+        }
     </style>
 </head>
 <body>
@@ -924,7 +973,14 @@
       <a href="#flashcards"><span data-i18n="nav.flashcards">Flashcards</span></a>
       <a href="../thematique-institutions/"><span data-i18n="nav.institutions">Institutions</span></a>
       <a href="../examen-civique/#test"><span data-i18n="nav.test">Test</span></a>
-    </div>
+        <div class="nav-module-links" aria-label="模块切换">
+            <a href="../flashcards-unit1/" class="nav-module-link"><strong data-i18n="fc.mod1">模块一</strong><span data-i18n="fc.modName1">价值观</span></a>
+            <a href="../flashcards-unit2/" class="nav-module-link active" aria-current="page"><strong data-i18n="fc.mod2">模块二</strong><span data-i18n="fc.modName2">制度政治</span></a>
+            <a href="../flashcards-unit3/" class="nav-module-link"><strong data-i18n="fc.mod3">模块三</strong><span data-i18n="fc.modName3">权利公民</span></a>
+            <a href="../flashcards-unit4/" class="nav-module-link"><strong data-i18n="fc.mod4">模块四</strong><span data-i18n="fc.modName4">历史地理</span></a>
+            <a href="../flashcards-unit5/" class="nav-module-link"><strong data-i18n="fc.mod5">模块五</strong><span data-i18n="fc.modName5">法国生活</span></a>
+        </div>
+        </div>
           <div class="lang-toggle mv-lang-toggle">
             <button type="button" class="lang-btn" data-lang="fr">FR</button>
             <button type="button" class="lang-btn" data-lang="zh">中文</button>
