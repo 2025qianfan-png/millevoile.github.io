@@ -63,7 +63,7 @@ body {
   font-family: 'Open Sans', sans-serif;
   color: var(--dark-gray);
   background-color: var(--light-gray);
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 h1, h2, h3, h4 {
@@ -75,20 +75,22 @@ h1, h2, h3, h4 {
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 16px;
 }
 
 .btn {
-  display: inline-block;
-  padding: 16px 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
   background-color: var(--primary-yellow);
   color: var(--primary-blue);
   border: none;
   border-radius: 50px;
-  font-weight: 600;
-  font-size: 1.1rem;
+  font: 600 .95rem 'Montserrat', sans-serif;
   cursor: pointer;
   transition: var(--transition);
   text-align: center;
@@ -120,6 +122,18 @@ h1, h2, h3, h4 {
   background-color: #229954;
 }
 
+/* Test Header - copie de test-annales / test-rapide */
+.test-header{display:none;background:linear-gradient(135deg,#004080,#0a5ab5);box-shadow:0 4px 16px rgba(0,64,128,.25);position:sticky;top:0;z-index:1000;padding:8px 0}
+.test-header .container{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1000px}
+.th-t{min-width:0}
+.test-header h1{font-size:1.1rem;color:#fff;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.test-header p{color:rgba(255,255,255,.78);font-size:.8rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;gap:6px;flex:none}
+.header-actions .btn{padding:8px 16px;font-size:.82rem;background:rgba(255,255,255,.15);color:#fff;box-shadow:none}
+.header-actions .btn:hover{background:rgba(255,255,255,.28);transform:none}
+.header-actions .btn-primary{background:var(--primary-yellow);color:var(--primary-blue)}
+.header-actions .btn-primary:hover{background:var(--primary-light-yellow)}
+
 /* Disclaimer Modal */
 .disclaimer-overlay {
   position: fixed;
@@ -132,18 +146,19 @@ h1, h2, h3, h4 {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 16px;
   overflow-y: auto;
 }
 
 .disclaimer-content {
   background-color: var(--white);
-  padding: 40px;
-  border-radius: var(--border-radius);
-  max-width: 800px;
+  border-radius: 16px;
+  max-width: 640px;
   width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: 94dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   animation: modalFade 0.4s ease-out;
 }
@@ -154,36 +169,43 @@ h1, h2, h3, h4 {
 }
 
 .disclaimer-header {
+  flex: none;
+  background: linear-gradient(135deg, var(--primary-blue), #0a5ab5);
+  color: var(--white);
   text-align: center;
-  margin-bottom: 30px;
-  border-bottom: 3px solid var(--primary-yellow);
-  padding-bottom: 20px;
+  padding: 24px 20px 20px;
 }
 
 .disclaimer-header h2 {
-  color: var(--primary-blue);
-  font-size: 2.2rem;
-  margin-bottom: 10px;
+  color: #fff;
+  font-size: 1.35rem;
+  margin-bottom: 2px;
 }
 
 .disclaimer-subtitle {
-  color: var(--medium-gray);
-  font-size: 1.2rem;
-  font-weight: 600;
+  color: rgba(255, 255, 255, .85);
+  font-size: .92rem;
+  font-weight: 400;
+  margin-top: 2px;
 }
 
 .disclaimer-body {
-  margin-bottom: 30px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 22px 6px;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 0;
 }
 
 .disclaimer-section {
-  margin-bottom: 25px;
+  margin-bottom: 14px;
 }
 
 .disclaimer-section h3 {
   color: var(--primary-blue);
-  font-size: 1.3rem;
-  margin-bottom: 15px;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -195,17 +217,19 @@ h1, h2, h3, h4 {
 
 .disclaimer-text {
   color: var(--dark-gray);
-  line-height: 1.8;
-  margin-bottom: 15px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+  font-size: .95rem;
   text-align: justify;
 }
 
 .disclaimer-warning {
   background-color: rgba(231, 76, 60, 0.1);
   border-left: 4px solid var(--red);
-  padding: 15px;
+  padding: 12px 14px;
   border-radius: 0 8px 8px 0;
-  margin: 20px 0;
+  margin: 0 0 14px;
+  font-size: .92rem;
 }
 
 .disclaimer-warning p {
@@ -217,20 +241,22 @@ h1, h2, h3, h4 {
 .disclaimer-recommendations {
   background-color: rgba(52, 152, 219, 0.1);
   border-left: 4px solid #3498db;
-  padding: 20px;
+  padding: 14px 16px;
   border-radius: 0 8px 8px 0;
-  margin: 25px 0;
+  margin: 0 0 14px;
 }
 
 .disclaimer-recommendations h4 {
   color: #2c3e50;
-  margin-bottom: 15px;
-  font-size: 1.2rem;
+  margin-bottom: 8px;
+  font-size: 1rem;
 }
 
 .recommendation-item {
-  margin-bottom: 15px;
+  margin-bottom: 8px;
   padding-left: 10px;
+  font-size: .92rem;
+  line-height: 1.5;
 }
 
 .recommendation-item strong {
@@ -241,52 +267,54 @@ h1, h2, h3, h4 {
   background-color: rgba(46, 204, 113, 0.1);
   border: 2px solid var(--green);
   border-radius: var(--border-radius);
-  padding: 25px;
+  padding: 14px 16px;
   text-align: center;
-  margin: 30px 0;
+  margin: 0 0 6px;
 }
 
 .agreement-checkbox {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
-  margin-bottom: 25px;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
 .agreement-checkbox input {
-  transform: scale(1.5);
+  transform: scale(1.2);
 }
 
 .agreement-checkbox label {
   font-weight: 600;
   color: var(--dark-gray);
-  font-size: 1.1rem;
+  font-size: .95rem;
 }
 
 .disclaimer-footer {
+  flex: none;
   text-align: center;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #eee;
+  margin: 0;
+  padding: 12px 22px 20px;
+  border-top: 1px solid #eef1f5;
 }
 
 .disclaimer-footer p {
   color: var(--medium-gray);
-  font-size: 0.9rem;
-  margin-bottom: 10px;
+  font-size: .82rem;
+  margin-bottom: 6px;
 }
 
 .disclaimer-btns {
   display: flex;
-  gap: 15px;
+  gap: 12px;
   justify-content: center;
-  margin-top: 30px;
+  margin-top: 0;
 }
 
 .btn-disclaimer {
-  padding: 14px 40px;
-  min-width: 180px;
+  padding: 12px 16px;
+  min-width: 0;
+  flex: 1;
 }
 
 /* Name Collection Modal - FIXED */
@@ -308,7 +336,7 @@ h1, h2, h3, h4 {
 
 .name-content {
   background-color: var(--white);
-  padding: 30px; /* Reduced padding */
+  padding: 28px;
   border-radius: var(--border-radius);
   max-width: 500px;
   width: 100%;
@@ -318,8 +346,8 @@ h1, h2, h3, h4 {
 }
 
 .name-content h2 {
-  font-size: 1.8rem; /* Reduced size */
-  margin-bottom: 15px;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
   color: var(--primary-blue);
 }
 
@@ -412,9 +440,9 @@ h1, h2, h3, h4 {
 
 .password-content {
   background-color: var(--white);
-  padding: 40px;
+  padding: 32px 28px;
   border-radius: var(--border-radius);
-  max-width: 500px;
+  max-width: 520px;
   width: 100%;
   margin: auto;
   text-align: center;
@@ -491,9 +519,9 @@ h1, h2, h3, h4 {
 
 .email-status-content {
   background-color: var(--white);
-  padding: 40px;
+  padding: 32px 28px;
   border-radius: var(--border-radius);
-  max-width: 500px;
+  max-width: 520px;
   width: 100%;
   margin: auto;
   text-align: center;
@@ -538,33 +566,33 @@ h1, h2, h3, h4 {
 /* Timer */
 .timer-container {
   background-color: var(--white);
-  padding: 20px;
+  padding: 12px 16px;
   border-radius: var(--border-radius);
-  margin-bottom: 30px;
+  margin-bottom: 10px;
   box-shadow: var(--shadow);
   text-align: center;
 }
 
 .timer-display {
-  font-size: 2.5rem;
+  font-size: 1.8rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin-bottom: 10px;
+  margin-bottom: 0;
   font-family: 'Montserrat', sans-serif;
 }
 
 .timer-label {
-  font-size: 1.1rem;
+  font-size: .82rem;
   color: var(--medium-gray);
-  margin-bottom: 15px;
+  margin-bottom: 4px;
 }
 
 .timer-progress {
-  height: 10px;
+  height: 8px;
   background-color: #e0e0e0;
   border-radius: 5px;
   overflow: hidden;
-  margin-top: 15px;
+  margin-top: 8px;
 }
 
 .timer-progress-fill {
@@ -577,14 +605,16 @@ h1, h2, h3, h4 {
 .timer-warning {
   color: var(--orange);
   font-weight: 600;
-  margin-top: 10px;
+  font-size: .85rem;
+  margin-top: 6px;
   display: none;
 }
 
 .timer-critical {
   color: var(--red);
   font-weight: 600;
-  margin-top: 10px;
+  font-size: .85rem;
+  margin-top: 6px;
   display: none;
   animation: pulse 1s infinite;
 }
@@ -598,10 +628,11 @@ h1, h2, h3, h4 {
 /* Questions */
 .question-counter {
   background-color: var(--white);
-  padding: 20px;
+  padding: 12px 18px;
   border-radius: var(--border-radius);
-  margin-bottom: 30px;
+  margin-bottom: 10px;
   box-shadow: var(--shadow);
+  border-top: 4px solid var(--primary-blue);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -615,17 +646,28 @@ h1, h2, h3, h4 {
   gap: 20px;
 }
 
+.counter-info h3 {
+  font-size: 1.05rem;
+}
+
+.counter-info p {
+  font-size: .8rem;
+  color: var(--medium-gray);
+}
+
 .progress-container {
   flex-grow: 1;
-  max-width: 400px;
+  max-width: 420px;
+  font-size: .8rem;
+  color: var(--medium-gray);
 }
 
 .progress-bar {
-  height: 10px;
+  height: 8px;
   background-color: #e0e0e0;
-  border-radius: 5px;
+  border-radius: 4px;
   overflow: hidden;
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 .progress-fill {
@@ -638,35 +680,38 @@ h1, h2, h3, h4 {
 .question-card {
   background-color: var(--white);
   border-radius: var(--border-radius);
-  padding: 40px;
-  margin-bottom: 30px;
+  padding: clamp(16px, 2.6vh, 28px) clamp(16px, 2.4vw, 28px);
+  margin-bottom: 0;
   box-shadow: var(--shadow);
   transition: var(--transition);
 }
 
 .question-text {
-  font-size: 1.4rem;
-  margin-bottom: 30px;
+  font: 600 clamp(1.1rem, 2.6vh, 1.45rem)/1.4 'Montserrat', sans-serif;
+  margin-bottom: clamp(12px, 2.2vh, 22px);
+  padding-bottom: clamp(10px, 1.6vh, 16px);
+  border-bottom: 2px solid var(--light-gray);
   color: var(--primary-blue);
-  font-weight: 600;
 }
 
 .options-container {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  margin-bottom: 30px;
+  gap: clamp(7px, 1.3vh, 12px);
+  margin-bottom: 0;
 }
 
 .option {
   display: flex;
   align-items: center;
-  padding: 18px 20px;
+  padding: clamp(9px, 1.8vh, 16px) 16px;
+  min-height: 48px;
   border: 2px solid #e0e0e0;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   transition: var(--transition);
-  background-color: #f9f9f9;
+  background-color: #fff;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .option:hover {
@@ -675,33 +720,69 @@ h1, h2, h3, h4 {
 }
 
 .option.selected {
-  background-color: #e6f2ff;
+  background-color: #eaf3ff;
   border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(0, 64, 128, .08);
+}
+
+.option.correct {
+  background: rgba(39, 174, 96, .1);
+  border-color: var(--green);
+}
+
+.option.incorrect {
+  background: rgba(231, 76, 60, .1);
+  border-color: var(--red);
 }
 
 .option input {
-  margin-right: 15px;
-  transform: scale(1.3);
+  display: none;
+}
+
+.option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--primary-blue);
+  color: #fff;
+  border-radius: 50%;
+  font: 700 .9rem 'Montserrat', sans-serif;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.option.selected .option-letter {
+  background: var(--primary-yellow);
+  color: var(--primary-blue);
+}
+
+.option.correct .option-letter {
+  background: var(--green);
+  color: #fff;
+}
+
+.option.incorrect .option-letter {
+  background: var(--red);
+  color: #fff;
 }
 
 .option label {
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 2vh, 1.12rem);
   flex-grow: 1;
-}
-
-/* Navigation */
-.navigation-btns {
   display: flex;
-  justify-content: space-between;
-  margin-top: 40px;
-  gap: 20px;
+  align-items: center;
+  line-height: 1.4;
 }
 
-.nav-btn {
-  padding: 14px 30px;
-  min-width: 150px;
-}
+/* 底部操作栏：吸底，随时可点 - copie de test-annales */
+.action-bar{position:sticky;bottom:0;z-index:50;display:flex;gap:10px;margin-top:12px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--light-gray) 75%,rgba(245,247,250,0))}
+.action-bar>*{flex:1}
+.action-bar .btn{width:100%;padding:13px 10px;font-size:.98rem}
+#prevBtn{background:#fff;color:var(--primary-blue);box-shadow:inset 0 0 0 2px #d4deea}
+#prevBtn:hover{background:#f3f7fc}
 
 .nav-btn:disabled {
   opacity: 0.5;
@@ -726,26 +807,30 @@ h1, h2, h3, h4 {
 .results-content {
   background-color: var(--white);
   border-radius: var(--border-radius);
-  padding: 50px;
-  margin-top: 40px;
+  padding: 28px 22px;
+  margin: 16px 0;
   box-shadow: var(--shadow);
   text-align: center;
 }
 
 .results-header {
-  margin-bottom: 40px;
+  margin-bottom: 16px;
 }
 
 .score-display {
-  font-size: 4rem;
-  font-weight: 800;
+  font: 800 4rem 'Montserrat', sans-serif;
   color: var(--primary-blue);
+  line-height: 1.1;
   margin-bottom: 10px;
 }
 
 .score-text {
-  font-size: 1.8rem;
-  margin-bottom: 30px;
+  font: 700 1.3rem/1.4 'Montserrat', sans-serif;
+  margin: 10px 0 16px;
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 50px;
+  background: var(--light-gray);
 }
 
 .recommendation-result {
@@ -787,14 +872,14 @@ h1, h2, h3, h4 {
 
 .results-details {
   text-align: left;
-  max-width: 800px;
-  margin: 40px auto 0;
+  max-width: 640px;
+  margin: 16px auto 0;
 }
 
 .result-item {
-  padding: 25px;
+  padding: 18px;
   border-radius: var(--border-radius);
-  margin-bottom: 20px;
+  margin-bottom: 12px;
   background-color: var(--light-gray);
 }
 
@@ -838,8 +923,9 @@ h1, h2, h3, h4 {
 .test-footer {
   background-color: var(--primary-blue);
   color: var(--white);
-  padding: 40px 0;
-  margin-top: 80px;
+  padding: 22px 0 6px;
+  margin-top: 0;
+  font-size: .85rem;
   text-align: center;
 }
 
@@ -851,36 +937,12 @@ h1, h2, h3, h4 {
 /* Responsive - UPDATED */
 @media (max-width: 768px) {
   /* General responsive */
-  .test-header h1 {
-    font-size: 2.2rem;
-  }
-  
-  .question-card {
-    padding: 25px;
-  }
-  
-  .question-text {
-    font-size: 1.2rem;
-  }
-  
-  .option {
-    padding: 15px;
-  }
-  
   .results-content {
     padding: 30px 20px;
   }
-  
+
   .score-display {
     font-size: 3rem;
-  }
-  
-  .navigation-btns {
-    flex-direction: column;
-  }
-  
-  .nav-btn {
-    width: 100%;
   }
   
   /* Modal fixes for mobile */
@@ -893,13 +955,12 @@ h1, h2, h3, h4 {
   }
   
   .disclaimer-content {
-    padding: 25px 20px;
     margin: 20px auto;
-    max-height: 85vh;
+    max-height: 94dvh;
   }
-  
+
   .disclaimer-header h2 {
-    font-size: 1.8rem;
+    font-size: 1.25rem;
   }
   
   .name-content,
@@ -943,7 +1004,7 @@ h1, h2, h3, h4 {
   }
   
   .timer-display {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
   
   /* Fix for small screens */
@@ -963,7 +1024,47 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Extra small screens */
+/* Extra small screens - copie de test-annales (576px) */
+@media (max-width: 576px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .hd-t {
+    display: none;
+  }
+
+  .header-actions .btn {
+    padding: 9px 13px;
+  }
+
+  .counter-info {
+    gap: 8px;
+  }
+
+  .progress-container {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+
+  .score-display {
+    font-size: 3rem;
+  }
+
+  .score-text {
+    font-size: 1.1rem;
+  }
+
+  .results-content {
+    padding: 20px 14px;
+  }
+
+  .results-actions .btn {
+    width: 100%;
+  }
+}
+
 @media (max-width: 480px) {
   .name-content,
   .password-content {
@@ -1403,18 +1504,20 @@ h1, h2, h3, h4 {
 <!-- Test Header -->
 <header class="test-header" style="display: none;">
   <div class="container">
-    <h1 data-i18n="test.titleGratuit">Test Civique Français</h1>
-    <p data-i18n="test.subGratuit">Examen blanc pour la carte de séjour pluriannuelle</p>
+    <div class="th-t">
+      <h1 data-i18n="test.titleGratuit">Test Civique Français</h1>
+      <p data-i18n="test.subGratuit">Examen blanc pour la carte de séjour pluriannuelle</p>
+    </div>
     <div class="header-actions">
       <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
       <button class="btn" onclick="showInstructions()">
-        <i class="fas fa-info-circle"></i> <span data-i18n="test.instructions">Instructions</span>
+        <i class="fas fa-info-circle"></i> <span class="hd-t" data-i18n="test.instructions">Instructions</span>
       </button>
       <button class="btn" onclick="restartTest()">
-        <i class="fas fa-redo"></i> <span data-i18n="test.restart">Recommencer</span>
+        <i class="fas fa-redo"></i> <span class="hd-t" data-i18n="test.restart">Recommencer</span>
       </button>
       <button class="btn btn-primary" onclick="goBackToHome()">
-        <i class="fas fa-home"></i> <span data-i18n="test.homeLong">Retour à l'accueil</span>
+        <i class="fas fa-home"></i> <span class="hd-t" data-i18n="test.homeLong">Retour à l'accueil</span>
       </button>
     </div>
   </div>
@@ -1462,20 +1565,18 @@ h1, h2, h3, h4 {
         <!-- Options will be inserted here by JavaScript -->
       </div>
       
-      <div class="navigation-btns">
-        <button class="btn nav-btn" id="prevBtn" onclick="previousQuestion()" disabled>
-          <i class="fas fa-arrow-left"></i> Question précédente
-        </button>
-        <button class="btn btn-primary nav-btn" id="nextBtn" onclick="nextQuestion()">
-          Question suivante <i class="fas fa-arrow-right"></i>
-        </button>
-      </div>
     </div>
-    
-    <!-- Submit Button -->
-    <div style="text-align: center; margin-top: 40px;">
-      <button class="btn btn-primary" id="submitBtn" onclick="submitTest()" style="padding: 18px 50px; font-size: 1.2rem; display: none;">
-        <i class="fas fa-paper-plane"></i> Soumettre le test
+
+    <!-- 底部操作栏 -->
+    <div class="action-bar">
+      <button class="btn nav-btn" id="prevBtn" onclick="previousQuestion()" disabled>
+        <i class="fas fa-arrow-left"></i> Précédente
+      </button>
+      <button class="btn btn-success nav-btn" id="submitBtn" onclick="submitTest()" style="display: none;">
+        <i class="fas fa-paper-plane"></i> Terminer le test
+      </button>
+      <button class="btn btn-primary nav-btn" id="nextBtn" onclick="nextQuestion()">
+        Question suivante <i class="fas fa-arrow-right"></i>
       </button>
     </div>
   </div>
@@ -2325,11 +2426,16 @@ function showQuestion(index) {
       input.checked = true;
     }
     
+    const letter = document.createElement('span');
+    letter.className = 'option-letter';
+    letter.textContent = 'ABCD'[optionIndex];
+
     const label = document.createElement('label');
     label.htmlFor = `option${optionIndex}`;
     label.textContent = option;
-    
+
     optionDiv.appendChild(input);
+    optionDiv.appendChild(letter);
     optionDiv.appendChild(label);
     
     optionDiv.addEventListener('click', () => {
