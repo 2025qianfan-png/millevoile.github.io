@@ -2108,25 +2108,32 @@ function applyMode() {
         });
     }
 
+    // 管理员只有一个统一界面：无论从公民考还是法语入口进来，全部 tab 都显示、
+    // 两门都能管（用户/课程数据本来就全量加载，不按入口过滤；筛选走界面内筛选器）。
+    // 入口 from 只决定默认 tab、返回目标与初始主题色，不限制能管什么。
+    // 管理员账号 modules 为空是正常的，不按科目权限判断，admin 无条件全通。
+    if (headerTitle) { headerTitle.dataset.i18n = 'header.title'; headerTitle.textContent = t('header.title'); }
     if (currentMode === 'francais') {
         if (backLink) { backLink.href = 'francais.html'; backLink.dataset.fallback = 'francais.html'; }
         if (backHomeText) { backHomeText.dataset.i18n = 'header.backFr'; backHomeText.textContent = t('header.backFr'); }
         document.body.setAttribute('data-theme', 'francais');
-        if (headerTitle) { headerTitle.dataset.i18n = 'header.titleFr'; headerTitle.textContent = t('header.titleFr'); }
     } else if (currentMode === 'civique') {
         if (backLink) { backLink.href = 'examen-civique.html'; backLink.dataset.fallback = 'examen-civique.html'; }
         if (backHomeText) { backHomeText.dataset.i18n = 'header.backCiv'; backHomeText.textContent = t('header.backCiv'); }
         document.body.setAttribute('data-theme', 'civique');
-        if (headerTitle) { headerTitle.dataset.i18n = 'header.titleCiv'; headerTitle.textContent = t('header.titleCiv'); }
     } else {
         if (backLink) { backLink.href = 'examen-civique.html'; backLink.dataset.fallback = 'examen-civique.html'; }
     }
 
     document.querySelectorAll('.admin-tab').forEach(tab => {
-        const scope = tab.dataset.scope;
-        const visible = scope === 'both' || currentMode === 'all' || scope === currentMode;
-        tab.classList.toggle('hidden', !visible);
+        tab.classList.remove('hidden');
     });
+    // 默认 tab 按入口：法语入口默认法语课程，公民考入口默认公民课程，无入口默认用户
+    const defaultTab = currentMode === 'francais' ? 'french-courses'
+        : currentMode === 'civique' ? 'civique-courses' : 'users';
+    currentTab = defaultTab;
+    document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === defaultTab));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + defaultTab));
     updateTabGroups();
     if (typeof updateMenuLabel === 'function') updateMenuLabel();
 }
