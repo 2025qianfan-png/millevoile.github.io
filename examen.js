@@ -48,7 +48,7 @@ function toast(m, t = 'info') {
   c.appendChild(e); setTimeout(() => e.remove(), 3500);
 }
 function verifyUser() {
-  const ROLES = ['stu', 'stu_fr', 'stu_all', 'teacher', 'admin']; // Examen blanc ouvert a tous les eleves : le menu francais l'affiche pour stu/stu_fr/stu_all, la porte ne doit pas les rejeter
+  const ROLES = ['stu_fr', 'stu_all', 'teacher', 'admin']; // Examen blanc de francais : reserve aux eleves/enseignants de francais (modules verifies par lang.js), stu (civique seul) refuse
   try {
     const raw = new URLSearchParams(location.search).get('token');
     if (!raw) throw 0;

@@ -4115,14 +4115,17 @@ window.onCalendarCourseClick = onCalendarCourseClick;
 function bindEvents() {
     // 返回上一页
     document.getElementById('backBtn').addEventListener('click', async () => {
-        if (window.MV && !(await MV.confirm({fr:'Retourner à la page précédente ?', zh:'返回上一页？', en:'Go back to the previous page?'}, '', 'warning'))) return;
+        // 返回按当前 tab 走（中途切 tab 后跟当前 tab），弹窗颜色同理；无 tab 信息才用 from 兜底
+        const _from = new URLSearchParams(window.location.search).get('from');
+        const _cur = (currentCat === 'francais' || currentCat === 'civique') ? currentCat
+            : ((_from === 'francais' || _from === 'civique') ? _from : null);
+        if (window.MV && !(await MV.confirm({fr:'Retourner à la page précédente ?', zh:'返回上一页？', en:'Go back to the previous page?'}, '', 'warning', _cur || 'civique'))) return;
         const modules = student.modules || [];
         const hasCivique = modules.includes('civique');
         const hasFrancais = modules.includes('francais');
 
-        const _from = new URLSearchParams(window.location.search).get('from');
-        if (_from === 'francais' || _from === 'civique') {
-            const _dest = _from === 'francais' ? 'francais.html' : 'examen-civique.html';
+        if (_cur) {
+            const _dest = _cur === 'francais' ? 'francais.html' : 'examen-civique.html';
             window.location.href = (window.MVWithToken ? MVWithToken(_dest) : _dest);
         } else if (window.history.length > 1) {
             window.history.back();

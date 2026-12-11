@@ -343,6 +343,7 @@ const translations = {
         loginHelp: "Contactez l'association si vous n'avez pas de compte",
         preRegisterLink: "Pas encore de compte ? Pré-inscrivez-vous en ligne",
         errorMessage: "Identifiant ou mot de passe incorrect",
+        noAccessMessage: "Votre compte n'a pas accès à l'examen civique. Veuillez vous connecter depuis la page de votre cours ou contacter l'association.",
         profileModalTitle: "Mon Profil",
         infoSectionTitle: "Informations du compte",
         editSectionTitle: "Modifier mes informations",
@@ -593,6 +594,7 @@ const translations = {
         loginHelp: "如果您没有账户，请联系协会",
         preRegisterLink: "还没有账户？在线预注册",
         errorMessage: "登录账号或密码错误",
+        noAccessMessage: "您的账号没有公民考试权限，请从您所报课程的页面登录，或联系协会。",
         profileModalTitle: "我的资料",
         infoSectionTitle: "账户信息",
         editSectionTitle: "修改我的信息",
@@ -839,6 +841,7 @@ const translations = {
         loginHelp: "Contact the association if you don't have an account",
         preRegisterLink: "No account yet? Pre-register online",
         errorMessage: "Incorrect username or password",
+        noAccessMessage: "Your account does not have access to the civic exam. Please sign in from your course page or contact the association.",
         profileModalTitle: "My Profile",
         infoSectionTitle: "Account information",
         editSectionTitle: "Edit my information",
@@ -1017,11 +1020,24 @@ function isAuthenticated() {
     return true;
 }
 
+// 公民考入口权限：管理员全通；modules 为权威字段（含 civique 才可进）；
+// modules 为空时按 role 兜底（stu/stu_all 与会员 user 可进，stu_fr 不可，teacher 无 modules 视为未分配公民考）。
+function hasCiviqueAccess(user) {
+    if (!user) return false;
+    if (user.role === 'admin') return true;
+    var mods = Array.isArray(user.modules) ? user.modules : [];
+    if (mods.length) return mods.includes('civique');
+    return user.role === 'stu' || user.role === 'stu_all' || user.role === 'user';
+}
+
 async function loginUser(name, password) {
     try {
         const student = await validateStudent(name, password);
         if (!student) {
             return { success: false, message: (translations[currentLang] || translations.fr).errorMessage };
+        }
+        if (!hasCiviqueAccess(student)) {
+            return { success: false, message: (translations[currentLang] || translations.fr).noAccessMessage };
         }
         const accessCheck = checkAccess(student, 'civique');
         if (!accessCheck.valid) {
@@ -1142,7 +1158,7 @@ function initAuthUI() {
                             <span>${t.teacherSpace || 'Espace intervenant'}</span>
                         </a>
                     `;
-               } else if (userRole === 'stu' || userRole === 'stu_all' || userRole === 'stu_fr') {
+               } else if (userRole === 'stu' || userRole === 'stu_all') {
                 roleMenuHtml = `
                     <a href="/student.html?cat=civique&from=civique&token=${encodeURIComponent(userToken)}" style="border-bottom: 1px solid var(--light-gray);">
                         <i class="fas fa-user-graduate"></i> 
@@ -1245,6 +1261,13 @@ async function handleLogin(event) {
         const student = await window.supabaseAuth.validateUser(name, password);
         if (!student) {
             errorMessageSpan.textContent = (translations[currentLang] || translations.fr).errorMessage;
+            errorDiv.style.display = 'flex';
+            loginBtn.disabled = false;
+            loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + (translations[currentLang] || translations.fr).loginBtnText;
+            return;
+        }
+        if (!hasCiviqueAccess(student)) {
+            errorMessageSpan.textContent = (translations[currentLang] || translations.fr).noAccessMessage;
             errorDiv.style.display = 'flex';
             loginBtn.disabled = false;
             loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + (translations[currentLang] || translations.fr).loginBtnText;

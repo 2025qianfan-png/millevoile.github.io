@@ -36,6 +36,8 @@
         '.mv-btn.p{background:#004080;color:#fff}.mv-btn.p:hover{background:#0066cc}',
         '.mv-btn.d{background:#e74c3c;color:#fff}',
         '.mv-btn.g{background:#eef2f7;color:#1f2a37;border:1px solid #d5dce5}',
+        '.mv-mdl.theme-francais{border-top-color:#e67e22}.mv-mdl.theme-francais .mv-mi2{color:#e67e22}.mv-mdl.theme-francais .mv-btn.p{background:#e67e22}.mv-mdl.theme-francais .mv-btn.p:hover{background:#f39c12}',
+        '.mv-mdl.theme-civique{border-top-color:#004080}.mv-mdl.theme-civique .mv-mi2{color:#004080}.mv-mdl.theme-civique .mv-btn.p{background:#004080}.mv-mdl.theme-civique .mv-btn.p:hover{background:#0066cc}',
         '@media (max-width:480px){.mv-mdl{padding:28px 20px}.mv-mdl h3{font-size:1.3rem}.mv-mi2{font-size:3rem}}'
     ].join('\n');
 
@@ -101,7 +103,9 @@
         var type = opts.type || 'info';
         var ov = ensureOverlay();
         var m = document.getElementById('mv-mdl');
-        m.className = 'mv-mdl' + (type === 'info' ? '' : ' ' + type);
+        // theme: 'francais' 橙色（法语课主题色 #e67e22）/ 'civique' 蓝色（公民考主题色 #004080）
+        var theme = (opts.theme === 'francais' || opts.theme === 'civique') ? ' theme-' + opts.theme : '';
+        m.className = 'mv-mdl' + (type === 'info' ? '' : ' ' + type) + theme;
         var icon = ICONS[type] || ICONS.info;
         var title = pick(opts.title);
         var msg = pick(opts.msg);
@@ -127,10 +131,10 @@
         return { ov: ov, mdl: m, mb: mb };
     }
 
-    function alert_(title, msg, type) {
+    function alert_(title, msg, type, theme) {
         return new Promise(function (resolve) {
             var l = LABELS[lang()];
-            var u = modal({ title: title || l.infoTitle, msg: msg, type: type || 'info' });
+            var u = modal({ title: title || l.infoTitle, msg: msg, type: type || 'info', theme: theme });
             var b = document.createElement('button');
             b.className = 'mv-btn p';
             b.textContent = 'OK';
@@ -142,10 +146,10 @@
         });
     }
 
-    function confirm_(title, msg, type) {
+    function confirm_(title, msg, type, theme) {
         return new Promise(function (resolve) {
             var l = LABELS[lang()];
-            var u = modal({ title: title || l.confirmTitle, msg: msg, type: type || 'warning' });
+            var u = modal({ title: title || l.confirmTitle, msg: msg, type: type || 'warning', theme: theme });
             var cancel = document.createElement('button');
             cancel.className = 'mv-btn g';
             cancel.innerHTML = '<i class="fas fa-times"></i> ' + l.cancel;

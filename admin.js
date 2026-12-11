@@ -2078,6 +2078,17 @@ function applyLanguage() {
 }
 
 
+// 当前课程主题：当前 tab 的 data-theme 优先，其次入口模式 from，默认公民考蓝
+function adminCurrentTheme() {
+    var active = document.querySelector('.tab-content.active');
+    if (active && active.id === 'tab-french-courses') return 'francais';
+    if (active && active.id === 'tab-civique-courses') return 'civique';
+    if (currentMode === 'francais' || currentMode === 'civique') return currentMode;
+    var th = active && active.dataset ? active.dataset.theme : null;
+    if (th === 'francais' || th === 'civique') return th;
+    return 'civique';
+}
+
 function applyMode() {
     const backLink = document.getElementById('backHomeLink');
     const backHomeText = document.getElementById('backHomeText');
@@ -2087,10 +2098,13 @@ function applyMode() {
     // repli = la page du mode courant, si aucun historique (ouverture directe).
     if (backLink && !backLink.dataset.backBound) {
         backLink.dataset.backBound = '1';
-        backLink.addEventListener('click', function (e) {
+        backLink.addEventListener('click', async function (e) {
             e.preventDefault();
-            if (window.history.length > 1) { window.history.back(); return; }
-            window.location.href = (window.MVWithToken ? MVWithToken(backLink.dataset.fallback || 'examen-civique.html') : (backLink.dataset.fallback || 'examen-civique.html'));
+            // 返回按当前 tab/模式走：法语橙、公民考蓝，目标主页同理
+            var _theme = adminCurrentTheme();
+            if (window.MV && !(await MV.confirm({fr:'Retourner à la page précédente ?', zh:'返回上一页？', en:'Go back to the previous page?'}, '', 'warning', _theme))) return;
+            var _dest = _theme === 'francais' ? 'francais.html' : 'examen-civique.html';
+            window.location.href = (window.MVWithToken ? MVWithToken(_dest) : _dest);
         });
     }
 
@@ -2229,9 +2243,11 @@ function bindGlobalEvents() {
         if (renderers[key]) renderers[key]();
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+        var _theme = adminCurrentTheme();
+        if (window.MV && !(await MV.confirm({fr:'Se déconnecter ?', zh:'退出登录？', en:'Log out?'}, '', 'warning', _theme))) return;
         sessionStorage.clear();
-        window.location.href = 'examen-civique.html';
+        window.location.href = _theme === 'francais' ? 'francais.html' : 'examen-civique.html';
     });
 
     // 用户

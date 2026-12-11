@@ -99,6 +99,7 @@ const dict = {
         loginBtnText: "Se connecter",
         loginHelp: "Contactez l'association si vous n'avez pas de compte",
         errorMessage: "Identifiant ou mot de passe incorrect",
+        noAccessMessage: "Votre compte n'a pas accès aux cours de français. Veuillez vous connecter depuis la page de votre cours ou contacter l'association.",
         profileModalTitle: "Mon Profil",
         infoSectionTitle: "Informations du compte",
         typeLabel: "Type",
@@ -261,6 +262,7 @@ const dict = {
         loginBtnText: "登录",
         loginHelp: "如果没有账户请联系协会",
         errorMessage: "登录账号或密码错误",
+        noAccessMessage: "您的账号没有法语课程权限，请从您所报课程的页面登录，或联系协会。",
         profileModalTitle: "我的账户",
         infoSectionTitle: "账户信息",
         typeLabel: "类型",
@@ -449,6 +451,7 @@ const dict = {
         loginBtnText: "Log in",
         loginHelp: "Contact the association if you do not have an account",
         errorMessage: "Incorrect username or password",
+        noAccessMessage: "Your account does not have access to the French courses. Please sign in from your course page or contact the association.",
         profileModalTitle: "My Profile",
         infoSectionTitle: "Account information",
         typeLabel: "Type",
@@ -624,6 +627,7 @@ function updateUIForUser() {
             name: user.name,
             role: user.role,
             type: user.type || 'n',
+            modules: user.modules || [],
             expiry: user.expiry || user.timer
         };
         const token = btoa(encodeURIComponent(JSON.stringify(tokenData)));
@@ -635,7 +639,7 @@ function updateUIForUser() {
             roleMenu.innerHTML = `<a href="../admin.html?from=francais&token=${token}&from=francais"><i class="fas fa-cog"></i> ${t.roleAdmin || 'Administration'}</a>`;
         } else if (user.role === 'teacher') {
             roleMenu.innerHTML = `<a href="../teacher.html?cat=francais&from=francais&token=${token}"><i class="fas fa-chalkboard-user"></i> ${t.roleTeacher || 'Espace intervenant'}</a>`;
-        } else if (user.role === 'stu' || user.role === 'stu_fr' || user.role === 'stu_all') {
+        } else if (user.role === 'stu_fr' || user.role === 'stu_all') {
             roleMenu.innerHTML = `<a href="../student.html?cat=francais&from=francais&token=${token}"><i class="fas fa-user-graduate"></i> ${t.roleStudent || 'Espace étudiant'}</a>` +
                 `<a href="/examen/?token=${token}"><i class="fas fa-flag-checkered"></i> ${t.roleExam || 'Examen blanc'}</a>`;
         } else {
@@ -656,6 +660,16 @@ function closeLoginModal() {
     document.getElementById('loginModal').classList.remove('show');
 }
 
+// 法语入口权限：管理员全通；modules 为权威字段（含 francais 才可进）；
+// modules 为空时按 role 兜底（stu_fr/stu_all 可进，stu/user 不可，teacher 无 modules 视为未分配法语）。
+function hasFrancaisAccess(user) {
+    if (!user) return false;
+    if (user.role === 'admin') return true;
+    var mods = Array.isArray(user.modules) ? user.modules : [];
+    if (mods.length) return mods.includes('francais');
+    return user.role === 'stu_fr' || user.role === 'stu_all';
+}
+
 async function handleLogin(event) {
     event.preventDefault();
     const name = document.getElementById('loginName').value.trim();
@@ -670,11 +684,10 @@ async function handleLogin(event) {
         return;
     }
 
-    // 🔥 只允许 stu_fr / stu_all / teacher / admin 登录
-    const allowedRoles = ['stu_fr', 'stu_all', 'teacher', 'admin'];
-    if (!allowedRoles.includes(user.role)) {
+    // 🔥 不是法语的学生/老师在法语这边登录不了（直接拒绝，明确提示，不是密码错误）
+    if (!hasFrancaisAccess(user)) {
         errorEl.style.display = 'block';
-        errorEl.querySelector('span').textContent = L('errorMessage');
+        errorEl.querySelector('span').textContent = L('noAccessMessage');
         return;
     }
 
@@ -684,6 +697,7 @@ async function handleLogin(event) {
         role: user.role || 'stu_fr',
         type: user.type || 'n',
         expiry: user.french_timer || user.timer,
+        modules: user.modules || [],
         level: user.level || 'A1'
     };
     localStorage.setItem('french_user', JSON.stringify(currentUser));
@@ -892,6 +906,10 @@ function handleExamClick(event, examId) {
         openLoginModal();
         return;
     }
+    if (!hasFrancaisAccess(user) && !(user.role === 'teacher' && !user.modules)) {
+        showToast(L('noAccessMessage'), 'warning');
+        return;
+    }
 
     openDevelopingModal();
 }
@@ -989,6 +1007,7 @@ function handleResourceClick(event, type) {
         name: user.name,
         role: user.role,
         type: user.type || 'n',
+        modules: user.modules || [],
         expiry: user.expiry || user.timer
     };
     const token = btoa(encodeURIComponent(JSON.stringify(tokenData)));

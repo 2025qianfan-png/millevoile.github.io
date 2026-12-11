@@ -1599,3 +1599,114 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+
+/* ============================================================================
+   MV Subject Gate — 科目权限门控（法语 / 公民考）
+   规则：不是法语的学生/老师用不了法语内容，只报法语的用不了公民考内容，
+   双门两边都能用，管理员全通。登录入口已分别拒绝（francais.js /
+   examen-civique.js），这里再挡直接带 token 进内容页的越界访问。
+   判断：token.role=admin 放行；token.modules 非空为权威；为空按 role 兜底
+   （stu=公民考、stu_fr=法语、stu_all=双门、user 会员=公民考）；
+   teacher 无 modules 时按 id 查 users 表确认，查不到保守拒绝。
+   无 token 时不介入（各页原有未登录处理不变）；免费测试不门控。
+   ========================================================================== */
+(function () {
+    'use strict';
+    var FR = ['ecoute', 'lecture', 'grammaire', 'ecriture', 'tcf-oral', 'examen', 'developpement'];
+    function subjectForPath() {
+        var p = (window.location.pathname || '').toLowerCase();
+        var seg = p.split('/').filter(Boolean);
+        var last = seg.length ? seg[seg.length - 1].replace(/\.html$/, '') : '';
+        var first = seg.length ? seg[0] : '';
+        var name = (last && last !== 'index') ? last : first;
+        if (FR.indexOf(name) !== -1) return 'francais';
+        if (name === 'dashboard-etudiant' || name === 'game' ||
+            name.indexOf('test-etudiant') === 0 || name.indexOf('test-annales') === 0 ||
+            name.indexOf('test-situation') === 0 || name.indexOf('test-rapide-') === 0 ||
+            name.indexOf('thematique-') === 0 || name.indexOf('astuces-examen-') === 0 ||
+            name.indexOf('flashcards-unit') === 0) return 'civique';
+        return null;
+    }
+    function decision(user, subject) {
+        if (!user) return 'deny';
+        if (user.role === 'admin') return 'allow';
+        var mods = Array.isArray(user.modules) ? user.modules : [];
+        if (mods.length) return mods.indexOf(subject) !== -1 ? 'allow' : 'deny';
+        if (user.role === 'stu_all') return 'allow';
+        if (user.role === 'stu') return subject === 'civique' ? 'allow' : 'deny';
+        if (user.role === 'stu_fr') return subject === 'francais' ? 'allow' : 'deny';
+        if (user.role === 'user') return subject === 'civique' ? 'allow' : 'deny';
+        if (user.role === 'teacher') return 'unknown';
+        return 'deny';
+    }
+    window.MVSubjectAccess = decision;
+    var subject = subjectForPath();
+    if (!subject) return;
+    var token = null;
+    try { token = new URLSearchParams(window.location.search).get('token'); } catch (e) {}
+    if (!token) return;
+    var user = null;
+    try { user = JSON.parse(decodeURIComponent(atob(token))); }
+    catch (e) { try { user = JSON.parse(atob(token)); } catch (e2) { return; } }
+    if (!user) return;
+    var d = decision(user, subject);
+    if (d === 'allow') return;
+    // 先遮住内容，避免无权限内容闪现/被操作
+    try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+    function lang() {
+        try {
+            var v = String(localStorage.getItem('siteLang') || 'fr').toLowerCase();
+            if (v.indexOf('zh') === 0) return 'zh';
+            if (v.indexOf('en') === 0) return 'en';
+        } catch (e) {}
+        return 'fr';
+    }
+    function showDeny() {
+        var l = lang();
+        var fr = subject === 'francais';
+        var title = fr
+            ? { fr: 'Accès réservé aux cours de français', zh: '仅限法语课程学员', en: 'Reserved for French course students' }
+            : { fr: 'Accès réservé à l\'examen civique', zh: '仅限公民考试学员', en: 'Reserved for civic exam students' };
+        var msg = fr
+            ? { fr: 'Votre compte n\'a pas accès à ce contenu. Veuillez retourner à la page de votre cours ou contacter l\'association.', zh: '您的账号没有这部分内容的权限，请返回您所报课程的页面，或联系协会。', en: 'Your account does not have access to this content. Please return to your course page or contact the association.' }
+            : { fr: 'Votre compte n\'a pas accès à ce contenu. Veuillez retourner à la page de votre cours ou contacter l\'association.', zh: '您的账号没有这部分内容的权限，请返回您所报课程的页面，或联系协会。', en: 'Your account does not have access to this content. Please return to your course page or contact the association.' };
+        var btn = { fr: 'Retour à mon cours', zh: '返回我的课程', en: 'Back to my course' };
+        var dest = fr ? '/examen-civique/' : '/francais/';
+        if (window.MVWithToken) dest = MVWithToken(dest);
+        var color = fr ? '#e67e22' : '#004080';
+        function render() {
+            document.documentElement.style.visibility = '';
+            var ov = document.createElement('div');
+            ov.setAttribute('role', 'dialog');
+            ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Montserrat,Open Sans,system-ui,sans-serif';
+            ov.innerHTML = '<div style="background:#fff;border-radius:12px;padding:34px 28px;max-width:500px;width:100%;text-align:center;border-top:8px solid ' + color + ';box-shadow:0 25px 80px rgba(0,0,0,.4)">' +
+                '<h3 style="margin:0 0 10px;color:#1f2a37;font-size:1.4rem;line-height:1.3"></h3>' +
+                '<p style="color:#666;font-size:1rem;line-height:1.6;margin:0"></p>' +
+                '<a style="display:block;margin-top:22px;padding:12px 16px;border-radius:8px;background:' + color + ';color:#fff;font-weight:600;text-decoration:none;min-height:44px;line-height:20px"></a></div>';
+            ov.querySelector('h3').textContent = title[l];
+            ov.querySelector('p').textContent = msg[l];
+            var a = ov.querySelector('a');
+            a.textContent = btn[l];
+            a.href = dest;
+            document.body.appendChild(ov);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+        else render();
+    }
+    if (d === 'deny') { showDeny(); return; }
+    // teacher 且 token 无 modules：查 users 表确认，查不到保守拒绝
+    function lookup() {
+        var id = user.userId || user.id;
+        if (!id || !window.supabaseAuth || !window.supabaseAuth.getSupabaseClient) { showDeny(); return; }
+        try {
+            window.supabaseAuth.getSupabaseClient().from('users').select('role,modules').eq('id', id).single()
+                .then(function (r) {
+                    if (r && !r.error && r.data && decision(r.data, subject) === 'allow') {
+                        document.documentElement.style.visibility = '';
+                    } else showDeny();
+                }, showDeny);
+        } catch (e) { showDeny(); }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lookup);
+    else lookup();
+})();
