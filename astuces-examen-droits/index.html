@@ -851,8 +851,8 @@
     <!-- Header -->
     <header class="main-header">
         <div class="container">
-            <h1>Droits fondamentaux, obligations et devoirs des personnes résidant en France</h1>
-            <p>Association Mille Voiles - Droits, devoirs et protection des personnes</p>
+            <h1 id="pageTitle">Droits fondamentaux, obligations et devoirs des personnes résidant en France</h1>
+            <p id="pageSubtitle">Association Mille Voiles - Droits, devoirs et protection des personnes</p>
         </div>
     </header>
 
@@ -860,7 +860,7 @@
     <nav class="main-nav">
         <div class="container">
             <a href="../thematique-droits/" class="back-home">
-                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                <i class="fas fa-arrow-left"></i> <span id="backHome">Retour à l'accueil</span>
             </a>
             <!-- Language Control -->
             <div class="language-control">
@@ -869,6 +869,9 @@
                 </button>
                 <button class="lang-btn" data-lang="zh">
                     <i class="fas fa-language"></i> 中文
+                </button>
+                <button class="lang-btn" data-lang="en">
+                    <i class="fas fa-language"></i> EN
                 </button>
             </div>
         </div>
@@ -890,9 +893,9 @@
                     <table class="full-table">
                         <thead>
                             <tr>
-                                <th id="thConcept">概念</th>
-                                <th id="thCorrect">正确关键词（✅）</th>
-                                <th id="thIncorrect">错误关键词（❌）</th>
+                                <th id="thConcept">Concept</th>
+                                <th id="thCorrect">Mots-clés corrects (✅)</th>
+                                <th id="thIncorrect">Mots-clés incorrects (❌)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1725,7 +1728,7 @@
     <footer class="main-footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
+                <p id="footerCopy">&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
             </div>
         </div>
     </footer>
@@ -1764,12 +1767,16 @@
         // 语言数据
         const translations = {
             fr: {
+                pageTitle: "Droits fondamentaux, obligations et devoirs des personnes résidant en France",
+                pageSubtitle: "Association Mille Voiles - Droits, devoirs et protection des personnes",
+                backHome: "Retour à l'accueil",
+                footerCopy: "© 2025 Association Mille Voiles - Tous droits réservés.",
                 // 表格标题
                 tableTitle: "Droits fondamentaux et obligations - Tableau ultime",
                 tableSubtitle: "Mémo instantané pour l'examen - Distinguez rapidement les bonnes et mauvaises réponses",
-                thConcept: "概念",
-                thCorrect: "正确关键词（✅）",
-                thIncorrect: "错误关键词（❌）",
+                thConcept: "Concept",
+                thCorrect: "Mots-clés corrects (✅)",
+                thIncorrect: "Mots-clés incorrects (❌)",
                 
                 // 概念列
                 conceptViolence: "Violence (physique / psychologique)",
@@ -1808,6 +1815,10 @@
             },
             
             zh: {
+                pageTitle: "在法居住人员的基本权利、义务与责任",
+                pageSubtitle: "千帆协会 - 人员权利、义务与保护",
+                backHome: "返回首页",
+                footerCopy: "© 2025 千帆协会 - 版权所有。",
                 // 表格标题
                 tableTitle: "基本权利和义务 - 终极表格",
                 tableSubtitle: "考试即时备忘录 - 快速区分正确和错误答案",
@@ -1848,9 +1859,45 @@
                 tip2Title: "明确的禁令",
                 tip2Text: "记住什么是严格禁止的：暴力、骚扰、购买性行为、不援助、污染。",
                 tip3Title: "自由同意",
-                tip3Text: "同意必须是自由、知情和可撤销的。任何强迫、强制或自动的都是错误的。"
+                tip3Text: "同意必须是自由、知情和可撤销的。任何强迫、强制或自动的都是错误的。",
+            
+            en: {
+                pageTitle: "Fundamental rights, obligations and duties of people living in France",
+                pageSubtitle: "Mille Voiles Association – Rights, duties and protection of people",
+                backHome: "Back to home",
+                footerCopy: "© 2025 Mille Voiles Association - All rights reserved.",
+                tableTitle: "Fundamental rights and obligations – Ultimate table",
+                tableSubtitle: "Instant memo for the exam – Quickly tell right answers from wrong ones",
+                thConcept: "Concept",
+                thCorrect: "Correct keywords (✅)",
+                thIncorrect: "Incorrect keywords (❌)",
+                conceptViolence: "Violence (physical / psychological)",
+                tipsTitle: "Quick memorisation tips",
+                tips1: "See 'violence / harassment / assault' → Look for 'forbidden / punished'",
+                tips2: "See 'consent' → Look for 'free / informed / revocable'",
+                tips3: "See 'fundamental rights' → Look for 'Constitution / State / protection'",
+                tips4: "See 'danger' → 'report / call / do not ignore'",
+                tipsDesc: "These associations will help you quickly identify the right answers during the exam.",
+                mindmapTitle: "Fundamental rights and obligations – Visual landmarks",
+                mindmapSubtitle: "Visualise the fundamental rights and obligations of people living in France",
+                mindmap1Title: "Fundamental Rights",
+                mindmap2Title: "Obligations and duties of people living in France",
+                scenarioTitle: "Tips for scenario questions",
+                scenarioSubtitle: "Recognise the common traps in exam questions",
+                dontTitle: "Keywords to avoid (almost always wrong)",
+                doTitle: "Correct phrasings (almost always right)",
+                adviceTitle: "Exam tip",
+                adviceText: "When it comes to rights and duties, always think about protecting people and respecting the rules. Answers that protect vulnerable people, respect human dignity and promote safety are usually correct.",
+                tip1Title: "Protection first",
+                tip1Text: "Answers that talk about protection (children, vulnerable people, the environment) are almost always correct.",
+                tip2Title: "Clear prohibitions",
+                tip2Text: "Memorise what is strictly forbidden: violence, harassment, buying a sexual act, failure to assist, pollution.",
+                tip3Title: "Free consent",
+                tip3Text: "Consent must always be free, informed and revocable. Anything forced, compulsory or automatic is wrong.",
+            }
             }
         };
+        if (window.MVLang) MVLang.register(translations);
 
         let currentLanguage = (window.MVLang ? MVLang.get() : 'fr');
         
@@ -1942,23 +1989,18 @@
 
         // 更新语言
         function updateLanguage(lang) {
-            const translation = translations[lang];
+            const translation = translations[lang] || translations.fr;
             
             // 更新所有文本内容
             updateTextContent(translation);
             
-            // 更新表格标题
+            // 表头 thConcept/thCorrect/thIncorrect 已进字典，由 updateTextContent 按语言写入；
+            // 这里只控制中文注释 .keyword-text.zh 的显隐（仅中文模式显示）。
             if (lang === 'zh') {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'block';
                 });
             } else {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'none';
                 });

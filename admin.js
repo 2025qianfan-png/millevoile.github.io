@@ -389,6 +389,20 @@ const I18N = {
         'meeting.errHttp': '⚠️ Le lien doit commencer par http',
         'meeting.errSave': 'Erreur lors de l\'enregistrement',
         'meeting.refreshed': 'Liens rafraîchis ✓',
+        'form.permN': 'N — Naturalisation',
+        'form.permR': 'R — Carte 10 ans',
+        'form.permM': 'M — Carte pluriannuelle',
+        'form.permT': 'T — Tous droits',
+        'form.payWechat': 'WeChat',
+        'form.payAlipay': 'Alipay',
+        'form.payXhs': 'Xiaohongshu',
+        'form.payCb': 'CB',
+        'msg.creditInsuff': '⚠️ Crédits insuffisants pour :\n\n',
+        'msg.creditLack': '(manque {diff}h)',
+        'msg.creditContinue': '\nContinuer quand même ? Les crédits seront mis à 0.',
+        'msg.creditEditInsuff': '⚠️ Crédits insuffisants pour les modifications :\n\n',
+        'msg.creditEditLine': '{current}h disponibles, {needed}h nécessaires (manque {diff}h)',
+
     },
 
     zh: {
@@ -717,6 +731,20 @@ const I18N = {
         'meeting.errHttp': '⚠️ 链接必须以 http 开头',
         'meeting.errSave': '保存失败',
         'meeting.refreshed': '链接已刷新 ✓',
+        'form.permN': 'N — 入籍',
+        'form.permR': 'R — 十年卡',
+        'form.permM': 'M — 多年卡',
+        'form.permT': 'T — 全部权限',
+        'form.payWechat': '微信',
+        'form.payAlipay': '支付宝',
+        'form.payXhs': '小红书',
+        'form.payCb': '银行卡',
+        'msg.creditInsuff': '⚠️ 以下学员课时不足：\n\n',
+        'msg.creditLack': '(缺 {diff}h)',
+        'msg.creditContinue': '\n仍要继续吗？课时将被归零。',
+        'msg.creditEditInsuff': '⚠️ 以下学员课时不足以完成修改：\n\n',
+        'msg.creditEditLine': '{current}h 可用, 需要 {needed}h (缺 {diff}h)',
+
     },
     en: {
         'header.title': 'Administration',
@@ -1026,8 +1054,22 @@ const I18N = {
         'meeting.refreshed': 'Links refreshed ✓',
         'days': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
         'daysFull': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        'form.permN': 'N — Naturalisation',
+        'form.permR': 'R — 10-year card',
+        'form.permM': 'M — Multi-year card',
+        'form.permT': 'T — All rights',
+        'form.payWechat': 'WeChat',
+        'form.payAlipay': 'Alipay',
+        'form.payXhs': 'Xiaohongshu',
+        'form.payCb': 'CB',
+        'msg.creditInsuff': '⚠️ Insufficient credits for:\n\n',
+        'msg.creditLack': '(missing {diff}h)',
+        'msg.creditContinue': '\nContinue anyway? Credits will be set to 0.',
+        'msg.creditEditInsuff': '⚠️ Insufficient credits for the changes:\n\n',
+        'msg.creditEditLine': '{current}h available, {needed}h required (missing {diff}h)',
     }
 };
+if (window.MVLang) MVLang.register(I18N);
 
 // Dictionnaire de page enregistré auprès de lang.js : les clés de cette page
 // sont connues de lang.js (plus de « clé manquante ») et suivent siteLang (fr/zh/en).
@@ -1043,6 +1085,13 @@ function t(key, params) {
         });
     }
     return str;
+}
+
+// Valeur localisée {fr, zh, en} (ou chaîne neutre) -> texte de la langue courante.
+function L3(v) {
+    if (v === undefined || v === null) return '';
+    if (typeof v === 'string') return v;
+    return v[currentLang] || v.fr || v.zh || v.en || '';
 }
 
 function getMonday(d) {
@@ -1066,48 +1115,48 @@ window.setLang = setLang;
 // 课程类型配置
 // ============================================================
 const CIVIQUE_TYPES = {
-    rootCode: 'ec', rootName: '1️⃣ 公民考试',
+    rootCode: 'ec', rootName: { fr: '1️⃣ Examen civique', zh: '1️⃣ 公民考试', en: '1️⃣ Civic exam' },
     children: [
-        { name: '➡️ 全能班', code: 'ec1', children: [
-            { name: '十年卡全能班', code: 'ec110' },
-            { name: '四年卡全能班', code: 'ec14' },
-            { name: '入籍全能班', code: 'ec1f' }
+        { name: { fr: '➡️ Complet', zh: '➡️ 全能班', en: '➡️ Full course' }, code: 'ec1', children: [
+            { name: { fr: 'Carte 10 ans - Complet', zh: '十年卡全能班', en: '10-year card – Full course' }, code: 'ec110' },
+            { name: { fr: 'Carte 4 ans - Complet', zh: '四年卡全能班', en: '4-year card – Full course' }, code: 'ec14' },
+            { name: { fr: 'Naturalisation - Complet', zh: '入籍全能班', en: 'Naturalisation – Full course' }, code: 'ec1f' }
         ]},
-        { name: '➡️ 速成班', code: 'ec2', children: [
-            { name: '十年卡速成', code: 'ec210' },
-            { name: '四年卡速成', code: 'ec24' },
-            { name: '入籍速成', code: 'ec2f' }
+        { name: { fr: '➡️ Accéléré', zh: '➡️ 速成班', en: '➡️ Intensive' }, code: 'ec2', children: [
+            { name: { fr: 'Carte 10 ans - Accéléré', zh: '十年卡速成', en: '10-year card – Intensive' }, code: 'ec210' },
+            { name: { fr: 'Carte 4 ans - Accéléré', zh: '四年卡速成', en: '4-year card – Intensive' }, code: 'ec24' },
+            { name: { fr: 'Naturalisation - Accéléré', zh: '入籍速成', en: 'Naturalisation – Intensive' }, code: 'ec2f' }
         ]},
-        { name: '➡️ 自选班', code: 'ec3', children: [
-            { name: '十年卡自选', code: 'ec310' },
-            { name: '四年卡自选', code: 'ec34' },
-            { name: '入籍自选', code: 'ec3f' }
+        { name: { fr: '➡️ À la carte', zh: '➡️ 自选班', en: '➡️ À la carte' }, code: 'ec3', children: [
+            { name: { fr: 'Carte 10 ans - À la carte', zh: '十年卡自选', en: '10-year card – À la carte' }, code: 'ec310' },
+            { name: { fr: 'Carte 4 ans - À la carte', zh: '四年卡自选', en: '4-year card – À la carte' }, code: 'ec34' },
+            { name: { fr: 'Naturalisation - À la carte', zh: '入籍自选', en: 'Naturalisation – À la carte' }, code: 'ec3f' }
         ]},
-        { name: '➡️ 模拟考试', code: 'ex', children: [
-            { name: '四年卡模拟考试', code: 'ex4' },
-            { name: '十年卡模拟考试', code: 'ex10' },
-            { name: '入籍模拟考试', code: 'exf' }
+        { name: { fr: '➡️ Examen blanc', zh: '➡️ 模拟考试', en: '➡️ Mock exam' }, code: 'ex', children: [
+            { name: { fr: 'Examen blanc - Carte 4 ans', zh: '四年卡模拟考试', en: 'Mock exam – 4-year card' }, code: 'ex4' },
+            { name: { fr: 'Examen blanc - Carte 10 ans', zh: '十年卡模拟考试', en: 'Mock exam – 10-year card' }, code: 'ex10' },
+            { name: { fr: 'Examen blanc - Naturalisation', zh: '入籍模拟考试', en: 'Mock exam – Naturalisation' }, code: 'exf' }
         ]}
     ]
 };
 
 const FRENCH_TYPES = [
-    { name: '🌱 Débutant A1-A2', code: 'beginner' },
-    { name: '📈 Intermédiaire B1-B2', code: 'intermediate' },
-    { name: '🎯 Avancé C1-C2', code: 'advanced' },
-    { name: '💼 Français des affaires', code: 'business' },
-    { name: '📝 Préparation DELF', code: 'delf' },
-    { name: '📝 Préparation DALF', code: 'dalf' },
-    { name: '📝 Préparation TCF', code: 'tcf' },
-    { name: '📝 Préparation TCF IRN', code: 'tcf_irn' }
+    { name: { fr: '🌱 Débutant A1-A2', zh: '🌱 初级 A1-A2', en: '🌱 Beginner A1-A2' }, code: 'beginner' },
+    { name: { fr: '📈 Intermédiaire B1-B2', zh: '📈 中级 B1-B2', en: '📈 Intermediate B1-B2' }, code: 'intermediate' },
+    { name: { fr: '🎯 Avancé C1-C2', zh: '🎯 高级 C1-C2', en: '🎯 Advanced C1-C2' }, code: 'advanced' },
+    { name: { fr: '💼 Français des affaires', zh: '💼 商务法语', en: '💼 Business French' }, code: 'business' },
+    { name: { fr: '📝 Préparation DELF', zh: '📝 DELF 备考', en: '📝 DELF preparation' }, code: 'delf' },
+    { name: { fr: '📝 Préparation DALF', zh: '📝 DALF 备考', en: '📝 DALF preparation' }, code: 'dalf' },
+    { name: { fr: '📝 Préparation TCF', zh: '📝 TCF 备考', en: '📝 TCF preparation' }, code: 'tcf' },
+    { name: { fr: '📝 Préparation TCF IRN', zh: '📝 TCF IRN 备考', en: '📝 TCF IRN preparation' }, code: 'tcf_irn' }
 ];
 
 const STUDENT_EXAM_TYPES = {
     civique: [
-        { code: 'civique', label: '📘 公民考试' },
-        { code: '4ans', label: '🎫 四年卡' },
-        { code: '10ans', label: '📚 十年卡' },
-        { code: 'nationalite', label: '🛂 入籍' }
+        { code: 'civique', label: { fr: '📘 Examen civique', zh: '📘 公民考试', en: '📘 Civic exam' } },
+        { code: '4ans', label: { fr: '🎫 Carte 4 ans', zh: '🎫 四年卡', en: '🎫 4-year card' } },
+        { code: '10ans', label: { fr: '📚 Carte 10 ans', zh: '📚 十年卡', en: '📚 10-year card' } },
+        { code: 'nationalite', label: { fr: '🛂 Naturalisation', zh: '🛂 入籍', en: '🛂 Naturalisation' } }
     ],
     francais: [
         { code: 'tcf_irn', label: '📝 TCF IRN' },
@@ -1248,27 +1297,41 @@ function isExpired(user) {
 function getCiviqueTypeText(code) {
     if (!code) return '—';
     const map = {
-        'ec': '1️⃣ 公民考试', 'ec110': '📚 十年卡全能班', 'ec14': '🎫 四年卡全能班', 'ec1f': '🛂 入籍全能班',
-        'ec210': '📚 十年卡速成', 'ec24': '🎫 四年卡速成', 'ec2f': '🛂 入籍速成',
-        'ec310': '📚 十年卡自选', 'ec34': '🎫 四年卡自选', 'ec3f': '🛂 入籍自选',
-        'ex4': '📝 四年卡模拟考试', 'ex10': '📝 十年卡模拟考试', 'exf': '📝 入籍模拟考试'
+        'ec': { fr: '1️⃣ Examen civique', zh: '1️⃣ 公民考试', en: '1️⃣ Civic exam' },
+        'ec110': { fr: '📚 Carte 10 ans - Complet', zh: '📚 十年卡全能班', en: '📚 10-year card – Full course' },
+        'ec14': { fr: '🎫 Carte 4 ans - Complet', zh: '🎫 四年卡全能班', en: '🎫 4-year card – Full course' },
+        'ec1f': { fr: '🛂 Naturalisation - Complet', zh: '🛂 入籍全能班', en: '🛂 Naturalisation – Full course' },
+        'ec210': { fr: '📚 Carte 10 ans - Accéléré', zh: '📚 十年卡速成', en: '📚 10-year card – Intensive' },
+        'ec24': { fr: '🎫 Carte 4 ans - Accéléré', zh: '🎫 四年卡速成', en: '🎫 4-year card – Intensive' },
+        'ec2f': { fr: '🛂 Naturalisation - Accéléré', zh: '🛂 入籍速成', en: '🛂 Naturalisation – Intensive' },
+        'ec310': { fr: '📚 Carte 10 ans - À la carte', zh: '📚 十年卡自选', en: '📚 10-year card – À la carte' },
+        'ec34': { fr: '🎫 Carte 4 ans - À la carte', zh: '🎫 四年卡自选', en: '🎫 4-year card – À la carte' },
+        'ec3f': { fr: '🛂 Naturalisation - À la carte', zh: '🛂 入籍自选', en: '🛂 Naturalisation – À la carte' },
+        'ex4': { fr: '📝 Examen blanc - Carte 4 ans', zh: '📝 四年卡模拟考试', en: '📝 Mock exam – 4-year card' },
+        'ex10': { fr: '📝 Examen blanc - Carte 10 ans', zh: '📝 十年卡模拟考试', en: '📝 Mock exam – 10-year card' },
+        'exf': { fr: '📝 Examen blanc - Naturalisation', zh: '📝 入籍模拟考试', en: '📝 Mock exam – Naturalisation' }
     };
-    return map[code] || code;
+    const v = map[code];
+    return v ? L3(v) : code;
 }
 
 function getFrenchTypeText(code) {
     const map = {
-        'beginner': '🌱 Débutant', 'intermediate': '📈 Intermédiaire', 'advanced': '🎯 Avancé',
-        'business': '💼 Affaires', 'delf': '📝 DELF', 'dalf': '📝 DALF',
+        'beginner': { fr: '🌱 Débutant', zh: '🌱 初级', en: '🌱 Beginner' },
+        'intermediate': { fr: '📈 Intermédiaire', zh: '📈 中级', en: '📈 Intermediate' },
+        'advanced': { fr: '🎯 Avancé', zh: '🎯 高级', en: '🎯 Advanced' },
+        'business': { fr: '💼 Affaires', zh: '💼 商务', en: '💼 Business' },
+        'delf': '📝 DELF', 'dalf': '📝 DALF',
         'tcf': '📝 TCF', 'tcf_irn': '📝 TCF IRN'
     };
-    return map[code] || code || '—';
+    const v = map[code];
+    return v ? L3(v) : (code || '—');
 }
 
 function getStudentExamTypeLabel(code) {
     for (const cat in STUDENT_EXAM_TYPES) {
         for (const t2 of STUDENT_EXAM_TYPES[cat]) {
-            if (t2.code === code) return t2.label;
+            if (t2.code === code) return L3(t2.label);
         }
     }
     return code || '—';
@@ -1809,6 +1872,7 @@ function applyLanguage() {
     if (typeof renderFrenchCourses === 'function' && allFrenchCourses.length) renderFrenchCourses();
   
     if (typeof renderStudentExams === 'function' && allStudentExams.length) renderStudentExams();
+    if (typeof updateStudentExamTypes === 'function') updateStudentExamTypes();
     if (typeof renderMeetingLinksList === 'function' && allUsers.length) renderMeetingLinksList();   // 🔥 加这一行
     if (typeof updateMenuLabel === 'function') updateMenuLabel();
 }
@@ -2472,10 +2536,7 @@ function getUserTypeHtml(user) {
 
     // 公民课 type 映射（中法双语）
     const civiqueMap = {
-        'n': 'N · 入籍 Naturalisation',
-        'r': 'R · 十年卡 Carte 10 ans',
-        'm': 'M · 多年卡 Pluriannuelle',
-        't': 'T · 全部权限 Tous droits'
+        'n': t('type.n'), 'r': t('type.r'), 'm': t('type.m'), 't': t('type.t')
     };
     // 法语课 french_type 映射
     const frenchMap = {
@@ -2840,10 +2901,7 @@ function renderPreRegTable() {
         'cb': '<span class="payment-badge payment-cb">CB</span>'
     };
     const civiqueTypeLabels = {
-        'n': 'N · 入籍',
-        'r': 'R · 十年卡',
-        'm': 'M · 多年卡',
-        't': 'T · 全部权限'
+        'n': t('type.n'), 'r': t('type.r'), 'm': t('type.m'), 't': t('type.t')
     };
     const roleKeys = { 'user': 'role.user', 'stu': 'role.stu', 'teacher': 'role.teacher' };
 
@@ -2892,13 +2950,10 @@ function showPreRegDetail(id) {
     if (!reg) return;
 
    const typeMap = {
-    'n': 'N — Naturalisation (入籍)',
-    'r': 'R — Carte 10 ans (十年卡)',
-    'm': 'M — Carte pluriannuelle (多年卡)',
-    't': 'T — Tous droits (全部权限)'
+    'n': t('type.n'), 'r': t('type.r'), 'm': t('type.m'), 't': t('type.t')
 };
     const roleMap = { 'user': t('role.user'), 'stu': t('role.stu'), 'teacher': t('role.teacher') };
-    const paymentMap = { 'wechat': 'WeChat 微信', 'alipay': 'Alipay 支付宝', 'xiaohongshu': 'Xiaohongshu 小红书', 'cb': 'CB 银行卡' };
+    const paymentMap = { 'wechat': t('form.payWechat'), 'alipay': t('form.payAlipay'), 'xiaohongshu': t('form.payXhs'), 'cb': t('form.payCb') };
     const statusMap = { 'pending': t('status.pending'), 'validated': t('status.validated'), 'rejected': t('status.rejected') };
 
     document.getElementById('dName').textContent = reg.name || '—';
@@ -3313,7 +3368,7 @@ function buildFrenchFilterOptions() {
     const typeSelect = document.getElementById('frenchFilterType');
     const curType = typeSelect.value;
     typeSelect.innerHTML = '<option value="">' + t('filter.allTypes') + '</option>' +
-        FRENCH_TYPES.map(t2 => '<option value="' + t2.code + '">' + t2.name + '</option>').join('');
+        FRENCH_TYPES.map(t2 => '<option value="' + t2.code + '">' + L3(t2.name) + '</option>').join('');
     typeSelect.value = curType;
 
     const teacherSelect = document.getElementById('frenchFilterTeacher');
@@ -3682,7 +3737,7 @@ function renderCiviqueTypeSelector(selectedCode) {
     let html = '<div class="course-type-container">';
     html += '<div class="level1-item">' +
         '<div class="level1-header ' + (!isRootExpanded ? 'collapsed' : '') + '" data-level1="root">' +
-        '<i class="fas fa-star"></i><span>' + cfg.rootName + '</span>' +
+        '<i class="fas fa-star"></i><span>' + L3(cfg.rootName) + '</span>' +
         '<i class="fas fa-chevron-down chevron"></i>' +
         '</div>' +
         '<div class="level2-container ' + (!isRootExpanded ? 'hidden' : '') + '" id="level2-root">';
@@ -3691,12 +3746,12 @@ function renderCiviqueTypeSelector(selectedCode) {
         const isExpanded = selectedCode && (g.code === selectedCode || g.children.some(c => c.code === selectedCode));
         html += '<div class="level2-item">' +
             '<div class="level2-header ' + (!isExpanded ? 'collapsed' : '') + '" data-level2="' + g.code + '">' +
-            '<i class="fas fa-list"></i><span>' + g.name + '</span>' +
+            '<i class="fas fa-list"></i><span>' + L3(g.name) + '</span>' +
             '<i class="fas fa-chevron-down chevron2"></i>' +
             '</div>' +
             '<div class="level3-container ' + (!isExpanded ? 'hidden' : '') + '" id="level3-' + g.code + '">';
         for (const c of g.children) {
-            html += '<div class="type-option ' + (selectedCode === c.code ? 'selected' : '') + '" data-code="' + c.code + '">' + c.name + '</div>';
+            html += '<div class="type-option ' + (selectedCode === c.code ? 'selected' : '') + '" data-code="' + c.code + '">' + L3(c.name) + '</div>';
         }
         html += '</div></div>';
     }
@@ -3724,7 +3779,7 @@ function renderFrenchTypeSelector(selectedCode) {
         '<div class="level3-container">';
 
     for (const t2 of FRENCH_TYPES) {
-        html += '<div class="type-option ' + (selectedCode === t2.code ? 'selected' : '') + '" data-code="' + t2.code + '">' + t2.name + '</div>';
+        html += '<div class="type-option ' + (selectedCode === t2.code ? 'selected' : '') + '" data-code="' + t2.code + '">' + L3(t2.name) + '</div>';
     }
     html += '</div></div></div></div>';
     container.innerHTML = html;
@@ -4291,7 +4346,9 @@ function updateStudentExamTypes() {
     const category = document.getElementById('studentExamCategory').value;
     const types = STUDENT_EXAM_TYPES[category] || [];
     const typeSelect = document.getElementById('studentExamType');
-    typeSelect.innerHTML = types.map(t2 => '<option value="' + t2.code + '">' + t2.label + '</option>').join('');
+    const curType = typeSelect.value;
+    typeSelect.innerHTML = types.map(t2 => '<option value="' + t2.code + '">' + L3(t2.label) + '</option>').join('');
+    if (curType) typeSelect.value = curType;
 }
 
 function renderStudentExams() {

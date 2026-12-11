@@ -7033,3 +7033,74 @@ FR : Faux. L'école ne peut pas autoriser les parents à punir physiquement leur
 中：错误。学校没有权力允许父母体罚孩子。学校本身也不能使用体罚。禁令是绝对的，任何协议都不能解除。`
   }
 ]
+
+// ------------------------------------------------------------------
+// MVExplain : n'affiche que la partie de l'explication correspondant
+// a la langue courante (siteLang). Les explications melangent le
+// francais et le chinois dans la meme chaine :
+//   - forme A : lignes << FR : ... >> et << 中：... >> sous l'en-tete
+//     de l'option (ex. "A) ✅ ...\nFR : ...\n中：...") ;
+//   - forme B : l'en-tete porte deja l'explication francaise
+//     (ex. "❌ A. ... - Faux. ...") suivie d'une ligne << 中：... >>.
+// fr -> partie FR ; zh -> partie 中 (en-tete reduit au libelle de
+// l'option) ; en -> paraphrase anglaise quand elle existe dans
+// MVExplainEN, sinon le texte FR (le题库 ne contient pas de
+// traduction anglaise pour ces ~1500 explications).
+// ------------------------------------------------------------------
+if (typeof window !== 'undefined' && !window.MVExplain) {
+    window.MVExplainEN = window.MVExplainEN || {
+        'Faux.': 'Wrong.',
+        'Correct.': 'Correct.',
+        'Correct !': 'Correct!',
+        'Exact !': 'Exactly right!'
+    };
+    window.MVExplain = function (raw, lang) {
+        if (raw == null) return raw;
+        var text = String(raw);
+        if (!text) return text;
+        try {
+            lang = lang || (window.MVLang ? MVLang.get()
+                : (window.localStorage && localStorage.getItem('siteLang')) || 'fr');
+        } catch (e) { lang = 'fr'; }
+        if (lang !== 'zh' && lang !== 'en') lang = 'fr';
+        // << ❌ A. Libelle - Faux. Phrase... >> -> libelle seul (+ verdict EN)
+        function splitHeader(line) {
+            var m = line.match(/^((?:✅|❌)\s*[A-D][).]\s*.+?)\s*[-–—]\s*(Faux\.?|Correct\s*!?|Correct\.?|Exact\s*!?|Exact\.?)\s*(.*)$/);
+            if (!m) return { label: line, verdict: '', rest: '' };
+            return { label: m[1], verdict: m[2], rest: m[3] || '' };
+        }
+        function enOf(frText) {
+            var t = (frText || '').trim();
+            if (!t) return '';
+            if (window.MVExplainEN[t]) return window.MVExplainEN[t];
+            return t; // pas de traduction anglaise : on garde le francais
+        }
+        var blocks = text.split(/\n\s*\n/);
+        var out = blocks.map(function (block) {
+            var lines = block.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+            var header = [], fr = [], zh = [];
+            lines.forEach(function (ln) {
+                if (ln.indexOf('FR : ') === 0) fr.push(ln.slice(5).trim());
+                else if (ln.indexOf('FR:') === 0) fr.push(ln.slice(3).trim());
+                else if (ln.indexOf('中：') === 0) zh.push(ln.slice(2).trim());
+                else if (ln.indexOf('中:') === 0) zh.push(ln.slice(2).trim());
+                else header.push(ln);
+            });
+            if (lang === 'zh') {
+                var hZh = header.map(function (ln) { return splitHeader(ln).label; });
+                return hZh.concat(zh).join('\n');
+            }
+            if (lang === 'en') {
+                var hEn = header.map(function (ln) {
+                    var p = splitHeader(ln);
+                    if (!p.verdict) return p.label;
+                    var r = p.rest ? ' ' + enOf(p.rest) : '';
+                    return p.label + ' - ' + enOf(p.verdict) + r;
+                });
+                return hEn.concat(fr.map(enOf)).join('\n');
+            }
+            return header.concat(fr).join('\n');
+        });
+        return out.join('\n\n');
+    };
+}

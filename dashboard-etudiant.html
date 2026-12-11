@@ -857,28 +857,29 @@
             <div class="lang-toggle">
                 <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
                 <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+                <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
             </div>
 
-            <button class="btn btn-primary hdr-btn" title="Rafraîchir" onclick="refreshData()"><i class="fas fa-sync"></i> <span data-i18n="refresh">Rafraîchir</span></button>
+            <button class="btn btn-primary hdr-btn" id="btnRefresh" title="Rafraîchir" onclick="refreshData()"><i class="fas fa-sync"></i> <span data-i18n="refresh">Rafraîchir</span></button>
             <button class="btn btn-yellow hdr-btn" id="btnTest" title="Test" onclick="goToTest()"><i class="fas fa-pencil-alt"></i> <span data-i18n="test">Test</span></button>
             <button class="btn btn-outline hdr-btn" id="btnHome" title="Accueil" onclick="goBackToHome()"><i class="fas fa-home"></i> <span data-i18n="home" id="btnHomeLabel">Accueil</span></button>
         </div>
     </header>
 
-    <div class="readonly-banner" id="readonlyBanner">
+    <div class="readonly-banner" id="readonlyBannerBox">
         <i class="fas fa-eye"></i> <span data-i18n="readonlyBanner">Mode enseignant : consultation uniquement</span>
     </div>
 
     <div class="streak-banner" id="streakBanner">
         <i class="fas fa-rocket"></i>
-        <span id="streakMessage">🎯 Vous avez obtenu 35/40 ou plus 5 fois de suite !</span>
-        <span class="badge-ready"><i class="fas fa-check"></i> <span id="streakReadyText">Prêt(e) pour l'examen !</span></span>
+        <span id="streakMessage" data-i18n="streakTitle">🎯 Vous avez obtenu 35/40 ou plus 5 fois de suite !</span>
+        <span class="badge-ready"><i class="fas fa-check"></i> <span id="streakReadyText" data-i18n="streakReady">Prêt(e) pour l'examen !</span></span>
     </div>
 
     <div class="stats-grid" id="statsGrid">
         <div class="stat-card blue">
             <div class="stat-icon"><i class="fas fa-tasks"></i></div>
-            <div class="stat-number" id="totalTests">0</div>
+            <div class="stat-number" id="totalTestsNum">0</div>
             <div class="stat-label" data-i18n="totalTests">Tests passés</div>
         </div>
         <div class="stat-card green">
@@ -1033,7 +1034,6 @@ const i18n = {
         passedLabel: 'Réussi', failedLabel: 'Échoué',
         totalTestsLabel: 'test(s) trouvé(s)',
         totalTestsEnd: 'test(s) au total',
-        type_droits_obligations: 'Droits & Obligations',
         type_annales_officielles: 'Annales officielles',
         type_nationality: 'Nationalité',
         type_ten_year: 'Carte résident 10 ans',
@@ -1072,7 +1072,30 @@ const i18n = {
         toastErrDeleted: 'Erreur supprimée!',
         toastDeleteFail: 'Impossible de supprimer.',
         toastAllDeleted: 'Toutes les erreurs ont été supprimées!',
-        toastRefreshing: 'Rafraîchissement des données...'
+        toastRefreshing: 'Rafraîchissement des données...',
+        emptyHistoryHint: 'Passez votre premier test pour voir vos résultats ici.',
+        scrollMore: 'Défilez pour voir plus',
+        wrongUnit: 'erreur',
+        explanationLabel: 'Explication',
+        quizQuestionWord: 'Question',
+        correctAnswerLabel: 'Bonne réponse',
+        statsThemeDist: 'Distribution par thème',
+        statsSummary: 'Résumé',
+        statsTests: 'Tests',
+        statsPassed: 'Réussis',
+        statsFailed: 'Échoués',
+        statsAvg: 'Moyenne',
+        toastErrTitle: 'Erreur',
+        toastOkTitle: '✅ Succès',
+        toastOkPlain: 'Succès',
+        toastInfoTitle: 'ℹ️ Info',
+        toastWarnTitle: '⚠️ Attention',
+        toastLoadReconnect: 'Impossible de charger les données. Veuillez vous reconnecter.',
+        toastLoadedMsg: '{n} test(s) chargé(s).',
+        toastMasteredYes: 'Question maîtrisée!',
+        toastMasteredNo: 'Question non maîtrisée.',
+        toastDeleted: 'Erreur supprimée!',
+        toastCleared: 'Toutes les erreurs ont été supprimées!',
     },
     zh: {
         refresh: '刷新', test: '测试', home: '首页', close: '关闭',
@@ -1092,7 +1115,6 @@ const i18n = {
         passedLabel: '通过', failedLabel: '未通过',
         totalTestsLabel: '次测试',
         totalTestsEnd: '次测试共',
-        type_droits_obligations: '权利与义务',
         type_annales_officielles: '官方真题',
         type_nationality: '国籍',
         type_ten_year: '10年居留卡',
@@ -1131,7 +1153,30 @@ const i18n = {
         toastErrDeleted: '错题已删除！',
         toastDeleteFail: '无法删除。',
         toastAllDeleted: '所有错题已全部删除！',
-        toastRefreshing: '正在刷新数据…'
+        toastRefreshing: '正在刷新数据…',
+        emptyHistoryHint: '完成您的第一个测试，结果将在这里显示。',
+        scrollMore: '滚动查看更多',
+        wrongUnit: '次错误',
+        explanationLabel: '解析',
+        quizQuestionWord: '题目',
+        correctAnswerLabel: '正确答案',
+        statsThemeDist: '主题分布',
+        statsSummary: '总结',
+        statsTests: '测试',
+        statsPassed: '通过',
+        statsFailed: '未通过',
+        statsAvg: '平均',
+        toastErrTitle: '错误',
+        toastOkTitle: '✅ 成功',
+        toastOkPlain: '成功',
+        toastInfoTitle: 'ℹ️ 提示',
+        toastWarnTitle: '⚠️ 注意',
+        toastLoadReconnect: '无法加载数据，请重新登录。',
+        toastLoadedMsg: '已加载 {n} 次测试。',
+        toastMasteredYes: '本题已掌握！',
+        toastMasteredNo: '本题未掌握。',
+        toastDeleted: '错题已删除！',
+        toastCleared: '所有错题已删除！',
     },
     en: {
         refresh: 'Refresh',
@@ -1212,15 +1257,50 @@ const i18n = {
         toastErrDeleted: 'Error deleted!',
         toastDeleteFail: 'Unable to delete.',
         toastAllDeleted: 'All errors have been deleted!',
-        toastRefreshing: 'Refreshing data...'
+        toastRefreshing: 'Refreshing data...',
+        quizTheme: 'Topic',
+        quizDifficulty: 'Difficulty',
+        streakCheck: 'Well done! You are ready for the official exam.',
+        emptyHistoryHint: 'Take your first test to see your results here.',
+        scrollMore: 'Scroll to see more',
+        wrongUnit: 'mistake',
+        explanationLabel: 'Explanation',
+        quizQuestionWord: 'Question',
+        correctAnswerLabel: 'Correct answer',
+        statsThemeDist: 'Distribution by topic',
+        statsSummary: 'Summary',
+        statsTests: 'Tests',
+        statsPassed: 'Passed',
+        statsFailed: 'Failed',
+        statsAvg: 'Average',
+        toastErrTitle: 'Error',
+        toastOkTitle: '✅ Success',
+        toastOkPlain: 'Success',
+        toastInfoTitle: 'ℹ️ Info',
+        toastWarnTitle: '⚠️ Warning',
+        toastLoadReconnect: 'Unable to load data. Please log in again.',
+        toastLoadedMsg: '{n} test(s) loaded.',
+        toastMasteredYes: 'Question mastered!',
+        toastMasteredNo: 'Question not mastered.',
+        toastDeleted: 'Mistake deleted!',
+        toastCleared: 'All mistakes have been deleted!',
     }
 };
+if (window.MVLang) MVLang.register(i18n);
 
 // Dictionnaire de page enregistré auprès de lang.js : les clés de cette page
 // sont connues de lang.js (plus de « clé manquante ») et suivent siteLang (fr/zh/en).
 if (window.MVLang && MVLang.register) MVLang.register(i18n);
 
-function t(key) { return i18n[currentLang]?.[key] || key; }
+function t(key, params) {
+    let str = (i18n[currentLang] && i18n[currentLang][key]) || i18n.fr[key] || key;
+    if (params && typeof str === 'string') {
+        Object.keys(params).forEach(k => {
+            str = str.split('{' + k + '}').join(params[k]);
+        });
+    }
+    return str;
+}
 
 function getTestTypeName(type) {
     if (!type) return t('type_unknown');
@@ -1243,6 +1323,7 @@ function getTestTypeName(type) {
 
 function setLang(lang) {
     currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : (lang === 'en' ? 'en' : 'fr');
     try { localStorage.setItem('siteLang', lang); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
@@ -1259,6 +1340,9 @@ function setLang(lang) {
         if (quizQuestions.length === 0 || quizIndex >= quizQuestions.length) renderQuiz();
         else renderQuizQuestion();
     }
+    const _rb = document.getElementById('btnRefresh'); if (_rb) _rb.title = t('refresh');
+    const _tb = document.getElementById('btnTest'); if (_tb) _tb.title = t('test');
+    const _hb = document.getElementById('btnHome'); if (_hb) _hb.title = t('home');
     updateFilterOptionsText();
     updateStatsLabels();
     updateQuizBadge();
@@ -1423,7 +1507,7 @@ function saveSession() {
 }
 
 function applyReadOnlyMode() {
-    document.getElementById('readonlyBanner').style.display = 'flex';
+    document.getElementById('readonlyBannerBox').style.display = 'flex';
     document.getElementById('btnTest').style.display = 'none';
     document.getElementById('quizTabBtn').style.display = 'none';
     const lbl = document.getElementById('btnHomeLabel');
@@ -1635,7 +1719,7 @@ function updateStats() {
             uniqueMistakes.add(key);
         });
 
-    document.getElementById('totalTests').textContent = total;
+    document.getElementById('totalTestsNum').textContent = total;
     document.getElementById('passedTests').textContent = passed;
     document.getElementById('failedTests').textContent = failed;
     document.getElementById('averageScore').textContent = total > 0 ? avg + '%' : '0%';
@@ -1653,7 +1737,7 @@ function renderHistoryTable() {
             <div class="empty-state">
                 <i class="fas fa-inbox"></i>
                 <h3>${t('noData')}</h3>
-                <p>${currentLang === 'fr' ? 'Passez votre premier test pour voir vos résultats ici.' : '完成您的第一个测试，结果将在这里显示。'}</p>
+                <p>${t('emptyHistoryHint')}</p>
                 <button class="btn btn-yellow" onclick="goToTest()" style="margin-top: 16px;">
                     <i class="fas fa-pencil-alt"></i> ${t('test')}
                 </button>
@@ -1673,7 +1757,7 @@ function renderHistoryTable() {
     let html = `
         <div style="margin-bottom: 12px; color: var(--medium-gray); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; flex-shrink: 0;">
             <span><i class="fas fa-info-circle"></i> ${sorted.length} ${t('totalTestsLabel')}</span>
-            ${hasMore ? `<span style="color: var(--primary-blue); font-size: 0.75rem;"><i class="fas fa-chevron-down"></i> ${currentLang === 'fr' ? 'Défilez pour voir plus' : '滚动查看更多'}</span>` : ''}
+            ${hasMore ? `<span style="color: var(--primary-blue); font-size: 0.75rem;"><i class="fas fa-chevron-down"></i> ${t('scrollMore')}</span>` : ''}
         </div>
         <div class="table-scroll-wrapper">
             <table>
@@ -1913,7 +1997,7 @@ function renderMistakesList() {
                 <div class="meta">
                     <span class="theme-tag"><i class="fas fa-tag"></i> ${esc(mistake.category || mistake.theme || 'Autre')}</span>
                     <span class="difficulty-tag ${difficultyClass}">${esc(mistake.difficulty || 'Moyen')}</span>
-                    <span style="color: var(--red); font-weight: 600; font-size: 0.8rem;"><i class="fas fa-times-circle"></i> ${timesWrong} ${currentLang === 'fr' ? 'erreur' : '次错误'}${timesWrong > 1 ? 's' : ''}</span>
+                    <span style="color: var(--red); font-weight: 600; font-size: 0.8rem;"><i class="fas fa-times-circle"></i> ${timesWrong} ${t('wrongUnit')}${(currentLang !== 'zh' && timesWrong > 1) ? 's' : ''}</span>
                     ${isMastered ? `<span style="background: var(--green); color: white; padding: 3px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600;"><i class="fas fa-check"></i> ${t('masteredLabel')}</span>` : ''}
                 </div>
 
@@ -1945,7 +2029,7 @@ function renderMistakesList() {
 
                 ${mistake.explanation ? `
                 <div class="explanation">
-                    <strong><i class="fas fa-lightbulb"></i> ${currentLang === 'fr' ? 'Explication' : '解析'}:</strong>
+                    <strong><i class="fas fa-lightbulb"></i> ${t('explanationLabel')}:</strong>
                     <p style="margin-top: 6px;">${formatExplanation(mistake.explanation)}</p>
                 </div>
                 ` : ''}
@@ -2064,7 +2148,7 @@ function renderQuizQuestion() {
                 <span class="tag tag-wrong"><i class="fas fa-times-circle"></i> ${q.times_wrong || 0}x ${t('quizWrongCount')}</span>
             </div>
             
-            <div class="quiz-question-number">${currentLang === 'fr' ? 'Question' : '题目'} ${current}/${total}</div>
+            <div class="quiz-question-number">${t('quizQuestionWord')} ${current}/${total}</div>
             <div class="quiz-question-text">${esc(q.question)}</div>
             
             <div class="quiz-options" id="quizOptions">
@@ -2154,7 +2238,7 @@ async function selectQuizOption(selectedIndex) {
         feedback.className = 'quiz-feedback show error';
         feedback.innerHTML = `
             <div class="feedback-title">${t('quizWrong')}</div>
-            <div class="feedback-detail">✅ ${currentLang === 'fr' ? 'Bonne réponse' : '正确答案'}: ${optionLetters[q.correct_answer]}. ${esc(q.options[q.correct_answer])}</div>
+            <div class="feedback-detail">✅ ${t('correctAnswerLabel')}: ${optionLetters[q.correct_answer]}. ${esc(q.options[q.correct_answer])}</div>
             ${q.explanation ? `<div class="feedback-detail">💡 ${esc(q.explanation)}</div>` : ''}
         `;
 
@@ -2286,7 +2370,7 @@ function renderStatsTab() {
         <div class="stats-two-col">
             <div>
                 <h3 style="color: var(--primary-blue); margin-bottom: 14px; font-size: 1rem;">
-                    <i class="fas fa-tags"></i> ${currentLang === 'fr' ? 'Distribution par thème' : '主题分布'}
+                    <i class="fas fa-tags"></i> ${t('statsThemeDist')}
                 </h3>
                 <div style="background: var(--light-gray); padding: 18px; border-radius: 8px;">
     `;
@@ -2315,25 +2399,25 @@ function renderStatsTab() {
             </div>
             <div>
                 <h3 style="color: var(--primary-blue); margin-bottom: 14px; font-size: 1rem;">
-                    <i class="fas fa-flag"></i> ${currentLang === 'fr' ? 'Résumé' : '总结'}
+                    <i class="fas fa-flag"></i> ${t('statsSummary')}
                 </h3>
                 <div style="background: var(--light-gray); padding: 18px; border-radius: 8px;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                         <div style="text-align: center; background: white; padding: 14px; border-radius: 8px;">
                             <div style="font-size: 1.8rem; font-weight: bold; color: var(--primary-blue);">${allScores.length}</div>
-                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${currentLang === 'fr' ? 'Tests' : '测试'}</div>
+                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${t('statsTests')}</div>
                         </div>
                         <div style="text-align: center; background: white; padding: 14px; border-radius: 8px;">
                             <div style="font-size: 1.8rem; font-weight: bold; color: var(--green);">${passed}</div>
-                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${currentLang === 'fr' ? 'Réussis' : '通过'}</div>
+                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${t('statsPassed')}</div>
                         </div>
                         <div style="text-align: center; background: white; padding: 14px; border-radius: 8px;">
                             <div style="font-size: 1.8rem; font-weight: bold; color: var(--red);">${failed}</div>
-                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${currentLang === 'fr' ? 'Échoués' : '未通过'}</div>
+                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${t('statsFailed')}</div>
                         </div>
                         <div style="text-align: center; background: white; padding: 14px; border-radius: 8px;">
                             <div style="font-size: 1.8rem; font-weight: bold; color: var(--orange);">${avg}%</div>
-                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${currentLang === 'fr' ? 'Moyenne' : '平均'}</div>
+                            <div style="color: var(--medium-gray); font-size: 0.8rem;">${t('statsAvg')}</div>
                         </div>
                     </div>
                 </div>

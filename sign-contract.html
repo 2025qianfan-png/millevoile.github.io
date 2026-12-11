@@ -10,6 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.7/build/pdfmake.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfmake@0.2.7/build/vfs_fonts.js"></script>
 <script src="contract.js"></script>
+<script src="lang.js"></script>
 <style>
   :root { --blue:#004080; --yellow:#ffd633; --bg:#f0f2f5; --line:#e2e6ec; }
   * { box-sizing:border-box; }
@@ -43,45 +44,45 @@
 </head>
 <body>
 <div class="wrap">
+  <div style="display:flex;justify-content:flex-end"><div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button><button type="button" class="lang-btn" data-lang="en">EN</button></div></div>
   <header>
-    <h1>✍️ Signature du contrat <span style="font-weight:400;color:#888">· 合同签名</span></h1>
+    <h1 data-i18n="sc.title">✍️ Signature du contrat</h1>
     <p>Association Mille Voiles / 千帆协会</p>
   </header>
 
   <!-- Chargement / erreur / déjà signé -->
   <div id="stateCard" class="card msg">
     <div class="icon" id="stateIcon">⏳</div>
-    <h2 id="stateTitle">Chargement… / 加载中…</h2>
+    <h2 id="stateTitle" data-i18n="sc.loading">Chargement…</h2>
     <p id="stateText" class="hint"></p>
   </div>
 
   <!-- Contrat + signature -->
   <div id="mainArea" class="hidden">
     <div class="card">
-      <h2>📄 1. Lisez votre contrat / 请阅读合同</h2>
+      <h2 data-i18n="sc.step1">📄 1. Lisez votre contrat</h2>
       <div id="contractPreview"></div>
-      <p class="hint">Faites défiler pour lire l'ensemble du contrat.<br>请向下滚动阅读完整合同。</p>
+      <p class="hint" data-i18n="sc.step1Hint">Faites défiler pour lire l'ensemble du contrat.</p>
     </div>
 
     <div class="card">
-      <h2>✍️ 2. Signez ci-dessous / 请在下方签名</h2>
+      <h2 data-i18n="sc.step2">✍️ 2. Signez ci-dessous</h2>
       <div class="pad-box">
         <canvas id="pad" width="800" height="260"></canvas>
-        <div class="pad-placeholder" id="padPlaceholder">Signez ici avec le doigt ou la souris<br>请用手指或鼠标在此签名</div>
+        <div class="pad-placeholder" id="padPlaceholder" data-i18n="sc.padPlaceholder">Signez ici avec le doigt ou la souris</div>
       </div>
       <div class="row">
-        <span class="hint" style="margin:0">Mention : « Lu et approuvé » / “已阅读并同意”</span>
-        <button type="button" class="btn-ghost" id="clearBtn">Effacer / 清除</button>
+        <span class="hint" style="margin:0" data-i18n="sc.mention">Mention : « Lu et approuvé »</span>
+        <button type="button" class="btn-ghost" id="clearBtn" data-i18n="sc.clear">Effacer</button>
       </div>
 
       <label class="check">
         <input type="checkbox" id="agree">
-        <span>J'ai lu le contrat, je l'approuve (« Lu et approuvé ») et je consens à le signer électroniquement.<br>
-        我已阅读合同并表示同意（“已阅读并同意”），同意以电子方式签署。</span>
+        <span data-i18n="sc.agree">J'ai lu le contrat, je l'approuve (« Lu et approuvé ») et je consens à le signer électroniquement.</span>
       </label>
 
       <div class="center" style="margin-top:20px">
-        <button type="button" class="btn-primary" id="signBtn" disabled>Signer le contrat / 签署合同</button>
+        <button type="button" class="btn-primary" id="signBtn" disabled data-i18n="sc.sign">Signer le contrat</button>
         <div class="err" id="err"></div>
       </div>
     </div>
@@ -90,9 +91,9 @@
   <!-- Succès -->
   <div id="doneCard" class="card msg hidden">
     <div class="icon">🎉</div>
-    <h2>Contrat signé, merci ! / 合同已签署，谢谢！</h2>
-    <p class="hint">Votre signature a été enregistrée. Conservez une copie du contrat :<br>您的签名已保存，请保存一份合同副本：</p>
-    <a class="dl" id="dlLink" download="contrat.pdf">📄 Télécharger le contrat signé / 下载已签合同</a>
+    <h2 data-i18n="sc.doneTitle">Contrat signé, merci !</h2>
+    <p class="hint" data-i18n="sc.doneHint">Votre signature a été enregistrée. Conservez une copie du contrat :</p>
+    <a class="dl" id="dlLink" download="contrat.pdf" data-i18n="sc.download">📄 Télécharger le contrat signé</a>
     <p class="hint" style="margin-top:18px">Contact : <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a> · WeChat : qfparis</p>
   </div>
 </div>
@@ -100,6 +101,87 @@
 <script>
 (function () {
   'use strict';
+
+  // Dictionnaire de page : interface seulement (le corps du contrat reste en français, contract.js intact).
+  var SC = { fr: {
+    'sc.title': "✍️ Signature du contrat",
+    'sc.loading': "Chargement…",
+    'sc.step1': "📄 1. Lisez votre contrat",
+    'sc.step1Hint': "Faites défiler pour lire l'ensemble du contrat.",
+    'sc.step2': "✍️ 2. Signez ci-dessous",
+    'sc.padPlaceholder': "Signez ici avec le doigt ou la souris",
+    'sc.mention': "Mention : « Lu et approuvé »",
+    'sc.clear': "Effacer",
+    'sc.agree': "J'ai lu le contrat, je l'approuve (« Lu et approuvé ») et je consens à le signer électroniquement.",
+    'sc.sign': "Signer le contrat",
+    'sc.signing': "Signature en cours…",
+    'sc.doneTitle': "Contrat signé, merci !",
+    'sc.doneHint': "Votre signature a été enregistrée. Conservez une copie du contrat :",
+    'sc.download': "📄 Télécharger le contrat signé",
+    'sc.errInvalid': "Lien invalide",
+    'sc.errInvalidText': "Ce lien de signature n'est pas valide. Utilisez le lien reçu par e-mail.",
+    'sc.errTech': "Erreur technique",
+    'sc.errTechText1': "Service indisponible, réessayez plus tard.",
+    'sc.errTechText2': "Impossible de charger le contrat.",
+    'sc.errNotFound': "Lien introuvable ou expiré",
+    'sc.errNotFoundText': "Contactez l'association : 2025qianfan@gmail.com",
+    'sc.errAlready': "Contrat déjà signé",
+    'sc.errAlreadyText': "Ce contrat a été signé le {d}.",
+    'sc.errRetry': "Une erreur est survenue, veuillez réessayer."
+  }, zh: {
+    'sc.title': "✍️ 合同签名",
+    'sc.loading': "加载中…",
+    'sc.step1': "📄 1. 请阅读合同",
+    'sc.step1Hint': "请向下滚动阅读完整合同。",
+    'sc.step2': "✍️ 2. 请在下方签名",
+    'sc.padPlaceholder': "请用手指或鼠标在此签名",
+    'sc.mention': "签署声明：“已阅读并同意”",
+    'sc.clear': "清除",
+    'sc.agree': "我已阅读合同并表示同意（“已阅读并同意”），同意以电子方式签署。",
+    'sc.sign': "签署合同",
+    'sc.signing': "签署中…",
+    'sc.doneTitle': "合同已签署，谢谢！",
+    'sc.doneHint': "您的签名已保存，请保存一份合同副本：",
+    'sc.download': "📄 下载已签合同",
+    'sc.errInvalid': "链接无效",
+    'sc.errInvalidText': "此签名链接无效，请使用邮件中的链接。",
+    'sc.errTech': "技术错误",
+    'sc.errTechText1': "服务暂不可用，请稍后重试。",
+    'sc.errTechText2': "无法加载合同。",
+    'sc.errNotFound': "链接不存在或已失效",
+    'sc.errNotFoundText': "请联系协会：2025qianfan@gmail.com",
+    'sc.errAlready': "合同已签署",
+    'sc.errAlreadyText': "该合同已于 {d} 签署。",
+    'sc.errRetry': "出错了，请重试。"
+  }, en: {
+    'sc.title': "✍️ Sign the contract",
+    'sc.loading': "Loading…",
+    'sc.step1': "📄 1. Read your contract",
+    'sc.step1Hint': "Scroll down to read the whole contract.",
+    'sc.step2': "✍️ 2. Sign below",
+    'sc.padPlaceholder': "Sign here with your finger or mouse",
+    'sc.mention': "Note: “Read and approved”",
+    'sc.clear': "Clear",
+    'sc.agree': "I have read the contract, I approve it (“Read and approved”) and I agree to sign it electronically.",
+    'sc.sign': "Sign the contract",
+    'sc.signing': "Signing…",
+    'sc.doneTitle': "Contract signed, thank you!",
+    'sc.doneHint': "Your signature has been saved. Please keep a copy of the contract:",
+    'sc.download': "📄 Download the signed contract",
+    'sc.errInvalid': "Invalid link",
+    'sc.errInvalidText': "This signing link is not valid. Please use the link received by e-mail.",
+    'sc.errTech': "Technical error",
+    'sc.errTechText1': "Service unavailable, please try again later.",
+    'sc.errTechText2': "Unable to load the contract.",
+    'sc.errNotFound': "Link not found or expired",
+    'sc.errNotFoundText': "Please contact the association: 2025qianfan@gmail.com",
+    'sc.errAlready': "Contract already signed",
+    'sc.errAlreadyText': "This contract was signed on {d}.",
+    'sc.errRetry': "An error occurred, please try again."
+  } };
+  if (window.MVLang) MVLang.register(SC);
+  function t(k) { var l = (window.MVLang ? MVLang.get() : 'fr'); return (SC[l] && SC[l][k]) || SC.fr[k] || k; }
+  function loc() { var l = (window.MVLang ? MVLang.get() : 'fr'); return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR'); }
 
   var CONTRACT_BUCKET = 'contracts';
   var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -152,12 +234,11 @@
   // ---------- Chargement du contrat ----------
   async function init() {
     if (!UUID_RE.test(token)) {
-      return showState('⚠️', 'Lien invalide / 链接无效',
-        'Ce lien de signature n\'est pas valide. Utilisez le lien reçu par e-mail.<br>此签名链接无效，请使用邮件中的链接。');
+      return showState('⚠️', t('sc.errInvalid'), t('sc.errInvalidText'));
     }
     client = window.supabaseAuth && window.supabaseAuth.getSupabaseClient && window.supabaseAuth.getSupabaseClient();
     if (!client) {
-      return showState('⚠️', 'Erreur technique / 技术错误', 'Service indisponible, réessayez plus tard.<br>服务暂不可用，请稍后重试。');
+      return showState('⚠️', t('sc.errTech'), t('sc.errTechText1'));
     }
     try {
       var res = await client.rpc('get_contract_for_signing', { p_token: token });
@@ -165,15 +246,14 @@
       reg = res.data;
     } catch (e) {
       console.error(e);
-      return showState('⚠️', 'Erreur technique / 技术错误', 'Impossible de charger le contrat.<br>无法加载合同。');
+      return showState('⚠️', t('sc.errTech'), t('sc.errTechText2'));
     }
     if (!reg) {
-      return showState('⚠️', 'Lien introuvable ou expiré / 链接不存在或已失效',
-        'Contactez l\'association : 2025qianfan@gmail.com<br>请联系协会：2025qianfan@gmail.com');
+      return showState('⚠️', t('sc.errNotFound'), t('sc.errNotFoundText'));
     }
     if (reg.signed_at) {
-      var d = new Date(reg.signed_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-      return showState('✅', 'Contrat déjà signé / 合同已签署', 'Ce contrat a été signé le ' + d + '.<br>该合同已于 ' + d + ' 签署。');
+      var d = new Date(reg.signed_at).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' });
+      return showState('✅', t('sc.errAlready'), t('sc.errAlreadyText').replace('{d}', d));
     }
     $('contractPreview').innerHTML = window.ContractGenerator.buildHtml(reg, { images: { signature: 'signature_organisme.jpeg' } });
     $('stateCard').classList.add('hidden');
@@ -185,7 +265,7 @@
     var btn = $('signBtn'), err = $('err');
     err.textContent = '';
     if (!hasInk || !$('agree').checked) return;
-    btn.disabled = true; btn.textContent = 'Signature en cours… / 签署中…';
+    btn.disabled = true; btn.textContent = t('sc.signing');
     try {
       var sigData = canvas.toDataURL('image/png');
       var blob = await window.ContractGenerator.generate(reg, { studentSignature: sigData, date: new Date() });
@@ -209,8 +289,8 @@
       window.scrollTo(0, 0);
     } catch (e) {
       console.error(e);
-      err.innerHTML = 'Une erreur est survenue, veuillez réessayer. / 出错了，请重试。';
-      btn.disabled = false; btn.textContent = 'Signer le contrat / 签署合同';
+      err.textContent = t('sc.errRetry');
+      btn.disabled = false; btn.textContent = t('sc.sign');
     }
   });
 

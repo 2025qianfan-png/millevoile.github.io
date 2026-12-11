@@ -104,6 +104,7 @@
         <h1>Association Mille Voiles</h1>
         <p class="subhead">Intégration · Formation · Innovation</p>
       </div>
+      <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button><button type="button" class="lang-btn" data-lang="en">EN</button></div>
     </div>
   </div>
 </header>
@@ -113,16 +114,12 @@
     <div class="error-code">404</div>
     <h1 data-i18n="error.title">Page introuvable</h1>
 
-    <p>
+    <p data-i18n="error.desc">
       La page que vous recherchez n'existe pas, a été déplacée ou est temporairement indisponible.
     </p>
-    <p>
+    <p data-i18n="error.rights">
       <strong>Vous n'avez peut-être pas les droits d'accès à cette page.</strong><br>
       Veuillez vous connecter ou contacter l'association si vous pensez qu'il s'agit d'une erreur.
-    </p>
-    <p class="zh">
-      您可能没有访问此页面的权限。<br>
-      请先登录，或联系协会。如果您认为这是错误，请联系我们。
     </p>
 
     <a href="/" class="btn-primary">
@@ -132,9 +129,9 @@
     <div class="redirect-notice">
       <i class="fas fa-hourglass-half"></i>
       <span>
-        Redirection automatique dans
+        <span data-i18n="error.redirectBefore">Redirection automatique dans</span>
         <span class="countdown" id="countdown">5</span>
-        s...
+        <span data-i18n="error.redirectAfter">s...</span>
       </span>
     </div>
   </div>
@@ -145,15 +142,32 @@
     <div class="footer-bottom" style="border-top: none; margin-top: 0;">
       <span>© 2025-2026 Mille Voiles · Tous droits réservés</span>
       <span class="sep">|</span>
-      <a href="/mentions-legales/">Mentions légales</a>
+      <a href="/mentions-legales/" data-i18n="footer.legal">Mentions légales</a>
       <span class="sep">|</span>
-      <a href="/confidentialite/">Politique de confidentialité</a>
+      <a href="/confidentialite/" data-i18n="footer.privacy">Politique de confidentialité</a>
     </div>
   </div>
 </footer>
 
 <script src="lang.js"></script>
 <script>
+  // Dictionnaire de page (404) : enregistré pour lang.js, 3 langues.
+  if (window.MVLang) MVLang.register({ fr: {
+    'error.desc': "La page que vous recherchez n'existe pas, a été déplacée ou est temporairement indisponible.",
+    'error.rights': "<strong>Vous n'avez peut-être pas les droits d'accès à cette page.</strong><br>Veuillez vous connecter ou contacter l'association si vous pensez qu'il s'agit d'une erreur.",
+    'error.redirectBefore': "Redirection automatique dans",
+    'error.redirectAfter': "s..."
+  }, zh: {
+    'error.desc': "您要查找的页面不存在、已被移动或暂时无法访问。",
+    'error.rights': "<strong>您可能没有访问此页面的权限。</strong><br>请先登录，或联系协会。如果您认为这是错误，请联系我们。",
+    'error.redirectBefore': "将于",
+    'error.redirectAfter': "秒后自动跳转"
+  }, en: {
+    'error.desc': "The page you are looking for does not exist, has been moved or is temporarily unavailable.",
+    'error.rights': "<strong>You may not have permission to access this page.</strong><br>Please log in or contact the association if you think this is a mistake.",
+    'error.redirectBefore': "Redirecting automatically in",
+    'error.redirectAfter': "s..."
+  } });
   // ============ 自动跳转倒计时 ============
   (function() {
     const REDIRECT_URL = '/';

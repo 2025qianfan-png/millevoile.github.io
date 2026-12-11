@@ -851,8 +851,8 @@
     <!-- Header -->
     <header class="main-header">
         <div class="container">
-            <h1>Autorité parentale, système éducatif et travail en France</h1>
-            <p>Association Mille Voiles - Vie quotidienne, droits et obligations</p>
+            <h1 id="pageTitle">Autorité parentale, système éducatif et travail en France</h1>
+            <p id="pageSubtitle">Association Mille Voiles - Vie quotidienne, droits et obligations</p>
         </div>
     </header>
 
@@ -860,7 +860,7 @@
     <nav class="main-nav">
         <div class="container">
             <a href="../thematique-societe/" class="back-home">
-                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                <i class="fas fa-arrow-left"></i> <span id="backHome">Retour à l'accueil</span>
             </a>
             <!-- Language Control -->
             <div class="language-control">
@@ -869,6 +869,9 @@
                 </button>
                 <button class="lang-btn" data-lang="zh">
                     <i class="fas fa-language"></i> 中文
+                </button>
+                <button class="lang-btn" data-lang="en">
+                    <i class="fas fa-language"></i> EN
                 </button>
             </div>
         </div>
@@ -891,9 +894,9 @@
                     <table class="full-table">
                         <thead>
                             <tr>
-                                <th id="thConcept">概念</th>
-                                <th id="thCorrect">正确关键词（✅）</th>
-                                <th id="thIncorrect">错误关键词（❌）</th>
+                                <th id="thConcept">Concept</th>
+                                <th id="thCorrect">Mots-clés corrects (✅)</th>
+                                <th id="thIncorrect">Mots-clés incorrects (❌)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1975,7 +1978,7 @@
     <footer class="main-footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
+                <p id="footerCopy">&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
             </div>
         </div>
     </footer>
@@ -2012,12 +2015,16 @@
         // 语言数据
         const translations = {
             fr: {
+                pageTitle: "Autorité parentale, système éducatif et travail en France",
+                pageSubtitle: "Association Mille Voiles - Vie quotidienne, droits et obligations",
+                backHome: "Retour à l'accueil",
+                footerCopy: "© 2025 Association Mille Voiles - Tous droits réservés.",
                 // 表格标题
                 tableTitle: "Autorité parentale, système éducatif et travail en France - Tableau ultime",
                 tableSubtitle: "Mémo instantané pour l'examen - Distinguez rapidement les bonnes et mauvaises réponses",
-                thConcept: "概念",
-                thCorrect: "正确关键词（✅）",
-                thIncorrect: "错误关键词（❌）",
+                thConcept: "Concept",
+                thCorrect: "Mots-clés corrects (✅)",
+                thIncorrect: "Mots-clés incorrects (❌)",
                 
                 // 概念列
                 conceptDomiciliation: "Domiciliation",
@@ -2053,6 +2060,10 @@
             },
             
             zh: {
+                pageTitle: "法国的父母监护权、教育制度与工作",
+                pageSubtitle: "千帆协会 - 日常生活、权利与义务",
+                backHome: "返回首页",
+                footerCopy: "© 2025 千帆协会 - 版权所有。",
                 // 表格标题
                 tableTitle: "家长权、教育体系和在法国工作 - 终极表格",
                 tableSubtitle: "考试即时备忘录 - 快速区分正确和错误答案",
@@ -2090,9 +2101,42 @@
                 tip2Title: "一切都有规则",
                 tip2Text: "在法国，几乎一切都有法律约束：工作、健康、教育、住房。谈论规则、法律、义务的答案通常是正确的。",
                 tip3Title: "记住禁止事项",
-                tip3Text: "记住什么是被禁止的：未申报工作、无合同、低于最低工资的薪水、无提前通知等。"
+                tip3Text: "记住什么是被禁止的：未申报工作、无合同、低于最低工资的薪水、无提前通知等。",
+            
+            en: {
+                pageTitle: "Parental authority, education system and work in France",
+                pageSubtitle: "Mille Voiles Association – Everyday life, rights and obligations",
+                backHome: "Back to home",
+                footerCopy: "© 2025 Mille Voiles Association - All rights reserved.",
+                tableTitle: "Parental authority, education system and work in France – Ultimate table",
+                tableSubtitle: "Instant memo for the exam – Quickly tell right answers from wrong ones",
+                thConcept: "Concept",
+                thCorrect: "Correct keywords (✅)",
+                thIncorrect: "Incorrect keywords (❌)",
+                conceptDomiciliation: "Domiciliation",
+                tipsTitle: "Quick memorisation tips",
+                tips1: "“compulsory / law / court” → choose it",
+                tips2: "“automatic / unconditional” → rule it out",
+                tipsDesc: "Protecting vulnerable people (children, employees, patients) → choose it. Work, health and education are always governed by rules.",
+                mindmapTitle: "Everyday life in France – Visual landmarks",
+                mindmapSubtitle: "Visualise how life in France is organised: parental authority, education system and work",
+                mindmap1Title: "Living in France",
+                scenarioTitle: "Tips for scenario questions",
+                scenarioSubtitle: "Recognise the common traps in exam questions",
+                dontTitle: "Keywords to avoid (almost always wrong)",
+                doTitle: "Correct phrasings (almost always right)",
+                adviceTitle: "Exam tip",
+                adviceText: "When you hesitate between several answers, think about protecting vulnerable people (children, patients, employees) and respecting the rules. In France, everything is governed by laws to protect citizens.",
+                tip1Title: "Protection first",
+                tip1Text: "In France, protecting vulnerable people (children, employees, patients) comes first. Answers that protect are usually correct.",
+                tip2Title: "Everything is governed by rules",
+                tip2Text: "In France, almost everything is governed by laws: work, health, education, housing. Answers that mention rules, laws or obligations are often right.",
+                tip3Title: "Remember the prohibitions",
+                tip3Text: "Remember what is forbidden: undeclared work, no contract, pay below the SMIC, no notice period, etc.",
+            }
             }
         };
+        if (window.MVLang) MVLang.register(translations);
 
         let currentLanguage = (window.MVLang ? MVLang.get() : 'fr');
         
@@ -2179,23 +2223,18 @@
 
         // 更新语言
         function updateLanguage(lang) {
-            const translation = translations[lang];
+            const translation = translations[lang] || translations.fr;
             
             // 更新所有文本内容
             updateTextContent(translation);
             
-            // 更新表格标题
+            // 表头 thConcept/thCorrect/thIncorrect 已进字典，由 updateTextContent 按语言写入；
+            // 这里只控制中文注释 .keyword-text.zh 的显隐（仅中文模式显示）。
             if (lang === 'zh') {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'block';
                 });
             } else {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'none';
                 });

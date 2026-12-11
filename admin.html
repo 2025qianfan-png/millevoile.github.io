@@ -129,6 +129,7 @@
 <div class="lang-switch">
 <button class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
 <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+<button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
 </div>
 <a href="#" class="back-link" id="backHomeLink"><i class="fas fa-arrow-left"></i> <span id="backHomeText" data-i18n="header.back">Retour</span></a>
 <div class="user-info"><i class="fas fa-user-circle"></i> <span id="currentAdminName">Administrateur</span></div>
@@ -150,7 +151,7 @@
 <button class="admin-tab" data-tab="civique-courses" data-scope="civique"><i class="fas fa-graduation-cap"></i> <span data-i18n="tab.civique">Cours Civique</span></button>
 <button class="admin-tab" data-tab="french-courses" data-scope="francais"><i class="fas fa-language"></i> <span data-i18n="tab.french">Cours Français</span></button>
 <button class="admin-tab" data-tab="student-exams" data-scope="both"><i class="fas fa-file-signature"></i> <span data-i18n="tab.exams">Examens élèves</span></button>
-<button class="admin-tab" data-tab="meeting-links" data-scope="both"><i class="fas fa-video"></i> <span data-i18n="tab.meetingLinks">Meet 链接</span></button>
+<button class="admin-tab" data-tab="meeting-links" data-scope="both"><i class="fas fa-video"></i> <span data-i18n="tab.meetingLinks">Liens Meet</span></button>
 <button class="admin-tab" data-tab="calendar" data-scope="both"><i class="fas fa-calendar-alt"></i> <span data-i18n="tab.calendar">Calendrier</span></button>
 </div></nav>
 
@@ -462,10 +463,10 @@
 <label data-i18n="form.typeCivique">Type de cours</label>
 <select id="userType">
 <option value="" data-i18n="form.none">—</option>
-<option value="n">N — Naturalisation (入籍)</option>
-<option value="r">R — Carte 10 ans (十年卡)</option>
-<option value="m">M — Carte pluriannuelle (多年卡)</option>
-<option value="t">T — Tous droits (全部权限)</option>
+<option value="n" data-i18n="form.permN">N — Naturalisation</option>
+<option value="r" data-i18n="form.permR">R — Carte 10 ans</option>
+<option value="m" data-i18n="form.permM">M — Carte pluriannuelle</option>
+<option value="t" data-i18n="form.permT">T — Tous droits</option>
 </select>
 </div>
 <div class="form-group" id="civiqueCreditGroup">
@@ -582,10 +583,10 @@
 <div class="form-group">
 <label data-i18n="form.type">Type *</label>
 <select id="editPreRegType" required>
-<option value="n">N — Naturalisation (入籍)</option>
-<option value="r">R — Carte 10 ans (十年卡)</option>
-<option value="m">M — Carte pluriannuelle (多年卡)</option>
-<option value="t">T — Tous droits (全部权限)</option>
+<option value="n" data-i18n="form.permN">N — Naturalisation</option>
+<option value="r" data-i18n="form.permR">R — Carte 10 ans</option>
+<option value="m" data-i18n="form.permM">M — Carte pluriannuelle</option>
+<option value="t" data-i18n="form.permT">T — Tous droits</option>
 </select>
 </div>
 </div>
@@ -611,10 +612,10 @@
 <label data-i18n="th.payment">💳 Paiement</label>
 <select id="editPreRegPaymentMethod">
 <option value="" data-i18n="form.none">—</option>
-<option value="wechat">WeChat 微信</option>
-<option value="alipay">Alipay 支付宝</option>
-<option value="xiaohongshu">Xiaohongshu 小红书</option>
-<option value="cb">CB 银行卡</option>
+<option value="wechat" data-i18n="form.payWechat">WeChat</option>
+<option value="alipay" data-i18n="form.payAlipay">Alipay</option>
+<option value="xiaohongshu" data-i18n="form.payXhs">Xiaohongshu</option>
+<option value="cb" data-i18n="form.payCb">CB</option>
 </select>
 </div>
 </div>
@@ -741,19 +742,19 @@
 <label data-i18n="cr.subtitle">📝 Sélectionnez ou saisissez le motif</label>
 <div class="cancel-reason-group">
 <label class="cancel-reason-option" data-reason="student_leave">
-<i class="fas fa-user-graduate"></i><span data-i18n="cr.studentLeave">📖 学生请假</span>
+<i class="fas fa-user-graduate"></i><span data-i18n="cr.studentLeave">📖 Congé d'élève</span>
 <input type="radio" name="cancelReason" value="学生请假">
 </label>
 <label class="cancel-reason-option" data-reason="teacher_busy">
-<i class="fas fa-chalkboard-user"></i><span data-i18n="cr.teacherBusy">👨‍🏫 老师有事</span>
+<i class="fas fa-chalkboard-user"></i><span data-i18n="cr.teacherBusy">👨‍🏫 Enseignant occupé</span>
 <input type="radio" name="cancelReason" value="老师有事">
 </label>
 <label class="cancel-reason-option" data-reason="student_absent">
-<i class="fas fa-user-slash"></i><span data-i18n="cr.studentAbsent">❌ 学生缺席</span>
+<i class="fas fa-user-slash"></i><span data-i18n="cr.studentAbsent">❌ Élève absent</span>
 <input type="radio" name="cancelReason" value="学生缺席">
 </label>
 <label class="cancel-reason-option" data-reason="other">
-<i class="fas fa-ellipsis-h"></i><span data-i18n="cr.other">📝 其他</span>
+<i class="fas fa-ellipsis-h"></i><span data-i18n="cr.other">📝 Autre</span>
 <input type="radio" name="cancelReason" value="其他">
 </label>
 </div>

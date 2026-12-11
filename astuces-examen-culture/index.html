@@ -851,8 +851,8 @@
     <!-- Header -->
     <header class="main-header">
         <div class="container">
-            <h1>Histoire, géographie et culture françaises</h1>
-            <p>Association Mille Voiles - Repères historiques, géographiques et culturels de la France</p>
+            <h1 id="pageTitle">Histoire, géographie et culture françaises</h1>
+            <p id="pageSubtitle">Association Mille Voiles - Repères historiques, géographiques et culturels de la France</p>
         </div>
     </header>
 
@@ -860,7 +860,7 @@
     <nav class="main-nav">
         <div class="container">
             <a href="../thematique-culture/" class="back-home">
-                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                <i class="fas fa-arrow-left"></i> <span id="backHome">Retour à l'accueil</span>
             </a>
             <!-- Language Control -->
             <div class="language-control">
@@ -869,6 +869,9 @@
                 </button>
                 <button class="lang-btn" data-lang="zh">
                     <i class="fas fa-language"></i> 中文
+                </button>
+                <button class="lang-btn" data-lang="en">
+                    <i class="fas fa-language"></i> EN
                 </button>
             </div>
         </div>
@@ -891,9 +894,9 @@
                     <table class="full-table">
                         <thead>
                             <tr>
-                                <th id="thConcept">概念</th>
-                                <th id="thCorrect">正确关键词（✅）</th>
-                                <th id="thIncorrect">错误关键词（❌）</th>
+                                <th id="thConcept">Concept</th>
+                                <th id="thCorrect">Mots-clés corrects (✅)</th>
+                                <th id="thIncorrect">Mots-clés incorrects (❌)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1457,7 +1460,7 @@
     <footer class="main-footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
+                <p id="footerCopy">&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
             </div>
         </div>
     </footer>
@@ -1495,12 +1498,16 @@
         // 语言数据 - 保持不变
         const translations = {
             fr: {
+                pageTitle: "Histoire, géographie et culture françaises",
+                pageSubtitle: "Association Mille Voiles - Repères historiques, géographiques et culturels de la France",
+                backHome: "Retour à l'accueil",
+                footerCopy: "© 2025 Association Mille Voiles - Tous droits réservés.",
                 // 表格标题
                 tableTitle: "Histoire, géographie et culture françaises - Tableau ultime",
                 tableSubtitle: "Mémo instantané pour l'examen - Distinguez rapidement les bonnes et mauvaises réponses",
-                thConcept: "概念",
-                thCorrect: "正确关键词（✅）",
-                thIncorrect: "错误关键词（❌）",
+                thConcept: "Concept",
+                thCorrect: "Mots-clés corrects (✅)",
+                thIncorrect: "Mots-clés incorrects (❌)",
                 
                 // 概念列
                 conceptRevolution: "Révolution française",
@@ -1540,6 +1547,10 @@
             },
             
             zh: {
+                pageTitle: "法国历史、地理与文化",
+                pageSubtitle: "千帆协会 - 法国的历史、地理与文化参考",
+                backHome: "返回首页",
+                footerCopy: "© 2025 千帆协会 - 版权所有。",
                 // 表格标题
                 tableTitle: "法国历史、地理和文化 - 终极表格",
                 tableSubtitle: "考试即时备忘录 - 快速区分正确和错误答案",
@@ -1581,9 +1592,46 @@
                 tip2Title: "注意时代错乱",
                 tip2Text: "检查时间顺序一致性：拿破仑不可能出现在第二次世界大战期间！",
                 tip3Title: "按主题分组",
-                tip3Text: "将信息分组：所有海外省一起，所有河流一起，所有作家一起。"
+                tip3Text: "将信息分组：所有海外省一起，所有河流一起，所有作家一起。",
+            
+            en: {
+                pageTitle: "French history, geography and culture",
+                pageSubtitle: "Mille Voiles Association – Historical, geographical and cultural landmarks of France",
+                backHome: "Back to home",
+                footerCopy: "© 2025 Mille Voiles Association - All rights reserved.",
+                tableTitle: "French history, geography and culture – Ultimate table",
+                tableSubtitle: "Instant memo for the exam – Quickly tell right answers from wrong ones",
+                thConcept: "Concept",
+                thCorrect: "Correct keywords (✅)",
+                thIncorrect: "Incorrect keywords (❌)",
+                conceptRevolution: "French Revolution",
+                conceptNapoleon: "Napoleon",
+                conceptCinquieme: "Fifth Republic",
+                tipsTitle: "Quick memorisation tips",
+                tips1: "See 'French Revolution' → Look for '1789, Louis XVI, Ancien Régime'",
+                tips2: "See 'Second World War' → Look for '1939-1945, Charles de Gaulle, 18 June 1940'",
+                tipsDesc: "These associations will help you quickly identify the right answers during the exam.",
+                mindmapTitle: "French history, geography and culture – Visual landmarks",
+                mindmapSubtitle: "Visualise the historical periods, heritage and geography of France",
+                mindmap1Title: "Major periods and historical figures",
+                mindmap2Title: "French heritage",
+                mindmap3Title: "Territories and geography",
+                scenarioTitle: "Tips for scenario questions",
+                scenarioSubtitle: "Recognise the common traps in exam questions",
+                dontTitle: "Keywords to avoid (almost always wrong)",
+                doTitle: "Correct phrasings (almost always right)",
+                adviceTitle: "Exam tip",
+                adviceText: "When you hesitate between several answers, check the dates and names first. Common mistakes are often confusions between historical periods or between French and foreign figures.",
+                tip1Title: "Memorising dates",
+                tip1Text: "Learn the key dates in pairs: 1789 (Revolution) vs 1944 (women's vote), 1914-1918 (WWI) vs 1939-1945 (WWII).",
+                tip2Title: "Watch out for anachronisms",
+                tip2Text: "Check chronological consistency: Napoleon cannot appear during the Second World War!",
+                tip3Title: "Grouping by topic",
+                tip3Text: "Group the information: all the DROM together, all the rivers together, all the writers together.",
+            }
             }
         };
+        if (window.MVLang) MVLang.register(translations);
 
         let currentStudent = null;
         let currentLanguage = (window.MVLang ? MVLang.get() : 'fr');
@@ -1684,23 +1732,18 @@ function() {
 
         // 更新语言 - 保持不变
         function updateLanguage(lang) {
-            const translation = translations[lang];
+            const translation = translations[lang] || translations.fr;
             
             // 更新所有文本内容
             updateTextContent(translation);
             
-            // 更新表格标题
+            // 表头 thConcept/thCorrect/thIncorrect 已进字典，由 updateTextContent 按语言写入；
+            // 这里只控制中文注释 .keyword-text.zh 的显隐（仅中文模式显示）。
             if (lang === 'zh') {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'block';
                 });
             } else {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'none';
                 });

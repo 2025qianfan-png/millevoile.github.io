@@ -851,8 +851,8 @@
     <!-- Header -->
     <header class="main-header">
         <div class="container">
-            <h1>Organisation de la République française</h1>
-            <p>Association Mille Voiles - Organisation de l'État, Union européenne et institutions</p>
+            <h1 id="pageTitle">Organisation de la République française</h1>
+            <p id="pageSubtitle">Association Mille Voiles - Organisation de l'État, Union européenne et institutions</p>
         </div>
     </header>
 
@@ -860,7 +860,7 @@
     <nav class="main-nav">
         <div class="container">
             <a href="../thematique-institutions/" class="back-home">
-                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                <i class="fas fa-arrow-left"></i> <span id="backHome">Retour à l'accueil</span>
             </a>
             <!-- Language Control -->
             <div class="language-control">
@@ -869,6 +869,9 @@
                 </button>
                 <button class="lang-btn" data-lang="zh">
                     <i class="fas fa-language"></i> 中文
+                </button>
+                <button class="lang-btn" data-lang="en">
+                    <i class="fas fa-language"></i> EN
                 </button>
             </div>
         </div>
@@ -891,9 +894,9 @@
                     <table class="full-table">
                         <thead>
                             <tr>
-                                <th id="thConcept">概念</th>
-                                <th id="thCorrect">正确关键词（✅）</th>
-                                <th id="thIncorrect">错误关键词（❌）</th>
+                                <th id="thConcept">Concept</th>
+                                <th id="thCorrect">Mots-clés corrects (✅)</th>
+                                <th id="thIncorrect">Mots-clés incorrects (❌)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1595,7 +1598,7 @@
     <footer class="main-footer">
         <div class="container">
             <div class="footer-bottom">
-                <p>&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
+                <p id="footerCopy">&copy; 2025 Association Mille Voiles - Tous droits réservés.</p>
             </div>
         </div>
     </footer>
@@ -1632,12 +1635,16 @@
         // 语言数据
         const translations = {
             fr: {
+                pageTitle: "Organisation de la République française",
+                pageSubtitle: "Association Mille Voiles - Organisation de l'État, Union européenne et institutions",
+                backHome: "Retour à l'accueil",
+                footerCopy: "© 2025 Association Mille Voiles - Tous droits réservés.",
                 // 表格标题
                 tableTitle: "Organisation de la République française et Union européenne - Tableau ultime",
                 tableSubtitle: "Mémo instantané pour l'examen - Distinguez rapidement les bonnes et mauvaises réponses",
-                thConcept: "概念",
-                thCorrect: "正确关键词（✅）",
-                thIncorrect: "错误关键词（❌）",
+                thConcept: "Concept",
+                thCorrect: "Mots-clés corrects (✅)",
+                thIncorrect: "Mots-clés incorrects (❌)",
                 
                 // 概念列
                 conceptSeparation: "Séparation des pouvoirs",
@@ -1678,6 +1685,10 @@
             },
             
             zh: {
+                pageTitle: "法兰西共和国的组织架构",
+                pageSubtitle: "千帆协会 - 国家组织、欧盟与各机构",
+                backHome: "返回首页",
+                footerCopy: "© 2025 千帆协会 - 版权所有。",
                 // 表格标题
                 tableTitle: "法国共和国组织和欧洲联盟 - 终极表格",
                 tableSubtitle: "考试即时备忘录 - 快速区分正确和错误答案",
@@ -1720,9 +1731,47 @@
                 tip2Title: "仔细阅读",
                 tip2Text: "每道题读两遍以充分理解要求。注意否定词和双重否定。",
                 tip3Title: "有效复习",
-                tip3Text: "使用这些组织图和综合表格进行考试前的最后复习。"
+                tip3Text: "使用这些组织图和综合表格进行考试前的最后复习。",
+            
+            en: {
+                pageTitle: "Organisation of the French Republic",
+                pageSubtitle: "Mille Voiles Association – Organisation of the State, the European Union and institutions",
+                backHome: "Back to home",
+                footerCopy: "© 2025 Mille Voiles Association - All rights reserved.",
+                tableTitle: "Organisation of the French Republic and the European Union – Ultimate table",
+                tableSubtitle: "Instant memo for the exam – Quickly tell right answers from wrong ones",
+                thConcept: "Concept",
+                thCorrect: "Correct keywords (✅)",
+                thIncorrect: "Incorrect keywords (❌)",
+                conceptSeparation: "Separation of powers",
+                conceptExecutif: "Executive power",
+                conceptLegislatif: "Legislative power",
+                conceptJudiciaire: "Judicial power",
+                tipsTitle: "Quick memorisation tips",
+                tips1: "See 'separation of powers' → Look for 'executive, legislative, judicial, preventing abuse'",
+                tips2: "See 'democracy' → Look for 'free elections, separation of powers, fundamental rights'",
+                tipsDesc: "These associations will help you quickly identify the right answers during the exam.",
+                mindmapTitle: "Charts of French and European institutions",
+                mindmapSubtitle: "Visualise the organisation of the French State, the European Union and democratic principles",
+                mindmap1Title: "Democracy and the Right to Vote",
+                mindmap2Title: "European institutions",
+                mindmap3Title: "Organisation of the French Republic",
+                scenarioTitle: "Tips for scenario questions",
+                scenarioSubtitle: "Recognise the common traps in exam questions",
+                dontTitle: "Keywords to avoid (almost always wrong)",
+                doTitle: "Correct phrasings (almost always right)",
+                adviceTitle: "Exam tip",
+                adviceText: "When you hesitate between several answers, first rule out those containing keywords from the 'To avoid' column. This simple technique will significantly increase your chances of success.",
+                tip1Title: "Time management",
+                tip1Text: "Allow about 1 minute per question. If you get stuck on a question, move on to the next one and come back to it at the end.",
+                tip2Title: "Read carefully",
+                tip2Text: "Read each question twice to understand exactly what is being asked. Watch out for negations and double negations.",
+                tip3Title: "Effective revision",
+                tip3Text: "Use these charts and the summary table for your final revision before the exam.",
+            }
             }
         };
+        if (window.MVLang) MVLang.register(translations);
 
         let currentLanguage = (window.MVLang ? MVLang.get() : 'fr');
         
@@ -1819,23 +1868,18 @@
 
         // 更新语言
         function updateLanguage(lang) {
-            const translation = translations[lang];
+            const translation = translations[lang] || translations.fr;
             
             // 更新所有文本内容
             updateTextContent(translation);
             
-            // 更新表格标题
+            // 表头 thConcept/thCorrect/thIncorrect 已进字典，由 updateTextContent 按语言写入；
+            // 这里只控制中文注释 .keyword-text.zh 的显隐（仅中文模式显示）。
             if (lang === 'zh') {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'block';
                 });
             } else {
-                document.getElementById('thConcept').textContent = "概念";
-                document.getElementById('thCorrect').textContent = "正确关键词（✅）";
-                document.getElementById('thIncorrect').textContent = "错误关键词（❌）";
                 document.querySelectorAll('.keyword-text.zh').forEach(el => {
                     el.style.display = 'none';
                 });

@@ -10,7 +10,7 @@
 <script src="../question_nat.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Test Étudiant Civique - Association Mille Voiles</title>
+<title data-i18n="te.docTitle">Test Étudiant Civique - Association Mille Voiles</title>
 <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -398,7 +398,7 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
 <body>
 
 <header class="app-h">
-  <div class="ht"><h1 id="title">Test Civique</h1><p id="subtitle"></p></div>
+  <div class="ht"><h1 id="title" data-i18n="te.appTitle">Test Civique</h1><p id="subtitle"></p></div>
   <div class="ha">
     <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
     <button class="btn sm g" id="btnInfo" style="display:none" onclick="showInstructions()"><i class="fas fa-info-circle"></i><span class="hd-t" data-i18n="test.instructions">Instructions</span></button>
@@ -417,7 +417,7 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
     </div></div>
     <div class="sel-body">
       <div class="cards" id="cards"></div>
-      <div class="row"><button class="btn p" onclick="goHome()"><i class="fas fa-home"></i> Retour à l'accueil / 返回主页</button></div>
+      <div class="row"><button class="btn p" onclick="goHome()"><i class="fas fa-home"></i> <span data-i18n="te.backHome">Retour à l'accueil</span></button></div>
       <div class="foot"></div>
     </div>
   </section>
@@ -426,11 +426,11 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
   <section class="view" id="vTest">
     <div class="tbar">
       <div class="r">
-        <div class="tq">Question <span id="curQ">1</span> / <span id="totQ">40</span><small id="typeInfo"></small></div>
-        <div class="tt"><small class="tl">Temps restant / 剩余时间</small><i class="far fa-clock"></i> <span id="timer">45:00</span></div>
+        <div class="tq"><span data-i18n="te.qWord">Question</span> <span id="curQ">1</span> <span data-i18n="te.qSep">/</span> <span id="totQ">40</span><span data-i18n="te.qUnit"></span><small id="typeInfo"></small></div>
+        <div class="tt"><small class="tl" data-i18n="te.timeLeft">Temps restant</small><i class="far fa-clock"></i> <span id="timer">45:00</span></div>
       </div>
       <div class="bar tp"><i id="tfill" style="width:100%"></i></div>
-      <div class="prow"><span class="sub">Progression / 进度 : <span id="pct">0%</span></span><div class="bar"><i id="pfill" style="width:0"></i></div></div>
+      <div class="prow"><span class="sub"><span data-i18n="te.progress">Progression :</span> <span id="pct">0%</span></span><div class="bar"><i id="pfill" style="width:0"></i></div></div>
       <div class="tw" id="tWarn"></div>
     </div>
     <div class="qs" id="qs"><div class="qc">
@@ -438,9 +438,9 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
       <div class="opts" id="opts"></div>
     </div></div>
     <div class="bbar">
-      <button class="btn" id="prevBtn" onclick="prevQ()" disabled><i class="fas fa-arrow-left"></i> Précédente</button>
-      <button class="btn s" id="subBtn" onclick="submitTest()" style="display:none"><i class="fas fa-paper-plane"></i> Terminer</button>
-      <button class="btn p" id="nextBtn" onclick="nextQ()">Suivante <i class="fas fa-arrow-right"></i></button>
+      <button class="btn" id="prevBtn" onclick="prevQ()" disabled><i class="fas fa-arrow-left"></i> <span data-i18n="te.prev">Précédente</span></button>
+      <button class="btn s" id="subBtn" onclick="submitTest()" style="display:none"><i class="fas fa-paper-plane"></i> <span data-i18n="te.finish">Terminer</span></button>
+      <button class="btn p" id="nextBtn" onclick="nextQ()"><span data-i18n="te.next">Suivante</span> <i class="fas fa-arrow-right"></i></button>
     </div>
   <div class="foot mini"></div>
   </section>
@@ -451,16 +451,16 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
   <section class="view" id="vMap"><div class="wrap"><div id="mapBox"></div><div class="foot"></div></div></section>
   <section class="view" id="vDetail"><div class="wrap"><div id="detailBox"></div><div class="foot"></div></div></section>
   <section class="view" id="vMist"><div class="wrap">
-    <div class="mhead"><h2><i class="fas fa-book-medical"></i> Mes Erreurs / 我的错题</h2><p>Pratiquez vos questions ratées pour améliorer votre score / 练习你做错的题目以提高分数</p></div>
+    <div class="mhead"><h2><i class="fas fa-book-medical"></i> <span data-i18n="te.mistTitle">Mes Erreurs</span></h2><p data-i18n="te.mistSub">Pratiquez vos questions ratées pour améliorer votre score</p></div>
     <div class="box"><div class="kp3">
-      <div><b id="stTotal" style="color:var(--red)">0</b><small>Erreurs totales / 总错题数</small></div>
-      <div><b id="stThemes" style="color:var(--orange)">0</b><small>Thèmes différents / 不同主题</small></div>
-      <div><b id="stImp" style="color:var(--green)">0%</b><small>Taux d'amélioration / 进步率</small></div></div></div>
+      <div><b id="stTotal" style="color:var(--red)">0</b><small data-i18n="te.stTotal">Erreurs totales</small></div>
+      <div><b id="stThemes" style="color:var(--orange)">0</b><small data-i18n="te.stThemes">Thèmes différents</small></div>
+      <div><b id="stImp" style="color:var(--green)">0%</b><small data-i18n="te.stImp">Taux d'amélioration</small></div></div></div>
     <div class="box" id="filters"></div>
     <div id="mList"></div>
     <div class="row">
-      <button class="btn d" onclick="clearAllMistakes()"><i class="fas fa-trash"></i> Effacer toutes les erreurs / 清空所有错题</button>
-      <button class="btn p" onclick="goSelect()"><i class="fas fa-arrow-left"></i> Retour aux tests / 返回测试</button>
+      <button class="btn d" onclick="clearAllMistakes()"><i class="fas fa-trash"></i> <span data-i18n="te.clearAll">Effacer toutes les erreurs</span></button>
+      <button class="btn p" onclick="goSelect()"><i class="fas fa-arrow-left"></i> <span data-i18n="te.backTests">Retour aux tests</span></button>
     </div>
     <div class="foot"></div>
   </div></section>
@@ -474,14 +474,105 @@ main{flex:1;min-height:0;position:relative;overflow:hidden}
 // ==================== 配置 ====================
 const $ = id => document.getElementById(id);
 const L = ['A','B','C','D'];
+
+// Langue courante (fr / zh / en) — suit siteLang (lang.js).
+function teLang() {
+  var v = 'fr';
+  try { v = String((window.localStorage && localStorage.getItem('siteLang')) || 'fr').toLowerCase(); } catch (e) {}
+  if (v.indexOf('zh') === 0) return 'zh';
+  if (v.indexOf('en') === 0) return 'en';
+  return 'fr';
+}
+function teT(fr, zh, en) { var L = teLang(); return L === 'zh' ? zh : L === 'en' ? en : fr; }
+function teName(t) { var L = teLang(); return L === 'zh' ? t.zh : L === 'en' ? (t.en || t.name) : t.name; }
+function teDesc(t) { var L = teLang(); return L === 'zh' ? t.descZh : L === 'en' ? (t.descEn || t.desc) : t.desc; }
+function teAB(a) { var L = teLang(); return L === 'zh' ? a[2] : L === 'en' ? (a[3] || a[1]) : a[1]; }
+let detailIdx = 0;
+function applyTeLang() {
+  if (view === 'vSelect') { renderCards(); }
+  else if (view === 'vTest') { showQuestion(); }
+  else if (view === 'vResults') { renderResults(); }
+  else if (view === 'vTheme') { showTheme(); }
+  else if (view === 'vMap') { showMap(); }
+  else if (view === 'vDetail') { showDetail(detailIdx); }
+  else if (view === 'vMist') { renderFilters(); renderMistakes(); }
+  setFoot();
+}
+document.addEventListener('mv:langchange', applyTeLang);
+
+// Dictionnaire de la page (data-i18n te.*) — fr / zh / en.
+var TE = {
+    fr: {
+        "te.docTitle": "Test Étudiant Civique - Association Mille Voiles",
+        "te.appTitle": "Test Civique",
+        "te.backHome": "Retour à l'accueil",
+        "te.qWord": "Question",
+        "te.qSep": "/",
+        "te.qUnit": "",
+        "te.timeLeft": "Temps restant",
+        "te.progress": "Progression :",
+        "te.prev": "Précédente",
+        "te.finish": "Terminer",
+        "te.next": "Suivante",
+        "te.mistTitle": "Mes Erreurs",
+        "te.mistSub": "Pratiquez vos questions ratées pour améliorer votre score",
+        "te.stTotal": "Erreurs totales",
+        "te.stThemes": "Thèmes différents",
+        "te.stImp": "Taux d'amélioration",
+        "te.clearAll": "Effacer toutes les erreurs",
+        "te.backTests": "Retour aux tests",
+    },
+    zh: {
+        "te.docTitle": "学生公民考试 - 千帆协会",
+        "te.appTitle": "公民考试",
+        "te.backHome": "返回主页",
+        "te.qWord": "第",
+        "te.qSep": "/",
+        "te.qUnit": " 题",
+        "te.timeLeft": "剩余时间",
+        "te.progress": "进度：",
+        "te.prev": "上一题",
+        "te.finish": "交卷",
+        "te.next": "下一题",
+        "te.mistTitle": "我的错题",
+        "te.mistSub": "练习你做错的题目以提高分数",
+        "te.stTotal": "总错题数",
+        "te.stThemes": "不同主题",
+        "te.stImp": "进步率",
+        "te.clearAll": "清空所有错题",
+        "te.backTests": "返回测试",
+    },
+    en: {
+        "te.docTitle": "Student Civic Test - Mille Voiles Association",
+        "te.appTitle": "Civic Test",
+        "te.backHome": "Back to home",
+        "te.qWord": "Question",
+        "te.qSep": "/",
+        "te.qUnit": "",
+        "te.timeLeft": "Time left",
+        "te.progress": "Progress:",
+        "te.prev": "Previous",
+        "te.finish": "Submit",
+        "te.next": "Next",
+        "te.mistTitle": "My Mistakes",
+        "te.mistSub": "Practise the questions you got wrong to improve your score",
+        "te.stTotal": "Total mistakes",
+        "te.stThemes": "Different themes",
+        "te.stImp": "Improvement rate",
+        "te.clearAll": "Clear all mistakes",
+        "te.backTests": "Back to tests",
+    },
+};
+if (window.MVLang) MVLang.register(TE);
+
 const themeDistribution = {"Accès aux soins":1,"Autorité parentale et système éducatif":1,"Devise et symboles de la République":3,"Droits fondamentaux":2,"Démocratie et droit de vote":3,"Grandes périodes et personnages historiques":3,"Institutions":2,"Laïcité":2,"Mises en situation":12,"Obligations et devoirs des personnes résidant en France":3,"Patrimoine français":2,"S'installer et résider en France":1,"Territoires et géographie":3,"Travail":1,"UnionEuropéenne":1};
 const testTypes = {
-  multi_year:{name:"Titre de Séjour 2-4 Ans",zh:"2-4年居留许可",icon:"fa-passport",desc:"Test pour titre de séjour pluriannuel",descZh:"多年期居留许可测试",
-    a:["fa-users","Public visé : Étudiants diplômés","适用人群：毕业生"],b:["fa-graduation-cap","Passage étudiant à travailleur","学生身份转工作身份"],threshold:32,duration:45},
-  ten_year:{name:"Carte de Résident 10 Ans",zh:"10年长期居留卡",icon:"fa-id-card-alt",desc:"Test pour carte de résident de 10 ans",descZh:"10年长期居留卡测试",
-    a:["fa-users","Public visé : Résidents longue durée","适用人群：长期居民"],b:["fa-home","Résidence continue de 5 ans","连续居住5年"],threshold:32,duration:45},
-  nationality:{name:"Nationalité Française",zh:"法国国籍",icon:"fa-flag",desc:"Test pour accès à la nationalité française",descZh:"法国国籍获取测试",
-    a:["fa-users","Public visé : Demandeurs de nationalité","适用人群：国籍申请者"],b:["fa-calendar-alt","Résidence légale de 5 ans","合法居住5年"],threshold:32,duration:45}
+  multi_year:{name:"Titre de Séjour 2-4 Ans",zh:"2-4年居留许可",en:"2–4 Year Residence Permit",icon:"fa-passport",desc:"Test pour titre de séjour pluriannuel",descZh:"多年期居留许可测试",descEn:"Test for the multi-year residence permit",
+    a:["fa-users","Public visé : Étudiants diplômés","适用人群：毕业生","Target audience: Graduate students"],b:["fa-graduation-cap","Passage étudiant à travailleur","学生身份转工作身份","Student-to-worker transition"],threshold:32,duration:45},
+  ten_year:{name:"Carte de Résident 10 Ans",zh:"10年长期居留卡",en:"10-Year Resident Card",icon:"fa-id-card-alt",desc:"Test pour carte de résident de 10 ans",descZh:"10年长期居留卡测试",descEn:"Test for the 10-year resident card",
+    a:["fa-users","Public visé : Résidents longue durée","适用人群：长期居民","Target audience: Long-term residents"],b:["fa-home","Résidence continue de 5 ans","连续居住5年","5 years of continuous residence"],threshold:32,duration:45},
+  nationality:{name:"Nationalité Française",zh:"法国国籍",en:"French Nationality",icon:"fa-flag",desc:"Test pour accès à la nationalité française",descZh:"法国国籍获取测试",descEn:"Test for access to French nationality",
+    a:["fa-users","Public visé : Demandeurs de nationalité","适用人群：国籍申请者","Target audience: Nationality applicants"],b:["fa-calendar-alt","Résidence légale de 5 ans","合法居住5年","5 years of legal residence"],threshold:32,duration:45}
 };
 const access = {m:['multi_year'],n:['nationality'],r:['ten_year'],t:['multi_year','ten_year','nationality']};
 
@@ -503,7 +594,7 @@ function show(id,title,sub){
   setFoot();
 }
 function footHtml(){const t=selType&&testTypes[selType];
-  return `<p>© 2026 Association Mille Voiles</p><p>${t?`${t.name} - 40 questions - ${t.duration} minutes`:'Test civique - Simulation officielle'}</p><p><a href="../examen-civique/">Retour au site principal / 返回主站</a></p>`;}
+  return `<p>© 2026 Association Mille Voiles</p><p>${t?`${teName(t)} - 40 ${teT('questions','道题','questions')} - ${t.duration} ${teT('minutes','分钟','minutes')}`:teT('Test civique - Simulation officielle','公民考试 - 官方模拟','Civic test - Official simulation')}</p><p><a href="../examen-civique/">${teT('Retour au site principal','返回主站','Back to the main site')}</a></p>`;}
 function setFoot(){document.querySelectorAll('.foot').forEach(f=>f.innerHTML=footHtml());}
 const diffClass=d=>{d=String(d||'').toLowerCase().trim();
   if(['simple','facile','easy','简单'].includes(d))return 'easy';
@@ -553,27 +644,27 @@ function renderCards(){
   $('cards').innerHTML=Object.entries(testTypes).map(([k,t])=>{
     const allowed=ok.includes(k);
     return `<div class="card ${allowed?'ok':'no'}" ${allowed?`onclick="startTestIfAllowed('${k}')"`:''}>
-      <div class="ch"><div class="ic"><i class="fas ${t.icon}"></i></div><h3>${t.name}<small>${t.zh}</small></h3></div>
-      <div class="ds">${t.desc} / ${t.descZh}</div>
-      <div class="chips3"><div><i class="fas fa-question-circle"></i><b>40</b><small>questions / 道题</small></div>
-        <div><i class="fas fa-clock"></i><b>${t.duration} min</b><small>minutes / 分钟</small></div>
-        <div><i class="fas fa-check-double"></i><b>${t.threshold}/40</b><small>Seuil 80% / 通过标准</small></div></div>
+      <div class="ch"><div class="ic"><i class="fas ${t.icon}"></i></div><h3>${teName(t)}</h3></div>
+      <div class="ds">${teDesc(t)}</div>
+      <div class="chips3"><div><i class="fas fa-question-circle"></i><b>40</b><small>${teT('questions','道题','questions')}</small></div>
+        <div><i class="fas fa-clock"></i><b>${t.duration} min</b><small>${teT('minutes','分钟','minutes')}</small></div>
+        <div><i class="fas fa-check-double"></i><b>${t.threshold}/40</b><small>${teT('Seuil 80%','通过标准','Pass mark 80%')}</small></div></div>
       <div class="info">
-        <div><i class="fas ${t.a[0]}"></i><span>${t.a[1]} / ${t.a[2]}</span></div>
-        <div><i class="fas ${t.b[0]}"></i><span>${t.b[1]} / ${t.b[2]}</span></div></div>
-      <div class="cta">${allowed?'Commencer / 开始 <i class="fas fa-arrow-right"></i>':'<i class="fas fa-lock"></i> Non disponible / 暂不可用'}</div></div>`;
+        <div><i class="fas ${t.a[0]}"></i><span>${teAB(t.a)}</span></div>
+        <div><i class="fas ${t.b[0]}"></i><span>${teAB(t.b)}</span></div></div>
+      <div class="cta">${allowed?teT('Commencer','开始','Start')+' <i class="fas fa-arrow-right"></i>':'<i class="fas fa-lock"></i> '+teT('Non disponible','暂不可用','Not available')}</div></div>`;
   }).join('');
   $('selMsg').textContent = studentInfo.type==='t'
-    ? "Vous avez accès à tous les tests. Cliquez sur une option pour commencer. / 您有权访问所有测试，点击选项开始。"
-    : "Votre compte a des restrictions d'accès. Seuls les tests autorisés sont activés. / 您的账户有访问限制，仅启用授权的测试。";
+    ? teT("Vous avez accès à tous les tests. Cliquez sur une option pour commencer.", "您有权访问所有测试，点击选项开始。", "You have access to all tests. Click an option to start.")
+    : teT("Votre compte a des restrictions d'accès. Seuls les tests autorisés sont activés.", "您的账户有访问限制，仅启用授权的测试。", "Your account has access restrictions. Only authorised tests are enabled.");
   const d=studentInfo.daysLeft, p=$('daysPill');
-  if(d>0){p.style.display='inline-block';$('daysTxt').textContent=`Accès valide encore ${d} jour${d>1?'s':''} / 访问权限还剩${d}天`;}
-  else if(d===-1){p.style.display='inline-block';$('daysTxt').textContent='Accès sans limitation de durée / 访问权限没有时间限制';}
+  if(d>0){p.style.display='inline-block';$('daysTxt').textContent=teT(`Accès valide encore ${d} jour${d>1?'s':''}`, `访问权限还剩${d}天`, `Access valid for ${d} more day${d>1?'s':''}`);}
+  else if(d===-1){p.style.display='inline-block';$('daysTxt').textContent=teT('Accès sans limitation de durée','访问权限没有时间限制','Access with no time limit');}
   else p.style.display='none';
 }
 function goSelect(){
   showConfirm({fr:"Retour à l'écran de sélection",zh:'返回选择界面',en:'Back to test selection'},{fr:"Êtes-vous sûr de vouloir retourner à l'écran de sélection ?",zh:'您确定要返回选择界面吗？',en:'Are you sure you want to go back to the test selection screen?'},'warning',()=>{
-    clearInterval(timerId);timerId=null;resetState();renderCards();show('vSelect','Test Civique');});
+    clearInterval(timerId);timerId=null;resetState();renderCards();show('vSelect',teT('Test Civique','公民考试','Civic Test'));});
 }
 function goHome(){
   showConfirm({fr:"Retour à l'accueil",zh:'返回主页',en:'Back to home'},{fr:"Êtes-vous sûr de vouloir retourner à l'accueil ?",zh:'您确定要返回主页吗？',en:'Are you sure you want to go back to the home page?'},'warning',()=>{
@@ -584,12 +675,12 @@ function resetState(){selType=null;questions=[];answers=[];cur=0;timeLeft=totalT
 // ==================== 开始测试 ====================
 function startTestIfAllowed(type){
   if(!(access[studentInfo.type]||[]).includes(type)){
-    const m={m:["Titre de Séjour 2-4 Ans","2-4年居留许可"],n:["Nationalité Française","法国国籍"],r:["Carte de Résident 10 Ans","10年长期居留卡"]}[studentInfo.type];
-    return showAlert({fr:'Accès refusé',zh:'访问被拒绝',en:'Access denied'},m?{fr:`Votre compte est réservé au test '${m[0]}' uniquement.`,zh:`您的账户仅限用于“${m[1]}”测试。`,en:`Your account is only allowed to take the '${m[0]}' test.`}:{fr:"Type d'étudiant non reconnu.",zh:'学生类型不被识别。',en:'Unrecognized student type.'},'error');}
+    const m={m:["Titre de Séjour 2-4 Ans","2-4年居留许可","2–4 Year Residence Permit"],n:["Nationalité Française","法国国籍","French Nationality"],r:["Carte de Résident 10 Ans","10年长期居留卡","10-Year Resident Card"]}[studentInfo.type];
+    return showAlert({fr:'Accès refusé',zh:'访问被拒绝',en:'Access denied'},m?{fr:`Votre compte est réservé au test '${m[0]}' uniquement.`,zh:`您的账户仅限用于“${m[1]}”测试。`,en:`Your account is only for the '${m[2]}' test.`}:{fr:"Type d'étudiant non reconnu.",zh:'学生类型不被识别。',en:'Unrecognized student type.'},'error');}
   startTest(type);
 }
 function buildBank(type){
-  if(typeof question_multi==='undefined'||!question_multi.length) throw new Error("题库 'question_multia.js' 未正确加载或为空");
+  if(typeof question_multi==='undefined'||!question_multi.length) throw new Error(teT("La banque de questions 'question_multia.js' n'a pas été chargée correctement ou est vide", "题库 'question_multia.js' 未正确加载或为空", "Question bank 'question_multia.js' failed to load or is empty"));
   let q=[...question_multi];
   if(type!=='multi_year'&&typeof question_resident!=='undefined') q=q.concat(question_resident);
   if(type==='nationality'&&typeof question_nat!=='undefined') q=q.concat(question_nat);
@@ -597,15 +688,15 @@ function buildBank(type){
 }
 function startTest(type){
   selType=type; studentInfo.testType=type;
-  modal({html:'<div class="spin"></div><p>Préparation du test... / 准备测试中...</p>',buttons:[]});
+  modal({html:'<div class="spin"></div><p>'+teT('Préparation du test...','准备测试中…','Preparing the test...')+'</p>',buttons:[]});
   $('mdl').querySelector('.mb').remove();
   setTimeout(()=>{
     try{
       allQ=buildBank(type);
       $('ov').classList.remove('on');
       const t=testTypes[type];
-      $('typeInfo').textContent=t.desc;
-      show('vTest',t.name,t.desc);
+      $('typeInfo').textContent=teDesc(t);
+      show('vTest',teName(t),teDesc(t));
       initTest();
     }catch(e){
       $('ov').classList.remove('on');
@@ -652,16 +743,16 @@ function showQuestion(){
 function nextQ(){if(cur<questions.length-1){cur++;showQuestion();$('qs').scrollTop=0;}}
 function prevQ(){if(cur>0){cur--;showQuestion();$('qs').scrollTop=0;}}
 function showInstructions(){
-  modal({wide:true,type:'info',buttons:[{t:"<i class='fas fa-check'></i> J'ai compris / 明白了",c:'p'}],html:`<div class="ins">
-    <div class="ins-top"><i class="fas fa-clipboard-list"></i><h3>Instructions du test</h3><p>测试说明</p></div>
+  modal({wide:true,type:'info',buttons:[{t:"<i class='fas fa-check'></i> "+teT("J'ai compris","明白了","Got it"),c:'p'}],html:`<div class="ins">
+    <div class="ins-top"><i class="fas fa-clipboard-list"></i><h3>${teT('Instructions du test','测试说明','Test instructions')}</h3></div>
     <div class="ins-body">
-      <div class="ins-k"><div><b>40</b><small>Questions QCM<br>选择题</small></div><div><b>45 min</b><small>Durée<br>时间</small></div><div><b>32/40</b><small>Seuil (80%)<br>通过标准</small></div></div>
+      <div class="ins-k"><div><b>40</b><small>${teT('Questions QCM','选择题','Multiple-choice questions')}</small></div><div><b>45 min</b><small>${teT('Durée','时间','Duration')}</small></div><div><b>32/40</b><small>${teT('Seuil (80%)','通过标准','Pass mark (80%)')}</small></div></div>
       <ul class="ins-l">
-        <li><i class="fas fa-hand-pointer"></i><div>Cliquez sur une réponse pour la sélectionner<small>点击答案进行选择</small></div></li>
-        <li><i class="fas fa-arrows-alt-h"></i><div>Utilisez « Précédente » et « Suivante »<small>使用「上一题」和「下一题」按钮</small></div></li>
-        <li><i class="far fa-clock"></i><div>Le timer s'affiche en haut de l'écran<small>计时器显示在页面顶部</small></div></li>
-        <li><i class="fas fa-paper-plane"></i><div>Cliquez sur « Terminer » à la dernière question<small>最后一题点击「完成测试」</small></div></li></ul>
-      <div class="ins-f">Bonne chance! / 祝你好运！</div></div></div>`});
+        <li><i class="fas fa-hand-pointer"></i><div>${teT('Cliquez sur une réponse pour la sélectionner','点击答案进行选择','Click an answer to select it')}</div></li>
+        <li><i class="fas fa-arrows-alt-h"></i><div>${teT('Utilisez « Précédente » et « Suivante »','使用「上一题」和「下一题」按钮','Use “Previous” and “Next”')}</div></li>
+        <li><i class="far fa-clock"></i><div>${teT("Le timer s'affiche en haut de l'écran",'计时器显示在页面顶部','The timer is shown at the top of the screen')}</div></li>
+        <li><i class="fas fa-paper-plane"></i><div>${teT('Cliquez sur « Terminer » à la dernière question','最后一题点击「完成测试」','Click “Submit” on the last question')}</div></li></ul>
+      <div class="ins-f">${teT('Bonne chance !','祝你好运！','Good luck!')}</div></div></div>`});
   $('mdl').classList.add('ins-m');
 }
 // ==================== 计时器 ====================
@@ -678,8 +769,8 @@ function tick(){
   $('tfill').style.width=(timeLeft/totalTime*100)+'%';
   const t=$('timer').closest('.tt'); t.classList.toggle('crit',timeLeft<=300); t.classList.toggle('warn',timeLeft>300&&timeLeft<=600);
   const w=$('tWarn');
-  if(timeLeft<=300){w.textContent='☠ Dernières 5 minutes! / 最后5分钟！';w.className='tw crit';w.style.display='block';}
-  else if(timeLeft<=600){w.textContent='⚠ Plus que 10 minutes! / 只剩10分钟！';w.className='tw';w.style.display='block';}
+  if(timeLeft<=300){w.textContent=teT('☠ Dernières 5 minutes !','☠ 最后 5 分钟！','☠ Last 5 minutes!');w.className='tw crit';w.style.display='block';}
+  else if(timeLeft<=600){w.textContent=teT('⚠ Plus que 10 minutes !','⚠ 只剩 10 分钟！','⚠ Only 10 minutes left!');w.className='tw';w.style.display='block';}
   else w.style.display='none';
 }
 // ==================== 提交与评分 ====================
@@ -722,37 +813,37 @@ function renderResults(){
   const col=pctScore>=80?'var(--green)':pctScore>=60?'var(--orange)':'var(--red)';
   $('resBox').innerHTML=`<div class="res">
     <div class="chips">
-      <span class="chip" style="background:var(--blue);color:#fff"><i class="fas fa-user"></i> ${studentInfo.name||'Étudiant'}</span>
+      <span class="chip" style="background:var(--blue);color:#fff"><i class="fas fa-user"></i> ${studentInfo.name||teT('Étudiant','学生','Student')}</span>
       <span class="chip"><i class="fas fa-calendar"></i> ${new Date().toLocaleDateString('fr-FR')}</span>
-      <span class="chip" style="background:${passed?'var(--green)':'var(--red)'};color:#fff">${passed?'✅ Réussi':'❌ Échoué'}</span></div>
+      <span class="chip" style="background:${passed?'var(--green)':'var(--red)'};color:#fff">${passed?teT('✅ Réussi','✅ 通过','✅ Passed'):teT('❌ Échoué','❌ 未通过','❌ Failed')}</span></div>
     <div class="ring" style="--p:${pctScore};--rc:${col}"><div><b>${score}</b><small>/ ${questions.length}</small></div></div>
-    <div class="stext" style="color:${passed?'var(--green)':'var(--red)'}">${passed?'🎉 Félicitations! Vous avez réussi! / 恭喜！您通过了测试！':'💔 Désolé, vous n\'avez pas réussi. / 抱歉，您没有通过测试。'}</div>
+    <div class="stext" style="color:${passed?'var(--green)':'var(--red)'}">${passed?teT('🎉 Félicitations ! Vous avez réussi !','🎉 恭喜！您通过了测试！','🎉 Congratulations! You passed!'):teT('💔 Désolé, vous n\'avez pas réussi.','💔 抱歉，您没有通过测试。','💔 Sorry, you did not pass.')}</div>
     <div class="kpis">
-      <div><b style="color:var(--green)">${score}</b><small>Correct / 正确</small></div>
-      <div><b style="color:var(--red)">${wrong}</b><small>Incorrect / 错误</small></div>
-      <div><b style="color:var(--blue)">${pctScore}%</b><small>Score / 得分</small></div><div><b style="color:var(--orange);font-size:1.1rem;line-height:2">${t.name}</b><small>Test type / 测试类型</small></div></div>
+      <div><b style="color:var(--green)">${score}</b><small>${teT('Correct','正确','Correct')}</small></div>
+      <div><b style="color:var(--red)">${wrong}</b><small>${teT('Incorrect','错误','Incorrect')}</small></div>
+      <div><b style="color:var(--blue)">${pctScore}%</b><small>${teT('Score','得分','Score')}</small></div><div><b style="color:var(--orange);font-size:1.1rem;line-height:2">${t.name}</b><small>${teT('Test type','测试类型','Test type')}</small></div></div>
     
-    <p style="font-size:.85rem;color:var(--mid)"><i class="fas fa-info-circle"></i> Seuil / 通过标准: ${t.threshold}/${questions.length} (${Math.round(t.threshold/questions.length*100)}%) — ${t.name}</p>
+    <p style="font-size:.85rem;color:var(--mid)"><i class="fas fa-info-circle"></i> ${teT('Seuil :','通过标准：','Pass mark:')} ${t.threshold}/${questions.length} (${Math.round(t.threshold/questions.length*100)}%) — ${teName(t)}</p>
     <div id="histSum"></div>
-    <div class="sect"><h4><i class="fas fa-chart-bar"></i> Analyse / 测试分析</h4>
+    <div class="sect"><h4><i class="fas fa-chart-bar"></i> ${teT('Analyse','测试分析','Analysis')}</h4>
       <div class="row">
-        <button class="btn p" onclick="showTheme()"><i class="fas fa-chart-pie"></i> Thèmes / 主题分析</button>
-        <button class="btn o" onclick="showMap()"><i class="fas fa-map"></i> Carte / 题目地图</button>
-        <button class="btn d" onclick="showMistakes()"><i class="fas fa-book-medical"></i> Erreurs / 查看错题</button></div></div>
-    <div class="sect"><h4><i class="fas fa-cog"></i> Actions / 操作</h4>
+        <button class="btn p" onclick="showTheme()"><i class="fas fa-chart-pie"></i> ${teT('Thèmes','主题分析','Themes')}</button>
+        <button class="btn o" onclick="showMap()"><i class="fas fa-map"></i> ${teT('Carte','题目地图','Map')}</button>
+        <button class="btn d" onclick="showMistakes()"><i class="fas fa-book-medical"></i> ${teT('Erreurs','查看错题','Mistakes')}</button></div></div>
+    <div class="sect"><h4><i class="fas fa-cog"></i> ${teT('Actions','操作','Actions')}</h4>
       <div class="row">
-        <button class="btn" onclick="restartTest()"><i class="fas fa-redo"></i> Nouveau test / 新测试</button>
-        <button class="btn p" onclick="goSelect()"><i class="fas fa-th-large"></i> Tests / 返回测试</button>
-        <button class="btn v" onclick="showScoreHistory()"><i class="fas fa-history"></i> Historique / 成绩历史</button></div></div>
+        <button class="btn" onclick="restartTest()"><i class="fas fa-redo"></i> ${teT('Nouveau test','新测试','New test')}</button>
+        <button class="btn p" onclick="goSelect()"><i class="fas fa-th-large"></i> ${teT('Tests','返回测试','Tests')}</button>
+        <button class="btn v" onclick="showScoreHistory()"><i class="fas fa-history"></i> ${teT('Historique','成绩历史','History')}</button></div></div>
   </div>`;
-  show('vResults','Résultats du test / 测试结果','Vérifiez votre performance / 查看您的表现');
+  show('vResults',teT('Résultats du test','测试结果','Test results'),teT('Vérifiez votre performance','查看您的表现','Check your performance'));
   setTimeout(()=>{const f=$('sfill');if(f)f.style.width=pctScore+'%';},200);
   loadScoreHistorySummary();
 }
-function showResults(){show('vResults','Résultats du test / 测试结果','Vérifiez votre performance / 查看您的表现');}
+function showResults(){show('vResults',teT('Résultats du test','测试结果','Test results'),teT('Vérifiez votre performance','查看您的表现','Check your performance'));}
 function restartTest(){
   showConfirm({fr:'Nouveau test',zh:'新测试',en:'New test'},{fr:'Commencer un nouveau test avec de nouvelles questions ?',zh:'开始一个包含新题目的测试吗？',en:'Start a new test with new questions?'},'info',()=>{
-    allQ=buildBank(selType); show('vTest',testTypes[selType].name,testTypes[selType].desc); initTest();});
+    allQ=buildBank(selType); show('vTest',teName(testTypes[selType]),teDesc(testTypes[selType])); initTest();});
 }
 
 // ==================== 成绩历史摘要 ====================
@@ -761,7 +852,7 @@ async function loadScoreHistorySummary(){
     if(!window.supabaseAuth||!window.supabaseAuth.getStudentScores) return;
     const sc=await window.supabaseAuth.getStudentScores(studentInfo.name); if(!sc||!sc.length) return;
     const st=window.supabaseAuth.getScoreStats?await window.supabaseAuth.getScoreStats(studentInfo.name):null, d=$('histSum'); if(!d) return;
-    d.innerHTML=`<div class="hs"><i class="fas fa-history"></i> ${sc.length} test(s) enregistré(s) / 已记录${sc.length}次测试 ${st?`| Moyenne / 平均: ${st.average}% | Meilleur / 最高: ${st.best}%`:''}<button onclick="showScoreHistory()"><i class="fas fa-chevron-right"></i> Voir tout / 查看全部</button></div>`;
+    d.innerHTML=`<div class="hs"><i class="fas fa-history"></i> ${teT(`${sc.length} test(s) enregistré(s)`, `已记录${sc.length}次测试`, `${sc.length} test(s) recorded`)} ${st?`| ${teT('Moyenne :','平均：','Average:')} ${st.average}% | ${teT('Meilleur :','最高：','Best:')} ${st.best}%`:''}<button onclick="showScoreHistory()"><i class="fas fa-chevron-right"></i> ${teT('Voir tout','查看全部','See all')}</button></div>`;
   }catch(e){console.warn('加载成绩历史摘要失败',e);}
 }
 
@@ -773,52 +864,53 @@ function themeStats(){
   Object.keys(s.dist).forEach(t=>s.acc[t]=s.dist[t]?Math.round(s.ok[t]/s.dist[t]*100):0);
   return s;
 }
-const subNav=(a)=>`<div class="row" style="margin:12px 0 0"><button class="btn sm" onclick="showResults()"><i class="fas fa-arrow-left"></i> Résultats / 返回结果</button>${a}</div>`;
+const subNav=(a)=>`<div class="row" style="margin:12px 0 0"><button class="btn sm" onclick="showResults()"><i class="fas fa-arrow-left"></i> ${teT('Résultats','返回结果','Results')}</button>${a}</div>`;
 function showTheme(){
   const s=themeStats(), n=Object.keys(themeDistribution).length;
   const dist=Object.entries(s.dist).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<div class="li"><span class="n">${t}</span><span class="v">${c}</span><div class="bar"><i style="width:${Math.round(c/questions.length*100)}%"></i></div></div>`).join('');
   const acc=Object.entries(s.acc).sort((a,b)=>b[1]-a[1]).map(([t,a])=>`<div class="li"><span class="n">${t}</span><span class="v ${a>=80?'hi':a>=60?'me':'lo'}">${a}%</span></div>`).join('');
   const cmp=Object.entries(themeDistribution).map(([t,k])=>{const a=s.dist[t]||0;return `<div class="li"><span class="n" title="${t}">${t}</span><div class="bar"><i style="width:${Math.min(100,Math.round(a/k*100))}%"></i></div><span class="v">${a}/${k}</span></div>`;}).join('');
-  $('themeBox').innerHTML=`<div class="ph"><h2><i class="fas fa-chart-pie"></i> Analyse par thème / 主题分析</h2><p>Analyse de votre performance par thème / 按主题分析您的表现</p>
-    ${subNav('<button class="btn sm p" onclick="showMap()"><i class="fas fa-map"></i> Voir la carte des questions / 查看题目地图</button>')}</div>
-    <div class="grid2"><div class="box"><h3><i class="fas fa-tags"></i> Distribution par thème / 主题分布</h3>${dist}</div>
-    <div class="box"><h3><i class="fas fa-chart-line"></i> Précision par thème / 主题准确率</h3>${acc}</div></div>
-    <div class="box"><h3><i class="fas fa-chart-bar"></i> Distribution des questions / 题目分布</h3>
-      <p style="color:var(--mid);font-size:.85rem;margin-bottom:8px">Comparaison entre la distribution cible et réelle / 目标分布与实际分布对比</p>${cmp}
-      <p style="text-align:center;color:var(--mid);font-size:.82rem;margin-top:10px"><i class="fas fa-info-circle"></i> ${n} thèmes au total / 共${n}个主题</p></div>
-    <div class="row"><button class="btn p" onclick="showMistakes()"><i class="fas fa-book-medical"></i> Voir les erreurs détaillées / 查看详细错题</button></div>`;
-  show('vTheme','Analyse par thème / 主题分析');
+  $('themeBox').innerHTML=`<div class="ph"><h2><i class="fas fa-chart-pie"></i> ${teT('Analyse par thème','主题分析','Theme analysis')}</h2><p>${teT('Analyse de votre performance par thème','按主题分析您的表现','Analysis of your performance by theme')}</p>
+    ${subNav('<button class="btn sm p" onclick="showMap()"><i class="fas fa-map"></i> '+teT('Voir la carte des questions','查看题目地图','See the question map')+'</button>')}</div>
+    <div class="grid2"><div class="box"><h3><i class="fas fa-tags"></i> ${teT('Distribution par thème','主题分布','Distribution by theme')}</h3>${dist}</div>
+    <div class="box"><h3><i class="fas fa-chart-line"></i> ${teT('Précision par thème','主题准确率','Accuracy by theme')}</h3>${acc}</div></div>
+    <div class="box"><h3><i class="fas fa-chart-bar"></i> ${teT('Distribution des questions','题目分布','Question distribution')}</h3>
+      <p style="color:var(--mid);font-size:.85rem;margin-bottom:8px">${teT('Comparaison entre la distribution cible et réelle','目标分布与实际分布对比','Comparison between target and actual distribution')}</p>${cmp}
+      <p style="text-align:center;color:var(--mid);font-size:.82rem;margin-top:10px"><i class="fas fa-info-circle"></i> ${teT(`${n} thèmes au total`,`共${n}个主题`,`${n} themes in total`)}</p></div>
+    <div class="row"><button class="btn p" onclick="showMistakes()"><i class="fas fa-book-medical"></i> ${teT('Voir les erreurs détaillées','查看详细错题','See detailed mistakes')}</button></div>`;
+  show('vTheme',teT('Analyse par thème','主题分析','Theme analysis'));
 }
 // ==================== 题目地图 / 详情 ====================
 function showMap(){
   const okN=questions.filter((q,i)=>answers[i]===q.answer).length;
-  $('mapBox').innerHTML=`<div class="ph"><h2><i class="fas fa-map"></i> Carte des questions / 题目地图</h2><p>Visualisation de toutes les questions du test / 可视化所有测试题目</p>
-    ${subNav('<button class="btn sm p" onclick="showTheme()"><i class="fas fa-chart-pie"></i> Analyse par thème / 主题分析</button>')}</div>
+  $('mapBox').innerHTML=`<div class="ph"><h2><i class="fas fa-map"></i> ${teT('Carte des questions','题目地图','Question map')}</h2><p>${teT('Visualisation de toutes les questions du test','可视化所有测试题目','Visualisation of all the test questions')}</p>
+    ${subNav('<button class="btn sm p" onclick="showTheme()"><i class="fas fa-chart-pie"></i> '+teT('Analyse par thème','主题分析','Theme analysis')+'</button>')}</div>
     <div class="tiles">${questions.map((q,i)=>{const ok=answers[i]===q.answer,th=q.theme||q.category||'Autre',df=q['difficulté']||'';
-      return `<div class="tile ${ok?'c':'w'}" onclick="showDetail(${i})"><div class="tn">${i+1}</div><div class="ts">${ok?'<i class="fas fa-check"></i> Correct / 正确':'<i class="fas fa-times"></i> Incorrect / 错误'}</div><div class="tth" title="${th}">${th.length>25?th.substring(0,25)+'...':th}</div><span class="tag ${diffClass(df)}" style="margin:0">${df}</span></div>`;}).join('')}</div>
-    <div class="legend"><span><i style="background:var(--green)"></i>Correct / 正确 (${okN})</span><span><i style="background:var(--red)"></i>Incorrect / 错误 (${questions.length-okN})</span></div>
-    <div class="row"><button class="btn p" onclick="showMistakes()"><i class="fas fa-book-medical"></i> Voir les erreurs détaillées / 查看详细错题</button></div>`;
-  show('vMap','Carte des questions / 题目地图');
+      return `<div class="tile ${ok?'c':'w'}" onclick="showDetail(${i})"><div class="tn">${i+1}</div><div class="ts">${ok?'<i class="fas fa-check"></i> '+teT('Correct','正确','Correct'):'<i class="fas fa-times"></i> '+teT('Incorrect','错误','Incorrect')}</div><div class="tth" title="${th}">${th.length>25?th.substring(0,25)+'...':th}</div><span class="tag ${diffClass(df)}" style="margin:0">${df}</span></div>`;}).join('')}</div>
+    <div class="legend"><span><i style="background:var(--green)"></i>${teT('Correct','正确','Correct')} (${okN})</span><span><i style="background:var(--red)"></i>${teT('Incorrect','错误','Incorrect')} (${questions.length-okN})</span></div>
+    <div class="row"><button class="btn p" onclick="showMistakes()"><i class="fas fa-book-medical"></i> ${teT('Voir les erreurs détaillées','查看详细错题','See detailed mistakes')}</button></div>`;
+  show('vMap',teT('Carte des questions','题目地图','Question map'));
 }
 function showDetail(i){
+  detailIdx=i;
   const q=questions[i],u=answers[i],ok=u===q.answer,th=q.theme||q.category||'Autre',df=q['difficulté']||'';
-  $('detailBox').innerHTML=`<div class="ph"><h2><i class="fas fa-question-circle"></i> Question ${i+1} / 第${i+1}题</h2>
-    <p style="font-weight:700;font-size:1.05rem;margin-top:10px;color:${ok?'var(--green)':'var(--red)'}">${ok?'<i class="fas fa-check-circle"></i> Réponse correcte / 回答正确':'<i class="fas fa-times-circle"></i> Réponse incorrecte / 回答错误'}</p>
-    <div class="meta"><span><i class="fas fa-tag"></i> ${th}</span><span class="tag ${diffClass(df)}" style="margin:0">${df}</span><span><i class="fas fa-clock"></i> Question ${i+1}/${questions.length}</span></div>
-    <div class="row" style="margin-top:14px"><button class="btn sm" onclick="showMap()"><i class="fas fa-arrow-left"></i> Retour à la carte / 返回地图</button>
-      ${i>0?`<button class="btn sm g" onclick="showDetail(${i-1})"><i class="fas fa-chevron-left"></i> Précédente / 上一题</button>`:''}
-      ${i<questions.length-1?`<button class="btn sm g" onclick="showDetail(${i+1})">Suivante / 下一题 <i class="fas fa-chevron-right"></i></button>`:''}</div></div>
+  $('detailBox').innerHTML=`<div class="ph"><h2><i class="fas fa-question-circle"></i> ${teT('Question ','第 ','Question ')}${i+1}${teT('',' 题','')}</h2>
+    <p style="font-weight:700;font-size:1.05rem;margin-top:10px;color:${ok?'var(--green)':'var(--red)'}">${ok?'<i class="fas fa-check-circle"></i> '+teT('Réponse correcte','回答正确','Correct answer'):'<i class="fas fa-times-circle"></i> '+teT('Réponse incorrecte','回答错误','Wrong answer')}</p>
+    <div class="meta"><span><i class="fas fa-tag"></i> ${th}</span><span class="tag ${diffClass(df)}" style="margin:0">${df}</span><span><i class="fas fa-clock"></i> ${teT('Question ','第 ','Question ')}${i+1}/${questions.length}${teT('',' 题','')}</span></div>
+    <div class="row" style="margin-top:14px"><button class="btn sm" onclick="showMap()"><i class="fas fa-arrow-left"></i> ${teT('Retour à la carte','返回地图','Back to the map')}</button>
+      ${i>0?`<button class="btn sm g" onclick="showDetail(${i-1})"><i class="fas fa-chevron-left"></i> ${teT('Précédente','上一题','Previous')}</button>`:''}
+      ${i<questions.length-1?`<button class="btn sm g" onclick="showDetail(${i+1})">${teT('Suivante','下一题','Next')} <i class="fas fa-chevron-right"></i></button>`:''}</div></div>
     <div class="box"><div class="d-q">${q.question}</div>
       ${q.options.map((o,k)=>`<div class="do ${k===q.answer?'right':k===u?'wrong':''}"><b>${L[k]}</b><span>${o}</span>
-        <em style="color:${k===q.answer?'var(--green)':'var(--red)'}">${k===q.answer?'<i class="fas fa-check"></i> Correct / 正确答案':k===u?'<i class="fas fa-times"></i> Votre réponse / 您的答案':''}</em></div>`).join('')}
-      ${q.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> Explication / 解释</h5>${fmt(q.explanation)}</div>`:''}</div>
-    <div class="row"><button class="btn p" onclick="showMap()"><i class="fas fa-map"></i> Retour à la carte des questions / 返回题目地图</button></div>`;
-  show('vDetail',`Question ${i+1}`);
+        <em style="color:${k===q.answer?'var(--green)':'var(--red)'}">${k===q.answer?'<i class="fas fa-check"></i> '+teT('Correct','正确答案','Correct'):k===u?'<i class="fas fa-times"></i> '+teT('Votre réponse','您的答案','Your answer'):''}</em></div>`).join('')}
+      ${q.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> ${teT('Explication','解释','Explanation')}</h5>${fmt(window.MVExplain ? MVExplain(q.explanation) : q.explanation)}</div>`:''}</div>
+    <div class="row"><button class="btn p" onclick="showMap()"><i class="fas fa-map"></i> ${teT('Retour à la carte des questions','返回题目地图','Back to the question map')}</button></div>`;
+  show('vDetail',teT(`Question ${i+1}`,`第${i+1}题`,`Question ${i+1}`));
 }
 // ==================== 错题集 ====================
 async function showMistakes(){
   clearInterval(timerId); timerId=null;
-  show('vMist','Mes Erreurs / 我的错题','Pratiquez vos questions ratées / 练习你做错的题目');
+  show('vMist',teT('Mes Erreurs','我的错题','My Mistakes'),teT('Pratiquez vos questions ratées','练习你做错的题目','Practise the questions you got wrong'));
   try{
     mistakes=(window.supabaseAuth&&window.supabaseAuth.getStudentMistakes)?(await window.supabaseAuth.getStudentMistakes(studentInfo.name))||[]:[];
     renderFilters(); renderMistakes();
@@ -828,13 +920,13 @@ const mTheme=m=>m.category||m.theme||'Autre';
 function renderFilters(){
   const th=[...new Set(mistakes.map(mTheme))].sort(), df=[...new Set(mistakes.map(m=>m.difficulty||m['difficulté']||'moyen'))].sort();
   const seg=(v,l)=>`<button class="${mFilter.mastered===v?'on':''}" onclick="mFilter.mastered='${v}';refreshM()">${l}</button>`;
-  $('filters').innerHTML=`<h3><i class="fas fa-filter"></i> Filtrer les erreurs / 筛选错题</h3>
-    <p style="color:var(--mid);font-size:.9rem">Sélectionnez des critères pour afficher uniquement les erreurs correspondantes / 选择筛选条件以显示对应的错题</p>
+  $('filters').innerHTML=`<h3><i class="fas fa-filter"></i> ${teT('Filtrer les erreurs','筛选错题','Filter mistakes')}</h3>
+    <p style="color:var(--mid);font-size:.9rem">${teT('Sélectionnez des critères pour afficher uniquement les erreurs correspondantes','选择筛选条件以显示对应的错题','Select criteria to show only matching mistakes')}</p>
     <div class="flt">
-      <div><label><i class="fas fa-tags"></i> Filtrer par thème / 按主题筛选:</label><select onchange="mFilter.theme=this.value;renderMistakes()"><option value="all">Tous les thèmes / 所有主题</option>${th.map(t=>`<option value="${t}" ${mFilter.theme===t?'selected':''}>${t}</option>`).join('')}</select></div>
-      <div><label><i class="fas fa-chart-line"></i> Filtrer par difficulté / 按难度筛选:</label><select onchange="mFilter.difficulty=this.value;renderMistakes()"><option value="all">Toutes les difficultés / 所有难度</option>${df.map(t=>`<option value="${t}" ${mFilter.difficulty===t?'selected':''}>${t}</option>`).join('')}</select></div>
-      <div style="grid-column:1/-1"><label><i class="fas fa-check-circle"></i> Filtrer par statut / 按状态筛选:</label><div class="seg" style="grid-column:auto">${seg('all','Tous / 全部')}${seg('mastered','Maîtrisés / 已掌握')}${seg('not_mastered','Non maîtrisés / 未掌握')}</div></div></div>
-    <div class="row"><button class="btn g" onclick="clearAllFilters()"><i class="fas fa-times"></i> Effacer tous les filtres / 清除所有筛选</button><button class="btn p" onclick="renderMistakes()"><i class="fas fa-check"></i> Appliquer les filtres / 应用筛选</button></div>`;
+      <div><label><i class="fas fa-tags"></i> ${teT('Filtrer par thème','按主题筛选','Filter by theme')}:</label><select onchange="mFilter.theme=this.value;renderMistakes()"><option value="all">${teT('Tous les thèmes','所有主题','All themes')}</option>${th.map(t=>`<option value="${t}" ${mFilter.theme===t?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div><label><i class="fas fa-chart-line"></i> ${teT('Filtrer par difficulté','按难度筛选','Filter by difficulty')}:</label><select onchange="mFilter.difficulty=this.value;renderMistakes()"><option value="all">${teT('Toutes les difficultés','所有难度','All difficulties')}</option>${df.map(t=>`<option value="${t}" ${mFilter.difficulty===t?'selected':''}>${t}</option>`).join('')}</select></div>
+      <div style="grid-column:1/-1"><label><i class="fas fa-check-circle"></i> ${teT('Filtrer par statut','按状态筛选','Filter by status')}:</label><div class="seg" style="grid-column:auto">${seg('all',teT('Tous','全部','All'))}${seg('mastered',teT('Maîtrisés','已掌握','Mastered'))}${seg('not_mastered',teT('Non maîtrisés','未掌握','Not mastered'))}</div></div></div>
+    <div class="row"><button class="btn g" onclick="clearAllFilters()"><i class="fas fa-times"></i> ${teT('Effacer tous les filtres','清除所有筛选','Clear all filters')}</button><button class="btn p" onclick="renderMistakes()"><i class="fas fa-check"></i> ${teT('Appliquer les filtres','应用筛选','Apply filters')}</button></div>`;
 }
 function clearAllFilters(){mFilter={theme:'all',difficulty:'all',mastered:'all'};refreshM();}
 function updateStats(){
@@ -855,23 +947,23 @@ function renderMistakes(){
     if(m.user_answer!=null) g[k].hist.push(m.user_answer);
     const t=m.updated_at||m.created_at||''; if(!g[k].lastT||t>g[k].lastT){g[k].last=m.user_answer;g[k].lastT=t;}});
   const list=Object.values(g).sort((a,b)=>b.total-a.total);
-  if(!list.length){$('mList').innerHTML=`<div class="empty"><i class="fas fa-check-circle"></i><h3>Aucune erreur / 没有错题</h3><p>${mistakes.length?'Aucune erreur ne correspond à vos critères de filtrage. / 没有符合您筛选条件的错题。':'Vous n\'avez pas encore d\'erreurs enregistrées. / 您还没有记录任何错题。'}</p></div>`;return;}
+  if(!list.length){$('mList').innerHTML=`<div class="empty"><i class="fas fa-check-circle"></i><h3>${teT('Aucune erreur','没有错题','No mistakes')}</h3><p>${mistakes.length?teT('Aucune erreur ne correspond à vos critères de filtrage.','没有符合您筛选条件的错题。','No mistake matches your filters.'):teT('Vous n\'avez pas encore d\'erreurs enregistrées.','您还没有记录任何错题。','You have no recorded mistakes yet.')}</p></div>`;return;}
   const uq=list.length,wt=list.reduce((a,m)=>a+m.total,0),ms=list.filter(m=>m.mastered).length;
-  const head=`<div class="sbar2"><span><b>📊 Total / 总计:</b> ${uq} questions uniques / 道不重复题目</span><span><b>❌ Erreurs totales / 总错误次数:</b> ${wt}</span><span><b>✅ Maîtrisées / 已掌握:</b> ${ms}</span><span><b>📝 Non maîtrisées / 未掌握:</b> ${uq-ms}</span>
-    <span class="note"><i class="fas fa-info-circle"></i> ${uq} questions affichées / 显示${uq}道题 ${filtered?'(filtrées / 已筛选)':''}</span></div>`;
+  const head=`<div class="sbar2"><span><b>📊 ${teT('Total :','总计：','Total:')}</b> ${teT(`${uq} questions uniques`,`${uq}道不重复题目`,`${uq} unique questions`)}</span><span><b>❌ ${teT('Erreurs totales :','总错误次数：','Total mistakes:')}</b> ${wt}</span><span><b>✅ ${teT('Maîtrisées :','已掌握：','Mastered:')}</b> ${ms}</span><span><b>📝 ${teT('Non maîtrisées :','未掌握：','Not mastered:')}</b> ${uq-ms}</span>
+    <span class="note"><i class="fas fa-info-circle"></i> ${teT(`${uq} questions affichées`,`显示${uq}道题`,`${uq} questions shown`)} ${filtered?teT('(filtrées)','（已筛选）','(filtered)'):''}</span></div>`;
   $('mList').innerHTML=head+list.map((m,n)=>{
     const df=m.difficulty||m['difficulté']||'', dc=diffClass(df);
     return `<div class="mk ${m.mastered?'ms':''}">
-      <div class="top"><div><span class="tag">${mTheme(m)}</span><span class="tag ${dc}">${df}</span>${m.mastered?'<span class="tag easy"><i class="fas fa-check"></i> Maîtrisé / 已掌握</span>':''}</div>
-        <span style="color:var(--mid)"><i class="fas fa-times-circle" style="color:var(--red)"></i> Erreur ${m.total} fois / 错误${m.total}次${m.hist.length>1?` <span style="color:var(--orange)">(${m.hist.length} tentatives / 尝试${m.hist.length}次)</span>`:''}</span></div>
+      <div class="top"><div><span class="tag">${mTheme(m)}</span><span class="tag ${dc}">${df}</span>${m.mastered?'<span class="tag easy"><i class="fas fa-check"></i> '+teT('Maîtrisé','已掌握','Mastered')+'</span>':''}</div>
+        <span style="color:var(--mid)"><i class="fas fa-times-circle" style="color:var(--red)"></i> ${teT(`Erreur ${m.total} fois`,`错误${m.total}次`,`Mistake × ${m.total}`)}${m.hist.length>1?` <span style="color:var(--orange)">(${teT(`${m.hist.length} tentatives`,`尝试${m.hist.length}次`,`${m.hist.length} attempts`)})</span>`:''}</span></div>
       <div class="d-q">${n+1}. ${m.question}</div>
       ${(m.options||[]).map((o,k)=>{const r=k===m.correct_answer,u=k===m.last||k===m.user_answer;
-        return `<div class="do ${r?'right':u?'wrong':''}"><b>${L[k]}</b><span>${o}</span><em style="color:${r?'var(--green)':'var(--red)'}">${r&&u?'✅ Votre réponse (correcte) / 您的答案（正确）':r?'✅ Réponse correcte / 正确答案':u?'❌ Votre réponse (incorrecte) / 您的答案（错误）':''}</em></div>`;}).join('')}
-      ${m.hist.length>1?`<div class="hist"><i class="fas fa-history"></i> Historique des réponses / 答案历史: ${m.hist.map(a=>L[a]||'?').join(' → ')}</div>`:''}
-      ${m.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> Explication / 解释</h5>${fmt(m.explanation)}</div>`:''}
+        return `<div class="do ${r?'right':u?'wrong':''}"><b>${L[k]}</b><span>${o}</span><em style="color:${r?'var(--green)':'var(--red)'}">${r&&u?teT('✅ Votre réponse (correcte)','✅ 您的答案（正确）','✅ Your answer (correct)'):r?teT('✅ Réponse correcte','✅ 正确答案','✅ Correct answer'):u?teT('❌ Votre réponse (incorrecte)','❌ 您的答案（错误）','❌ Your answer (incorrect)'):''}</em></div>`;}).join('')}
+      ${m.hist.length>1?`<div class="hist"><i class="fas fa-history"></i> ${teT('Historique des réponses :','答案历史：','Answer history:')} ${m.hist.map(a=>L[a]||'?').join(' → ')}</div>`:''}
+      ${m.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> ${teT('Explication','解释','Explanation')}</h5>${fmt(window.MVExplain ? MVExplain(m.explanation) : m.explanation)}</div>`:''}
       <div class="row" style="justify-content:space-between;margin-top:12px">
-        <button class="btn sm" onclick="markMastered('${m.id}',${!m.mastered})">${m.mastered?'<i class="fas fa-times"></i> Marquer comme non maîtrisé / 标记为未掌握':'<i class="fas fa-check"></i> Marquer comme maîtrisé / 标记为已掌握'}</button>
-        <button class="btn sm d" onclick="deleteMistake('${m.id}')"><i class="fas fa-trash"></i> Supprimer / 删除</button></div></div>`;}).join('');
+        <button class="btn sm" onclick="markMastered('${m.id}',${!m.mastered})">${m.mastered?'<i class="fas fa-times"></i> '+teT('Marquer comme non maîtrisé','标记为未掌握','Mark as not mastered'):'<i class="fas fa-check"></i> '+teT('Marquer comme maîtrisé','标记为已掌握','Mark as mastered')}</button>
+        <button class="btn sm d" onclick="deleteMistake('${m.id}')"><i class="fas fa-trash"></i> ${teT('Supprimer','删除','Delete')}</button></div></div>`;}).join('');
 }
 function refreshM(){renderFilters();renderMistakes();}
 function deleteMistake(id){
@@ -904,8 +996,8 @@ async function showScoreHistory(){
     if(!sc.length) return showToast({fr:'ℹ️ Aucun historique',zh:'ℹ️ 没有历史记录',en:'ℹ️ No history'},{fr:'Pas encore de scores',zh:'还没有成绩记录',en:'No scores yet'},'info');
     const rows=sc.map((s,i)=>{const d=new Date(s.test_date||s.created_at),p=s.percentage||Math.round(s.score/s.total*100),ok=s.passed||s.score>=32;
       return `<tr><td>${i+1}</td><td>${d.toLocaleDateString('fr-FR')} ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</td><td><b>${s.score}/${s.total}</b></td><td class="${p>=80?'hi':p>=60?'me':'lo'}"><b>${p}%</b></td><td class="${ok?'hi':'lo'}">${ok?'✅':'❌'}</td></tr>`;}).join('');
-    modal({wide:true,type:'info',buttons:[{t:'Fermer / 关闭',c:'p'}],html:`<h3 style="margin-bottom:6px"><i class="fas fa-history"></i> Historique / 成绩历史</h3>
-      <div class="kp"><div><b>${st.total}</b><small>Tests / 次数</small></div><div><b>${st.average}%</b><small>Moyenne / 平均</small></div><div><b>${st.best}%</b><small>Meilleur / 最高</small></div><div><b>${st.passed}/${st.total}</b><small>Réussites / 通过</small></div></div>
+    modal({wide:true,type:'info',buttons:[{t:teT('Fermer','关闭','Close'),c:'p'}],html:`<h3 style="margin-bottom:6px"><i class="fas fa-history"></i> ${teT('Historique','成绩历史','History')}</h3>
+      <div class="kp"><div><b>${st.total}</b><small>${teT('Tests','次数','Tests')}</small></div><div><b>${st.average}%</b><small>${teT('Moyenne','平均','Average')}</small></div><div><b>${st.best}%</b><small>${teT('Meilleur','最高','Best')}</small></div><div><b>${st.passed}/${st.total}</b><small>${teT('Réussites','通过','Passed')}</small></div></div>
       <div style="max-height:45dvh;overflow:auto"><table><thead><tr><th>#</th><th>Date</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`});
   }catch(e){console.error(e);showToast({fr:'❌ Erreur',zh:'❌ 错误',en:'❌ Error'},{fr:"Impossible de charger l'historique",zh:'无法加载历史',en:'Could not load the history'},'error');}
 }
@@ -935,10 +1027,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   try{
     let u; try{u=JSON.parse(decodeURIComponent(atob(token)));}catch(e){u=JSON.parse(atob(token));}
     if(!u) throw new Error('invalid');
-    studentInfo.name=u.name||u.userId||"Étudiant";
+    studentInfo.name=u.name||u.userId||teT("Étudiant","学生","Student");
     studentInfo.type=u.type||"t";
     studentInfo.daysLeft=u.daysLeft!==undefined?u.daysLeft:(u.expiry?Math.ceil((u.expiry-Date.now())/864e5):-1);
-    renderCards(); show('vSelect','Test Civique');
+    renderCards(); show('vSelect',teT('Test Civique','公民考试','Civic Test'));
   }catch(e){console.error('Token解析失败',e);location.replace('../404.html');}
 });
 </script>

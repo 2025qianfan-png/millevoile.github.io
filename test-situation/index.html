@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test - Mises en situation</title>
+<title data-i18n="pg.docTitle">Test - Mises en situation</title>
 <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
@@ -215,8 +215,8 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
     <div class="alert-icon info" id="alertIcon">
       <i class="fas fa-info-circle"></i>
     </div>
-    <h2 id="alertTitle">Information</h2>
-    <p id="alertMessage">Message d'information</p>
+    <h2 id="alertTitle" data-i18n="pg.alertTitle">Information</h2>
+    <p id="alertMessage" data-i18n="pg.alertMsg">Message d'information</p>
     <div class="alert-btns">
       <button class="btn btn-primary" onclick="closeAlert()">OK</button>
     </div>
@@ -228,26 +228,26 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
   <div class="training-info-content">
     <div class="ti-head">
       <i class="fas fa-comment-dots"></i>
-      <h2>Informations sur votre formation</h2>
-      <p>Test spécialisé : Mises en situation</p>
+      <h2 data-i18n="pg.tiHead">Informations sur votre formation</h2>
+      <p data-i18n="pg.tiHeadSub">Test spécialisé : Mises en situation</p>
     </div>
     <div class="ti-scroll">
       <div class="training-type-info" id="trainingTypeInfo"></div>
       <div class="access-days-info" id="accessDaysInfo" style="display: none;"></div>
       <div class="ti-tips">
-        <h3><i class="fas fa-lightbulb"></i> Conseils pour le test</h3>
+        <h3><i class="fas fa-lightbulb"></i> <span data-i18n="pg.tipsTitle">Conseils pour le test</span></h3>
         <ul>
-          <li>Prenez votre temps, il n'y a pas de limite de temps</li>
-          <li>Lisez attentivement chaque mise en situation</li>
-          <li>Consultez les explications après chaque réponse</li>
-          <li>Le test peut être recommencé si nécessaire</li>
-          <li>Seuil de réussite : 16/20 (80%)</li>
+          <li data-i18n="pg.tipTime">Prenez votre temps, il n'y a pas de limite de temps</li>
+          <li data-i18n="pg.tipReadSit">Lisez attentivement chaque mise en situation</li>
+          <li data-i18n="pg.tipExpl">Consultez les explications après chaque réponse</li>
+          <li data-i18n="pg.tipRetry">Le test peut être recommencé si nécessaire</li>
+          <li data-i18n="pg.tipThreshold">Seuil de réussite : 16/20 (80%)</li>
         </ul>
       </div>
     </div>
     <div class="alert-btns">
       <button class="btn btn-primary" onclick="closeTrainingInfo()">
-        <i class="fas fa-play-circle"></i> Commencer le test
+        <i class="fas fa-play-circle"></i> <span data-i18n="pg.startTest">Commencer le test</span>
       </button>
     </div>
   </div>
@@ -257,8 +257,8 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
 <header class="test-header" style="display: none;">
   <div class="container">
     <div class="th-t">
-      <h1 id="testTitle" data-i18n="test.titleSituation">Mises en situation</h1>
-      <p id="testSubtitle" data-i18n="test.noLimit">20 questions - Pas de limite de temps</p>
+      <h1 id="testTitle">Mises en situation</h1>
+      <p id="testSubtitle">20 questions - Pas de limite de temps</p>
     </div>
     <div class="header-actions">
       <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
@@ -275,11 +275,11 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
     <div class="question-counter" style="margin-top:14px">
       <div class="counter-info">
         <div>
-          <h3>Question <span id="currentQuestion">1</span> sur <span id="totalQuestions">20</span></h3>
-          <p id="testTypeInfo">Test Mises en situation</p>
+          <h3><span data-i18n="pg.qWord">Question</span> <span id="currentQuestion">1</span> <span data-i18n="pg.qOf">sur</span> <span id="totalQuestions">20</span></h3>
+          <p id="testTypeInfo" data-i18n="pg.typeInfo">Test Mises en situation</p>
         </div>
         <div class="progress-container">
-          <div>Progression: <span id="progressPercent">0%</span></div>
+          <div><span data-i18n="pg.progress">Progression:</span> <span id="progressPercent">0%</span></div>
           <div class="progress-bar">
             <div class="progress-fill" id="progressFill"></div>
           </div>
@@ -297,18 +297,18 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
     <!-- 底部操作栏 -->
     <div class="action-bar">
       <button class="btn nav-btn" id="prevBtn" onclick="previousQuestion()" disabled>
-        <i class="fas fa-arrow-left"></i> Précédente
+        <i class="fas fa-arrow-left"></i> <span data-i18n="pg.prev">Précédente</span>
       </button>
       <button class="btn btn-primary nav-btn" id="submitBtn" onclick="submitCurrentQuestion()" style="display: none;">
-        Valider la réponse
+        <span data-i18n="pg.validate">Valider la réponse</span>
       </button>
       <div class="next-question-btn" id="nextQuestionBtn">
         <button class="btn btn-primary" onclick="nextQuestion()">
-          <i class="fas fa-arrow-right"></i> Question suivante
+          <i class="fas fa-arrow-right"></i> <span data-i18n="pg.next">Question suivante</span>
         </button>
       </div>
       <button class="btn btn-success" id="finishTestBtn" onclick="submitTest()" style="display: none;">
-        <i class="fas fa-paper-plane"></i> Terminer le test
+        <i class="fas fa-paper-plane"></i> <span data-i18n="pg.finish">Terminer le test</span>
       </button>
     </div>
   </div>
@@ -325,20 +325,20 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
       </div>
 
       <div class="question-map-container" id="questionMapContainer">
-        <h3>Carte des Réponses</h3>
+        <h3 data-i18n="pg.mapTitle">Carte des Réponses</h3>
         <div class="question-map" id="questionMap"></div>
         <div class="map-legend">
-          <div class="legend-item"><div class="legend-color unanswered"></div><span>Non répondue</span></div>
-          <div class="legend-item"><div class="legend-color correct"></div><span>Correcte</span></div>
-          <div class="legend-item"><div class="legend-color incorrect"></div><span>Incorrecte</span></div>
+          <div class="legend-item"><div class="legend-color unanswered"></div><span data-i18n="pg.mapUnanswered">Non répondue</span></div>
+          <div class="legend-item"><div class="legend-color correct"></div><span data-i18n="pg.mapCorrect">Correcte</span></div>
+          <div class="legend-item"><div class="legend-color incorrect"></div><span data-i18n="pg.mapIncorrect">Incorrecte</span></div>
         </div>
       </div>
 
       <div class="question-review-container" id="questionReview"></div>
 
       <div class="results-actions">
-        <button class="btn" onclick="restartTest()"><i class="fas fa-redo"></i> Nouveau test</button>
-        <button class="btn btn-primary" onclick="goBackToHome()"><i class="fas fa-home"></i> Accueil</button>
+        <button class="btn" onclick="restartTest()"><i class="fas fa-redo"></i> <span data-i18n="pg.newTest">Nouveau test</span></button>
+        <button class="btn btn-primary" onclick="goBackToHome()"><i class="fas fa-home"></i> <span data-i18n="test.home">Accueil</span></button>
       </div>
     </div>
   </div>
@@ -348,8 +348,8 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
 <footer class="test-footer">
   <div class="container">
     <p>© 2026 Association Mille Voiles</p>
-    <p id="footerTestInfo">Mises en situation - 20 questions - Pas de limite de temps</p>
-    <p><a href="../examen-civique/">Retour au site principal</a></p>
+    <p id="footerTestInfo" data-i18n="pg.footerInfo">Mises en situation - 20 questions - Pas de limite de temps</p>
+    <p><a href="../examen-civique/" data-i18n="pg.footerBack">Retour au site principal</a></p>
   </div>
 </footer>
 
@@ -358,6 +358,271 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
 <script src="../question_nat.js"></script>
 
 <script>
+// ------------------------------------------------------------------
+// Dictionnaire de page (interface uniquement ; les enonces restent
+// en francais). Enregistre aupres de lang.js (MVLang.register) ;
+// data-i18n est applique par lang.js, le JS dynamique passe par pgT().
+// ------------------------------------------------------------------
+var PG = {
+    fr: {
+        "pg.alertTitle": "Information",
+        "pg.alertMsg": "Message d'information",
+        "pg.tiHead": "Informations sur votre formation",
+        "pg.startTest": "Commencer le test",
+        "pg.qWord": "Question",
+        "pg.qOf": "sur",
+        "pg.progress": "Progression:",
+        "pg.prev": "Précédente",
+        "pg.validate": "Valider la réponse",
+        "pg.next": "Question suivante",
+        "pg.finish": "Terminer le test",
+        "pg.loadingQ": "Chargement de la question...",
+        "pg.loadingResult": "Chargement du résultat...",
+        "pg.mapTitle": "Carte des Réponses",
+        "pg.mapUnanswered": "Non répondue",
+        "pg.mapCorrect": "Correcte",
+        "pg.mapIncorrect": "Incorrecte",
+        "pg.newTest": "Nouveau test",
+        "pg.footerBack": "Retour au site principal",
+        "pg.prepTitle": "Préparation du test",
+        "pg.prepMsg": "Chargement des questions en cours...",
+        "pg.initErr": "Erreur d'initialisation",
+        "pg.initErrMsg": "Erreur lors de l'initialisation du test.",
+        "pg.selReq": "Sélection requise",
+        "pg.selReqMsg": "Veuillez sélectionner une réponse avant de valider.",
+        "pg.unansTitle": "Questions non répondues",
+        "pg.unansMsg": "{n} question(s) non répondues. Souhaitez-vous soumettre quand même?",
+        "pg.cancel": "Annuler",
+        "pg.submit": "Soumettre",
+        "pg.restartTitle": "Recommencer le test",
+        "pg.restartMsg": "Voulez-vous vraiment recommencer le test? Vos réponses actuelles seront perdues.",
+        "pg.restartBtn": "Recommencer",
+        "pg.quitTitle": "Quitter le test",
+        "pg.quitMsg": "Êtes-vous sûr de vouloir quitter? Votre progression sera perdue.",
+        "pg.quitBtn": "Quitter",
+        "pg.pass": "🎉 Félicitations! Vous avez réussi le test! 🎉",
+        "pg.fail": "💔 Désolé, vous n'avez pas réussi le test. 💔",
+        "pg.score": "Score:",
+        "pg.fbCorrect": "Correct!",
+        "pg.fbIncorrect": "Incorrect!",
+        "pg.explLabel": "Explication :",
+        "pg.explTitle": "Explication",
+        "pg.revCorrect": "✓ Correcte",
+        "pg.revIncorrect": "✗ Incorrecte",
+        "pg.badgeCorrect": "Réponse correcte",
+        "pg.badgeYourCorrect": "Votre réponse (correcte)",
+        "pg.badgeYourWrong": "Votre réponse (incorrecte)",
+        "pg.yourAnswer": "Votre réponse",
+        "pg.goodAnswer": "Bonne réponse",
+        "pg.accessDay1": "Votre accès est valide pour encore <strong>1 jour</strong>.",
+        "pg.accessDays": "Votre accès est valide pour encore <strong>{n} jours</strong>.",
+        "pg.accessUnlimited": "Votre accès est valide <strong>sans limitation de durée</strong>.",
+        "pg.tipTime": "Prenez votre temps, il n'y a pas de limite de temps",
+        "pg.tipRead": "Lisez attentivement chaque question",
+        "pg.tipExpl": "Consultez les explications après chaque réponse",
+        "pg.tipRetry": "Le test peut être recommencé si nécessaire",
+        "pg.tipThreshold": "Seuil de réussite : 16/20 (80%)",
+        "pg.tiAudience": "Public visé :",
+        "pg.tiBank": "Base de questions :",
+        "pg.tiFormation": "Formation",
+        "pg.tiTest": "Test spécialisé :",
+        "pg.tiNote": "Note :",
+        "pg.tiNoLimit": "Pas de limite de temps",
+        "pg.docTitle": "Test - Mises en situation",
+        "pg.tiHeadSub": "Test spécialisé : Mises en situation",
+        "pg.tipsTitle": "Conseils pour le test",
+        "pg.startTitle": "Mises en situation",
+        "pg.startSub": "20 questions - Pas de limite de temps",
+        "pg.typeInfo": "Test Mises en situation",
+        "pg.footerInfo": "Mises en situation - 20 questions - Pas de limite de temps",
+        "pg.instrTitle": "Instructions du test",
+        "pg.instrBody": "TEST MISES EN SITUATION\n\n1. 20 questions à choix multiples\n2. Pas de limite de temps\n3. Cliquez sur une réponse pour la sélectionner\n4. Cliquez sur 'Valider la réponse' pour voir la correction\n5. Utilisez le bouton 'Question suivante' pour continuer\n6. Cliquez sur 'Terminer le test' quand vous avez fini\n7. Seuil de réussite : 16/20 (80%)\n\nBonne chance!",
+        "pg.tiTitle": "Mises en situation",
+        "pg.tiThemesH": "Thème principal :",
+        "pg.tiTheme1": "Situations de la vie quotidienne",
+        "pg.tiTheme2": "Application des droits et devoirs",
+        "pg.tiTheme3": "Respect des lois et des valeurs républicaines",
+        "pg.tiBullet1": "20 questions de mise en situation",
+        "pg.tiBullet2": "Pas de limite de temps",
+        "pg.tiBullet3": "Seuil de réussite : 16/20 (80%)",
+        "pg.tiThemeMain": "Mises en situation",
+        "pg.tipReadSit": "Lisez attentivement chaque mise en situation"
+    },
+    zh: {
+        "pg.alertTitle": "提示",
+        "pg.alertMsg": "信息提示",
+        "pg.tiHead": "培训信息",
+        "pg.startTest": "开始测试",
+        "pg.qWord": "第",
+        "pg.qOf": "/",
+        "pg.progress": "进度：",
+        "pg.prev": "上一题",
+        "pg.validate": "确认答案",
+        "pg.next": "下一题",
+        "pg.finish": "交卷",
+        "pg.loadingQ": "正在加载题目...",
+        "pg.loadingResult": "正在加载结果...",
+        "pg.mapTitle": "答题卡",
+        "pg.mapUnanswered": "未回答",
+        "pg.mapCorrect": "正确",
+        "pg.mapIncorrect": "错误",
+        "pg.newTest": "新测试",
+        "pg.footerBack": "返回主站",
+        "pg.prepTitle": "正在准备测试",
+        "pg.prepMsg": "正在加载题目...",
+        "pg.initErr": "初始化错误",
+        "pg.initErrMsg": "初始化测试时出错。",
+        "pg.selReq": "请选择答案",
+        "pg.selReqMsg": "请先选择一个答案再确认。",
+        "pg.unansTitle": "未回答的题目",
+        "pg.unansMsg": "还有 {n} 道题未回答，仍要提交吗？",
+        "pg.cancel": "取消",
+        "pg.submit": "提交",
+        "pg.restartTitle": "重新开始测试",
+        "pg.restartMsg": "您确定要重新开始测试吗？当前答案将会丢失。",
+        "pg.restartBtn": "重新开始",
+        "pg.quitTitle": "退出测试",
+        "pg.quitMsg": "您确定要退出吗？您的进度将会丢失。",
+        "pg.quitBtn": "退出",
+        "pg.pass": "🎉 恭喜！您通过了测试！🎉",
+        "pg.fail": "💔 抱歉，您没有通过测试。💔",
+        "pg.score": "得分：",
+        "pg.fbCorrect": "正确！",
+        "pg.fbIncorrect": "错误！",
+        "pg.explLabel": "解析：",
+        "pg.explTitle": "解析",
+        "pg.revCorrect": "✓ 正确",
+        "pg.revIncorrect": "✗ 错误",
+        "pg.badgeCorrect": "正确答案",
+        "pg.badgeYourCorrect": "您的答案（正确）",
+        "pg.badgeYourWrong": "您的答案（错误）",
+        "pg.yourAnswer": "您的答案",
+        "pg.goodAnswer": "正确答案",
+        "pg.accessDay1": "您的访问权限还剩 <strong>1 天</strong>。",
+        "pg.accessDays": "您的访问权限还剩 <strong>{n} 天</strong>。",
+        "pg.accessUnlimited": "您的访问权限<strong>没有时间限制</strong>。",
+        "pg.tipTime": "不用着急，本测试不限时",
+        "pg.tipRead": "请仔细阅读每一道题",
+        "pg.tipExpl": "答题后请查看解析",
+        "pg.tipRetry": "如有需要可以重新测试",
+        "pg.tipThreshold": "通过标准：16/20 (80%)",
+        "pg.tiAudience": "适用对象：",
+        "pg.tiBank": "题库来源：",
+        "pg.tiFormation": "培训",
+        "pg.tiTest": "专项测试：",
+        "pg.tiNote": "说明：",
+        "pg.tiNoLimit": "无时间限制",
+        "pg.docTitle": "测试 - 情景模拟",
+        "pg.tiHeadSub": "专项测试：情景模拟",
+        "pg.tipsTitle": "测试建议",
+        "pg.startTitle": "情景模拟",
+        "pg.startSub": "20 道题 - 不限时",
+        "pg.typeInfo": "情景模拟测试",
+        "pg.footerInfo": "情景模拟 - 20 道题 - 不限时",
+        "pg.instrTitle": "测试说明",
+        "pg.instrBody": "情景模拟测试\n\n1. 20 道选择题\n2. 不限时\n3. 点击一个答案进行选择\n4. 点击“确认答案”查看解析\n5. 使用“下一题”按钮继续\n6. 完成后点击“交卷”\n7. 通过标准：16/20 (80%)\n\n祝你好运！",
+        "pg.tiTitle": "情景模拟",
+        "pg.tiThemesH": "主要主题：",
+        "pg.tiTheme1": "日常生活场景",
+        "pg.tiTheme2": "权利与义务的应用",
+        "pg.tiTheme3": "遵守法律和共和价值观",
+        "pg.tiBullet1": "20道情景题",
+        "pg.tiBullet2": "无时间限制",
+        "pg.tiBullet3": "通过标准：16/20 (80%)",
+        "pg.tiThemeMain": "情景题",
+        "pg.tipReadSit": "请仔细阅读每一个情景"
+    },
+    en: {
+        "pg.alertTitle": "Information",
+        "pg.alertMsg": "Information message",
+        "pg.tiHead": "About your training",
+        "pg.startTest": "Start the test",
+        "pg.qWord": "Question",
+        "pg.qOf": "of",
+        "pg.progress": "Progress:",
+        "pg.prev": "Previous",
+        "pg.validate": "Submit answer",
+        "pg.next": "Next question",
+        "pg.finish": "Finish test",
+        "pg.loadingQ": "Loading question...",
+        "pg.loadingResult": "Loading result...",
+        "pg.mapTitle": "Answer map",
+        "pg.mapUnanswered": "Unanswered",
+        "pg.mapCorrect": "Correct",
+        "pg.mapIncorrect": "Incorrect",
+        "pg.newTest": "New test",
+        "pg.footerBack": "Back to main site",
+        "pg.prepTitle": "Preparing the test",
+        "pg.prepMsg": "Loading questions...",
+        "pg.initErr": "Initialisation error",
+        "pg.initErrMsg": "Error while initialising the test.",
+        "pg.selReq": "Selection required",
+        "pg.selReqMsg": "Please select an answer before submitting.",
+        "pg.unansTitle": "Unanswered questions",
+        "pg.unansMsg": "{n} question(s) unanswered. Submit anyway?",
+        "pg.cancel": "Cancel",
+        "pg.submit": "Submit",
+        "pg.restartTitle": "Restart the test",
+        "pg.restartMsg": "Do you really want to restart the test? Your current answers will be lost.",
+        "pg.restartBtn": "Restart",
+        "pg.quitTitle": "Quit the test",
+        "pg.quitMsg": "Are you sure you want to quit? Your progress will be lost.",
+        "pg.quitBtn": "Quit",
+        "pg.pass": "🎉 Congratulations! You passed the test! 🎉",
+        "pg.fail": "💔 Sorry, you didn't pass the test. 💔",
+        "pg.score": "Score:",
+        "pg.fbCorrect": "Correct!",
+        "pg.fbIncorrect": "Incorrect!",
+        "pg.explLabel": "Explanation:",
+        "pg.explTitle": "Explanation",
+        "pg.revCorrect": "✓ Correct",
+        "pg.revIncorrect": "✗ Incorrect",
+        "pg.badgeCorrect": "Correct answer",
+        "pg.badgeYourCorrect": "Your answer (correct)",
+        "pg.badgeYourWrong": "Your answer (incorrect)",
+        "pg.yourAnswer": "Your answer",
+        "pg.goodAnswer": "Correct answer",
+        "pg.accessDay1": "Your access is valid for <strong>1 more day</strong>.",
+        "pg.accessDays": "Your access is valid for <strong>{n} more days</strong>.",
+        "pg.accessUnlimited": "Your access is valid <strong>without time limit</strong>.",
+        "pg.tipTime": "Take your time, there is no time limit",
+        "pg.tipRead": "Read each question carefully",
+        "pg.tipExpl": "Check the explanations after each answer",
+        "pg.tipRetry": "You can retake the test if needed",
+        "pg.tipThreshold": "Pass mark: 16/20 (80%)",
+        "pg.tiAudience": "Target audience:",
+        "pg.tiBank": "Question bank:",
+        "pg.tiFormation": "Training",
+        "pg.tiTest": "Specialised test:",
+        "pg.tiNote": "Note:",
+        "pg.tiNoLimit": "No time limit",
+        "pg.docTitle": "Test - Situational Exercises",
+        "pg.tiHeadSub": "Specialised test: Situational exercises",
+        "pg.tipsTitle": "Test tips",
+        "pg.startTitle": "Situational exercises",
+        "pg.startSub": "20 questions - No time limit",
+        "pg.typeInfo": "Situational Exercises Test",
+        "pg.footerInfo": "Situational exercises - 20 questions - No time limit",
+        "pg.instrTitle": "Test instructions",
+        "pg.instrBody": "TEST: SITUATIONAL EXERCISES\n\n1. 20 multiple-choice questions\n2. No time limit\n3. Click an answer to select it\n4. Click 'Submit answer' to see the correction\n5. Use the 'Next question' button to continue\n6. Click 'Finish test' when you are done\n7. Pass mark: 16/20 (80%)\n\nGood luck!",
+        "pg.tiTitle": "Situational exercises",
+        "pg.tiThemesH": "Main topic:",
+        "pg.tiTheme1": "Everyday life situations",
+        "pg.tiTheme2": "Applying rights and duties",
+        "pg.tiTheme3": "Respect for the law and republican values",
+        "pg.tiBullet1": "20 situational questions",
+        "pg.tiBullet2": "No time limit",
+        "pg.tiBullet3": "Pass mark: 16/20 (80%)",
+        "pg.tiThemeMain": "Situational exercises",
+        "pg.tipReadSit": "Read each situation carefully"
+    }
+};
+if (window.MVLang) MVLang.register(PG);
+function pgLang() { try { return window.MVLang ? MVLang.get() : 'fr'; } catch (e) { return 'fr'; } }
+function pgT(k) { var l = pgLang(); var d = PG[l] || PG.fr; if (d && d[k] != null) return d[k]; var s = window.MVLang && MVLang.shared && MVLang.shared[l]; if (s && s[k] != null) return s[k]; return (PG.fr[k] != null ? PG.fr[k] : k); }
+// Textes initiaux possedes par le JS (jamais de data-i18n dessus :
+// lang.js les ecraserait au changement de langue).
+(function () { var q = document.getElementById('questionText'); if (q) q.textContent = pgT('pg.loadingQ'); var s = document.getElementById('scoreText'); if (s) s.textContent = pgT('pg.loadingResult'); })();
 
 // 测试类型标识：用于成绩表和错题表（每个测试页面必须唯一）
 const TEST_TYPE = 'situation_module';
@@ -396,6 +661,7 @@ let currentAnswerSubmitted = false;
 let currentScore = 0;
 let currentPercentage = 0;
 let currentScoreText = "";
+let lastReviewIndex = -1;
 
 let allQuestions = [];
 
@@ -446,113 +712,42 @@ function closeAlert() {
 function showTrainingInfo() {
     const trainingTypeInfo = document.getElementById('trainingTypeInfo');
     const accessDaysInfo = document.getElementById('accessDaysInfo');
-
-    let trainingHTML = '';
-    let bankInfo = '';
-
-    switch(studentInfo.type) {
-        case 'm':
-            trainingHTML = `
-                <h3><i class="fas fa-comment-dots"></i> Formation : Mises en situation</h3>
-                <p><strong>Public visé :</strong> Demandeurs de titre de séjour pluriannuel (2-4 ans)</p>
-                <p><strong>Target audience :</strong> Multi-year residence permit applicants (2-4 years)</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 2-4年居留许可申请者
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> multi année</p>
-                <p><strong>题库来源：</strong> 多年期居留题库</p>
-            `;
-            break;
-
-        case 'n':
-            trainingHTML = `
-                <h3><i class="fas fa-comment-dots"></i> Formation : Mises en situation</h3>
-                <p><strong>Public visé :</strong> Demandeurs de nationalité française</p>
-                <p><strong>Target audience :</strong> French nationality applicants</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 法国入籍申请者
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> Nationalité</p>
-                <p><strong>题库来源：</strong> 入籍题库</p>
-            `;
-            break;
-
-        case 'r':
-            trainingHTML = `
-                <h3><i class="fas fa-comment-dots"></i> Formation : Mises en situation</h3>
-                <p><strong>Public visé :</strong> Demandeurs de carte de résident de 10 ans</p>
-                <p><strong>Target audience :</strong> 10-year resident card applicants</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 10年居留卡申请者
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> Résident</p>
-                <p><strong>题库来源：</strong> 10年居留卡题库</p>
-            `;
-            break;
-
-        case 't':
-        default:
-            trainingHTML = `
-                <h3><i class="fas fa-comment-dots"></i> Formation : Mises en situation</h3>
-                <p><strong>Public visé :</strong> Tous les demandeurs (accès complet)</p>
-                <p><strong>Target audience :</strong> All applicants (full access)</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 所有申请者（完全访问权限）
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> Toutes les bases</p>
-                <p><strong>题库来源：</strong> 所有题库</p>
-            `;
-            break;
-    }
-
-    trainingHTML += bankInfo;
-
-    trainingHTML += `
-        <div style="margin-top: 15px; padding: 12px; background-color: rgba(0, 64, 128, 0.08); border-radius: 6px;">
-            <p style="margin-bottom: 8px;"><strong><i class="fas fa-question-circle"></i> Test spécialisé :</strong></p>
-            <p><strong>Thème principal :</strong> Mises en situation</p>
-            <ul>
-                <li><i class="fas fa-user-friends"></i> Situations de la vie quotidienne</li>
-                <li><i class="fas fa-balance-scale"></i> Application des droits et devoirs</li>
-                <li><i class="fas fa-gavel"></i> Respect des lois et des valeurs républicaines</li>
-            </ul>
-            <p>• 20 questions de mise en situation</p>
-            <p>• Pas de limite de temps</p>
-            <p>• Seuil de réussite : 16/20 (80%)</p>
-            <div class="chinese">
-                <p style="margin-top: 5px;"><strong>主要主题：</strong> 情景题</p>
-                <ul>
-                    <li>日常生活场景</li>
-                    <li>权利与义务的应用</li>
-                    <li>遵守法律和共和价值观</li>
-                </ul>
-                <p>• 20道情景题</p>
-                <p>• 无时间限制</p>
-                <p>• 通过标准：16/20 (80%)</p>
-            </div>
-        </div>
-    `;
-
+    const L = pgLang();
+    const AUD = {
+        m: { a: { fr: "Demandeurs de titre de séjour pluriannuel (2-4 ans)", zh: "2-4年居留许可申请者", en: "Multi-year residence permit applicants (2-4 years)" }, bank: { fr: "multi année", zh: "多年期居留题库", en: "Multi-year" }, note: { fr: "", zh: "", en: "" } },
+        n: { a: { fr: "Demandeurs de nationalité française", zh: "法国入籍申请者", en: "French nationality applicants" }, bank: { fr: "Nationalité", zh: "入籍题库", en: "Nationality" }, note: { fr: "", zh: "", en: "" } },
+        r: { a: { fr: "Demandeurs de carte de résident de 10 ans", zh: "10年居留卡申请者", en: "10-year resident card applicants" }, bank: { fr: "Résident", zh: "10年居留卡题库", en: "Resident card" }, note: { fr: "", zh: "", en: "" } },
+        t: { a: { fr: "Tous les demandeurs (accès complet)", zh: "所有申请者（完全访问权限）", en: "All applicants (full access)" }, bank: { fr: "Toutes les bases", zh: "所有题库", en: "All banks" }, note: { fr: "", zh: "", en: "" } }
+    };
+    const info = AUD[studentInfo.type] || AUD.t;
+    const pick = function (o) { return (o && (o[L] || o.fr)) || ''; };
+    let trainingHTML = '<h3><i class="fas fa-comment-dots"></i> ' + pgT('pg.tiFormation') + ' : ' + pgT('pg.tiTitle') + '</h3>'
+        + '<p><strong>' + pgT('pg.tiAudience') + '</strong> ' + pick(info.a) + '</p>'
+        + '<p><strong><i class="fas fa-database"></i> ' + pgT('pg.tiBank') + '</strong> ' + pick(info.bank) + '</p>';
+    if (pick(info.note)) trainingHTML += '<p><strong>' + pgT('pg.tiNote') + '</strong> ' + pick(info.note) + '</p>';
+    trainingHTML += '<div style="margin-top: 15px; padding: 12px; background-color: rgba(0, 64, 128, 0.08); border-radius: 6px;">'
+        + '<p style="margin-bottom: 8px;"><strong><i class="fas fa-question-circle"></i> ' + pgT('pg.tiTest') + '</strong></p>'
+        + '<p><strong>' + pgT('pg.tiThemesH') + '</strong> ' + pgT('pg.tiThemeMain') + '</p><ul>'
+        + '<li><i class="fas fa-user-friends"></i> ' + pgT('pg.tiTheme1') + '</li>'
+        + '<li><i class="fas fa-balance-scale"></i> ' + pgT('pg.tiTheme2') + '</li>'
+        + '<li><i class="fas fa-gavel"></i> ' + pgT('pg.tiTheme3') + '</li>'
+        + '</ul>'
+        + '<p>\u2022 ' + pgT('pg.tiBullet1') + '</p>'
+        + '<p>\u2022 ' + pgT('pg.tiBullet2') + '</p>'
+        + '<p>\u2022 ' + pgT('pg.tiBullet3') + '</p>'
+        + '</div>';
     trainingTypeInfo.innerHTML = trainingHTML;
 
     if (studentInfo.daysLeft > 0) {
         accessDaysInfo.style.display = 'block';
         if (studentInfo.daysLeft === 1) {
-            accessDaysInfo.innerHTML = `<p><i class="fas fa-calendar-day"></i> Votre accès est valide pour encore <strong>1 jour</strong>.</p>`;
+            accessDaysInfo.innerHTML = '<p><i class="fas fa-calendar-day"></i> ' + pgT('pg.accessDay1') + '</p>';
         } else {
-            accessDaysInfo.innerHTML = `<p><i class="fas fa-calendar-alt"></i> Votre accès est valide pour encore <strong>${studentInfo.daysLeft} jours</strong>.</p>`;
+            accessDaysInfo.innerHTML = '<p><i class="fas fa-calendar-alt"></i> ' + pgT('pg.accessDays').replace('{n}', studentInfo.daysLeft) + '</p>';
         }
     } else if (studentInfo.daysLeft === -1) {
         accessDaysInfo.style.display = 'block';
-        accessDaysInfo.innerHTML = `<p><i class="fas fa-infinity"></i> Votre accès est valide <strong>sans limitation de durée</strong>.</p>`;
+        accessDaysInfo.innerHTML = '<p><i class="fas fa-infinity"></i> ' + pgT('pg.accessUnlimited') + '</p>';
     }
 
     document.getElementById('trainingInfoModal').style.display = 'flex';
@@ -585,7 +780,7 @@ function buildQuestionBank() {
 function startTest() {
     document.getElementById('trainingInfoModal').style.display = 'none';
 
-    showAlert("Préparation du test", "Chargement des questions en cours...", 'info');
+    showAlert(pgT('pg.prepTitle'), pgT('pg.prepMsg'), 'info');
 
     setTimeout(() => {
         try {
@@ -601,17 +796,16 @@ function startTest() {
             document.getElementById('testContainer').classList.add('show');
             document.querySelector('.test-footer').style.display = 'block';
 
-            document.getElementById('testTitle').textContent = "Mises en situation";
-            document.getElementById('testSubtitle').textContent = "20 questions - Pas de limite de temps";
-            document.getElementById('testTypeInfo').textContent = "Test Mises en situation";
-            document.getElementById('footerTestInfo').textContent =
-                "Mises en situation - 20 questions - Pas de limite de temps";
+            document.getElementById('testTitle').textContent = pgT('pg.startTitle');
+            document.getElementById('testSubtitle').textContent = pgT('pg.startSub');
+            document.getElementById('testTypeInfo').textContent = pgT('pg.typeInfo');
+            document.getElementById('footerTestInfo').textContent = pgT('pg.footerInfo');
 
             initializeTest();
 
         } catch (error) {
             console.error("初始化测试失败:", error);
-            showAlert("Erreur d'initialisation", error.message || "Erreur lors de l'initialisation du test.", 'error');
+            showAlert(pgT('pg.initErr'), error.message || pgT('pg.initErrMsg'), 'error');
         }
     }, 1500);
 }
@@ -840,6 +1034,7 @@ function showQuestion(index) {
 // 把解析文字整理成易读的段落 / 列表
 function formatExplanation(raw) {
     if (!raw) return '';
+    raw = window.MVExplain ? MVExplain(raw) : raw;
     const text = String(raw).trim();
     // 题库里已经写了 HTML 结构时，原样输出
     if (/<(p|ul|ol|li|br|div)\b/i.test(text)) return text;
@@ -896,7 +1091,7 @@ function showAnswerFeedback(index) {
         <div class="fb-row bad">
             <span class="fb-letter">${letters[userAnswer]}</span>
             <div>
-                <div class="fb-label">Votre réponse</div>
+                <div class="fb-label">${pgT('pg.yourAnswer')}</div>
                 <div class="fb-text">${userOption}</div>
             </div>
         </div>` : '';
@@ -905,14 +1100,14 @@ function showAnswerFeedback(index) {
         <div class="fb-row good">
             <span class="fb-letter">${letters[question.answer]}</span>
             <div>
-                <div class="fb-label">Bonne réponse</div>
+                <div class="fb-label">${pgT('pg.goodAnswer')}</div>
                 <div class="fb-text">${question.options[question.answer]}</div>
             </div>
         </div>`;
 
     const explainBlock = question.explanation ? `
         <div class="fb-explain">
-            <h5><i class="fas fa-lightbulb"></i> Explication</h5>
+            <h5><i class="fas fa-lightbulb"></i> ${pgT('pg.explTitle')}</h5>
             ${formatExplanation(question.explanation)}
         </div>` : '';
 
@@ -922,7 +1117,7 @@ function showAnswerFeedback(index) {
                 ${isCorrect ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-times-circle"></i>'}
             </div>
             <div class="feedback-title">
-                ${isCorrect ? 'Correct!' : 'Incorrect!'}
+                ${isCorrect ? pgT('pg.fbCorrect') : pgT('pg.fbIncorrect')}
             </div>
         </div>
         <div class="fb-answers">${wrongRow}${goodRow}</div>
@@ -937,7 +1132,7 @@ function showAnswerFeedback(index) {
 
 function submitCurrentQuestion() {
     if (userAnswers[currentQuestionIndex] === null) {
-        showAlert("Sélection requise", "Veuillez sélectionner une réponse avant de valider.", 'warning');
+        showAlert(pgT('pg.selReq'), pgT('pg.selReqMsg'), 'warning');
         return;
     }
 
@@ -988,6 +1183,7 @@ function createQuestionMap() {
 }
 
 function showQuestionReview(index) {
+    lastReviewIndex = index;
     const questionReview = document.getElementById('questionReview');
     const question = selectedQuestions[index];
     const answered = isAnswered(index);
@@ -995,7 +1191,7 @@ function showQuestionReview(index) {
     const isCorrect = isCorrectAnswer(index);
     const optionLetters = ['A', 'B', 'C', 'D'];
 
-    const statusLabel = !answered ? '— Non répondue' : (isCorrect ? '✓ Correcte' : '✗ Incorrecte');
+    const statusLabel = !answered ? '— ' + pgT('pg.mapUnanswered') : (isCorrect ? pgT('pg.revCorrect') : pgT('pg.revIncorrect'));
     const statusColor = !answered ? 'var(--medium-gray)' : (isCorrect ? 'var(--green)' : 'var(--red)');
 
     let reviewHTML = `
@@ -1015,16 +1211,16 @@ function showQuestionReview(index) {
 
         if (optionIndex === question.answer) {
             optionClass += ' correct-answer';
-            badgeText = 'Réponse correcte';
+            badgeText = pgT('pg.badgeCorrect');
         }
 
         if (answered && optionIndex === userAnswerIndex) {
             optionClass += ' user-answer';
             if (optionIndex !== question.answer) {
                 optionClass += ' incorrect';
-                badgeText = 'Votre réponse (incorrecte)';
+                badgeText = pgT('pg.badgeYourWrong');
             } else {
-                badgeText = 'Votre réponse (correcte)';
+                badgeText = pgT('pg.badgeYourCorrect');
             }
         }
 
@@ -1044,7 +1240,7 @@ function showQuestionReview(index) {
     if (question.explanation) {
         reviewHTML += `
             <div class="review-explanation">
-                <h5><i class="fas fa-lightbulb" style="color: var(--orange);"></i> Explication</h5>
+                <h5><i class="fas fa-lightbulb" style="color: var(--orange);"></i> ${pgT('pg.explTitle')}</h5>
                 ${formatExplanation(question.explanation)}
             </div>
         `;
@@ -1061,15 +1257,13 @@ function submitTest() {
 
     if (answeredQuestions.size < selectedQuestions.length) {
         const unanswered = selectedQuestions.length - answeredQuestions.size;
-        showAlert("Questions non répondues",
-            `${unanswered} question(s) non répondues. Souhaitez-vous soumettre quand même?`,
-            'warning');
+        showAlert(pgT('pg.unansTitle'), pgT('pg.unansMsg').replace('{n}', unanswered), 'warning');
 
         setTimeout(() => {
             const alertBtns = document.querySelector('.alert-btns');
             alertBtns.innerHTML = `
-                <button class="btn" onclick="closeAlert();">Annuler</button>
-                <button class="btn btn-primary" onclick="closeAlert(); proceedWithSubmission();">Soumettre</button>
+                <button class="btn" onclick="closeAlert();">${pgT('pg.cancel')}</button>
+                <button class="btn btn-primary" onclick="closeAlert(); proceedWithSubmission();">${pgT('pg.submit')}</button>
             `;
         }, 100);
         return;
@@ -1215,12 +1409,12 @@ function calculateScore() {
     const passed = correct >= PASS_SCORE;
 
     if (passed) {
-        currentScoreText = `🎉 Félicitations! Vous avez réussi le test! 🎉`;
+        currentScoreText = pgT('pg.pass');
     } else {
-        currentScoreText = `💔 Désolé, vous n'avez pas réussi le test. 💔`;
+        currentScoreText = pgT('pg.fail');
     }
 
-    currentScoreText += `\nScore: ${correct}/${selectedQuestions.length} (${currentPercentage}%)`;
+    currentScoreText += '\n' + pgT('pg.score') + ' ' + correct + '/' + selectedQuestions.length + ' (' + currentPercentage + '%)';
 }
 
 function displayResults() {
@@ -1260,15 +1454,13 @@ function displayResults() {
 }
 
 function restartTest() {
-    showAlert("Recommencer le test",
-        "Voulez-vous vraiment recommencer le test? Vos réponses actuelles seront perdues.",
-        'warning');
+    showAlert(pgT('pg.restartTitle'), pgT('pg.restartMsg'), 'warning');
 
     setTimeout(() => {
         const alertBtns = document.querySelector('.alert-btns');
         alertBtns.innerHTML = `
-            <button class="btn" onclick="closeAlert();">Annuler</button>
-            <button class="btn btn-primary" onclick="closeAlert(); proceedWithRestart();">Recommencer</button>
+            <button class="btn" onclick="closeAlert();">${pgT('pg.cancel')}</button>
+            <button class="btn btn-primary" onclick="closeAlert(); proceedWithRestart();">${pgT('pg.restartBtn')}</button>
         `;
     }, 100);
 }
@@ -1298,28 +1490,17 @@ function proceedWithRestart() {
 }
 
 function showInstructions() {
-    showAlert("Instructions du test",
-        "TEST MISES EN SITUATION\n\n" +
-        "1. 20 questions à choix multiples\n" +
-        "2. Pas de limite de temps\n" +
-        "3. Cliquez sur une réponse pour la sélectionner\n" +
-        "4. Cliquez sur 'Valider la réponse' pour voir la correction\n" +
-        "5. Utilisez le bouton 'Question suivante' pour continuer\n" +
-        "6. Cliquez sur 'Terminer le test' quand vous avez fini\n" +
-        "7. Seuil de réussite : 16/20 (80%)\n\n" +
-        "Bonne chance!", 'info');
+    showAlert(pgT('pg.instrTitle'), pgT('pg.instrBody'), 'info');
 }
 
 function goBackToHome() {
-    showAlert("Quitter le test",
-        "Êtes-vous sûr de vouloir quitter? Votre progression sera perdue.",
-        'warning');
+    showAlert(pgT('pg.quitTitle'), pgT('pg.quitMsg'), 'warning');
 
     setTimeout(() => {
         const alertBtns = document.querySelector('.alert-btns');
         alertBtns.innerHTML = `
-            <button class="btn" onclick="closeAlert();">Annuler</button>
-            <button class="btn btn-primary" onclick="window.location.href='../examen-civique/';">Quitter</button>
+            <button class="btn" onclick="closeAlert();">${pgT('pg.cancel')}</button>
+            <button class="btn btn-primary" onclick="window.location.href='../examen-civique/';">${pgT('pg.quitBtn')}</button>
         `;
     }, 100);
 }
@@ -1371,6 +1552,33 @@ function initializeTest() {
 
     window.scrollTo(0, 0);
 }
+
+
+// Re-render de l'interface au changement de langue (reponses conservees).
+function applyPageLang() {
+    var tc = document.getElementById('testContainer');
+    var rc = document.getElementById('resultsContainer');
+    var started = tc && tc.classList.contains('show');
+    var resultsShown = rc && rc.classList.contains('show');
+    var ti = document.getElementById('trainingInfoModal');
+    if (ti && ti.style.display === 'flex') showTrainingInfo();
+    if (started) {
+        var tt = document.getElementById('testTitle'); if (tt) tt.textContent = pgT('pg.startTitle');
+        var ts = document.getElementById('testSubtitle'); if (ts) ts.textContent = pgT('pg.startSub');
+        var tti = document.getElementById('testTypeInfo'); if (tti) tti.textContent = pgT('pg.typeInfo');
+        if (typeof updateUserTypeDisplay === 'function') updateUserTypeDisplay();
+    }
+    if (resultsShown) {
+        calculateScore();
+        var st = document.getElementById('scoreText'); if (st) st.textContent = currentScoreText;
+        var qr = document.getElementById('questionReview');
+        if (lastReviewIndex >= 0 && qr && qr.classList.contains('active')) showQuestionReview(lastReviewIndex);
+    } else if (started && selectedQuestions.length) {
+        showQuestion(currentQuestionIndex);
+        updateQuestionCounter();
+    }
+}
+document.addEventListener('mv:langchange', applyPageLang);
 
 document.addEventListener('DOMContentLoaded', function() {
     const urlParams = new URLSearchParams(window.location.search);
