@@ -1511,3 +1511,91 @@
     };
     window.MVExplainPlain = function (input) { return render(input, true); };
 })();
+
+// ============================================================================
+// MV Password Eye — œil afficher/masquer sur TOUS les champs mot de passe
+// Centralisé ici (lang.js est chargé partout) : scan initial +
+// MutationObserver pour les modales créées dynamiquement (connexion,
+// pré-inscription, profil ancien/nouveau mot de passe, admin...).
+// Ne touche ni à la valeur, ni au trim, ni au token, ni à la connexion.
+// ============================================================================
+(function () {
+    'use strict';
+    var LABELS = {
+        fr: { show: 'Afficher le mot de passe', hide: 'Masquer le mot de passe' },
+        zh: { show: '显示密码', hide: '隐藏密码' },
+        en: { show: 'Show password', hide: 'Hide password' }
+    };
+    var EYE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var EYE_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+    function curLang() {
+        try { var l = localStorage.getItem('siteLang'); if (l === 'zh' || l === 'en' || l === 'fr') return l; } catch (e) {}
+        return 'fr';
+    }
+    function injectStyle() {
+        if (document.getElementById('mv-pw-eye-style')) return;
+        var st = document.createElement('style');
+        st.id = 'mv-pw-eye-style';
+        st.textContent =
+            '.mv-pw-wrap{position:relative;display:block;width:100%}' +
+            '.mv-pw-wrap>input{box-sizing:border-box;padding-right:52px !important}' +
+            '.mv-pw-eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;padding:0;margin:0;cursor:pointer;color:inherit;opacity:.65;-webkit-tap-highlight-color:transparent}' +
+            '.mv-pw-eye:hover,.mv-pw-eye:focus-visible{opacity:1}' +
+            '.mv-pw-eye svg{display:block;pointer-events:none}';
+        (document.head || document.documentElement).appendChild(st);
+    }
+    function refreshBtn(btn, input) {
+        var shown = input.type === 'text';
+        btn.innerHTML = shown ? EYE_OFF : EYE;
+        btn.setAttribute('aria-label', LABELS[curLang()][shown ? 'hide' : 'show']);
+        btn.setAttribute('aria-pressed', shown ? 'true' : 'false');
+        btn.title = btn.getAttribute('aria-label');
+    }
+    function enhance(input) {
+        if (!input || input.dataset.mvPwEye) return;
+        input.dataset.mvPwEye = '1';
+        injectStyle();
+        var wrap = document.createElement('span');
+        wrap.className = 'mv-pw-wrap';
+        if (input.parentNode) input.parentNode.insertBefore(wrap, input);
+        wrap.appendChild(input);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mv-pw-eye';
+        btn.tabIndex = -1;
+        refreshBtn(btn, input);
+        btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var start = null, end = null;
+            try { start = input.selectionStart; end = input.selectionEnd; } catch (err) {}
+            input.type = (input.type === 'password') ? 'text' : 'password';
+            refreshBtn(btn, input);
+            try { input.focus(); if (start !== null) input.setSelectionRange(start, end); } catch (err) {}
+        });
+        wrap.appendChild(btn);
+    }
+    function scan(root) {
+        if (!root || !root.querySelectorAll) return;
+        if (root.nodeType === 1 && root.matches && root.matches('input[type="password"]')) enhance(root);
+        root.querySelectorAll('input[type="password"]').forEach(enhance);
+    }
+    function init() {
+        scan(document);
+        if (window.MutationObserver && document.documentElement) {
+            new MutationObserver(function (muts) {
+                muts.forEach(function (m) {
+                    m.addedNodes.forEach(function (n) { if (n.nodeType === 1) scan(n); });
+                });
+            }).observe(document.documentElement, { childList: true, subtree: true });
+        }
+        document.addEventListener('mv:langchange', function () {
+            document.querySelectorAll('.mv-pw-eye').forEach(function (btn) {
+                var input = btn.parentNode && btn.parentNode.querySelector('input');
+                if (input) refreshBtn(btn, input);
+            });
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
