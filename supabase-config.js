@@ -129,14 +129,15 @@ async function mvUpdateIdentity(supabase, table, data, id, opts) {
 async function mvCheckIdentifiantTaken(supabase, identifiant, excludeUserId) {
     var name = String(identifiant || '').trim();
     if (!name) return { taken: false, error: null };
-    var q = supabase.from('users').select('id').eq('name', name);
+    var pattern = name.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
+    var q = supabase.from('users').select('id').ilike('name', pattern);
     if (excludeUserId != null && excludeUserId !== '') q = q.neq('id', excludeUserId);
     var r1 = await q.limit(1);
     if (r1.error) return { taken: null, error: r1.error };
     if (r1.data && r1.data.length) return { taken: true, error: null };
     // Pré-inscriptions en attente/validées : l'identifiant est déjà réservé.
     try {
-        var r2 = await supabase.from('pre_registrations').select('id, status').eq('name', name).limit(5);
+        var r2 = await supabase.from('pre_registrations').select('id, status').ilike('name', pattern).limit(5);
         if (!r2.error && r2.data && r2.data.some(function (r) { return r.status !== 'rejected'; })) {
             return { taken: true, error: null };
         }

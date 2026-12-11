@@ -1,6 +1,6 @@
 // ==================== 自动登出功能变量 ====================
 let inactivityTimer;
-const INACTIVITY_LIMIT = 10 * 60 * 1000;
+const INACTIVITY_LIMIT = 30 * 60 * 1000;
 const CHECK_INTERVAL = 60 * 1000;
 let lastActivityTime = Date.now();
 let pageCloseDetected = false;
@@ -22,8 +22,8 @@ function handleAutoLogout(reason = 'inactivity') {
     if (!isAuthenticated()) return;
     const messages = {
         inactivity: currentLang === 'fr' 
-            ? 'Vous avez été déconnecté pour cause d\'inactivité (10 minutes).' 
-            : currentLang === 'zh' ? '您因10分钟无操作已被登出。' : 'You have been logged out after 10 minutes of inactivity.',
+            ? 'Vous avez été déconnecté pour cause d\'inactivité (30 minutes).' 
+            : currentLang === 'zh' ? '您因30分钟无操作已被登出。' : 'You have been logged out after 30 minutes of inactivity.',
         pageClose: currentLang === 'fr' 
             ? 'Session expirée. Veuillez vous reconnecter.' 
             : currentLang === 'zh' ? '会话已过期，请重新登录。' : 'Session expired. Please log in again.'

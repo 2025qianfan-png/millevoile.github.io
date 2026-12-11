@@ -399,7 +399,7 @@ function showToast(message, type) {
 // ============================================================
 function getCurrentUser() {
     if (currentUser) return currentUser;
-    var stored = localStorage.getItem('french_user');
+    var stored = sessionStorage.getItem('french_user');
     if (stored) {
         try {
             currentUser = JSON.parse(stored);
@@ -471,7 +471,7 @@ async function handleLogin(event) {
             expiry: user.timer,
             level: user.level || 'A1'
         };
-        localStorage.setItem('french_user', JSON.stringify(currentUser));
+        sessionStorage.setItem('french_user', JSON.stringify(currentUser));
         closeLoginModal();
         updateUIForUser();
         showToast(L('welcomeToast').replace('{name}', window.MVDisplayName ? MVDisplayName(user) : user.name), 'success');
@@ -482,7 +482,7 @@ async function handleLogin(event) {
 }
 
 function logout() {
-    localStorage.removeItem('french_user');
+    sessionStorage.removeItem('french_user');
     currentUser = null;
     document.getElementById('userInfo').style.display = 'none';
     document.getElementById('navLogin').style.display = 'inline';

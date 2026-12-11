@@ -598,7 +598,7 @@ function showToast(message, type = 'info') {
 // ============================================================
 function getCurrentUser() {
     if (currentUser) return currentUser;
-    const stored = localStorage.getItem('french_user');
+    const stored = sessionStorage.getItem('french_user');
     if (stored) {
         try {
             currentUser = JSON.parse(stored);
@@ -646,7 +646,8 @@ function updateUIForUser() {
             role: user.role,
             type: user.type || 'n',
             modules: user.modules || [],
-            expiry: user.expiry || user.timer
+            expiry: user.expiry || user.timer,
+            timestamp: Date.now()
         };
         const token = btoa(encodeURIComponent(JSON.stringify(tokenData)));
 
@@ -719,7 +720,7 @@ async function handleLogin(event) {
         email: user.email || '',
         level: user.level || 'A1'
     };
-    localStorage.setItem('french_user', JSON.stringify(currentUser));
+    sessionStorage.setItem('french_user', JSON.stringify(currentUser));
     closeLoginModal();
     updateUIForUser();
     showToast(L('welcomeToast').replace('{name}', window.MVDisplayName ? MVDisplayName(user) : user.name), 'success');
@@ -728,7 +729,7 @@ async function handleLogin(event) {
 
 async function logout() {
     if (window.MV && !(await MV.confirm({fr:'Se déconnecter ?', zh:'退出登录？', en:'Log out?'}, '', 'warning', 'francais'))) return;
-    localStorage.removeItem('french_user');
+    sessionStorage.removeItem('french_user');
     currentUser = null;
     document.getElementById('userInfo').style.display = 'none';
     document.getElementById('navLogin').style.display = 'inline';
@@ -848,7 +849,7 @@ async function updateProfile(event) {
         if (emailChanged) {
             me.email = newEmail;
             var _pe = document.getElementById('profileEmail'); if (_pe) _pe.value = newEmail;
-            try { localStorage.setItem('french_user', JSON.stringify(me)); } catch (e) {}
+            try { sessionStorage.setItem('french_user', JSON.stringify(me)); } catch (e) {}
         }
         currentUser = me;
         updateUIForUser();
@@ -1044,7 +1045,8 @@ function handleResourceClick(event, type) {
         role: user.role,
         type: user.type || 'n',
         modules: user.modules || [],
-        expiry: user.expiry || user.timer
+        expiry: user.expiry || user.timer,
+        timestamp: Date.now()
     };
     const token = btoa(encodeURIComponent(JSON.stringify(tokenData)));
 

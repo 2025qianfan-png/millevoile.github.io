@@ -1710,3 +1710,192 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lookup);
     else lookup();
 })();
+
+/* ============================================================================
+   MV Session — 会话过期（关浏览器取消登录 + 30 分钟无操作自动退出）
+   - 登录状态只认 sessionStorage（currentUser / french_user / adminToken）：
+     关浏览器/关标签页即失效。旧版 localStorage french_user 一律清理，
+     不再跨浏览器会话保留登录（公民考/法语/中文/IA 一致）。
+   - URL token 带 timestamp：无本标签页登录状态时，token 超过 30 分钟
+     （或旧 token 无 timestamp）视为过期，复制到新浏览器不能长期用；
+     本标签页已登录时活动会刷新 URL 里 token 的 timestamp，站内跳转
+     带 token 的正常流程不受影响。
+   - 30 分钟无操作（点击/按键/触摸/滚动）自动注销，三语提示，
+     提前 1 分钟横幅提醒。活动时间经 localStorage 在标签页间共享
+     （只存时间戳、不存登录状态），一个标签页空闲退出会同步其他标签页。
+   ========================================================================== */
+(function () {
+    'use strict';
+    var IDLE_LIMIT = 30 * 60 * 1000;
+    var WARN_BEFORE = 60 * 1000;
+    var ACT_KEY = 'mv_last_activity';
+    var LOGOUT_KEY = 'mv_logout_at';
+    try { localStorage.removeItem('french_user'); } catch (e) {}
+    function lang() {
+        try {
+            var v = String(localStorage.getItem('siteLang') || 'fr').toLowerCase();
+            if (v.indexOf('zh') === 0) return 'zh';
+            if (v.indexOf('en') === 0) return 'en';
+        } catch (e) {}
+        return 'fr';
+    }
+    function sessionLogin() {
+        try {
+            return !!(sessionStorage.getItem('currentUser') ||
+                      sessionStorage.getItem('french_user') ||
+                      sessionStorage.getItem('adminToken'));
+        } catch (e) { return false; }
+    }
+    function urlToken() {
+        try { return new URLSearchParams(window.location.search).get('token'); } catch (e) { return null; }
+    }
+    function decodeToken(tok) {
+        try { return JSON.parse(decodeURIComponent(atob(tok))); }
+        catch (e) { try { return JSON.parse(atob(tok)); } catch (e2) { return null; } }
+    }
+    function pageName() {
+        var seg = (window.location.pathname || '').toLowerCase().split('/').filter(Boolean);
+        var last = seg.length ? seg[seg.length - 1].replace(/\.html$/, '') : '';
+        return (last && last !== 'index') ? last : (seg[0] || '');
+    }
+    var FR_PAGES = ['francais', 'ecoute', 'lecture', 'grammaire', 'ecriture', 'tcf-oral', 'examen', 'developpement'];
+    function isFrenchContext() {
+        var name = pageName();
+        if (FR_PAGES.indexOf(name) !== -1) return true;
+        try {
+            var q = new URLSearchParams(window.location.search);
+            if (q.get('from') === 'francais' || q.get('cat') === 'francais') return true;
+        } catch (e) {}
+        return false;
+    }
+    function entryUrl() { return isFrenchContext() ? '/francais/' : '/examen-civique/'; }
+    function isProtected() {
+        var name = pageName();
+        if (name === 'sign-contract' || name === 'test-gratuit') return false;
+        if (FR_PAGES.indexOf(name) !== -1 && name !== 'francais') return true;
+        return name === 'student' || name === 'teacher' || name === 'admin' ||
+            name === 'dashboard-etudiant' || name === 'game' ||
+            name.indexOf('test-') === 0 || name.indexOf('thematique-') === 0 ||
+            name.indexOf('astuces-examen-') === 0 || name.indexOf('flashcards-unit') === 0;
+    }
+    function clearLogin() {
+        try {
+            sessionStorage.removeItem('currentUser');
+            sessionStorage.removeItem('french_user');
+            sessionStorage.removeItem('adminToken');
+            localStorage.removeItem('french_user');
+            localStorage.removeItem(ACT_KEY);
+        } catch (e) {}
+    }
+    var banner = null;
+    function showBanner(text, color) {
+        hideBanner();
+        function render() {
+            banner = document.createElement('div');
+            banner.setAttribute('role', 'alert');
+            banner.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99998;background:#fff;color:#1f2a37;border:2px solid ' + color + ';border-radius:12px;padding:14px 16px;font-family:Montserrat,Open Sans,system-ui,sans-serif;font-size:.95rem;font-weight:600;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);max-width:560px;margin:0 auto';
+            banner.textContent = text;
+            document.body.appendChild(banner);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+        else render();
+    }
+    function hideBanner() { if (banner) { banner.remove(); banner = null; } }
+    var MSG = {
+        expired: { fr: 'Session expirée pour inactivité (30 minutes). Veuillez vous reconnecter.', zh: '您因 30 分钟无操作已被自动退出，请重新登录。', en: 'You have been logged out after 30 minutes of inactivity. Please sign in again.' },
+        warn: { fr: 'Votre session expirera dans 1 minute sans activité.', zh: '还有 1 分钟无操作将自动退出，点一下页面即可继续。', en: 'Your session will expire in 1 minute without activity.' }
+    };
+    var loggedOut = false;
+    function doLogout(redirect) {
+        if (loggedOut) return;
+        loggedOut = true;
+        clearLogin();
+        try { localStorage.setItem(LOGOUT_KEY, String(Date.now())); } catch (e) {}
+        var dest = entryUrl() + '?sessionExpired=1';
+        if (redirect || isProtected()) { window.location.replace(dest); return; }
+        try {
+            var u = new URL(window.location.href);
+            u.searchParams.delete('token');
+            window.history.replaceState(null, '', u.toString());
+        } catch (e) {}
+        showBanner(MSG.expired[lang()], isFrenchContext() ? '#e67e22' : '#004080');
+    }
+    // 过期提示参数：显示一次后去掉，避免刷新重复弹
+    try {
+        var q0 = new URLSearchParams(window.location.search);
+        if (q0.get('sessionExpired') === '1') {
+            showBanner(MSG.expired[lang()], isFrenchContext() ? '#e67e22' : '#004080');
+            q0.delete('sessionExpired');
+            var qs = q0.toString();
+            window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+            setTimeout(hideBanner, 8000);
+        }
+    } catch (e) {}
+    // URL token 过期校验（无本标签页登录状态时）
+    var tok = urlToken();
+    if (tok && pageName() !== 'sign-contract' && pageName() !== 'test-gratuit' && !sessionLogin()) {
+        var data = decodeToken(tok);
+        var ts = data && Number(data.timestamp);
+        if (!ts || (Date.now() - ts > IDLE_LIMIT)) {
+            clearLogin();
+            if (isProtected()) { window.location.replace(entryUrl() + '?sessionExpired=1'); return; }
+            try {
+                var u2 = new URL(window.location.href);
+                u2.searchParams.delete('token');
+                window.history.replaceState(null, '', u2.toString());
+            } catch (e) {}
+            tok = null;
+        }
+    }
+    function lastActivity() {
+        var a = 0, b = 0;
+        try { a = Number(sessionStorage.getItem(ACT_KEY) || 0); } catch (e) {}
+        try { b = Number(localStorage.getItem(ACT_KEY) || 0); } catch (e) {}
+        return Math.max(a, b);
+    }
+    var lastWrite = 0, lastTokenRefresh = 0;
+    function refreshTokenTimestamp() {
+        var t = urlToken();
+        if (!t || !sessionLogin()) return;
+        var d = decodeToken(t);
+        if (!d) return;
+        d.timestamp = Date.now();
+        try {
+            var u = new URL(window.location.href);
+            u.searchParams.set('token', btoa(encodeURIComponent(JSON.stringify(d))));
+            window.history.replaceState(null, '', u.toString());
+        } catch (e) {}
+    }
+    function markActivity() {
+        if (!sessionLogin() && !urlToken()) return;
+        var now = Date.now();
+        hideBanner();
+        if (now - lastWrite < 5000) return;
+        lastWrite = now;
+        try { sessionStorage.setItem(ACT_KEY, String(now)); } catch (e) {}
+        try { localStorage.setItem(ACT_KEY, String(now)); } catch (e) {}
+        if (now - lastTokenRefresh > 60000) { lastTokenRefresh = now; refreshTokenTimestamp(); }
+    }
+    ['mousedown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(function (ev) {
+        document.addEventListener(ev, markActivity, { passive: true, capture: true });
+    });
+    window.addEventListener('storage', function (e) {
+        if (e.key === LOGOUT_KEY && e.newValue && (sessionLogin() || urlToken())) doLogout(true);
+    });
+    if (sessionLogin() || tok) {
+        if (!lastActivity()) markActivity();
+        lastTokenRefresh = Date.now();
+    }
+    setInterval(function () {
+        if (loggedOut) return;
+        if (!sessionLogin() && !urlToken()) return;
+        var last = lastActivity();
+        if (!last) { markActivity(); return; }
+        var idle = Date.now() - last;
+        if (idle > IDLE_LIMIT) { doLogout(true); return; }
+        if (idle > IDLE_LIMIT - WARN_BEFORE && !banner) {
+            showBanner(MSG.warn[lang()], isFrenchContext() ? '#e67e22' : '#004080');
+        }
+    }, 15000);
+    window.MVSession = { logout: function () { doLogout(true); }, idleLimitMs: IDLE_LIMIT };
+})();

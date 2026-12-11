@@ -302,6 +302,10 @@ const I18N = {
         'msg.confirmValidate': "Valider la pré-inscription de {name} ?\n\nL'utilisateur sera ajouté à la base.",
         'msg.noPassword': "Pré-inscription sans mot de passe. Corrigez-la d'abord.",
         'msg.nameExists': 'Cet identifiant existe déjà',
+        'msg.nameChecking': '⏳ Vérification de l\'identifiant…',
+        'msg.nameAvailable': '✅ Cet identifiant est disponible',
+        'msg.nameTaken': '⛔ Cet identifiant est déjà utilisé',
+        'msg.nameCheckError': '⛔ Vérification impossible, réessayez',
         'msg.validatedEmail': '✅ Validé + email envoyé',
         'msg.validatedNoSend': '✅ Validé (email non envoyé)',
         'msg.validatedNoEmail': "✅ Validé (pas d'email)",
@@ -700,6 +704,10 @@ const I18N = {
         'msg.confirmValidate': '确认通过 {name} 的预注册吗？\n\n该用户将被添加到数据库。',
         'msg.noPassword': '该预注册没有密码，请先补充。',
         'msg.nameExists': '该登录账号已存在',
+        'msg.nameChecking': '⏳ 正在检查登录账号…',
+        'msg.nameAvailable': '✅ 这个登录账号可用',
+        'msg.nameTaken': '⛔ 这个登录账号已被占用',
+        'msg.nameCheckError': '⛔ 检查失败，请重试',
         'msg.validatedEmail': '✅ 已通过，并已发送邮件',
         'msg.validatedNoSend': '✅ 已通过（邮件未发送）',
         'msg.validatedNoEmail': '✅ 已通过（无邮箱）',
@@ -1079,6 +1087,10 @@ const I18N = {
         'msg.confirmValidate': 'Confirm the pre-registration of {name}?\n\nThe user will be added to the database.',
         'msg.noPassword': 'Pre-registration without a password. Please fix it first.',
         'msg.nameExists': 'This username already exists',
+        'msg.nameChecking': '⏳ Checking username…',
+        'msg.nameAvailable': '✅ This username is available',
+        'msg.nameTaken': '⛔ This username is already taken',
+        'msg.nameCheckError': '⛔ Check failed, please retry',
         'msg.validatedEmail': '✅ Approved + email sent',
         'msg.validatedNoSend': '✅ Approved (email not sent)',
         'msg.validatedNoEmail': '✅ Approved (no email)',
@@ -2264,6 +2276,12 @@ function bindGlobalEvents() {
     });
     document.getElementById('addUserBtn').addEventListener('click', () => openUserModal());
     document.getElementById('userForm').addEventListener('submit', handleUserSubmit);
+    bindIdentifiantCheck('userName', 'userNameHint', 'userForm',
+        () => document.getElementById('userId').value || null,
+        () => { const id = document.getElementById('userId').value; const u = id ? allUsers.find(x => String(x.id) === String(id)) : null; return u ? u.name : null; });
+    bindIdentifiantCheck('editPreRegName', 'editPreRegNameHint', 'editPreRegForm',
+        () => null,
+        () => { const id = parseInt(document.getElementById('editPreRegId').value); const r = allPreRegs.find(x => x.id === id); return r ? r.name : null; });
     document.getElementById('userRole').addEventListener('change', updateUserModalFields);
     document.getElementById('userModuleCivique').addEventListener('change', updateUserModalFields);
     document.getElementById('userModuleFrancais').addEventListener('change', updateUserModalFields);
@@ -3330,6 +3348,44 @@ function updateUserModalFields() {
     }
 }
 
+// Identifiant 实时查重（照预注册页：输入防抖、当场提示、重复禁用保存）
+function bindIdentifiantCheck(inputId, hintId, formId, getExcludeId, getOriginal) {
+    const input = document.getElementById(inputId);
+    const hint = document.getElementById(hintId);
+    const form = document.getElementById(formId);
+    if (!input || !hint || !form) return;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    let timer = null, seq = 0;
+    function setState(text, color, block) {
+        if (!text) { hint.style.display = 'none'; hint.textContent = ''; }
+        else { hint.style.display = 'block'; hint.textContent = text; hint.style.color = color; }
+        input.style.borderColor = color || '';
+        if (submitBtn) submitBtn.disabled = !!block;
+    }
+    input.addEventListener('input', () => {
+        const name = input.value.trim();
+        const mySeq = ++seq;
+        if (timer) clearTimeout(timer);
+        if (!name) { setState('', '', false); return; }
+        const original = getOriginal();
+        if (original && name.toLowerCase() === String(original).trim().toLowerCase()) { setState('', '', false); return; }
+        setState(t('msg.nameChecking'), '#b8860b', true);
+        timer = setTimeout(async () => {
+            try {
+                if (!window.MVIdentity || !window.MVIdentity.checkTaken || !window.supabaseAuth) throw new Error('check unavailable');
+                const supabase = window.supabaseAuth.getSupabaseClient();
+                const chk = await window.MVIdentity.checkTaken(supabase, name, getExcludeId());
+                if (mySeq !== seq) return;
+                if (chk.taken === null) setState(t('msg.nameCheckError'), '#c0392b', true);
+                else if (chk.taken) setState(t('msg.nameTaken'), '#c0392b', true);
+                else setState(t('msg.nameAvailable'), '#1e8449', false);
+            } catch (e) {
+                if (mySeq === seq) setState(t('msg.nameCheckError'), '#c0392b', true);
+            }
+        }, 400);
+    });
+}
+
 async function handleUserSubmit(e) {
     e.preventDefault();
     const id = document.getElementById('userId').value;
@@ -3381,14 +3437,15 @@ async function handleUserSubmit(e) {
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
         // Identifiant unique (hors l'utilisateur en cours d'édition)
+        if (!window.MVIdentity || !window.MVIdentity.checkTaken) { showToast(t('msg.nameCheckError'), 'error'); hideLoading(); return; }
         if (window.MVIdentity && window.MVIdentity.checkTaken) {
             const chk = await window.MVIdentity.checkTaken(supabase, name, id || null);
             // En édition sans changement d'identifiant, checkTaken peut
             // retrouver sa propre pré-inscription : on ne bloque que si
             // l'identifiant a changé ou s'il s'agit d'une création.
             const original = id ? (allUsers.find(x => String(x.id) === String(id)) || {}).name : null;
-            if (chk.taken && name !== original) { showToast(t('msg.nameExists'), 'error'); hideLoading(); return; }
-            if (chk.taken === null && name !== original) { showToast(t('msg.error', { err: (chk.error && chk.error.message) || 'check' }), 'error'); hideLoading(); return; }
+            if (chk.taken && name.toLowerCase() !== String(original || '').toLowerCase()) { showToast(t('msg.nameExists'), 'error'); hideLoading(); return; }
+            if (chk.taken === null && name.toLowerCase() !== String(original || '').toLowerCase()) { showToast(t('msg.error', { err: (chk.error && chk.error.message) || 'check' }), 'error'); hideLoading(); return; }
         }
         let result;
         if (id) {
@@ -3651,9 +3708,10 @@ async function handleEditPreRegSubmit(e) {
     showLoading(t('msg.modifying'));
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
-        if (name !== reg.name && window.MVIdentity && window.MVIdentity.checkTaken) {
+        if (name.toLowerCase() !== String(reg.name || '').toLowerCase()) {
+            if (!window.MVIdentity || !window.MVIdentity.checkTaken) { showToast(t('msg.nameCheckError'), 'error'); hideLoading(); return; }
             const chk = await window.MVIdentity.checkTaken(supabase, name);
-            if (chk.taken) { showToast(t('msg.nameExists'), 'error'); hideLoading(); return; }
+            if (chk.taken || chk.taken === null) { showToast(chk.taken ? t('msg.nameExists') : t('msg.nameCheckError'), 'error'); hideLoading(); return; }
         }
         const upd = window.MVIdentity ? await window.MVIdentity.update(supabase, 'pre_registrations', data, id)
             : await supabase.from('pre_registrations').update(data).eq('id', id);
