@@ -725,7 +725,6 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <h1><i class="fas fa-chalkboard-user"></i> <span id="headerTitle" data-i18n="backend.teacherTitle">Espace Intervenant</span></h1>
 <div class="header-actions">
 <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i><span class="btn-label" data-i18n="backend.back"> Retour</span></button>
-<a href="french-teacher.html" class="switch-space" id="switchFrancaisBtn" style="display:none;"><i class="fas fa-language"></i> <span data-i18n="thSwitchFrancais">Français</span></a>
 <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button></div>
 <div class="user-info"><i class="fas fa-user-circle"></i> <span id="teacherName">Chargement...</span></div>
 </div>
@@ -1418,7 +1417,7 @@ async function init() {
         return;
     }
 
-    if (tokenData.role !== 'teacher') {
+    if (tokenData.role !== 'teacher' && tokenData.role !== 'admin') {
         showToast(t3('Accès refusé (non intervenant)', '拒绝访问（非授课老师）', 'Access denied (not a teacher)'), 'error');
         setTimeout(() => window.location.href = 'index.html', 2000);
         return;
@@ -1440,8 +1439,8 @@ async function init() {
 
         // 根据 modules 显示 Tab
         const modules = teacher.modules || [];
-        const hasCivique = modules.includes('civique');
-        const hasFrancais = modules.includes('francais');
+        const hasCivique = modules.includes('civique') || teacher.role === 'admin';
+        const hasFrancais = modules.includes('francais') || teacher.role === 'admin';
 
         if (!hasCivique && !hasFrancais) {
             showToast(t3('Aucun module assigné, contactez l\'administrateur', '未分配任何模块，请联系管理员', 'No module assigned, please contact the administrator'), 'error');
@@ -1449,13 +1448,12 @@ async function init() {
         }
 
         document.getElementById('tabsNav').style.display = 'block';
-        // 互切门控：只有同时教法语的老师才显示去法语教师界面的按钮
-        if (hasFrancais || teacher.role === 'admin') document.getElementById('switchFrancaisBtn').style.display = '';
         if (!hasCivique) document.getElementById('tabCivique').classList.add('hidden');
         if (!hasFrancais) document.getElementById('tabFrancais').classList.add('hidden');
 
         // 默认 Tab
-        currentCat = hasCivique ? 'civique' : 'francais';
+        const _catParam = new URLSearchParams(window.location.search).get('cat');
+        currentCat = (_catParam === 'francais' && hasFrancais) ? 'francais' : (_catParam === 'civique' && hasCivique) ? 'civique' : (hasCivique ? 'civique' : 'francais');
         applyTabStyles();
 
         // 绑定事件
@@ -2854,7 +2852,11 @@ function bindEvents() {
         const hasCivique = modules.includes('civique');
         const hasFrancais = modules.includes('francais');
 
-        if (window.history.length > 1) {
+        const _from = new URLSearchParams(window.location.search).get('from');
+        if (_from === 'francais' || _from === 'civique') {
+            const _dest = _from === 'francais' ? 'francais.html' : 'examen-civique.html';
+            window.location.href = (window.MVWithToken ? MVWithToken(_dest) : _dest);
+        } else if (window.history.length > 1) {
             window.history.back();
         } else if (hasCivique && hasFrancais) {
             window.location.href = (window.MVWithToken ? MVWithToken('examen-civique.html') : 'examen-civique.html');

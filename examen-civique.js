@@ -1131,20 +1131,20 @@ function initAuthUI() {
                 
                 if (userRole === 'admin') {
                     roleMenuHtml = `
-                        <a href="/admin.html?token=${userToken}" style="border-bottom: 1px solid var(--light-gray);">    <i class="fas fa-shield-alt"></i> 
+                        <a href="/admin.html?from=civique&token=${userToken}" style="border-bottom: 1px solid var(--light-gray);">    <i class="fas fa-shield-alt"></i> 
                             <span>${t.adminSpace || 'Administration'}</span>
                         </a>
                     `;
                 } else if (userRole === 'teacher') {
                     roleMenuHtml = `
-                        <a href="/teacher.html?token=${encodeURIComponent(userToken)}" style="border-bottom: 1px solid var(--light-gray);">
+                        <a href="/teacher.html?cat=civique&from=civique&token=${encodeURIComponent(userToken)}" style="border-bottom: 1px solid var(--light-gray);">
                             <i class="fas fa-chalkboard-user"></i> 
                             <span>${t.teacherSpace || 'Espace intervenant'}</span>
                         </a>
                     `;
                } else if (userRole === 'stu' || userRole === 'stu_all' || userRole === 'stu_fr') {
                 roleMenuHtml = `
-                    <a href="/student.html?token=${encodeURIComponent(userToken)}" style="border-bottom: 1px solid var(--light-gray);">
+                    <a href="/student.html?cat=civique&from=civique&token=${encodeURIComponent(userToken)}" style="border-bottom: 1px solid var(--light-gray);">
                         <i class="fas fa-user-graduate"></i> 
                         <span>${t.studentSpace || 'Espace étudiant'}</span>
                     </a>

@@ -792,7 +792,6 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <button class="lang-btn" id="langEnBtn" data-lang="en">EN</button>
 </div>
 <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> <span id="backBtnText">Retour</span></button>
-<a href="french-student.html" class="switch-space" id="switchFrancaisBtn" style="display:none;"><i class="fas fa-language"></i> <span data-i18n="switchFrancais">Français</span></a>
 <div class="user-info">
 <i class="fas fa-user-circle"></i>
 <span id="studentName">Chargement...</span>
@@ -2079,12 +2078,12 @@ async function init() {
         }
 
         document.getElementById('tabsNav').style.display = 'block';
-        // 互切门控：只有报了两门课的学生才显示去法语学生界面的按钮
-        if ((hasCivique && hasFrancais) || student.role === 'stu_all') document.getElementById('switchFrancaisBtn').style.display = '';
         if (!hasCivique) document.getElementById('tabCivique').classList.add('hidden');
         if (!hasFrancais) document.getElementById('tabFrancais').classList.add('hidden');
 
-        currentCat = hasCivique ? 'civique' : 'francais';
+        // 默认 tab：入口来源决定（法语入口默认 francais，公民考入口默认 civique），单门只显示自己那门
+        const _catParam = new URLSearchParams(window.location.search).get('cat');
+        currentCat = (_catParam === 'francais' && hasFrancais) ? 'francais' : (_catParam === 'civique' && hasCivique) ? 'civique' : (hasCivique ? 'civique' : 'francais');
 
         applyLanguage();
         applyTabStyles();
@@ -4121,7 +4120,11 @@ function bindEvents() {
         const hasCivique = modules.includes('civique');
         const hasFrancais = modules.includes('francais');
 
-        if (window.history.length > 1) {
+        const _from = new URLSearchParams(window.location.search).get('from');
+        if (_from === 'francais' || _from === 'civique') {
+            const _dest = _from === 'francais' ? 'francais.html' : 'examen-civique.html';
+            window.location.href = (window.MVWithToken ? MVWithToken(_dest) : _dest);
+        } else if (window.history.length > 1) {
             window.history.back();
         } else if (hasCivique && hasFrancais) {
             window.location.href = (window.MVWithToken ? MVWithToken('examen-civique.html') : 'examen-civique.html');

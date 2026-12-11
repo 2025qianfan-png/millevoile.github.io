@@ -632,11 +632,11 @@ function updateUIForUser() {
         const t = dict[currentLang];
 
         if (user.role === 'admin') {
-            roleMenu.innerHTML = `<a href="../french-admin.html?token=${token}&from=francais"><i class="fas fa-cog"></i> ${t.roleAdmin || 'Administration'}</a>`;
+            roleMenu.innerHTML = `<a href="../admin.html?from=francais&token=${token}&from=francais"><i class="fas fa-cog"></i> ${t.roleAdmin || 'Administration'}</a>`;
         } else if (user.role === 'teacher') {
-            roleMenu.innerHTML = `<a href="../french-teacher.html?token=${token}"><i class="fas fa-chalkboard-user"></i> ${t.roleTeacher || 'Espace intervenant'}</a>`;
+            roleMenu.innerHTML = `<a href="../teacher.html?cat=francais&from=francais&token=${token}"><i class="fas fa-chalkboard-user"></i> ${t.roleTeacher || 'Espace intervenant'}</a>`;
         } else if (user.role === 'stu' || user.role === 'stu_fr' || user.role === 'stu_all') {
-            roleMenu.innerHTML = `<a href="../french-student.html?token=${token}"><i class="fas fa-user-graduate"></i> ${t.roleStudent || 'Espace étudiant'}</a>` +
+            roleMenu.innerHTML = `<a href="../student.html?cat=francais&from=francais&token=${token}"><i class="fas fa-user-graduate"></i> ${t.roleStudent || 'Espace étudiant'}</a>` +
                 `<a href="/examen/?token=${token}"><i class="fas fa-flag-checkered"></i> ${t.roleExam || 'Examen blanc'}</a>`;
         } else {
             roleMenu.innerHTML = `<a href="#" onclick="showToast('${t.roleMemberLocked || 'Accès réservé aux membres'}', 'warning')"><i class="fas fa-info-circle"></i> ${t.roleMember || 'Devenir membre'}</a>`;
