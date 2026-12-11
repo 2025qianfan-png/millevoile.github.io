@@ -36,20 +36,20 @@ function parseToken(token) {
 function verifyUser() {
     const token = getTokenFromURL();
     if (!token) {
-        showToast('Veuillez vous connecter d\'abord', 'warning');
+        showToast(t3('Veuillez vous connecter d\'abord', '请先登录', 'Please log in first'), 'warning');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     const userData = parseToken(token);
     if (!userData) {
-        showToast('Session invalide', 'error');
+        showToast(t3('Session invalide', '会话无效', 'Invalid session'), 'error');
         setTimeout(() => { window.location.href = '/francais/'; }, 1500);
         return null;
     }
     if (userData.expiry) {
         const expiryDate = new Date(userData.expiry);
         if (expiryDate < new Date()) {
-            showToast('Votre session a expiré', 'error');
+            showToast(t3('Votre session a expiré', '您的会话已过期', 'Your session has expired'), 'error');
             setTimeout(() => { window.location.href = '/francais/'; }, 1500);
             return null;
         }
@@ -60,6 +60,13 @@ function verifyUser() {
 // ============================================================
 // TOAST
 // ============================================================
+// P3 三语：toast / 提示文案跟着全局语言 siteLang 走（lang.js，唯一 key siteLang）
+function t3(fr, zh, en) {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    return l === 'zh' ? zh : (l === 'en' ? en : fr);
+}
+
 function showToast(message, type = 'info') {
     let container = document.getElementById('toastContainer');
     if (!container) {
@@ -394,7 +401,7 @@ function checkAnswer() {
 
     const selected = document.querySelector('input[name="questionOption"]:checked');
     if (!selected) {
-        showToast('Veuillez sélectionner une réponse', 'warning');
+        showToast(t3('Veuillez sélectionner une réponse', '请选择一个答案', 'Please select an answer'), 'warning');
         return;
     }
 
@@ -450,18 +457,18 @@ function nextQuestion() {
         currentQuestionIndex++;
         renderQuestion(currentQuestionIndex);
     } else {
-        showToast('🎉 Audio terminé ! Passage au suivant...', 'success');
+        showToast(t3('🎉 Audio terminé ! Passage au suivant...', '🎉 音频结束！进入下一条…', '🎉 Audio finished! Moving to the next one...'), 'success');
         setTimeout(() => {
             if (currentAudioIndex < sessionAudio.length - 1) {
                 currentAudioIndex++;
                 loadAudio(currentAudioIndex);
             } else {
-                document.getElementById('questionText').textContent = '🎉 Tous les audios de cette série sont terminés !';
+                document.getElementById('questionText').textContent = t3('🎉 Tous les audios de cette série sont terminés !', '🎉 本组所有音频已完成！', '🎉 All audios in this series are finished!');
                 document.getElementById('answerArea').innerHTML = '';
                 document.getElementById('feedbackArea').style.display = 'none';
                 document.getElementById('btnNext').disabled = true;
                 document.getElementById('btnCheck').disabled = true;
-                showToast('🎉 Série terminée ! Cliquez sur "Nouvelle série" pour continuer.', 'success');
+                showToast(t3('🎉 Série terminée ! Cliquez sur "Nouvelle série" pour continuer.', '🎉 本组已完成！点击“新的一组”继续。', '🎉 Series finished! Click "New series" to continue.'), 'success');
             }
         }, 600);
     }
@@ -469,7 +476,7 @@ function nextQuestion() {
 
 async function loadQuestions() {
     await loadAudioForLevel();
-    showToast('🔄 Nouvelle série chargée !', 'info');
+    showToast(t3('🔄 Nouvelle série chargée !', '🔄 新的一组已加载！', '🔄 New series loaded!'), 'info');
 }
 
 // ============================================================
