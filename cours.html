@@ -599,65 +599,65 @@
                 <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-number" id="monthCourses">0</div><div class="stat-label" data-i18n="backend.statMonth">Ce mois</div></div>
                 <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-number" id="completedRate">0%</div><div class="stat-label" data-i18n="backend.statRate">Taux complétion</div></div>
                 <div class="stat-card"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-number" id="avgRating">0</div><div class="stat-label" data-i18n="backend.statAvg">Note moyenne</div></div>
-                <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-number" id="activeStudents">0</div><div class="stat-label">Élèves actifs</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-number" id="activeStudents">0</div><div class="stat-label" data-i18n="c.statActive">Élèves actifs</div></div>
             </div>
             <div class="filters-bar">
                 <select id="filterType" class="filter-select"><option value="">Tous les types</option></select>
                 <select id="filterTeacher" class="filter-select"><option value="">Tous les intervenants</option></select>
                 <div style="display: flex; gap: 10px; margin-left: auto;">
-                    <button id="showUpcomingBtn" class="filter-btn-active" style="padding: 6px 14px; border: none; border-radius: 30px; cursor: pointer; font-weight: 600; background: var(--primary-blue); color: white;">📅 À venir</button>
-                    <button id="showPastBtn" class="filter-btn-inactive" style="padding: 6px 14px; border: none; border-radius: 30px; cursor: pointer; font-weight: 600; background: #95a5a6; color: white;">📜 Historique</button>
+                    <button id="showUpcomingBtn" data-i18n="c.upcoming" class="filter-btn-active" style="padding: 6px 14px; border: none; border-radius: 30px; cursor: pointer; font-weight: 600; background: var(--primary-blue); color: white;">📅 À venir</button>
+                    <button id="showPastBtn" data-i18n="c.past" class="filter-btn-inactive" style="padding: 6px 14px; border: none; border-radius: 30px; cursor: pointer; font-weight: 600; background: #95a5a6; color: white;">📜 Historique</button>
                 </div>
-                <button id="refreshBtn" class="btn-refresh"><i class="fas fa-sync-alt"></i> Rafraîchir</button>
-                <button id="addCourseBtn" class="btn-add"><i class="fas fa-plus"></i> Ajouter un cours</button>
+                <button id="refreshBtn" class="btn-refresh"><i class="fas fa-sync-alt"></i> <span data-i18n="c.refresh">Rafraîchir</span></button>
+                <button id="addCourseBtn" class="btn-add"><i class="fas fa-plus"></i> <span data-i18n="c.addCourse">Ajouter un cours</span></button>
             </div>
             <div class="courses-list" id="coursesList">
-                <div class="empty-state">Chargement...</div>
+                <div class="empty-state" data-i18n="c.loading">Chargement...</div>
             </div>
         </div>
     </main>
-    <footer class="footer"><div class="container"><p>&copy; 2025 Association Mille Voiles</p></div></footer>
+    <footer class="footer"><div class="container"><p data-i18n="c.footer">&copy; 2025 Association Mille Voiles</p></div></footer>
 
     <!-- ===== 全局加载遮罩 ===== -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-box">
             <div class="loading-spinner"></div>
-            <div class="loading-text" id="loadingText">Chargement...</div>
+            <div class="loading-text" id="loadingText" data-i18n="c.loading">Chargement...</div>
         </div>
     </div>
 
     <!-- 课程模态框 -->
     <div class="modal" id="courseModal">
         <div class="modal-content">
-            <div class="modal-header"><h2 class="modal-title" id="modalTitle">Ajouter un cours</h2><button class="close-btn" id="closeModalBtn">&times;</button></div>
+            <div class="modal-header"><h2 class="modal-title" id="modalTitle" data-i18n="c.modalAdd">Ajouter un cours</h2><button class="close-btn" id="closeModalBtn">&times;</button></div>
             <form id="courseForm">
                 <input type="hidden" id="courseId">
                 <div class="form-row">
-                    <div class="form-group"><label>Élève (学员) *</label><select id="studentId" required><option value="">Sélectionner...</option></select></div>
-                    <div class="form-group"><label>Intervenant *</label><select id="teacherId" required><option value="">Sélectionner...</option></select></div>
+                    <div class="form-group"><label data-i18n="c.studentLabel">Élève *</label><select id="studentId" required><option value="">Sélectionner...</option></select></div>
+                    <div class="form-group"><label data-i18n="c.teacherLabel">Intervenant *</label><select id="teacherId" required><option value="">Sélectionner...</option></select></div>
                 </div>
                 <div class="form-group">
-                    <label>Type de cours *</label>
+                    <label data-i18n="c.typeLabel">Type de cours *</label>
                     <div id="courseTypeSelector"></div>
                     <input type="hidden" id="courseTypeValue">
                     <div id="selectedTypeDisplay" class="selected-type-badge" style="display: none;"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Date et heure *</label><input type="datetime-local" id="startTime" required></div>
-                    <div class="form-group"><label>Durée (heures)</label><input type="number" id="duration" value="2" step="0.5" min="0.5"></div>
+                    <div class="form-group"><label data-i18n="c.dateLabel">Date et heure *</label><input type="datetime-local" id="startTime" required></div>
+                    <div class="form-group"><label data-i18n="c.durationLabel">Durée (heures)</label><input type="number" id="duration" value="2" step="0.5" min="0.5"></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>Lieu</label><input type="text" id="location" placeholder="Salle, adresse..."></div>
-                    <div class="form-group"><label>Lien du cours (matériel)</label><input type="url" id="materialLink" placeholder="https://..."></div>
+                    <div class="form-group"><label data-i18n="c.locationLabel">Lieu</label><input type="text" id="location" data-i18n-placeholder="c.locationPh" placeholder="Salle, adresse..."></div>
+                    <div class="form-group"><label data-i18n="c.materialLabel">Lien du cours (matériel)</label><input type="url" id="materialLink" placeholder="https://..."></div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label>🔗 Lien Google Meet / Visio</label><input type="url" id="meetingLink" placeholder="https://meet.google.com/..."></div>
+                    <div class="form-group"><label data-i18n="c.meetLabel">🔗 Lien Google Meet / Visio</label><input type="url" id="meetingLink" placeholder="https://meet.google.com/..."></div>
                     <div class="form-group"><label></label></div>
                 </div>
-                <div class="form-group"><label>Notes</label><textarea id="notes" rows="2"></textarea></div>
-                <div class="form-group"><label>Statut</label><select id="status"><option value="scheduled">📅 计划</option><option value="completed">✅ 完成</option><option value="cancelled">❌ 取消</option></select></div>
-                <div id="conflictWarning" class="conflict-warning"><i class="fas fa-exclamation-triangle"></i> Conflit horaire !</div>
-                <div class="form-actions"><button type="button" class="cancel-btn" id="cancelModalBtn">Annuler</button><button type="submit" class="save-btn">Enregistrer</button></div>
+                <div class="form-group"><label data-i18n="c.notesLabel">Notes</label><textarea id="notes" rows="2"></textarea></div>
+                <div class="form-group"><label data-i18n="c.statusLabel">Statut</label><select id="status"><option value="scheduled" data-i18n="c.statusScheduled">📅 Planifié</option><option value="completed" data-i18n="c.statusCompleted">✅ Terminé</option><option value="cancelled" data-i18n="c.statusCancelled">❌ Annulé</option></select></div>
+                <div id="conflictWarning" class="conflict-warning"><i class="fas fa-exclamation-triangle"></i> <span data-i18n="c.conflict">Conflit horaire !</span></div>
+                <div class="form-actions"><button type="button" class="cancel-btn" id="cancelModalBtn" data-i18n="c.cancel">Annuler</button><button type="submit" class="save-btn" data-i18n="c.save">Enregistrer</button></div>
             </form>
         </div>
     </div>
@@ -665,13 +665,13 @@
     <!-- 评价模态框 -->
     <div class="modal" id="evaluationModal">
         <div class="modal-content">
-            <div class="modal-header"><h2>Évaluation du cours</h2><button class="close-btn" id="closeEvalBtn">&times;</button></div>
+            <div class="modal-header"><h2 data-i18n="c.evalTitle">Évaluation du cours</h2><button class="close-btn" id="closeEvalBtn">&times;</button></div>
             <form id="evaluationForm">
                 <input type="hidden" id="evalCourseId">
-                <div class="form-group"><label>Commentaire intervenant</label><textarea id="teacherComment" rows="3"></textarea></div>
-                <div class="form-group"><label>Note élève (1-5)</label><div class="rating-stars" id="ratingStars"><span class="star" data-value="1">★</span><span class="star" data-value="2">★</span><span class="star" data-value="3">★</span><span class="star" data-value="4">★</span><span class="star" data-value="5">★</span></div><input type="hidden" id="studentRating"></div>
-                <div class="form-group"><label>Commentaire élève</label><textarea id="studentComment" rows="3"></textarea></div>
-                <div class="form-actions"><button type="button" class="cancel-btn" id="cancelEvalBtn">Annuler</button><button type="submit" class="save-btn">Enregistrer</button></div>
+                <div class="form-group"><label data-i18n="c.evalTeacherComment">Commentaire intervenant</label><textarea id="teacherComment" rows="3"></textarea></div>
+                <div class="form-group"><label data-i18n="c.evalStudentScore">Note élève (1-5)</label><div class="rating-stars" id="ratingStars"><span class="star" data-value="1">★</span><span class="star" data-value="2">★</span><span class="star" data-value="3">★</span><span class="star" data-value="4">★</span><span class="star" data-value="5">★</span></div><input type="hidden" id="studentRating"></div>
+                <div class="form-group"><label data-i18n="c.evalStudentComment">Commentaire élève</label><textarea id="studentComment" rows="3"></textarea></div>
+                <div class="form-actions"><button type="button" class="cancel-btn" id="cancelEvalBtn" data-i18n="c.cancel">Annuler</button><button type="submit" class="save-btn" data-i18n="c.save">Enregistrer</button></div>
             </form>
         </div>
     </div>
@@ -681,21 +681,21 @@
         <div class="confirm-dialog-card">
             <div class="confirm-dialog-header">
                 <i class="fas fa-trash-alt"></i>
-                <h3>Confirmer la suppression</h3>
+                <h3><span data-i18n="c.delTitle">Confirmer la suppression</span></h3>
             </div>
             <div class="confirm-dialog-body">
-                <p>Êtes-vous sûr de vouloir supprimer ce cours ?</p>
-                <p style="margin-top: 10px; font-size: 0.85rem; color: var(--red);">Cette action est irréversible.</p>
+                <p data-i18n="c.delText">Êtes-vous sûr de vouloir supprimer ce cours ?</p>
+                <p style="margin-top: 10px; font-size: 0.85rem; color: var(--red);" data-i18n="c.delIrreversible">Cette action est irréversible.</p>
                 <div id="deleteCourseInfo" style="margin-top: 15px; padding: 10px; background: #f5f5f5; border-radius: 8px;">
-                    <p><strong>📚 Cours:</strong> <span id="deleteCourseType">-</span></p>
-                    <p><strong>📅 Date:</strong> <span id="deleteCourseDate">-</span></p>
-                    <p><strong>👨‍🏫 Intervenant:</strong> <span id="deleteCourseTeacher">-</span></p>
-                    <p><strong>👨‍🎓 Élève:</strong> <span id="deleteCourseStudent">-</span></p>
+                    <p><strong data-i18n="c.delCourse">📚 Cours:</strong> <span id="deleteCourseType">-</span></p>
+                    <p><strong data-i18n="c.delDate">📅 Date:</strong> <span id="deleteCourseDate">-</span></p>
+                    <p><strong data-i18n="c.delTeacher">👨‍🏫 Intervenant:</strong> <span id="deleteCourseTeacher">-</span></p>
+                    <p><strong data-i18n="c.delStudent">👨‍🎓 Élève:</strong> <span id="deleteCourseStudent">-</span></p>
                 </div>
             </div>
             <div class="confirm-dialog-footer">
-                <button class="btn-confirm-cancel" id="cancelDeleteCourseBtn">Annuler</button>
-                <button class="btn-confirm-delete" id="confirmDeleteCourseBtn">Supprimer</button>
+                <button class="btn-confirm-cancel" id="cancelDeleteCourseBtn" data-i18n="c.cancel">Annuler</button>
+                <button class="btn-confirm-delete" id="confirmDeleteCourseBtn" data-i18n="c.delete">Supprimer</button>
             </div>
         </div>
     </div>
@@ -704,40 +704,40 @@
     <div id="cancelReasonModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title"><i class="fas fa-ban"></i> Motif d'annulation</h2>
+                <h2 class="modal-title"><i class="fas fa-ban"></i> <span data-i18n="c.cancelTitle">Motif d'annulation</span></h2>
                 <button class="close-btn" id="closeCancelReasonBtn">&times;</button>
             </div>
             <div class="form-group">
-                <label>📝 Sélectionnez ou saisissez le motif</label>
+                <label data-i18n="c.cancelHint">📝 Sélectionnez ou saisissez le motif</label>
                 <div class="cancel-reason-group">
                     <label class="cancel-reason-option" data-reason="student_leave">
                         <i class="fas fa-user-graduate"></i>
-                        <span>📖 学生请假</span>
+                        <span data-i18n="c.reasonLeave">📖 学生请假</span>
                         <input type="radio" name="cancelReason" value="学生请假">
                     </label>
                     <label class="cancel-reason-option" data-reason="teacher_busy">
                         <i class="fas fa-chalkboard-user"></i>
-                        <span>👨‍🏫 老师有事</span>
+                        <span data-i18n="c.reasonTeacher">👨‍🏫 老师有事</span>
                         <input type="radio" name="cancelReason" value="老师有事">
                     </label>
                     <label class="cancel-reason-option" data-reason="student_absent">
                         <i class="fas fa-user-slash"></i>
-                        <span>❌ 学生缺席</span>
+                        <span data-i18n="c.reasonAbsent">❌ 学生缺席</span>
                         <input type="radio" name="cancelReason" value="学生缺席">
                     </label>
                     <label class="cancel-reason-option" data-reason="other">
                         <i class="fas fa-ellipsis-h"></i>
-                        <span>📝 其他</span>
+                        <span data-i18n="c.reasonOther">📝 其他</span>
                         <input type="radio" name="cancelReason" value="其他">
                     </label>
                 </div>
                 <div id="customCancelReasonContainer" class="custom-reason-input">
-                    <input type="text" id="customCancelReason" placeholder="Précisez le motif..." style="width:100%; margin-top:10px;">
+                    <input type="text" id="customCancelReason" data-i18n-placeholder="c.customReasonPh" placeholder="Précisez le motif..." style="width:100%; margin-top:10px;">
                 </div>
             </div>
             <div class="form-actions">
-                <button type="button" class="cancel-btn" id="cancelReasonModalBtn">Annuler</button>
-                <button type="button" class="save-btn" id="confirmCancelReasonBtn">Confirmer</button>
+                <button type="button" class="cancel-btn" id="cancelReasonModalBtn" data-i18n="c.cancel">Annuler</button>
+                <button type="button" class="save-btn" id="confirmCancelReasonBtn" data-i18n="c.confirm">Confirmer</button>
             </div>
         </div>
     </div>
@@ -759,7 +759,7 @@
         // ============================================================
         let loadingCount = 0;
 
-        function showLoading(text = 'Chargement...') {
+        function showLoading(text = ct('loading')) {
             loadingCount++;
             const overlay = document.getElementById('loadingOverlay');
             const textEl = document.getElementById('loadingText');
@@ -802,11 +802,11 @@
         // 格式化日期（简单格式，避免乱码）
         // ============================================================
         function formatDateSimple(dateStr) {
-            if (!dateStr) return { date: 'Date non définie', time: 'Heure non définie' };
+            if (!dateStr) return { date: ct('dateUndef'), time: ct('timeUndef') };
             try {
                 const date = new Date(dateStr);
                 if (isNaN(date.getTime())) {
-                    return { date: 'Date non définie', time: 'Heure non définie' };
+                    return { date: ct('dateUndef'), time: ct('timeUndef') };
                 }
                 const year = date.getFullYear();
                 const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -818,7 +818,7 @@
                     time: `${hours}:${minutes}`
                 };
             } catch (e) {
-                return { date: 'Date non définie', time: 'Heure non définie' };
+                return { date: ct('dateUndef'), time: ct('timeUndef') };
             }
         }
 
@@ -1206,7 +1206,7 @@
                     document.getElementById('courseTypeValue').value = code;
                     const display = document.getElementById('selectedTypeDisplay');
                     display.style.display = 'inline-block';
-                    display.textContent = '已选: ' + getTypeDisplayText(code);
+                    display.textContent = ct('selectedPrefix') + getTypeDisplayText(code);
                 });
             });
             
@@ -1216,7 +1216,7 @@
                     selectedOpt.classList.add('selected');
                     document.getElementById('courseTypeValue').value = selectedCode;
                     document.getElementById('selectedTypeDisplay').style.display = 'inline-block';
-                    document.getElementById('selectedTypeDisplay').textContent = '已选: ' + getTypeDisplayText(selectedCode);
+                    document.getElementById('selectedTypeDisplay').textContent = ct('selectedPrefix') + getTypeDisplayText(selectedCode);
                 }
             }
         }
@@ -1242,6 +1242,309 @@
         const conflictWarning = document.getElementById('conflictWarning');
         const deleteConfirmOverlay = document.getElementById('deleteConfirmOverlay');
 
+        // ============================================================
+        // i18n cours.html : dictionnaire de page (lang.js applique
+        // data-i18n / data-i18n-placeholder ; les textes dynamiques
+        // passent par ct()). Les noms de cours (courseTypeConfig /
+        // getTypeDisplayText) restent les noms de produits partagés.
+        // ============================================================
+        const COURS_I18N = {
+                "fr": {
+                        "pageTitle": "Gestion des cours - Association Mille Voiles",
+                        "statActive": "Élèves actifs",
+                        "filterAllTypes": "Tous les types",
+                        "filterAllTeachers": "Tous les intervenants",
+                        "upcoming": "📅 À venir",
+                        "past": "📜 Historique",
+                        "refresh": "Rafraîchir",
+                        "addCourse": "Ajouter un cours",
+                        "loading": "Chargement...",
+                        "loadingData": "Chargement des données...",
+                        "deleting": "Suppression du cours...",
+                        "modalAdd": "Ajouter un cours",
+                        "modalEdit": "Modifier le cours",
+                        "studentLabel": "Élève *",
+                        "teacherLabel": "Intervenant *",
+                        "typeLabel": "Type de cours *",
+                        "dateLabel": "Date et heure *",
+                        "durationLabel": "Durée (heures)",
+                        "locationLabel": "Lieu",
+                        "locationPh": "Salle, adresse...",
+                        "materialLabel": "Lien du cours (matériel)",
+                        "meetLabel": "🔗 Lien Google Meet / Visio",
+                        "notesLabel": "Notes",
+                        "statusLabel": "Statut",
+                        "statusScheduled": "📅 Planifié",
+                        "statusCompleted": "✅ Terminé",
+                        "statusCancelled": "❌ Annulé",
+                        "conflict": "Conflit horaire !",
+                        "cancel": "Annuler",
+                        "save": "Enregistrer",
+                        "selectPh": "Sélectionner...",
+                        "evalTitle": "Évaluation du cours",
+                        "evalTeacherComment": "Commentaire intervenant",
+                        "evalStudentScore": "Note élève (1-5)",
+                        "evalStudentComment": "Commentaire élève",
+                        "delTitle": "Confirmer la suppression",
+                        "delText": "Êtes-vous sûr de vouloir supprimer ce cours ?",
+                        "delIrreversible": "Cette action est irréversible.",
+                        "delCourse": "📚 Cours:",
+                        "delDate": "📅 Date:",
+                        "delTeacher": "👨‍🏫 Intervenant:",
+                        "delStudent": "👨‍🎓 Élève:",
+                        "delete": "Supprimer",
+                        "cancelTitle": "Motif d'annulation",
+                        "cancelHint": "📝 Sélectionnez ou saisissez le motif",
+                        "reasonLeave": "📖 Congé de l'élève",
+                        "reasonTeacher": "👨‍🏫 Enseignant indisponible",
+                        "reasonAbsent": "❌ Absence de l'élève",
+                        "reasonOther": "📝 Autre",
+                        "customReasonPh": "Précisez le motif...",
+                        "confirm": "Confirmer",
+                        "footer": "© 2025 Association Mille Voiles",
+                        "emptyUpcoming": "📭 Aucun cours à venir",
+                        "emptyPast": "📭 Aucun cours passé",
+                        "durationTpl": "Durée : {h} heures",
+                        "creditsTpl": "📚 Crédits restants : {n} h",
+                        "studentLbl": "Élève :",
+                        "teacherLbl": "Intervenant :",
+                        "locationLbl": "Lieu :",
+                        "locationTbd": "À définir",
+                        "materialLink": "📚 Lien du cours",
+                        "meetingLink": "🎥 Lien visio",
+                        "notesLbl": "Notes :",
+                        "cancelReasonLbl": "Motif annulation :",
+                        "edit": "Modifier",
+                        "rate": "Évaluer",
+                        "selectedPrefix": "Sélectionné : ",
+                        "dateUndef": "Date non définie",
+                        "timeUndef": "Heure non définie",
+                        "toastCredit": "Crédits insuffisants ! L'élève {name} n'a que {c} h, il en faut {h} h",
+                        "toastNoSupabase": "Supabase non initialisé",
+                        "toastLoadErr": "Erreur de chargement : ",
+                        "toastPickDate": "Veuillez sélectionner une date et heure",
+                        "toastPickType": "Veuillez sélectionner un type de cours",
+                        "toastBadDate": "Format de date invalide",
+                        "toastConflict": "Conflit horaire avec un autre cours !",
+                        "toastPickPeople": "Veuillez sélectionner un élève et un intervenant",
+                        "toastUpdated": "Cours modifié",
+                        "toastCreated": "Cours créé",
+                        "toastErr": "Erreur : ",
+                        "checkConsole": "Vérifiez la console",
+                        "toastPickReason": "Veuillez sélectionner un motif d'annulation",
+                        "toastDeleted": "Cours supprimé avec succès",
+                        "toastDelErr": "Erreur lors de la suppression",
+                        "toastEvalSaved": "Évaluation enregistrée"
+                },
+                "zh": {
+                        "pageTitle": "课程管理 - 千帆协会",
+                        "statActive": "活跃学生",
+                        "filterAllTypes": "所有类型",
+                        "filterAllTeachers": "所有老师",
+                        "upcoming": "📅 即将上课",
+                        "past": "📜 历史记录",
+                        "refresh": "刷新",
+                        "addCourse": "添加课程",
+                        "loading": "加载中…",
+                        "loadingData": "正在加载数据…",
+                        "deleting": "正在删除课程…",
+                        "modalAdd": "添加课程",
+                        "modalEdit": "修改课程",
+                        "studentLabel": "学员 *",
+                        "teacherLabel": "老师 *",
+                        "typeLabel": "课程类型 *",
+                        "dateLabel": "日期和时间 *",
+                        "durationLabel": "时长（小时）",
+                        "locationLabel": "地点",
+                        "locationPh": "教室、地址…",
+                        "materialLabel": "课程链接（资料）",
+                        "meetLabel": "🔗 Google Meet / 视频链接",
+                        "notesLabel": "备注",
+                        "statusLabel": "状态",
+                        "statusScheduled": "📅 已安排",
+                        "statusCompleted": "✅ 已完成",
+                        "statusCancelled": "❌ 已取消",
+                        "conflict": "时间冲突！",
+                        "cancel": "取消",
+                        "save": "保存",
+                        "selectPh": "请选择…",
+                        "evalTitle": "课程评价",
+                        "evalTeacherComment": "老师评语",
+                        "evalStudentScore": "学员评分 (1-5)",
+                        "evalStudentComment": "学员评语",
+                        "delTitle": "确认删除",
+                        "delText": "确定要删除这节课吗？",
+                        "delIrreversible": "此操作不可撤销。",
+                        "delCourse": "📚 课程：",
+                        "delDate": "📅 日期：",
+                        "delTeacher": "👨‍🏫 老师：",
+                        "delStudent": "👨‍🎓 学员：",
+                        "delete": "删除",
+                        "cancelTitle": "取消原因",
+                        "cancelHint": "📝 请选择或填写原因",
+                        "reasonLeave": "📖 学生请假",
+                        "reasonTeacher": "👨‍🏫 老师有事",
+                        "reasonAbsent": "❌ 学生缺席",
+                        "reasonOther": "📝 其他",
+                        "customReasonPh": "请说明原因…",
+                        "confirm": "确认",
+                        "footer": "© 2025 千帆协会",
+                        "emptyUpcoming": "📭 暂无即将开始的课程",
+                        "emptyPast": "📭 暂无历史课程",
+                        "durationTpl": "时长：{h} 小时",
+                        "creditsTpl": "📚 剩余课时：{n} 小时",
+                        "studentLbl": "学员：",
+                        "teacherLbl": "老师：",
+                        "locationLbl": "地点：",
+                        "locationTbd": "待定",
+                        "materialLink": "📚 课程链接",
+                        "meetingLink": "🎥 视频链接",
+                        "notesLbl": "备注：",
+                        "cancelReasonLbl": "取消原因：",
+                        "edit": "修改",
+                        "rate": "评价",
+                        "selectedPrefix": "已选：",
+                        "dateUndef": "日期未定",
+                        "timeUndef": "时间未定",
+                        "toastCredit": "课时不足！学生 {name} 只有 {c} 小时，需要 {h} 小时",
+                        "toastNoSupabase": "Supabase 未初始化",
+                        "toastLoadErr": "加载错误：",
+                        "toastPickDate": "请选择日期和时间",
+                        "toastPickType": "请选择课程类型",
+                        "toastBadDate": "日期格式无效",
+                        "toastConflict": "与其他课程时间冲突！",
+                        "toastPickPeople": "请选择学员和老师",
+                        "toastUpdated": "课程已修改",
+                        "toastCreated": "课程已创建",
+                        "toastErr": "错误：",
+                        "checkConsole": "请查看控制台",
+                        "toastPickReason": "请选择取消原因",
+                        "toastDeleted": "课程删除成功",
+                        "toastDelErr": "删除时出错",
+                        "toastEvalSaved": "评价已保存"
+                },
+                "en": {
+                        "pageTitle": "Course management - Mille Voiles Association",
+                        "statActive": "Active students",
+                        "filterAllTypes": "All types",
+                        "filterAllTeachers": "All teachers",
+                        "upcoming": "📅 Upcoming",
+                        "past": "📜 History",
+                        "refresh": "Refresh",
+                        "addCourse": "Add a course",
+                        "loading": "Loading...",
+                        "loadingData": "Loading data...",
+                        "deleting": "Deleting course...",
+                        "modalAdd": "Add a course",
+                        "modalEdit": "Edit the course",
+                        "studentLabel": "Student *",
+                        "teacherLabel": "Teacher *",
+                        "typeLabel": "Course type *",
+                        "dateLabel": "Date and time *",
+                        "durationLabel": "Duration (hours)",
+                        "locationLabel": "Location",
+                        "locationPh": "Room, address...",
+                        "materialLabel": "Course link (material)",
+                        "meetLabel": "🔗 Google Meet / Video link",
+                        "notesLabel": "Notes",
+                        "statusLabel": "Status",
+                        "statusScheduled": "📅 Scheduled",
+                        "statusCompleted": "✅ Completed",
+                        "statusCancelled": "❌ Cancelled",
+                        "conflict": "Schedule conflict!",
+                        "cancel": "Cancel",
+                        "save": "Save",
+                        "selectPh": "Select...",
+                        "evalTitle": "Course evaluation",
+                        "evalTeacherComment": "Teacher comment",
+                        "evalStudentScore": "Student score (1-5)",
+                        "evalStudentComment": "Student comment",
+                        "delTitle": "Confirm deletion",
+                        "delText": "Are you sure you want to delete this course?",
+                        "delIrreversible": "This action cannot be undone.",
+                        "delCourse": "📚 Course:",
+                        "delDate": "📅 Date:",
+                        "delTeacher": "👨‍🏫 Teacher:",
+                        "delStudent": "👨‍🎓 Student:",
+                        "delete": "Delete",
+                        "cancelTitle": "Cancellation reason",
+                        "cancelHint": "📝 Select or enter the reason",
+                        "reasonLeave": "📖 Student on leave",
+                        "reasonTeacher": "👨‍🏫 Teacher unavailable",
+                        "reasonAbsent": "❌ Student absent",
+                        "reasonOther": "📝 Other",
+                        "customReasonPh": "Specify the reason...",
+                        "confirm": "Confirm",
+                        "footer": "© 2025 Mille Voiles Association",
+                        "emptyUpcoming": "📭 No upcoming courses",
+                        "emptyPast": "📭 No past courses",
+                        "durationTpl": "Duration: {h} hours",
+                        "creditsTpl": "📚 Remaining credits: {n} h",
+                        "studentLbl": "Student:",
+                        "teacherLbl": "Teacher:",
+                        "locationLbl": "Location:",
+                        "locationTbd": "To be defined",
+                        "materialLink": "📚 Course link",
+                        "meetingLink": "🎥 Video link",
+                        "notesLbl": "Notes:",
+                        "cancelReasonLbl": "Cancellation reason:",
+                        "edit": "Edit",
+                        "rate": "Rate",
+                        "selectedPrefix": "Selected: ",
+                        "dateUndef": "Date not set",
+                        "timeUndef": "Time not set",
+                        "toastCredit": "Not enough credits! Student {name} has only {c} hours, {h} hours needed",
+                        "toastNoSupabase": "Supabase not initialised",
+                        "toastLoadErr": "Loading error: ",
+                        "toastPickDate": "Please select a date and time",
+                        "toastPickType": "Please select a course type",
+                        "toastBadDate": "Invalid date format",
+                        "toastConflict": "Schedule conflict with another course!",
+                        "toastPickPeople": "Please select a student and a teacher",
+                        "toastUpdated": "Course updated",
+                        "toastCreated": "Course created",
+                        "toastErr": "Error: ",
+                        "checkConsole": "Check the console",
+                        "toastPickReason": "Please select a cancellation reason",
+                        "toastDeleted": "Course deleted successfully",
+                        "toastDelErr": "Error while deleting",
+                        "toastEvalSaved": "Evaluation saved"
+                }
+        };
+        if (window.MVLang && MVLang.register) MVLang.register(COURS_I18N);
+        function coursLang() {
+            try { return (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) { return 'fr'; }
+        }
+        function ct(key) {
+            var l = coursLang();
+            var d = COURS_I18N[l] || COURS_I18N.fr;
+            if (d && d[key] !== undefined) return d[key];
+            if (COURS_I18N.fr[key] !== undefined) return COURS_I18N.fr[key];
+            return key;
+        }
+        function applyCoursLang() {
+            document.title = ct('pageTitle');
+            try { updateFilterOptions(); } catch (e) {}
+            var _ft = document.getElementById('filterTeacher');
+            if (_ft && typeof allTeachers !== 'undefined' && allTeachers.length) {
+                var _v = _ft.value;
+                _ft.innerHTML = '<option value="">' + ct('filterAllTeachers') + '</option>' + allTeachers.map(function (t) { return '<option value="' + t.id + '">' + escapeHtml(t.name) + '</option>'; }).join('');
+                _ft.value = _v;
+            }
+            try { renderCoursesList(); } catch (e) {}
+            var _sd = document.getElementById('selectedTypeDisplay');
+            var _cv = document.getElementById('courseTypeValue');
+            if (_sd && _sd.style.display !== 'none' && _cv && _cv.value) _sd.textContent = ct('selectedPrefix') + getTypeDisplayText(_cv.value);
+            var _cm = document.getElementById('courseModal');
+            var _mt = document.getElementById('modalTitle');
+            if (_cm && _cm.style.display === 'flex' && _mt) {
+                var _cid = document.getElementById('courseId');
+                _mt.innerText = (_cid && _cid.value) ? ct('modalEdit') : ct('modalAdd');
+            }
+        }
+        document.addEventListener('mv:langchange', applyCoursLang);
+        document.title = ct('pageTitle');
+
         function showToast(msg, type) {
             let t = document.createElement('div');
             t.className = `toast toast-${type || 'success'}`;
@@ -1260,7 +1563,7 @@
             }
             const currentCredit = Number(student.credit) || 0;
             if (currentCredit < hours) {
-                showToast(`课时不足！学生 ${student.name} 只有 ${currentCredit} 小时，需要 ${hours} 小时`, 'error');
+                showToast(ct('toastCredit').replace('{name}', student.name).replace('{c}', currentCredit).replace('{h}', hours), 'error');
                 return false;
             }
             const newCredit = currentCredit - hours;
@@ -1337,7 +1640,7 @@
 
         function updateFilterOptions() {
             const allTypes = getAllTypeCodes();
-            let typeOptions = '<option value="">Tous les types</option>';
+            let typeOptions = '<option value="">' + ct('filterAllTypes') + '</option>';
             for (const type of allTypes) {
                 typeOptions += `<option value="${type}">${getTypeDisplayText(type)}</option>`;
             }
@@ -1389,7 +1692,7 @@
             }
             
             if (filtered.length === 0) {
-                const emptyMsg = showOnlyUpcoming ? '📭 Aucun cours à venir' : '📭 Aucun cours passé';
+                const emptyMsg = showOnlyUpcoming ? ct('emptyUpcoming') : ct('emptyPast');
                 container.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
                 return;
             }
@@ -1399,9 +1702,9 @@
                 const t = allTeachers.find(x => x.id === c.teacher_id);
                 
                 const statusText = {
-                    'scheduled': '📅 计划',
-                    'completed': '✅ 完成',
-                    'cancelled': '❌ 取消'
+                    'scheduled': ct('statusScheduled'),
+                    'completed': ct('statusCompleted'),
+                    'cancelled': ct('statusCancelled')
                 }[c.status] || c.status;
                 
                 const statusClass = {
@@ -1421,20 +1724,20 @@
                             <span class="status-badge ${statusClass}">${statusText}</span>
                         </div>
                         <div class="course-details">
-                            <div class="detail-item"><i class="fas fa-user-graduate"></i> Élève: ${escapeHtml(s?.name || 'N/A')}</div>
-                            <div class="detail-item"><i class="fas fa-chalkboard-user"></i> Intervenant: ${escapeHtml(t?.name || 'N/A')}</div>
-                            <div class="detail-item"><i class="fas fa-map-marker-alt"></i> Lieu: ${c.location || 'À définir'}</div>
-                            <div class="detail-item"><i class="fas fa-clock"></i> Durée: ${c.duration || 2} heures</div>
-                            ${s && s.credit !== undefined && s.credit !== null && s.role === 'stu' ? `<div class="detail-item"><i class="fas fa-hourglass-half"></i> 📚 Crédits restants: ${s.credit} h</div>` : ''}
-                            ${c.material_link ? `<div class="detail-item"><i class="fas fa-link"></i> <a href="${c.material_link}" target="_blank">📚 Lien du cours</a></div>` : ''}
-                            ${c.meeting_link ? `<div class="detail-item"><i class="fas fa-video"></i> <a href="${c.meeting_link}" target="_blank">🎥 Lien visio</a></div>` : ''}
-                            ${c.notes ? `<div class="detail-item"><i class="fas fa-sticky-note"></i> Notes: ${escapeHtml(c.notes)}</div>` : ''}
-                            ${c.cancel_reason ? `<div class="detail-item"><i class="fas fa-ban"></i> Motif annulation: "${escapeHtml(c.cancel_reason)}"</div>` : ''}
+                            <div class="detail-item"><i class="fas fa-user-graduate"></i> ${ct('studentLbl')} ${escapeHtml(s?.name || 'N/A')}</div>
+                            <div class="detail-item"><i class="fas fa-chalkboard-user"></i> ${ct('teacherLbl')} ${escapeHtml(t?.name || 'N/A')}</div>
+                            <div class="detail-item"><i class="fas fa-map-marker-alt"></i> ${ct('locationLbl')} ${c.location || ct('locationTbd')}</div>
+                            <div class="detail-item"><i class="fas fa-clock"></i> ${ct('durationTpl').replace('{h}', c.duration || 2)}</div>
+                            ${s && s.credit !== undefined && s.credit !== null && s.role === 'stu' ? `<div class="detail-item"><i class="fas fa-hourglass-half"></i> ${ct('creditsTpl').replace('{n}', s.credit)}</div>` : ''}
+                            ${c.material_link ? `<div class="detail-item"><i class="fas fa-link"></i> <a href="${c.material_link}" target="_blank">${ct('materialLink')}</a></div>` : ''}
+                            ${c.meeting_link ? `<div class="detail-item"><i class="fas fa-video"></i> <a href="${c.meeting_link}" target="_blank">${ct('meetingLink')}</a></div>` : ''}
+                            ${c.notes ? `<div class="detail-item"><i class="fas fa-sticky-note"></i> ${ct('notesLbl')} ${escapeHtml(c.notes)}</div>` : ''}
+                            ${c.cancel_reason ? `<div class="detail-item"><i class="fas fa-ban"></i> ${ct('cancelReasonLbl')} "${escapeHtml(c.cancel_reason)}"</div>` : ''}
                         </div>
                         <div class="course-actions">
-                            <button class="action-btn btn-edit" onclick="openEditModal('${c.id}')"><i class="fas fa-edit"></i> Modifier</button>
-                            ${c.status === 'completed' && !c.student_rating ? `<button class="action-btn btn-rate" onclick="openEvaluationModal('${c.id}')"><i class="fas fa-star"></i> Évaluer</button>` : ''}
-                            <button class="action-btn btn-delete" onclick="showDeleteConfirm('${c.id}')"><i class="fas fa-trash"></i> Supprimer</button>
+                            <button class="action-btn btn-edit" onclick="openEditModal('${c.id}')"><i class="fas fa-edit"></i> ${ct('edit')}</button>
+                            ${c.status === 'completed' && !c.student_rating ? `<button class="action-btn btn-rate" onclick="openEvaluationModal('${c.id}')"><i class="fas fa-star"></i> ${ct('rate')}</button>` : ''}
+                            <button class="action-btn btn-delete" onclick="showDeleteConfirm('${c.id}')"><i class="fas fa-trash"></i> ${ct('delete')}</button>
                         </div>
                     </div>
                 `;
@@ -1442,11 +1745,11 @@
         }
 
         async function loadData() {
-            showLoading('Chargement des données...');
+            showLoading(ct('loadingData'));
             try {
                 const supabase = window.supabaseAuth.getSupabaseClient();
                 if (!supabase) {
-                    showToast('Supabase 未初始化', 'error');
+                    showToast(ct('toastNoSupabase'), 'error');
                     return;
                 }
                 
@@ -1464,7 +1767,7 @@
                 allStudents = studentsRes.data || [];
                 allTeachers = teachersRes.data || [];
 
-                filterTeacher.innerHTML = '<option value="">Tous les intervenants</option>' + 
+                filterTeacher.innerHTML = '<option value="">' + ct('filterAllTeachers') + '</option>' + 
                     allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
                 
                 updateFilterOptions();
@@ -1474,7 +1777,7 @@
                 initCancelReasonModalEvents();
             } catch (err) {
                 console.error(err);
-                showToast('Erreur chargement: ' + err.message, 'error');
+                showToast(ct('toastLoadErr') + err.message, 'error');
             } finally {
                 hideLoading();
             }
@@ -1487,7 +1790,7 @@
         function openCreateModal(startTimeStr) {
             document.getElementById('courseForm').reset();
             document.getElementById('courseId').value = '';
-            document.getElementById('modalTitle').innerText = 'Ajouter un cours';
+            document.getElementById('modalTitle').innerText = ct('modalAdd');
             document.getElementById('startTime').value = startTimeStr || '';
             document.getElementById('duration').value = 2;
             document.getElementById('status').value = 'scheduled';
@@ -1499,8 +1802,8 @@
             
             const studentSelect = document.getElementById('studentId');
             const teacherSelect = document.getElementById('teacherId');
-            studentSelect.innerHTML = '<option value="">Sélectionner...</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
-            teacherSelect.innerHTML = '<option value="">Sélectionner...</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+            studentSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+            teacherSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
             
             teacherSelect.onchange = function() {
                 const selectedTeacherId = this.value;
@@ -1529,13 +1832,13 @@
             
             document.getElementById('courseForm').reset();
             document.getElementById('courseId').value = course.id;
-            document.getElementById('modalTitle').innerText = 'Modifier le cours';
+            document.getElementById('modalTitle').innerText = ct('modalEdit');
             conflictWarning.style.display = 'none';
             
             const studentSelect = document.getElementById('studentId');
             const teacherSelect = document.getElementById('teacherId');
-            studentSelect.innerHTML = '<option value="">Sélectionner...</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
-            teacherSelect.innerHTML = '<option value="">Sélectionner...</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+            studentSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allStudents.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+            teacherSelect.innerHTML = '<option value="">' + ct('selectPh') + '</option>' + allTeachers.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
             
             document.getElementById('studentId').value = course.student_id;
             document.getElementById('teacherId').value = course.teacher_id;
@@ -1544,7 +1847,7 @@
             document.getElementById('courseTypeValue').value = course.course_type || '';
             if (course.course_type) {
                 document.getElementById('selectedTypeDisplay').style.display = 'inline-block';
-                document.getElementById('selectedTypeDisplay').textContent = '已选: ' + getTypeDisplayText(course.course_type);
+                document.getElementById('selectedTypeDisplay').textContent = ct('selectedPrefix') + getTypeDisplayText(course.course_type);
             }
             
             const startTimeISO = course.start_time.replace(' ', 'T');
@@ -1610,22 +1913,22 @@
             }
             
             if (!startTimeLocal) {
-                showToast('Veuillez sélectionner une date et heure', 'error');
+                showToast(ct('toastPickDate'), 'error');
                 return;
             }
             if (!courseType) {
-                showToast('Veuillez sélectionner un type de cours', 'error');
+                showToast(ct('toastPickType'), 'error');
                 return;
             }
             
             const startTimeStr = normalizeLocalDateTime(startTimeLocal);
             if (!startTimeStr) {
-                showToast('Format de date invalide', 'error');
+                showToast(ct('toastBadDate'), 'error');
                 return;
             }
             
             if (checkConflict(teacherId, startTimeStr, id || null, duration)) {
-                showToast('Conflit horaire avec un autre cours !', 'error');
+                showToast(ct('toastConflict'), 'error');
                 return;
             }
             
@@ -1643,7 +1946,7 @@
             };
             
             if (!data.student_id || !data.teacher_id) {
-                showToast('Veuillez sélectionner un élève et un intervenant', 'error');
+                showToast(ct('toastPickPeople'), 'error');
                 return;
             }
             
@@ -1713,10 +2016,10 @@
                 
                 closeModal(courseModal);
                 await loadData();
-                showToast(id ? 'Cours modifié' : 'Cours créé', 'success');
+                showToast(id ? ct('toastUpdated') : ct('toastCreated'), 'success');
             } catch (err) {
                 console.error(err);
-                showToast('Erreur: ' + (err.message || 'Vérifiez la console'), 'error');
+                showToast(ct('toastErr') + (err.message || ct('checkConsole')), 'error');
             } finally {
                 hideLoading();
             }
@@ -1758,10 +2061,10 @@
                 closeModal(courseModal);
                 document.getElementById('cancelReasonModal').style.display = 'none';
                 await loadData();
-                showToast(id ? 'Cours modifié' : 'Cours créé', 'success');
+                showToast(id ? ct('toastUpdated') : ct('toastCreated'), 'success');
             } catch (err) {
                 console.error(err);
-                showToast('Erreur: ' + (err.message || 'Vérifiez la console'), 'error');
+                showToast(ct('toastErr') + (err.message || ct('checkConsole')), 'error');
             } finally {
                 hideLoading();
             }
@@ -1796,7 +2099,7 @@
                 }
                 
                 if (!selectedReason) {
-                    showToast('Veuillez sélectionner un motif d\'annulation', 'error');
+                    showToast(ct('toastPickReason'), 'error');
                     return;
                 }
                 
@@ -1841,7 +2144,7 @@
             const supabase = window.supabaseAuth.getSupabaseClient();
             const courseToDelete = allCourses.find(c => c.id === pendingDeleteCourseId);
             
-            showLoading('Suppression du cours...');
+            showLoading(ct('deleting'));
             try {
                 if (courseToDelete && (courseToDelete.status === 'scheduled' || courseToDelete.status === 'in_progress' || courseToDelete.status === 'completed')) {
                     await refundStudentCredit(courseToDelete.student_id, courseToDelete.duration || 2);
@@ -1855,10 +2158,10 @@
                 deleteConfirmOverlay.classList.remove('active');
                 pendingDeleteCourseId = null;
                 await loadData();
-                showToast('Cours supprimé avec succès', 'success');
+                showToast(ct('toastDeleted'), 'success');
             } catch (err) {
                 console.error(err);
-                showToast('Erreur lors de la suppression', 'error');
+                showToast(ct('toastDelErr'), 'error');
             } finally {
                 hideLoading();
             }
@@ -1905,9 +2208,9 @@
                 if (error) throw error;
                 closeModal(evaluationModal);
                 await loadData();
-                showToast('Évaluation enregistrée', 'success');
+                showToast(ct('toastEvalSaved'), 'success');
             } catch (err) {
-                showToast('Erreur: ' + err.message, 'error');
+                showToast(ct('toastErr') + err.message, 'error');
             } finally {
                 hideLoading();
             }
