@@ -23,10 +23,10 @@ function handleAutoLogout(reason = 'inactivity') {
     const messages = {
         inactivity: currentLang === 'fr' 
             ? 'Vous avez été déconnecté pour cause d\'inactivité (10 minutes).' 
-            : '您因10分钟无操作已被登出。',
+            : currentLang === 'zh' ? '您因10分钟无操作已被登出。' : 'You have been logged out after 10 minutes of inactivity.',
         pageClose: currentLang === 'fr' 
             ? 'Session expirée. Veuillez vous reconnecter.' 
-            : '会话已过期，请重新登录。'
+            : currentLang === 'zh' ? '会话已过期，请重新登录。' : 'Session expired. Please log in again.'
     };
     sessionStorage.removeItem('currentUser');
     const loginLink = document.getElementById('navLogin');
@@ -35,7 +35,7 @@ function handleAutoLogout(reason = 'inactivity') {
     if (userInfo) userInfo.style.display = 'none';
     disableProtectedLinks();
     showToast(
-        currentLang === 'fr' ? 'Déconnexion automatique' : '自动登出',
+        currentLang === 'fr' ? 'Déconnexion automatique' : currentLang === 'zh' ? '自动登出' : 'Automatic logout',
         messages[reason],
         'warning'
     );
@@ -102,10 +102,10 @@ async function updateStudentPassword(userId, currentPassword, newPassword) {
             .eq('id', userId)
             .single();
         if (fetchError || !user) {
-            return { success: false, message: 'Utilisateur non trouvé' };
+            return { success: false, message: currentLang === 'fr' ? 'Utilisateur non trouvé' : currentLang === 'zh' ? '找不到该用户' : 'User not found' };
         }
         if (user.password !== currentPassword) {
-            return { success: false, message: 'Mot de passe actuel incorrect' };
+            return { success: false, message: (translations[currentLang] || translations.fr).currentPasswordError };
         }
         const { data, error } = await supabase
             .from('users')
@@ -114,11 +114,11 @@ async function updateStudentPassword(userId, currentPassword, newPassword) {
             .select()
             .single();
         if (error) {
-            return { success: false, message: 'Erreur lors de la mise à jour' };
+            return { success: false, message: currentLang === 'fr' ? 'Erreur lors de la mise à jour' : currentLang === 'zh' ? '更新时出错' : 'Error during update' };
         }
         return { success: true, data };
     } catch (error) {
-        return { success: false, message: 'Erreur de connexion' };
+        return { success: false, message: currentLang === 'fr' ? 'Erreur de connexion' : currentLang === 'zh' ? '连接错误' : 'Connection error' };
     }
 }
 
@@ -128,7 +128,7 @@ async function updateStudentEmailWrapper(userId, currentPassword, newEmail) {
         return await window.supabaseAuth.updateStudentEmail(userId, currentPassword, newEmail);
     } catch (error) {
         console.error('更新邮箱失败:', error);
-        return { success: false, message: 'Erreur de connexion' };
+        return { success: false, message: currentLang === 'fr' ? 'Erreur de connexion' : currentLang === 'zh' ? '连接错误' : 'Connection error' };
     }
 }
 
@@ -168,7 +168,7 @@ let currentLang = (function () {
     try {
         if (window.MVLang) return MVLang.get();
         const saved = localStorage.getItem('siteLang');
-        if (saved === 'fr' || saved === 'zh') return saved;
+        if (saved === 'fr' || saved === 'zh' || saved === 'en') return saved;
     } catch (e) {}
     return ((navigator.language || '').toLowerCase().indexOf('zh') === 0) ? 'zh' : 'fr';
 })();
@@ -213,7 +213,7 @@ function showToast(title, message, type = 'warning') {
 const translations = {
     fr: {
         mainTitle: "Examen Civique Français",
-        mainSubtitle: "Association Mille Voiles / 千帆协会 - Préparation à l'examen civique obligatoire 2026",
+        mainSubtitle: "Association Mille Voiles - Préparation à l'examen civique obligatoire 2026",
         logoText: "Mille Voiles",
         adminSpace: "Administration",
         teacherSpace: "Espace intervenant",
@@ -353,7 +353,7 @@ const translations = {
         footerContact: "Contact",
         footerEmail: "2025qianfan@gmail.com",
         footerAddress: "Association enregistrée à Paris",
-        footerCopyright: "© 2026 Association Mille Voiles / 千帆协会 - Tous droits réservés.",
+        footerCopyright: "© 2026 Association Mille Voiles - Tous droits réservés.",
         courseTitle: "📚 Nos formations civiques",
         courseSubtitle: "Des cursus adaptés à votre niveau et vos besoins",
         course1Title: "📘 Initiation",
@@ -440,7 +440,9 @@ const translations = {
         feedbackExamType: "Examen",
         feedbackShowcaseTitle: "⭐ Avis des étudiants",
         feedbackShowcaseSubtitle: "Ce que nos étudiants pensent de nos formations",
-        feedbackScore: "Score"
+        feedbackScore: "Score",
+        videoTitle: "🎬 Découvrez l'examen civique en vidéo",
+        videoSubtitle: "Découvrez l'examen civique en vidéo et familiarisez-vous avec son contenu"
     },
     zh: {
         feedbackShowcaseTitle: "⭐ 学生评价",
@@ -671,7 +673,242 @@ const translations = {
         feedbackEmptyText: "成为第一个留下评价的人！",
         feedbackAnonymous: "匿名",
         feedbackExamType: "考试类型",
-        feedbackScore: "分数"
+        feedbackScore: "分数",
+        videoTitle: "🎬 通过视频了解公民考试",
+        videoSubtitle: "通过视频了解公民考试，提前熟悉考试内容"
+    },
+    en: {
+        mainTitle: "French Civic Exam",
+        mainSubtitle: "Mille Voiles Association - Preparation for the mandatory 2026 civic exam",
+        logoText: "Mille Voiles",
+        adminSpace: "Administration",
+        teacherSpace: "Teacher space",
+        studentSpace: "Student space",
+        footerWechat: "WeChat: qfparis",
+        navHome: "Home",
+        navTests: "Online tests",
+        navThemes: "Topics",
+        navSituation: "Situational questions",
+        navPolicy: "New policy",
+        navFAQ: "FAQ",
+        navContact: "Contact",
+        navLoginText: "Login",
+        navAdminText: "Administration",
+        profileMenuItem: "My profile",
+        learningProgressMenuItem: "📊 My learning",
+        logoutMenuItem: "Logout",
+        homePageText: "Home",
+        heroTitle: "Get ready for the 2026 civic exam",
+        heroText: "Since 1 January 2026, all foreign nationals who wish to obtain a multi-year residence permit, a resident card or French nationality must pass a civic exam. Start preparing now with our online tests.",
+        heroBtn: "Start now",
+        heroBtn2: "See the courses",
+        testsTitle: "Choose your test",
+        testsSubtitle: "Three options to suit your needs: free test, official test or full test for our students",
+        freeTestTitle: "Free Test",
+        freeTestPrice: "FREE",
+        freeTestDesc: "Level assessment",
+        feature1: "20 adaptive questions",
+        feature2: "Duration: 20 minutes",
+        feature3: "Instant correction",
+        feature4: "Course recommendation",
+        feature5: "No commitment",
+        passwordInfoFree: '<i class="fas fa-key"></i> <strong>Protected access:</strong> To get the password, contact us at <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a>',
+        freeTestBtn: '<i class="fas fa-play-circle"></i> Start the test',
+        annalesTestTitle: "Official Test",
+        annalesTestPrice: "LIMITED ACCESS",
+        annalesTestDesc: "Real exam papers",
+        annalesFeature1: "40 official questions",
+        annalesFeature2: "Instant correction",
+        annalesFeature3: "Detailed explanations",
+        annalesFeature4: "Success statistics",
+        annalesFeature5: "Updated monthly",
+        passwordInfoAnnales: '<i class="fas fa-key"></i> <strong>Protected access:</strong> Password available after registration (contact us)',
+        annalesTestBtnText: '<i class="fas fa-play-circle"></i> Start the test',
+        studentTestTitle: "Student Test",
+        studentTestPrice: "LIMITED ACCESS",
+        studentTestDesc: "For our registered students",
+        feature6: "40 exam-style questions",
+        feature7: "Duration: 45 minutes",
+        feature8: "Real simulation",
+        feature9: "2000 exam-type questions",
+        feature10: "Review of mistakes",
+        passwordInfoStudent: '<i class="fas fa-lock"></i> <strong>Restricted access:</strong> Password provided after registering for the association\'s courses',
+        studentTestBtnText: '<i class="fas fa-play-circle"></i> Start the test',
+        themesTitle: "Exam topics",
+        themesSubtitle: "The 5 main topics you need to master to pass the civic exam",
+        theme1: "Principles and values",
+        theme1Desc: "The motto and symbols of the Republic, secularism, and the fundamental values of France.",
+        theme2: "Institutions",
+        theme2Desc: "How the French Republic is organised, the European Union and its political institutions.",
+        theme3: "Rights and duties",
+        theme3Desc: "Fundamental rights, and the obligations and duties of people living in France.",
+        theme4: "French culture",
+        theme4Desc: "French history, geography and culture, and the national cultural heritage.",
+        theme5: "Social life",
+        theme5Desc: "Parental authority, the education system, working in France and public services.",
+        link1Text: "Learn more",
+        link2Text: "Learn more",
+        link3Text: "Learn more",
+        link4Text: "Learn more",
+        link5Text: "Learn more",
+        articleTitle: "A new civic exam for foreign nationals who wish to settle in France",
+        articleDate: "Published on 18 December 2025",
+        articleSource: "Service Public / Directorate of Legal and Administrative Information (Prime Minister's office)",
+        imageCaption: "Civic exam - New requirement for foreign nationals who wish to settle in France",
+        imageCitation: "Credit: LP/ Jean-Baptiste Quentin",
+        introPara: "Since 1 January 2026, foreign nationals must have passed a civic exam to obtain a multi-year residence permit, a resident card or French nationality. This test assesses their knowledge of the principles and values of the Republic, as well as the rights and duties of people living in France.",
+        section1Title: "Legal background",
+        section1Text1: "The law of 26 January 2024 on controlling immigration and improving integration created a civic exam.",
+        section1Text2: "This test lasts a maximum of 45 minutes, is taken on a digital device, and is a multiple-choice questionnaire (MCQ) of 40 questions (28 general knowledge questions and 12 situational questions); each time, only one answer is correct out of the 4 options. To pass the exam, you need at least 32 correct answers (an 80% pass rate).",
+        section2Title: "Who is affected?",
+        section2Text1: "Since 1 January 2026, passing this exam is mandatory for:",
+        highlight1Title: "Obligations since 1 January 2026:",
+        obligation1: "• Obtaining French nationality",
+        obligation2: "• Obtaining a multi-year residence permit (multi-year residence card or resident card), if you are a national of a country outside the European Union",
+        highlight2Title: "Exceptions:",
+        exception1: "• You will not have to take the civic exam if you are applying to renew your multi-year residence card or your resident card",
+        exception2: "• You are not affected by this exam if you are a beneficiary of international protection, in particular",
+        section3Title: "When should you take the civic exam?",
+        section3Text1: "The civic exam must be taken before you submit your residence permit or naturalisation application.",
+        section3Text2: "For people who wish to obtain a multi-year residence permit, the exam must be taken at the end of a civic training course (24 hours, spread over 4 days). Currently, foreign nationals take this training after obtaining their residence permit, as part of their Republican integration contract. Since 1 January 2026, they must therefore complete this training before obtaining their residence permit.",
+        highlight3Title: "Important:",
+        highlight3Text: "The civic exam pass certificate has no expiry date.",
+        section4Title: "Exam topics",
+        section4Text: "Each MCQ in the civic exam will include questions on the 5 topics studied during the civic training:",
+        resourceText: "You can find study sheets to prepare for the civic exam, and information about the approved centres where you can take the exam, on the website formation-civique.interieur.gouv.fr.",
+        faqTitle: "Frequently asked questions",
+        faqSubtitle: "Quickly find answers to your questions about the new civic exam",
+        faq1Q: "Who has to take the civic exam?",
+        faq2Q: "How many questions are in the official exam?",
+        faq3Q: "Does the civic exam replace the language test?",
+        loginModalTitle: "Student Login",
+        nameLabel: "Username",
+        passwordLabel: "Password",
+        loginBtnText: "Login",
+        loginHelp: "Contact the association if you don't have an account",
+        errorMessage: "Incorrect username or password",
+        profileModalTitle: "My Profile",
+        infoSectionTitle: "Account information",
+        editSectionTitle: "Edit my information",
+        typeLabel: "Type",
+        expiryLabel: "Access until",
+        usernameLabel: "Username",
+        currentEmailLabel: "Current email",
+        currentPasswordLabel: "Current password",
+        newEmailLabel: "New email",
+        newPasswordLabel: "New password",
+        confirmPasswordLabel: "Confirm password",
+        newEmailHelp: "Leave empty to keep unchanged",
+        newPasswordHelp: "Minimum 6 characters - Leave empty to keep unchanged",
+        updateBtnText: "Update",
+        cancelBtnText: "Cancel",
+        profileSuccessMessage: "Information updated successfully",
+        passwordMismatch: "The passwords do not match",
+        currentPasswordError: "Current password is incorrect",
+        loginRequired: "Login required",
+        loginRequiredMessage: "Please log in to access this resource",
+        footerAbout: "About",
+        footerAboutText: "The Mille Voiles association supports Chinese communities in France with their integration procedures, learning French and preparing for official exams.",
+        footerLinks: "Quick links",
+        footerLink1: "Home",
+        footerLink2: "Online tests",
+        footerLink3: "Topics",
+        footerLink4: "New policy",
+        footerLink5: "FAQ",
+        footerLink6: "Administration",
+        footerContact: "Contact",
+        footerEmail: "2025qianfan@gmail.com",
+        footerAddress: "Association registered in Paris",
+        footerCopyright: "© 2026 Mille Voiles Association - All rights reserved.",
+        courseTitle: "📚 Our civic courses",
+        courseSubtitle: "Courses adapted to your level and needs",
+        course1Title: "📘 Foundation",
+        course1Duration: "8 sessions · 16 hours",
+        course1Group: "Group of 4-8 people",
+        course1Desc: "A complete course covering all the basics of the civic exam. Ideal for beginners or those discovering the exam for the first time.",
+        course1Feature1: "French system and values",
+        course1Feature2: "Constitution and institutions",
+        course1Feature3: "Citizens' rights and duties",
+        course1Feature4: "French culture and history",
+        course1Feature5: "Social life and public services",
+        course1Btn: "Learn more",
+        course2Title: "📘 Intermediate",
+        course2Duration: "4 sessions · 8 hours",
+        course2Group: "Group of 4-8 people",
+        course2Desc: "Strengthen your knowledge, go deeper into the key points and overcome the specific difficulties of the exam.",
+        course2Feature1: "In-depth analysis of key topics",
+        course2Feature2: "Practice with real exam papers",
+        course2Feature3: "Answer techniques",
+        course2Feature4: "Strengthening weak points",
+        course2Feature5: "Exam simulations",
+        course2Btn: "Learn more",
+        course3Title: "📘 Advanced",
+        course3Duration: "2 sessions · 4 hours",
+        course3Group: "Group of 2-6 people",
+        course3Desc: "Knowledge review, intensive sessions and final preparation before the exam.",
+        course3Feature1: "Topic review and forecasts",
+        course3Feature2: "Analysis of common mistakes",
+        course3Feature3: "Timed tests",
+        course3Feature4: "Personalised support",
+        course3Feature5: "Mental preparation advice",
+        course3Btn: "Learn more",
+        statStudentLabel: "👨‍🎓 Students",
+        statSuccessLabel: "✅ Success rate (first attempt)",
+        fbAvgLabelStat: "⭐ Reviews",
+        installBtnText: "Install the app",
+        installGuideTitle: "Install the app",
+        iosStep1: "Open Safari",
+        iosStep1Desc: "Open this page in Safari on your iPhone",
+        iosStep2: "Tap \"Share\"",
+        iosStep2Desc: "Tap the share icon <i class='fas fa-share'></i> at the bottom of the screen",
+        iosStep3: "Add to Home Screen",
+        iosStep3Desc: "Scroll down and select \"Add to Home Screen\"",
+        iosStep4: "Confirm installation",
+        iosStep4Desc: "Tap \"Add\" at the top right",
+        androidStep1: "Open Chrome",
+        androidStep1Desc: "Open this page in Chrome on your Android device",
+        androidStep2: "Options menu",
+        androidStep2Desc: "Tap the three dots <i class='fas fa-ellipsis-v'></i> at the top right",
+        androidStep3: "Install the app",
+        androidStep3Desc: "Select \"Add to Home Screen\" or \"Install app\"",
+        androidStep4: "Confirm",
+        androidStep4Desc: "Tap \"Install\" to confirm",
+        closeGuideBtn: "Close",
+        installPwaBtn: "Install now",
+        offlineText: "Offline mode - You can continue using the app",
+        situationTitle: "🎯 Situational questions",
+        situationSubtitle: "Practise with questions based on real-life scenarios in France",
+        situationCardTitle: "Situational questions",
+        situationCardDesc: "20 questions based on everyday scenarios to test your understanding of republican values, rights and duties in France.",
+        situationFeature1: "20 situational questions",
+        situationFeature2: "Realistic everyday scenarios",
+        situationFeature3: "Instant correction with explanations",
+        situationFeature4: "No time limit",
+        situationFeature5: "Pass mark: 16/20 (80%)",
+        situationPasswordInfo: '<i class="fas fa-key"></i> <strong>Protected access:</strong> Password available after registration',
+        situationBtnText: "Start the test",
+        situationInfo1Title: "20 questions",
+        situationInfo1Desc: "Questions based on real scenarios",
+        situationInfo2Title: "All levels",
+        situationInfo2Desc: "Suitable for beginners and advanced learners alike",
+        situationInfo3Title: "Progress tracking",
+        situationInfo3Desc: "History of your results and mistakes",
+        preRegisterTitle: "📝 Ready to start?",
+        preRegisterDesc: "Register now to reserve your place in our civic courses and benefit from personalised support.",
+        preRegisterBtnText: "Register now",
+        footerSituationLink: "Situational questions",
+        feedbackTitle: "⭐ Student reviews",
+        feedbackCountLabel: "reviews",
+        loadMoreText: "See more reviews",
+        feedbackEmptyTitle: "No reviews yet",
+        feedbackEmptyText: "Be the first to leave a review!",
+        feedbackAnonymous: "Anonymous",
+        feedbackExamType: "Exam",
+        feedbackShowcaseTitle: "⭐ Student reviews",
+        feedbackShowcaseSubtitle: "What our students think of our courses",
+        feedbackScore: "Score",
+        videoTitle: "🎬 Discover the civic exam in video",
+        videoSubtitle: "Watch the video to learn about the civic exam and familiarise yourself with its content"
     }
 };
 
@@ -689,8 +926,8 @@ function getCurrentUser() {
                 sessionStorage.removeItem('currentUser');
                 setTimeout(() => {
                     showToast(
-                        'Compte expiré',
-                        currentLang === 'fr' ? 'Votre compte a expiré. Veuillez contacter l\'association.' : '您的账户已过期，请联系协会。',
+                        currentLang === 'fr' ? 'Compte expiré' : currentLang === 'zh' ? '账户已过期' : 'Account expired',
+                        currentLang === 'fr' ? 'Votre compte a expiré. Veuillez contacter l\'association.' : currentLang === 'zh' ? '您的账户已过期，请联系协会。' : 'Your account has expired. Please contact the association.',
                         'error'
                     );
                 }, 500);
@@ -729,7 +966,7 @@ async function loginUser(name, password) {
                 success: false, 
                 message: currentLang === 'fr' 
                     ? 'Votre compte a expiré. Veuillez contacter l\'association.' 
-                    : '您的账户已过期，请联系协会。'
+                    : currentLang === 'zh' ? '您的账户已过期，请联系协会。' : 'Your account has expired. Please contact the association.'
             };
         }
         const userData = {
@@ -935,7 +1172,7 @@ async function handleLogin(event) {
     const loginBtn = document.getElementById('loginBtn');
     errorDiv.style.display = 'none';
     loginBtn.disabled = true;
-    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'fr' ? 'Connexion...' : '登录中...');
+    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'fr' ? 'Connexion...' : currentLang === 'zh' ? '登录中...' : 'Signing in...');
     try {
         const student = await window.supabaseAuth.validateUser(name, password);
         if (!student) {
@@ -949,7 +1186,7 @@ async function handleLogin(event) {
         if (!accessCheck.valid) {
             errorMessageSpan.textContent = currentLang === 'fr' 
                 ? 'Votre compte a expiré. Veuillez contacter l\'association.' 
-                : '您的账户已过期，请联系协会。';
+                : currentLang === 'zh' ? '您的账户已过期，请联系协会。' : 'Your account has expired. Please contact the association.';
             errorDiv.style.display = 'flex';
             loginBtn.disabled = false;
             loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> ' + (translations[currentLang] || translations.fr).loginBtnText;
@@ -970,15 +1207,15 @@ async function handleLogin(event) {
         closeLoginModal();
         initAuthUI();
         showToast(
-            currentLang === 'fr' ? 'Connexion réussie' : '登录成功',
-            currentLang === 'fr' ? `Bienvenue ${userData.name}` : `欢迎 ${userData.name}`,
+            currentLang === 'fr' ? 'Connexion réussie' : currentLang === 'zh' ? '登录成功' : 'Login successful',
+            currentLang === 'fr' ? `Bienvenue ${userData.name}` : currentLang === 'zh' ? `欢迎 ${userData.name}` : `Welcome ${userData.name}`,
             'success'
         );
     } catch (error) {
         console.error('登录错误:', error);
         errorMessageSpan.textContent = currentLang === 'fr' 
             ? 'Une erreur est survenue. Veuillez réessayer.' 
-            : '发生错误，请重试。';
+            : currentLang === 'zh' ? '发生错误，请重试。' : 'An error occurred. Please try again.';
         errorDiv.style.display = 'flex';
     } finally {
         loginBtn.disabled = false;
@@ -993,8 +1230,8 @@ function showProfileModal() {
     
     document.getElementById('profileType').value = user.type;
     document.getElementById('profileExpiry').value = user.expiryDate ? 
-        new Date(user.expiryDate).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'zh-CN') : 
-        (currentLang === 'fr' ? 'Illimité' : '无限期');
+        new Date(user.expiryDate).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'zh' ? 'zh-CN' : 'en-GB') : 
+        (currentLang === 'fr' ? 'Illimité' : currentLang === 'zh' ? '无限期' : 'Unlimited');
     document.getElementById('profileUsername').value = user.name;
     document.getElementById('profileEmail').value = user.email || '';
     document.getElementById('profileModal').classList.add('show');
@@ -1030,7 +1267,7 @@ async function updateProfile(event) {
         errorDiv.style.display = 'flex';
         errorMessage.textContent = currentLang === 'fr' ? 
             'Veuillez modifier au moins un champ' : 
-            '请至少修改一项';
+            currentLang === 'zh' ? '请至少修改一项' : 'Please change at least one field';
         return;
     }
     
@@ -1040,7 +1277,7 @@ async function updateProfile(event) {
             errorDiv.style.display = 'flex';
             errorMessage.textContent = currentLang === 'fr' ? 
                 'Veuillez entrer une adresse email valide' : 
-                '请输入有效的邮箱地址';
+                currentLang === 'zh' ? '请输入有效的邮箱地址' : 'Please enter a valid email address';
             return;
         }
     }
@@ -1049,7 +1286,7 @@ async function updateProfile(event) {
         errorDiv.style.display = 'flex';
         errorMessage.textContent = currentLang === 'fr' ? 
             'Le mot de passe doit contenir au moins 6 caractères' : 
-            '密码至少需要6个字符';
+            currentLang === 'zh' ? '密码至少需要6个字符' : 'The password must contain at least 6 characters';
         return;
     }
     
@@ -1061,7 +1298,7 @@ async function updateProfile(event) {
     
     const updateBtn = document.getElementById('updateProfileBtn');
     updateBtn.disabled = true;
-    updateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'fr' ? 'Mise à jour...' : '更新中...');
+    updateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'fr' ? 'Mise à jour...' : currentLang === 'zh' ? '更新中...' : 'Updating...');
     
     try {
         let hasError = false;
@@ -1095,13 +1332,13 @@ async function updateProfile(event) {
             if (newPassword && newEmail) {
                 successMsg.textContent = currentLang === 'fr' ? 
                     'Mot de passe et email mis à jour' : 
-                    '密码和邮箱已更新';
+                    currentLang === 'zh' ? '密码和邮箱已更新' : 'Password and email updated';
             } else if (newPassword) {
                 successMsg.textContent = (translations[currentLang] || translations.fr).profileSuccessMessage;
             } else if (newEmail) {
                 successMsg.textContent = currentLang === 'fr' ? 
                     'Email mis à jour' : 
-                    '邮箱已更新';
+                    currentLang === 'zh' ? '邮箱已更新' : 'Email updated';
             }
             
             initAuthUI();
@@ -1114,7 +1351,7 @@ async function updateProfile(event) {
         errorDiv.style.display = 'flex';
         errorMessage.textContent = currentLang === 'fr' ? 
             'Une erreur est survenue' : 
-            '发生错误';
+            currentLang === 'zh' ? '发生错误' : 'An error occurred';
     } finally {
         updateBtn.disabled = false;
         updateBtn.innerHTML = '<i class="fas fa-save"></i> ' + (translations[currentLang] || translations.fr).updateBtnText;
@@ -1205,12 +1442,17 @@ function switchLanguage(lang) {
     try { localStorage.setItem('siteLang', lang); } catch (e) {}
     // Prévient lang.js pour appliquer les dictionnaires partagés/enregistrés.
     try { document.dispatchEvent(new CustomEvent('mv:langchange', { detail: { lang: lang } })); } catch (e) {}
-    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'fr';
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : (lang === 'en') ? 'en' : 'fr';
     
     document.getElementById('langFr').classList.toggle('active', lang === 'fr');
     document.getElementById('langZh').classList.toggle('active', lang === 'zh');
     document.getElementById('langFr').setAttribute('aria-pressed', String(lang === 'fr'));
     document.getElementById('langZh').setAttribute('aria-pressed', String(lang === 'zh'));
+    const langEnBtn = document.getElementById('langEn');
+    if (langEnBtn) {
+        langEnBtn.classList.toggle('active', lang === 'en');
+        langEnBtn.setAttribute('aria-pressed', String(lang === 'en'));
+    }
     
     const data = translations[lang] || translations.fr;
     
@@ -1267,57 +1509,58 @@ function switchLanguage(lang) {
     if (navLogin) {
         const span = navLogin.querySelector('span');
         if (span) {
-            span.textContent = data.navLoginText || (lang === 'fr' ? 'Connexion' : '登录');
+            span.textContent = data.navLoginText || (lang === 'fr' ? 'Connexion' : lang === 'zh' ? '登录' : 'Login');
         }
     }
     
     const navSituation = document.getElementById('navSituation');
     if (navSituation) {
-        navSituation.textContent = data.navSituation || (lang === 'fr' ? 'Mises en situation' : '情景题专项');
+        navSituation.textContent = data.navSituation || (lang === 'fr' ? 'Mises en situation' : lang === 'zh' ? '情景题专项' : 'Situational questions');
     }
     
     const footerSituationLink = document.getElementById('footerSituationLink');
     if (footerSituationLink) {
-        footerSituationLink.textContent = data.footerSituationLink || (lang === 'fr' ? 'Mises en situation' : '情景题专项');
+        footerSituationLink.textContent = data.footerSituationLink || (lang === 'fr' ? 'Mises en situation' : lang === 'zh' ? '情景题专项' : 'Situational questions');
+    }
+
+    // Titre / sous-titre vidéo : en dur dans le HTML (FR + ZH mélangés) -> on les cale sur la langue.
+    const videoTitleEl = document.querySelector('.video-section .section-title h2');
+    if (videoTitleEl) {
+        videoTitleEl.textContent = data.videoTitle || "🎬 Découvrez l'examen civique en vidéo";
+    }
+    const videoSubtitleEl = document.querySelector('.video-section .section-title p');
+    if (videoSubtitleEl) {
+        videoSubtitleEl.textContent = data.videoSubtitle || "Découvrez l'examen civique en vidéo et familiarisez-vous avec son contenu";
     }
     
     // 切换语言只需重新渲染已有评价，不重新查库
     if (typeof allFeedbacks !== 'undefined' && allFeedbacks.length) renderFeedbacks();
     
-    console.log(`🌐 Langue: ${lang === 'fr' ? 'Français' : '中文'}`);
+    console.log(`🌐 Langue: ${lang === 'fr' ? 'Français' : lang === 'zh' ? '中文' : 'English'}`);
 }
 
 // ==================== 修复测试按钮 ====================
 function fixTestButtons() {
+    const t = translations[currentLang] || translations.fr;
     const freeBtn = document.getElementById('freeTestBtn');
     if (freeBtn) {
-        freeBtn.innerHTML = currentLang === 'fr' 
-            ? '<i class="fas fa-play-circle"></i> Commencer le test'
-            : '<i class="fas fa-play-circle"></i> 开始测试';
+        freeBtn.innerHTML = t.freeTestBtn || '<i class="fas fa-play-circle"></i> Commencer le test';
     }
     const annalesBtn = document.getElementById('annalesTestBtn');
     if (annalesBtn) {
-        annalesBtn.innerHTML = currentLang === 'fr'
-            ? '<i class="fas fa-play-circle"></i> Commencer le test'
-            : '<i class="fas fa-play-circle"></i> 开始测试';
+        annalesBtn.innerHTML = t.annalesTestBtnText || '<i class="fas fa-play-circle"></i> Commencer le test';
     }
     const studentBtn = document.getElementById('studentTestBtn');
     if (studentBtn) {
-        studentBtn.innerHTML = currentLang === 'fr'
-            ? '<i class="fas fa-play-circle"></i> Commencer le test'
-            : '<i class="fas fa-play-circle"></i> 开始测试';
+        studentBtn.innerHTML = t.studentTestBtnText || '<i class="fas fa-play-circle"></i> Commencer le test';
     }
     const situationBtn = document.querySelector('.situation-btn');
     if (situationBtn) {
-        situationBtn.innerHTML = currentLang === 'fr'
-            ? '<i class="fas fa-play-circle"></i> Commencer le test'
-            : '<i class="fas fa-play-circle"></i> 开始测试';
+        situationBtn.innerHTML = t.situationBtnText || '<i class="fas fa-play-circle"></i> Commencer le test';
     }
     const heroBtn = document.getElementById('heroBtn');
     if (heroBtn) {
-        heroBtn.textContent = currentLang === 'fr' 
-            ? 'Commencer maintenant'
-            : '立即开始';
+        heroBtn.textContent = t.heroBtn || 'Commencer maintenant';
     }
 }
 
@@ -1325,11 +1568,9 @@ function fixTestButtons() {
 function toggleFAQAnswers(lang) {
     const faqContainers = document.querySelectorAll('.faq-answer > div');
     faqContainers.forEach(container => {
-        if (lang === 'fr') {
-            container.style.display = container.id && container.id.includes('Fr') ? 'block' : 'none';
-        } else {
-            container.style.display = container.id && container.id.includes('Zh') ? 'block' : 'none';
-        }
+        // Pas de réponses en anglais dans le HTML : en mode EN on montre le français (jamais le chinois).
+        const showId = lang === 'zh' ? 'Zh' : 'Fr';
+        container.style.display = container.id && container.id.includes(showId) ? 'block' : 'none';
     });
 }
 
@@ -1363,8 +1604,8 @@ async function loadFeedbacks() {
         listContainer.innerHTML = `
             <div class="feedback-empty">
                 <i class="fas fa-exclamation-triangle" style="color: rgba(255,255,255,0.3);"></i>
-                <h3>${currentLang === 'fr' ? 'Erreur de chargement' : '加载失败'}</h3>
-                <p>${currentLang === 'fr' ? 'Impossible de charger les évaluations' : '无法加载评价'}</p>
+                <h3>${currentLang === 'fr' ? 'Erreur de chargement' : currentLang === 'zh' ? '加载失败' : 'Loading error'}</h3>
+                <p>${currentLang === 'fr' ? 'Impossible de charger les évaluations' : currentLang === 'zh' ? '无法加载评价' : 'Could not load the reviews'}</p>
             </div>
         `;
     }
@@ -1399,17 +1640,17 @@ function renderFeedbacks() {
         let examLabel = fb.exam_type || '';
         let examClass = '';
         if (examLabel === 'carte_resident_10ans') {
-            examLabel = currentLang === 'fr' ? 'Carte 10 ans' : '十年居留';
+            examLabel = currentLang === 'fr' ? 'Carte 10 ans' : currentLang === 'zh' ? '十年居留' : '10-year card';
             examClass = 'type-resident';
         } else if (examLabel === 'carte_sejour_4ans') {
-            examLabel = currentLang === 'fr' ? 'Carte 2-4 ans' : '多年居留';
+            examLabel = currentLang === 'fr' ? 'Carte 2-4 ans' : currentLang === 'zh' ? '多年居留' : '2-4 year card';
             examClass = 'type-sejour';
         } else if (examLabel === 'nationalite_francaise') {
-            examLabel = currentLang === 'fr' ? 'Nationalité' : '法国国籍';
+            examLabel = currentLang === 'fr' ? 'Nationalité' : currentLang === 'zh' ? '法国国籍' : 'Nationality';
             examClass = 'type-nationalite';
         }
         
-        const displayName = fb.is_public ? fb.student_name : (currentLang === 'fr' ? 'Anonyme' : '匿名');
+        const displayName = fb.is_public ? fb.student_name : (currentLang === 'fr' ? 'Anonyme' : currentLang === 'zh' ? '匿名' : 'Anonymous');
         const isAnonymous = !fb.is_public;
         
         html += `
@@ -1427,7 +1668,7 @@ function renderFeedbacks() {
                 <div class="feedback-card-meta">
                     ${examLabel ? `<span class="badge-exam ${examClass}">${t.feedbackExamType || 'Examen'}: ${escapeHtml(examLabel)}</span>` : ''}
                     ${fb.exam_score !== null && fb.exam_score !== undefined ? `<span>📝 ${t.feedbackScore || 'Score'}: ${fb.exam_score}/40</span>` : ''}
-                    <span>📅 ${new Date(fb.created_at).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'zh-CN')}</span>
+                    <span>📅 ${new Date(fb.created_at).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'zh' ? 'zh-CN' : 'en-GB')}</span>
                 </div>
                 ${fb.comment ? `
                     <div class="feedback-card-comment">
@@ -1539,14 +1780,14 @@ function copyWechat() {
     const wechatText = 'qfparis';
     navigator.clipboard.writeText(wechatText).then(() => {
         showToast(
-            currentLang === 'fr' ? 'WeChat copié' : '微信号已复制',
-            currentLang === 'fr' ? 'ID WeChat copié dans le presse-papier' : '微信号已复制到剪贴板',
+            currentLang === 'fr' ? 'WeChat copié' : currentLang === 'zh' ? '微信号已复制' : 'WeChat copied',
+            currentLang === 'fr' ? 'ID WeChat copié dans le presse-papier' : currentLang === 'zh' ? '微信号已复制到剪贴板' : 'WeChat ID copied to clipboard',
             'success'
         );
     }).catch(() => {
         showToast(
-            currentLang === 'fr' ? 'Erreur' : '复制失败',
-            currentLang === 'fr' ? 'Impossible de copier' : '无法复制微信号',
+            currentLang === 'fr' ? 'Erreur' : currentLang === 'zh' ? '复制失败' : 'Copy failed',
+            currentLang === 'fr' ? 'Impossible de copier' : currentLang === 'zh' ? '无法复制微信号' : 'Could not copy the WeChat ID',
             'error'
         );
     });
@@ -1657,8 +1898,8 @@ document.addEventListener('DOMContentLoaded', function() {
             console.log("页面加载时发现过期账户，已清除");
             setTimeout(() => {
                 showToast(
-                    'Compte expiré',
-                    currentLang === 'fr' ? 'Votre compte a expiré. Veuillez vous reconnecter.' : '您的账户已过期，请重新登录。',
+                    currentLang === 'fr' ? 'Compte expiré' : currentLang === 'zh' ? '账户已过期' : 'Account expired',
+                    currentLang === 'fr' ? 'Votre compte a expiré. Veuillez vous reconnecter.' : currentLang === 'zh' ? '您的账户已过期，请重新登录。' : 'Your account has expired. Please log in again.',
                     'error'
                 );
             }, 500);
@@ -1765,10 +2006,11 @@ function setLabel(el, text) {
 
 function updateVideoUI() {
   if (!promoVideoEl) return;
-  // Libellés du lecteur (cette page n'a pas le `dict` de l'accueil : libellés locaux FR/ZH)
+  // Libellés du lecteur (cette page n'a pas le `dict` de l'accueil : libellés locaux FR/ZH/EN)
   const vidLabels = {
     fr: { vidLblPlay: 'Lecture', vidLblPause: 'Pause', vidLblMute: 'Couper le son', vidLblUnmute: 'Activer le son', vidLblClose: 'Fermer', vidLblBack: 'Retour à la vidéo', vidLblSeek: 'Progression' },
-    zh: { vidLblPlay: '播放', vidLblPause: '暂停', vidLblMute: '静音', vidLblUnmute: '取消静音', vidLblClose: '关闭', vidLblBack: '回到视频', vidLblSeek: '进度' }
+    zh: { vidLblPlay: '播放', vidLblPause: '暂停', vidLblMute: '静音', vidLblUnmute: '取消静音', vidLblClose: '关闭', vidLblBack: '回到视频', vidLblSeek: '进度' },
+    en: { vidLblPlay: 'Play', vidLblPause: 'Pause', vidLblMute: 'Mute', vidLblUnmute: 'Unmute', vidLblClose: 'Close', vidLblBack: 'Back to video', vidLblSeek: 'Progress' }
   };
   const t = vidLabels[currentLang] || vidLabels.fr;
   const playing = V.playing();
