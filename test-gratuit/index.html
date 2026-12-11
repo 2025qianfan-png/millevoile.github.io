@@ -1622,577 +1622,1631 @@ let studentInfo = {
 
 // Questions avec réponses et explications
 const questions_naturalisation  = [
-  {
-  question: "Quel jour célèbre-t-on officiellement la laïcité en France ?",
-  options: ["Le 14 juillet", "Le 9 décembre", "Le 1er mai", "Le 11 novembre"],
-  answer: 1,
-  explanation: "Le 9 décembre correspond à l'anniversaire de la loi de 1905 qui établit la séparation de l'État et des Églises en France."
+{
+  "question": "Quel jour célèbre-t-on officiellement la laïcité en France ?",
+  "options": [
+    "Le 14 juillet",
+    "Le 9 décembre",
+    "Le 1er mai",
+    "Le 11 novembre"
+  ],
+  "answer": 1,
+  "explanation": "Le 9 décembre correspond à l'anniversaire de la loi de 1905 qui établit la séparation de l'État et des Églises en France.",
+  "question_zh": "法国官方在哪一天庆祝世俗主义日？",
+  "question_en": "On which day is secularism (laïcité) officially celebrated in France?",
+  "options_zh": [
+    "7月14日",
+    "12月9日",
+    "5月1日",
+    "11月11日"
+  ],
+  "options_en": [
+    "14 July",
+    "9 December",
+    "1 May",
+    "11 November"
+  ],
+  "explanation_zh": "12月9日是1905年法律的纪念日，该法确立了法国国家与教会分离的原则。",
+  "explanation_en": "9 December marks the anniversary of the 1905 law establishing the separation of the State and the Churches in France."
 },
 {
-  question: "Que porte Marianne sur la tête ?",
-  options: ["Une couronne", "Un bonnet phrygien", "Un casque", "Un chapeau"],
-  answer: 1,
-  explanation: "Marianne, symbole de la République française, porte un bonnet phrygien qui représente la liberté depuis la Révolution française."
+  "question": "Que porte Marianne sur la tête ?",
+  "options": [
+    "Une couronne",
+    "Un bonnet phrygien",
+    "Un casque",
+    "Un chapeau"
+  ],
+  "answer": 1,
+  "explanation": "Marianne, symbole de la République française, porte un bonnet phrygien qui représente la liberté depuis la Révolution française.",
+  "question_zh": "玛丽安（Marianne）头上戴着什么？",
+  "question_en": "What does Marianne wear on her head?",
+  "options_zh": [
+    "一顶王冠",
+    "一顶弗里吉亚帽",
+    "一顶头盔",
+    "一顶帽子"
+  ],
+  "options_en": [
+    "A crown",
+    "A Phrygian cap",
+    "A helmet",
+    "A hat"
+  ],
+  "explanation_zh": "玛丽安是法兰西共和国的象征，她戴着弗里吉亚帽，自法国大革命以来它代表自由。",
+  "explanation_en": "Marianne, the symbol of the French Republic, wears a Phrygian cap, which has represented freedom since the French Revolution."
 },
 {
-  question: "Quel terme désigne précisément la haine ou les préjugés contre les Juifs ?",
-  options: ["Islamophobie", "Antisémitisme", "Racisme", "Xénophobie"],
-  answer: 1,
-  explanation: "L'antisémitisme désigne spécifiquement les préjugés, la haine ou la discrimination envers les personnes juives."
+  "question": "Quel terme désigne précisément la haine ou les préjugés contre les Juifs ?",
+  "options": [
+    "Islamophobie",
+    "Antisémitisme",
+    "Racisme",
+    "Xénophobie"
+  ],
+  "answer": 1,
+  "explanation": "L'antisémitisme désigne spécifiquement les préjugés, la haine ou la discrimination envers les personnes juives.",
+  "question_zh": "哪个词准确指对犹太人的仇恨或偏见？",
+  "question_en": "Which term precisely refers to hatred or prejudice against Jews?",
+  "options_zh": [
+    "伊斯兰恐惧症",
+    "反犹太主义",
+    "种族主义",
+    "仇外心理"
+  ],
+  "options_en": [
+    "Islamophobia",
+    "Antisemitism",
+    "Racism",
+    "Xenophobia"
+  ],
+  "explanation_zh": "反犹太主义特指对犹太人的偏见、仇恨或歧视。",
+  "explanation_en": "Antisemitism refers specifically to prejudice, hatred or discrimination against Jewish people."
 },
 {
-  question: "Une personne déclare ne croire en aucun dieu. On peut dire :",
-  options: ["Elle est croyante", "Elle est athée", "Elle est agnostique", "Elle est polythéiste"],
-  answer: 1,
-  explanation: "Une personne athée affirme qu'elle ne croit en aucun dieu ou divinité."
+  "question": "Une personne déclare ne croire en aucun dieu. On peut dire :",
+  "options": [
+    "Elle est croyante",
+    "Elle est athée",
+    "Elle est agnostique",
+    "Elle est polythéiste"
+  ],
+  "answer": 1,
+  "explanation": "Une personne athée affirme qu'elle ne croit en aucun dieu ou divinité.",
+  "question_zh": "一个人宣称不相信任何神。可以说：",
+  "question_en": "A person declares that they do not believe in any god. We can say:",
+  "options_zh": [
+    "她是信教者",
+    "她是无神论者",
+    "她是不可知论者",
+    "她是多神论者"
+  ],
+  "options_en": [
+    "She is a believer",
+    "She is an atheist",
+    "She is an agnostic",
+    "She is a polytheist"
+  ],
+  "explanation_zh": "无神论者宣称自己不相信任何神或神灵。",
+  "explanation_en": "An atheist states that they do not believe in any god or deity."
 },
 {
-  question: "Monsieur X se rend à la mairie pour faire sa demande de permis de conduire. L'agent lui demande d'enlever son couvre-chef à caractère religieux pour vérifier son identité, mais il refuse au nom de sa foi.",
-  options: [
+  "question": "Monsieur X se rend à la mairie pour faire sa demande de permis de conduire. L'agent lui demande d'enlever son couvre-chef à caractère religieux pour vérifier son identité, mais il refuse au nom de sa foi.",
+  "options": [
     "Non, car la religion ne peut pas modifier l'ordre du service public.",
     "Oui, c'est sa liberté.",
     "Non, car il faut obéir totalement à l'agent, sinon son permis sera annulé.",
     "Oui, si un autre agent est d'accord."
   ],
-  answer: 0,
-  explanation: "Dans les services publics, certaines règles doivent être respectées pour des raisons administratives et de sécurité, notamment la vérification de l'identité."
+  "answer": 0,
+  "explanation": "Dans les services publics, certaines règles doivent être respectées pour des raisons administratives et de sécurité, notamment la vérification de l'identité.",
+  "question_zh": "X先生去市政厅办理驾驶执照申请。工作人员请他摘下宗教头饰以核实身份，但他以信仰为由拒绝。",
+  "question_en": "Mr X goes to the town hall to apply for a driving licence. The official asks him to remove his religious head covering to verify his identity, but he refuses in the name of his faith.",
+  "options_zh": [
+    "不可以，因为宗教不能改变公共服务的秩序。",
+    "可以，这是他的自由。",
+    "不可以，因为必须完全服从工作人员，否则他的驾照将被取消。",
+    "可以，如果另一名工作人员同意。"
+  ],
+  "options_en": [
+    "No, because religion cannot alter the rules of public service.",
+    "Yes, it is his freedom.",
+    "No, because he must obey the official completely, otherwise his licence will be cancelled.",
+    "Yes, if another official agrees."
+  ],
+  "explanation_zh": "在公共服务部门，出于行政和安全原因必须遵守某些规定，尤其是身份核实。",
+  "explanation_en": "In public services, certain rules must be respected for administrative and security reasons, in particular identity verification."
 },
 {
-  question: "L'inscription sur les listes électorales est :",
-  options: ["Automatique pour tous", "Facultative", "Payante", "Obligatoire pour pouvoir voter"],
-  answer: 3,
-  explanation: "Pour voter en France, il faut être inscrit sur les listes électorales. Cette inscription est donc nécessaire pour exercer son droit de vote."
+  "question": "L'inscription sur les listes électorales est :",
+  "options": [
+    "Automatique pour tous",
+    "Facultative",
+    "Payante",
+    "Obligatoire pour pouvoir voter"
+  ],
+  "answer": 3,
+  "explanation": "Pour voter en France, il faut être inscrit sur les listes électorales. Cette inscription est donc nécessaire pour exercer son droit de vote.",
+  "question_zh": "登记在选民名册上是：",
+  "question_en": "Registering on the electoral roll is:",
+  "options_zh": [
+    "对所有人自动进行",
+    "可选的",
+    "收费的",
+    "投票所必需的"
+  ],
+  "options_en": [
+    "Automatic for everyone",
+    "Optional",
+    "Paid",
+    "Mandatory in order to vote"
+  ],
+  "explanation_zh": "在法国投票必须登记在选民名册上。因此这一登记是行使投票权所必需的。",
+  "explanation_en": "To vote in France, you must be registered on the electoral roll. This registration is therefore necessary to exercise your right to vote."
 },
 {
-  question: "Quelle est l'une des voies possibles pour modifier la Constitution ?",
-  options: [
+  "question": "Quelle est l'une des voies possibles pour modifier la Constitution ?",
+  "options": [
     "Décision du Président seul",
     "Vote des maires",
     "Référendum ou vote du Parlement réuni en Congrès",
     "Décision du Conseil constitutionnel"
   ],
-  answer: 2,
-  explanation: "La Constitution française peut être modifiée soit par référendum, soit par un vote du Parlement réuni en Congrès à Versailles."
+  "answer": 2,
+  "explanation": "La Constitution française peut être modifiée soit par référendum, soit par un vote du Parlement réuni en Congrès à Versailles.",
+  "question_zh": "修改宪法的可能途径之一是什么？",
+  "question_en": "What is one of the possible ways to amend the Constitution?",
+  "options_zh": [
+    "总统单独决定",
+    "市长们投票",
+    "全民公投或议会召开国会会议投票",
+    "宪法委员会决定"
+  ],
+  "options_en": [
+    "A decision by the President alone",
+    "A vote by mayors",
+    "A referendum or a vote by Parliament meeting in Congress",
+    "A decision by the Constitutional Council"
+  ],
+  "explanation_zh": "法国宪法可以通过全民公投修改，也可以通过议会在凡尔赛召开国会会议投票修改。",
+  "explanation_en": "The French Constitution can be amended either by referendum or by a vote of Parliament meeting in Congress at Versailles."
 },
 {
-  question: "Quelle condition est obligatoire pour se présenter à l'élection présidentielle ?",
-  options: [
+  "question": "Quelle condition est obligatoire pour se présenter à l'élection présidentielle ?",
+  "options": [
     "Avoir été ministre",
     "Avoir plus de 40 ans",
     "Être marié",
     "Obtenir 500 parrainages d’élus"
   ],
-  answer: 3,
-  explanation: "Pour être candidat à l'élection présidentielle en France, il faut obtenir le soutien d'au moins 500 élus."
+  "answer": 3,
+  "explanation": "Pour être candidat à l'élection présidentielle en France, il faut obtenir le soutien d'au moins 500 élus.",
+  "question_zh": "参加总统选举的必备条件是什么？",
+  "question_en": "What condition is mandatory to stand in the presidential election?",
+  "options_zh": [
+    "曾担任部长",
+    "年龄超过40岁",
+    "已婚",
+    "获得500名民选官员的提名支持"
+  ],
+  "options_en": [
+    "Having been a minister",
+    "Being over 40 years old",
+    "Being married",
+    "Obtaining 500 sponsorships from elected officials"
+  ],
+  "explanation_zh": "要在法国成为总统选举候选人，必须获得至少500名民选官员的支持。",
+  "explanation_en": "To be a candidate in the presidential election in France, you must obtain the support of at least 500 elected officials."
 },
 {
-  question: "Quand est célébrée la journée de l'Europe ?",
-  options: ["1er mai", "8 mai", "9 mai", "14 juillet"],
-  answer: 2,
-  explanation: "La journée de l'Europe est célébrée le 9 mai, en souvenir de la déclaration Schuman de 1950 qui a lancé la construction européenne."
+  "question": "Quand est célébrée la journée de l'Europe ?",
+  "options": [
+    "1er mai",
+    "8 mai",
+    "9 mai",
+    "14 juillet"
+  ],
+  "answer": 2,
+  "explanation": "La journée de l'Europe est célébrée le 9 mai, en souvenir de la déclaration Schuman de 1950 qui a lancé la construction européenne.",
+  "question_zh": "欧洲日在哪一天庆祝？",
+  "question_en": "When is Europe Day celebrated?",
+  "options_zh": [
+    "5月1日",
+    "5月8日",
+    "5月9日",
+    "7月14日"
+  ],
+  "options_en": [
+    "1 May",
+    "8 May",
+    "9 May",
+    "14 July"
+  ],
+  "explanation_zh": "欧洲日在5月9日庆祝，以纪念1950年的舒曼宣言，该宣言启动了欧洲一体化建设。",
+  "explanation_en": "Europe Day is celebrated on 9 May, in memory of the Schuman Declaration of 1950, which launched European integration."
 },
 {
-  question: "À quoi sert le droit de grève ?",
-  options: [
+  "question": "À quoi sert le droit de grève ?",
+  "options": [
     "À obtenir des privilèges fiscaux",
     "À manifester son mécontentement au travail",
     "À voter aux élections",
     "À créer des partis politiques"
   ],
-  answer: 1,
-  explanation: "Le droit de grève permet aux travailleurs d'arrêter le travail pour défendre leurs droits ou protester contre certaines conditions de travail."
+  "answer": 1,
+  "explanation": "Le droit de grève permet aux travailleurs d'arrêter le travail pour défendre leurs droits ou protester contre certaines conditions de travail.",
+  "question_zh": "罢工权有什么用？",
+  "question_en": "What is the right to strike for?",
+  "options_zh": [
+    "获得税收优惠",
+    "表达对工作的不满",
+    "在选举中投票",
+    "创建政党"
+  ],
+  "options_en": [
+    "To obtain tax privileges",
+    "To express dissatisfaction at work",
+    "To vote in elections",
+    "To create political parties"
+  ],
+  "explanation_zh": "罢工权允许劳动者停工，以维护自己的权利或抗议某些工作条件。",
+  "explanation_en": "The right to strike allows workers to stop work to defend their rights or protest against certain working conditions."
 },
 {
-  question: "Que signifie être citoyen d'un État ?",
-  options: [
+  "question": "Que signifie être citoyen d'un État ?",
+  "options": [
     "Avoir une maison dans le pays",
     "Bénéficier de droits et remplir des devoirs",
     "Être membre d’un parti politique",
     "Avoir un emploi dans le secteur public"
   ],
-  answer: 1,
-  explanation: "Être citoyen signifie avoir des droits (comme voter) mais aussi des devoirs (respecter les lois, payer des impôts, etc.)."
+  "answer": 1,
+  "explanation": "Être citoyen signifie avoir des droits (comme voter) mais aussi des devoirs (respecter les lois, payer des impôts, etc.).",
+  "question_zh": "成为一个国家的公民意味着什么？",
+  "question_en": "What does it mean to be a citizen of a State?",
+  "options_zh": [
+    "在该国拥有一套房子",
+    "享有权利并履行义务",
+    "是某个政党的成员",
+    "在公共部门有一份工作"
+  ],
+  "options_en": [
+    "Having a house in the country",
+    "Enjoying rights and fulfilling duties",
+    "Being a member of a political party",
+    "Having a job in the public sector"
+  ],
+  "explanation_zh": "成为公民意味着拥有权利（如投票），但也有义务（遵守法律、纳税等）。",
+  "explanation_en": "Being a citizen means having rights (such as voting) but also duties (respecting the law, paying taxes, etc.)."
 },
 {
-  question: "Suite à une interpellation par la police, il est possible de :",
-  options: [
+  "question": "Suite à une interpellation par la police, il est possible de :",
+  "options": [
     "Être informé de ses droits et garder le silence",
     "Être détenu sans explication pendant un mois",
     "Être jugé sans avocat",
     "Subir des violences sans recours"
   ],
-  answer: 0,
-  explanation: "Lors d'une garde à vue, une personne doit être informée de ses droits, notamment celui de garder le silence et de consulter un avocat."
+  "answer": 0,
+  "explanation": "Lors d'une garde à vue, une personne doit être informée de ses droits, notamment celui de garder le silence et de consulter un avocat.",
+  "question_zh": "被警方拘留后，可以：",
+  "question_en": "After being arrested by the police, it is possible to:",
+  "options_zh": [
+    "被告知自己的权利并保持沉默",
+    "无解释地被拘留一个月",
+    "在没有律师的情况下受审",
+    "遭受暴力而无救济途径"
+  ],
+  "options_en": [
+    "Be informed of your rights and remain silent",
+    "Be detained without explanation for a month",
+    "Be tried without a lawyer",
+    "Suffer violence with no recourse"
+  ],
+  "explanation_zh": "在警方拘留（garde à vue）期间，必须告知当事人其权利，特别是保持沉默和咨询律师的权利。",
+  "explanation_en": "During police custody (garde à vue), a person must be informed of their rights, in particular the right to remain silent and to consult a lawyer."
 },
 {
-  question: "Que doit faire un citoyen s'il est appelé à être juré dans un procès d'assises ?",
-  options: [
+  "question": "Que doit faire un citoyen s'il est appelé à être juré dans un procès d'assises ?",
+  "options": [
     "Se présenter et participer au procès",
     "Refuser si on n’aime pas la justice",
     "Simplement envoyer un formulaire",
     "Payer une taxe"
   ],
-  answer: 0,
-  explanation: "Être juré d'assises est un devoir citoyen. La personne tirée au sort doit se présenter pour participer au procès."
+  "answer": 0,
+  "explanation": "Être juré d'assises est un devoir citoyen. La personne tirée au sort doit se présenter pour participer au procès.",
+  "question_zh": "如果公民被抽中担任重罪法庭审判的陪审员，他应该怎么做？",
+  "question_en": "What must a citizen do if called to serve as a juror in an assize court trial?",
+  "options_zh": [
+    "到场并参与审判",
+    "如果不喜欢司法就可以拒绝",
+    "只需寄一份表格",
+    "缴纳一项税款"
+  ],
+  "options_en": [
+    "Attend and take part in the trial",
+    "Refuse if they do not like the justice system",
+    "Simply send a form",
+    "Pay a tax"
+  ],
+  "explanation_zh": "担任重罪法庭陪审员是公民义务。被抽中的人必须到场参与审判。",
+  "explanation_en": "Serving as an assize court juror is a civic duty. The person drawn by lot must attend to take part in the trial."
 },
 {
-  question: "Une personne est privée de ses droits civils et politiques pendant 5 ans suite à une condamnation. Parmi ces propositions laquelle est correcte ? Pendant 5 ans,...",
-  options: [
+  "question": "Une personne est privée de ses droits civils et politiques pendant 5 ans suite à une condamnation. Parmi ces propositions laquelle est correcte ? Pendant 5 ans,...",
+  "options": [
     "Elle peut voter",
     "Elle peut se présenter aux élections",
     "Elle ne peut ni voter ni être élue",
     "Elle est exemptée de toutes obligations légales"
   ],
-  answer: 2,
-  explanation: "La privation des droits civiques signifie qu'une personne ne peut pas voter ni se présenter à une élection pendant la durée fixée."
+  "answer": 2,
+  "explanation": "La privation des droits civiques signifie qu'une personne ne peut pas voter ni se présenter à une élection pendant la durée fixée.",
+  "question_zh": "一个人因被定罪而被剥夺民事和政治权利5年。以下哪项说法正确？在这5年期间，……",
+  "question_en": "A person is deprived of their civil and political rights for 5 years following a conviction. Which of these statements is correct? For 5 years,...",
+  "options_zh": [
+    "她可以投票",
+    "她可以参加选举竞选",
+    "她既不能投票也不能被选",
+    "她免于一切法律义务"
+  ],
+  "options_en": [
+    "She can vote",
+    "She can stand for election",
+    "She can neither vote nor be elected",
+    "She is exempt from all legal obligations"
+  ],
+  "explanation_zh": "剥夺公民权利意味着在规定的期限内，此人不能投票，也不能参加选举竞选。",
+  "explanation_en": "Deprivation of civic rights means that a person cannot vote or stand for election for the period set."
 },
 {
-  question: "Qui a été président de la Ve République ?",
-  options: [
+  "question": "Qui a été président de la Ve République ?",
+  "options": [
     "Louis-Napoléon Bonaparte",
     "Albert Lebrun",
     "Jacques Chirac",
     "Raymond Poincaré"
   ],
-  answer: 2,
-  explanation: "Jacques Chirac a été président de la République française de 1995 à 2007 sous la Ve République."
+  "answer": 2,
+  "explanation": "Jacques Chirac a été président de la République française de 1995 à 2007 sous la Ve République.",
+  "question_zh": "谁曾是法兰西第五共和国的总统？",
+  "question_en": "Who was a president of the Fifth Republic?",
+  "options_zh": [
+    "路易-拿破仑·波拿巴",
+    "阿尔贝·勒布伦",
+    "雅克·希拉克",
+    "雷蒙·普恩加莱"
+  ],
+  "options_en": [
+    "Louis-Napoléon Bonaparte",
+    "Albert Lebrun",
+    "Jacques Chirac",
+    "Raymond Poincaré"
+  ],
+  "explanation_zh": "雅克·希拉克于1995年至2007年在第五共和国期间担任法兰西共和国总统。",
+  "explanation_en": "Jacques Chirac was President of the French Republic from 1995 to 2007 under the Fifth Republic."
 },
 {
-  question: "En quelle année Napoléon Ier est-il devenu empereur ?",
-  options: ["1789", "1799", "1804", "1815"],
-  answer: 2,
-  explanation: "Napoléon Bonaparte est devenu empereur des Français en 1804 après s'être fait couronner à Notre-Dame de Paris."
+  "question": "En quelle année Napoléon Ier est-il devenu empereur ?",
+  "options": [
+    "1789",
+    "1799",
+    "1804",
+    "1815"
+  ],
+  "answer": 2,
+  "explanation": "Napoléon Bonaparte est devenu empereur des Français en 1804 après s'être fait couronner à Notre-Dame de Paris.",
+  "question_zh": "拿破仑一世在哪一年成为皇帝？",
+  "question_en": "In which year did Napoleon I become emperor?",
+  "options_zh": [
+    "1789年",
+    "1799年",
+    "1804年",
+    "1815年"
+  ],
+  "options_en": [
+    "1789",
+    "1799",
+    "1804",
+    "1815"
+  ],
+  "explanation_zh": "拿破仑·波拿巴于1804年在巴黎圣母院加冕后成为法兰西人的皇帝。",
+  "explanation_en": "Napoleon Bonaparte became Emperor of the French in 1804 after being crowned at Notre-Dame in Paris."
 },
 {
-  question: "Dans quelle ville les rois de France étaient-ils couronnés ?",
-  options: ["Paris", "Lyon", "Reims", "Bordeaux"],
-  answer: 2,
-  explanation: "Les rois de France étaient traditionnellement sacrés dans la cathédrale de Reims."
+  "question": "Dans quelle ville les rois de France étaient-ils couronnés ?",
+  "options": [
+    "Paris",
+    "Lyon",
+    "Reims",
+    "Bordeaux"
+  ],
+  "answer": 2,
+  "explanation": "Les rois de France étaient traditionnellement sacrés dans la cathédrale de Reims.",
+  "question_zh": "法国国王在哪个城市加冕？",
+  "question_en": "In which city were the kings of France crowned?",
+  "options_zh": [
+    "巴黎",
+    "里昂",
+    "兰斯",
+    "波尔多"
+  ],
+  "options_en": [
+    "Paris",
+    "Lyon",
+    "Reims",
+    "Bordeaux"
+  ],
+  "explanation_zh": "法国国王传统上在兰斯大教堂加冕。",
+  "explanation_en": "The kings of France were traditionally crowned in Reims Cathedral."
 },
 {
-  question: "Qui a peint \"La liberté guidant le peuple\" ?",
-  options: [
+  "question": "Qui a peint \"La liberté guidant le peuple\" ?",
+  "options": [
     "Eugène Delacroix",
     "Claude Monet",
     "Jacques-Louis David",
     "Gustave Courbet"
   ],
-  answer: 0,
-  explanation: "Le tableau \"La Liberté guidant le peuple\" a été peint par Eugène Delacroix en 1830."
+  "answer": 0,
+  "explanation": "Le tableau \"La Liberté guidant le peuple\" a été peint par Eugène Delacroix en 1830.",
+  "question_zh": "谁画了《自由引导人民》？",
+  "question_en": "Who painted \"Liberty Leading the People\"?",
+  "options_zh": [
+    "欧仁·德拉克罗瓦",
+    "克洛德·莫奈",
+    "雅克-路易·大卫",
+    "古斯塔夫·库尔贝"
+  ],
+  "options_en": [
+    "Eugène Delacroix",
+    "Claude Monet",
+    "Jacques-Louis David",
+    "Gustave Courbet"
+  ],
+  "explanation_zh": "《自由引导人民》是欧仁·德拉克罗瓦于1830年创作的画作。",
+  "explanation_en": "The painting \"Liberty Leading the People\" was painted by Eugène Delacroix in 1830."
 },
 {
-  question: "La contraception :",
-  options: [
+  "question": "La contraception :",
+  "options": [
     "Est accessible aux mineures sans autorisation parentale et gratuitement",
     "Nécessite l'accord des deux parents pour une mineure",
     "Est interdite en France",
     "N'est remboursée que pour les majeures"
   ],
-  answer: 0,
-  explanation: "En France, les mineures peuvent accéder à la contraception gratuitement et sans autorisation parentale dans certains centres de santé."
+  "answer": 0,
+  "explanation": "En France, les mineures peuvent accéder à la contraception gratuitement et sans autorisation parentale dans certains centres de santé.",
+  "question_zh": "避孕：",
+  "question_en": "Contraception:",
+  "options_zh": [
+    "未成年女性无需父母授权即可免费获得",
+    "未成年女性需要父母双方同意",
+    "在法国被禁止",
+    "只为成年女性报销"
+  ],
+  "options_en": [
+    "Is accessible to minor girls without parental authorisation and free of charge",
+    "Requires the agreement of both parents for a minor girl",
+    "Is prohibited in France",
+    "Is reimbursed only for adult women"
+  ],
+  "explanation_zh": "在法国，未成年女性可以在某些卫生中心免费获得避孕用品，无需父母授权。",
+  "explanation_en": "In France, minor girls can access contraception free of charge and without parental authorisation in certain health centres."
 },
 {
-  question: "L'instruction des enfants est obligatoire de :",
-  options: ["3 à 16 ans", "6 à 14 ans", "2 à 18 ans", "4 à 12 ans"],
-  answer: 0,
-  explanation: "Depuis 2019, l'instruction est obligatoire en France pour les enfants de 3 à 16 ans."
+  "question": "L'instruction des enfants est obligatoire de :",
+  "options": [
+    "3 à 16 ans",
+    "6 à 14 ans",
+    "2 à 18 ans",
+    "4 à 12 ans"
+  ],
+  "answer": 0,
+  "explanation": "Depuis 2019, l'instruction est obligatoire en France pour les enfants de 3 à 16 ans.",
+  "question_zh": "儿童义务教育年龄是：",
+  "question_en": "Children's schooling is compulsory from:",
+  "options_zh": [
+    "3岁到16岁",
+    "6岁到14岁",
+    "2岁到18岁",
+    "4岁到12岁"
+  ],
+  "options_en": [
+    "3 to 16 years old",
+    "6 to 14 years old",
+    "2 to 18 years old",
+    "4 to 12 years old"
+  ],
+  "explanation_zh": "自2019年以来，法国3岁至16岁儿童必须接受教育。",
+  "explanation_en": "Since 2019, schooling has been compulsory in France for children aged 3 to 16."
 }
 ];
-const questions_resident = [{
-  question: "La Constitution française établit « Liberté, Égalité, Fraternité » comme devise de la France. En quelle année la Constitution a-t-elle été adoptée ?",
-  options: ["1798", "1958", "1962", "1944"],
-  answer: 1,
-  explanation: "La Constitution actuelle de la France a été adoptée en 1958 et marque le début de la Ve République."
+const questions_resident = [
+{
+  "question": "La Constitution française établit « Liberté, Égalité, Fraternité » comme devise de la France. En quelle année la Constitution a-t-elle été adoptée ?",
+  "options": [
+    "1798",
+    "1958",
+    "1962",
+    "1944"
+  ],
+  "answer": 1,
+  "explanation": "La Constitution actuelle de la France a été adoptée en 1958 et marque le début de la Ve République.",
+  "question_zh": "法国宪法确立“自由、平等、博爱”为法国的格言。宪法是在哪一年通过的？",
+  "question_en": "The French Constitution establishes \"Liberty, Equality, Fraternity\" as France's motto. In which year was the Constitution adopted?",
+  "options_zh": [
+    "1798年",
+    "1958年",
+    "1962年",
+    "1944年"
+  ],
+  "options_en": [
+    "1798",
+    "1958",
+    "1962",
+    "1944"
+  ],
+  "explanation_zh": "法国现行宪法于1958年通过，标志着第五共和国的开始。",
+  "explanation_en": "France's current Constitution was adopted in 1958 and marks the beginning of the Fifth Republic."
 },
 {
-  question: "Qu'est-ce que la laïcité?",
-  options: [
+  "question": "Qu'est-ce que la laïcité?",
+  "options": [
     "garantit la liberté de conscience pour tous",
     "Interdit toute forme de prosélytisme dans tous les lieux.",
     "Signifie uniquement que l’État ne finance aucune religion.",
     "Garantit la liberté de religion à tous, mais ne reconnaît pas le droit de ne pas croire."
   ],
-  answer: 0,
-  explanation: "La laïcité garantit la liberté de conscience : chacun est libre de croire, de ne pas croire ou de changer de religion."
+  "answer": 0,
+  "explanation": "La laïcité garantit la liberté de conscience : chacun est libre de croire, de ne pas croire ou de changer de religion.",
+  "question_zh": "什么是世俗主义（laïcité）？",
+  "question_en": "What is secularism (laïcité)?",
+  "options_zh": [
+    "保障所有人的良心自由",
+    "禁止在所有场所进行任何形式的传教。",
+    "仅意味着国家不资助任何宗教。",
+    "保障所有人的宗教自由，但不承认不信仰的权利。"
+  ],
+  "options_en": [
+    "Guarantees freedom of conscience for everyone",
+    "Prohibits all forms of proselytising in all places.",
+    "Means only that the State does not finance any religion.",
+    "Guarantees freedom of religion to everyone, but does not recognise the right not to believe."
+  ],
+  "explanation_zh": "世俗主义保障良心自由：每个人都可以自由地信仰、不信仰或改变宗教。",
+  "explanation_en": "Secularism guarantees freedom of conscience: everyone is free to believe, not to believe, or to change religion."
 },
 {
-  question: "Madame X et Monsieur Y occupent des postes similaires dans la même entreprise. Laquelle des situations suivantes n’est pas conforme au principe d’égalité ?",
-  options: [
+  "question": "Madame X et Monsieur Y occupent des postes similaires dans la même entreprise. Laquelle des situations suivantes n’est pas conforme au principe d’égalité ?",
+  "options": [
     "Monsieur Y perçoit un salaire plus élevé que Madame X en raison d’une expérience professionnelle plus importante.",
     "Bien que Madame X soit en situation de handicap, elle bénéficie des mêmes conditions de travail et de traitement que Monsieur Y.",
     "Le congé maternité de Madame X est plus long que le congé de Monsieur Y.",
     "Le salaire de Madame X est réduit en raison de ses opinions politiques différentes de celles de son employeur"
   ],
-  answer: 3,
-  explanation: "En France, discriminer un salarié pour ses opinions politiques est interdit par la loi."
+  "answer": 3,
+  "explanation": "En France, discriminer un salarié pour ses opinions politiques est interdit par la loi.",
+  "question_zh": "X女士和Y先生在同一家公司担任类似职位。以下哪种情况不符合平等原则？",
+  "question_en": "Ms X and Mr Y hold similar positions in the same company. Which of the following situations is not consistent with the principle of equality?",
+  "options_zh": [
+    "Y先生因职业经验更丰富而获得比X女士更高的工资。",
+    "尽管X女士身有残疾，她享有与Y先生相同的工作条件和待遇。",
+    "X女士的产假比Y先生的假期更长。",
+    "X女士的工资因其政治观点与雇主不同而被削减"
+  ],
+  "options_en": [
+    "Mr Y receives a higher salary than Ms X because of greater professional experience.",
+    "Although Ms X has a disability, she enjoys the same working conditions and treatment as Mr Y.",
+    "Ms X's maternity leave is longer than Mr Y's leave.",
+    "Ms X's salary is reduced because her political opinions differ from her employer's"
+  ],
+  "explanation_zh": "在法国，法律禁止因政治观点歧视员工。",
+  "explanation_en": "In France, discriminating against an employee because of their political opinions is prohibited by law."
 },
 {
-  question: "Monsieur Y se rend à la préfecture pour effectuer une démarche concernant son permis de conduire. Il souhaite être reçu par un agent qui partage la religion bouddhiste afin d’échanger avec lui. Laquelle des propositions suivantes est correcte ?",
-  options: [
+  "question": "Monsieur Y se rend à la préfecture pour effectuer une démarche concernant son permis de conduire. Il souhaite être reçu par un agent qui partage la religion bouddhiste afin d’échanger avec lui. Laquelle des propositions suivantes est correcte ?",
+  "options": [
     "Il a le droit de choisir, car il est possible de discuter librement de sa religion dans un service public.",
     "Il n’a pas le droit de choisir, car la religion ne peut pas être prise en compte dans un service public.",
     "Seuls les agents peuvent le choisir, car eux seuls ont le droit d’exprimer et de discuter de leur religion.",
     "Les agents ne peuvent pas le choisir, car ils n’ont pas le droit de discuter de religion dans l’exercice de leurs fonctions."
   ],
-  answer: 1,
-  explanation: "Dans les services publics, les agents doivent être neutres et la religion ne peut pas être un critère pour choisir un agent."
+  "answer": 1,
+  "explanation": "Dans les services publics, les agents doivent être neutres et la religion ne peut pas être un critère pour choisir un agent.",
+  "question_zh": "Y先生去省政府办理驾驶执照相关手续。他希望由一位信奉佛教的工作人员接待，以便与对方交流。以下哪项说法正确？",
+  "question_en": "Mr Y goes to the prefecture for a procedure concerning his driving licence. He wishes to be received by an official who follows the Buddhist religion so that he can talk with them. Which of the following statements is correct?",
+  "options_zh": [
+    "他有权选择，因为在公共服务部门可以自由谈论自己的宗教。",
+    "他无权选择，因为在公共服务部门不能考虑宗教因素。",
+    "只有工作人员可以作出选择，因为只有他们有权表达和谈论自己的宗教。",
+    "工作人员不能作出选择，因为他们在履行职责时无权谈论宗教。"
+  ],
+  "options_en": [
+    "He has the right to choose, because it is possible to discuss one's religion freely in a public service.",
+    "He does not have the right to choose, because religion cannot be taken into account in a public service.",
+    "Only officials can choose, because only they have the right to express and discuss their religion.",
+    "Officials cannot choose, because they do not have the right to discuss religion in the exercise of their duties."
+  ],
+  "explanation_zh": "在公共服务部门，工作人员必须保持中立，宗教不能成为选择工作人员的标准。",
+  "explanation_en": "In public services, officials must be neutral and religion cannot be a criterion for choosing an official."
 },
 {
-  question: "En France, la répudiation est :",
-  options: [
+  "question": "En France, la répudiation est :",
+  "options": [
     "Autorisée dès lors qu’il existe un motif valable.",
     "Autorisée uniquement pour certains groupes religieux.",
     "Totalement interdite par la loi.",
     "Autorisée sous certaines conditions."
   ],
-  answer: 2,
-  explanation: "La répudiation, c’est-à-dire le fait pour un époux de divorcer unilatéralement sans procédure judiciaire, n’est pas reconnue par le droit français."
+  "answer": 2,
+  "explanation": "La répudiation, c’est-à-dire le fait pour un époux de divorcer unilatéralement sans procédure judiciaire, n’est pas reconnue par le droit français.",
+  "question_zh": "在法国，休妻（répudiation）是：",
+  "question_en": "In France, repudiation is:",
+  "options_zh": [
+    "只要有正当理由就允许。",
+    "仅允许某些宗教团体实行。",
+    "被法律完全禁止。",
+    "在某些条件下允许。"
+  ],
+  "options_en": [
+    "Authorised as long as there is a valid reason.",
+    "Authorised only for certain religious groups.",
+    "Completely prohibited by law.",
+    "Authorised under certain conditions."
+  ],
+  "explanation_zh": "休妻，即配偶一方未经司法程序单方面离婚，不被法国法律承认。",
+  "explanation_en": "Repudiation, that is, one spouse divorcing unilaterally without judicial proceedings, is not recognised by French law."
 },
 {
-  question: "Qu’est-ce que État de droit ?",
-  options: [
+  "question": "Qu’est-ce que État de droit ?",
+  "options": [
     "Le droit est supérieur aux pouvoirs et aux autorités politiques",
     "Les droits du gouvernement sont protégés en priorité.",
     "Seuls les citoyens bénéficient de droits garantis par la loi.",
     "La loi peut être contournée par le pouvoir politique en cas de nécessité."
   ],
-  answer: 0,
-  explanation: "Dans un État de droit, toutes les autorités publiques doivent respecter la loi et les règles juridiques."
+  "answer": 0,
+  "explanation": "Dans un État de droit, toutes les autorités publiques doivent respecter la loi et les règles juridiques.",
+  "question_zh": "什么是法治国家？",
+  "question_en": "What is the rule of law (État de droit)?",
+  "options_zh": [
+    "法律高于政治权力和当局",
+    "政府的权利优先得到保护。",
+    "只有公民享有法律保障的权利。",
+    "政治权力在必要时可以绕过法律。"
+  ],
+  "options_en": [
+    "The law is superior to political powers and authorities",
+    "The government's rights are protected as a priority.",
+    "Only citizens enjoy rights guaranteed by law.",
+    "The law can be circumvented by political power when necessary."
+  ],
+  "explanation_zh": "在法治国家，所有公共当局都必须遵守法律和法律规则。",
+  "explanation_en": "In a State governed by the rule of law, all public authorities must respect the law and legal rules."
 },
 {
-  question: "Qu’est-ce que l’Hôtel de Matignon ?",
-  options: [
+  "question": "Qu’est-ce que l’Hôtel de Matignon ?",
+  "options": [
     "La résidence du chef du gouvernement.",
     "La résidence des sénateurs.",
     "La résidence des députés.",
     "La résidence d’un ministre important."
   ],
-  answer: 0,
-  explanation: "L’Hôtel de Matignon est la résidence officielle et le lieu de travail du Premier ministre français."
+  "answer": 0,
+  "explanation": "L’Hôtel de Matignon est la résidence officielle et le lieu de travail du Premier ministre français.",
+  "question_zh": "什么是马蒂尼翁府（Hôtel de Matignon）？",
+  "question_en": "What is the Hôtel de Matignon?",
+  "options_zh": [
+    "政府首脑的官邸。",
+    "参议员的官邸。",
+    "国民议会议员的官邸。",
+    "一位重要部长的官邸。"
+  ],
+  "options_en": [
+    "The residence of the head of government.",
+    "The residence of senators.",
+    "The residence of deputies.",
+    "The residence of an important minister."
+  ],
+  "explanation_zh": "马蒂尼翁府是法国总理的官邸和办公地点。",
+  "explanation_en": "The Hôtel de Matignon is the official residence and workplace of the French Prime Minister."
 },
 {
-  question: "Quel traité a permis la création officielle de l’Union européenne ?",
-  options: [
+  "question": "Quel traité a permis la création officielle de l’Union européenne ?",
+  "options": [
     "Le traité de Rome",
     "Le traité de Maastricht",
     "Le traité de Lisbonne",
     "Le traité de Paris"
   ],
-  answer: 1,
-  explanation: "Le traité de Maastricht signé en 1992 a officiellement créé l’Union européenne."
+  "answer": 1,
+  "explanation": "Le traité de Maastricht signé en 1992 a officiellement créé l’Union européenne.",
+  "question_zh": "哪个条约正式创立了欧盟？",
+  "question_en": "Which treaty officially created the European Union?",
+  "options_zh": [
+    "《罗马条约》",
+    "《马斯特里赫特条约》",
+    "《里斯本条约》",
+    "《巴黎条约》"
+  ],
+  "options_en": [
+    "The Treaty of Rome",
+    "The Maastricht Treaty",
+    "The Lisbon Treaty",
+    "The Treaty of Paris"
+  ],
+  "explanation_zh": "1992年签署的《马斯特里赫特条约》正式创立了欧盟。",
+  "explanation_en": "The Maastricht Treaty, signed in 1992, officially created the European Union."
 },
 {
-  question: "Madame X souhaite interrompre sa grossesse. Elle est majeure.",
-  options: [
+  "question": "Madame X souhaite interrompre sa grossesse. Elle est majeure.",
+  "options": [
     "Elle doit obtenir le consentement de son mari .",
     "Elle doit obtenir le consentement de son père.",
     "Elle peut décider elle-même.",
     "Elle doit obtenir le consentement de son médecin traitant."
   ],
-  answer: 2,
-  explanation: "En France, une femme majeure peut décider seule d’interrompre sa grossesse dans le cadre légal de l’IVG."
+  "answer": 2,
+  "explanation": "En France, une femme majeure peut décider seule d’interrompre sa grossesse dans le cadre légal de l’IVG.",
+  "question_zh": "X女士希望终止妊娠。她已成年。",
+  "question_en": "Ms X wishes to terminate her pregnancy. She is an adult.",
+  "options_zh": [
+    "她必须获得丈夫的同意。",
+    "她必须获得父亲的同意。",
+    "她可以自己决定。",
+    "她必须获得主治医生的同意。"
+  ],
+  "options_en": [
+    "She must obtain her husband's consent.",
+    "She must obtain her father's consent.",
+    "She can decide herself.",
+    "She must obtain her GP's consent."
+  ],
+  "explanation_zh": "在法国，成年女性可以在自愿终止妊娠（IVG）的法律框架内自行决定终止妊娠。",
+  "explanation_en": "In France, an adult woman can decide on her own to terminate her pregnancy within the legal framework of voluntary termination of pregnancy (IVG)."
 },
 {
-  question: "Que doit faire une personne en cas d’accident ?",
-  options: [
+  "question": "Que doit faire une personne en cas d’accident ?",
+  "options": [
     "Apporter assistance et appeler les secours.",
     "Demander de l’aide à des amis.",
     "Partir immédiatement sans intervenir.",
     "Sortir son téléphone pour prendre des photos comme preuve."
   ],
-  answer: 0,
-  explanation: "La loi impose de porter assistance à une personne en danger et d’appeler les secours."
+  "answer": 0,
+  "explanation": "La loi impose de porter assistance à une personne en danger et d’appeler les secours.",
+  "question_zh": "发生事故时，一个人应该怎么做？",
+  "question_en": "What should a person do in the event of an accident?",
+  "options_zh": [
+    "提供帮助并呼叫救援。",
+    "向朋友求助。",
+    "立即离开，不予干预。",
+    "拿出手机拍照作为证据。"
+  ],
+  "options_en": [
+    "Provide assistance and call the emergency services.",
+    "Ask friends for help.",
+    "Leave immediately without intervening.",
+    "Take out their phone to take photos as evidence."
+  ],
+  "explanation_zh": "法律要求向处于危险中的人提供帮助并呼叫救援。",
+  "explanation_en": "The law requires assisting a person in danger and calling the emergency services."
 },
 {
-  question: "Concernant les droits individuels, quelle proposition est correcte ?",
-  options: [
+  "question": "Concernant les droits individuels, quelle proposition est correcte ?",
+  "options": [
     "La loi ne protège que les droits des citoyens .",
     "Les sont protégés par la loi mais peuvent comporter certaines limites.",
     "Les droits individuels ne peuvent jamais être limité par le gouvernement.",
     "Les droits individuels sont illimités et peuvent être exercés librement."
   ],
-  answer: 1,
-  explanation: "Les droits individuels sont protégés par la loi mais peuvent être limités pour protéger l’ordre public ou les droits des autres."
+  "answer": 1,
+  "explanation": "Les droits individuels sont protégés par la loi mais peuvent être limités pour protéger l’ordre public ou les droits des autres.",
+  "question_zh": "关于个人权利，以下哪项说法正确？",
+  "question_en": "Concerning individual rights, which statement is correct?",
+  "options_zh": [
+    "法律只保护公民的权利。",
+    "它们受法律保护，但可能有某些限制。",
+    "个人权利永远不能被政府限制。",
+    "个人权利是无限的，可以自由行使。"
+  ],
+  "options_en": [
+    "The law protects only citizens' rights.",
+    "They are protected by law but may be subject to certain limits.",
+    "Individual rights can never be limited by the government.",
+    "Individual rights are unlimited and can be exercised freely."
+  ],
+  "explanation_zh": "个人权利受法律保护，但为保护公共秩序或他人的权利，可以受到限制。",
+  "explanation_en": "Individual rights are protected by law but may be limited to protect public order or the rights of others."
 },
 {
-  question: "Madame X a insulté Madame Y. Que peut faire Madame Y ?",
-  options: [
+  "question": "Madame X a insulté Madame Y. Que peut faire Madame Y ?",
+  "options": [
     "Porter plainte auprès de la police.",
     "Demander à son mari d’intervenir.",
     "Insulter Madame X en retour.",
     "Demander à son père d’intervenir."
   ],
-  answer: 0,
-  explanation: "En cas d’insulte, la victime peut porter plainte auprès de la police."
+  "answer": 0,
+  "explanation": "En cas d’insulte, la victime peut porter plainte auprès de la police.",
+  "question_zh": "X女士辱骂了Y女士。Y女士可以怎么做？",
+  "question_en": "Ms X insulted Ms Y. What can Ms Y do?",
+  "options_zh": [
+    "向警方报案。",
+    "请她的丈夫出面干预。",
+    "回骂X女士。",
+    "请她的父亲出面干预。"
+  ],
+  "options_en": [
+    "File a complaint with the police.",
+    "Ask her husband to intervene.",
+    "Insult Ms X back.",
+    "Ask her father to intervene."
+  ],
+  "explanation_zh": "受到辱骂时，受害者可以向警方报案。",
+  "explanation_en": "In the event of an insult, the victim can file a complaint with the police."
 },
 {
-  question: "Jeter un mégot par terre est :",
-  options: [
+  "question": "Jeter un mégot par terre est :",
+  "options": [
     "Une infraction passible d’amende.",
     "Autorisé dans les lieux publics.",
     "Sans conséquence légale.",
     "Autorisé dans certains cas dans les parcs."
   ],
-  answer: 0,
-  explanation: "Jeter un mégot dans la rue est interdit et peut entraîner une amende."
+  "answer": 0,
+  "explanation": "Jeter un mégot dans la rue est interdit et peut entraîner une amende.",
+  "question_zh": "把烟头扔在地上是：",
+  "question_en": "Throwing a cigarette butt on the ground is:",
+  "options_zh": [
+    "可处以罚款的违法行为。",
+    "在公共场所允许的。",
+    "没有法律后果的。",
+    "在某些情况下在公园里允许的。"
+  ],
+  "options_en": [
+    "An offence punishable by a fine.",
+    "Authorised in public places.",
+    "Without legal consequences.",
+    "Authorised in certain cases in parks."
+  ],
+  "explanation_zh": "在街上扔烟头是被禁止的，并可能导致罚款。",
+  "explanation_en": "Throwing a cigarette butt in the street is prohibited and can lead to a fine."
 },
 {
-  question: "En France, payer des impôts est :",
-  options: [
+  "question": "En France, payer des impôts est :",
+  "options": [
     "Une obligation pour toutes les personnes résidant en France.",
     "Une obligation uniquement pour les personnes de nationalité française.",
     "Non obligatoire pour les personnes sans titre de séjour légal.",
     "Une obligation pour toutes les personnes qui perçoivent des revenus imposables en France."
   ],
-  answer: 3,
-  explanation: "Toute personne ayant des revenus imposables en France doit payer des impôts selon la loi."
+  "answer": 3,
+  "explanation": "Toute personne ayant des revenus imposables en France doit payer des impôts selon la loi.",
+  "question_zh": "在法国，纳税是：",
+  "question_en": "In France, paying taxes is:",
+  "options_zh": [
+    "所有居住在法国的人的义务。",
+    "仅法国国籍人士的义务。",
+    "对没有合法居留许可的人不是强制性的。",
+    "所有在法国获得应税收入的人的义务。"
+  ],
+  "options_en": [
+    "An obligation for all people residing in France.",
+    "An obligation only for people of French nationality.",
+    "Not mandatory for people without a legal residence permit.",
+    "An obligation for all people who receive taxable income in France."
+  ],
+  "explanation_zh": "任何在法国有应税收入的人都必须依法纳税。",
+  "explanation_en": "Anyone with taxable income in France must pay taxes in accordance with the law."
 },
 {
-  question: "Depuis quand les Français élisent-ils le président de la République au suffrage?",
-  options: ["1981", "1798", "1962", "1944"],
-  answer: 2,
-  explanation: "Depuis la réforme constitutionnelle de 1962, le président de la République est élu au suffrage universel direct."
+  "question": "Depuis quand les Français élisent-ils le président de la République au suffrage?",
+  "options": [
+    "1981",
+    "1798",
+    "1962",
+    "1944"
+  ],
+  "answer": 2,
+  "explanation": "Depuis la réforme constitutionnelle de 1962, le président de la République est élu au suffrage universel direct.",
+  "question_zh": "自何时起法国人通过普选选举共和国总统？",
+  "question_en": "Since when have the French elected the President of the Republic by universal suffrage?",
+  "options_zh": [
+    "1981年",
+    "1798年",
+    "1962年",
+    "1944年"
+  ],
+  "options_en": [
+    "1981",
+    "1798",
+    "1962",
+    "1944"
+  ],
+  "explanation_zh": "自1962年宪法改革以来，共和国总统由直接普选产生。",
+  "explanation_en": "Since the constitutional reform of 1962, the President of the Republic has been elected by direct universal suffrage."
 },
 {
-  question: "Où a eu lieu le débarquement en 1944",
-  options: ["À Paris", "À Lille", "À Dunkerque", "À Normandie"],
-  answer: 3,
-  explanation: "Le débarquement du 6 juin 1944 a eu lieu en Normandie pendant la Seconde Guerre mondiale."
+  "question": "Où a eu lieu le débarquement en 1944",
+  "options": [
+    "À Paris",
+    "À Lille",
+    "À Dunkerque",
+    "À Normandie"
+  ],
+  "answer": 3,
+  "explanation": "Le débarquement du 6 juin 1944 a eu lieu en Normandie pendant la Seconde Guerre mondiale.",
+  "question_zh": "1944年的登陆发生在哪里？",
+  "question_en": "Where did the landing take place in 1944?",
+  "options_zh": [
+    "在巴黎",
+    "在里尔",
+    "在敦刻尔克",
+    "在诺曼底"
+  ],
+  "options_en": [
+    "In Paris",
+    "In Lille",
+    "In Dunkirk",
+    "In Normandy"
+  ],
+  "explanation_zh": "1944年6月6日的登陆发生在第二次世界大战期间的诺曼底。",
+  "explanation_en": "The landing of 6 June 1944 took place in Normandy during the Second World War."
 },
 {
-  question: "Quelle île française se trouve dans l'océan Indien ?",
-  options: ["Guadeloupe", "La Corse", "La Réunion", "Guyane"],
-  answer: 2,
-  explanation: "La Réunion est une île française située dans l’océan Indien."
+  "question": "Quelle île française se trouve dans l'océan Indien ?",
+  "options": [
+    "Guadeloupe",
+    "La Corse",
+    "La Réunion",
+    "Guyane"
+  ],
+  "answer": 2,
+  "explanation": "La Réunion est une île française située dans l’océan Indien.",
+  "question_zh": "哪个法国岛屿位于印度洋？",
+  "question_en": "Which French island is in the Indian Ocean?",
+  "options_zh": [
+    "瓜德罗普",
+    "科西嘉岛",
+    "留尼汪岛",
+    "圭亚那"
+  ],
+  "options_en": [
+    "Guadeloupe",
+    "Corsica",
+    "Réunion",
+    "Guyana"
+  ],
+  "explanation_zh": "留尼汪岛是位于印度洋的法国岛屿。",
+  "explanation_en": "Réunion is a French island located in the Indian Ocean."
 },
 {
-  question: "Qui était Marguerite Yourcenar ?",
-  options: [
+  "question": "Qui était Marguerite Yourcenar ?",
+  "options": [
     "Une écrivaine française, première femme élue à l’Académie française.",
     "Une chanteuse célèbre en France.",
     "Une scientifique française spécialisée en biologie.",
     "Une peintre française du XXe siècle."
   ],
-  answer: 0,
-  explanation: "Marguerite Yourcenar est une grande écrivaine française et la première femme élue à l’Académie française en 1980."
+  "answer": 0,
+  "explanation": "Marguerite Yourcenar est une grande écrivaine française et la première femme élue à l’Académie française en 1980.",
+  "question_zh": "玛格丽特·尤瑟纳尔是谁？",
+  "question_en": "Who was Marguerite Yourcenar?",
+  "options_zh": [
+    "一位法国女作家，第一位当选法兰西学院院士的女性。",
+    "一位法国著名女歌手。",
+    "一位专攻生物学的法国女科学家。",
+    "一位20世纪的法国女画家。"
+  ],
+  "options_en": [
+    "A French writer, the first woman elected to the Académie française.",
+    "A famous singer in France.",
+    "A French scientist specialising in biology.",
+    "A 20th-century French painter."
+  ],
+  "explanation_zh": "玛格丽特·尤瑟纳尔是法国伟大的女作家，1980年成为第一位当选法兰西学院院士的女性。",
+  "explanation_en": "Marguerite Yourcenar was a great French writer and the first woman elected to the Académie française, in 1980."
 },
 {
-  question: "En France, concernant les consultations médicales, laquelle des affirmations suivantes est correcte ?",
-  options: [
+  "question": "En France, concernant les consultations médicales, laquelle des affirmations suivantes est correcte ?",
+  "options": [
     "Consulter son médecin traitant ne nécessite pas d’ordonnance.",
     "On peut obtenir n’importe quel médicament directement en pharmacie sans prescription",
     "Les consultations chez un spécialiste ne nécessitent jamais de rendez-vous",
     "Il est obligatoire de passer par l’hôpital pour toute consultation médicale."
   ],
-  answer: 0,
-  explanation: "On peut consulter son médecin traitant directement sans ordonnance préalable."
+  "answer": 0,
+  "explanation": "On peut consulter son médecin traitant directement sans ordonnance préalable.",
+  "question_zh": "在法国，关于医疗咨询，以下哪项说法正确？",
+  "question_en": "In France, concerning medical consultations, which of the following statements is correct?",
+  "options_zh": [
+    "看主治医生不需要处方。",
+    "可以在药房直接获得任何药物，无需处方",
+    "看专科医生从不需要预约",
+    "任何医疗咨询都必须通过医院。"
+  ],
+  "options_en": [
+    "Seeing your GP does not require a prescription.",
+    "You can obtain any medicine directly at the pharmacy without a prescription",
+    "Consultations with a specialist never require an appointment",
+    "It is mandatory to go through a hospital for any medical consultation."
+  ],
+  "explanation_zh": "可以直接看主治医生，无需事先处方。",
+  "explanation_en": "You can see your GP directly without a prior prescription."
 },
 {
-  question: "En France, concernant le travail, laquelle des affirmations suivantes est correcte ?",
-  options: [
+  "question": "En France, concernant le travail, laquelle des affirmations suivantes est correcte ?",
+  "options": [
     "Travailler sans déclaration à l’administration est légal.",
     "Tout salarié doit être déclaré par son employeur auprès de l’administration.",
     "On peut travailler sans contrat si l’on est majeur.",
     "Les heures supplémentaires ne doivent jamais être déclarées."
   ],
-  answer: 1,
-  explanation: "En France, tout salarié doit être déclaré par son employeur afin de respecter le droit du travail."
-}];
-const questions_multi = [{
-  question: "De quelle année date la Constitution française ?",
-  options: ["1798", "1958", "1962", "1944"],
-  answer: 1,
-  explanation: "La Constitution actuelle de la France date de 1958 et fonde la Ve République."
+  "answer": 1,
+  "explanation": "En France, tout salarié doit être déclaré par son employeur afin de respecter le droit du travail.",
+  "question_zh": "在法国，关于工作，以下哪项说法正确？",
+  "question_en": "In France, concerning work, which of the following statements is correct?",
+  "options_zh": [
+    "不向行政部门申报就工作是合法的。",
+    "每位雇员都必须由雇主向行政部门申报。",
+    "如果已成年，可以没有合同就工作。",
+    "加班时间永远不需要申报。"
+  ],
+  "options_en": [
+    "Working without declaring it to the administration is legal.",
+    "Every employee must be declared by their employer to the administration.",
+    "You can work without a contract if you are an adult.",
+    "Overtime must never be declared."
+  ],
+  "explanation_zh": "在法国，每位雇员都必须由雇主申报，以遵守劳动法。",
+  "explanation_en": "In France, every employee must be declared by their employer in order to comply with labour law."
+}
+];
+const questions_multi = [
+{
+  "question": "De quelle année date la Constitution française ?",
+  "options": [
+    "1798",
+    "1958",
+    "1962",
+    "1944"
+  ],
+  "answer": 1,
+  "explanation": "La Constitution actuelle de la France date de 1958 et fonde la Ve République.",
+  "question_zh": "法国宪法是哪一年的？",
+  "question_en": "What year does the French Constitution date from?",
+  "options_zh": [
+    "1798年",
+    "1958年",
+    "1962年",
+    "1944年"
+  ],
+  "options_en": [
+    "1798",
+    "1958",
+    "1962",
+    "1944"
+  ],
+  "explanation_zh": "法国现行宪法源于1958年，奠定了第五共和国。",
+  "explanation_en": "France's current Constitution dates from 1958 and founded the Fifth Republic."
 },
 {
-  question: "Quelles sont les couleurs du drapeau français?",
-  options: ["rouge, blanc et bleu", "rouge, vert et bleu", "blanc, noir et rouge", "rouge, blanc et vert"],
-  answer: 0,
-  explanation: "Le drapeau français est composé de trois couleurs : bleu, blanc et rouge."
+  "question": "Quelles sont les couleurs du drapeau français?",
+  "options": [
+    "rouge, blanc et bleu",
+    "rouge, vert et bleu",
+    "blanc, noir et rouge",
+    "rouge, blanc et vert"
+  ],
+  "answer": 0,
+  "explanation": "Le drapeau français est composé de trois couleurs : bleu, blanc et rouge.",
+  "question_zh": "法国国旗的颜色是什么？",
+  "question_en": "What are the colours of the French flag?",
+  "options_zh": [
+    "红、白、蓝",
+    "红、绿、蓝",
+    "白、黑、红",
+    "红、白、绿"
+  ],
+  "options_en": [
+    "Red, white and blue",
+    "Red, green and blue",
+    "White, black and red",
+    "Red, white and green"
+  ],
+  "explanation_zh": "法国国旗由三种颜色组成：蓝、白、红。",
+  "explanation_en": "The French flag is made up of three colours: blue, white and red."
 },
 {
-  question: "Qu'est-ce que la laïcité?",
-  options: [
+  "question": "Qu'est-ce que la laïcité?",
+  "options": [
     "une religion officielle de la France",
     "la séparation de l’État et des religions",
     "une fête nationale française",
     "une loi sur la langue française"
   ],
-  answer: 1,
-  explanation: "La laïcité garantit la séparation de l'État et des religions ainsi que la liberté de conscience."
+  "answer": 1,
+  "explanation": "La laïcité garantit la séparation de l'État et des religions ainsi que la liberté de conscience.",
+  "question_zh": "什么是世俗主义（laïcité）？",
+  "question_en": "What is secularism (laïcité)?",
+  "options_zh": [
+    "法国的一种官方宗教",
+    "国家与宗教分离",
+    "法国的一个全国性节日",
+    "一项关于法语的法律"
+  ],
+  "options_en": [
+    "An official religion of France",
+    "The separation of the State and religions",
+    "A French national holiday",
+    "A law on the French language"
+  ],
+  "explanation_zh": "世俗主义保障国家与宗教分离以及良心自由。",
+  "explanation_en": "Secularism guarantees the separation of the State and religions as well as freedom of conscience."
 },
 {
-  question: "En France, avoir plusieurs femmes est :",
-  options: ["obligatoire", "autorisé", "interdit", "normal"],
-  answer: 2,
-  explanation: "La polygamie est interdite par la loi en France."
+  "question": "En France, avoir plusieurs femmes est :",
+  "options": [
+    "obligatoire",
+    "autorisé",
+    "interdit",
+    "normal"
+  ],
+  "answer": 2,
+  "explanation": "La polygamie est interdite par la loi en France.",
+  "question_zh": "在法国，娶多个妻子是：",
+  "question_en": "In France, having several wives is:",
+  "options_zh": [
+    "强制性的",
+    "允许的",
+    "禁止的",
+    "正常的"
+  ],
+  "options_en": [
+    "Mandatory",
+    "Authorised",
+    "Prohibited",
+    "Normal"
+  ],
+  "explanation_zh": "一夫多妻在法国被法律禁止。",
+  "explanation_en": "Polygamy is prohibited by law in France."
 },
 {
-  question: "Madame X et Monsieur Y font le même travail dans une entreprise. En France, leur salaire est :",
-  options: [
+  "question": "Madame X et Monsieur Y font le même travail dans une entreprise. En France, leur salaire est :",
+  "options": [
     "le même",
     "différent parce qu’ils n’ont pas le même âge",
     "différent parce qu’ils n’ont pas le même sexe",
     "différent sans raison"
   ],
-  answer: 0,
-  explanation: "En France, l’égalité salariale entre les femmes et les hommes est un principe inscrit dans la loi."
+  "answer": 0,
+  "explanation": "En France, l’égalité salariale entre les femmes et les hommes est un principe inscrit dans la loi.",
+  "question_zh": "X女士和Y先生在一家公司做同样的工作。在法国，他们的工资是：",
+  "question_en": "Ms X and Mr Y do the same work in a company. In France, their salary is:",
+  "options_zh": [
+    "相同的",
+    "不同的，因为他们年龄不同",
+    "不同的，因为他们性别不同",
+    "无理由地不同"
+  ],
+  "options_en": [
+    "The same",
+    "Different because they are not the same age",
+    "Different because they are not the same sex",
+    "Different for no reason"
+  ],
+  "explanation_zh": "在法国，男女同工同酬是写入法律的原则。",
+  "explanation_en": "In France, equal pay for women and men is a principle enshrined in law."
 },
 {
-  question: "Le Parlement est composé :",
-  options: [
+  "question": "Le Parlement est composé :",
+  "options": [
     "de députés et de sénateurs",
     "de juges et de policiers",
     "de professeurs et d’élèves",
     "du président et du Premier ministre"
   ],
-  answer: 0,
-  explanation: "Le Parlement français est composé de l’Assemblée nationale et du Sénat."
+  "answer": 0,
+  "explanation": "Le Parlement français est composé de l’Assemblée nationale et du Sénat.",
+  "question_zh": "议会由以下人员组成：",
+  "question_en": "Parliament is composed of:",
+  "options_zh": [
+    "国民议会议员和参议员",
+    "法官和警察",
+    "教师和学生",
+    "总统和总理"
+  ],
+  "options_en": [
+    "Deputies and senators",
+    "Judges and police officers",
+    "Teachers and pupils",
+    "The President and the Prime Minister"
+  ],
+  "explanation_zh": "法国议会由国民议会和参议院组成。",
+  "explanation_en": "The French Parliament is composed of the National Assembly and the Senate."
 },
 {
-  question: "Un ministre ne respecte pas la loi. En France :",
-  options: [
+  "question": "Un ministre ne respecte pas la loi. En France :",
+  "options": [
     "il ne reçoit pas de punition",
     "il reçoit une punition seulement dans certains cas",
     "il peut décider de ne pas recevoir de punition",
     "il reçoit la même punition que les citoyens"
   ],
-  answer: 3,
-  explanation: "En France, tous les citoyens sont égaux devant la loi, y compris les ministres."
+  "answer": 3,
+  "explanation": "En France, tous les citoyens sont égaux devant la loi, y compris les ministres.",
+  "question_zh": "一位部长不遵守法律。在法国：",
+  "question_en": "A minister does not respect the law. In France:",
+  "options_zh": [
+    "他不受惩罚",
+    "他只在某些情况下受惩罚",
+    "他可以决定不受惩罚",
+    "他受到与公民相同的惩罚"
+  ],
+  "options_en": [
+    "He receives no punishment",
+    "He receives a punishment only in certain cases",
+    "He can decide not to receive a punishment",
+    "He receives the same punishment as citizens"
+  ],
+  "explanation_zh": "在法国，所有公民在法律面前一律平等，包括部长。",
+  "explanation_en": "In France, all citizens are equal before the law, including ministers."
 },
 {
-  question: "Quel traité a permis la création officielle de l’Union européenne ?",
-  options: [
+  "question": "Quel traité a permis la création officielle de l’Union européenne ?",
+  "options": [
     "le traité de Rome",
     "le traité de Maastricht",
     "le traité de Lisbonne",
     "le traité de Paris"
   ],
-  answer: 1,
-  explanation: "Le traité de Maastricht signé en 1992 a créé officiellement l’Union européenne."
+  "answer": 1,
+  "explanation": "Le traité de Maastricht signé en 1992 a créé officiellement l’Union européenne.",
+  "question_zh": "哪个条约正式创立了欧盟？",
+  "question_en": "Which treaty officially created the European Union?",
+  "options_zh": [
+    "《罗马条约》",
+    "《马斯特里赫特条约》",
+    "《里斯本条约》",
+    "《巴黎条约》"
+  ],
+  "options_en": [
+    "The Treaty of Rome",
+    "The Maastricht Treaty",
+    "The Lisbon Treaty",
+    "The Treaty of Paris"
+  ],
+  "explanation_zh": "1992年签署的《马斯特里赫特条约》正式创立了欧盟。",
+  "explanation_en": "The Maastricht Treaty, signed in 1992, officially created the European Union."
 },
 {
-  question: "De quelle année date la Déclaration des droits de l’homme et du citoyen ?",
-  options: ["1789", "1905", "1944", "1952"],
-  answer: 0,
-  explanation: "La Déclaration des droits de l’homme et du citoyen a été adoptée en 1789 pendant la Révolution française."
+  "question": "De quelle année date la Déclaration des droits de l’homme et du citoyen ?",
+  "options": [
+    "1789",
+    "1905",
+    "1944",
+    "1952"
+  ],
+  "answer": 0,
+  "explanation": "La Déclaration des droits de l’homme et du citoyen a été adoptée en 1789 pendant la Révolution française.",
+  "question_zh": "《人权和公民权宣言》是哪一年的？",
+  "question_en": "What year does the Declaration of the Rights of Man and of the Citizen date from?",
+  "options_zh": [
+    "1789年",
+    "1905年",
+    "1944年",
+    "1952年"
+  ],
+  "options_en": [
+    "1789",
+    "1905",
+    "1944",
+    "1952"
+  ],
+  "explanation_zh": "《人权和公民权宣言》于1789年法国大革命期间通过。",
+  "explanation_en": "The Declaration of the Rights of Man and of the Citizen was adopted in 1789 during the French Revolution."
 },
 {
-  question: "Que doit faire une personne en cas d’accident ?",
-  options: [
+  "question": "Que doit faire une personne en cas d’accident ?",
+  "options": [
     "partir sans aider",
     "Demander de l’aide à des amis.",
     "prendre une photo et poster sur les réseaux sociaux",
     "appeler les secours (le 15, le 17 ou le 18)"
   ],
-  answer: 3,
-  explanation: "En cas d’accident, il faut appeler les secours : 15 (SAMU), 17 (police) ou 18 (pompiers)."
+  "answer": 3,
+  "explanation": "En cas d’accident, il faut appeler les secours : 15 (SAMU), 17 (police) ou 18 (pompiers).",
+  "question_zh": "发生事故时，一个人应该怎么做？",
+  "question_en": "What should a person do in the event of an accident?",
+  "options_zh": [
+    "离开而不帮忙",
+    "向朋友求助。",
+    "拍照并发布到社交网络上",
+    "呼叫救援（15、17或18）"
+  ],
+  "options_en": [
+    "Leave without helping",
+    "Ask friends for help.",
+    "Take a photo and post it on social media",
+    "Call the emergency services (15, 17 or 18)"
+  ],
+  "explanation_zh": "发生事故时，必须呼叫救援：15（急救医疗服务 SAMU）、17（警察）或18（消防员）。",
+  "explanation_en": "In the event of an accident, you must call the emergency services: 15 (SAMU), 17 (police) or 18 (fire brigade)."
 },
 {
-  question: "Une femme peut avorter :",
-  options: [
+  "question": "Une femme peut avorter :",
+  "options": [
     "seulement si elle est mariée",
     "quand elle veut, sans limite",
     "seulement si elle a un enfant",
     "légalement en France jusqu’à 14 semaines de grossesse"
   ],
-  answer: 3,
-  explanation: "En France, l’interruption volontaire de grossesse (IVG) est autorisée jusqu’à 14 semaines de grossesse."
+  "answer": 3,
+  "explanation": "En France, l’interruption volontaire de grossesse (IVG) est autorisée jusqu’à 14 semaines de grossesse.",
+  "question_zh": "女性可以堕胎：",
+  "question_en": "A woman can have an abortion:",
+  "options_zh": [
+    "仅当她已婚时",
+    "随时，无限制",
+    "仅当她已有一个孩子时",
+    "在法国合法地在怀孕14周以内"
+  ],
+  "options_en": [
+    "Only if she is married",
+    "Whenever she wants, without limit",
+    "Only if she has a child",
+    "Legally in France up to 14 weeks of pregnancy"
+  ],
+  "explanation_zh": "在法国，自愿终止妊娠（IVG）允许在怀孕14周以内进行。",
+  "explanation_en": "In France, voluntary termination of pregnancy (IVG) is authorised up to 14 weeks of pregnancy."
 },
 {
-  question: "Madame X a insulté Madame Y. Que peut faire Madame Y ?",
-  options: [
+  "question": "Madame X a insulté Madame Y. Que peut faire Madame Y ?",
+  "options": [
     "Porter plainte auprès de la police.",
     "Demander à son mari d’intervenir.",
     "Insulter Madame X en retour.",
     "Demander à son père d’intervenir."
   ],
-  answer: 0,
-  explanation: "En cas d’insulte, la victime peut porter plainte auprès de la police."
+  "answer": 0,
+  "explanation": "En cas d’insulte, la victime peut porter plainte auprès de la police.",
+  "question_zh": "X女士辱骂了Y女士。Y女士可以怎么做？",
+  "question_en": "Ms X insulted Ms Y. What can Ms Y do?",
+  "options_zh": [
+    "向警方报案。",
+    "请她的丈夫出面干预。",
+    "回骂X女士。",
+    "请她的父亲出面干预。"
+  ],
+  "options_en": [
+    "File a complaint with the police.",
+    "Ask her husband to intervene.",
+    "Insult Ms X back.",
+    "Ask her father to intervene."
+  ],
+  "explanation_zh": "受到辱骂时，受害者可以向警方报案。",
+  "explanation_en": "In the event of an insult, the victim can file a complaint with the police."
 },
 {
-  question: "Jeter des déchets dans la rue :",
-  options: [
+  "question": "Jeter des déchets dans la rue :",
+  "options": [
     "est interdit",
     "est permis dans le parc",
     "est permis quand il n’y a personne",
     "est permis à certaines heures"
   ],
-  answer: 0,
-  explanation: "Jeter des déchets dans la rue est interdit et peut être sanctionné par une amende."
+  "answer": 0,
+  "explanation": "Jeter des déchets dans la rue est interdit et peut être sanctionné par une amende.",
+  "question_zh": "在街上扔垃圾：",
+  "question_en": "Throwing rubbish in the street:",
+  "options_zh": [
+    "是禁止的",
+    "在公园里是允许的",
+    "在没人时是允许的",
+    "在某些时间是允许的"
+  ],
+  "options_en": [
+    "Is prohibited",
+    "Is allowed in the park",
+    "Is allowed when there is nobody around",
+    "Is allowed at certain times"
+  ],
+  "explanation_zh": "在街上扔垃圾是被禁止的，并可能受到罚款处罚。",
+  "explanation_en": "Throwing rubbish in the street is prohibited and can be punished by a fine."
 },
 {
-  question: "Madame X refuse de payer sa facture d’impôts. En France :",
-  options: [
+  "question": "Madame X refuse de payer sa facture d’impôts. En France :",
+  "options": [
     "c’est illégal et elle peut être punie",
     "c’est possible si son père est d’accord",
     "c’est possible si son mari est d’accord",
     "c’est possible si son entreprise est d’accord"
   ],
-  answer: 0,
-  explanation: "Le paiement des impôts est obligatoire en France. Ne pas les payer est illégal."
+  "answer": 0,
+  "explanation": "Le paiement des impôts est obligatoire en France. Ne pas les payer est illégal.",
+  "question_zh": "X女士拒绝支付税单。在法国：",
+  "question_en": "Ms X refuses to pay her tax bill. In France:",
+  "options_zh": [
+    "这是违法的，她可能受到处罚",
+    "如果她父亲同意，这是可以的",
+    "如果她丈夫同意，这是可以的",
+    "如果她公司同意，这是可以的"
+  ],
+  "options_en": [
+    "It is illegal and she can be punished",
+    "It is possible if her father agrees",
+    "It is possible if her husband agrees",
+    "It is possible if her company agrees"
+  ],
+  "explanation_zh": "在法国纳税是强制性的。不纳税是违法的。",
+  "explanation_en": "Paying taxes is mandatory in France. Not paying them is illegal."
 },
 {
-  question: "Le 11 novembre est un jour férié. À quoi correspond cette date ?",
-  options: [
+  "question": "Le 11 novembre est un jour férié. À quoi correspond cette date ?",
+  "options": [
     "le jour de Noël",
     "l’anniversaire de la Révolution française",
     "la fête des mères",
     "la fin de la Première Guerre mondiale"
   ],
-  answer: 3,
-  explanation: "Le 11 novembre commémore l’armistice de 1918 qui marque la fin de la Première Guerre mondiale."
+  "answer": 3,
+  "explanation": "Le 11 novembre commémore l’armistice de 1918 qui marque la fin de la Première Guerre mondiale.",
+  "question_zh": "11月11日是公共假日。这个日期对应什么？",
+  "question_en": "11 November is a public holiday. What does this date correspond to?",
+  "options_zh": [
+    "圣诞节",
+    "法国大革命周年纪念日",
+    "母亲节",
+    "第一次世界大战结束"
+  ],
+  "options_en": [
+    "Christmas Day",
+    "The anniversary of the French Revolution",
+    "Mother's Day",
+    "The end of the First World War"
+  ],
+  "explanation_zh": "11月11日纪念1918年停战，标志着第一次世界大战结束。",
+  "explanation_en": "11 November commemorates the Armistice of 1918, which marks the end of the First World War."
 },
 {
-  question: "Quelle île française se trouve dans l'océan Indien ?",
-  options: ["Guadeloupe", "La Corse", "La Réunion", "Guyane"],
-  answer: 2,
-  explanation: "La Réunion est une île française située dans l’océan Indien."
+  "question": "Quelle île française se trouve dans l'océan Indien ?",
+  "options": [
+    "Guadeloupe",
+    "La Corse",
+    "La Réunion",
+    "Guyane"
+  ],
+  "answer": 2,
+  "explanation": "La Réunion est une île française située dans l’océan Indien.",
+  "question_zh": "哪个法国岛屿位于印度洋？",
+  "question_en": "Which French island is in the Indian Ocean?",
+  "options_zh": [
+    "瓜德罗普",
+    "科西嘉岛",
+    "留尼汪岛",
+    "圭亚那"
+  ],
+  "options_en": [
+    "Guadeloupe",
+    "Corsica",
+    "Réunion",
+    "Guyana"
+  ],
+  "explanation_zh": "留尼汪岛是位于印度洋的法国岛屿。",
+  "explanation_en": "Réunion is a French island located in the Indian Ocean."
 },
 {
-  question: "Qui était Molière ?",
-  options: [
+  "question": "Qui était Molière ?",
+  "options": [
     "un écrivain et dramaturge français",
     "un un peintre",
     "un écrivain",
     "un scientifique"
   ],
-  answer: 0,
-  explanation: "Molière est un célèbre dramaturge et écrivain français du XVIIe siècle."
+  "answer": 0,
+  "explanation": "Molière est un célèbre dramaturge et écrivain français du XVIIe siècle.",
+  "question_zh": "莫里哀是谁？",
+  "question_en": "Who was Molière?",
+  "options_zh": [
+    "一位法国作家和剧作家",
+    "一位画家",
+    "一位作家",
+    "一位科学家"
+  ],
+  "options_en": [
+    "A French writer and playwright",
+    "A painter",
+    "A writer",
+    "A scientist"
+  ],
+  "explanation_zh": "莫里哀是17世纪著名的法国剧作家和作家。",
+  "explanation_en": "Molière was a famous French playwright and writer of the 17th century."
 },
 {
-  question: "Qu’est-ce que le Louvre ?",
-  options: [
+  "question": "Qu’est-ce que le Louvre ?",
+  "options": [
     "un musée à Paris",
     "un château où vit le président",
     "un stade de football",
     "une grande école"
   ],
-  answer: 0,
-  explanation: "Le Louvre est l’un des plus grands musées du monde, situé à Paris."
+  "answer": 0,
+  "explanation": "Le Louvre est l’un des plus grands musées du monde, situé à Paris.",
+  "question_zh": "卢浮宫是什么？",
+  "question_en": "What is the Louvre?",
+  "options_zh": [
+    "巴黎的一座博物馆",
+    "总统居住的城堡",
+    "一座足球场",
+    "一所大学校"
+  ],
+  "options_en": [
+    "A museum in Paris",
+    "A castle where the President lives",
+    "A football stadium",
+    "A grande école"
+  ],
+  "explanation_zh": "卢浮宫是世界上最大的博物馆之一，位于巴黎。",
+  "explanation_en": "The Louvre is one of the largest museums in the world, located in Paris."
 },
 {
-  question: "Ne pas envoyer un enfant de 8 ans à l’école en France :",
-  options: [
+  "question": "Ne pas envoyer un enfant de 8 ans à l’école en France :",
+  "options": [
     "est possible si l’enfant ne veut pas y aller",
     "est possible si les parents peuvent l’enseigner à la maison",
     "est interdit",
     "est possible si l’enfant ne parle pas français"
   ],
-  answer: 2,
-  explanation: "L’instruction est obligatoire en France pour les enfants de 3 à 16 ans."
+  "answer": 2,
+  "explanation": "L’instruction est obligatoire en France pour les enfants de 3 à 16 ans.",
+  "question_zh": "在法国不送8岁孩子上学：",
+  "question_en": "Not sending an 8-year-old child to school in France:",
+  "options_zh": [
+    "如果孩子不想去，是可以的",
+    "如果父母可以在家教他，是可以的",
+    "是禁止的",
+    "如果孩子不会说法语，是可以的"
+  ],
+  "options_en": [
+    "Is possible if the child does not want to go",
+    "Is possible if the parents can teach them at home",
+    "Is prohibited",
+    "Is possible if the child does not speak French"
+  ],
+  "explanation_zh": "在法国，3岁至16岁儿童必须接受教育。",
+  "explanation_en": "Schooling is compulsory in France for children aged 3 to 16."
 },
 {
-  question: "En France, pour le travail, quelle phrase est correcte ?",
-  options: [
+  "question": "En France, pour le travail, quelle phrase est correcte ?",
+  "options": [
     "On peut travailler sans dire à l’administration",
     "Tout salarié doit être déclaré par son employeur",
     "On peut travailler sans contrat si on est adulte",
     "Les heures supplémentaires ne doivent jamais être déclarées"
   ],
-  answer: 1,
-  explanation: "En France, tout salarié doit être déclaré légalement par son employeur."
-}];
+  "answer": 1,
+  "explanation": "En France, tout salarié doit être déclaré légalement par son employeur.",
+  "question_zh": "在法国，关于工作，哪句话正确？",
+  "question_en": "In France, concerning work, which sentence is correct?",
+  "options_zh": [
+    "可以不告知行政部门就工作",
+    "每位雇员都必须由雇主申报",
+    "如果已成年，可以没有合同就工作",
+    "加班时间永远不需要申报"
+  ],
+  "options_en": [
+    "You can work without telling the administration",
+    "Every employee must be declared by their employer",
+    "You can work without a contract if you are an adult",
+    "Overtime must never be declared"
+  ],
+  "explanation_zh": "在法国，每位雇员都必须由雇主依法申报。",
+  "explanation_en": "In France, every employee must be legally declared by their employer."
+}
+];
 
 
 let questions = [];
