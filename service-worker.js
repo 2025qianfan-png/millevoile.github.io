@@ -16,7 +16,7 @@
 // arrivent toujours de la même version, jamais de mélange
 // nouveau HTML + ancien JS après une montée de version.
 // ============================================================================
-const CACHE_NAME = 'civique-exam-v3.48-20261211';
+const CACHE_NAME = 'civique-exam-v3.49-20261211';
 const urlsToCache = [
   '/',
 
