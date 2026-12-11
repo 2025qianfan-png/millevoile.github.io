@@ -984,7 +984,8 @@
                         <select id="userRole" required>
                             <option value="admin" data-i18n="fa.roleAdmin">Administrateur</option>
                             <option value="teacher" data-i18n="fa.roleTeacher">Intervenant</option>
-                            <option value="stu" selected data-i18n="fa.roleStudent">Élève</option>
+                            <option value="stu_fr" selected data-i18n="fa.roleStudent">Élève (Français)</option>
+                            <option value="stu_all" data-i18n="fa.roleStudentAll">Élève (Français + Civique)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1292,7 +1293,7 @@
         }
 
         function getCreditBadge(credit, role) {
-            if (role !== 'stu') return '<span class="credit-none">—</span>';
+            if (role !== 'stu_fr' && role !== 'stu_all') return '<span class="credit-none">—</span>';
             var num = Number(credit) || 0;
             var cls = 'credit-none';
             if (num >= 20) cls = 'credit-high';
@@ -1303,7 +1304,9 @@
 
         function getRoleBadge(role) {
             var map = { 'admin': '<span class="badge badge-admin">👑 Admin</span>', 'teacher': '<span class="badge badge-teacher">👨‍🏫 Intervenant</span>',
-                'stu': '<span class="badge badge-stu">🎓 Élève</span>' };
+                'stu': '<span class="badge badge-stu">🎓 Élève</span>',
+                'stu_fr': '<span class="badge badge-stu">🎓 Élève</span>',
+                'stu_all': '<span class="badge badge-stu">🎓 Élève</span>' };
             return map[role] || role;
         }
 
@@ -1399,9 +1402,7 @@
         // ============================================================
         async function loadUsers() {
             try {
-                var supabase = window.supabaseAuth.getSupabaseClient();
-                var { data, error } = await supabase.from('french_users').select('*').order('name');
-                if (error) throw error;
+                var data = await window.supabaseAuth.getFrenchUsers();
                 allUsers = data || [];
 
                 var tbody = document.getElementById('usersTableBody');
@@ -1418,9 +1419,9 @@
                     html += '<td>' + getRoleBadge(u.role) + '</td>';
                     html += '<td><span class="type-tag ' + getTypeClass(u.type) + '">' + getTypeLabel(u.type) + '</span></td>';
                     html += '<td>' + (u.level || '-') + '</td>';
-                    html += '<td>' + getCreditBadge(u.credit, u.role) + '</td>';
+                    html += '<td>' + getCreditBadge(u.french_credit, u.role) + '</td>';
                     html += '<td><span class="password-cell">' + escapeHtml(u.password || '—') + '</span></td>';
-                    html += '<td>' + (u.timer ? formatDate(u.timer) : 'Illimité') + '</td>';
+                    html += '<td>' + (u.french_timer ? formatDate(u.french_timer) : 'Illimité') + '</td>';
                     html += '<td>';
                     html += '<button class="action-btn btn-edit" data-id="' + u.id +
                     '" data-action="edit-user"><i class="fas fa-edit"></i></button>';
@@ -1673,14 +1674,14 @@
             try {
                 var supabase = window.supabaseAuth.getSupabaseClient();
                 var [users, exams, courses, resources, registrations, progress] = await Promise.all([
-                    supabase.from('french_users').select('*', { count: 'exact', head: true }),
+                    window.supabaseAuth.getFrenchUsers(),
                     supabase.from('french_exams').select('*', { count: 'exact', head: true }),
-                    supabase.from('french_courses').select('*', { count: 'exact', head: true }),
+                    supabase.from('courses_v2').select('*', { count: 'exact', head: true }).eq('category', 'francais'),
                     supabase.from('french_resources').select('*', { count: 'exact', head: true }),
                     supabase.from('french_registrations').select('*', { count: 'exact', head: true }),
                     supabase.from('french_progress').select('*', { count: 'exact', head: true })
                 ]);
-                document.getElementById('totalUsers').textContent = users.count || 0;
+                document.getElementById('totalUsers').textContent = users.length || 0;
                 document.getElementById('totalExams').textContent = exams.count || 0;
                 document.getElementById('totalCourses').textContent = courses.count || 0;
                 document.getElementById('totalResources').textContent = resources.count || 0;
@@ -1693,14 +1694,14 @@
         // 更新下拉列表
         // ============================================================
         function updateSelects() {
-            var students = allUsers.filter(function(u) { return u.role === 'stu'; });
+            var students = allUsers.filter(function(u) { return u.role === 'stu_fr' || u.role === 'stu_all'; });
             var studentSelect = document.getElementById('courseStudent');
             if (studentSelect) {
                 var val = studentSelect.value;
                 studentSelect.innerHTML = '<option value="">' + t3('Sélectionner un élève', '请选择学生', 'Select a student') + '</option>';
                 for (var i = 0; i < students.length; i++) {
                     var s = students[i];
-                    studentSelect.innerHTML += '<option value="' + s.id + '">' + escapeHtml(s.name) + ' (' + (s.credit ||
+                    studentSelect.innerHTML += '<option value="' + s.id + '">' + escapeHtml(s.name) + ' (' + (s.french_credit ||
                         0) + 'h)</option>';
                 }
                 if (val) studentSelect.value = val;
@@ -1736,12 +1737,12 @@
             if (!user) return;
             document.getElementById('userId').value = user.id;
             document.getElementById('userName').value = user.name;
-            document.getElementById('userRole').value = user.role || 'stu';
+            document.getElementById('userRole').value = user.role || 'stu_fr';
             document.getElementById('userType').value = user.type || 'n';
             document.getElementById('userLevel').value = user.level || 'A1';
-            document.getElementById('userCredit').value = user.credit || 0;
-            if (user.timer) {
-                var d = new Date(user.timer);
+            document.getElementById('userCredit').value = user.french_credit || 0;
+            if (user.french_timer) {
+                var d = new Date(user.french_timer);
                 document.getElementById('userTimer').value = d.toISOString().slice(0, 16);
             } else {
                 document.getElementById('userTimer').value = '';
@@ -1761,23 +1762,24 @@
                 role: document.getElementById('userRole').value,
                 type: document.getElementById('userType').value,
                 level: document.getElementById('userLevel').value,
-                credit: parseInt(document.getElementById('userCredit').value) || 0,
-                timer: document.getElementById('userTimer').value || null
+                french_credit: parseInt(document.getElementById('userCredit').value) || 0,
+                french_timer: document.getElementById('userTimer').value || null
             };
             var password = document.getElementById('userPassword').value;
             if (password) data.password = password;
+            // Garder le module 'francais' (sinon l'enseignant disparait des
+            // listes cote francais, qui filtrent sur ce module).
+            var existingUser = id ? allUsers.find(function(u) { return u.id === id; }) : null;
+            var modules = (existingUser && existingUser.modules) ? existingUser.modules.slice() : [];
+            if (modules.indexOf('francais') === -1) modules.push('francais');
+            data.modules = modules;
 
-            var supabase = window.supabaseAuth.getSupabaseClient();
             var result;
             if (id) {
-                var { data: res, error } = await supabase.from('french_users').update(data).eq('id', id).select().single();
-                result = res;
-                if (error) result = null;
+                result = await window.supabaseAuth.updateFrenchUser(id, data);
             } else {
                 if (!data.password) { showToast(t3('Le mot de passe est requis', '需要填写密码', 'Password is required'), 'error'); return; }
-                var { data: res, error } = await supabase.from('french_users').insert([data]).select().single();
-                result = res;
-                if (error) result = null;
+                result = await window.supabaseAuth.createFrenchUser(data);
             }
             if (result) {
                 closeModal('userModal');
@@ -1889,8 +1891,8 @@
 
             if (!id && studentId) {
                 var student = allUsers.find(function(u) { return u.id === studentId; });
-                if (student && student.role === 'stu') {
-                    var currentCredit = student.credit || 0;
+                if (student && (student.role === 'stu_fr' || student.role === 'stu_all')) {
+                    var currentCredit = student.french_credit || 0;
                     if (currentCredit < duration) {
                         showToast(t3('Crédits insuffisants ! ' + student.name + ' n\'a que ' + currentCredit + 'h, ' + duration + 'h nécessaires', '课时不足！' + student.name + ' 仅有 ' + currentCredit + 'h，需要 ' + duration + 'h', 'Insufficient credits! ' + student.name + ' has only ' + currentCredit + 'h, ' + duration + 'h required'), 'error');
                         return;
@@ -2062,8 +2064,7 @@
             try {
                 switch (type) {
                     case 'user': {
-                        var { error } = await supabase.from('french_users').delete().eq('id', id);
-                        success = !error;
+                        success = await window.supabaseAuth.deleteFrenchUser(id);
                         if (success) { await loadUsers();
                             await updateStats();
                             showToast(t3('Utilisateur supprimé ✓', '用户已删除 ✓', 'User deleted ✓'), 'success'); }
@@ -2221,7 +2222,8 @@
                 "fa.resourceAddTitle": "Ajouter une ressource",
                 "fa.roleAdmin": "Administrateur",
                 "fa.roleLabel": "Rôle *",
-                "fa.roleStudent": "Élève",
+                "fa.roleStudent": "Élève (Français)",
+                "fa.roleStudentAll": "Élève (Français + Civique)",
                 "fa.roleTeacher": "Intervenant",
                 "fa.save": "Enregistrer",
                 "fa.loading": "Chargement...",
@@ -2309,7 +2311,8 @@
                 "fa.resourceAddTitle": "添加资源",
                 "fa.roleAdmin": "管理员",
                 "fa.roleLabel": "角色 *",
-                "fa.roleStudent": "学生",
+                "fa.roleStudent": "学生（仅法语）",
+                "fa.roleStudentAll": "学生（法语+公民）",
                 "fa.roleTeacher": "授课老师",
                 "fa.save": "保存",
                 "fa.loading": "加载中…",
@@ -2397,7 +2400,8 @@
                 "fa.resourceAddTitle": "Add a resource",
                 "fa.roleAdmin": "Administrator",
                 "fa.roleLabel": "Role *",
-                "fa.roleStudent": "Student",
+                "fa.roleStudent": "Student (French)",
+                "fa.roleStudentAll": "Student (French + Civic)",
                 "fa.roleTeacher": "Teacher",
                 "fa.save": "Save",
                 "fa.loading": "Loading...",
