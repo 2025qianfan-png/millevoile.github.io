@@ -546,12 +546,12 @@ function updateUIForUser() {
         const t = dict[currentLang];
 
         if (user.role === 'admin') {
-            roleMenu.innerHTML = `<a href="admin.html?token=${encodeURIComponent(token)}&from=francais"><i class="fas fa-cog"></i> ${t.roleAdmin || 'Administration'}</a>`;
+            roleMenu.innerHTML = `<a href="../french-admin.html?token=${token}&from=francais"><i class="fas fa-cog"></i> ${t.roleAdmin || 'Administration'}</a>`;
         } else if (user.role === 'teacher') {
-            roleMenu.innerHTML = `<a href="teacher.html?token=${encodeURIComponent(token)}"><i class="fas fa-chalkboard-user"></i> ${t.roleTeacher || 'Espace intervenant'}</a>`;
+            roleMenu.innerHTML = `<a href="../french-teacher.html?token=${token}"><i class="fas fa-chalkboard-user"></i> ${t.roleTeacher || 'Espace intervenant'}</a>`;
         } else if (user.role === 'stu' || user.role === 'stu_fr' || user.role === 'stu_all') {
-            roleMenu.innerHTML = `<a href="student.html?token=${encodeURIComponent(token)}"><i class="fas fa-user-graduate"></i> ${t.roleStudent || 'Espace étudiant'}</a>` +
-                `<a href="examen.html?token=${encodeURIComponent(token)}"><i class="fas fa-flag-checkered"></i> ${t.roleExam || 'Examen blanc'}</a>`;
+            roleMenu.innerHTML = `<a href="../french-student.html?token=${token}"><i class="fas fa-user-graduate"></i> ${t.roleStudent || 'Espace étudiant'}</a>` +
+                `<a href="/examen/?token=${token}"><i class="fas fa-flag-checkered"></i> ${t.roleExam || 'Examen blanc'}</a>`;
         } else {
             roleMenu.innerHTML = `<a href="#" onclick="showToast('${t.roleMemberLocked || 'Accès réservé aux membres'}', 'warning')"><i class="fas fa-info-circle"></i> ${t.roleMember || 'Devenir membre'}</a>`;
         }
@@ -644,8 +644,9 @@ function closeProfileModal() {
     document.getElementById('profileModal').classList.remove('show');
 }
 
-function updateProfile(event) {
+async function updateProfile(event) {
     event.preventDefault();
+    const currentPwd = document.getElementById('currentPassword').value;
     const newPwd = document.getElementById('newPassword').value;
     const confirmPwd = document.getElementById('confirmPassword').value;
     const errorEl = document.getElementById('profileError');
@@ -666,8 +667,28 @@ function updateProfile(event) {
         return;
     }
 
-    successEl.textContent = L('pwdUpdated');
-    successEl.style.display = 'block';
+    // Avant : le formulaire affichait « succes » sans rien enregistrer.
+    // Maintenant : on verifie le mot de passe actuel, puis on ecrit le
+    // nouveau mot de passe dans la table users.
+    try {
+        const user = currentUser || getCurrentUser();
+        if (!user || !user.name) throw new Error('no user');
+        const ok = await window.supabaseAuth.validateFrenchUser(user.name, currentPwd);
+        if (!ok) {
+            errorEl.textContent = L('errorMessage');
+            errorEl.style.display = 'block';
+            return;
+        }
+        const updated = await window.supabaseAuth.updateFrenchUser(user.userId || user.id, { password: newPwd });
+        if (!updated) throw new Error('update failed');
+        successEl.textContent = L('pwdUpdated');
+        successEl.style.display = 'block';
+    } catch (e) {
+        console.error('修改密码失败:', e);
+        errorEl.textContent = L('errorMessage');
+        errorEl.style.display = 'block';
+        return;
+    }
     document.getElementById('currentPassword').value = '';
     document.getElementById('newPassword').value = '';
     document.getElementById('confirmPassword').value = '';
@@ -851,19 +872,19 @@ function handleResourceClick(event, type) {
     const token = btoa(encodeURIComponent(JSON.stringify(tokenData)));
 
     if (type === 'writing') {
-        window.location.href = `ecriture.html?token=${encodeURIComponent(token)}`;
+        window.location.href = `/ecriture/?token=${token}`;
     } else if (type === 'grammar') {
-        window.location.href = `grammaire.html?token=${encodeURIComponent(token)}`;
+        window.location.href = `/grammaire/?token=${token}`;
     } else if (type === 'reading') {
-        window.location.href = `lecture.html?token=${encodeURIComponent(token)}`;
+        window.location.href = `/lecture/?token=${token}`;
     } else if (type === 'listening') {
-        window.location.href = `ecoute.html?token=${encodeURIComponent(token)}`;
+        window.location.href = `/ecoute/?token=${token}`;
     }else if (type === 'speaking') {
-    window.location.href = `tcf-oral.html?token=${encodeURIComponent(token)}`;
+    window.location.href = `/tcf-oral/?token=${token}`;
     } else if (type === 'mock') {
-        window.location.href = `examen.html?token=${encodeURIComponent(token)}`;
+        window.location.href = `/examen/?token=${token}`;
     } else {
-        window.location.href = `developpement.html?token=${encodeURIComponent(token)}&type=${type}`;
+        window.location.href = `/developpement/?token=${token}&type=${type}`;
     }
 }
 
