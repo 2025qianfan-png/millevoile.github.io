@@ -228,15 +228,15 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
   <div class="training-info-content">
     <div class="ti-head">
       <i class="fas fa-landmark-flag"></i>
-      <h2>Informations sur votre formation</h2>
-      <p>Informations sur le test et votre compte</p>
+      <h2 id="tiTitle">Informations sur votre formation</h2>
+      <p id="tiSub">Informations sur le test et votre compte</p>
     </div>
     <div class="ti-scroll">
       <div class="training-type-info" id="trainingTypeInfo"></div>
       <div class="access-days-info" id="accessDaysInfo" style="display: none;"></div>
       <div class="ti-tips">
-        <h3><i class="fas fa-lightbulb"></i> Conseils pour le test</h3>
-        <ul>
+        <h3 id="tiTipsTitle"><i class="fas fa-lightbulb"></i> Conseils pour le test</h3>
+        <ul id="tiTipsList">
           <li>Prenez votre temps, il n'y a pas de limite de temps</li>
           <li>Lisez attentivement chaque question</li>
           <li>Consultez les explications après chaque réponse</li>
@@ -246,7 +246,7 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
       </div>
     </div>
     <div class="alert-btns">
-      <button class="btn btn-primary" onclick="closeTrainingInfo()">
+      <button class="btn btn-primary" id="tiStartBtn" onclick="closeTrainingInfo()">
         <i class="fas fa-play-circle"></i> Commencer le test
       </button>
     </div>
@@ -452,107 +452,38 @@ function closeAlert() {
 function showTrainingInfo() {
     const trainingTypeInfo = document.getElementById('trainingTypeInfo');
     const accessDaysInfo = document.getElementById('accessDaysInfo');
+    renderTrainingInfoStatic();
 
-    let trainingHTML = '';
-    let difficultyNote = '';
-    let bankInfo = '';
+    var TI_TITLE = {fr:"Valeurs de la République et Laïcité", zh:"共和国价值观与政教分离", en:"Values of the Republic and Secularism"};
+    var TI_AUD = {
+        m: {aud:{fr:"Demandeurs de titre de séjour pluriannuel (2-4 ans)", zh:"2-4年居留许可申请者", en:"Multi-year residence permit applicants (2-4 years)"}, bank:{fr:"multi année", zh:"多年期居留题库", en:"Multi-year"}, note:{fr:"Questions adaptées à la compréhension des valeurs républicaines et du principe de laïcité pour les résidents.", zh:"针对性题目，帮助居民理解共和国价值观与政教分离原则。", en:"Targeted questions on understanding republican values and the principle of secularism, for residents."}, icon:"fa-passport"},
+        n: {aud:{fr:"Demandeurs de nationalité française", zh:"法国入籍申请者", en:"French nationality applicants"}, bank:{fr:"Nationalité", zh:"入籍题库", en:"Nationality"}, note:{fr:"Questions approfondies sur les fondements de la République, la devise et la laïcité.", zh:"深入题目，涵盖共和国的根基、格言与政教分离。", en:"In-depth questions on the foundations of the Republic, its motto and secularism."}, icon:"fa-flag"},
+        r: {aud:{fr:"Demandeurs de carte de résident de 10 ans", zh:"10年居留卡申请者", en:"10-year resident card applicants"}, bank:{fr:"Résident", zh:"10年居留卡题库", en:"Resident"}, note:{fr:"Questions sur l'intégration aux valeurs de la République et la compréhension de la laïcité.", zh:"考查融入共和国价值观与理解政教分离的情况。", en:"Questions on embracing the values of the Republic and understanding secularism."}, icon:"fa-id-card-alt"},
+        t: {aud:{fr:"Tous les demandeurs (accès complet)", zh:"所有申请者（完全访问权限）", en:"All applicants (full access)"}, bank:{fr:"Toutes les bases", zh:"所有题库", en:"All banks"}, note:{fr:"Vous avez accès à toutes les questions sur les valeurs de la République et la laïcité.", zh:"您可以做所有关于共和国价值观与政教分离的题目。", en:"You have access to all questions on the values of the Republic and secularism."}, icon:"fa-graduation-cap"},
+    };
+    var info = TI_AUD[studentInfo.type] || TI_AUD.t;
 
-    switch(studentInfo.type) {
-        case 'm':
-            trainingHTML = `
-                <h3><i class="fas fa-passport"></i> Formation : Valeurs de la République et Laïcité</h3>
-                <p><strong>Public visé :</strong> Demandeurs de titre de séjour pluriannuel (2-4 ans)</p>
-                <p><strong>Target audience :</strong> Multi-year residence permit applicants (2-4 years)</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 2-4年居留许可申请者
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> multi année</p>
-                <p><strong>题库来源：</strong> 多年期居留题库</p>
-            `;
-            difficultyNote = '<p><strong>Note :</strong> Questions adaptées à la compréhension des valeurs républicaines et du principe de laïcité pour les résidents.</p>';
-            break;
+    var html = '<h3><i class="fas ' + info.icon + '"></i> ' + T3({fr:'Formation : ', zh:'培训：', en:'Training: '}) + T3(TI_TITLE) + '</h3>'
+        + '<p><strong>' + T3({fr:'Public visé :', zh:'适用对象：', en:'Target audience:'}) + '</strong> ' + T3(info.aud) + '</p>'
+        + '<p><strong><i class="fas fa-database"></i> ' + T3({fr:'Base de questions :', zh:'题库来源：', en:'Question bank:'}) + '</strong> ' + T3(info.bank) + '</p>';
+    var note = T3(info.note);
+    if (note) html += '<p><strong>' + T3({fr:'Note :', zh:'备注：', en:'Note:'}) + '</strong> ' + note + '</p>';
+    html += '<div style="margin-top: 15px; padding: 12px; background-color: rgba(0, 64, 128, 0.08); border-radius: 6px;">'
+        + '<p style="margin-bottom: 8px;"><strong><i class="fas fa-question-circle"></i> ' + T3({fr:'Test spécialisé :', zh:'专项测试：', en:'Specialized test:'}) + '</strong></p>';
+    html += '<p>\u2022 ' + T3({fr:"20 questions sur les valeurs de la République et la laïcité", zh:"20道题关于共和国价值观和政教分离", en:"20 questions on the values of the Republic and secularism"}) + '</p>';
+    html += '<p>\u2022 ' + T3({fr:"Pas de limite de temps", zh:"无时间限制", en:"No time limit"}) + '</p>';
+    html += '<p>\u2022 ' + T3({fr:"Seuil de réussite : 16/20 (80%)", zh:"通过标准：16/20 (80%)", en:"Pass mark: 16/20 (80%)"}) + '</p>';
+    html += '</div>';
 
-        case 'n':
-            trainingHTML = `
-                <h3><i class="fas fa-flag"></i> Formation : Valeurs de la République et Laïcité</h3>
-                <p><strong>Public visé :</strong> Demandeurs de nationalité française</p>
-                <p><strong>Target audience :</strong> French nationality applicants</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 法国入籍申请者
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> Nationalité</p>
-                <p><strong>题库来源：</strong> 入籍题库</p>
-            `;
-            difficultyNote = '<p><strong>Note :</strong> Questions approfondies sur les fondements de la République, la devise et la laïcité.</p>';
-            break;
-
-        case 'r':
-            trainingHTML = `
-                <h3><i class="fas fa-id-card-alt"></i> Formation : Valeurs de la République et Laïcité</h3>
-                <p><strong>Public visé :</strong> Demandeurs de carte de résident de 10 ans</p>
-                <p><strong>Target audience :</strong> 10-year resident card applicants</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 10年居留卡申请者
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> Résident</p>
-                <p><strong>题库来源：</strong> 10年居留卡题库</p>
-            `;
-            difficultyNote = '<p><strong>Note :</strong> Questions sur l\'intégration aux valeurs de la République et la compréhension de la laïcité.</p>';
-            break;
-
-        case 't':
-        default:
-            trainingHTML = `
-                <h3><i class="fas fa-graduation-cap"></i> Formation : Valeurs de la République et Laïcité</h3>
-                <p><strong>Public visé :</strong> Tous les demandeurs (accès complet)</p>
-                <p><strong>Target audience :</strong> All applicants (full access)</p>
-                <div class="chinese">
-                    <strong>适用对象：</strong> 所有申请者（完全访问权限）
-                </div>
-            `;
-            bankInfo = `
-                <p><strong><i class="fas fa-database"></i> Base de questions :</strong> Toutes les bases</p>
-                <p><strong>题库来源：</strong> 所有题库</p>
-            `;
-            difficultyNote = '<p><strong>Note :</strong> Vous avez accès à toutes les questions sur les valeurs de la République et la laïcité.</p>';
-            break;
-    }
-
-    trainingHTML += bankInfo;
-    trainingHTML += difficultyNote;
-
-    trainingHTML += `
-        <div style="margin-top: 15px; padding: 12px; background-color: rgba(0, 64, 128, 0.08); border-radius: 6px;">
-            <p style="margin-bottom: 8px;"><strong><i class="fas fa-question-circle"></i> Test spécialisé :</strong></p>
-            <p>• 20 questions sur les valeurs de la République et la laïcité</p>
-            <p>• Pas de limite de temps</p>
-            <p>• Seuil de réussite : 16/20 (80%)</p>
-            <div class="chinese">
-                <p style="margin-top: 5px;">• 20道题关于共和国价值观和政教分离</p>
-                <p>• 无时间限制</p>
-                <p>• 通过标准：16/20 (80%)</p>
-            </div>
-        </div>
-    `;
-
-    trainingTypeInfo.innerHTML = trainingHTML;
+    trainingTypeInfo.innerHTML = html;
 
     if (studentInfo.daysLeft > 0) {
         accessDaysInfo.style.display = 'block';
-        if (studentInfo.daysLeft === 1) {
-            accessDaysInfo.innerHTML = `<p><i class="fas fa-calendar-day"></i> Votre accès est valide pour encore <strong>1 jour</strong>.</p>`;
-        } else {
-            accessDaysInfo.innerHTML = `<p><i class="fas fa-calendar-alt"></i> Votre accès est valide pour encore <strong>${studentInfo.daysLeft} jours</strong>.</p>`;
-        }
+        var d = studentInfo.daysLeft;
+        accessDaysInfo.innerHTML = '<p><i class="fas fa-calendar-alt"></i> ' + T3({fr:'Votre accès est valide pour encore <strong>' + d + ' jour' + (d>1?'s':'') + '</strong>.', zh:'您的访问权限还剩<strong>' + d + '天</strong>。', en:'Your access is valid for <strong>' + d + ' more day' + (d>1?'s':'') + '</strong>.'}) + '</p>';
     } else if (studentInfo.daysLeft === -1) {
         accessDaysInfo.style.display = 'block';
-        accessDaysInfo.innerHTML = `<p><i class="fas fa-infinity"></i> Votre accès est valide <strong>sans limitation de durée</strong>.</p>`;
+        accessDaysInfo.innerHTML = '<p><i class="fas fa-infinity"></i> ' + T3({fr:'Votre accès est valide <strong>sans limitation de durée</strong>.', zh:'您的访问权限<strong>没有时间限制</strong>。', en:'Your access is valid <strong>without time limit</strong>.'}) + '</p>';
     }
 
     document.getElementById('trainingInfoModal').style.display = 'flex';
@@ -562,6 +493,30 @@ function closeTrainingInfo() {
     document.getElementById('trainingInfoModal').style.display = 'none';
     startTest();
 }
+// 须知弹窗静态文案跟语言走（打开时 + 语言切换时重渲染）
+function renderTrainingInfoStatic(){
+    var t;
+    t=document.getElementById('tiTitle'); if(t) t.textContent=T3({fr:'Informations sur votre formation',zh:'培训信息',en:'Your training information'});
+    t=document.getElementById('tiSub'); if(t) t.textContent=T3({fr:'Informations sur le test et votre compte',zh:'测试与账户信息',en:'Test and account information'});
+    t=document.getElementById('tiTipsTitle'); if(t) t.innerHTML='<i class="fas fa-lightbulb"></i> '+T3({fr:'Conseils pour le test',zh:'测试建议',en:'Test tips'});
+    t=document.getElementById('tiTipsList');
+    if(t){
+        var tips=[
+            {fr:"Prenez votre temps, il n'y a pas de limite de temps",zh:'慢慢来，没有时间限制',en:'Take your time, there is no time limit'},
+            {fr:'Lisez attentivement chaque question',zh:'请仔细阅读每道题',en:'Read each question carefully'},
+            {fr:'Consultez les explications après chaque réponse',zh:'每答一题后查看解析',en:'Check the explanations after each answer'},
+            {fr:'Le test peut être recommencé si nécessaire',zh:'如有需要可以重做测试',en:'You can retake the test if needed'},
+            {fr:'Seuil de réussite : 16/20 (80%)',zh:'通过标准：16/20 (80%)',en:'Pass mark: 16/20 (80%)'}
+        ];
+        t.innerHTML=tips.map(function(x){return '<li>'+T3(x)+'</li>';}).join('');
+    }
+    t=document.getElementById('tiStartBtn'); if(t) t.innerHTML='<i class="fas fa-play-circle"></i> '+T3({fr:'Commencer le test',zh:'开始测试',en:'Start the test'});
+}
+document.addEventListener('mv:langchange', function(){
+    var m=document.getElementById('trainingInfoModal');
+    if(m && m.style.display==='flex') showTrainingInfo();
+});
+
 
 // 按学员类型组装题库（startTest 与 proceedWithRestart 共用）
 function buildQuestionBank() {

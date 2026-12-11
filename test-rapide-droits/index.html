@@ -228,15 +228,15 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
   <div class="training-info-content">
     <div class="ti-head">
       <i class="fas fa-balance-scale"></i>
-      <h2>Informations sur votre formation</h2>
-      <p>Informations sur le test et votre compte</p>
+      <h2 id="tiTitle">Informations sur votre formation</h2>
+      <p id="tiSub">Informations sur le test et votre compte</p>
     </div>
     <div class="ti-scroll">
       <div class="training-type-info" id="trainingTypeInfo"></div>
       <div class="access-days-info" id="accessDaysInfo" style="display: none;"></div>
       <div class="ti-tips">
-        <h3><i class="fas fa-lightbulb"></i> Conseils pour le test</h3>
-        <ul>
+        <h3 id="tiTipsTitle"><i class="fas fa-lightbulb"></i> Conseils pour le test</h3>
+        <ul id="tiTipsList">
           <li>Prenez votre temps, il n'y a pas de limite de temps</li>
           <li>Lisez attentivement chaque question</li>
           <li>Consultez les explications après chaque réponse</li>
@@ -246,7 +246,7 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
       </div>
     </div>
     <div class="alert-btns">
-      <button class="btn btn-primary" onclick="closeTrainingInfo()">
+      <button class="btn btn-primary" id="tiStartBtn" onclick="closeTrainingInfo()">
         <i class="fas fa-play-circle"></i> Commencer le test
       </button>
     </div>
@@ -452,97 +452,47 @@ function closeAlert() {
 function showTrainingInfo() {
     const trainingTypeInfo = document.getElementById('trainingTypeInfo');
     const accessDaysInfo = document.getElementById('accessDaysInfo');
+    renderTrainingInfoStatic();
 
-    const TRAINING_TITLE = "Droits Fondamentaux et Obligations des Résidents";
-    const TRAINING_ICON = "fa-balance-scale";
-    const AUDIENCES = {
-        "m": {
-                "fr": "Demandeurs de titre de séjour pluriannuel (2-4 ans)",
-                "en": "Multi-year residence permit applicants (2-4 years)",
-                "zh": "2-4年居留许可申请者",
-                "bank": "multi année",
-                "bankZh": "多年期居留题库",
-                "note": ""
-        },
-        "n": {
-                "fr": "Demandeurs de nationalité française",
-                "en": "French nationality applicants",
-                "zh": "法国入籍申请者",
-                "bank": "Nationalité",
-                "bankZh": "入籍题库",
-                "note": ""
-        },
-        "r": {
-                "fr": "Demandeurs de carte de résident de 10 ans",
-                "en": "10-year resident card applicants",
-                "zh": "10年居留卡申请者",
-                "bank": "Résident",
-                "bankZh": "10年居留卡题库",
-                "note": ""
-        },
-        "t": {
-                "fr": "Tous les demandeurs (accès complet)",
-                "en": "All applicants (full access)",
-                "zh": "所有申请者（完全访问权限）",
-                "bank": "Toutes les bases",
-                "bankZh": "所有题库",
-                "note": ""
-        }
-};
-    const info = AUDIENCES[studentInfo.type] || AUDIENCES.t;
+    var TI_TITLE = {fr:"Droits Fondamentaux et Obligations des Résidents", zh:"基本权利与居民义务", en:"Fundamental Rights and Residents' Obligations"};
+    var TI_AUD = {
+        m: {aud:{fr:"Demandeurs de titre de séjour pluriannuel (2-4 ans)", zh:"2-4年居留许可申请者", en:"Multi-year residence permit applicants (2-4 years)"}, bank:{fr:"multi année", zh:"多年期居留题库", en:"Multi-year"}, note:{fr:"", zh:"", en:""}, icon:"fa-balance-scale"},
+        n: {aud:{fr:"Demandeurs de nationalité française", zh:"法国入籍申请者", en:"French nationality applicants"}, bank:{fr:"Nationalité", zh:"入籍题库", en:"Nationality"}, note:{fr:"", zh:"", en:""}, icon:"fa-balance-scale"},
+        r: {aud:{fr:"Demandeurs de carte de résident de 10 ans", zh:"10年居留卡申请者", en:"10-year resident card applicants"}, bank:{fr:"Résident", zh:"10年居留卡题库", en:"Resident"}, note:{fr:"", zh:"", en:""}, icon:"fa-balance-scale"},
+        t: {aud:{fr:"Tous les demandeurs (accès complet)", zh:"所有申请者（完全访问权限）", en:"All applicants (full access)"}, bank:{fr:"Toutes les bases", zh:"所有题库", en:"All banks"}, note:{fr:"", zh:"", en:""}, icon:"fa-balance-scale"},
+    };
+    var info = TI_AUD[studentInfo.type] || TI_AUD.t;
 
-    let trainingHTML = `
-        <h3><i class="fas ${TRAINING_ICON}"></i> Formation : ${TRAINING_TITLE}</h3>
-        <p><strong>Public visé :</strong> ${info.fr}</p>
-        <p><strong>Target audience :</strong> ${info.en}</p>
-        <div class="chinese">
-            <strong>适用对象：</strong> ${info.zh}
-        </div>
-        <p><strong><i class="fas fa-database"></i> Base de questions :</strong> ${info.bank}</p>
-        <p><strong>题库来源：</strong> ${info.bankZh}</p>
-    `;
-    if (info.note) {
-        trainingHTML += `<p><strong>Note :</strong> ${info.note}</p>`;
-    }
+    var html = '<h3><i class="fas ' + info.icon + '"></i> ' + T3({fr:'Formation : ', zh:'培训：', en:'Training: '}) + T3(TI_TITLE) + '</h3>'
+        + '<p><strong>' + T3({fr:'Public visé :', zh:'适用对象：', en:'Target audience:'}) + '</strong> ' + T3(info.aud) + '</p>'
+        + '<p><strong><i class="fas fa-database"></i> ' + T3({fr:'Base de questions :', zh:'题库来源：', en:'Question bank:'}) + '</strong> ' + T3(info.bank) + '</p>';
+    var note = T3(info.note);
+    if (note) html += '<p><strong>' + T3({fr:'Note :', zh:'备注：', en:'Note:'}) + '</strong> ' + note + '</p>';
+    html += '<div style="margin-top: 15px; padding: 12px; background-color: rgba(0, 64, 128, 0.08); border-radius: 6px;">'
+        + '<p style="margin-bottom: 8px;"><strong><i class="fas fa-question-circle"></i> ' + T3({fr:'Test spécialisé :', zh:'专项测试：', en:'Specialized test:'}) + '</strong></p>';
+    var TI_THEMES = [
+        {icon:"fa-hand-paper", fr:"Droits fondamentaux (libertés individuelles, égalité)", zh:"基本权利（个人自由、平等）", en:"Fundamental rights (individual freedoms, equality)"},
+        {icon:"fa-user-check", fr:"Obligations des résidents (devoirs, respect des lois)", zh:"居民义务（责任、遵守法律）", en:"Residents' obligations (duties, respect for the law)"},
+        {icon:"fa-gavel", fr:"Protection contre les discriminations", zh:"反歧视保护", en:"Protection against discrimination"},
+        {icon:"fa-users", fr:"Droits et devoirs dans la société française", zh:"法国社会中的权利与义务", en:"Rights and duties in French society"},
+    ];
+    html += '<p><strong>' + T3({fr:"Thèmes principaux :", zh:"主要主题：", en:"Main topics:"}) + '</strong></p>'
+        + '<ul style="margin-left: 20px; margin-bottom: 10px;">'
+        + TI_THEMES.map(function(x){ return '<li><i class="fas ' + x.icon + '"></i> ' + T3(x) + '</li>'; }).join('')
+        + '</ul>'
+        + '<p>\u2022 ' + T3({fr:"20 questions sur les droits et obligations - Pas de limite de temps", zh:"20道关于权利和义务的题目 - 无时间限制", en:"20 questions on rights and obligations - No time limit"}) + '</p>'
+        + '<p>\u2022 ' + T3({fr:'Seuil de réussite : 16/20 (80%)', zh:'通过标准：16/20 (80%)', en:'Pass mark: 16/20 (80%)'}) + '</p>';
+    html += '</div>';
 
-    trainingHTML += `
-        <div style="margin-top: 15px; padding: 12px; background-color: rgba(0, 64, 128, 0.08); border-radius: 6px;">
-            <p style="margin-bottom: 8px;"><strong><i class="fas fa-question-circle"></i> Test spécialisé :</strong></p>
-            <p><strong>Thèmes principaux :</strong></p>
-            <ul style="margin-left: 20px; margin-bottom: 10px;">
-                <li><i class="fas fa-hand-paper"></i> Droits fondamentaux (libertés individuelles, égalité)</li>
-                <li><i class="fas fa-user-check"></i> Obligations des résidents (devoirs, respect des lois)</li>
-                <li><i class="fas fa-gavel"></i> Protection contre les discriminations</li>
-                <li><i class="fas fa-users"></i> Droits et devoirs dans la société française</li>
-            </ul>
-            <p>• 20 questions sur les droits et obligations - Pas de limite de temps</p>
-            <p>• Seuil de réussite : 16/20 (80%)</p>
-            <div class="chinese" style="margin-top: 10px;">
-                <p><strong>主要主题：</strong></p>
-                <ul style="margin-left: 20px; margin-bottom: 10px;">
-                    <li>基本权利（个人自由、平等）</li>
-                    <li>居民义务（责任、遵守法律）</li>
-                    <li>反歧视保护</li>
-                    <li>法国社会中的权利与义务</li>
-                </ul>
-                <p>• 20道关于权利和义务的题目 - 无时间限制</p>
-                <p>• 通过标准：16/20 (80%)</p>
-            </div>
-        </div>
-    `;
-
-    trainingTypeInfo.innerHTML = trainingHTML;
+    trainingTypeInfo.innerHTML = html;
 
     if (studentInfo.daysLeft > 0) {
         accessDaysInfo.style.display = 'block';
-        if (studentInfo.daysLeft === 1) {
-            accessDaysInfo.innerHTML = `<p><i class="fas fa-calendar-day"></i> Votre accès est valide pour encore <strong>1 jour</strong>.</p>`;
-        } else {
-            accessDaysInfo.innerHTML = `<p><i class="fas fa-calendar-alt"></i> Votre accès est valide pour encore <strong>${studentInfo.daysLeft} jours</strong>.</p>`;
-        }
+        var d = studentInfo.daysLeft;
+        accessDaysInfo.innerHTML = '<p><i class="fas fa-calendar-alt"></i> ' + T3({fr:'Votre accès est valide pour encore <strong>' + d + ' jour' + (d>1?'s':'') + '</strong>.', zh:'您的访问权限还剩<strong>' + d + '天</strong>。', en:'Your access is valid for <strong>' + d + ' more day' + (d>1?'s':'') + '</strong>.'}) + '</p>';
     } else if (studentInfo.daysLeft === -1) {
         accessDaysInfo.style.display = 'block';
-        accessDaysInfo.innerHTML = `<p><i class="fas fa-infinity"></i> Votre accès est valide <strong>sans limitation de durée</strong>.</p>`;
+        accessDaysInfo.innerHTML = '<p><i class="fas fa-infinity"></i> ' + T3({fr:'Votre accès est valide <strong>sans limitation de durée</strong>.', zh:'您的访问权限<strong>没有时间限制</strong>。', en:'Your access is valid <strong>without time limit</strong>.'}) + '</p>';
     }
 
     document.getElementById('trainingInfoModal').style.display = 'flex';
@@ -552,6 +502,30 @@ function closeTrainingInfo() {
     document.getElementById('trainingInfoModal').style.display = 'none';
     startTest();
 }
+// 须知弹窗静态文案跟语言走（打开时 + 语言切换时重渲染）
+function renderTrainingInfoStatic(){
+    var t;
+    t=document.getElementById('tiTitle'); if(t) t.textContent=T3({fr:'Informations sur votre formation',zh:'培训信息',en:'Your training information'});
+    t=document.getElementById('tiSub'); if(t) t.textContent=T3({fr:'Informations sur le test et votre compte',zh:'测试与账户信息',en:'Test and account information'});
+    t=document.getElementById('tiTipsTitle'); if(t) t.innerHTML='<i class="fas fa-lightbulb"></i> '+T3({fr:'Conseils pour le test',zh:'测试建议',en:'Test tips'});
+    t=document.getElementById('tiTipsList');
+    if(t){
+        var tips=[
+            {fr:"Prenez votre temps, il n'y a pas de limite de temps",zh:'慢慢来，没有时间限制',en:'Take your time, there is no time limit'},
+            {fr:'Lisez attentivement chaque question',zh:'请仔细阅读每道题',en:'Read each question carefully'},
+            {fr:'Consultez les explications après chaque réponse',zh:'每答一题后查看解析',en:'Check the explanations after each answer'},
+            {fr:'Le test peut être recommencé si nécessaire',zh:'如有需要可以重做测试',en:'You can retake the test if needed'},
+            {fr:'Seuil de réussite : 16/20 (80%)',zh:'通过标准：16/20 (80%)',en:'Pass mark: 16/20 (80%)'}
+        ];
+        t.innerHTML=tips.map(function(x){return '<li>'+T3(x)+'</li>';}).join('');
+    }
+    t=document.getElementById('tiStartBtn'); if(t) t.innerHTML='<i class="fas fa-play-circle"></i> '+T3({fr:'Commencer le test',zh:'开始测试',en:'Start the test'});
+}
+document.addEventListener('mv:langchange', function(){
+    var m=document.getElementById('trainingInfoModal');
+    if(m && m.style.display==='flex') showTrainingInfo();
+});
+
 
 // 按学员类型组装题库（startTest 与 proceedWithRestart 共用）
 function buildQuestionBank() {
