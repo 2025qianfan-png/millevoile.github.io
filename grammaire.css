@@ -100,8 +100,7 @@ body {
 .main-nav {
     background: var(--white);
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-    position: sticky;
-    top: 0;
+    position: relative; /* NAV-20261211: nav scrolls with the page like examen-civique, no longer sticky */
     z-index: 999;
     padding: 0 24px;
 }
