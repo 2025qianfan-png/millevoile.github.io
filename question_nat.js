@@ -8495,6 +8495,627 @@ const question_nat = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The employer is responsible for the recruitment tools it uses.\n\nB) ✅\nEN: Correct! Rejecting by name or supposed origin is discrimination, even automated.\n\nC) ❌\nEN: Wrong. The software's origin changes nothing about responsibility.\n\nD) ❌\nEN: Wrong. All applications are protected against discrimination."
 }
+,
+{
+  "id": "si0289",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, majeure, demande une interruption volontaire de grossesse. Son compagnon s'y oppose et exige d'être consulté. Que dit la loi ?",
+  "options": [
+    "La décision appartient à Madame X seule",
+    "L'accord du compagnon est obligatoire",
+    "Le médecin doit organiser une médiation du couple",
+    "L'autorisation des parents est nécessaire"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. La décision appartient à Madame X seule - Correct ! L'IVG relève du choix de la femme concernée, dans le cadre légal.\n中：在法律框架内，终止妊娠由当事女性决定。\n\n❌ B. L'accord du compagnon est obligatoire - Faux. Aucun texte n'impose l'accord du conjoint ou du compagnon.\n中：法律不要求配偶或伴侣同意。\n\n❌ C. Le médecin doit organiser une médiation du couple - Faux. Un entretien d'information peut être proposé, mais aucune médiation n'est imposée.\n中：可提供信息面谈，但不强制调解。\n\n❌ D. L'autorisation des parents est nécessaire - Faux. Madame X est majeure ; l'autorisation parentale ne s'applique pas.\n中：X 女士已成年，不需要父母授权。",
+  "question_zh": "成年女性 X 要求自愿终止妊娠，伴侣反对并要求被征求意见。法律怎么说？",
+  "question_en": "Madame X, an adult, requests a voluntary termination of pregnancy. Her partner opposes it and demands to be consulted. What does the law say?",
+  "options_zh": [
+    "决定只属于 X 女士本人",
+    "必须得到伴侣同意",
+    "医生须组织伴侣调解",
+    "需要父母授权"
+  ],
+  "options_en": [
+    "The decision belongs to Madame X alone",
+    "The partner's agreement is compulsory",
+    "The doctor must organise couple mediation",
+    "Parental authorisation is required"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Within the legal framework, abortion is the woman's own choice.\n\nB) ❌\nEN: Wrong. No law requires the spouse's or partner's agreement.\n\nC) ❌\nEN: Wrong. An information interview may be offered, but no mediation is imposed.\n\nD) ❌\nEN: Wrong. Madame X is an adult; parental authorisation does not apply."
+},
+{
+  "id": "si0290",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, 16 ans, demande une contraception dans un centre de planification familiale. Elle ne veut pas que ses parents soient informés. Que dit la loi ?",
+  "options": [
+    "Les parents doivent toujours être informés",
+    "Elle peut l'obtenir gratuitement et de façon confidentielle",
+    "La contraception est interdite avant 18 ans",
+    "Elle doit présenter l'accord de son médecin traitant"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Les parents doivent toujours être informés - Faux. Le secret est garanti aux mineures dans ce cadre.\n中：在此框架下保障未成年人的保密。\n\n✅ B. Elle peut l'obtenir gratuitement et de façon confidentielle - Correct ! Les centres de planification délivrent la contraception gratuitement et anonymement aux mineures.\n中：计划生育中心向未成年人免费匿名提供避孕。\n\n❌ C. La contraception est interdite avant 18 ans - Faux. La contraception est accessible aux mineures, sans âge minimum légal.\n中：未成年人可获得避孕服务，法律无最低年龄。\n\n❌ D. Elle doit présenter l'accord de son médecin traitant - Faux. Aucun accord du médecin traitant n'est exigé.\n中：不要求家庭医生同意。",
+  "question_zh": "16 岁的 Y 女士在计划生育中心要求避孕，不想让父母知道。法律怎么说？",
+  "question_en": "Madame Y, aged 16, asks for contraception at a family planning centre. She does not want her parents informed. What does the law say?",
+  "options_zh": [
+    "必须通知父母",
+    "她可以免费且保密地获得",
+    "18 岁前禁止避孕",
+    "须出示家庭医生同意"
+  ],
+  "options_en": [
+    "Parents must always be informed",
+    "She can obtain it free of charge and confidentially",
+    "Contraception is banned before 18",
+    "She must show her GP's agreement"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Confidentiality is guaranteed to minors in this setting.\n\nB) ✅\nEN: Correct! Family planning centres provide contraception to minors free and anonymously.\n\nC) ❌\nEN: Wrong. Contraception is accessible to minors, with no legal minimum age.\n\nD) ❌\nEN: Wrong. No GP agreement is required."
+},
+{
+  "id": "si0293",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y craint d'être mariée de force lors d'un voyage familial à l'étranger. Elle est majeure et refuse ce mariage. Que peut-elle faire en France ?",
+  "options": [
+    "Saisir le juge et demander une ordonnance de protection, et signaler le risque avant le départ",
+    "Rien, sa famille décide pour elle",
+    "Attendre le retour pour contester le mariage",
+    "Demander l'autorisation de ses parents pour rester"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Saisir le juge et demander une ordonnance de protection, et signaler le risque avant le départ - Correct ! Le juge peut délivrer une ordonnance de protection en cas de menace de mariage forcé.\n中：面临强迫婚姻威胁时，法官可发出保护令。\n\n❌ B. Rien, sa famille décide pour elle - Faux. Le mariage exige le consentement libre des deux époux.\n中：婚姻要求双方自由同意。\n\n❌ C. Attendre le retour pour contester le mariage - Faux. Agir avant le départ est essentiel ; la protection existe en amont.\n中：出发前行动至关重要，事前就有保护。\n\n❌ D. Demander l'autorisation de ses parents pour rester - Faux. Majeure, elle n'a pas besoin de l'autorisation de ses parents.\n中：她已成年，不需要父母授权。",
+  "question_zh": "成年女性 Y 担心在国外家庭旅行时被强迫结婚，她拒绝这门婚事。在法国她能做什么？",
+  "question_en": "Madame Y fears being forced into marriage during a family trip abroad. She is an adult and refuses this marriage. What can she do in France?",
+  "options_zh": [
+    "向法官申请保护令，并在出发前报告风险",
+    "什么都不能做，家人替她决定",
+    "等回来后再 contest 婚姻",
+    "请求父母允许她留下"
+  ],
+  "options_en": [
+    "Apply to a judge for a protection order and report the risk before leaving",
+    "Nothing, her family decides for her",
+    "Wait until she returns to challenge the marriage",
+    "Ask her parents' permission to stay"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! A judge may issue a protection order when forced marriage threatens.\n\nB) ❌\nEN: Wrong. Marriage requires both spouses' free consent.\n\nC) ❌\nEN: Wrong. Acting before departure is essential; protection exists beforehand.\n\nD) ❌\nEN: Wrong. As an adult, she needs no parental authorisation."
+},
+{
+  "id": "si0294",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z choisit de porter un foulard couvrant ses cheveux, sans cacher son visage, lorsqu'elle se promène dans la rue. Que dit la loi ?",
+  "options": [
+    "C'est interdit dans tout l'espace public",
+    "C'est autorisé : seule la dissimulation du visage est interdite",
+    "Il faut une autorisation de la mairie",
+    "C'est autorisé seulement le dimanche"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. C'est interdit dans tout l'espace public - Faux. L'interdiction vise la dissimulation du visage, pas les cheveux.\n中：禁令针对遮脸，不是头发。\n\n✅ B. C'est autorisé : seule la dissimulation du visage est interdite - Correct ! Porter un foulard laissant le visage visible est libre dans la rue.\n中：在街上戴露脸头巾是自由的。\n\n❌ C. Il faut une autorisation de la mairie - Faux. Aucune autorisation municipale n'est requise pour s'habiller.\n中：穿衣不需要市镇授权。\n\n❌ D. C'est autorisé seulement le dimanche - Faux. La liberté vestimentaire ne dépend pas du jour de la semaine.\n中：穿衣自由不取决于星期几。",
+  "question_zh": "Z 女士在街上散步时选择戴遮住头发但不遮脸的头巾。法律怎么说？",
+  "question_en": "Madame Z chooses to wear a scarf covering her hair, without hiding her face, when walking in the street. What does the law say?",
+  "options_zh": [
+    "在所有公共空间都禁止",
+    "可以：禁止的只是遮住面部",
+    "需要市政府授权",
+    "只有周日可以"
+  ],
+  "options_en": [
+    "It is banned in all public space",
+    "It is allowed: only concealing the face is banned",
+    "Town hall authorisation is required",
+    "It is allowed only on Sundays"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The ban targets concealing the face, not hair.\n\nB) ✅\nEN: Correct! Wearing a scarf that leaves the face visible is free in the street.\n\nC) ❌\nEN: Wrong. No municipal authorisation is required to dress.\n\nD) ❌\nEN: Wrong. Freedom of dress does not depend on the day of the week."
+},
+{
+  "id": "si0295",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X veut divorcer. Son mari refuse et dit qu'une femme ne peut pas demander le divorce sans son accord. Que dit la loi ?",
+  "options": [
+    "Le mari a raison",
+    "Elle doit attendre dix ans de mariage",
+    "Madame X peut saisir le juge, même sans l'accord de son mari",
+    "Seul un notaire peut décider"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Le mari a raison - Faux. Chaque époux peut demander le divorce dans les conditions prévues par la loi.\n中：每位配偶都可在法律条件下提出离婚。\n\n❌ B. Elle doit attendre dix ans de mariage - Faux. Aucune durée minimale de dix ans n'est exigée.\n中：不要求至少十年婚姻。\n\n✅ C. Madame X peut saisir le juge, même sans l'accord de son mari - Correct ! Le divorce peut être prononcé par le juge sans accord des deux époux, selon la procédure.\n中：按程序，法官可在双方未一致同意时判离婚。\n\n❌ D. Seul un notaire peut décider - Faux. Le divorce relève du juge ou, par consentement mutuel, d'un acte contresigné par avocats.\n中：离婚由法官处理，或双方同意时由律师副署文件。",
+  "question_zh": "X 女士想离婚，丈夫拒绝并说女性未经他同意不能提出离婚。法律怎么说？",
+  "question_en": "Madame X wants a divorce. Her husband refuses and says a woman cannot request a divorce without his agreement. What does the law say?",
+  "options_zh": [
+    "丈夫说得对",
+    "她须等结婚满十年",
+    "X 女士可以向法官提出，即使丈夫不同意",
+    "只有公证人能决定"
+  ],
+  "options_en": [
+    "The husband is right",
+    "She must wait ten years of marriage",
+    "Madame X may apply to a judge, even without her husband's agreement",
+    "Only a notary may decide"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Each spouse may request a divorce under the conditions set by law.\n\nB) ❌\nEN: Wrong. No minimum duration of ten years is required.\n\nC) ✅\nEN: Correct! A judge may grant a divorce without both spouses agreeing, depending on the procedure.\n\nD) ❌\nEN: Wrong. Divorce is handled by a judge or, by mutual consent, an act countersigned by lawyers."
+},
+{
+  "id": "si0296",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "L'employeur de Madame Y verse son salaire sur le compte de son mari, à la demande de celui-ci. Madame Y demande à être payée sur son propre compte. Que dit la loi ?",
+  "options": [
+    "Le mari peut recevoir le salaire de sa femme",
+    "L'employeur choisit librement le compte",
+    "Madame Y doit obtenir l'accord de son mari",
+    "L'employeur doit payer le salaire à Madame Y elle-même"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le mari peut recevoir le salaire de sa femme - Faux. Le mari n'a aucun droit de percevoir le salaire de sa femme contre sa volonté.\n中：丈夫无权违背妻子意愿收取她的工资。\n\n❌ B. L'employeur choisit librement le compte - Faux. L'employeur ne peut pas imposer le compte du conjoint.\n中：雇主不能强加配偶的账户。\n\n❌ C. Madame Y doit obtenir l'accord de son mari - Faux. Aucun accord du mari n'est requis pour recevoir son propre salaire.\n中：领取自己的工资不需要丈夫同意。\n\n✅ D. L'employeur doit payer le salaire à Madame Y elle-même - Correct ! Le salaire est versé au salarié, titulaire du contrat de travail.\n中：工资付给劳动合同持有人即员工本人。",
+  "question_zh": "Y 女士的雇主应她丈夫要求把工资打到丈夫账户。Y 女士要求打到自己账户。法律怎么说？",
+  "question_en": "Madame Y's employer pays her salary into her husband's account, at his request. Madame Y asks to be paid into her own account. What does the law say?",
+  "options_zh": [
+    "丈夫可以代收妻子的工资",
+    "雇主可自由选择账户",
+    "Y 女士须得到丈夫同意",
+    "雇主须把工资付给 Y 女士本人"
+  ],
+  "options_en": [
+    "The husband may receive his wife's salary",
+    "The employer freely chooses the account",
+    "Madame Y must obtain her husband's agreement",
+    "The employer must pay the salary to Madame Y herself"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A husband has no right to receive his wife's salary against her will.\n\nB) ❌\nEN: Wrong. The employer cannot impose the spouse's account.\n\nC) ❌\nEN: Wrong. No husband's agreement is required to receive one's own salary.\n\nD) ✅\nEN: Correct! Salary is paid to the employee, holder of the employment contract."
+},
+{
+  "id": "si0298",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X refuse un rapport sexuel avec son mari. Il affirme que le mariage lui donne ce droit. Que dit la loi ?",
+  "options": [
+    "Le mariage implique un consentement permanent",
+    "Le refus doit être respecté : un rapport imposé est un viol, même entre époux",
+    "Elle doit justifier son refus devant un médecin",
+    "Seul le divorce met fin à cette obligation"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Le mariage implique un consentement permanent - Faux. Le mariage ne vaut jamais consentement permanent.\n中：婚姻永远不等于永久同意。\n\n✅ B. Le refus doit être respecté : un rapport imposé est un viol, même entre époux - Correct ! Le viol entre époux est reconnu et puni par la loi.\n中：夫妻间强奸被法律承认并处罚。\n\n❌ C. Elle doit justifier son refus devant un médecin - Faux. Aucune justification médicale n'est exigée pour refuser.\n中：拒绝不需要医学理由。\n\n❌ D. Seul le divorce met fin à cette obligation - Faux. Le consentement est requis à chaque fois, mariés ou non.\n中：无论是否已婚，每次都须同意。",
+  "question_zh": "X 女士拒绝与丈夫发生性关系，丈夫称婚姻赋予他这个权利。法律怎么说？",
+  "question_en": "Madame X refuses sexual intercourse with her husband. He claims marriage gives him that right. What does the law say?",
+  "options_zh": [
+    "婚姻意味着永久同意",
+    "拒绝须被尊重：强迫性行为是强奸，夫妻之间也一样",
+    "她须向医生说明拒绝理由",
+    "只有离婚才能结束这一义务"
+  ],
+  "options_en": [
+    "Marriage implies permanent consent",
+    "Her refusal must be respected: imposed intercourse is rape, even between spouses",
+    "She must justify her refusal to a doctor",
+    "Only divorce ends this obligation"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Marriage never amounts to permanent consent.\n\nB) ✅\nEN: Correct! Rape between spouses is recognised and punished by law.\n\nC) ❌\nEN: Wrong. No medical justification is required to refuse.\n\nD) ❌\nEN: Wrong. Consent is required every time, married or not."
+},
+{
+  "id": "si0299",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, majeure, veut s'inscrire à l'université. Ses parents s'y opposent car ils estiment que les études ne sont pas pour les filles. Que dit la loi ?",
+  "options": [
+    "Les parents peuvent interdire les études d'une fille majeure",
+    "Elle doit choisir une formation courte",
+    "Madame Y peut s'inscrire librement",
+    "L'université doit demander l'accord des parents"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Les parents peuvent interdire les études d'une fille majeure - Faux. Une personne majeure choisit librement ses études.\n中：成年人自由选择自己的学业。\n\n❌ B. Elle doit choisir une formation courte - Faux. Aucune formation ne lui est imposée en raison de son sexe.\n中：不能因性别强加某种培训。\n\n✅ C. Madame Y peut s'inscrire librement - Correct ! L'accès à l'enseignement supérieur est ouvert sans distinction de sexe.\n中：高等教育不分性别开放。\n\n❌ D. L'université doit demander l'accord des parents - Faux. L'université n'a pas à consulter les parents d'une étudiante majeure.\n中：大学无需咨询成年学生的父母。",
+  "question_zh": "成年女性 Y 想上大学，父母反对，认为读书不适合女孩。法律怎么说？",
+  "question_en": "Madame Y, an adult, wants to enrol at university. Her parents oppose it, believing studies are not for girls. What does the law say?",
+  "options_zh": [
+    "父母可以禁止成年女儿读书",
+    "她只能选短期培训",
+    "Y 女士可以自由报名",
+    "大学须征得父母同意"
+  ],
+  "options_en": [
+    "Parents may forbid an adult daughter's studies",
+    "She must choose a short course",
+    "Madame Y may enrol freely",
+    "The university must ask her parents' agreement"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. An adult freely chooses her studies.\n\nB) ❌\nEN: Wrong. No course is imposed on her because of her sex.\n\nC) ✅\nEN: Correct! Access to higher education is open without distinction of sex.\n\nD) ❌\nEN: Wrong. The university need not consult an adult student's parents."
+},
+{
+  "id": "si0300",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z demande la pilule du lendemain en pharmacie. Le pharmacien refuse de la lui délivrer pour des raisons personnelles, sans l'orienter ailleurs. Que dit la loi ?",
+  "options": [
+    "Le pharmacien peut refuser sans rien proposer",
+    "Madame Z doit présenter une ordonnance de son mari",
+    "Elle doit attendre le lendemain",
+    "La contraception d'urgence doit être délivrée ; un refus doit au minimum orienter vers une autre solution"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le pharmacien peut refuser sans rien proposer - Faux. Le refus sec, sans orientation, met en danger l'accès à la contraception d'urgence.\n中：直接拒绝且不指引会危及紧急避孕的获得。\n\n❌ B. Madame Z doit présenter une ordonnance de son mari - Faux. Aucune autorisation du conjoint n'existe pour la contraception.\n中：避孕不需要配偶授权。\n\n❌ C. Elle doit attendre le lendemain - Faux. Attendre réduit l'efficacité ; l'accès doit être rapide.\n中：等待会降低效果；须快速获得。\n\n✅ D. La contraception d'urgence doit être délivrée ; un refus doit au minimum orienter vers une autre solution - Correct ! La contraception d'urgence est accessible sans ordonnance en pharmacie.\n中：紧急避孕可在药房无处方获得。",
+  "question_zh": "Z 女士在药房要求紧急避孕药，药剂师以个人理由拒绝且不指引别处。法律怎么说？",
+  "question_en": "Madame Z asks for emergency contraception at a pharmacy. The pharmacist refuses for personal reasons, without directing her elsewhere. What does the law say?",
+  "options_zh": [
+    "药剂师可以拒绝且什么都不提供",
+    "Z 女士须出示丈夫的处方",
+    "她须等到第二天",
+    "紧急避孕须提供；拒绝至少须指引其他解决办法"
+  ],
+  "options_en": [
+    "The pharmacist may refuse and offer nothing",
+    "Madame Z must show her husband's prescription",
+    "She must wait until the next day",
+    "Emergency contraception must be supplied; any refusal must at least direct her to another solution"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A blunt refusal with no referral endangers access to emergency contraception.\n\nB) ❌\nEN: Wrong. No spouse authorisation exists for contraception.\n\nC) ❌\nEN: Wrong. Waiting reduces effectiveness; access must be rapid.\n\nD) ✅\nEN: Correct! Emergency contraception is available in pharmacies without prescription."
+},
+{
+  "id": "si0302",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, mariée, veut garder son nom de naissance sur ses documents officiels. Son mari exige qu'elle prenne uniquement son nom. Que dit la loi ?",
+  "options": [
+    "Une femme mariée doit porter le nom de son mari",
+    "Chacun garde son nom ; l'usage du nom du conjoint est un choix",
+    "Le nom est décidé par la mairie",
+    "Elle doit demander l'autorisation du juge"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Une femme mariée doit porter le nom de son mari - Faux. Le mariage ne change pas le nom de naissance.\n中：婚姻不改变出生姓氏。\n\n✅ B. Chacun garde son nom ; l'usage du nom du conjoint est un choix - Correct ! Le nom d'usage du conjoint est facultatif, jamais imposé.\n中：使用配偶姓氏是自愿的，永不强制。\n\n❌ C. Le nom est décidé par la mairie - Faux. La mairie ne choisit pas le nom des époux.\n中：市政府不决定配偶的姓氏。\n\n❌ D. Elle doit demander l'autorisation du juge - Faux. Aucune autorisation judiciaire n'est requise pour garder son nom.\n中：保留自己的姓不需要司法授权。",
+  "question_zh": "已婚的 Y 女士想在官方文件上保留出生姓氏，丈夫要求她只用他的姓。法律怎么说？",
+  "question_en": "Madame Y, married, wants to keep her birth name on official documents. Her husband demands she take only his name. What does the law say?",
+  "options_zh": [
+    "已婚女性必须用丈夫的姓",
+    "每人保留自己的姓；使用配偶姓氏是个人选择",
+    "姓氏由市政府决定",
+    "她须请求法官授权"
+  ],
+  "options_en": [
+    "A married woman must bear her husband's name",
+    "Each person keeps their name; using a spouse's name is a choice",
+    "The name is decided by the town hall",
+    "She must ask a judge's authorisation"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Marriage does not change one's birth name.\n\nB) ✅\nEN: Correct! Using a spouse's name is optional, never imposed.\n\nC) ❌\nEN: Wrong. The town hall does not choose spouses' names.\n\nD) ❌\nEN: Wrong. No judicial authorisation is required to keep one's name."
+},
+{
+  "id": "si0304",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un dessin de presse se moque d'une religion et de ses symboles, sans appeler à la violence contre ses fidèles. Que dit la loi ?",
+  "options": [
+    "Toute moquerie d'une religion est interdite",
+    "Le dessin doit être validé par les autorités religieuses",
+    "L'auteur doit présenter des excuses publiques",
+    "La satire des religions est protégée ; seul l'appel à la haine contre les personnes est puni"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Toute moquerie d'une religion est interdite - Faux. Le blasphème n'est pas un délit en France.\n中：亵渎在法国不是罪行。\n\n❌ B. Le dessin doit être validé par les autorités religieuses - Faux. Aucune validation religieuse n'est requise pour publier.\n中：出版不需要宗教批准。\n\n❌ C. L'auteur doit présenter des excuses publiques - Faux. Aucune excuse publique n'est imposée par la loi.\n中：法律不强制公开道歉。\n\n✅ D. La satire des religions est protégée ; seul l'appel à la haine contre les personnes est puni - Correct ! On peut critiquer les idées et les religions ; on ne peut pas inciter à la haine contre les personnes.\n中：可以批评思想和宗教；不能煽动对人的仇恨。",
+  "question_zh": "一幅新闻漫画嘲讽一种宗教及其象征，但不煽动对信徒的暴力。法律怎么说？",
+  "question_en": "A press cartoon mocks a religion and its symbols, without calling for violence against its followers. What does the law say?",
+  "options_zh": [
+    "任何嘲讽宗教都被禁止",
+    "漫画须经宗教当局批准",
+    "作者须公开道歉",
+    "讽刺宗教受保护；只有煽动仇恨针对人才受罚"
+  ],
+  "options_en": [
+    "All mockery of a religion is banned",
+    "The cartoon must be approved by religious authorities",
+    "The author must publicly apologise",
+    "Satire of religions is protected; only incitement to hatred against people is punished"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Blasphemy is not an offence in France.\n\nB) ❌\nEN: Wrong. No religious approval is required to publish.\n\nC) ❌\nEN: Wrong. No public apology is imposed by law.\n\nD) ✅\nEN: Correct! Ideas and religions may be criticised; inciting hatred against people may not."
+},
+{
+  "id": "si0305",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X insulte et menace un policier en uniforme pendant un contrôle. Il invoque sa liberté d'expression. Que dit la loi ?",
+  "options": [
+    "L'outrage et les menaces envers un agent public sont punis par la loi",
+    "La liberté d'expression protège toutes les insultes",
+    "Le policier doit accepter sans réagir",
+    "Seules les menaces écrites sont punies"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'outrage et les menaces envers un agent public sont punis par la loi - Correct ! L'outrage à personne dépositaire de l'autorité publique est un délit.\n中：辱骂公权力人员是违法行为。\n\n❌ B. La liberté d'expression protège toutes les insultes - Faux. La liberté d'expression ne couvre ni l'outrage ni les menaces.\n中：言论自由不涵盖辱骂和威胁。\n\n❌ C. Le policier doit accepter sans réagir - Faux. L'agent peut verbaliser et porter plainte.\n中：工作人员可开罚单并报案。\n\n❌ D. Seules les menaces écrites sont punies - Faux. Les menaces orales sont aussi punies.\n中：口头威胁也受罚。",
+  "question_zh": "X 先生在检查时辱骂并威胁穿制服的警察，声称这是言论自由。法律怎么说？",
+  "question_en": "Monsieur X insults and threatens a uniformed police officer during a check. He invokes freedom of expression. What does the law say?",
+  "options_zh": [
+    "辱骂和威胁公务员受法律处罚",
+    "言论自由保护所有辱骂",
+    "警察必须接受不能反应",
+    "只有书面威胁才受罚"
+  ],
+  "options_en": [
+    "Insulting and threatening a public officer is punished by law",
+    "Freedom of expression protects all insults",
+    "The officer must accept without reacting",
+    "Only written threats are punished"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Insulting a person holding public authority is an offence.\n\nB) ❌\nEN: Wrong. Freedom of expression covers neither insulting officers nor threats.\n\nC) ❌\nEN: Wrong. The officer may fine and file a complaint.\n\nD) ❌\nEN: Wrong. Oral threats are also punished."
+},
+{
+  "id": "si0306",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, enseignante, exprime ses opinions politiques sur son compte personnel, en dehors de l'école, sans parler de ses élèves. Que dit la loi ?",
+  "options": [
+    "Un enseignant n'a aucune liberté d'opinion",
+    "Hors service, elle garde sa liberté d'expression comme citoyenne",
+    "Elle doit faire valider chaque message par le directeur",
+    "Elle peut aussi faire campagne dans sa classe"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Un enseignant n'a aucune liberté d'opinion - Faux. Les fonctionnaires sont des citoyens avec des droits.\n中：公务员也是有权利的公民。\n\n✅ B. Hors service, elle garde sa liberté d'expression comme citoyenne - Correct ! Le devoir de réserve s'applique surtout dans le service ; la vie privée reste libre.\n中：克制义务主要在工作时适用；私人生活保持自由。\n\n❌ C. Elle doit faire valider chaque message par le directeur - Faux. Aucune validation préalable des messages privés n'existe.\n中：私人信息不需要事先批准。\n\n❌ D. Elle peut aussi faire campagne dans sa classe - Faux. En classe, l'enseignant doit rester neutre et ne pas faire de propagande.\n中：在课堂上教师须中立，不能宣传。",
+  "question_zh": "教师 Y 女士在校外个人账号发表政治观点，不提学生。法律怎么说？",
+  "question_en": "Madame Y, a teacher, expresses her political opinions on her personal account, outside school, without mentioning her pupils. What does the law say?",
+  "options_zh": [
+    "教师没有任何观点自由",
+    "工作之外，她作为公民保留言论自由",
+    "每条信息须校长批准",
+    "她也可以在课堂上竞选宣传"
+  ],
+  "options_en": [
+    "A teacher has no freedom of opinion",
+    "Outside work, she keeps her freedom of expression as a citizen",
+    "She must have every message approved by the headteacher",
+    "She may also campaign in her classroom"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Civil servants are citizens with rights.\n\nB) ✅\nEN: Correct! The duty of restraint applies mainly on duty; private life remains free.\n\nC) ❌\nEN: Wrong. No prior approval of private messages exists.\n\nD) ❌\nEN: Wrong. In class, the teacher must remain neutral and not propagandise."
+},
+{
+  "id": "si0307",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z publie sur un réseau social que son voisin, nommé précisément, a volé de l'argent, sans aucune preuve. Que risque-t-elle ?",
+  "options": [
+    "Rien, internet est un espace sans loi",
+    "Elle doit seulement supprimer le message",
+    "Elle peut être poursuivie pour diffamation si l'accusation n'est pas prouvée",
+    "Le voisin ne peut rien faire"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Rien, internet est un espace sans loi - Faux. La loi s'applique aussi sur internet.\n中：法律在网络上同样适用。\n\n❌ B. Elle doit seulement supprimer le message - Faux. Supprimer ne suffit pas toujours à effacer l'infraction.\n中：删帖不一定能消除违法。\n\n✅ C. Elle peut être poursuivie pour diffamation si l'accusation n'est pas prouvée - Correct ! Accuser publiquement une personne identifiable sans preuve est une diffamation.\n中：无证据公开指控可识别的人是诽谤。\n\n❌ D. Le voisin ne peut rien faire - Faux. Le voisin peut porter plainte et demander réparation.\n中：邻居可以报案并要求赔偿。",
+  "question_zh": "Z 女士在社交网络上指名道姓称邻居偷钱，毫无证据。她面临什么风险？",
+  "question_en": "Madame Z posts on social media that her neighbour, named precisely, stole money, without any proof. What does she risk?",
+  "options_zh": [
+    "没事，网络是无法之地",
+    "她只需删帖",
+    "指控未经证实，她可能因诽谤被起诉",
+    "邻居无能为力"
+  ],
+  "options_en": [
+    "Nothing, the internet is a lawless space",
+    "She only has to delete the post",
+    "She may be prosecuted for defamation if the accusation is not proven",
+    "The neighbour can do nothing"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The law also applies on the internet.\n\nB) ❌\nEN: Wrong. Deleting does not always erase the offence.\n\nC) ✅\nEN: Correct! Publicly accusing an identifiable person without proof is defamation.\n\nD) ❌\nEN: Wrong. The neighbour may file a complaint and seek compensation."
+},
+{
+  "id": "si0308",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un maire veut interdire un spectacle humoristique dans sa commune car il se moque des élus. Aucun trouble à l'ordre public n'est annoncé. Que dit la loi ?",
+  "options": [
+    "Le maire peut interdire tout spectacle qui lui déplaît",
+    "L'humoriste doit retirer les blagues sur les élus",
+    "Le spectacle peut avoir lieu seulement sans public",
+    "L'interdiction doit être justifiée par un risque réel pour l'ordre public, pas par la critique"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le maire peut interdire tout spectacle qui lui déplaît - Faux. Le pouvoir de police du maire ne sert pas à censurer la critique.\n中：市长的治安权不是用来审查批评的。\n\n❌ B. L'humoriste doit retirer les blagues sur les élus - Faux. Aucune loi n'oblige à retirer les blagues sur les élus.\n中：没有法律要求删掉关于官员的笑话。\n\n❌ C. Le spectacle peut avoir lieu seulement sans public - Faux. Un spectacle sans public n'est pas une condition légale.\n中：无观众演出不是法律条件。\n\n✅ D. L'interdiction doit être justifiée par un risque réel pour l'ordre public, pas par la critique - Correct ! La liberté d'expression ne peut être limitée que pour protéger l'ordre public.\n中：言论自由只能为保护公共秩序而受限。",
+  "question_zh": "市长想禁止本市镇一场嘲讽民选官员的幽默演出，没有任何公共秩序扰乱迹象。法律怎么说？",
+  "question_en": "A mayor wants to ban a comedy show in his town because it mocks elected officials. No disturbance to public order is expected. What does the law say?",
+  "options_zh": [
+    "市长可以禁止任何他不喜欢的演出",
+    "喜剧演员须删掉关于官员的笑话",
+    "演出只能无观众进行",
+    "禁止须有真实公共秩序风险，不能因批评"
+  ],
+  "options_en": [
+    "The mayor may ban any show he dislikes",
+    "The comedian must remove jokes about officials",
+    "The show may take place only without an audience",
+    "A ban must be justified by a real risk to public order, not by criticism"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The mayor's police power is not for censoring criticism.\n\nB) ❌\nEN: Wrong. No law requires removing jokes about officials.\n\nC) ❌\nEN: Wrong. A show without an audience is not a legal condition.\n\nD) ✅\nEN: Correct! Freedom of expression may be limited only to protect public order."
+},
+{
+  "id": "si0309",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Des salariés distribuent un tract syndical critiquant les conditions de travail dans leur entreprise, devant l'entrée, sans bloquer l'accès. Que dit la loi ?",
+  "options": [
+    "L'expression syndicale est protégée, dans le respect de la loi",
+    "Toute critique de l'entreprise est interdite",
+    "Ils doivent obtenir l'accord de la direction",
+    "Le tract doit être anonyme"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'expression syndicale est protégée, dans le respect de la loi - Correct ! La liberté syndicale et d'expression protège ce tract.\n中：工会自由和言论自由保护这份传单。\n\n❌ B. Toute critique de l'entreprise est interdite - Faux. Critiquer les conditions de travail n'est pas interdit.\n中：批评工作条件不被禁止。\n\n❌ C. Ils doivent obtenir l'accord de la direction - Faux. Aucune autorisation de la direction n'est requise.\n中：不需要管理层授权。\n\n❌ D. Le tract doit être anonyme - Faux. Le tract syndical est signé par l'organisation syndicale.\n中：工会传单由工会组织署名。",
+  "question_zh": "员工在企业入口分发批评工作条件的工会传单，不堵通道。法律怎么说？",
+  "question_en": "Employees hand out a union leaflet criticising working conditions in their company, at the entrance, without blocking access. What does the law say?",
+  "options_zh": [
+    "工会表达受保护，须守法",
+    "任何批评企业都被禁止",
+    "他们须得到管理层同意",
+    "传单必须匿名"
+  ],
+  "options_en": [
+    "Union expression is protected, within the law",
+    "All criticism of the company is banned",
+    "They must obtain management's agreement",
+    "The leaflet must be anonymous"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Union freedom and freedom of expression protect this leaflet.\n\nB) ❌\nEN: Wrong. Criticising working conditions is not banned.\n\nC) ❌\nEN: Wrong. No management authorisation is required.\n\nD) ❌\nEN: Wrong. The union leaflet is signed by the union organisation."
+},
+{
+  "id": "si0310",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X crée une association pour défendre une cause qui lui tient à cœur. La préfecture peut-elle refuser la création parce qu'elle n'aime pas ses idées ?",
+  "options": [
+    "Oui, la préfecture choisit les associations",
+    "Non, la liberté d'association permet de créer une association par simple déclaration",
+    "Oui, sauf si l'association est sportive",
+    "Il faut l'accord du maire"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Oui, la préfecture choisit les associations - Faux. La préfecture enregistre, elle ne juge pas les idées.\n中：省政府负责登记，不评判理念。\n\n✅ B. Non, la liberté d'association permet de créer une association par simple déclaration - Correct ! La liberté d'association est un principe fondamental reconnu par la République.\n中：结社自由是共和国承认的基本原则。\n\n❌ C. Oui, sauf si l'association est sportive - Faux. Aucune exception ne donne ce pouvoir à la préfecture.\n中：没有任何例外赋予省政府这一权力。\n\n❌ D. Il faut l'accord du maire - Faux. L'accord du maire n'est pas requis pour créer une association.\n中：创建协会不需要市长同意。",
+  "question_zh": "X 先生创建协会捍卫他关心的事业。省政府能因不喜欢其理念拒绝创建吗？",
+  "question_en": "Monsieur X creates an association to defend a cause he cares about. May the prefecture refuse its creation because it dislikes his ideas?",
+  "options_zh": [
+    "可以，省政府挑选协会",
+    "不可以，结社自由允许简单申报创建协会",
+    "可以，体育协会除外",
+    "需要市长同意"
+  ],
+  "options_en": [
+    "Yes, the prefecture chooses associations",
+    "No, freedom of association allows creating an association by simple declaration",
+    "Yes, unless the association is a sports one",
+    "The mayor's agreement is required"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The prefecture registers; it does not judge ideas.\n\nB) ✅\nEN: Correct! Freedom of association is a fundamental principle recognised by the Republic.\n\nC) ❌\nEN: Wrong. No exception gives the prefecture this power.\n\nD) ❌\nEN: Wrong. The mayor's agreement is not required to create an association."
+},
+{
+  "id": "si0311",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "À la veille d'une élection, Madame Y partage massivement une fausse information affirmant qu'un candidat a été arrêté, alors qu'elle sait que c'est faux. Que dit la loi ?",
+  "options": [
+    "Tout est permis pendant une campagne",
+    "Elle doit seulement ajouter « humour » au message",
+    "Diffuser sciemment une fausse nouvelle pour influencer le vote peut être puni",
+    "Seuls les journalistes peuvent être punis"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Tout est permis pendant une campagne - Faux. La campagne électorale ne suspend pas la loi.\n中：竞选不暂停法律。\n\n❌ B. Elle doit seulement ajouter « humour » au message - Faux. Ajouter un mot ne rend pas une fausse nouvelle légale.\n中：加个词不能使假消息合法。\n\n✅ C. Diffuser sciemment une fausse nouvelle pour influencer le vote peut être puni - Correct ! La manipulation de l'information en période électorale est encadrée et sanctionnée.\n中：选举期间操纵信息受规范和制裁。\n\n❌ D. Seuls les journalistes peuvent être punis - Faux. Tout citoyen peut être poursuivi, pas seulement les journalistes.\n中：任何公民都可被起诉，不只是记者。",
+  "question_zh": "选举前夕，Y 女士明知虚假仍大量转发某候选人被捕的假消息。法律怎么说？",
+  "question_en": "On the eve of an election, Madame Y widely shares false information claiming a candidate has been arrested, knowing it is false. What does the law say?",
+  "options_zh": [
+    "竞选期间一切允许",
+    "她只需在消息加「幽默」",
+    "明知虚假仍传播以影响投票可受罚",
+    "只有记者可受罚"
+  ],
+  "options_en": [
+    "Everything is allowed during a campaign",
+    "She only needs to add 'humour' to the message",
+    "Knowingly spreading false news to influence the vote may be punished",
+    "Only journalists may be punished"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. An election campaign does not suspend the law.\n\nB) ❌\nEN: Wrong. Adding a word does not make false news legal.\n\nC) ✅\nEN: Correct! Manipulating information during elections is regulated and sanctioned.\n\nD) ❌\nEN: Wrong. Any citizen may be prosecuted, not only journalists."
+},
+{
+  "id": "si0312",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un journaliste refuse de révéler à la police le nom de la personne qui lui a transmis des documents d'intérêt public. Que dit la loi ?",
+  "options": [
+    "Il doit toujours révéler ses sources",
+    "Il peut être emprisonné immédiatement",
+    "Seuls les journalistes étrangers sont protégés",
+    "Le secret des sources des journalistes est protégé par la loi"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il doit toujours révéler ses sources - Faux. Aucune obligation générale de révéler ses sources n'existe.\n中：不存在透露来源的普遍义务。\n\n❌ B. Il peut être emprisonné immédiatement - Faux. Un refus de révéler une source n'entraîne pas une prison immédiate.\n中：拒绝透露来源不会导致立即监禁。\n\n❌ C. Seuls les journalistes étrangers sont protégés - Faux. La protection vaut pour les journalistes en France, sans distinction de nationalité.\n中：保护适用于在法国的记者，不分国籍。\n\n✅ D. Le secret des sources des journalistes est protégé par la loi - Correct ! La protection des sources garantit la liberté d'informer.\n中：来源保护保障知情自由。",
+  "question_zh": "记者拒绝向警方透露向他提供公共利益文件的人的姓名。法律怎么说？",
+  "question_en": "A journalist refuses to tell the police the name of the person who gave him documents of public interest. What does the law say?",
+  "options_zh": [
+    "他必须始终透露消息来源",
+    "他可立即被监禁",
+    "只有外国记者受保护",
+    "记者消息来源保密受法律保护"
+  ],
+  "options_en": [
+    "He must always reveal his sources",
+    "He may be imprisoned immediately",
+    "Only foreign journalists are protected",
+    "Journalists' source confidentiality is protected by law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. No general obligation to reveal sources exists.\n\nB) ❌\nEN: Wrong. Refusing to reveal a source does not lead to immediate prison.\n\nC) ❌\nEN: Wrong. Protection applies to journalists in France, regardless of nationality.\n\nD) ✅\nEN: Correct! Source protection guarantees freedom to inform."
+},
+{
+  "id": "si0314",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Des élèves publient un journal dans leur lycée public, avec des articles critiquant la cantine et les emplois du temps. La direction veut l'interdire entièrement. Que dit la loi ?",
+  "options": [
+    "Les élèves n'ont aucune liberté d'expression au lycée",
+    "Les lycéens ont une liberté d'expression, encadrée par le règlement et la loi",
+    "Le journal doit être écrit par les enseignants",
+    "Toute critique de l'établissement est interdite"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Les élèves n'ont aucune liberté d'expression au lycée - Faux. Les lycéens sont des citoyens en formation avec des droits.\n中：高中生是拥有权利的成长中公民。\n\n✅ B. Les lycéens ont une liberté d'expression, encadrée par le règlement et la loi - Correct ! La liberté d'expression des lycéens est reconnue, sans propos diffamatoires ou haineux.\n中：高中生言论自由受承认，但不能诽谤或仇恨言论。\n\n❌ C. Le journal doit être écrit par les enseignants - Faux. Le journal lycéen est rédigé par les élèves.\n中：高中校报由学生撰写。\n\n❌ D. Toute critique de l'établissement est interdite - Faux. Critiquer la cantine n'est pas interdit.\n中：批评食堂不被禁止。",
+  "question_zh": "学生在公立高中出版校报，文章批评食堂和课程表。校方想全面禁止。法律怎么说？",
+  "question_en": "Pupils publish a newspaper in their public high school, with articles criticising the canteen and timetables. Management wants to ban it entirely. What does the law say?",
+  "options_zh": [
+    "高中生在学校没有任何言论自由",
+    "高中生有言论自由，受校规和法律规范",
+    "校报须由教师撰写",
+    "任何批评学校都被禁止"
+  ],
+  "options_en": [
+    "Pupils have no freedom of expression at high school",
+    "High school pupils have freedom of expression, framed by rules and law",
+    "The newspaper must be written by teachers",
+    "All criticism of the school is banned"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. High school pupils are citizens in formation with rights.\n\nB) ✅\nEN: Correct! Pupils' freedom of expression is recognised, without defamatory or hateful content.\n\nC) ❌\nEN: Wrong. The school newspaper is written by pupils.\n\nD) ❌\nEN: Wrong. Criticising the canteen is not banned."
+}
 ]
 
 // ------------------------------------------------------------------
