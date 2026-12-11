@@ -653,7 +653,6 @@
                     <i class="fas fa-user-circle"></i>
                     <span class="user-name" id="teacherName">Chargement...</span>
                 </div>
-                <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span data-i18n="backend.logout">Déconnexion</span></button>
             </div>
         </div>
     </header>
@@ -1292,15 +1291,6 @@
                 currentFilter = this.dataset.filter;
                 renderCourses();
             });
-        });
-
-        // ============================================================
-        // LOGOUT
-        // ============================================================
-        document.getElementById('logoutBtn').addEventListener('click', function() {
-            sessionStorage.clear();
-            localStorage.removeItem('french_user');
-            window.location.href = 'francais.html';
         });
 
         // 切换语言时重绘课程列表（标签、状态、日期、按钮都跟着语言走）
