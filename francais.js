@@ -4,7 +4,7 @@
 const dict = {
     fr: {
         mainTitle: "Français · FLE",
-        mainSubtitle: "Association Mille Voiles / 千帆协会 - Formation en français langue étrangère",
+        mainSubtitle: "Association Mille Voiles - Formation en français langue étrangère",
         navBrand: "Mille Voiles",
         navHome: "Accueil",
         navExams: "Examens",
@@ -68,7 +68,6 @@ const dict = {
         fNav3: "Cours",
         fNav4: "Ressources",
         footerCopy: "© 2025-2026 Mille Voiles · Tous droits réservés",
-        footerCopyZh: "千帆协会 版权所有",
         loginModalTitle: "Connexion Élève",
         nameLabel: "Nom d'utilisateur",
         passwordLabel: "Mot de passe",
@@ -203,7 +202,6 @@ const dict = {
         fNav3: "课程",
         fNav4: "学习资源",
         footerCopy: "© 2025-2026 千帆协会 · 版权所有",
-        footerCopyZh: "Association Mille Voiles · Tous droits réservés",
         loginModalTitle: "学员登录",
         nameLabel: "用户名",
         passwordLabel: "密码",
@@ -364,7 +362,6 @@ const dict = {
         fNav3: "Courses",
         fNav4: "Resources",
         footerCopy: "© 2025-2026 Mille Voiles · All rights reserved",
-        footerCopyZh: "Mille Voiles Association · All rights reserved",
         loginModalTitle: "Student Log in",
         nameLabel: "Username",
         passwordLabel: "Password",
