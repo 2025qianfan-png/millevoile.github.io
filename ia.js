@@ -165,6 +165,88 @@ const dict = {
         devMsg: "该板块正在开发中，敬请期待！",
         devBtn: "关闭",
         loginRequired: "请登录后访问此板块"
+    },
+    en: {
+        mainTitle: "AI & Computer Science",
+        mainSubtitle: "Mille Voiles Association - Training digital talent",
+        navBrand: "Mille Voiles",
+        navHome: "Home",
+        navAccueil: "Home",
+        navProgrammes: "Programmes",
+        navProjets: "Projects",
+        navContact: "Contact",
+        navLoginText: "Log in",
+        profileMenuItem: "My profile",
+        logoutMenuItem: "Log out",
+        heroTag: "💻 Tech & Innovation",
+        heroTitle: "The future <span class=\"highlight\">is coded</span> today",
+        heroDesc: "Programming, artificial intelligence and data science workshops for all levels. Become part of the digital transformation.",
+        heroBtn1: "Discover the programmes",
+        heroBtn2: "See the projects",
+        heroBadge: "Python · AI · Data",
+        stat1Label: "Students trained",
+        stat2Label: "Projects completed",
+        stat3Label: "Satisfaction",
+        stat4Label: "Workshops available",
+        progTag: "OUR PROGRAMMES",
+        progTitle: "Train in tomorrow's technologies",
+        progSub: "Practical workshops for all levels",
+        prog1Title: "Python - Introduction",
+        prog1Desc: "Learn the basics of programming with Python. Variables, loops, functions and first algorithms.",
+        prog1Btn: "Sign up",
+        prog2Title: "AI & Machine Learning",
+        prog2Desc: "Get started with artificial intelligence: neural networks, NLP, computer vision and generative models.",
+        prog2Btn: "Sign up",
+        prog3Title: "Data Science",
+        prog3Desc: "Data analysis, visualisation, pandas, numpy and building predictive models with Python.",
+        prog3Btn: "Sign up",
+        prog4Title: "Web Dev & Cloud",
+        prog4Desc: "Full-stack web development: HTML, CSS, JavaScript, React and cloud deployment.",
+        prog4Btn: "Sign up",
+        projetTag: "COMPLETED PROJECTS",
+        projetTitle: "Real projects",
+        projetSub: "Discover what our students have built",
+        projet1Title: "AI Chatbot",
+        projet1Desc: "A GPT-based conversational assistant answering questions from newcomers to France.",
+        projet2Title: "Data Dashboard",
+        projet2Desc: "An interactive dashboard showing the association's data: members, courses, satisfaction.",
+        projet3Title: "PWA App",
+        projet3Desc: "A progressive web app for learning French, available offline on mobile.",
+        toolsTag: "TOOLS",
+        toolsTitle: "The technologies we use",
+        toolsDesc: "Modern tools for practical, professional training.",
+        footerAbout: "Integration and training association",
+        footerAddr: "Paris, France",
+        footerYear: "Founded in 2025",
+        footerContactTitle: "Contact",
+        footerNavTitle: "Navigation",
+        fNav1: "Home",
+        fNav2: "Programmes",
+        fNav3: "Projects",
+        fNav4: "Contact",
+        footerCopy: "© 2025-2026 Mille Voiles · All rights reserved",
+        footerCopyZh: "Mille Voiles Association · All rights reserved",
+        loginModalTitle: "Log in",
+        nameLabel: "Username",
+        passwordLabel: "Password",
+        loginBtnText: "Log in",
+        loginHelp: "Contact the association if you do not have an account",
+        errorMessage: "Incorrect username or password",
+        profileModalTitle: "My Profile",
+        infoSectionTitle: "Account information",
+        typeLabel: "Type",
+        expiryLabel: "Access until",
+        usernameLabel: "Name",
+        editSectionTitle: "Change password",
+        currentPasswordLabel: "Current password",
+        newPasswordLabel: "New password",
+        confirmPasswordLabel: "Confirm",
+        updateBtnText: "Update",
+        cancelBtnText: "Cancel",
+        devTitle: "In development",
+        devMsg: "This section is under development. Please come back soon!",
+        devBtn: "Close",
+        loginRequired: "Please log in to access this section"
     }
 };
 
@@ -182,7 +264,7 @@ function switchLanguage(lang) {
     if (window.MVLang) { MVLang.set(lang); return; }
     // Secours si lang.js n'est pas chargé : ancien comportement local.
     currentLang = lang;
-    const data = dict[lang];
+    const data = dict[lang] || dict.fr;
 
     document.querySelectorAll('[id]').forEach(el => {
         const key = el.id;
@@ -196,11 +278,8 @@ function switchLanguage(lang) {
     });
 
     document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-    if (lang === 'fr') {
-        document.getElementById('langFr').classList.add('active');
-    } else {
-        document.getElementById('langZh').classList.add('active');
-    }
+    var _activeBtn = document.getElementById(lang === 'fr' ? 'langFr' : (lang === 'en' ? 'langEn' : 'langZh'));
+    if (_activeBtn) _activeBtn.classList.add('active');
 }
 
 // ============================================================

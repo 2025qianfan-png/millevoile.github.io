@@ -173,6 +173,92 @@ var dict = {
         devMsg: "该板块正在开发中，敬请期待！",
         devBtn: "关闭",
         loginRequired: "请登录后访问此板块"
+    },
+    en: {
+        mainTitle: "Chinese Training · Chinois",
+        mainSubtitle: "Mille Voiles Association - Chinese language training",
+        navBrand: "Mille Voiles",
+        navHome: "Home",
+        navAccueil: "Home",
+        navCours: "Courses",
+        navNiveaux: "Levels",
+        navContact: "Contact",
+        navLoginText: "Log in",
+        profileMenuItem: "My profile",
+        logoutMenuItem: "Log out",
+        heroTag: "🇨🇳 Chinese Language & Culture",
+        heroTitle: "Learn Chinese <br><span class=\"highlight\">with professionals</span>",
+        heroDesc: "Mandarin Chinese courses for all levels, taught by experienced native teachers. From everyday conversation to business Chinese.",
+        heroBtn1: "Discover the courses",
+        heroBtn2: "Our levels",
+        heroBadge: "HSK · Conversation · Business",
+        stat1Label: "Students trained",
+        stat2Label: "Levels available",
+        stat3Label: "Satisfaction",
+        stat4Label: "Native teachers",
+        coursTag: "OUR COURSES",
+        coursTitle: "Courses tailored to your needs",
+        coursSub: "From beginner to expert, find the training that suits you",
+        cours1Title: "Introduction",
+        cours1Desc: "Learn the basics of Mandarin Chinese: pronunciation (pinyin), tones and first characters.",
+        cours1Btn: "Sign up",
+        cours2Title: "Conversation",
+        cours2Desc: "Master everyday communication: dialogues, common expressions and pronunciation.",
+        cours2Btn: "Sign up",
+        cours3Title: "HSK Preparation",
+        cours3Desc: "Prepare for the HSK exams with practical exercises and mock tests.",
+        cours3Btn: "Sign up",
+        cours4Title: "Business Chinese",
+        cours4Desc: "Learn professional vocabulary, email writing and the cultural codes of business in China.",
+        cours4Btn: "Sign up",
+        niveauxTag: "OUR LEVELS",
+        niveauxTitle: "From beginner to expert",
+        niveauxSub: "A structured path to progress step by step",
+        niv1Title: "Beginner",
+        niv1Desc: "Pinyin, tones, greetings, numbers, introducing yourself, basic vocabulary.",
+        niv2Title: "Elementary",
+        niv2Desc: "Simple sentences, daily life, shopping, restaurants, transport, time.",
+        niv3Title: "Intermediate",
+        niv3Desc: "Everyday conversation, expressing opinions, storytelling, understanding simple texts.",
+        niv4Title: "Independent",
+        niv4Desc: "In-depth discussions, varied topics, writing emails, giving presentations.",
+        niv5Title: "Advanced",
+        niv5Desc: "Mastery of the language, debates, analysis of complex texts, professional writing.",
+        cultureTag: "CULTURE",
+        cultureTitle: "Learn the language, <br>discover the culture",
+        cultureDesc: "The Chinese language is inseparable from its culture. Our courses include cultural elements: calligraphy, cuisine, festivals, traditions and social codes.",
+        footerAbout: "Integration and training association",
+        footerAddr: "Paris, France",
+        footerYear: "Founded in 2025",
+        footerContactTitle: "Contact",
+        footerNavTitle: "Navigation",
+        fNav1: "Home",
+        fNav2: "Courses",
+        fNav3: "Levels",
+        fNav4: "Contact",
+        footerCopy: "© 2025-2026 Mille Voiles · All rights reserved",
+        footerCopyZh: "Mille Voiles Association · All rights reserved",
+        loginModalTitle: "Log in",
+        nameLabel: "Username",
+        passwordLabel: "Password",
+        loginBtnText: "Log in",
+        loginHelp: "Contact the association if you do not have an account",
+        errorMessage: "Incorrect username or password",
+        profileModalTitle: "My Profile",
+        infoSectionTitle: "Account information",
+        typeLabel: "Type",
+        expiryLabel: "Access until",
+        usernameLabel: "Name",
+        editSectionTitle: "Change password",
+        currentPasswordLabel: "Current password",
+        newPasswordLabel: "New password",
+        confirmPasswordLabel: "Confirm",
+        updateBtnText: "Update",
+        cancelBtnText: "Cancel",
+        devTitle: "In development",
+        devMsg: "This section is under development. Please come back soon!",
+        devBtn: "Close",
+        loginRequired: "Please log in to access this section"
     }
 };
 
@@ -190,7 +276,7 @@ function switchLanguage(lang) {
     if (window.MVLang) { MVLang.set(lang); return; }
     // Secours si lang.js n'est pas chargé : ancien comportement local.
     currentLang = lang;
-    var data = dict[lang];
+    var data = dict[lang] || dict.fr;
 
     document.querySelectorAll('[id]').forEach(function(el) {
         var key = el.id;
@@ -204,11 +290,8 @@ function switchLanguage(lang) {
     });
 
     document.querySelectorAll('.lang-btn').forEach(function(btn) { btn.classList.remove('active'); });
-    if (lang === 'fr') {
-        document.getElementById('langFr').classList.add('active');
-    } else {
-        document.getElementById('langZh').classList.add('active');
-    }
+    var _activeBtn = document.getElementById(lang === 'fr' ? 'langFr' : (lang === 'en' ? 'langEn' : 'langZh'));
+    if (_activeBtn) _activeBtn.classList.add('active');
 }
 
 // ============================================================

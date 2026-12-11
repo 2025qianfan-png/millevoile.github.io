@@ -215,6 +215,109 @@ const dict = {
         roleStudent: "学生空间",
         roleMember: "成为会员",
         roleMemberLocked: "仅限会员访问"
+    },
+    en: {
+        mainTitle: "French · FLE",
+        mainSubtitle: "Mille Voiles Association - French as a foreign language training",
+        navBrand: "Mille Voiles",
+        navHome: "Home",
+        navExams: "Exams",
+        navCourses: "Courses",
+        navResources: "Resources",
+        navContact: "Contact",
+        navLoginText: "Log in",
+        profileMenuItem: "My profile",
+        logoutMenuItem: "Log out",
+        heroTag: "🇫🇷 French as a Foreign Language",
+        heroTitle: "Master French <br><span class=\"highlight\">to succeed in France</span>",
+        heroDesc: "Courses for every level, preparation for official exams and personalised support for your integration in France.",
+        heroBtn1: "Discover the exams",
+        heroBtn2: "Our courses",
+        heroBadge: "DELF · DALF · TCF · TCF IRN",
+        examsTag: "OFFICIAL EXAMS",
+        examsTitle: "French certifications",
+        examsSubtitle: "Choose the exam that matches your goals",
+        coursesTag: "OUR COURSES",
+        coursesTitle: "Courses for everyone",
+        coursesSubtitle: "From beginner to expert, find the training that suits you",
+        course1Title: "Beginner",
+        course1Desc: "Learn the basics of communicating in French: everyday vocabulary, essential phrases and core grammar.",
+        course1Duration: "30 hours",
+        course1Group: "6-12 people",
+        course2Title: "Intermediate",
+        course2Desc: "Master everyday communication, understand complex topics and express yourself with ease at work and in daily life.",
+        course2Duration: "40 hours",
+        course2Group: "6-10 people",
+        course3Title: "Advanced",
+        course3Desc: "Perfect your French for higher education in France or positions of responsibility requiring an in-depth command.",
+        course3Duration: "50 hours",
+        course3Group: "4-8 people",
+        course4Title: "Business French",
+        course4Desc: "Business French, professional writing, speaking up in meetings and communicating in a French professional environment.",
+        course4Duration: "35 hours",
+        course4Group: "4-8 people",
+        resourcesTag: "RESOURCES",
+        resourcesTitle: "Language skills",
+        resourcesSubtitle: "Practise the 5 key French skills",
+        res1Title: "🎧 Listening comprehension",
+        res1Desc: "Podcasts, dialogues and listening exercises to improve your understanding of spoken French.",
+        res2Title: "📘 Grammar",
+        res2Desc: "Quizzes, exercises and revision sheets to master French grammar from A1 to C2.",
+        res3Title: "📖 Reading comprehension",
+        res3Desc: "Texts, articles and reading exercises to develop your understanding of written French.",
+        res4Title: "✍️ Writing",
+        res4Desc: "Writing exercises, letter templates and tips to improve your written French.",
+        res5Title: "💬 Speaking",
+        res5Desc: "Conversation workshops, simulations and pronunciation exercises.",
+        res6Title: "Mock exam",
+        res6Desc: "Listening, reading, writing and speaking in a single session, with a CEFR level report by AI.",
+        roleExam: "Mock exam",
+        footerAbout: "Integration and training association",
+        footerAddr: "Paris, France",
+        footerYear: "Founded in 2025",
+        footerContactTitle: "Contact",
+        footerNavTitle: "Navigation",
+        fNav1: "Home",
+        fNav2: "Exams",
+        fNav3: "Courses",
+        fNav4: "Resources",
+        footerCopy: "© 2025-2026 Mille Voiles · All rights reserved",
+        footerCopyZh: "Mille Voiles Association · All rights reserved",
+        loginModalTitle: "Student Log in",
+        nameLabel: "Username",
+        passwordLabel: "Password",
+        loginBtnText: "Log in",
+        loginHelp: "Contact the association if you do not have an account",
+        errorMessage: "Incorrect username or password",
+        profileModalTitle: "My Profile",
+        infoSectionTitle: "Account information",
+        typeLabel: "Type",
+        expiryLabel: "Access until",
+        usernameLabel: "Name",
+        editSectionTitle: "Change password",
+        currentPasswordLabel: "Current password",
+        newPasswordLabel: "New password",
+        confirmPasswordLabel: "Confirm",
+        updateBtnText: "Update",
+        cancelBtnText: "Cancel",
+        devTitle: "In development",
+        devMsg: "This section is under development. Please come back soon!",
+        devBtn: "Close",
+        loginRequired: "Please log in to access this section",
+        clickToDiscover: "Click to discover",
+        feedbackTitle: "⭐ Student reviews",
+        feedbackSubtitle: "What our students think of our courses",
+        feedbackEmptyTitle: "No reviews yet",
+        feedbackEmptyText: "Be the first to leave a review!",
+        feedbackAnonymous: "Anonymous",
+        feedbackExamType: "Exam",
+        feedbackScore: "Score",
+        loadMoreText: "See more reviews",
+        roleAdmin: "Administration",
+        roleTeacher: "Teacher space",
+        roleStudent: "Student space",
+        roleMember: "Become a member",
+        roleMemberLocked: "Members only"
     }
 };
 
@@ -251,7 +354,7 @@ function switchLanguage(lang) {
     if (window.MVLang) { MVLang.set(lang); return; }
     // Secours si lang.js n'est pas chargé : ancien comportement local.
     currentLang = lang;
-    const data = dict[lang];
+    const data = dict[lang] || dict.fr;
 
     document.querySelectorAll('[id]').forEach(el => {
         const key = el.id;
@@ -265,11 +368,8 @@ function switchLanguage(lang) {
     });
 
     document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-    if (lang === 'fr') {
-        document.getElementById('langFr').classList.add('active');
-    } else {
-        document.getElementById('langZh').classList.add('active');
-    }
+    var _activeBtn = document.getElementById(lang === 'fr' ? 'langFr' : (lang === 'en' ? 'langEn' : 'langZh'));
+    if (_activeBtn) _activeBtn.classList.add('active');
 
     // Re-render feedbacks (stars etc.)
     if (typeof renderFeedbacks === 'function' && allFeedbacks.length > 0) {
