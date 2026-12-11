@@ -893,7 +893,7 @@
     <header class="main-header">
         <div class="logo-area">
             <i class="fas fa-flag"></i>
-            <h1>法语闪卡 <span class="badge">模块一</span></h1>
+            <h1><span data-i18n="fc.h1">法语闪卡</span> <span class="badge" data-i18n="fc.badge">模块一</span></h1>
         </div>
         <div class="header-actions">
             <a href="../examen-civique/" class="header-btn"><i class="fas fa-home"></i> <span data-i18n="nav.home">Accueil</span></a>
@@ -924,18 +924,18 @@
         <div class="breadcrumb-links">
             <a href="../examen-civique/"><span data-i18n="nav.home">Accueil</span></a>
             <i class="fas fa-chevron-right"></i>
-            <a href="../thematique-valeurs/">Valeurs de la République</a>
+            <a href="../thematique-valeurs/"><span data-i18n="fc.crumbTheme">Valeurs de la République</span></a>
             <i class="fas fa-chevron-right"></i>
-            <span class="current">模块一 · 共和国价值观与象征</span>
+            <span class="current" data-i18n="fc.crumbCurrent">模块一 · 共和国价值观与象征</span>
         </div>
     </div>
 
     <nav class="module-tabs" aria-label="模块切换">
-        <a href="../flashcards-unit1/" class="active" aria-current="page"><strong>模块一</strong><span>价值观</span></a>
-        <a href="../flashcards-unit2/"><strong>模块二</strong><span>制度政治</span></a>
-        <a href="../flashcards-unit3/"><strong>模块三</strong><span>权利公民</span></a>
-        <a href="../flashcards-unit4/"><strong>模块四</strong><span>历史地理</span></a>
-        <a href="../flashcards-unit5/"><strong>模块五</strong><span>法国生活</span></a>
+        <a href="../flashcards-unit1/" class="active" aria-current="page"><strong data-i18n="fc.mod1">模块一</strong><span data-i18n="fc.modName1">价值观</span></a>
+        <a href="../flashcards-unit2/"><strong data-i18n="fc.mod2">模块二</strong><span data-i18n="fc.modName2">制度政治</span></a>
+        <a href="../flashcards-unit3/"><strong data-i18n="fc.mod3">模块三</strong><span data-i18n="fc.modName3">权利公民</span></a>
+        <a href="../flashcards-unit4/"><strong data-i18n="fc.mod4">模块四</strong><span data-i18n="fc.modName4">历史地理</span></a>
+        <a href="../flashcards-unit5/"><strong data-i18n="fc.mod5">模块五</strong><span data-i18n="fc.modName5">法国生活</span></a>
     </nav>
 
     <!-- App Card -->
@@ -943,17 +943,17 @@
 
         <!-- Unit Banner -->
         <div class="unit-banner">
-            <h2><i class="fas fa-star"></i> 模块一 · Valeurs et symboles de la République</h2>
+            <h2><i class="fas fa-star"></i> <span data-i18n="fc.banner">模块一 · Valeurs et symboles de la République</span></h2>
             <div class="unit-stats">
-                <i class="fas fa-font"></i> <span id="totalWords">0</span> mots ·
-                <i class="fas fa-align-left"></i> <span id="totalSentences">0</span> phrases
+                <i class="fas fa-font"></i> <span id="totalWords">0</span> <span data-i18n="fc.words">mots</span> ·
+                <i class="fas fa-align-left"></i> <span id="totalSentences">0</span> <span data-i18n="fc.phrases">phrases</span>
             </div>
         </div>
 
         <!-- Mode Switch -->
         <div class="mode-switch">
-            <button id="btnFlashcard" class="mode-btn active"><i class="fas fa-layer-group"></i> 单词闪卡</button>
-            <button id="btnSentence" class="mode-btn"><i class="fas fa-paragraph"></i> 句子练习</button>
+            <button id="btnFlashcard" class="mode-btn active"><i class="fas fa-layer-group"></i> <span data-i18n="fc.modeCards">单词闪卡</span></button>
+            <button id="btnSentence" class="mode-btn"><i class="fas fa-paragraph"></i> <span data-i18n="fc.modeSent">句子练习</span></button>
         </div>
 
 <div class="speech-notice" id="speechNotice" role="status" hidden></div>
@@ -965,13 +965,13 @@
                 <div class="card-type" id="cardType">NOM</div>
                 <div class="card-word" id="cardWord">—</div>
                 <div class="card-translation" id="cardTranslation">—</div>
-                <div class="card-hint"><i class="fas fa-volume-up"></i> 点击：中文 + 朗读 · 滑动换词</div>
+                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 朗读 · 滑动换词</span></div>
             </div>
 
 <div class="speak-row">
-                <button type="button" class="action-small" id="speakBtn"><i class="fas fa-volume-up"></i> 发音</button>
-                <button type="button" class="action-small" id="slowBtn"><i class="fas fa-volume-down"></i> 慢速</button>
-                <label class="auto-speak"><input type="checkbox" id="autoSpeak"> 换词时自动朗读</label>
+                <button type="button" class="action-small" id="speakBtn"><i class="fas fa-volume-up"></i> <span data-i18n="fc.speak">发音</span></button>
+                <button type="button" class="action-small" id="slowBtn"><i class="fas fa-volume-down"></i> <span data-i18n="fc.slow">慢速</span></button>
+                <label class="auto-speak"><input type="checkbox" id="autoSpeak"> <span data-i18n="fc.autoSpeak">换词时自动朗读</span></label>
             </div>
 
             <div class="nav-buttons">
@@ -982,7 +982,7 @@
 <input type="range" class="card-slider" id="cardSlider" min="1" value="1" aria-label="跳到第几个单词">
 
             <div class="card-counter">
-                <span id="totalCards">0</span> mots · <i class="far fa-hand-pointer"></i> cliquer pour voir la traduction
+                <span id="totalCards">0</span> <span data-i18n="fc.words">mots</span> · <i class="far fa-hand-pointer"></i> <span data-i18n="fc.counterHint">cliquer pour voir la traduction</span>
             </div>
         </div>
 
@@ -991,7 +991,7 @@
             <div class="sentence-viewport" id="sentenceContainer"></div>
 
             <div class="sentence-controls">
-                <span class="hint"><i class="fas fa-info-circle"></i> 点一下词：中文 + 朗读 · 再点一下：标记「生词」</span>
+                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 朗读 · 再点一下：标记「生词」</span></span>
                 <div class="btn-group">
                     <button type="button" id="allZhBtn" class="action-small">显示全部中文</button>
                     <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
@@ -1002,19 +1002,19 @@
 <div class="page-numbers" id="pageNumbers"></div>
 
             <div class="unknown-panel">
-                <strong><i class="fas fa-exclamation-triangle"></i> Mots inconnus :</strong>
+                <strong><i class="fas fa-exclamation-triangle"></i> <span data-i18n="fc.unknownTitle">Mots inconnus :</span></strong>
                 <span id="unknownDisplay">Aucun marqué</span>
                 <button id="resetUnknownBtn" class="action-small danger" style="float:right;background:#e74c3c;color:white;"><span data-i18n="btn.clear">Effacer</span></button>
             </div>
         </div>
 
         <div class="module-pager">
-            <a class="action-small" href="../flashcards-unit2/">模块二 · 制度政治 <i class="fas fa-arrow-right"></i></a>
+            <a class="action-small" href="../flashcards-unit2/"><span data-i18n="fc.pagerNext">制度政治</span> <i class="fas fa-arrow-right"></i></a>
         </div>
 
         <hr style="border: 0.5px solid #eee; margin: 1.5rem 0 0.5rem;">
         <div style="text-align:right;font-size:0.8rem;color:var(--medium-gray);">
-            <i class="fas fa-sailboat"></i> mille voiles · 千帆
+            <i class="fas fa-sailboat"></i> <span data-i18n="fc.brand">mille voiles · 千帆</span>
         </div>
     </div>
 
@@ -1028,10 +1028,10 @@
             <div class="footer-column">
                 <h4 data-i18n="footer.themesTitle">Thématiques</h4>
                 <ul class="footer-links">
-                    <li><a href="../thematique-valeurs/"><i class="fas fa-chevron-right"></i> Valeurs de la République</a></li>
-                    <li><a href="../thematique-institutions/"><i class="fas fa-chevron-right"></i> Institutions françaises</a></li>
-                    <li><a href="../thematique-droits/"><i class="fas fa-chevron-right"></i> Droits et devoirs</a></li>
-                    <li><a href="../thematique-culture/"><i class="fas fa-chevron-right"></i> Histoire, Géographie et Culture</a></li>
+                    <li><a href="../thematique-valeurs/"><i class="fas fa-chevron-right"></i> <span data-i18n="fc.themeValeurs">Valeurs de la République</span></a></li>
+                    <li><a href="../thematique-institutions/"><i class="fas fa-chevron-right"></i> <span data-i18n="fc.themeInstitutions">Institutions françaises</span></a></li>
+                    <li><a href="../thematique-droits/"><i class="fas fa-chevron-right"></i> <span data-i18n="fc.themeDroits">Droits et devoirs</span></a></li>
+                    <li><a href="../thematique-culture/"><i class="fas fa-chevron-right"></i> <span data-i18n="fc.themeCulture">Histoire, Géographie et Culture</span></a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -1175,6 +1175,165 @@ function initHamburger() {
     // ============================================================
     (function() {
         // ===== 模块一 词汇：共和国价值观与象征 =====
+            // ===== Flashcards i18n (fc.*) =====
+            const FC_I18N = {
+            "fr": {
+                "h1": "Flashcards de français",
+                "words": "mots",
+                "phrases": "phrases",
+                "modeCards": "Cartes de mots",
+                "modeSent": "Exercices de phrases",
+                "cardHint": "Cliquer : chinois + lecture · glisser pour changer de mot",
+                "speak": "Prononciation",
+                "slow": "Lent",
+                "autoSpeak": "Lecture auto au changement de mot",
+                "sliderAria": "Aller à la carte numéro",
+                "counterHint": "cliquer pour voir la traduction",
+                "sentHint": "Toucher un mot : chinois + lecture · retoucher : marquer « mot inconnu »",
+                "showAllZh": "Afficher tout le chinois",
+                "hideAllZh": "Masquer tout le chinois",
+                "unknownTitle": "Mots inconnus :",
+                "unknownNone": "Aucun marqué",
+                "brand": "mille voiles",
+                "themeValeurs": "Valeurs de la République",
+                "themeInstitutions": "Institutions françaises",
+                "themeDroits": "Droits et devoirs",
+                "themeCulture": "Histoire, Géographie et Culture",
+                "typeNom": "NOM",
+                "typeVerbe": "VERBE",
+                "typeAdjectif": "ADJECTIF",
+                "typeAdverbe": "ADVERBE",
+                "speakUnsupported": "Ce navigateur ne prend pas en charge la lecture à voix haute (fréquent dans le navigateur intégré de WeChat). Ouvrez dans Safari ou Chrome via « Ouvrir dans le navigateur ».",
+                "speakFailed": "Lecture impossible. Vérifiez le volume du téléphone et assurez-vous qu’une voix française est installée.",
+                "mod1": "Module 1",
+                "mod2": "Module 2",
+                "mod3": "Module 3",
+                "mod4": "Module 4",
+                "mod5": "Module 5",
+                "modName1": "Valeurs",
+                "modName2": "Institutions",
+                "modName3": "Droits et devoirs",
+                "modName4": "Histoire et géographie",
+                "modName5": "Vie en France",
+                "pageTitle": "Module 1 · Valeurs de la République - Mille Voiles",
+                "badge": "Module 1",
+                "crumbCurrent": "Module 1 · Valeurs et symboles de la République",
+                "crumbTheme": "Valeurs de la République",
+                "banner": "Module 1 · Valeurs et symboles de la République",
+                "pagerNext": "Module 2 · Institutions et politique"
+            },
+            "zh": {
+                "h1": "法语闪卡",
+                "words": "词",
+                "phrases": "句",
+                "modeCards": "单词闪卡",
+                "modeSent": "句子练习",
+                "cardHint": "点击：中文 + 朗读 · 滑动换词",
+                "speak": "发音",
+                "slow": "慢速",
+                "autoSpeak": "换词时自动朗读",
+                "sliderAria": "跳到第几个单词",
+                "counterHint": "点一下看中文翻译",
+                "sentHint": "点一下词：中文 + 朗读 · 再点一下：标记「生词」",
+                "showAllZh": "显示全部中文",
+                "hideAllZh": "隐藏全部中文",
+                "unknownTitle": "生词：",
+                "unknownNone": "未标记",
+                "brand": "千帆",
+                "themeValeurs": "共和国价值观",
+                "themeInstitutions": "法国制度",
+                "themeDroits": "权利与义务",
+                "themeCulture": "历史、地理与文化",
+                "typeNom": "名词",
+                "typeVerbe": "动词",
+                "typeAdjectif": "形容词",
+                "typeAdverbe": "副词",
+                "speakUnsupported": "当前浏览器不支持朗读（微信内置浏览器常见）。请点右上角选择「在浏览器打开」，用 Safari 或 Chrome。",
+                "speakFailed": "朗读失败。请检查手机音量，并确认系统里装有法语语音。",
+                "mod1": "模块一",
+                "mod2": "模块二",
+                "mod3": "模块三",
+                "mod4": "模块四",
+                "mod5": "模块五",
+                "modName1": "价值观",
+                "modName2": "制度政治",
+                "modName3": "权利公民",
+                "modName4": "历史地理",
+                "modName5": "法国生活",
+                "pageTitle": "模块一 · 共和国价值观 - Mille Voiles",
+                "badge": "模块一",
+                "crumbCurrent": "模块一 · 共和国价值观与象征",
+                "crumbTheme": "共和国价值观",
+                "banner": "模块一 · 共和国价值观与象征",
+                "pagerNext": "模块二 · 制度政治"
+            },
+            "en": {
+                "h1": "French flashcards",
+                "words": "words",
+                "phrases": "sentences",
+                "modeCards": "Word flashcards",
+                "modeSent": "Sentence practice",
+                "cardHint": "Tap: Chinese + read aloud · swipe to change word",
+                "speak": "Pronounce",
+                "slow": "Slow",
+                "autoSpeak": "Auto read aloud on word change",
+                "sliderAria": "Jump to word number",
+                "counterHint": "tap to see the translation",
+                "sentHint": "Tap a word: Chinese + read aloud · tap again: mark as “unknown word”",
+                "showAllZh": "Show all Chinese",
+                "hideAllZh": "Hide all Chinese",
+                "unknownTitle": "Unknown words:",
+                "unknownNone": "None marked",
+                "brand": "mille voiles",
+                "themeValeurs": "Values of the Republic",
+                "themeInstitutions": "French institutions",
+                "themeDroits": "Rights and duties",
+                "themeCulture": "History, Geography and Culture",
+                "typeNom": "NOUN",
+                "typeVerbe": "VERB",
+                "typeAdjectif": "ADJECTIVE",
+                "typeAdverbe": "ADVERB",
+                "speakUnsupported": "This browser does not support read-aloud (common in WeChat’s built-in browser). Choose “Open in browser” at the top right and use Safari or Chrome.",
+                "speakFailed": "Read-aloud failed. Check your phone volume and make sure a French voice is installed.",
+                "mod1": "Module 1",
+                "mod2": "Module 2",
+                "mod3": "Module 3",
+                "mod4": "Module 4",
+                "mod5": "Module 5",
+                "modName1": "Values",
+                "modName2": "Institutions",
+                "modName3": "Rights and citizenship",
+                "modName4": "History and geography",
+                "modName5": "Life in France",
+                "pageTitle": "Module 1 · Values of the Republic - Mille Voiles",
+                "badge": "Module 1",
+                "crumbCurrent": "Module 1 · Values and symbols of the Republic",
+                "crumbTheme": "Values of the Republic",
+                "banner": "Module 1 · Values and symbols of the Republic",
+                "pagerNext": "Module 2 · Institutions and politics"
+            }
+        };
+            if (window.MVLang && MVLang.register) MVLang.register(FC_I18N);
+            function fct(k) {
+                const lang = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr');
+                const b = FC_I18N[lang] || FC_I18N.fr;
+                return (b && b[k] != null) ? b[k] : ((FC_I18N.fr[k] != null) ? FC_I18N.fr[k] : k);
+            }
+            let lastWarnKey = null;
+            function typeLabel(t) {
+                const m = { 'Nom': 'typeNom', 'Verbe': 'typeVerbe', 'Adjectif': 'typeAdjectif', 'Adverbe': 'typeAdverbe' };
+                return m[t] ? fct(m[t]) : t.toUpperCase();
+            }
+            function refreshZhBtn() { const b = $('allZhBtn'); if (b) b.textContent = showAllZh ? fct('hideAllZh') : fct('showAllZh'); }
+            function applyFCLang() {
+                document.title = fct('pageTitle');
+                const sl = $('cardSlider'); if (sl) sl.setAttribute('aria-label', fct('sliderAria'));
+                if (words[cardIndex]) $('cardType').textContent = typeLabel(words[cardIndex].type);
+                refreshZhBtn();
+                if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }
+                if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
+            }
+            document.addEventListener('mv:langchange', applyFCLang);
         const words = [
             { type: "Nom", french: "la République", chinese: "共和国" },
             { type: "Nom", french: "la devise", chinese: "格言 / 座右铭" },
@@ -1389,12 +1548,12 @@ function initHamburger() {
             || france[0] || normal[0] || fr[0] || null;
     }
 
-    function warn(msg) {
+    function warn(key) {
+        lastWarnKey = key;
         const box = $('speechNotice');
-        box.textContent = msg;
+        box.textContent = fct(key);
         box.hidden = false;
     }
-    const UNSUPPORTED = '当前浏览器不支持朗读（微信内置浏览器常见）。请点右上角选择「在浏览器打开」，用 Safari 或 Chrome。';
 
     function toSpoken(text) {
         return text
@@ -1411,7 +1570,7 @@ function initHamburger() {
     }
 
     function speak(text, rate) {
-        if (!canSpeak) { warn(UNSUPPORTED); return; }
+        if (!canSpeak) { warn('speakUnsupported'); return; }
         synth.cancel();
         current = new SpeechSynthesisUtterance(toSpoken(text));
         current.lang = 'fr-FR';
@@ -1419,7 +1578,7 @@ function initHamburger() {
         current.rate = rate || 0.9;
         current.onerror = e => {
             if (e.error !== 'canceled' && e.error !== 'interrupted') {
-                warn('朗读失败。请检查手机音量，并确认系统里装有法语语音。');
+                warn('speakFailed');
             }
         };
         synth.speak(current);
@@ -1430,7 +1589,7 @@ function initHamburger() {
         if (synth.addEventListener) synth.addEventListener('voiceschanged', pickVoice);
         window.addEventListener('pagehide', () => synth.cancel());
     } else {
-        warn(UNSUPPORTED);
+        warn('speakUnsupported');
     }
 
     // ===== 单词闪卡 =====
@@ -1440,7 +1599,7 @@ function initHamburger() {
     function updateCard(userMoved) {
         const w = words[cardIndex];
         $('cardNumber').textContent = (cardIndex + 1) + ' / ' + words.length;
-        $('cardType').textContent = w.type.toUpperCase();
+        $('cardType').textContent = typeLabel(w.type);
         $('cardWord').textContent = w.french;
         $('cardWord').classList.toggle('long', w.french.length > 28);
         cardTrans.textContent = w.chinese;
@@ -1578,7 +1737,7 @@ function initHamburger() {
 
     function updateUnknownList() {
         const box = $('unknownDisplay');
-        box.textContent = unknown.size ? '' : 'Aucun marqué';
+        box.textContent = unknown.size ? '' : fct('unknownNone');
         unknown.forEach(([french, zh]) => {
             const b = el('button', 'unknown-word', french + ' · ' + zh);
             b.type = 'button';
@@ -1634,11 +1793,11 @@ function initHamburger() {
         b.addEventListener('click', () => goPage(i));
         $('pageNumbers').appendChild(b);
     }
-    $('allZhBtn').textContent = showAllZh ? '隐藏全部中文' : '显示全部中文';
+    $('allZhBtn').textContent = showAllZh ? fct('hideAllZh') : fct('showAllZh');
     $('allZhBtn').addEventListener('click', () => {
         showAllZh = !showAllZh;
         store.set('showzh', showAllZh);
-        $('allZhBtn').textContent = showAllZh ? '隐藏全部中文' : '显示全部中文';
+        $('allZhBtn').textContent = showAllZh ? fct('hideAllZh') : fct('showAllZh');
         renderPage();
     });
     $('resetUnknownBtn').addEventListener('click', () => { unknown.clear(); updateUnknownList(); renderPage(); });
@@ -1664,6 +1823,7 @@ function initHamburger() {
     $('totalCards').textContent = words.length;
     updateCard(false);
     updateUnknownList();
+    applyFCLang();
     setMode(store.get('mode', 'flashcard') === 'sentence' ? 'sentence' : 'flashcard');
     // 手机上让当前模块标签滚动到可见位置
     const tabs = document.querySelector('.module-tabs');
