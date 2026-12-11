@@ -678,17 +678,16 @@
                 flex-shrink: 0;
             }
 
-            /* NAV-20261211: logo centered absolute, low z-index (like
-               examen-civique) so it can no longer cover the hamburger;
-               hamburger stays on top (z-index 1002). */
+            /* NAV-20261211-fix3: logo back in normal flex flow (flex:1,
+               centred in its own box). The absolute 50% centring let the
+               logo text run under the language buttons on narrow phones
+               (the yellow active button covered the final "s"). */
             .logo {
                 order: 2;
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 1;
-                font-size: 1.05rem;
-                max-width: 48vw;
+                flex: 1;
+                min-width: 0;
+                justify-content: center;
+                font-size: 1rem;
                 overflow: hidden;
                 white-space: nowrap;
             }
@@ -1369,7 +1368,71 @@
                 footerPrivacy: "法律声明"
             },
             en: {
-                pageTitle: "History, Geography and Culture - Mille Voiles Association"
+                pageTitle: "History, Geography and Culture - Mille Voiles Association",
+                mainTitle: "History, Geography and Culture",
+                mainSubtitle: "Historical development, French territories and cultural heritage - Preparation for the civic exam",
+                logoText: "Mille Voiles",
+                navHome: "Home",
+                navContent: "Content",
+                navAstuces: "Tips",
+                navTest: "Test",
+                breadcrumbCurrent: "History, Geography and Culture",
+                themeTitle: "French History, Geography and Culture",
+                themeDescription: "Discover how France has developed through history, its territories, its geography and its rich cultural heritage",
+                articleTitle: "Revision for the civic exam: History, Geography and Culture",
+                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                section1Title: "I. History",
+                section1_1Title: "1. How political regimes in France have changed (1789 - today)",
+                section1_2Title: "2. Major reforms (Fifth Republic)",
+                section1_3Title: "3. The two world wars (belligerent countries)",
+                section1_3_1Title: "3.1 First World War (1914-1918)",
+                section1_3_2Title: "3.2 Second World War (1939-1945)",
+                section2Title: "II. Territories and geography",
+                section2_1Title: "1. Territorial organisation",
+                section2_2Title: "2. DROM (Overseas Departments and Regions)",
+                section2_3Title: "3. COM (Overseas Collectivities)",
+                section2_4Title: "4. General data",
+                section2_5Title: "5. Land borders",
+                section2_6Title: "6. Maritime borders",
+                section2_7Title: "7. Natural borders",
+                section2_8Title: "8. Main rivers",
+                section2_9Title: "9. Major cities",
+                section2_10Title: "10. French ports",
+                section2_11Title: "11. Economy and agriculture",
+                section2_12Title: "12. Tourism and environment",
+                section3Title: "III. French heritage",
+                section3_1Title: "1. Cultural influence",
+                section3_2Title: "2. French literature",
+                section3_3Title: "3. French painting",
+                section3_4Title: "4. French sculpture",
+                section3_5Title: "5. French music",
+                section3_6Title: "6. Parisian architectural heritage",
+                section3_7Title: "7. Access to culture",
+                importantNote1: "To remember: France has had several political regimes since 1789. The Fifth Republic, established in 1958, is the current regime and brought major social reforms.",
+                importantNote2: "Important: France has a diverse territory, with mainland France and the overseas territories. It is the leading agricultural power in the EU and the world's top tourist destination.",
+                importantNote3: "To remember: France has a rich cultural heritage, with great writers, painters, musicians and iconic monuments. Access to culture is a priority, notably thanks to the European Heritage Days.",
+                actionTitle: "Take action",
+                astuceTitle: "Tips for the exam",
+                astuceDescription: "Discover advice and techniques to pass your civic exam. Learn how to approach the questions, manage your time and maximise your chances of success.",
+                testTitle: "Quick test",
+                testDescription: "Test your knowledge of French history, geography and culture with this 10-question quiz. Get instant corrections and discover your strengths and weaknesses.",
+                gameTitle: "Game: History of France",
+                gameDescription: "Test your knowledge with our interactive game on the great events of French history. Match the dates to the events and become an expert!",
+                flashcardTitle: "Flashcards",
+                flashcardDescription: "Learn the essential vocabulary of French history, geography and culture with our bilingual flashcards (French-Chinese). Click to reveal the translation!",
+                footerAbout: "About",
+                footerAboutText: "Mille Voiles helps the Chinese community in France integrate, learn French and prepare for official exams.",
+                footerLinks: "Topics",
+                footerLink1: "Values of the Republic",
+                footerLink2: "French institutions",
+                footerLink3: "Rights and duties",
+                footerLink4: "History, Geography and Culture",
+                footerContact: "Contact",
+                footerEmail: "2025qianfan@gmail.com",
+                footerWebsite: "Mille Voiles Association",
+                footerAddress: "94800 Villejuif",
+                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerPrivacy: "Legal notice"
             }
         };
 
@@ -1385,11 +1448,15 @@
             currentLang = lang;
             
             // 更新语言按钮状态
-            document.getElementById('langFr').classList.toggle('active', lang === 'fr');
-            document.getElementById('langZh').classList.toggle('active', lang === 'zh');
-            
+            var _btnFr = document.getElementById('langFr');
+            var _btnZh = document.getElementById('langZh');
+            var _btnEn = document.getElementById('langEn');
+            if (_btnFr) _btnFr.classList.toggle('active', lang === 'fr');
+            if (_btnZh) _btnZh.classList.toggle('active', lang === 'zh');
+            if (_btnEn) _btnEn.classList.toggle('active', lang === 'en');
+
             // 获取翻译数据
-            const data = translations[lang];
+            const data = translations[lang] || translations.fr;
             
             // 遍历所有数据项并更新页面
             for (const [key, value] of Object.entries(data)) {

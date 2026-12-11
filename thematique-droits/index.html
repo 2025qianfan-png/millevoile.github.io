@@ -663,17 +663,16 @@
                 flex-shrink: 0;
             }
 
-            /* NAV-20261211: logo centered absolute, low z-index (like
-               examen-civique) so it can no longer cover the hamburger;
-               hamburger stays on top (z-index 1002). */
+            /* NAV-20261211-fix3: logo back in normal flex flow (flex:1,
+               centred in its own box). The absolute 50% centring let the
+               logo text run under the language buttons on narrow phones
+               (the yellow active button covered the final "s"). */
             .logo {
                 order: 2;
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 1;
-                font-size: 1.05rem;
-                max-width: 48vw;
+                flex: 1;
+                min-width: 0;
+                justify-content: center;
+                font-size: 1rem;
                 overflow: hidden;
                 white-space: nowrap;
             }
@@ -1221,7 +1220,56 @@
                 footerPrivacy: "法律声明"
             },
             en: {
-                pageTitle: "Rights and Duties - Mille Voiles Association"
+                pageTitle: "Rights and Duties - Mille Voiles Association",
+                mainTitle: "Rights and Duties",
+                mainSubtitle: "Fundamentals and obligations of people living in France - Preparation for the civic exam",
+                logoText: "Mille Voiles",
+                navHome: "Home",
+                navContent: "Content",
+                navAstuces: "Tips",
+                navTest: "Test",
+                breadcrumbCurrent: "Rights and Duties",
+                themeTitle: "Fundamental Rights and Obligations",
+                themeDescription: "Discover the fundamental rights guaranteed by the French Constitution and the obligations of people living in France",
+                articleTitle: "Revision for the civic exam: Rights and Duties",
+                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                section1Title: "I. Fundamental rights",
+                section1_1Title: "1. What fundamental rights are",
+                section1_2Title: "2. Fundamental rights linked to the human person",
+                section1_3Title: "3. Social and economic rights",
+                section1_4Title: "4. Collective solidarity rights",
+                section1_5Title: "5. Constitutional protection of rights",
+                section1_6Title: "6. The right to vote",
+                section2Title: "II. Obligations and duties of people living in France",
+                section2_1Title: "1. Respect the law",
+                section2_2Title: "2. Pay taxes",
+                section2_3Title: "3. Help a person in danger",
+                section2_4Title: "4. Protect the environment",
+                section2_5Title: "5. Specific duties of French citizens",
+                section2_6Title: "6. No form of violence is allowed",
+                section2_7Title: "7. Rights and duties as a victim or witness",
+                importantNote1: "To remember: fundamental rights are protected by the French Constitution. They include rights linked to the human person, social and economic rights, and collective solidarity rights.",
+                importantNote2: "Important: people living in France have essential obligations: respect the law, pay taxes, help people in danger and protect the environment.",
+                actionTitle: "Take action",
+                astuceTitle: "Tips for the exam",
+                astuceDescription: "Discover advice and techniques to pass your civic exam. Learn how to approach the questions, manage your time and maximise your chances of success.",
+                testTitle: "Quick test",
+                testDescription: "Test your knowledge of rights and duties with this 20-question quiz. Get instant corrections and discover your strengths and weaknesses.",
+                flashcardTitle: "Flashcards",
+                flashcardDescription: "Learn the essential vocabulary of rights and duties with our bilingual flashcards (French-Chinese). Click to reveal the translation!",
+                footerAbout: "About",
+                footerAboutText: "Mille Voiles helps the Chinese community in France integrate, learn French and prepare for official exams.",
+                footerLinks: "Topics",
+                footerLink1: "Values of the Republic",
+                footerLink2: "French institutions",
+                footerLink3: "Rights and duties",
+                footerLink4: "French culture",
+                footerContact: "Contact",
+                footerEmail: "2025qianfan@gmail.com",
+                footerWebsite: "Mille Voiles Association",
+                footerAddress: "94800 Villejuif",
+                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerPrivacy: "Legal notice"
             }
         };
 
@@ -1237,11 +1285,15 @@
             currentLang = lang;
             
             // 更新语言按钮状态
-            document.getElementById('langFr').classList.toggle('active', lang === 'fr');
-            document.getElementById('langZh').classList.toggle('active', lang === 'zh');
-            
+            var _btnFr = document.getElementById('langFr');
+            var _btnZh = document.getElementById('langZh');
+            var _btnEn = document.getElementById('langEn');
+            if (_btnFr) _btnFr.classList.toggle('active', lang === 'fr');
+            if (_btnZh) _btnZh.classList.toggle('active', lang === 'zh');
+            if (_btnEn) _btnEn.classList.toggle('active', lang === 'en');
+
             // 获取翻译数据
-            const data = translations[lang];
+            const data = translations[lang] || translations.fr;
             
             // 遍历所有数据项并更新页面
             for (const [key, value] of Object.entries(data)) {

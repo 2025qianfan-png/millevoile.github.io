@@ -663,17 +663,16 @@
                 flex-shrink: 0;
             }
 
-            /* NAV-20261211: logo centered absolute, low z-index (like
-               examen-civique) so it can no longer cover the hamburger;
-               hamburger stays on top (z-index 1002). */
+            /* NAV-20261211-fix3: logo back in normal flex flow (flex:1,
+               centred in its own box). The absolute 50% centring let the
+               logo text run under the language buttons on narrow phones
+               (the yellow active button covered the final "s"). */
             .logo {
                 order: 2;
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 1;
-                font-size: 1.05rem;
-                max-width: 48vw;
+                flex: 1;
+                min-width: 0;
+                justify-content: center;
+                font-size: 1rem;
                 overflow: hidden;
                 white-space: nowrap;
             }
@@ -1267,7 +1266,63 @@
                 footerPrivacy: "法律声明"
             },
             en: {
-                pageTitle: "Settling and Living in France - Mille Voiles Association"
+                pageTitle: "Settling and Living in France - Mille Voiles Association",
+                mainTitle: "Settling and Living in France",
+                mainSubtitle: "A practical guide to settling in and living day to day in France",
+                logoText: "Mille Voiles",
+                navHome: "Home",
+                navContent: "Content",
+                navAstuces: "Tips",
+                navTest: "Test",
+                breadcrumbCurrent: "Settling in France",
+                themeTitle: "Settling and Living in France",
+                themeDescription: "Discover the essential steps for settling in, working and living in France",
+                articleTitle: "Practical guide to settling in France",
+                articleSubtitle: "Hover over the bold, underlined terms to see their translation in Chinese",
+                section1Title: "I. Address registration and daily life",
+                section1_1Title: "1. Address registration",
+                section1_2Title: "2. Bank account",
+                section1_3Title: "3. Driving licence and insurance",
+                section1_4Title: "4. Taxes and income tax return",
+                section1_5Title: "5. Residence and nationality",
+                section1_6Title: "6. Civil status declarations",
+                section1_7Title: "7. Housing",
+                section1_8Title: "8. Emergency numbers",
+                section2Title: "II. Access to healthcare",
+                section3Title: "III. Working in France",
+                section4Title: "IV. Parental authority and the education system",
+                section4_1Title: "1. Children's rights",
+                section4_2Title: "2. Parental authority",
+                section4_3Title: "3. The law and the best interests of the child",
+                section4_4Title: "4. Removal of parental authority",
+                section4_5Title: "5. The school system",
+                section4_6Title: "6. Choosing a school",
+                section4_7Title: "7. Non-French-speaking children",
+                section4_8Title: "8. The role of parents at school",
+                section4_9Title: "9. The OEPRE scheme and parenting support",
+                importantNote1: "To remember: having a registered address is essential to access many rights and services in France, even without stable housing.",
+                importantNote2: "Important: knowing these emergency numbers is essential to react quickly in a critical situation.",
+                importantNote3: "Tip: education is a fundamental right in France. Foreign parents can benefit from specific schemes to support their children's schooling.",
+                actionTitle: "Take action",
+                astuceTitle: "Tips for the exam",
+                astuceDescription: "Discover advice and techniques to pass your integration exam. Learn how to approach practical questions about life in France.",
+                testTitle: "Quick test",
+                testDescription: "Test your knowledge of the steps for settling in France with this 20-question quiz. Check your understanding of the essential procedures.",
+                flashcardTitle: "Flashcards",
+                flashcardDescription: "Learn the essential vocabulary for settling in France with our bilingual flashcards (French-Chinese). Click to reveal the translation!",
+                footerAbout: "About",
+                footerAboutText: "Mille Voiles helps the Chinese community in France integrate, learn French and prepare for official exams.",
+                footerLinks: "Topics",
+                footerLink1: "Settling in France",
+                footerLink2: "Health and care",
+                footerLink3: "Work and employment",
+                footerLink4: "Education and family",
+                footerContact: "Contact",
+                footerEmail: "2025qianfan@gmail.com",
+                footerWebsite: "Mille Voiles Association",
+                footerAddress: "94800 Villejuif",
+                footerCopyright: "© 2025 Mille Voiles Association - All rights reserved. | ",
+                footerPrivacy: "Legal notice"
             }
         };
 
@@ -1283,11 +1338,15 @@
             currentLang = lang;
             
             // 更新语言按钮状态
-            document.getElementById('langFr').classList.toggle('active', lang === 'fr');
-            document.getElementById('langZh').classList.toggle('active', lang === 'zh');
-            
+            var _btnFr = document.getElementById('langFr');
+            var _btnZh = document.getElementById('langZh');
+            var _btnEn = document.getElementById('langEn');
+            if (_btnFr) _btnFr.classList.toggle('active', lang === 'fr');
+            if (_btnZh) _btnZh.classList.toggle('active', lang === 'zh');
+            if (_btnEn) _btnEn.classList.toggle('active', lang === 'en');
+
             // 获取翻译数据
-            const data = translations[lang];
+            const data = translations[lang] || translations.fr;
             
             // 遍历所有数据项并更新页面
             for (const [key, value] of Object.entries(data)) {
