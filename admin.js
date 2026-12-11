@@ -380,8 +380,6 @@ const I18N = {
         'page.more': 'Afficher plus',
         'header.titleFr': 'Admin Français',
         'header.titleCiv': 'Admin Civique',
-        'header.backFr': 'Retour Français',
-        'header.backCiv': 'Retour Civique',
 
         days: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
         daysFull: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
@@ -780,8 +778,6 @@ const I18N = {
         'page.more': '显示更多',
         'header.titleFr': '法语管理',
         'header.titleCiv': '公民课管理',
-        'header.backFr': '返回法语',
-        'header.backCiv': '返回公民课',
 
         days: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
         daysFull: ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'],
@@ -1161,8 +1157,6 @@ const I18N = {
         'page.more': 'Show more',
         'header.titleFr': 'French Admin',
         'header.titleCiv': 'Civic Admin',
-        'header.backFr': 'Back to French',
-        'header.backCiv': 'Back to Civic',
         'tab.meetingLinks': 'Meet links',
         'meeting.title': 'Teachers\' Meet links',
         'meeting.subtitle': 'Set the Google Meet link for each teacher',
