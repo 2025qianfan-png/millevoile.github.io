@@ -1827,6 +1827,12 @@ async function init() {
 
     currentAdmin = tokenData;
     document.getElementById('currentAdminName').textContent = (window.MVDisplayName ? MVDisplayName(tokenData) : tokenData.name) || 'Admin';
+    // 顶栏显示 prénom + nom（token 里只有 identifiant，按 id 只读查 users 表刷新；都为空时回退 identifiant）
+    if (window.MVIdentity && window.supabaseAuth) {
+        window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), tokenData.userId).then(function (n) {
+            if (n) document.getElementById('currentAdminName').textContent = MVDisplayName(n) || tokenData.name || 'Admin';
+        });
+    }
 
     const params = new URLSearchParams(window.location.search);
     currentMode = params.get('from') || 'all';

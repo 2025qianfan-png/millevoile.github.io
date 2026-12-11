@@ -1390,6 +1390,12 @@
                 if (data.role !== 'admin') { window.location.href = 'francais.html'; return; }
                 currentAdmin = data;
                 document.getElementById('adminName').textContent = dn(data);
+                // 顶栏显示 prénom + nom（token 里只有 identifiant，按 id 只读查 users 表刷新；都为空时回退 identifiant）
+                if (window.MVIdentity && window.supabaseAuth) {
+                    window.MVIdentity.fetchNames(window.supabaseAuth.getSupabaseClient(), data.userId || data.id).then(function (n) {
+                        if (n) document.getElementById('adminName').textContent = dn(n, data.name);
+                    });
+                }
             } catch (e) { window.location.href = 'francais.html'; return; }
 
             // Tabs
