@@ -1205,3 +1205,91 @@
         (document.head || document.documentElement).appendChild(st);
     } catch (e) { /* ignore */ }
 })();
+
+
+/* ============================================================================
+   MV Token — propagation du token de session dans la navigation interne
+   ----------------------------------------------------------------------------
+   Contexte : après connexion, les pages protégées (thématiques, astuces,
+   tests, flashcards, espaces étudiant/enseignant/admin…) reçoivent le token
+   en ?token= dans l'URL ; sans token, elles redirigent vers 404.html.
+   Plusieurs liens de retour / liens internes étaient écrits en dur sans
+   token (ex. retour des astuces culture/installation vers la thématique,
+   liens de pied de page entre thématiques) : le token était perdu et la
+   page d'arrivée affichait 404 alors que l'utilisateur était connecté.
+
+   Ce bloc, chargé par toutes les pages via lang.js :
+   - lit le token présent dans l'URL courante (il ne le crée pas, ne le
+     valide pas et ne le stocke nulle part : ni localStorage, ni
+     sessionStorage) ;
+   - l'ajoute à tous les liens internes (même origine) qui ne l'ont pas
+     déjà, au chargement et au clic (liens créés dynamiquement) ;
+   - expose window.MVWithToken(url) pour les navigations en JavaScript
+     (boutons retour en location.href, replis de history.back(), …).
+   Sans token dans l'URL (visiteur non connecté), rien ne change.
+   Jamais ajouté : liens externes, ancres (#…), mailto/tel/javascript/data,
+   fichiers (css/js/images/pdf…), téléchargements, target="_blank"
+   (cours en visio, supports…), 404.html et sign-contract.html (lien de
+   signature destiné à être envoyé à l'élève).
+   ========================================================================== */
+(function () {
+    'use strict';
+
+    function currentToken() {
+        try {
+            var m = /[?&]token=([^&#]*)/.exec(window.location.search || '');
+            if (!m || !m[1]) return null;
+            try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+        } catch (e) { return null; }
+    }
+
+    var ASSET_RE = /\.(?:css|js|mjs|json|png|jpe?g|gif|svg|webp|ico|pdf|mp4|mp3|wav|zip|txt|xml)$/i;
+    var SKIP_PAGE_RE = /(?:^|\/)(?:404|sign-contract)\.html$/i;
+
+    function withToken(url) {
+        var token = currentToken();
+        if (!token || !url || typeof url !== 'string') return url;
+        var trimmed = url.trim();
+        if (!trimmed || trimmed.charAt(0) === '#') return url;
+        if (/^(?:mailto:|tel:|javascript:|data:|blob:)/i.test(trimmed)) return url;
+        try {
+            var u = new URL(trimmed, window.location.href);
+            if (u.origin !== window.location.origin) return url;
+            if (u.searchParams.get('token')) return url;
+            if (ASSET_RE.test(u.pathname)) return url;
+            if (SKIP_PAGE_RE.test(u.pathname)) return url;
+            u.searchParams.set('token', token);
+            return u.pathname + u.search + u.hash;
+        } catch (e) { return url; }
+    }
+
+    window.MVWithToken = withToken;
+
+    function rewrite(a) {
+        if (!a || !a.getAttribute) return;
+        if (a.hasAttribute('download')) return;
+        if ((a.getAttribute('target') || '').toLowerCase() === '_blank') return;
+        var href = a.getAttribute('href');
+        if (!href) return;
+        var next = withToken(href);
+        if (next !== href) a.setAttribute('href', next);
+    }
+
+    function rewriteAll() {
+        if (!currentToken()) return;
+        Array.prototype.forEach.call(document.querySelectorAll('a[href]'), rewrite);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', rewriteAll);
+    } else {
+        rewriteAll();
+    }
+    /* Liens créés après le chargement (menus, pieds de page dynamiques…) :
+       on réécrit le lien cliqué juste avant la navigation. */
+    document.addEventListener('click', function (e) {
+        var t = e.target;
+        var a = (t && t.closest) ? t.closest('a[href]') : null;
+        if (a) rewrite(a);
+    }, true);
+})();

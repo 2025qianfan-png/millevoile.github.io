@@ -61,7 +61,7 @@ function verifyUser() {
     toast(T3({fr:"Veuillez vous connecter d'abord", zh:"请先登录", en:"Please log in first"}), 'warning'); setTimeout(() => location.replace('/francais/'), 1500); return null;
   }
 }
-async function leave() { if (S.running && !(await MV.confirm({fr:'Quitter l\'examen ?', zh:'退出考试吗？', en:'Quit the exam?'}, {fr:'Votre progression sera perdue.', zh:'您的进度将会丢失。', en:'Your progress will be lost.'}, 'warning'))) return; S.running = false; stopAllAudio(); location.href = '/francais/'; }
+async function leave() { if (S.running && !(await MV.confirm({fr:'Quitter l\'examen ?', zh:'退出考试吗？', en:'Quit the exam?'}, {fr:'Votre progression sera perdue.', zh:'您的进度将会丢失。', en:'Your progress will be lost.'}, 'warning'))) return; S.running = false; stopAllAudio(); location.href = (window.MVWithToken ? MVWithToken('/francais/') : '/francais/'); }
 window.addEventListener('beforeunload', e => { if (S.running) { e.preventDefault(); e.returnValue = ''; } });
 function show(id) { ['sIntro', 'sQuiz', 'sWriting', 'sOral', 'sEval', 'sResult'].forEach(s => $(s).style.display = s === id ? 'block' : 'none'); scrollTo(0, 0); }
 function stopAllAudio() { stopTTS(); if (S.au) S.au.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
@@ -696,7 +696,7 @@ function result(sec, score, save) {
   <div class="ex-card"><h2>🔍 ${T3({fr:'Détails', zh:'详情', en:'Details'})}</h2>${ex}
     ${R.writing && R.writing.feedback ? `<details><summary>${T3({fr:'Expression écrite — texte et correction', zh:'书面表达 — 文本与批改', en:'Written production — text and correction'})}</summary><div class="ex-box">${esc(S.writing.text)}</div><div class="ex-box">${esc(R.writing.feedback)}</div></details>` : ''}
     ${S.oral ? S.oral.tasks.map((T, i) => `<details><summary>${T3({fr:'Expression orale — tâche', zh:'口语表达 — 任务', en:'Speaking — task'})} ${i + 1} : ${esc(T.topic.title_fr)}${T.skipped ? ' (' + T3({fr:'non passée', zh:'未参加', en:'not taken'}) + ')' : T.res && T.res.score != null ? ` · ${T.res.score}/20` : ''}</summary>${T.skipped ? '' : `<div class="ex-box">${esc(T.chat.map(m => (m.role === 'user' ? T3({fr:'Vous : ', zh:'您：', en:'You: '}) : T3({fr:'Examinateur : ', zh:'考官：', en:'Examiner: '})) + m.text).join('\n'))}</div><div class="ex-box">${esc(T.res ? T.res.feedback : T3({fr:'Évaluation indisponible', zh:'评估不可用', en:'Evaluation unavailable'}))}</div>`}</details>`).join('') : ''}
-    <div class="ex-actions"><button class="ex-btn" onclick="location.reload()"><i class="fas fa-redo"></i> ${T3({fr:'Nouvel examen', zh:'新的考试', en:'New exam'})}</button><button class="ex-btn sec" onclick="location.href='/francais/'">${T3({fr:'Retour', zh:'返回', en:'Back'})}</button></div></div>`;
+    <div class="ex-actions"><button class="ex-btn" onclick="location.reload()"><i class="fas fa-redo"></i> ${T3({fr:'Nouvel examen', zh:'新的考试', en:'New exam'})}</button><button class="ex-btn sec" onclick="location.href=(window.MVWithToken?MVWithToken('/francais/'):'/francais/')">${T3({fr:'Retour', zh:'返回', en:'Back'})}</button></div></div>`;
   show('sResult');
   const pack = k => R[k] && { c: R[k].c, n: R[k].n, by: R[k].by };
   if (save !== false) sb().from('fle_mock_exams').insert([{ user_id: String(S.user.userId || S.user.id || 'unknown'), user_name: S.user.displayName || S.user.name || T3({fr:'Élève', zh:'学生', en:'Student'}), global_level: global, score, duration_seconds: Math.round((Date.now() - S.t0) / 1000),

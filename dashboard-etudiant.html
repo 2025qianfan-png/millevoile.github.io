@@ -2638,7 +2638,7 @@ function goToTest() {
 async function goBackToHome() {
     if (readOnly) { window.close(); return; }
     if (await MV.confirm({fr:'Retourner à l\'accueil ?', zh:'返回主页？', en:'Return to the home page?'}, '', 'warning')) {
-        window.location.href = 'examen-civique.html';
+        window.location.href = (window.MVWithToken ? MVWithToken('examen-civique.html') : 'examen-civique.html');
     }
 }
 

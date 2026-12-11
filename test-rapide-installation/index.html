@@ -1313,7 +1313,7 @@ Good luck!`}, 'info');
 }
 
 function goBackToHome() {
-    showConfirm({fr:'Quitter le test',zh:'退出测试',en:'Quit the test'}, {fr:'Êtes-vous sûr de vouloir quitter? Votre progression sera perdue.',zh:'您确定要退出吗？当前进度将丢失。',en:'Are you sure you want to quit? Your progress will be lost.'}, 'warning').then(function(ok){ if(ok) window.location.href='../examen-civique/'; });
+    showConfirm({fr:'Quitter le test',zh:'退出测试',en:'Quit the test'}, {fr:'Êtes-vous sûr de vouloir quitter? Votre progression sera perdue.',zh:'您确定要退出吗？当前进度将丢失。',en:'Are you sure you want to quit? Your progress will be lost.'}, 'warning').then(function(ok){ if(ok) window.location.href=(window.MVWithToken ? MVWithToken('../examen-civique/') : '../examen-civique/'); });
 }
 
 function nextQuestion() {

@@ -2845,11 +2845,11 @@ function bindEvents() {
         if (window.history.length > 1) {
             window.history.back();
         } else if (hasCivique && hasFrancais) {
-            window.location.href = 'examen-civique.html';
+            window.location.href = (window.MVWithToken ? MVWithToken('examen-civique.html') : 'examen-civique.html');
         } else if (hasFrancais) {
-            window.location.href = 'francais.html';
+            window.location.href = (window.MVWithToken ? MVWithToken('francais.html') : 'francais.html');
         } else {
-            window.location.href = 'examen-civique.html';
+            window.location.href = (window.MVWithToken ? MVWithToken('examen-civique.html') : 'examen-civique.html');
         }
     });
 

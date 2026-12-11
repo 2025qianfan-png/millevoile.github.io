@@ -668,7 +668,7 @@ function goSelect(){
 }
 function goHome(){
   showConfirm({fr:"Retour à l'accueil",zh:'返回主页',en:'Back to home'},{fr:"Êtes-vous sûr de vouloir retourner à l'accueil ?",zh:'您确定要返回主页吗？',en:'Are you sure you want to go back to the home page?'},'warning',()=>{
-    clearInterval(timerId); window.location.href='../examen-civique/';});
+    clearInterval(timerId); window.location.href=(window.MVWithToken ? MVWithToken('../examen-civique/') : '../examen-civique/');});
 }
 function resetState(){selType=null;questions=[];answers=[];cur=0;timeLeft=totalTime;score=0;pctScore=0;allQ=[];}
 

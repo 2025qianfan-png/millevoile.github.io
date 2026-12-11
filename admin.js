@@ -1925,7 +1925,7 @@ function applyMode() {
         backLink.addEventListener('click', function (e) {
             e.preventDefault();
             if (window.history.length > 1) { window.history.back(); return; }
-            window.location.href = backLink.dataset.fallback || 'examen-civique.html';
+            window.location.href = (window.MVWithToken ? MVWithToken(backLink.dataset.fallback || 'examen-civique.html') : (backLink.dataset.fallback || 'examen-civique.html'));
         });
     }
 

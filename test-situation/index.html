@@ -1500,7 +1500,7 @@ function goBackToHome() {
         const alertBtns = document.querySelector('.alert-btns');
         alertBtns.innerHTML = `
             <button class="btn" onclick="closeAlert();">${pgT('pg.cancel')}</button>
-            <button class="btn btn-primary" onclick="window.location.href='../examen-civique/';">${pgT('pg.quitBtn')}</button>
+            <button class="btn btn-primary" onclick="window.location.href=(window.MVWithToken?MVWithToken('../examen-civique/'):'../examen-civique/');">${pgT('pg.quitBtn')}</button>
         `;
     }, 100);
 }

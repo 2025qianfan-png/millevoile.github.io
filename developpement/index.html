@@ -285,7 +285,7 @@
             <i class="fas fa-arrow-left"></i> <span id="btnText">Retour à l'accueil</span>
         </a>
 
-        <a href="#" class="back-link" onclick="window.history.back(); return false;" id="backLink">
+        <a href="../francais/" class="back-link" onclick="if(window.history.length>1){window.history.back();}else{window.location.href=(window.MVWithToken?MVWithToken('../francais/'):'../francais/');} return false;" id="backLink">
             ← <span id="backLinkText">Revenir à la page précédente</span>
         </a>
     </div>

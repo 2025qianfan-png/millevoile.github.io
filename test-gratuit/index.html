@@ -2263,7 +2263,7 @@ function rejectDisclaimer() {
   customConfirm({ fr: "Êtes-vous sûr de vouloir quitter? Vous ne pourrez pas passer le test sans accepter les conditions.", zh: "您确定要退出吗？不接受须知将无法参加测试。", en: "Are you sure you want to quit? You cannot take the test without accepting the terms." })
     .then(result => {
       if (result) {
-        window.location.href = "../examen-civique/";
+        window.location.href = (window.MVWithToken ? MVWithToken("../examen-civique/") : "../examen-civique/");
       }
     });
 }
@@ -3039,7 +3039,7 @@ function restartTest() {
     });
 }
 function goBackToHome() {
-  window.location.href = "../examen-civique/";
+  window.location.href = (window.MVWithToken ? MVWithToken("../examen-civique/") : "../examen-civique/");
 }
 
 function showInstructions() {
