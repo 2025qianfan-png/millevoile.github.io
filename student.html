@@ -780,6 +780,7 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="lang-switch">
 <button class="lang-btn active" id="langFrBtn" data-lang="fr">FR</button>
 <button class="lang-btn" id="langZhBtn" data-lang="zh">中文</button>
+<button class="lang-btn" id="langEnBtn" data-lang="en">EN</button>
 </div>
 <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i> <span id="backBtnText">Retour</span></button>
 <div class="user-info">
@@ -1359,6 +1360,19 @@ const I18N = {
         toastInsufficientCredit: '❌ Crédits insuffisants',
         toastSlotUnavailable: '❌ Ce créneau n\'est plus disponible',
         toastError: 'Erreur',
+        errSupabase: 'Erreur : Supabase non chargé',
+        errTokenMissing: 'Token manquant',
+        errAccessDenied: 'Accès refusé',
+        errNoModule: 'Aucun module assigné',
+        errUserNotFound: 'Utilisateur introuvable',
+        errCourseNotFound: 'Cours non trouvé',
+        errNoRowUpdated: 'Aucune ligne mise à jour — vérifiez course_id / student_id',
+        errTeacherNoMeet: 'Ce professeur n\'a pas de lien Meet configuré. Contactez l\'administration.',
+        errCannotCancelNow: 'Ce cours ne peut plus être annulé (déjà annulé ?)',
+        errPopupBlocked: '⚠️ Popup bloqué - cliquez sur "Rejoindre"',
+        errSlotNotReleased: '⚠️ Créneau non libéré : ',
+        errRateAll: 'Veuillez noter tous les critères',
+        errFillRequired: 'Veuillez remplir tous les champs obligatoires',
         insufficientCredits: 'Crédits insuffisants',
         reserve: 'Réserver',
         available: 'Disponible',
@@ -1554,6 +1568,19 @@ const I18N = {
         toastInsufficientCredit: '❌ 课时不足',
         toastSlotUnavailable: '❌ 该时间段已被预约',
         toastError: '错误',
+        errSupabase: '错误：Supabase 未加载',
+        errTokenMissing: '缺少 Token',
+        errAccessDenied: '访问被拒绝',
+        errNoModule: '未分配任何模块',
+        errUserNotFound: '找不到该用户',
+        errCourseNotFound: '找不到该课程',
+        errNoRowUpdated: '没有更新任何记录 — 请检查 course_id / student_id',
+        errTeacherNoMeet: '该老师尚未配置会议链接，请联系管理员。',
+        errCannotCancelNow: '该课程已无法取消（可能已被取消）',
+        errPopupBlocked: '⚠️ 弹窗被拦截 - 请点击“加入课程”',
+        errSlotNotReleased: '⚠️ 时间段未释放：',
+        errRateAll: '请为所有评分项打分',
+        errFillRequired: '请填写所有必填项',
         insufficientCredits: '课时不足',
         reserve: '预约',
         available: '可用',
@@ -1671,6 +1698,8 @@ const I18N = {
         statusCompleted: '✅ Finished',
         statusCancelled: '❌ Cancelled',
         statusWaitingTeacher: '⏳ Waiting for the teacher...',
+        statusWaitingConfirm: '🔔 Waiting for confirmation',
+        statusPending: '⏳ Pending',
         countdownDays: 'd',
         countdownHours: 'h',
         countdownMinutes: 'min',
@@ -1681,19 +1710,25 @@ const I18N = {
         rejoinClass: '🔄 Join again',
         clickToJoin: '🔔 Click to join',
         teacherStarted: '🔔 The teacher has started the lesson!',
+        teacherNotStarted: '⏳ The teacher hasn\'t started yet',
         noMeetingLink: '⚠️ No meeting link found',
         confirmedAttendance: '✅ Attendance confirmed!',
         evaluate: '⭐ Rate',
         cancelCourse: '❌ Cancel',
         cancelBooking: '🔄 Cancel booking',
         viewComment: 'See the review',
+        teacherCommentLabel: 'Teacher\'s feedback:',
         noComment: 'No comments yet.',
         teacher: 'Teacher',
+        duration: 'Duration',
+        location: 'Location',
         support: 'Support',
+        meetLink: 'Meet link',
         cancelReason: 'Reason',
         sourceTeacher: '📋 Created by teacher',
         sourceStudent: '📋 Booked by student',
         bookedViaAvailability: 'Booked via availability',
+        locationToDefine: 'To be defined',
         noTeacher: 'Unknown teacher',
         hours: 'h',
         ratingTitle: '⭐ Rate the lesson',
@@ -1726,8 +1761,24 @@ const I18N = {
         toastInsufficientCredit: '❌ Not enough credits',
         toastSlotUnavailable: '❌ This slot is no longer available',
         toastError: 'Error',
+        errSupabase: 'Error: Supabase not loaded',
+        errTokenMissing: 'Missing token',
+        errAccessDenied: 'Access denied',
+        errNoModule: 'No module assigned',
+        errUserNotFound: 'User not found',
+        errCourseNotFound: 'Course not found',
+        errNoRowUpdated: 'No row updated — check course_id / student_id',
+        errTeacherNoMeet: 'This teacher has no Meet link configured. Please contact the administration.',
+        errCannotCancelNow: 'This lesson can no longer be cancelled (already cancelled?)',
+        errPopupBlocked: '⚠️ Pop-up blocked – click "Join the lesson"',
+        errSlotNotReleased: '⚠️ Slot not released: ',
+        errRateAll: 'Please rate all criteria',
+        errFillRequired: 'Please fill in all required fields',
+        insufficientCredits: 'Insufficient credits',
         reserve: 'Book',
         available: 'Available',
+        booked: 'Booked',
+        expired: 'Expired',
         creditAvailableLabel: 'Available credit',
         afterBooking: 'After booking',
         courseLabel: 'Courses',
@@ -1753,6 +1804,7 @@ const I18N = {
         feedbackCancelText: 'Cancel',
         feedbackSubmitText: 'Submit',
         feedbackBtnText: '📝 Rate the course',
+        feedbackDoneText: '✅ Course evaluated',
         feedbackAlreadySubmitted: '⚠️ You have already rated this course.',
         toastFeedbackSuccess: '✅ Thank you for your evaluation!',
         toastFeedbackError: '❌ Error while sending',
@@ -1776,6 +1828,7 @@ const I18N = {
         selectOption: 'Select',
         close: 'Close',
         loading: 'Loading...',
+        errorLoading: 'Loading error',
         course_ec: '1️⃣ Civic exam',
         course_ec110: '📚 10-year card - Full',
         course_ec14: '🎫 4-year card - Full',
@@ -1887,7 +1940,7 @@ function formatDateTime(dateStr) {
     if (!dateStr) return '-';
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return '-';
-    return d.toLocaleDateString('fr-FR') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    return d.toLocaleDateString(currentLang === 'zh' ? 'zh-CN' : currentLang === 'en' ? 'en-GB' : 'fr-FR') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
 }
 
 function formatTimeShort(dateStr) {
@@ -1953,20 +2006,20 @@ async function init() {
         retries++;
     }
     if (!window.supabaseAuth) {
-        showToast('Erreur: Supabase non chargé', 'error');
+        showToast(t('errSupabase'), 'error');
         return;
     }
 
     const tokenData = getStudentFromToken();
     if (!tokenData) {
-        showToast('Token manquant', 'error');
+        showToast(t('errTokenMissing'), 'error');
         setTimeout(() => window.location.href = 'index.html', 2000);
         return;
     }
 
     const allowedRoles = ['stu', 'stu_fr', 'stu_all'];
     if (!allowedRoles.includes(tokenData.role)) {
-        showToast('Accès refusé', 'error');
+        showToast(t('errAccessDenied'), 'error');
         setTimeout(() => window.location.href = 'index.html', 2000);
         return;
     }
@@ -1979,7 +2032,7 @@ async function init() {
             .eq('id', tokenData.userId)
             .single();
 
-        if (error || !fullStudent) throw new Error('Utilisateur introuvable');
+        if (error || !fullStudent) throw new Error(t('errUserNotFound'));
         student = fullStudent;
         document.getElementById('studentName').textContent = student.name || 'Étudiant';
         updateCreditBadge();
@@ -1990,7 +2043,7 @@ async function init() {
         const hasFrancais = modules.includes('francais');
 
         if (!hasCivique && !hasFrancais) {
-            showToast('Aucun module assigné', 'error');
+            showToast(t('errNoModule'), 'error');
             return;
         }
 
@@ -2013,7 +2066,7 @@ async function init() {
 
     } catch (err) {
         console.error(err);
-        showToast('Erreur: ' + err.message, 'error');
+        showToast(t('toastError') + ': ' + err.message, 'error');
         setTimeout(() => window.location.href = 'index.html', 2000);
     }
 }
@@ -2058,7 +2111,7 @@ if (window.ResizeObserver) {
 }
 
 function applyLanguage() {
-    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'fr';
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : currentLang === 'en' ? 'en' : 'fr';
 
     // 所有 [data-i18n]
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2230,7 +2283,7 @@ async function loadAllData() {
 
     } catch (err) {
         console.error('加载失败:', err);
-        showToast('Erreur de chargement: ' + err.message, 'error');
+        showToast(t('errorLoading') + ': ' + err.message, 'error');
     } finally {
         hideLoading();
     }
@@ -2417,7 +2470,7 @@ function renderCourseCard(c) {
     } else if (start > now) {
         statusText = t('statusScheduled'); statusClass = 'status-scheduled';
     } else if (isExpired && !isStarted) {
-        statusText = '⏰ ' + (currentLang === 'zh' ? '已过期' : 'Délai dépassé');
+        statusText = '⏰ ' + t('expired');
         statusClass = 'status-cancelled';
     } else {
         statusText = t('statusScheduled'); statusClass = 'status-scheduled';
@@ -2880,7 +2933,7 @@ async function confirmAndJoinClass(courseId) {
     if (joinUrl) {
         const w = window.open(joinUrl, '_blank');
         if (w) w.opener = null;
-        else showToast('⚠️ Popup bloqué - cliquez sur "Rejoindre"', 'warning');
+        else showToast(t('errPopupBlocked'), 'warning');
     } else {
         showToast(t('noMeetingLink'), 'warning');
     }
@@ -3010,7 +3063,7 @@ async function saveRating(e) {
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
         const c = allCourses.find(x => x.id === courseId);
-        if (!c) throw new Error('Cours introuvable');
+        if (!c) throw new Error(t('errCourseNotFound'));
 
         if (c.course_mode === 'group') {
             // 小组课：写 course_students（每个学生独立）
@@ -3026,7 +3079,7 @@ async function saveRating(e) {
                 .select();
             if (error) throw error;
             if (!data || data.length === 0) {
-                throw new Error('Aucune ligne mise à jour — vérifiez course_id / student_id');
+                throw new Error(t('errNoRowUpdated'));
             }
         } else {
             // 单人课：写 courses_v2（保持原逻辑）
@@ -3093,7 +3146,7 @@ async function confirmCancelCourse() {
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
         const c = allCourses.find(x => x.id === pendingCancelCourseId);
-        if (!c) throw new Error('Cours non trouvé');
+        if (!c) throw new Error(t('errCourseNotFound'));
 
         // 先更新课程（只允许 scheduled → cancelled），成功后才退课时，避免重复退/失败也退
         const { data: cancelledRows, error } = await supabase
@@ -3108,7 +3161,7 @@ async function confirmCancelCourse() {
             .select('id');
         if (error) throw error;
         if (!cancelledRows || cancelledRows.length === 0) {
-            throw new Error(currentLang === 'zh' ? '该课程已无法取消（可能已被取消）' : 'Ce cours ne peut plus être annulé (déjà annulé ?)');
+            throw new Error(t('errCannotCancelNow'));
         }
         await refundStudentCredit(c.category, c.duration || 2);
 
@@ -3161,7 +3214,7 @@ async function confirmCancelBooking() {
     try {
         const supabase = window.supabaseAuth.getSupabaseClient();
         const c = allCourses.find(x => x.id === pendingCancelBookingId);
-        if (!c) throw new Error('Cours non trouvé');
+        if (!c) throw new Error(t('errCourseNotFound'));
 
         // 先更新课程（只允许 scheduled → cancelled），成功后才退课时，避免重复退/失败也退
         const { data: cancelledRows, error } = await supabase
@@ -3176,7 +3229,7 @@ async function confirmCancelBooking() {
             .select('id');
         if (error) throw error;
         if (!cancelledRows || cancelledRows.length === 0) {
-            throw new Error(currentLang === 'zh' ? '该课程已无法取消（可能已被取消）' : 'Ce cours ne peut plus être annulé (déjà annulé ?)');
+            throw new Error(t('errCannotCancelNow'));
         }
         await refundStudentCredit(c.category, c.duration || 2);
 
@@ -3215,7 +3268,7 @@ async function confirmCancelBooking() {
 
                 if (releaseErr) {
                     console.error('❌ 释放时间段失败:', releaseErr);
-                    showToast('⚠️ 时间段未释放: ' + releaseErr.message, 'warning');
+                    showToast(t('errSlotNotReleased') + releaseErr.message, 'warning');
                 }
             }
                 // 🔥 发邮件给老师（取消预约）
@@ -3381,7 +3434,7 @@ function openBookingModal(slotId) {
     // 默认 Tab
     if (canCivique) bookingActiveCat = 'civique';
     else if (canFrancais) bookingActiveCat = 'francais';
-    else { showToast('Aucun module assigné', 'error'); return; }
+    else { showToast(t('errNoModule'), 'error'); return; }
 
     // 重置选择
     bookingSelectedType = null;
@@ -3550,7 +3603,7 @@ async function confirmBooking() {
 
         if (linkErr) throw linkErr;
         if (!linkRow || !linkRow.meeting_link || linkRow.meeting_link.trim() === '') {
-            throw new Error('Ce professeur n\'a pas de lien Meet configuré. Contactez l\'administration.');
+            throw new Error(t('errTeacherNoMeet'));
         }
 
         const meetingLink = linkRow.meeting_link.trim();
@@ -3611,7 +3664,7 @@ async function confirmBooking() {
             // 回滚：删课程 + 退课时
             await supabase.from('courses_v2').delete().eq('id', course.id);
             await supabase.from('users').update({ [field]: credit }).eq('id', student.id);
-            throw new Error('Ce créneau n\'est plus disponible');
+            throw new Error(t('toastSlotUnavailable'));
         }
 
                // 5. 更新本地 credit
@@ -3740,11 +3793,11 @@ async function submitFeedback(e) {
 
     const allRated = Object.values(feedbackRatings).every(v => v > 0);
     if (!allRated) {
-        showToast('Veuillez noter tous les critères', 'error');
+        showToast(t('errRateAll'), 'error');
         return;
     }
     if (!name || !examType) {
-        showToast('Veuillez remplir tous les champs obligatoires', 'error');
+        showToast(t('errFillRequired'), 'error');
         return;
     }
 
@@ -3808,7 +3861,7 @@ function renderCalendar() {
 
     const weekEnd = new Date(calendarWeekStart);
     weekEnd.setDate(weekEnd.getDate() + 6);
-    const fmt = d => d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+    const fmt = d => d.toLocaleDateString(currentLang === 'zh' ? 'zh-CN' : currentLang === 'en' ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'short' });
     if (label) label.textContent = fmt(calendarWeekStart) + ' → ' + fmt(weekEnd);
 
     const courses = allCourses;
@@ -3822,9 +3875,7 @@ function renderCalendar() {
     }
     const todayStr = new Date().toDateString();
 
-    const DAY_NAMES = currentLang === 'zh'
-        ? ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
-        : ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+    const DAY_NAMES = t('days');
     const START_H = 8, END_H = 24;
 
     // ============ 桌面周视图 ============
@@ -3916,9 +3967,7 @@ function renderCalendarMobile(courses, slots, days) {
     const list = document.getElementById('calMobileList');
     if (!list) return;
     const todayStr = new Date().toDateString();
-    const DAYS_FULL = currentLang === 'zh'
-        ? ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日']
-        : ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+    const DAYS_FULL = t('daysFull');
 
     let html = '';
     days.forEach((d, i) => {
@@ -4037,6 +4086,7 @@ function bindEvents() {
     // 语言按钮
     document.getElementById('langFrBtn').addEventListener('click', () => setLang('fr'));
     document.getElementById('langZhBtn').addEventListener('click', () => setLang('zh'));
+    document.getElementById('langEnBtn').addEventListener('click', () => setLang('en'));
 
     // 课程筛选
     document.getElementById('showUpcomingBtn').addEventListener('click', () => {
