@@ -493,7 +493,7 @@ const question_multi = [
     "On official school buildings",
     "Cinema posters"
   ],
-  "explanation_en": "A) ✅\nEN: Correct! The motto often appears on official coins and stamps.\n\nB) ❌\nEN: False. Advertisements are private and do not represent the state.\n\nC) ❌\nEN: False. School buildings are not necessarily official places for the motto. Correct! School textbooks explain the values of the Republic.\n\nD) ❌\nEN: False. Cinema posters are not official media."
+  "explanation_en": "A) ✅\nEN: Correct! The motto often appears on official coins and stamps.\n\nB) ❌\nEN: False. Advertisements are private and do not represent the state.\n\nC) ❌\nEN: False. School buildings are not necessarily official places for the motto.\n\nD) ❌\nEN: False. Cinema posters are not official media."
 },
 {
   "id": "ds0017",
@@ -3088,7 +3088,7 @@ const question_multi = [
   "options_zh": [
     "宗教性的",
     "中立的",
-    "政教合一的",
+    "有官方宗教的",
     "君主制的"
   ],
   "options_en": [
@@ -5546,7 +5546,7 @@ const question_multi = [
     "The Prime Minister",
     "The prefect"
   ],
-  "explanation_en": "A) ❌\nEN: The president - Wrong. The head of government is the Prime Minister.\n\nB) ❌\nEN: The mayor - Wrong. The prefect represents the State in a department, but is not part of the government.\n\nC) ✅\nEN: The Prime Minister - Correct. The Prime Minister is the head of government.\n\nD) ❌\nEN: The prefect - Wrong. The prefect represents the State in a department, but is not part of the government."
+  "explanation_en": "A) ❌\nEN: The president - Wrong. The head of government is the Prime Minister.\n\nB) ❌\nEN: The mayor - Wrong. The mayor does not lead the government, but runs the municipality.\n\nC) ✅\nEN: The Prime Minister - Correct. The Prime Minister is the head of government.\n\nD) ❌\nEN: The prefect - Wrong. The prefect represents the State in a department, but is not part of the government."
 },
 {
   "id": "in0041",
@@ -7406,7 +7406,7 @@ const question_multi = [
     "The European Council",
     "The Court of Justice"
   ],
-  "explanation_en": "A) ❌\nEN: The President of the Commission - Wrong. The president is proposed by the Council and elected by Parliament.\n\nB) ✅\nEN: Members of the European Parliament - Correct! Citizens elect Members of the European Parliament.\n\nC) ❌\nEN: The European Council - Wrong. The members of the Council are heads of state/government.\n\nD) ❌\nEN: The Court of Justice - Wrong. Judges are not elected by citizens."
+  "explanation_en": "A) ❌\nEN: The President of the Commission - Wrong. The president is proposed by the Council and elected by Parliament.\n\nB) ✅\nEN: Members of the European Parliament - Correct! Citizens elect Members of the European Parliament.\n\nC) ❌\nEN: The European Council - Wrong. The members of the European Council are heads of state/government.\n\nD) ❌\nEN: The Court of Justice - Wrong. Judges are not elected by citizens."
 },
 {
   "id": "ue0039",
@@ -7991,9 +7991,9 @@ const question_multi = [
   ],
   "options_en": [
     "No, everyone must obey the law",
-    "Yes, rich people may not obey the law",
-    "No, except the legislature, which may not obey the law",
-    "Yes, government officials may not obey the law"
+    "Yes, rich people are allowed to disobey the law",
+    "No, except the legislature, which is allowed to disobey the law",
+    "Yes, government officials are allowed to disobey the law"
   ],
   "explanation_en": "A) ✅\nEN: Correct! In a democracy and in a state governed by the rule of law, the law applies to everyone without exception.\n\nB) ❌\nEN: Wrong. Wealth gives no privilege before the law.\n\nC) ❌\nEN: Wrong. The legislature creates the law, but it is itself subject to the Constitution and to the law.\n\nD) ❌\nEN: Wrong. Public officials are also subject to the law."
 },
@@ -8044,7 +8044,7 @@ const question_multi = [
   "answer": 2,
   "explanation": "❌ A. Faux. L'égalité devant la loi interdit tout privilège.\n中：错误。法律面前人人平等，不存在特权。\n\n❌ B. Faux. Les agents publics sont soumis à la loi comme tous les citoyens.\n中：错误。政府工作人员同样受法律约束。\n\n✅ C. Correct ! La loi s'impose à tous, avec seulement des exceptions prévues par la loi elle-même.\n中：正确。原则上任何人都不能不遵守法律，除非法律本身规定了非常严格的例外。\n\n❌ D. Faux. Le respect de la loi n'est pas un choix personnel.\n中：错误。是否遵守法律不是个人可以选择的。",
   "question_zh": "谁可以不遵守法律？",
-  "question_en": "Who may not obey the law?",
+  "question_en": "Who is allowed to disobey the law?",
   "options_zh": [
     "富人可以不遵守法律",
     "政府工作人员可以不遵守法律",
@@ -8052,10 +8052,10 @@ const question_multi = [
     "普通公民可以选择不遵守法律"
   ],
   "options_en": [
-    "Rich people may not obey the law",
-    "Government officials may not obey the law",
+    "Rich people are allowed to disobey the law",
+    "Government officials are allowed to disobey the law",
     "No one may disobey the law (except for very strict exceptions provided for by law)",
-    "Ordinary citizens may choose not to obey the law"
+    "Ordinary citizens may choose to disobey the law"
   ],
   "explanation_en": "A) ❌\nEN: Wrong. Equality before the law prohibits any privilege.\n\nB) ❌\nEN: Wrong. Public officials are subject to the law like all citizens.\n\nC) ✅\nEN: Correct! The law applies to everyone, with only the exceptions provided for by the law itself.\n\nD) ❌\nEN: Wrong. Obeying the law is not a personal choice."
 },
@@ -10836,7 +10836,7 @@ const question_multi = [
   "question_zh": "生或不生孩子的权利属于：",
   "question_en": "The right to have children or not belongs:",
   "options_zh": [
-    "仅属于夫妻",
+    "仅属于伴侣双方",
     "属于每个个体",
     "属于国家",
     "属于家庭"
@@ -14186,13 +14186,13 @@ const question_multi = [
   "options_zh": [
     "为了使情况恶化",
     "为了保护受害者",
-    "为了自己惩罚",
+    "为了私自惩罚施暴者",
     "为了无视事实"
   ],
   "options_en": [
     "To worsen the situation",
     "To protect the victim",
-    "To punish oneself",
+    "To take punishment into one's own hands",
     "To ignore the facts"
   ],
   "explanation_en": "A) ❌\nEN: To worsen the situation — Wrong. Reporting aims to protect, not to worsen.\n\nB) ✅\nEN: To protect the victim — Correct! Reporting makes it possible to help the victim and prevent violence.\n\nC) ❌\nEN: To punish oneself — Wrong. Justice is not personal; it is collective.\n\nD) ❌\nEN: To ignore the facts — Wrong. Reporting is, on the contrary, recognizing the facts."
@@ -14339,18 +14339,18 @@ const question_multi = [
   "question_zh": "哪个例子可被视为校园欺凌？",
   "question_en": "Which example may be considered school bullying?",
   "options_zh": [
-    "偶尔的分歧",
+    "一次性的分歧",
     "针对一名学生的反复辱骂",
     "突击测验",
     "正常讨论"
   ],
   "options_en": [
-    "An occasional disagreement",
+    "A one-off disagreement",
     "Repeated insults towards a pupil",
     "A surprise test",
     "A normal discussion"
   ],
-  "explanation_en": "A) ❌\nEN: An occasional disagreement — Wrong. An occasional disagreement is not bullying.\n\nB) ✅\nEN: Repeated insults towards a pupil — Correct! Repeated insults constitute bullying.\n\nC) ❌\nEN: A surprise test — Wrong. A surprise test is a normal school practice.\n\nD) ❌\nEN: A normal discussion — Wrong. A normal discussion does not constitute bullying."
+  "explanation_en": "A) ❌\nEN: A one-off disagreement — Wrong. A one-off disagreement is not bullying.\n\nB) ✅\nEN: Repeated insults towards a pupil — Correct! Repeated insults constitute bullying.\n\nC) ❌\nEN: A surprise test — Wrong. A surprise test is a normal school practice.\n\nD) ❌\nEN: A normal discussion — Wrong. A normal discussion does not constitute bullying."
 },
 {
   "id": "od0055",
@@ -15734,7 +15734,7 @@ const question_multi = [
   "question_zh": "Y先生每晚被邻居的噪音打扰。他首先可以做什么？",
   "question_en": "Mr Y is disturbed every night by his neighbour's noise. What can he do as a priority?",
   "options_zh": [
-    "自己伸张正义（私自报复）",
+    "私自执法（自己讨公道）",
     "联系警察或宪兵",
     "切断邻居的电",
     "永久离开住所"
@@ -17168,7 +17168,7 @@ const question_multi = [
   "options_en": [
     "Staff can ask him to remove it",
     "The police must intervene",
-    "As a user, he may not remove it; it is his freedom",
+    "As a user, he does not have to remove it; it is his freedom",
     "He can wear it only with agreement from a religious leader"
   ],
   "explanation_en": "A) ❌\nEN: Wrong. Neutrality applies mainly to agents, not to users.\n\nB) ❌\nEN: Wrong. No intervention is necessary for a user wearing a religious sign.\n\nC) ✅\nEN: Correct. Users can wear religious signs during administrative procedures.\n\nD) ❌\nEN: Wrong. No agreement is necessary for users."
@@ -25096,7 +25096,7 @@ const question_multi = [
   "question_zh": "与德国占领作斗争的法国人叫什么？",
   "question_en": "What are the French people who fought the German occupation called?",
   "options_zh": [
-    "老兵（poilus）",
+    "一战士兵（poilus）",
     "抵抗者",
     "应征士兵",
     "殖民地士兵"
@@ -25468,7 +25468,7 @@ const question_multi = [
   "question_zh": "补充医疗保险（mutuelle santé）有什么用？",
   "question_en": "What is a complementary health insurance (mutuelle santé) for?",
   "options_zh": [
-    "补充医疗保险的报销",
+    "补足医疗保险（Assurance maladie）未报销的部分",
     "增加工资",
     "替代 Vitale 卡",
     "缴税"
@@ -26612,7 +26612,7 @@ const question_multi = [
   ],
   "answer": 0,
   "explanation": "✅ A. Médecin, sage-femme, pharmacien ou infirmier - Correct ! parce que ces professionnels sont habilités à vacciner selon les règles. Donc ils peuvent administrer des vaccins.\n中：正确，因为医生、助产士、药师、护士都可按规定接种疫苗。\n\n❌ B. Pharmacien uniquement - Faux. parce que ce n'est pas seulement le pharmacien. Donc ce n'est pas correct.\n中：错误，因为不只药师。\n\n❌ C. Banque - Faux. parce que la banque n'est pas un professionnel de santé. Donc ce n'est pas correct.\n中：错误，因为银行不是医疗人员。\n\n❌ D. CPAM uniquement - Faux. parce que la CPAM n'administre pas les vaccins. Donc ce n'est pas correct.\n中：错误，因为医保局不打疫苗。",
-  "question_zh": "哪些专业人员可以接种疫苗？",
+  "question_zh": "哪些专业人员可以为他人接种疫苗？",
   "question_en": "Which professionals can vaccinate?",
   "options_zh": [
     "医生、助产士、药师或护士",
@@ -27304,11 +27304,11 @@ const question_multi = [
   ],
   "options_en": [
     "Take part in school councils",
-    "Intervene in lessons and correct pupils themselves",
+    "Intervene in lessons and discipline pupils themselves",
     "Follow the schooling",
     "Attend meetings"
   ],
-  "explanation_en": "A) ❌\nEN: Take part in school councils - Wrong. because this is a right of parents.\n\nB) ✅\nEN: Intervene in lessons and correct pupils themselves - Correct! because teaching is reserved for teachers and parents must not intervene in class.\n\nC) ❌\nEN: Follow the schooling - Wrong. because this is a right of parents.\n\nD) ❌\nEN: Attend meetings - Wrong. because meetings are open to parents."
+  "explanation_en": "A) ❌\nEN: Take part in school councils - Wrong. because this is a right of parents.\n\nB) ✅\nEN: Intervene in lessons and discipline pupils themselves - Correct! because teaching is reserved for teachers and parents must not intervene in class.\n\nC) ❌\nEN: Follow the schooling - Wrong. because this is a right of parents.\n\nD) ❌\nEN: Attend meetings - Wrong. because meetings are open to parents."
 },
 {
   "id": "ap0016",
@@ -27977,7 +27977,7 @@ const question_multi = [
   "answer": 0,
   "explanation": "✅ A. Oui, sans restriction - Correct, parce que une personne étrangère en situation régulière peut créer son entreprise, sous réserve de certaines conditions administratives. Donc c'est possible.\n    中：正确，因为持有合法居留的外国人可以创业，但需符合行政条件。所以是可行的。\n    \n    ❌ B. Non, c'est interdit - Faux, parce que les étrangers en situation régulière peuvent entreprendre.\n    中：错误，因为合法居留者可以创业。\n    \n    ❌ C. Oui, après 5 ans en France - Faux, parce que la durée de résidence n'est pas une condition obligatoire.\n    中：错误，因为居住年限不是必要条件。\n    \n    ❌ D. Oui, mais seulement en partenariat avec un Français - Faux, parce que ce n'est pas obligatoire d'avoir un partenaire français.\n    中：错误，因为不需要必须与法国人合伙。",
   "question_zh": "处于合法居留状态的外国人可以创办企业：",
-  "question_en": "A foreign person in a regular situation can create their business:",
+  "question_en": "A foreign person who is lawfully resident can create their business:",
   "options_zh": [
     "可以，无限制",
     "不可以，这是禁止的",
@@ -27990,7 +27990,7 @@ const question_multi = [
     "Yes, after 5 years in France",
     "Yes, but only in partnership with a French person"
   ],
-  "explanation_en": "A) ✅\nEN: Yes, without restriction - Correct, because a foreign person in a regular situation can create their business, subject to certain administrative conditions. So it is possible.\n\nB) ❌\nEN: No, it is prohibited - Wrong, because foreigners in a regular situation can start a business.\n\nC) ❌\nEN: Yes, after 5 years in France - Wrong, because length of residence is not a compulsory condition.\n\nD) ❌\nEN: Yes, but only in partnership with a French person - Wrong, because it is not compulsory to have a French partner."
+  "explanation_en": "A) ✅\nEN: Yes, without restriction - Correct, because a foreign person who is lawfully resident can create their business, subject to certain administrative conditions. So it is possible.\n\nB) ❌\nEN: No, it is prohibited - Wrong, because foreigners who are lawfully resident can start a business.\n\nC) ❌\nEN: Yes, after 5 years in France - Wrong, because length of residence is not a compulsory condition.\n\nD) ❌\nEN: Yes, but only in partnership with a French person - Wrong, because it is not compulsory to have a French partner."
 },
 {
   "id": "tr0008",
@@ -28813,7 +28813,7 @@ const question_multi = [
   ],
   "answer": 2,
   "explanation": "❌ A. Selon leurs intérêts personnels - Faux. parce que l'intérêt de l'enfant doit primer.\n中：错误，因为孩子利益优先。\n\n❌ B. Selon les traditions familiales - Faux. parce que la loi prime sur les traditions.\n中：错误，因为法律优先。\n\n✅ C. Dans le respect et l'intérêt de l'enfant - Correct ! parce que l'autorité parentale doit protéger et respecter l'enfant.\n中：正确，因为父母必须尊重并以孩子利益为先。\n\n❌ D. Selon l'avis de l'école - Faux. parce que l'école donne des conseils mais ne décide pas.\n中：错误，因为学校不能替代父母决定。",
-  "question_zh": "在行使父母监护权时，父母必须：",
+  "question_zh": "在行使亲权（autorité parentale）时，父母必须：",
   "question_en": "In exercising parental authority, parents must act:",
   "options_zh": [
     "根据个人利益",
@@ -28875,7 +28875,7 @@ const question_multi = [
   ],
   "answer": 1,
   "explanation": "❌ A. Utiliser la violence - Faux. parce que la violence est interdite.\n中：错误，因为禁止暴力。\n\n✅ B. Respecter l'enfant - Correct ! parce que le respect est un principe fondamental de l'autorité parentale.\n中：正确，因为尊重是父母权利的重要原则。\n\n❌ C. Ignorer ses besoins - Faux. parce que ils doivent assurer ses besoins.\n中：错误，因为必须满足孩子需求。\n\n❌ D. Le laisser seul - Faux. parce que la surveillance est obligatoire.\n中：错误，因为必须照看孩子。",
-  "question_zh": "在父母监护权中，父母必须：",
+  "question_zh": "在亲权（autorité parentale）中，父母必须：",
   "question_en": "In parental authority, parents must:",
   "options_zh": [
     "使用暴力",
@@ -29877,11 +29877,11 @@ const question_multi = [
   ],
   "options_en": [
     "Employees only",
-    "People without a job and in a regular situation",
+    "People without a job and legally resident",
     "Foreign students only",
     "Businesses"
   ],
-  "explanation_en": "A) ❌\nEN: Employees only - Wrong, because the RSA is assistance for people with low resources, often without a job.\n\nB) ✅\nEN: People without a job and in a regular situation - Correct, because the RSA aims to support people in financial difficulty and help them find work again. So it is intended for people in a regular situation.\n\nC) ❌\nEN: Foreign students only - Wrong, because it is not limited to students.\n\nD) ❌\nEN: Businesses - Wrong, because it is individual assistance, not assistance for businesses."
+  "explanation_en": "A) ❌\nEN: Employees only - Wrong, because the RSA is assistance for people with low resources, often without a job.\n\nB) ✅\nEN: People without a job and legally resident - Correct, because the RSA aims to support people in financial difficulty and help them find work again. So it is intended for legally resident people.\n\nC) ❌\nEN: Foreign students only - Wrong, because it is not limited to students.\n\nD) ❌\nEN: Businesses - Wrong, because it is individual assistance, not assistance for businesses."
 },
 {
   "id": "tr0042",
@@ -31141,7 +31141,7 @@ const question_multi = [
   "question_zh": "谁可以在市政府申报死亡？",
   "question_en": "Who can declare a death at the town hall?",
   "options_zh": [
-    "任何了解死者户籍情况的亲属或成年人",
+    "任何了解死者民事身份情况的亲属或成年人",
     "仅市长",
     "仅警察",
     "保险公司"
@@ -31762,7 +31762,7 @@ const question_multi = [
   "question_en": "What are the mayor's functions?",
   "options_zh": [
     "领导一个省的国家服务机构",
-    "领导市镇的就近服务并行使户籍职能",
+    "领导市镇的就近服务并行使民事登记职能",
     "在议会投票通过法律",
     "监督政府行动"
   ],
@@ -32506,7 +32506,7 @@ const question_multi = [
   "question_en": "You witness a road accident. What is the first thing to do?",
   "options_zh": [
     "拍照",
-    "呼叫急救（15、17或18）",
+    "呼叫救援服务（15、17或18）",
     "离开以免惹麻烦",
     "等专业人员到场"
   ],
@@ -33246,7 +33246,7 @@ const question_multi = [
   ],
   "answer": 2,
   "explanation": "❌ A. Oui, c'est une tradition familiale\nFR : Faux. Les traditions familiales ne peuvent pas justifier une pratique interdite par la loi française.\n中：错误。家庭传统不能为法国法律禁止的行为辩护。\n\n❌ B. Oui, avec l'accord des parents\nFR : Faux. L'accord des parents ne rend pas une pratique illégale autorisée.\n中：错误。父母的同意并不能使非法行为合法化。\n\n✅ C. Non, c'est interdit par la loi française\nFR : Correct ! L'excision est interdite en France et constitue une infraction pénale grave.\n中：正确。割礼在法国被禁止，构成严重刑事犯罪。\n\n❌ D. Oui, si elle est majeure\nFR : Faux. L'âge ne change rien, l'excision est interdite pour toute personne en France.\n中：错误。年龄改变不了什么，割礼在法国对任何人都是禁止的。",
-  "question_zh": "Y先生想让女儿接受割礼。这在法国是允许的吗？",
+  "question_zh": "Y先生想让女儿接受女性割礼。这在法国是允许的吗？",
   "question_en": "Mr Y. wishes to have his daughter undergo excision. Is this authorised in France?",
   "options_zh": [
     "是的，这是家庭传统",
@@ -35141,7 +35141,7 @@ const question_multi = [
   "question_en": "Mr X has been on a permanent contract (CDI) for 5 years. His employer dismisses him without a valid reason. What can Mr X do?",
   "options_zh": [
     "接受决定，因为雇主是自由的",
-    "在劳资调解委员会（conseil de prud'hommes）对解雇提出异议",
+    "在劳资法庭（conseil de prud'hommes）对解雇提出异议",
     "要求在企业内换一个职位",
     "等着找到另一份工作"
   ],
@@ -35179,10 +35179,10 @@ const question_multi = [
   "options_en": [
     "The employer can dismiss her, because she is on a CDD",
     "The employer cannot dismiss her because of her pregnancy",
-    "The employer can not renew her CDD without justification",
+    "The employer may choose not to renew her CDD without justification",
     "The employer must wait until the end of her maternity leave"
   ],
-  "explanation_en": "A) ❌\nEN: The employer can dismiss her, because she is on a CDD - Wrong. The protection applies to all types of contract.\n\nB) ✅\nEN: The employer cannot dismiss her because of her pregnancy - Correct! Pregnancy is protected by law, even on a CDD. Dismissing a pregnant woman for this reason is illegal.\n\nC) ❌\nEN: The employer can not renew her CDD without justification - Wrong. Non-renewal must not be discriminatory.\n\nD) ❌\nEN: The employer must wait until the end of her maternity leave - Wrong. Protection begins as soon as the pregnancy is announced."
+  "explanation_en": "A) ❌\nEN: The employer can dismiss her, because she is on a CDD - Wrong. The protection applies to all types of contract.\n\nB) ✅\nEN: The employer cannot dismiss her because of her pregnancy - Correct! Pregnancy is protected by law, even on a CDD. Dismissing a pregnant woman for this reason is illegal.\n\nC) ❌\nEN: The employer may choose not to renew her CDD without justification - Wrong. Non-renewal must not be discriminatory.\n\nD) ❌\nEN: The employer must wait until the end of her maternity leave - Wrong. Protection begins as soon as the pregnancy is announced."
 },
 {
   "id": "tr0102",
@@ -35729,7 +35729,7 @@ const question_multi = [
   "question_zh": "家长不履行10岁孩子的义务教育义务。家长面临什么风险？",
   "question_en": "Parents do not respect the compulsory education requirement for their 10-year-old child. What does the parent risk?",
   "options_zh": [
-    "什么都不怕，因为教育是可选的",
+    "什么风险都没有，因为教育是可选的",
     "罚款，甚至可能监禁",
     "仅警告",
     "自动丧失亲权"

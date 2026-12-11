@@ -262,7 +262,7 @@ const question_nat = [
   ],
   "answer": 1,
   "explanation": "❌ A. Oui, pour tous les élèves\nFR : Faux. La loi de 2004 interdit les signes religieux ostentatoires à l'école.\n中：错误。2004年法律禁止在学校佩戴明显宗教标志。\n\n✅ B. Non, c'est interdit par la loi de 2004\nFR : Correct ! La loi du 15 mars 2004 interdit le port de signes religieux ostentatoires dans les écoles publiques.\n中：正确。2004年3月15日法律禁止在公立学校佩戴明显宗教标志。\n\n❌ C. Oui, mais seulement pour les enseignants\nFR : Faux. Les enseignants doivent également respecter la neutralité.\n中：错误。教师同样必须保持中立。\n\n❌ D. Non, c'est interdit uniquement dans les grandes villes\nFR : Faux. L'interdiction s'applique sur tout le territoire.\n中：错误。禁令适用于全国。",
-  "question_zh": "在法国，公立学校允许佩戴招摇的宗教标志吗？",
+  "question_zh": "在法国，公立学校允许佩戴明显的宗教标志吗？",
   "question_en": "In France, is it permitted to wear ostentatious religious signs in public schools?",
   "options_zh": [
     "允许，所有学生都可以",
@@ -727,12 +727,12 @@ const question_nat = [
   ],
   "answer": 3,
   "explanation": "❌ A) Le gouvernement peut refuser\nFR : Faux. La loi française autorise le mariage homosexuel depuis 2013, le gouvernement ne peut pas refuser légalement.\n中：错误。自2013年起法国允许同性婚姻，政府不能合法拒绝。\n\n❌ B) Les homosexuels ne peuvent pas se marier en France\nFR : Faux. Depuis 2013, le mariage homosexuel est légal.\n中：错误。自2013年起同性婚姻在法国是合法的。\n\n❌ C) Changer de mairie\nFR : Faux. Le refus est illégal, changer de mairie n’est pas nécessaire.\n中：错误。政府拒绝是违法的，不需要换市政厅。\n\n✅ D) Le mariage ne peut pas être refusé\nFR : Correct. La loi interdit de refuser le mariage pour raison d’orientation sexuelle.\n中：正确。法律禁止因性取向拒绝婚姻。",
-  "question_zh": "一对同性伴侣想在市政府结婚，但政府拒绝。哪个说法是正确的？",
+  "question_zh": "一对同性伴侣想在市政厅结婚，但政府拒绝。哪个说法是正确的？",
   "question_en": "A same-sex couple wants to marry at the town hall, but the government refuses. Which statement is correct?",
   "options_zh": [
     "政府可以拒绝",
     "同性恋者不能在法国结婚",
-    "换一家市政府",
+    "换一家市政厅",
     "婚姻不能被拒绝"
   ],
   "options_en": [
@@ -1006,7 +1006,7 @@ const question_nat = [
   ],
   "answer": 0,
   "explanation": "✅ A) Demander une prestation ou un document administratif\nFR : Correct ! À la mairie, on peut demander des documents officiels (carte d’identité, passeport, acte de naissance…).\n中：正确。市政厅可以办理官方文件（身份证、护照、出生证明等）。\n\n❌ B) Exiger un service public au nom de sa religion\nFR : Faux. La laïcité interdit de demander un service public au nom d’une religion.\n中：错误。世俗原则禁止以宗教名义要求公共服务。\n\n❌ C) Demander un permis de conduire\nFR : Faux. Le permis de conduire est généralement délivré par la préfecture, pas la mairie.\n中：错误。驾照通常由省政府办理，不是市政厅。\n\n❌ D) Acheter des produits privés (ex : vêtements, nourriture)\nFR : Faux. La mairie ne vend pas de produits privés.\n中：错误。市政厅不出售衣物或食物等私人商品。",
-  "question_zh": "公共服务用户在市政府可以做什么？",
+  "question_zh": "公共服务用户在市政厅可以做什么？",
   "question_en": "What can a public service user do at a town hall?",
   "options_zh": [
     "申请一项服务或行政文件",
@@ -1383,7 +1383,7 @@ const question_nat = [
   "options_zh": [
     "已婚",
     "已成年并在选民名单上登记",
-    "拥有房产",
+    "是财产所有者",
     "是学生"
   ],
   "options_en": [
@@ -1755,7 +1755,7 @@ const question_nat = [
   "options_zh": [
     "总统单独决定",
     "市长投票",
-    "公投或议会以国会（Congrès）形式投票",
+    "公投或议会两院联席会议（Congrès）投票",
     "宪法委员会决定"
   ],
   "options_en": [
@@ -2122,7 +2122,7 @@ const question_nat = [
   ],
   "answer": 1,
   "explanation": "❌ A) Mozart\nFR : Faux. Wolfgang Amadeus Mozart (1756-1791) est un compositeur autrichien de la période classique, auteur de nombreuses symphonies, opéras (Les Noces de Figaro, Don Giovanni) et musiques religieuses. Il n'a pas composé l'hymne européen.\n中：错误。沃尔夫冈·阿马德乌斯·莫扎特（1756-1791）是古典时期的奥地利作曲家，创作了许多交响曲、歌剧（《费加罗的婚礼》、《唐·乔瓦尼》）和宗教音乐。他没有创作欧洲国歌。\n\n✅ B) Beethoven\nFR : Correct ! L'hymne européen est basé sur l'\"Ode à la joie\" (An die Freude), extrait de la Neuvième Symphonie de Ludwig van Beethoven (1823). Cette œuvre met en musique un poème de Friedrich von Schiller. L'hymne a été adopté par le Conseil de l'Europe en 1972, puis par l'Union européenne en 1985. Il est joué sans paroles pour symboliser l'unité dans la diversité.\n中：正确。欧盟国歌改编自路德维希·范·贝多芬（1823年）《第九交响曲》中的《欢乐颂》。这部作品为弗里德里希·冯·席勒的诗谱曲。1972年欧洲委员会采纳此曲，1985年欧盟正式采用。国歌无歌词演奏，象征着多元一体。\n\n❌ C) Bach\nFR : Faux. Johann Sebastian Bach (1685-1750) est un compositeur allemand de la période baroque, connu pour ses cantates, passions (Saint-Matthieu), concertos brandebourgeois et fugues. Il n'a pas composé l'hymne européen.\n中：错误。约翰·塞巴斯蒂安·巴赫（1685-1750）是巴洛克时期的德国作曲家，以其康塔塔、受难曲（《马太受难曲》）、勃兰登堡协奏曲和赋格而闻名。他没有创作欧洲国歌。\n\n❌ D) Chopin\nFR : Faux. Frédéric Chopin (1810-1849) est un compositeur polonais de la période romantique, essentiellement connu pour ses œuvres pour piano (nocturnes, valses, polonaises, études). Il n'a pas composé l'hymne européen.\n中：错误。弗雷德里克·肖邦（1810-1849）是浪漫主义时期的波兰作曲家，主要以其钢琴作品（夜曲、圆舞曲、波兰舞曲、练习曲）而闻名。他没有创作欧洲国歌。",
-  "question_zh": "谁创作了欧盟国歌？",
+  "question_zh": "谁创作了欧盟盟歌？",
   "question_en": "Who composed the anthem of the European Union?",
   "options_zh": [
     "莫扎特",
@@ -2463,7 +2463,7 @@ const question_nat = [
   ],
   "answer": 1,
   "explanation": "❌ A) La Marseillaise\nFR : Faux. La Marseillaise est l'hymne national français. Composée en 1792 par Rouget de Lisle, elle a été déclarée hymne national en 1795. Ce n'est pas l'hymne européen.\n中：错误。《马赛曲》是法国国歌。由鲁热·德·利尔创作于1792年，于1795年被宣布为国歌。这不是欧洲国歌。\n\n✅ B) L'Ode à la joie\nFR : Correct ! L'hymne européen est l'\"Ode à la joie\" extraite de la Neuvième Symphonie de Ludwig van Beethoven (1823). Il a été adopté par le Conseil de l'Europe en 1972, puis par l'Union européenne en 1985. Il est joué sans paroles pour symboliser l'unité dans la diversité. La mélodie exprime les idéaux européens de liberté, de paix et de solidarité.\n中：正确。欧洲国歌是路德维希·范·贝多芬（1823年）《第九交响曲》中的《欢乐颂》。1972年欧洲委员会采纳此曲，1985年欧盟正式采用。国歌无歌词演奏，象征着多元一体。旋律表达了欧洲的自由、和平与团结理想。\n\n❌ C) L'Hymne à la paix\nFR : Faux. Il n'existe pas d'\"Hymne à la paix\" officiel pour l'UE. La paix est un objectif de l'UE, mais l'hymne officiel est l'Ode à la joie.\n中：错误。欧盟没有官方的\"和平颂歌\"。和平是欧盟的目标，但官方国歌是《欢乐颂》。\n\n❌ D) Le Chant européen\nFR : Faux. \"Le Chant européen\" n'est pas un hymne officiel. L'Ode à la joie est parfois appelée \"Hymne à la joie\", mais pas \"Chant européen\".\n中：错误。\"欧洲之歌\"不是官方国歌。《欢乐颂》有时被称为\"欢乐颂歌\"，但不是\"欧洲之歌\"。",
-  "question_zh": "欧盟国歌是什么？",
+  "question_zh": "欧盟盟歌是什么？",
   "question_en": "What is the anthem of the European Union?",
   "options_zh": [
     "《马赛曲》",
@@ -2928,7 +2928,7 @@ const question_nat = [
   ],
   "answer": 3,
   "explanation": "❌ A) Le bulletin peut ne pas être dans l'enveloppe\nFR : Faux. Le vote doit rester secret. L'électeur doit mettre son bulletin dans une enveloppe (fournie par le bureau de vote) avant de le déposer dans l'urne. Si le bulletin n'est pas dans l'enveloppe, le vote peut être considéré comme nul car le secret n'est pas garanti.\n中：错误。投票必须保密。选民必须将选票放入信封（由投票站提供），然后投入投票箱。如果选票不在信封内，投票可能被视为无效，因为无法保证保密性。\n\n❌ B) Une seule possibilité de corriger son vote\nFR : Faux. Si un électeur fait une erreur (mauvais bulletin, bulletin déchiré), il peut demander un nouveau bulletin et une nouvelle enveloppe avant de voter définitivement. Il n'y a pas de limite stricte, mais une fois le vote déposé dans l'urne, il ne peut plus être modifié.\n中：错误。如果选民犯错（拿错选票、选票破损），可以在正式投票前要求换新选票和新信封。没有严格限制，但一旦投票投入票箱，就不能再修改。\n\n❌ C) Rester pour dépouiller les votes\nFR : Faux. Les électeurs ne participent pas obligatoirement au dépouillement. Le dépouillement est effectué par des scrutateurs désignés (souvent des électeurs volontaires) après la fermeture du bureau de vote, sous la supervision du président du bureau. Ce n'est pas une obligation pour l'électeur.\n中：错误。选民不必参加计票。计票由指定的监票人（通常是自愿的选民）在投票站关闭后进行，由投票站主席监督。这不是选民必须做的。\n\n✅ D) Présenter une pièce d'identité\nFR : Correct ! Pour voter en France, l'électeur doit présenter une pièce d'identité (carte nationale d'identité, passeport, permis de conduire, etc.) et sa carte d'électeur (même si la carte n'est pas obligatoire, l'identité est vérifiée). L'identification permet de vérifier l'inscription sur les listes électorales et de prévenir la fraude.\n中：正确。在法国投票，选民必须出示身份证件（国民身份证、护照、驾照等）和选民卡（即使选民卡不是强制性的，但身份会被核实）。身份验证可以确认选民是否在选民名单上，并防止舞弊。",
-  "question_zh": "X女士想参加市政厅的选举。她必须出示什么？",
+  "question_zh": "X女士想在市政厅参加投票。她必须出示什么？",
   "question_en": "Mrs X wants to take part in an election at the town hall. What must she present?",
   "options_zh": [
     "选票可以不在信封里",
