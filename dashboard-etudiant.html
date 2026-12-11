@@ -615,6 +615,8 @@
         .difficulty-tag.medium { background: var(--orange); }
         .difficulty-tag.hard { background: var(--red); }
 
+        .mistake-card .question-translation { margin: -6px 0 12px; color: #315a7d; font-size: 0.98rem; line-height: 1.55; }
+        .mistake-card .option-translation { display: block; margin-top: 2px; color: #315a7d; font-size: 0.9rem; line-height: 1.45; }
         .mistake-card .question-text {
             font-size: 1rem;
             font-weight: 600;
@@ -1396,21 +1398,75 @@ function mistakeTranslationState(m) {
         try { j = JSON.parse(m.explanation) || {}; } catch (e) { j = {}; }
     }
     return {
-        question_zh: m.question_zh || j.question_zh || '',
-        question_en: m.question_en || j.question_en || '',
-        explanation_en: m.explanation_en || j.explanation_en || ''
+        question_zh: (m && m.question_zh) || j.question_zh || '',
+        question_en: (m && m.question_en) || j.question_en || '',
+        options_zh: (m && m.options_zh) || j.options_zh || null,
+        options_en: (m && m.options_en) || j.options_en || null,
+        explanation_zh: (m && m.explanation_zh) || j.explanation_zh || '',
+        explanation_en: (m && m.explanation_en) || j.explanation_en || ''
     };
+}
+function normalizeQuestionText(value) {
+    return String(value || '')
+        .normalize('NFKC')
+        .replace(/[’‘]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/\s+/g, ' ')
+        .replace(/\s+([?!:;,.])/g, '$1')
+        .trim()
+        .toLowerCase();
+}
+function loadedQuestionBank() {
+    // Les banques sont déclarées avec `const question_* = [...]` : elles
+    // vivent dans l'environnement lexical global, PAS sur window.
+    // `window.question_multi` vaut donc toujours undefined ; il faut
+    // lire les identifiants globaux eux-mêmes (typeof protège avant
+    // le chargement dynamique).
+    const bank = [];
+    try { if (typeof question_multi !== 'undefined' && Array.isArray(question_multi)) bank.push(...question_multi); } catch (e) {}
+    try { if (typeof question_resident !== 'undefined' && Array.isArray(question_resident)) bank.push(...question_resident); } catch (e) {}
+    try { if (typeof question_nat !== 'undefined' && Array.isArray(question_nat)) bank.push(...question_nat); } catch (e) {}
+    return bank;
+}
+function questionBankSourceLoaded(src) {
+    try {
+        if (src === 'question_multia.js') return typeof question_multi !== 'undefined';
+        if (src === 'question_resident.js') return typeof question_resident !== 'undefined';
+        if (src === 'question_nat.js') return typeof question_nat !== 'undefined';
+    } catch (e) {}
+    return false;
+}
+function findBankQuestion(m, byId, byQuestion) {
+    const direct = byId[m.question_id] || byId[m.id];
+    if (direct) return direct;
+    const candidates = byQuestion[normalizeQuestionText(m.question)] || [];
+    if (candidates.length <= 1) return candidates[0] || null;
+    // Même énoncé, variantes d'options : choisir celle dont les options
+    // (puis la bonne réponse) correspondent à l'enregistrement d'erreur.
+    const wantedOptions = (m.options || []).map(normalizeQuestionText);
+    let best = null, bestScore = -1;
+    candidates.forEach(q => {
+        const opts = (q.options || []).map(normalizeQuestionText);
+        let score = 0;
+        wantedOptions.forEach((opt, i) => { if (opt && opt === opts[i]) score += 2; });
+        if (typeof m.correct_answer === 'number' && q.answer === m.correct_answer) score += 1;
+        if (score > bestScore) { bestScore = score; best = q; }
+    });
+    return best;
 }
 function ensureBankTranslations() {
     if (currentLang === 'fr' || !allMistakes.length) return;
     const need = allMistakes.some(m => {
         const st = mistakeTranslationState(m);
-        return currentLang === 'en' ? !st.explanation_en || !st.question_en : !st.question_zh;
+        return currentLang === 'en'
+            ? !st.question_en || !st.options_en || !st.explanation_en
+            : !st.question_zh || !st.options_zh;
     });
     if (!need) return;
     if (!bankLoadPromise) {
         bankLoadPromise = ['question_multia.js', 'question_resident.js', 'question_nat.js']
             .reduce((chain, src) => chain.then(() => new Promise(resolve => {
+                if (questionBankSourceLoaded(src)) { resolve(); return; }
                 const sc = document.createElement('script');
                 sc.src = src;
                 sc.onload = () => resolve();
@@ -1418,17 +1474,16 @@ function ensureBankTranslations() {
                 document.head.appendChild(sc);
             })), Promise.resolve())
             .then(() => {
-                const bank = []
-                    .concat(window.question_multi || [])
-                    .concat(window.question_resident || [])
-                    .concat(window.question_nat || []);
+                const bank = loadedQuestionBank();
+                if (!bank.length) throw new Error('question bank globals unavailable');
                 const byId = {}, byQuestion = {};
                 bank.forEach(q => {
                     if (q.id) byId[q.id] = q;
-                    if (q.question && !byQuestion[q.question]) byQuestion[q.question] = q;
+                    const key = normalizeQuestionText(q.question);
+                    if (key) (byQuestion[key] = byQuestion[key] || []).push(q);
                 });
                 allMistakes.forEach(m => {
-                    const q = byId[m.question_id] || byId[m.id] || byQuestion[m.question];
+                    const q = findBankQuestion(m, byId, byQuestion);
                     if (!q) return;
                     if (!m.question_zh && q.question_zh) m.question_zh = q.question_zh;
                     if (!m.question_en && q.question_en) m.question_en = q.question_en;
@@ -1438,7 +1493,8 @@ function ensureBankTranslations() {
                     if (!m.explanation_zh && q.explanation_zh) m.explanation_zh = q.explanation_zh;
                 });
             })
-            .catch(e => console.warn('Banque de questions non chargée:', e));
+            .catch(e => console.warn('Banque de questions non chargée:', e))
+            .then(() => { bankLoadPromise = null; });
     }
     bankLoadPromise.then(() => {
         renderMistakesList();
@@ -2146,6 +2202,11 @@ function renderMistakesList() {
     `;
 
     sorted.forEach((mistake, index) => {
+        const translation = mistakeTranslationState(mistake);
+        const questionTranslation = currentLang === 'zh' ? translation.question_zh
+            : (currentLang === 'en' ? translation.question_en : '');
+        const optionsTranslation = currentLang === 'zh' ? translation.options_zh
+            : (currentLang === 'en' ? translation.options_en : null);
         const isMastered = mistake.mastered || false;
         const difficultyClass = getDifficultyClass(mistake.difficulty);
         const timesWrong = mistake.times_wrong || 1;
@@ -2160,6 +2221,7 @@ function renderMistakesList() {
                 </div>
 
                 <div class="question-text">${index + 1}. ${esc(mistake.question)}</div>
+                ${questionTranslation ? `<div class="question-translation">${esc(questionTranslation)}</div>` : ''}
 
                 <div class="options">
         `;
@@ -2175,7 +2237,7 @@ function renderMistakesList() {
             html += `
                 <div class="${optionClass}">
                     <span class="letter">${optionLetters[optIndex]}</span>
-                    <span>${esc(option)}</span>
+                    <span>${esc(option)}${optionsTranslation && optionsTranslation[optIndex] ? `<span class="option-translation">${esc(optionsTranslation[optIndex])}</span>` : ''}</span>
                     ${isCorrect ? ' ✅' : ''}
                     ${isUserAnswer && !isCorrect ? ' ❌' : ''}
                 </div>
@@ -2361,7 +2423,7 @@ async function selectQuizOption(selectedIndex) {
         quizFeedbackKind = 'correct';
         feedback.innerHTML = `
             <div class="feedback-title" id="quizFeedbackTitle">${t('quizCorrect')}</div>
-            ${q.explanation ? `<div class="feedback-detail">💡 ${MVExplain(q)}</div>` : ''}
+            <div class="feedback-detail">💡 ${MVExplain(q)}</div>
         `;
 
         // ---- 数据库 ----
@@ -2400,7 +2462,7 @@ async function selectQuizOption(selectedIndex) {
         feedback.innerHTML = `
             <div class="feedback-title" id="quizFeedbackTitle">${t('quizWrong')}</div>
             <div class="feedback-detail">✅ <span id="quizCorrectAnswerLabel">${t('correctAnswerLabel')}</span>: ${optionLetters[q.correct_answer]}. ${esc(q.options[q.correct_answer])}</div>
-            ${q.explanation ? `<div class="feedback-detail">💡 ${MVExplain(q)}</div>` : ''}
+            <div class="feedback-detail">💡 ${MVExplain(q)}</div>
         `;
 
         // ---- 数据库：走统一的 recordMistake，触发器 +1 ----
@@ -2763,10 +2825,12 @@ function switchTab(tabId) {
         setTimeout(renderChart, 100);
     }
     if (tabId === 'mistakes') {
+        ensureBankTranslations();
         renderMistakesList();        // 🔥 进入错题 tab 时重画
         populateFilterOptions();     // 🔥 重建筛选下拉
     }
     if (tabId === 'quiz') {
+        ensureBankTranslations();
         syncQuizOnEnter();
     }
     if (tabId === 'stats') {
