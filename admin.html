@@ -109,6 +109,16 @@
     }
     .meeting-link-actions { justify-content: flex-end; }
 }
+
+/* ============ Sources vidéo (mobile) ============ */
+#tab-videos .meeting-link-field { min-height: 48px; font-size: 16px; }
+#tab-videos #saveVideosBtn, #tab-videos #refreshVideosBtn { min-height: 48px; }
+@media (max-width: 768px) {
+    #tab-videos .card-header { flex-wrap: wrap; gap: 10px; }
+    #tab-videos #refreshVideosBtn { width: 100%; }
+    #tab-videos #saveVideosBtn { width: 100%; }
+    #tab-videos .meeting-link-row { padding: 12px; }
+}
 </style>
 </head>
 <body data-theme="civique">
