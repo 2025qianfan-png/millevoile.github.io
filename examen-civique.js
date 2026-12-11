@@ -277,6 +277,9 @@ const translations = {
         adminSpace: "Administration",
         teacherSpace: "Espace intervenant",
         studentSpace: "Espace étudiant",
+        spaceLabelStudent: "Espace étudiant",
+        spaceLabelTeacher: "Espace enseignant",
+        spaceLabelAdmin: "Espace administrateur",
         footerWechat: "WeChat: qfparis",
         navHome: "Accueil",
         navTests: "Tests en ligne",
@@ -398,7 +401,7 @@ const translations = {
         profileSuccessMessage: "Informations mises à jour avec succès",
         passwordMismatch: "Les mots de passe ne correspondent pas",
         currentPasswordError: "Mot de passe actuel incorrect",
-        mySpaceTitle: "Mon espace",
+        mySpaceTitle: "Mes pages",
         newUsernameLabel: "Nouveau nom d'utilisateur",
         newUsernameHelp: "Laissez vide pour ne pas modifier",
         nameTakenError: "Ce nom d'utilisateur est déjà utilisé",
@@ -520,6 +523,9 @@ const translations = {
         adminSpace: "管理后台",
         teacherSpace: "教师空间",
         studentSpace: "学生空间",
+        spaceLabelStudent: "学生空间",
+        spaceLabelTeacher: "教师空间",
+        spaceLabelAdmin: "管理空间",
         footerWechat: "微信号: qfparis",
         navHome: "首页",
         navTests: "在线测试",
@@ -641,7 +647,7 @@ const translations = {
         profileSuccessMessage: "信息更新成功",
         passwordMismatch: "两次输入的密码不匹配",
         currentPasswordError: "当前密码错误",
-        mySpaceTitle: "我的空间",
+        mySpaceTitle: "我的页面",
         newUsernameLabel: "新用户名",
         newUsernameHelp: "留空则不修改",
         nameTakenError: "该用户名已被使用",
@@ -759,6 +765,9 @@ const translations = {
         adminSpace: "Administration",
         teacherSpace: "Teacher space",
         studentSpace: "Student space",
+        spaceLabelStudent: "Student space",
+        spaceLabelTeacher: "Teacher space",
+        spaceLabelAdmin: "Admin space",
         footerWechat: "WeChat: qfparis",
         navHome: "Home",
         navTests: "Online tests",
@@ -880,7 +889,7 @@ const translations = {
         profileSuccessMessage: "Information updated successfully",
         passwordMismatch: "The passwords do not match",
         currentPasswordError: "Current password is incorrect",
-        mySpaceTitle: "My space",
+        mySpaceTitle: "My pages",
         newUsernameLabel: "New username",
         newUsernameHelp: "Leave empty to keep unchanged",
         nameTakenError: "This username is already taken",
@@ -1100,6 +1109,19 @@ function generatePageToken(page, user) {
     return btoa(utf8String);
 }
 
+// ==================== Espace unique de l'utilisateur ====================
+// Une seule entrée « space » dans le menu utilisateur : le libellé dépend
+// du rôle (espace étudiant / enseignant / administrateur). La modale
+// qu'elle ouvre contient tout : infos personnelles, changement de mot de
+// passe et liens vers les pages de l'utilisateur.
+function getSpaceLabel(user) {
+    const t = translations[currentLang] || translations.fr;
+    const role = (user && user.role) || '';
+    if (role === 'admin') return t.spaceLabelAdmin || 'Espace administrateur';
+    if (role === 'teacher') return t.spaceLabelTeacher || 'Espace enseignant';
+    return t.spaceLabelStudent || 'Espace étudiant';
+}
+
 // ==================== 初始化认证UI ====================
 function initAuthUI() {
     const user = getCurrentUser();
@@ -1117,14 +1139,15 @@ function initAuthUI() {
         
         if (userDropdown) {
             const t = translations[currentLang] || translations.fr;
-            // Mon profil + Mon espace fusionnés : une seule entrée « Mon profil ».
-            // Les liens vers l'espace de l'utilisateur (apprentissage + espace
-            // étudiant / intervenant / admin) vivent dans la modale profil.
+            // Une seule entrée « space » (libellé selon le rôle : espace
+            // étudiant / enseignant / administrateur). Tout est dans la
+            // modale qu'elle ouvre : infos personnelles, mot de passe et
+            // liens vers les pages de l'utilisateur.
             let menuItems = '';
             
             menuItems += `
                 <a href="#" onclick="showProfileModal()">
-                    <i class="fas fa-user-cog"></i> <span>${t.profileMenuItem || 'Mon profil'}</span>
+                    <i class="fas fa-th-large"></i> <span>${getSpaceLabel(user)}</span>
                 </a>
             `;
             
@@ -1275,6 +1298,7 @@ function showProfileModal() {
     document.getElementById('profileEmail').value = user.email || '';
     document.getElementById('newUsername').value = '';
     renderProfileSpaceLinks();
+    document.getElementById('profileModalTitle').textContent = getSpaceLabel(user);
     document.getElementById('profileModal').classList.add('show');
     document.getElementById('userDropdown').classList.remove('show');
 }
@@ -1602,19 +1626,21 @@ function switchLanguage(lang) {
             const parent = span.closest('a');
             if (!parent) return;
             const html = parent.innerHTML;
-            if (html.includes('fa-user-cog')) {
-                span.textContent = t.profileMenuItem || 'Mon profil';
+            if (html.includes('fa-th-large')) {
+                span.textContent = getSpaceLabel(user);
             } else if (html.includes('fa-sign-out-alt')) {
                 span.textContent = t.logoutMenuItem || 'Déconnexion';
             }
         });
     }
 
-    // La modale profil contient désormais les liens « Mon espace » :
-    // on les re-rend si elle est ouverte pendant le changement de langue.
+    // La modale EST l'espace de l'utilisateur : on re-rend ses liens et
+    // son titre si elle est ouverte pendant le changement de langue.
     const profileModal = document.getElementById('profileModal');
     if (profileModal && profileModal.classList.contains('show')) {
         renderProfileSpaceLinks();
+        const modalTitle = document.getElementById('profileModalTitle');
+        if (modalTitle) modalTitle.textContent = getSpaceLabel(user);
     }
     
     const feedbackTitle = document.getElementById('feedbackShowcaseTitle');
