@@ -1436,7 +1436,7 @@
                 });
                 document.querySelectorAll('[data-action="delete-user"]').forEach(function(btn) {
                     btn.addEventListener('click', function() {
-                        showConfirmDialog('Supprimer l\'utilisateur ' + this.getAttribute('data-name') + ' ?',
+                        showConfirmDialog({fr:'Supprimer l\'utilisateur ' + this.getAttribute('data-name') + ' ?', zh:'确定删除用户 ' + this.getAttribute('data-name') + ' 吗？', en:'Delete user ' + this.getAttribute('data-name') + '?'},
                             'user', this.getAttribute('data-id'));
                     });
                 });
@@ -1487,7 +1487,7 @@
                 });
                 document.querySelectorAll('[data-action="delete-exam"]').forEach(function(btn) {
                     btn.addEventListener('click', function() {
-                        showConfirmDialog('Supprimer l\'examen ' + this.getAttribute('data-name') + ' ?', 'exam',
+                        showConfirmDialog({fr:'Supprimer l\'examen ' + this.getAttribute('data-name') + ' ?', zh:'确定删除考试 ' + this.getAttribute('data-name') + ' 吗？', en:'Delete exam ' + this.getAttribute('data-name') + '?'}, 'exam',
                             this.getAttribute('data-id'));
                     });
                 });
@@ -1545,13 +1545,13 @@
                 });
                 document.querySelectorAll('[data-action="cancel-course"]').forEach(function(btn) {
                     btn.addEventListener('click', function() {
-                        showConfirmDialog('Annuler ce cours (statut: cancelled, crédits remboursés) ?',
+                        showConfirmDialog({fr:'Annuler ce cours (statut: cancelled, crédits remboursés) ?', zh:'取消这节课吗？（状态：已取消，课时将退还）', en:'Cancel this course? (Status: cancelled, credits refunded)'},
                             'cancel-course', this.getAttribute('data-id'));
                     });
                 });
                 document.querySelectorAll('[data-action="delete-course"]').forEach(function(btn) {
                     btn.addEventListener('click', function() {
-                        showConfirmDialog('Supprimer définitivement ce cours ? (ACTION IRRÉVERSIBLE)',
+                        showConfirmDialog({fr:'Supprimer définitivement ce cours ? (ACTION IRRÉVERSIBLE)', zh:'确定永久删除这节课吗？（此操作不可撤销）', en:'Permanently delete this course? (IRREVERSIBLE ACTION)'},
                             'delete-course', this.getAttribute('data-id'));
                     });
                 });
@@ -1600,7 +1600,7 @@
                 });
                 document.querySelectorAll('[data-action="delete-resource"]').forEach(function(btn) {
                     btn.addEventListener('click', function() {
-                        showConfirmDialog('Supprimer la ressource ' + this.getAttribute('data-name') + ' ?',
+                        showConfirmDialog({fr:'Supprimer la ressource ' + this.getAttribute('data-name') + ' ?', zh:'确定删除资源 ' + this.getAttribute('data-name') + ' 吗？', en:'Delete resource ' + this.getAttribute('data-name') + '?'},
                             'resource', this.getAttribute('data-id'));
                     });
                 });
@@ -1654,7 +1654,7 @@
                 });
                 document.querySelectorAll('[data-action="delete-registration"]').forEach(function(btn) {
                     btn.addEventListener('click', function() {
-                        showConfirmDialog('Supprimer cette inscription ?', 'registration', this.getAttribute(
+                        showConfirmDialog({fr:'Supprimer cette inscription ?', zh:'确定删除这条注册吗？', en:'Delete this registration?'}, 'registration', this.getAttribute(
                             'data-id'));
                     });
                 });
@@ -2134,9 +2134,36 @@
         // ============================================================
         // 显示确认对话框
         // ============================================================
+        // 语言：跟着全局语言切换走（lang.js，唯一 key siteLang）
+        function faLang() {
+            try {
+                var v = (window.localStorage && localStorage.getItem('siteLang')) || 'fr';
+                v = String(v).toLowerCase();
+                if (v.indexOf('zh') === 0) return 'zh';
+                if (v.indexOf('en') === 0) return 'en';
+            } catch (e) { /* 默认法语 */ }
+            return 'fr';
+        }
+        function faPick(v) {
+            if (v && typeof v === 'object') {
+                var l = faLang();
+                return v[l] != null ? v[l] : (v.fr != null ? v.fr : '');
+            }
+            return v == null ? '' : v;
+        }
         function showConfirmDialog(message, type, id) {
             deleteTarget = { type: type, id: id };
-            document.getElementById('confirmMessage').textContent = message;
+            var l = faLang();
+            var title = l === 'zh' ? '确认' : (l === 'en' ? 'Confirmation' : 'Confirmer');
+            var cancel = l === 'zh' ? '取消' : (l === 'en' ? 'Cancel' : 'Annuler');
+            var ok = l === 'zh' ? '确认' : (l === 'en' ? 'Confirm' : 'Confirmer');
+            document.getElementById('confirmMessage').textContent = faPick(message);
+            var h3 = document.querySelector('#confirmDialog h3');
+            if (h3) h3.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + title;
+            var cancelBtn = document.querySelector('#confirmDialog .confirm-cancel');
+            if (cancelBtn) cancelBtn.textContent = cancel;
+            var okBtn = document.getElementById('confirmDeleteBtn');
+            if (okBtn) okBtn.innerHTML = '<i class="fas fa-trash"></i> ' + ok;
             document.getElementById('confirmDialog').style.display = 'flex';
         }
 

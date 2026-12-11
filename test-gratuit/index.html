@@ -2255,7 +2255,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
 function acceptDisclaimer() {
   if (!document.getElementById('agreeCheckbox').checked) {
-    customAlert("Veuillez cocher la case pour accepter les conditions.", "Attention");
+    customAlert({ fr: "Veuillez cocher la case pour accepter les conditions.", zh: "请勾选方框以接受须知。", en: "Please tick the box to accept the terms." }, { fr: "Attention", zh: "注意", en: "Attention" });
     return;
   }
   
@@ -2273,7 +2273,7 @@ function acceptDisclaimer() {
 }
 
 function rejectDisclaimer() {
-  customConfirm("Êtes-vous sûr de vouloir quitter? Vous ne pourrez pas passer le test sans accepter les conditions.")
+  customConfirm({ fr: "Êtes-vous sûr de vouloir quitter? Vous ne pourrez pas passer le test sans accepter les conditions.", zh: "您确定要退出吗？不接受须知将无法参加测试。", en: "Are you sure you want to quit? You cannot take the test without accepting the terms." })
     .then(result => {
       if (result) {
         window.location.href = "../examen-civique/";
@@ -2303,7 +2303,7 @@ function saveStudentInfo() {
   
   // Validation
   if (!firstName || !lastName || !email) {
-    customAlert("Veuillez remplir tous les champs obligatoires.", "Erreur");
+    customAlert({ fr: "Veuillez remplir tous les champs obligatoires.", zh: "请填写所有必填字段。", en: "Please fill in all required fields." }, { fr: "Erreur", zh: "错误", en: "Error" });
     return;
   }
   
@@ -2525,7 +2525,7 @@ function timeUp() {
   clearInterval(timerInterval);
   isTimerRunning = false;
   
-  customAlert("Le temps est écoulé! Votre test sera soumis automatiquement.", "Temps écoulé")
+  customAlert({ fr: "Le temps est écoulé! Votre test sera soumis automatiquement.", zh: "时间到了！您的测试将自动提交。", en: "Time is up! Your test will be submitted automatically." }, { fr: "Temps écoulé", zh: "时间到", en: "Time is up" })
     .then(() => {
       submitTestAuto();
     });
@@ -2556,7 +2556,7 @@ function submitTest() {
   });
   
   if (unanswered > 0) {
-    customConfirm(`${unanswered} question(s) non répondues. Soumettre quand même?`, "Questions non répondus")
+    customConfirm({ fr: `${unanswered} question(s) non répondues. Soumettre quand même?`, zh: `还有 ${unanswered} 道题未回答，仍要提交吗？`, en: `${unanswered} question(s) unanswered. Submit anyway?` }, { fr: "Questions non répondus", zh: "未回答的题目", en: "Unanswered questions" })
       .then(result => {
         if (result) {
           calculateScore();
@@ -2889,7 +2889,7 @@ function sendEmailWithEmailJS(emailData) {
       // 提供备选方案
  // 在 catch 块中替换
 setTimeout(function() {
-  customConfirm(`邮件发送失败 (${errorMsg})。\n\n是否使用备选方法发送邮件？`, "Erreur d'envoi")
+  customConfirm({ fr: `Échec de l'envoi de l'e-mail (${errorMsg}).\n\nUtiliser la méthode alternative pour envoyer l'e-mail ?`, zh: `邮件发送失败 (${errorMsg})。\n\n是否使用备选方法发送邮件？`, en: `Failed to send the email (${errorMsg}).\n\nUse the alternative method to send the email?` }, { fr: "Erreur d'envoi", zh: "发送失败", en: "Send error" })
     .then(result => {
       if (result) {
         sendEmailFallback(emailData);
@@ -3013,7 +3013,7 @@ function closeStatusModal() {
 }
 
 function restartTest() {
-  customConfirm("Voulez-vous vraiment recommencer le test? Vos réponses actuelles seront perdues.", "Recommencer")
+  customConfirm({ fr: "Voulez-vous vraiment recommencer le test? Vos réponses actuelles seront perdues.", zh: "您确定要重新开始测试吗？当前答案将会丢失。", en: "Do you really want to restart the test? Your current answers will be lost." }, { fr: "Recommencer", zh: "重新开始", en: "Restart" })
     .then(result => {
       if (result) {
         currentQuestionIndex = 0;
@@ -3166,31 +3166,44 @@ function showCustomModal(options) {
   });
 }
 
+// 语言：跟着全局语言切换走（lang.js，唯一 key siteLang）
+function tgT(fr, zh, en) {
+  var v = 'fr';
+  try { v = String((window.localStorage && localStorage.getItem('siteLang')) || 'fr').toLowerCase(); } catch (e) {}
+  if (v.indexOf('zh') === 0) return zh;
+  if (v.indexOf('en') === 0) return en;
+  return fr;
+}
+function tgPick(v) {
+  if (v && typeof v === 'object') return tgT(v.fr, v.zh, v.en);
+  return v;
+}
+
 // 替换 alert
-function customAlert(message, title = "Information") {
+function customAlert(message, title) {
   return showCustomModal({
     icon: 'info',
-    title: title,
-    message: message,
+    title: tgPick(title != null ? title : { fr: 'Information', zh: '提示', en: 'Information' }),
+    message: tgPick(message),
     buttons: [{ text: 'OK', class: 'custom-modal-btn-primary', value: true }]
   });
 }
 
 // 替换 confirm
-function customConfirm(message, title = "Confirmation") {
+function customConfirm(message, title) {
   return showCustomModal({
     icon: 'question',
-    title: title,
-    message: message,
+    title: tgPick(title != null ? title : { fr: 'Confirmation', zh: '确认', en: 'Confirmation' }),
+    message: tgPick(message),
     buttons: [
-      { text: 'Non', class: 'custom-modal-btn-secondary', value: false },
-      { text: 'Oui', class: 'custom-modal-btn-primary', value: true }
+      { text: tgT('Non', '否', 'No'), class: 'custom-modal-btn-secondary', value: false },
+      { text: tgT('Oui', '是', 'Yes'), class: 'custom-modal-btn-primary', value: true }
     ]
   });
 }
 
 // 替换带输入的 confirm
-function customPrompt(message, defaultValue = "", title = "Saisie") {
+function customPrompt(message, defaultValue = "", title) {
   return new Promise((resolve) => {
     const modal = document.getElementById('customModal');
     const icon = document.getElementById('customModalIcon');
@@ -3203,13 +3216,13 @@ function customPrompt(message, defaultValue = "", title = "Saisie") {
     icon.className = 'custom-modal-icon info';
     icon.innerHTML = '<i class="fas fa-pencil-alt"></i>';
     
-    titleEl.textContent = title;
-    messageEl.textContent = message;
+    titleEl.textContent = tgPick(title != null ? title : { fr: 'Saisie', zh: '输入', en: 'Input' });
+    messageEl.textContent = tgPick(message);
     
     // 添加输入框
     extra.style.display = 'block';
     extra.innerHTML = `
-      <input type="text" id="customPromptInput" class="custom-modal-input" value="${defaultValue}" placeholder="Votre réponse...">
+      <input type="text" id="customPromptInput" class="custom-modal-input" value="${defaultValue}" placeholder="${tgT('Votre réponse...', '请输入您的回答…', 'Your answer...')}">
     `;
     
     buttonsContainer.innerHTML = '';
@@ -3217,7 +3230,7 @@ function customPrompt(message, defaultValue = "", title = "Saisie") {
     // 取消按钮
     const cancelBtn = document.createElement('button');
     cancelBtn.className = 'custom-modal-btn custom-modal-btn-secondary';
-    cancelBtn.textContent = 'Annuler';
+    cancelBtn.textContent = tgT('Annuler', '取消', 'Cancel');
     cancelBtn.onclick = () => {
       modal.style.display = 'none';
       extra.style.display = 'none';
@@ -3227,7 +3240,7 @@ function customPrompt(message, defaultValue = "", title = "Saisie") {
     // 确认按钮
     const confirmBtn = document.createElement('button');
     confirmBtn.className = 'custom-modal-btn custom-modal-btn-primary';
-    confirmBtn.textContent = 'Confirmer';
+    confirmBtn.textContent = tgT('Confirmer', '确认', 'Confirm');
     confirmBtn.onclick = () => {
       const inputValue = document.getElementById('customPromptInput').value;
       modal.style.display = 'none';
