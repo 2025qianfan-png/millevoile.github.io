@@ -395,6 +395,33 @@
             color:var(--primary-blue); background:#fff;
         }
 
+        /* ===== MEMBER PACK (abonnement membre, prix en RMB ¥) ===== */
+        #memberPackGroup { display:none; }
+        .member-pack-selector { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+        .member-pack-card {
+            padding:16px 12px; border:2px solid #e2e8f0; border-radius:12px;
+            text-align:center; cursor:pointer; transition:var(--transition);
+            background:var(--white);
+        }
+        .member-pack-card:hover { border-color:var(--primary-blue); transform:translateY(-2px); }
+        .member-pack-card.active {
+            border-color:var(--primary-blue); background:rgba(0,64,128,0.05);
+            box-shadow:0 0 0 4px rgba(0,64,128,0.06);
+        }
+        .member-pack-card .name { font-weight:700; font-size:1rem; color:var(--primary-blue); display:block; }
+        .member-pack-card .sub { font-size:0.7rem; color:var(--medium-gray); display:block; }
+        .member-pack-card .price { font-weight:800; font-size:1.1rem; color:var(--primary-blue); display:block; margin-top:4px; }
+        .member-pack-card input { display:none; }
+        .member-pack-card .member-days, .member-pack-card .member-weeks, .member-pack-card .member-months { display:block; margin-top:8px; }
+        .member-pack-card .member-days label, .member-pack-card .member-weeks label, .member-pack-card .member-months label { font-size:0.72rem; color:var(--medium-gray); display:block; margin-bottom:4px; }
+        .member-pack-card .member-days input, .member-pack-card .member-weeks input, .member-pack-card .member-months input {
+            display:block; width:84px; margin:0 auto; padding:6px 8px;
+            font-size:1rem; font-weight:700; text-align:center; font-family:inherit;
+            border:1.5px solid var(--primary-blue); border-radius:8px;
+            color:var(--primary-blue); background:#fff;
+        }
+        #memberPriceBox { margin-top:10px; }
+
         /* ===== STUDENT FIELDS ===== */
         .student-fields {
             display:none;
@@ -529,6 +556,7 @@
             .role-selector { grid-template-columns:1fr; }
             .type-selector { grid-template-columns:1fr; }
             .pack-selector { grid-template-columns:1fr; }
+            .member-pack-selector { grid-template-columns:1fr; }
             .payment-options { grid-template-columns:1fr 1fr; }
             .price-box .amount { font-size:1.4rem; }
             .modal { padding:32px 20px; }
@@ -542,6 +570,7 @@
             .card { padding:16px 12px; }
             .type-card { padding:12px 8px; }
             .pack-card { padding:12px 8px; }
+            .member-pack-card { padding:12px 8px; }
             .role-card { padding:14px 12px; }
             .payment-option { padding:10px 6px; }
             .payment-option .icon { font-size:1.2rem; }
@@ -733,6 +762,57 @@
             </div>
         </div>
 
+        <!-- === MEMBER PACK (abonnement membre, prix en RMB ¥) === -->
+        <div class="form-group" id="memberPackGroup">
+            <label id="memberPackLabel">🎫 Choisissez votre abonnement <span class="required">*</span></label>
+            <div class="member-pack-selector">
+                <div class="member-pack-card" data-kind="daily" onclick="selectMemberPack('daily')">
+                    <span class="name"><span id="memberDaily">Par jour</span></span>
+                    <span class="sub" id="memberDailySub">2 ¥ / jour</span>
+                    <span class="member-days" id="memberDaysWrap">
+                        <label for="memberDays" id="memberDaysLabel">Nombre de jours (1–365)</label>
+                        <input type="number" id="memberDays" min="1" max="365" step="1" value="7" inputmode="numeric" onclick="event.stopPropagation()" oninput="onMemberDaysInput()" onchange="onMemberDaysChange()">
+                    </span>
+                    <span class="price" id="memberDailyPrice">14 ¥</span>
+                </div>
+                <div class="member-pack-card active" data-kind="week" onclick="selectMemberPack('week')">
+                    <span class="name"><span id="memberWeek">Par semaine</span></span>
+                    <span class="sub" id="memberWeekSub">10 ¥ / semaine</span>
+                    <span class="member-weeks" id="memberWeeksWrap">
+                        <label for="memberWeeks" id="memberWeeksLabel">Nombre de semaines (1–52)</label>
+                        <input type="number" id="memberWeeks" min="1" max="52" step="1" value="1" inputmode="numeric" onclick="event.stopPropagation()" oninput="onMemberWeeksInput()" onchange="onMemberWeeksChange()">
+                    </span>
+                    <span class="price" id="memberWeekPrice">10 ¥</span>
+                </div>
+                <div class="member-pack-card" data-kind="month" onclick="selectMemberPack('month')">
+                    <span class="name"><span id="memberMonth">Par mois</span></span>
+                    <span class="sub" id="memberMonthSub">40 ¥ / mois</span>
+                    <span class="member-months" id="memberMonthsWrap">
+                        <label for="memberMonths" id="memberMonthsLabel">Nombre de mois (1–24)</label>
+                        <input type="number" id="memberMonths" min="1" max="24" step="1" value="1" inputmode="numeric" onclick="event.stopPropagation()" oninput="onMemberMonthsInput()" onchange="onMemberMonthsChange()">
+                    </span>
+                    <span class="price" id="memberMonthPrice">40 ¥</span>
+                </div>
+                <div class="member-pack-card" data-kind="halfyear" onclick="selectMemberPack('halfyear')">
+                    <span class="name"><span id="memberHalfYear">6 mois</span></span>
+                    <span class="sub" id="memberHalfYearSub">180 jours</span>
+                    <span class="price">80 ¥</span>
+                </div>
+                <div class="member-pack-card" data-kind="lifetime" onclick="selectMemberPack('lifetime')">
+                    <span class="name"><span id="memberLifetime">À vie</span></span>
+                    <span class="sub" id="memberLifetimeSub">Validité permanente</span>
+                    <span class="price">120 ¥</span>
+                </div>
+            </div>
+            <div class="price-box show" id="memberPriceBox">
+                <div class="row">
+                    <span class="label"><i class="fas fa-yen-sign"></i> <span id="memberTotalLabel">Total</span></span>
+                    <span class="amount" id="memberPriceAmount">10 ¥</span>
+                </div>
+                <div class="detail" id="memberPriceDetail">1 semaine · 7 jours · 10 ¥</div>
+            </div>
+        </div>
+
         <!-- === STUDENT FIELDS === -->
         <div class="student-fields" id="studentFields">
 
@@ -883,6 +963,29 @@ const LANG = {
         packCustom: 'À la carte',
         packCustomSub: '35 € / séance · 2 h · 5–8 séances : 30 € / séance · 9 et + : 25 € / séance',
         customLessonsLabel: 'Nombre de séances (1–20)',
+        memberPackLabel: '🎫 Choisissez votre abonnement',
+        memberDaily: 'Par jour',
+        memberDailySub: '2 ¥ / jour',
+        memberDaysLabel: 'Nombre de jours (1–365)',
+        memberWeek: 'Par semaine',
+        memberWeekSub: '10 ¥ / semaine',
+        memberWeeksLabel: 'Nombre de semaines (1–52)',
+        memberMonth: 'Par mois',
+        memberMonthSub: '40 ¥ / mois',
+        memberMonthsLabel: 'Nombre de mois (1–24)',
+        memberDaySingle: '1 jour',
+        memberWeekSingle: '1 semaine',
+        memberWeekUnit: '{n} semaines',
+        memberMonthSingle: '1 mois',
+        memberMonthUnit: '{n} mois',
+        memberHalfYear: '6 mois',
+        memberHalfYearSub: '180 jours',
+        memberLifetime: 'À vie',
+        memberLifetimeSub: 'Validité permanente',
+        memberDayUnit: '{n} jours',
+        timerAutoMember: '✅ Date automatique : selon l\'abonnement choisi',
+        timerAutoMemberUntil: 'Validité jusqu\'au {date} — selon l\'abonnement choisi',
+        timerAutoLifetime: 'Validité permanente — abonnement à vie',
         packHint: '12,50 € / heure',
         totalLabel: 'Total',
         orderLabel: 'Numéro de commande',
@@ -978,6 +1081,29 @@ const LANG = {
         packCustom: '自选',
         packCustomSub: '35 € / 节 · 2 小时 · 5–8 节：30 € / 节 · 9 节以上：25 € / 节',
         customLessonsLabel: '课时数（1–20 节）',
+        memberPackLabel: '🎫 选择您的会员套餐',
+        memberDaily: '按天',
+        memberDailySub: '2 元 / 天',
+        memberDaysLabel: '天数（1–365 天）',
+        memberWeek: '按周',
+        memberWeekSub: '10 元 / 周',
+        memberWeeksLabel: '周数（1–52 周）',
+        memberMonth: '按月',
+        memberMonthSub: '40 元 / 月',
+        memberMonthsLabel: '月数（1–24 个月）',
+        memberDaySingle: '1 天',
+        memberWeekSingle: '1 周',
+        memberWeekUnit: '{n} 周',
+        memberMonthSingle: '1 个月',
+        memberMonthUnit: '{n} 个月',
+        memberHalfYear: '半年',
+        memberHalfYearSub: '180 天',
+        memberLifetime: '永久',
+        memberLifetimeSub: '永久有效',
+        memberDayUnit: '{n} 天',
+        timerAutoMember: '✅ 自动日期：按所选套餐计算',
+        timerAutoMemberUntil: '有效期至 {date}——按所选套餐计算',
+        timerAutoLifetime: '永久有效——永久会员套餐',
         packHint: '12,50 € / 小时',
         totalLabel: '总计',
         orderLabel: '订单编号',
@@ -1073,6 +1199,29 @@ const LANG = {
         packCustom: 'À la carte',
         packCustomSub: '€35 / lesson · 2 h · 5–8 lessons: €30 / lesson · 9+: €25 / lesson',
         customLessonsLabel: 'Number of lessons (1–20)',
+        memberPackLabel: '🎫 Choose your membership plan',
+        memberDaily: 'Per day',
+        memberDailySub: '¥2 / day',
+        memberDaysLabel: 'Number of days (1–365)',
+        memberWeek: 'Per week',
+        memberWeekSub: '¥10 / week',
+        memberWeeksLabel: 'Number of weeks (1–52)',
+        memberMonth: 'Per month',
+        memberMonthSub: '¥40 / month',
+        memberMonthsLabel: 'Number of months (1–24)',
+        memberDaySingle: '1 day',
+        memberWeekSingle: '1 week',
+        memberWeekUnit: '{n} weeks',
+        memberMonthSingle: '1 month',
+        memberMonthUnit: '{n} months',
+        memberHalfYear: '6 months',
+        memberHalfYearSub: '180 days',
+        memberLifetime: 'Lifetime',
+        memberLifetimeSub: 'Permanent validity',
+        memberDayUnit: '{n} days',
+        timerAutoMember: '✅ Automatic date: based on the chosen plan',
+        timerAutoMemberUntil: 'Valid until {date} — based on the chosen plan',
+        timerAutoLifetime: 'Permanent validity — lifetime plan',
         packHint: '€12.50 / hour',
         totalLabel: 'Total',
         orderLabel: 'Order number',
@@ -1130,6 +1279,11 @@ let currentLang = (window.MVLang ? MVLang.get() : 'fr');
 let selectedHours = 16;
 let selectedPrice = 200;
 let selectedPayment = null;
+let selectedMemberPack = 'week';
+let selectedMemberDays = 7;
+let selectedMemberWeeks = 1;
+let selectedMemberMonths = 1;
+let selectedMemberPrice = 10;
 
 // Nom checking state
 let nameCheckState = {
@@ -1198,6 +1352,21 @@ function setLang(lang) {
     document.getElementById('packCustom').textContent = t.packCustom;
     document.getElementById('packCustomSub').textContent = t.packCustomSub;
     document.getElementById('customLessonsLabel').textContent = t.customLessonsLabel;
+    document.getElementById('memberPackLabel').innerHTML = t.memberPackLabel + ' <span class="required">*</span>';
+    document.getElementById('memberDaily').textContent = t.memberDaily;
+    document.getElementById('memberDailySub').textContent = t.memberDailySub;
+    document.getElementById('memberDaysLabel').textContent = t.memberDaysLabel;
+    document.getElementById('memberWeek').textContent = t.memberWeek;
+    document.getElementById('memberWeekSub').textContent = t.memberWeekSub;
+    document.getElementById('memberWeeksLabel').textContent = t.memberWeeksLabel;
+    document.getElementById('memberMonth').textContent = t.memberMonth;
+    document.getElementById('memberMonthSub').textContent = t.memberMonthSub;
+    document.getElementById('memberMonthsLabel').textContent = t.memberMonthsLabel;
+    document.getElementById('memberHalfYear').textContent = t.memberHalfYear;
+    document.getElementById('memberHalfYearSub').textContent = t.memberHalfYearSub;
+    document.getElementById('memberLifetime').textContent = t.memberLifetime;
+    document.getElementById('memberLifetimeSub').textContent = t.memberLifetimeSub;
+    document.getElementById('memberTotalLabel').textContent = t.totalLabel;
     document.getElementById('packHint').textContent = t.packHint;
     document.getElementById('pack16h').textContent = t.pack16h;
     document.getElementById('pack8h').textContent = t.pack8h;
@@ -1221,6 +1390,7 @@ function setLang(lang) {
     updateTimerHint();
     renderTimerAutoDisplay();
     updatePrice();
+    updateMemberPrice();
     updateNameStatusMessage();
 }
 
@@ -1263,8 +1433,21 @@ function renderTimerAutoDisplay() {
     const box = document.getElementById('timerAutoDisplay');
     if (!box) return;
     const t = LANG[currentLang] || LANG.fr;
-    const d = expiryPlusSixMonths(new Date());
     const locale = currentLang === 'zh' ? 'zh-CN' : (currentLang === 'en' ? 'en-GB' : 'fr-FR');
+    const roleCard = document.querySelector('.role-card.active');
+    const role = roleCard ? roleCard.dataset.role : null;
+    if (role === 'user') {
+        // Membre : expiration selon l'abonnement choisi
+        const calc = memberPackCalc(selectedMemberPack, memberQtyFor(selectedMemberPack)) || memberPackCalc('week');
+        if (calc.permanent) {
+            box.textContent = t.timerAutoLifetime || 'Validité permanente';
+            return;
+        }
+        const dateStr = calc.expiry.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+        box.textContent = (t.timerAutoMemberUntil || 'Validité jusqu\'au {date}').replace('{date}', dateStr);
+        return;
+    }
+    const d = expiryPlusSixMonths(new Date());
     const dateStr = d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
     box.textContent = (t.timerAutoUntil || 'Validité jusqu\'au {date}').replace('{date}', dateStr);
 }
@@ -1280,9 +1463,9 @@ function updateTimerHint() {
         hint.style.color = '#27ae60';
         hint.style.fontWeight = '600';
     } else {
-        hint.textContent = t.timerHint;
-        hint.style.color = '';
-        hint.style.fontWeight = '';
+        hint.textContent = t.timerAutoMember || t.timerHint;
+        hint.style.color = '#27ae60';
+        hint.style.fontWeight = '600';
     }
 }
 
@@ -1299,6 +1482,8 @@ function selectRole(role) {
     const isStudent = role === 'stu';
     const fields = document.getElementById('studentFields');
     const memberFields = document.getElementById('memberFields');
+    const memberPackGroup = document.getElementById('memberPackGroup');
+    const memberPriceBox = document.getElementById('memberPriceBox');
     const priceBox = document.getElementById('priceBox');
     const timerInput = document.getElementById('timer');
 
@@ -1306,20 +1491,22 @@ function selectRole(role) {
 
     fields.classList.toggle('show', isStudent);
 
+    // Expiration calculée automatiquement à l'envoi, pas de saisie possible :
+    // élève = maintenant + 6 mois ; membre = selon l'abonnement choisi
+    timerInput.value = '';
+    timerInput.disabled = true;
+    timerInput.style.display = 'none';
+    document.getElementById('timerAutoDisplay').style.display = 'block';
+
     if (isStudent) {
         priceBox.classList.add('show');
-        // Élève : pas de saisie possible, l'expiration est calculée à l'envoi (maintenant + 6 mois)
-        timerInput.value = '';
-        timerInput.disabled = true;
-        timerInput.style.display = 'none';
-        document.getElementById('timerAutoDisplay').style.display = 'block';
-        renderTimerAutoDisplay();
+        memberPackGroup.style.display = 'none';
+        memberPriceBox.classList.remove('show');
     } else {
         priceBox.classList.remove('show');
-        timerInput.value = '';
-        timerInput.disabled = false;
-        timerInput.style.display = '';
-        document.getElementById('timerAutoDisplay').style.display = 'none';
+        memberPackGroup.style.display = 'block';
+        memberPriceBox.classList.add('show');
+        selectMemberPack('week');
     }
 
     document.getElementById('birthDate').required = isStudent;
@@ -1335,8 +1522,10 @@ function selectRole(role) {
         selectedPrice = 200;
     }
 
+    renderTimerAutoDisplay();
     updateTimerHint();
     updatePrice();
+    updateMemberPrice();
 }
 
 // =====================================================================
@@ -1416,6 +1605,205 @@ function onCustomLessonsChange() {
     const input = document.getElementById('customLessons');
     const calc = customPackCalc(input.value) || customPackCalc(1);
     applyCustomPack(calc, true);
+}
+
+// =====================================================================
+//  ABONNEMENT MEMBRE : forfait choisi par le membre (prix en RMB ¥)
+//  Par jour : nombre de jours saisi (1–365), 2 ¥ / jour
+//  Par semaine : nombre de semaines saisi (1–52), 10 ¥ / semaine
+//  Par mois : nombre de mois saisi (1–24), 40 ¥ / mois
+//  6 mois : 80 ¥ ; À vie : 120 ¥
+//  L'expiration est calculée à l'envoi selon le forfait choisi, jamais saisie :
+//  jours × 24 h / semaines × 7 jours / mois × 1 mois / 6 mois à partir de l'envoi ;
+//  à vie = pas de date d'expiration (timer = null).
+//  Ex : 10 jours = 20 ¥ ; 3 semaines = 30 ¥ ; 2 mois = 80 ¥
+function memberPackCalc(kind, qtyInput) {
+    const now = new Date();
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    if (kind === 'daily') {
+        let n = parseInt(qtyInput, 10);
+        if (isNaN(n)) return null;
+        if (n < 1) n = 1;
+        if (n > 365) n = 365;
+        // 1 jour = 24 h : N jours = N × 24 h à partir du moment de l'envoi
+        const d = new Date(now.getTime() + n * DAY_MS);
+        return { kind: 'daily', qty: n, days: n, price: n * 2, expiry: d, permanent: false };
+    }
+    if (kind === 'week') {
+        let n = parseInt(qtyInput, 10);
+        if (isNaN(n)) return null;
+        if (n < 1) n = 1;
+        if (n > 52) n = 52;
+        const d = new Date(now.getTime() + n * 7 * DAY_MS);
+        return { kind: 'week', qty: n, weeks: n, days: n * 7, price: n * 10, expiry: d, permanent: false };
+    }
+    if (kind === 'month') {
+        let n = parseInt(qtyInput, 10);
+        if (isNaN(n)) return null;
+        if (n < 1) n = 1;
+        if (n > 24) n = 24;
+        const d = new Date(now.getTime());
+        d.setMonth(d.getMonth() + n);
+        return { kind: 'month', qty: n, months: n, days: null, price: n * 40, expiry: d, permanent: false };
+    }
+    if (kind === 'halfyear') {
+        const d = new Date(now.getTime());
+        d.setMonth(d.getMonth() + 6);
+        return { kind: 'halfyear', qty: 6, days: 180, price: 80, expiry: d, permanent: false };
+    }
+    return { kind: 'lifetime', qty: null, days: null, price: 120, expiry: null, permanent: true };
+}
+
+function memberQtyFor(kind) {
+    if (kind === 'daily') return selectedMemberDays;
+    if (kind === 'week') return selectedMemberWeeks;
+    if (kind === 'month') return selectedMemberMonths;
+    return null;
+}
+
+function memberPackName(calc) {
+    const t = LANG[currentLang] || LANG.fr;
+    if (calc.kind === 'daily') return t.memberDaily;
+    if (calc.kind === 'week') return t.memberWeek;
+    if (calc.kind === 'month') return t.memberMonth;
+    if (calc.kind === 'halfyear') return t.memberHalfYear;
+    return t.memberLifetime;
+}
+
+function memberPackDuration(calc) {
+    const t = LANG[currentLang] || LANG.fr;
+    if (calc.kind === 'daily') return calc.days === 1 ? (t.memberDaySingle || '1 jour') : (t.memberDayUnit || '{n} jours').replace('{n}', calc.days);
+    if (calc.kind === 'week') return calc.weeks === 1 ? (t.memberWeekSingle || '1 semaine') : (t.memberWeekUnit || '{n} semaines').replace('{n}', calc.weeks);
+    if (calc.kind === 'month') return calc.months === 1 ? (t.memberMonthSingle || '1 mois') : (t.memberMonthUnit || '{n} mois').replace('{n}', calc.months);
+    if (calc.kind === 'halfyear') return t.memberHalfYearSub;
+    return t.memberLifetimeSub;
+}
+
+function applyMemberPack(calc, writeBack) {
+    const daysInput = document.getElementById('memberDays');
+    const weeksInput = document.getElementById('memberWeeks');
+    const monthsInput = document.getElementById('memberMonths');
+    if (calc.kind === 'daily' && writeBack && daysInput) daysInput.value = calc.days;
+    if (calc.kind === 'week' && writeBack && weeksInput) weeksInput.value = calc.weeks;
+    if (calc.kind === 'month' && writeBack && monthsInput) monthsInput.value = calc.months;
+    const priceEl = document.getElementById('memberDailyPrice');
+    if (priceEl) {
+        const daily = memberPackCalc('daily', daysInput ? daysInput.value : selectedMemberDays) || memberPackCalc('daily', 7);
+        priceEl.textContent = daily.price + ' ¥';
+    }
+    const weekPriceEl = document.getElementById('memberWeekPrice');
+    if (weekPriceEl) {
+        const w = memberPackCalc('week', weeksInput ? weeksInput.value : selectedMemberWeeks) || memberPackCalc('week', 1);
+        weekPriceEl.textContent = w.price + ' ¥';
+    }
+    const monthPriceEl = document.getElementById('memberMonthPrice');
+    if (monthPriceEl) {
+        const m = memberPackCalc('month', monthsInput ? monthsInput.value : selectedMemberMonths) || memberPackCalc('month', 1);
+        monthPriceEl.textContent = m.price + ' ¥';
+    }
+    selectedMemberPack = calc.kind;
+    if (calc.kind === 'daily') selectedMemberDays = calc.days;
+    if (calc.kind === 'week') selectedMemberWeeks = calc.weeks;
+    if (calc.kind === 'month') selectedMemberMonths = calc.months;
+    selectedMemberPrice = calc.price;
+    updateMemberPrice();
+    renderTimerAutoDisplay();
+}
+
+function selectMemberPack(kind) {
+    const daysInput = document.getElementById('memberDays');
+    const weeksInput = document.getElementById('memberWeeks');
+    const monthsInput = document.getElementById('memberMonths');
+    let qty = null;
+    if (kind === 'daily') qty = daysInput ? daysInput.value : selectedMemberDays;
+    else if (kind === 'week') qty = weeksInput ? weeksInput.value : selectedMemberWeeks;
+    else if (kind === 'month') qty = monthsInput ? monthsInput.value : selectedMemberMonths;
+    let calc = memberPackCalc(kind, qty);
+    if (!calc) calc = memberPackCalc(kind, kind === 'daily' ? 7 : 1);
+    document.querySelectorAll('.member-pack-card').forEach(c => c.classList.remove('active'));
+    const target = document.querySelector(`.member-pack-card[data-kind="${calc.kind}"]`);
+    if (target) target.classList.add('active');
+    applyMemberPack(calc, true);
+}
+
+function onMemberDaysInput() {
+    const input = document.getElementById('memberDays');
+    const calc = memberPackCalc('daily', input.value);
+    if (calc) {
+        document.querySelectorAll('.member-pack-card').forEach(c => c.classList.remove('active'));
+        const target = document.querySelector('.member-pack-card[data-kind="daily"]');
+        if (target) target.classList.add('active');
+        applyMemberPack(calc, false);
+    }
+}
+
+function onMemberDaysChange() {
+    const input = document.getElementById('memberDays');
+    const calc = memberPackCalc('daily', input.value) || memberPackCalc('daily', 7);
+    document.querySelectorAll('.member-pack-card').forEach(c => c.classList.remove('active'));
+    const target = document.querySelector('.member-pack-card[data-kind="daily"]');
+    if (target) target.classList.add('active');
+    applyMemberPack(calc, true);
+}
+
+function onMemberWeeksInput() {
+    const input = document.getElementById('memberWeeks');
+    const calc = memberPackCalc('week', input.value);
+    if (calc) {
+        document.querySelectorAll('.member-pack-card').forEach(c => c.classList.remove('active'));
+        const target = document.querySelector('.member-pack-card[data-kind="week"]');
+        if (target) target.classList.add('active');
+        applyMemberPack(calc, false);
+    }
+}
+
+function onMemberWeeksChange() {
+    const input = document.getElementById('memberWeeks');
+    const calc = memberPackCalc('week', input.value) || memberPackCalc('week', 1);
+    document.querySelectorAll('.member-pack-card').forEach(c => c.classList.remove('active'));
+    const target = document.querySelector('.member-pack-card[data-kind="week"]');
+    if (target) target.classList.add('active');
+    applyMemberPack(calc, true);
+}
+
+function onMemberMonthsInput() {
+    const input = document.getElementById('memberMonths');
+    const calc = memberPackCalc('month', input.value);
+    if (calc) {
+        document.querySelectorAll('.member-pack-card').forEach(c => c.classList.remove('active'));
+        const target = document.querySelector('.member-pack-card[data-kind="month"]');
+        if (target) target.classList.add('active');
+        applyMemberPack(calc, false);
+    }
+}
+
+function onMemberMonthsChange() {
+    const input = document.getElementById('memberMonths');
+    const calc = memberPackCalc('month', input.value) || memberPackCalc('month', 1);
+    document.querySelectorAll('.member-pack-card').forEach(c => c.classList.remove('active'));
+    const target = document.querySelector('.member-pack-card[data-kind="month"]');
+    if (target) target.classList.add('active');
+    applyMemberPack(calc, true);
+}
+
+function updateMemberPrice() {
+    const amountEl = document.getElementById('memberPriceAmount');
+    const detailEl = document.getElementById('memberPriceDetail');
+    const box = document.getElementById('memberPriceBox');
+    if (!amountEl || !detailEl || !box) return;
+    const roleCard = document.querySelector('.role-card.active');
+    const role = roleCard ? roleCard.dataset.role : null;
+    if (role !== 'user') { box.classList.remove('show'); return; }
+    const calc = memberPackCalc(selectedMemberPack, memberQtyFor(selectedMemberPack)) || memberPackCalc('week');
+    box.classList.add('show');
+    amountEl.textContent = calc.price + ' ¥';
+    detailEl.textContent = memberPackName(calc) + ' · ' + memberPackDuration(calc) + ' · ' + calc.price + ' ¥';
+}
+
+function computeMemberExpiryValue() {
+    const calc = memberPackCalc(selectedMemberPack, memberQtyFor(selectedMemberPack)) || memberPackCalc('week');
+    if (calc.permanent) return null;
+    return toLocalInputValue(calc.expiry);
 }
 
 // =====================================================================
@@ -1762,8 +2150,11 @@ form.addEventListener('submit', async function(e) {
     const timerInputValue = document.getElementById('timer').value;
     const cgu = document.getElementById('cgu').checked;
     const isStudent = userRole === 'stu';
-    // Élève : expiration = moment de l'envoi + 6 mois (non modifiable) ; membre : date saisie
-    const timer = isStudent ? computeExpiryValue() : timerInputValue;
+    // Expiration calculée automatiquement à l'envoi, jamais saisie :
+    // élève = maintenant + 6 mois ; membre = selon l'abonnement choisi (à vie : pas d'expiration)
+    const memberCalcNow = !isStudent ? (memberPackCalc(selectedMemberPack, memberQtyFor(selectedMemberPack)) || memberPackCalc('week')) : null;
+    const isLifetime = !!memberCalcNow && memberCalcNow.permanent;
+    const timer = isStudent ? computeExpiryValue() : computeMemberExpiryValue();
 
     const orderNumber = document.getElementById('orderNumber').value.trim();
     const paymentMethod = selectedPayment;
@@ -1773,7 +2164,7 @@ form.addEventListener('submit', async function(e) {
     const address = document.getElementById('address').value.trim();
     const phone = document.getElementById('phone').value.trim();
 
-    if (!fullName || !password || !userEmail || !typeCard || !userRole || !timer) {
+    if (!fullName || !password || !userEmail || !typeCard || !userRole || (!timer && !isLifetime)) {
         showToast('❌ ' + t.errorMissing, t.errorMissingMsg, 'error');
         return;
     }
@@ -1838,6 +2229,15 @@ form.addEventListener('submit', async function(e) {
         userData.pack_price = selectedPrice;
     }
 
+    if (!isStudent) {
+        const memberCalc = memberPackCalc(selectedMemberPack, memberQtyFor(selectedMemberPack)) || memberPackCalc('week');
+        userData.membership_pack = memberCalc.kind;
+        userData.membership_qty = memberCalc.qty;
+        userData.membership_days = memberCalc.days;
+        userData.membership_price = memberCalc.price;
+        userData.membership_currency = 'CNY';
+    }
+
     try {
         submitBtn.disabled = true;
         submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.submitSending}`;
@@ -1897,13 +2297,20 @@ form.addEventListener('submit', async function(e) {
         document.getElementById('studentFields').classList.remove('show');
         document.getElementById('priceBox').classList.remove('show');
         document.getElementById('timer').value = '';
-        document.getElementById('timer').disabled = false;
-        document.getElementById('timer').style.display = '';
-        document.getElementById('timerAutoDisplay').style.display = 'none';
+        document.getElementById('timer').disabled = true;
+        document.getElementById('timer').style.display = 'none';
+        document.getElementById('timerAutoDisplay').style.display = 'block';
         document.getElementById('orderNumber').value = '';
+        document.getElementById('memberDays').value = 7;
+        document.getElementById('memberWeeks').value = 1;
+        document.getElementById('memberMonths').value = 1;
+        document.getElementById('memberPackGroup').style.display = 'block';
+        selectMemberPack('week');
         selectedHours = 16;
         selectedPrice = 200;
+        renderTimerAutoDisplay();
         updateTimerHint();
+        updateMemberPrice();
         
         nameCheckState.isAvailable = null;
         nameCheckState.currentName = '';
@@ -1956,8 +2363,18 @@ document.addEventListener('DOMContentLoaded', function() {
     selectedPrice = 200;
 
     document.getElementById('memberFields').style.display = 'block';
+    document.getElementById('memberPackGroup').style.display = 'block';
+    document.getElementById('memberPriceBox').classList.add('show');
     document.getElementById('priceBox').classList.remove('show');
+    // Rôle par défaut = membre : expiration automatique selon l'abonnement
+    document.getElementById('timer').value = '';
+    document.getElementById('timer').disabled = true;
+    document.getElementById('timer').style.display = 'none';
+    document.getElementById('timerAutoDisplay').style.display = 'block';
+    selectMemberPack('week');
+    renderTimerAutoDisplay();
     updateTimerHint();
+    updateMemberPrice();
 
     document.querySelectorAll('input[name="userType"]').forEach(r => {
         r.addEventListener('change', updatePrice);
