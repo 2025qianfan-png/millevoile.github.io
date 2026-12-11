@@ -440,6 +440,7 @@
         /* ===== TIMER ===== */
         .timer-field { display:block; }
         .timer-field .hint { color:var(--green); font-weight:600; }
+        .timer-auto-display { display:none; padding:12px 14px; border:1px solid #bfe6c8; background:#eafaf0; border-radius:8px; color:#1e7d32; font-weight:700; font-size:0.95rem; }
 
         /* ===== SUBMIT ===== */
         .submit-btn {
@@ -688,6 +689,7 @@
         <div class="form-group timer-field">
             <label for="timer" id="timerLabel">Date d'expiration <span class="required">*</span></label>
             <input type="datetime-local" id="timer" required>
+            <div class="timer-auto-display" id="timerAutoDisplay"></div>
             <div class="hint" id="timerHint">📅 Choisissez la date d'expiration</div>
         </div>
 
@@ -869,6 +871,7 @@ const LANG = {
         timerLabel: 'Date d\'expiration',
         timerHint: '📅 Choisissez la date d\'expiration',
         timerAuto: '✅ Date automatique : aujourd\'hui + 6 mois',
+        timerAutoUntil: 'Validité jusqu\'au {date} — calculée automatiquement à l\'envoi (maintenant + 6 mois)',
         birthLabel: 'Date de naissance',
         placeLabel: 'Lieu de naissance',
         addressLabel: 'Adresse postale',
@@ -963,6 +966,7 @@ const LANG = {
         timerLabel: '有效期截止日期',
         timerHint: '📅 选择有效期截止日期',
         timerAuto: '✅ 自动日期：今天 + 6个月',
+        timerAutoUntil: '有效期至 {date}——提交时自动计算（当前时间 + 6 个月）',
         birthLabel: '出生日期',
         placeLabel: '出生地点',
         addressLabel: '家庭住址',
@@ -1057,6 +1061,7 @@ const LANG = {
         timerLabel: 'Expiry date',
         timerHint: '📅 Choose the expiry date',
         timerAuto: '✅ Automatic date: today + 6 months',
+        timerAutoUntil: 'Valid until {date} — calculated automatically on submit (now + 6 months)',
         birthLabel: 'Date of birth',
         placeLabel: 'Place of birth',
         addressLabel: 'Postal address',
@@ -1214,6 +1219,7 @@ function setLang(lang) {
     document.getElementById('successBtn').textContent = t.successBtn;
 
     updateTimerHint();
+    renderTimerAutoDisplay();
     updatePrice();
     updateNameStatusMessage();
 }
@@ -1238,6 +1244,31 @@ function selectPayment(value) {
 // =====================================================================
 //  TIMER HINT
 // =====================================================================
+// =====================================================================
+//  EXPIRATION : élève = moment de l'envoi + 6 mois (non modifiable)
+// =====================================================================
+function expiryPlusSixMonths(date) {
+    const d = new Date(date.getTime());
+    d.setMonth(d.getMonth() + 6);
+    return d;
+}
+function toLocalInputValue(d) {
+    const p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function computeExpiryValue() {
+    return toLocalInputValue(expiryPlusSixMonths(new Date()));
+}
+function renderTimerAutoDisplay() {
+    const box = document.getElementById('timerAutoDisplay');
+    if (!box) return;
+    const t = LANG[currentLang] || LANG.fr;
+    const d = expiryPlusSixMonths(new Date());
+    const locale = currentLang === 'zh' ? 'zh-CN' : (currentLang === 'en' ? 'en-GB' : 'fr-FR');
+    const dateStr = d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' });
+    box.textContent = (t.timerAutoUntil || 'Validité jusqu\'au {date}').replace('{date}', dateStr);
+}
+
 function updateTimerHint() {
     const roleCard = document.querySelector('.role-card.active');
     const role = roleCard ? roleCard.dataset.role : null;
@@ -1277,14 +1308,18 @@ function selectRole(role) {
 
     if (isStudent) {
         priceBox.classList.add('show');
-        const now = new Date();
-        now.setMonth(now.getMonth() + 6);
-        timerInput.value = now.toISOString().slice(0, 16);
+        // Élève : pas de saisie possible, l'expiration est calculée à l'envoi (maintenant + 6 mois)
+        timerInput.value = '';
         timerInput.disabled = true;
+        timerInput.style.display = 'none';
+        document.getElementById('timerAutoDisplay').style.display = 'block';
+        renderTimerAutoDisplay();
     } else {
         priceBox.classList.remove('show');
         timerInput.value = '';
         timerInput.disabled = false;
+        timerInput.style.display = '';
+        document.getElementById('timerAutoDisplay').style.display = 'none';
     }
 
     document.getElementById('birthDate').required = isStudent;
@@ -1722,9 +1757,11 @@ form.addEventListener('submit', async function(e) {
     const typeCard = document.querySelector('.type-card.active');
     const roleCard = document.querySelector('.role-card.active');
     const userRole = roleCard ? roleCard.dataset.role : null;
-    const timer = document.getElementById('timer').value;
+    const timerInputValue = document.getElementById('timer').value;
     const cgu = document.getElementById('cgu').checked;
     const isStudent = userRole === 'stu';
+    // Élève : expiration = moment de l'envoi + 6 mois (non modifiable) ; membre : date saisie
+    const timer = isStudent ? computeExpiryValue() : timerInputValue;
 
     const orderNumber = document.getElementById('orderNumber').value.trim();
     const paymentMethod = selectedPayment;
@@ -1859,6 +1896,8 @@ form.addEventListener('submit', async function(e) {
         document.getElementById('priceBox').classList.remove('show');
         document.getElementById('timer').value = '';
         document.getElementById('timer').disabled = false;
+        document.getElementById('timer').style.display = '';
+        document.getElementById('timerAutoDisplay').style.display = 'none';
         document.getElementById('orderNumber').value = '';
         selectedHours = 16;
         selectedPrice = 200;
