@@ -1706,6 +1706,16 @@ h1, h2, h3, h4, h5 {
     padding-top: 20px;
 }
 
+.login-footer a {
+    color: var(--primary-blue);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.login-footer a:hover {
+    text-decoration: none;
+}
+
 .profile-info-section,
 .profile-edit-section,
 .profile-space-section {
