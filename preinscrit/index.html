@@ -88,7 +88,7 @@
             font-size:0.8rem; font-weight:600; cursor:pointer; color:var(--medium-gray);
             transition:var(--transition); font-family:inherit;
         }
-        .lang-toggle button.active { background:var(--primary-blue); color:var(--white); }
+        .lang-toggle button.active { background:#ffd633; color:#004080; border-color:#8a6d00; font-weight:800; }
         .lang-toggle button:hover:not(.active) { background:rgba(0,64,128,0.06); }
 
         .status-badge {
@@ -556,8 +556,9 @@
             </div>
         </div>
         <div class="lang-toggle">
-            <button class="active" data-lang="fr" onclick="setLang('fr')">FR</button>
-            <button data-lang="zh" onclick="setLang('zh')">中文</button>
+            <button type="button" class="lang-btn active" data-lang="fr" onclick="setLang('fr')">FR</button>
+            <button type="button" class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
         </div>
     </div>
 
@@ -898,7 +899,14 @@ const LANG = {
         noPack: 'Aucun forfait',
         pack16h: '16 heures',
         pack8h: '8 heures',
-        pack4h: '4 heures'
+        pack4h: '4 heures',
+        passPh: 'Min. 6 caractères',
+        confirmPh: 'Confirmez',
+        placePh: 'Ville, pays',
+        addressPh: 'Numéro, rue, code postal, ville',
+        submitSending: 'Envoi...',
+        errorTech: 'Erreur technique',
+        errorTechMsg: 'Supabase n\'est pas chargé.'
     },
     zh: {
         title: '预注册',
@@ -982,7 +990,14 @@ const LANG = {
         noPack: '未选套餐',
         pack16h: '16 小时',
         pack8h: '8 小时',
-        pack4h: '4 小时'
+        pack4h: '4 小时',
+        passPh: '最少 6 个字符',
+        confirmPh: '请确认',
+        placePh: '城市，国家',
+        addressPh: '门牌号、街道、邮编、城市',
+        submitSending: '提交中...',
+        errorTech: '技术错误',
+        errorTechMsg: 'Supabase 未加载。'
     },
     en: {
         title: 'Pre-registration',
@@ -1066,7 +1081,14 @@ const LANG = {
         noPack: 'No package',
         pack16h: '16 hours',
         pack8h: '8 hours',
-        pack4h: '4 hours'
+        pack4h: '4 hours',
+        passPh: 'Min. 6 characters',
+        confirmPh: 'Confirm',
+        placePh: 'City, country',
+        addressPh: 'Number, street, postcode, city',
+        submitSending: 'Sending...',
+        errorTech: 'Technical error',
+        errorTechMsg: 'Supabase is not loaded.'
     }
 };
 
@@ -1147,6 +1169,11 @@ function setLang(lang) {
     document.getElementById('pack8h').textContent = t.pack8h;
     document.getElementById('pack4h').textContent = t.pack4h;
     document.title = t.title + ' - ' + t.subtitle;
+    document.getElementById('password').placeholder = t.passPh;
+    document.getElementById('passwordConfirm').placeholder = t.confirmPh;
+    document.getElementById('birthPlace').placeholder = t.placePh;
+    document.getElementById('address').placeholder = t.addressPh;
+    document.documentElement.lang = lang;
     document.getElementById('totalLabel').textContent = t.totalLabel;
     document.getElementById('cguLabel').innerHTML = t.cguLabel + ' <span class="required">*</span>';
     document.getElementById('submitText').textContent = t.submitText;
@@ -1692,12 +1719,12 @@ form.addEventListener('submit', async function(e) {
 
     try {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${currentLang === 'fr' ? 'Envoi...' : '提交中...'}`;
+        submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t.submitSending}`;
 
         if (typeof window.supabaseAuth === 'undefined' || !window.supabaseAuth.getSupabaseClient) {
-            showToast('Erreur technique', 'Supabase n\'est pas chargé.', 'error');
+            showToast(t.errorTech, t.errorTechMsg, 'error');
             submitBtn.disabled = false;
-            submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${currentLang === 'fr' ? 'Envoyer' : '提交'}`;
+            submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${t.submitText}`;
             return;
         }
 
@@ -1712,7 +1739,7 @@ form.addEventListener('submit', async function(e) {
         if (existing) {
             showToast('❌ ' + t.errorNameTaken, t.errorNameTakenMsg, 'error');
             submitBtn.disabled = false;
-            submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${currentLang === 'fr' ? 'Envoyer' : '提交'}`;
+            submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${t.submitText}`;
             return;
         }
 
@@ -1726,7 +1753,7 @@ form.addEventListener('submit', async function(e) {
             } else if (error.code === '23505') {
                 showToast('❌ ' + t.errorNameTaken, t.errorNameTakenMsg, 'error');
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${currentLang === 'fr' ? 'Envoyer' : '提交'}`;
+                submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${t.submitText}`;
                 return;
             } else {
                 throw error;
@@ -1777,7 +1804,7 @@ form.addEventListener('submit', async function(e) {
         showToast('❌ ' + t.errorGeneric, message, 'error');
     } finally {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${currentLang === 'fr' ? 'Envoyer' : '提交'}`;
+        submitBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${t.submitText}`;
     }
 });
 
