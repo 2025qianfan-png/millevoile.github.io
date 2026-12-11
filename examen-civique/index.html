@@ -599,11 +599,11 @@
                 <form id="loginForm" class="login-form" onsubmit="handleLogin(event)">
                     <div class="form-group">
                         <label><i class="fas fa-user"></i><span id="nameLabel">Nom d'utilisateur</span></label>
-                        <input type="text" id="loginName" required placeholder="Entrez votre nom" autocomplete="off">
+                        <input type="text" id="loginName" required placeholder="Entrez votre nom" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
                     </div>
                     <div class="form-group">
                         <label><i class="fas fa-lock"></i><span id="passwordLabel">Mot de passe</span></label>
-                        <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe">
+                        <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe" autocomplete="current-password">
                     </div>
                     <div id="loginError" class="login-error" style="display: none;"><i class="fas fa-exclamation-circle"></i><span id="errorMessage">Nom d'utilisateur ou mot de passe incorrect</span></div>
                     <button type="submit" class="btn btn-primary" id="loginBtn"><i class="fas fa-sign-in-alt"></i><span id="loginBtnText">Se connecter</span></button>

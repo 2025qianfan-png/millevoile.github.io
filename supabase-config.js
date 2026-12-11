@@ -66,6 +66,12 @@ function getTypeClass(type) {
 
 async function validateUser(name, password) {
     try {
+        // iPad / saisie mobile : le clavier ou la saisie automatique peut
+        // ajouter un espace invisible avant/après le nom ou le mot de passe.
+        // On compare après trim des deux côtés (le mot de passe reste
+        // sensible à la casse, seuls les espaces en trop sont ignorés).
+        name = (name == null ? '' : String(name)).trim();
+        password = (password == null ? '' : String(password)).trim();
         console.log('🔍 验证用户: ' + name);
         var supabase = getSupabaseClient();
         var result = await supabase
@@ -82,7 +88,8 @@ async function validateUser(name, password) {
             console.log('用户不存在');
             return null;
         }
-        if (result.data.password !== password) {
+        var storedPassword = (result.data.password == null ? '' : String(result.data.password)).trim();
+        if (storedPassword !== password) {
             console.log('密码不匹配');
             return null;
         }
