@@ -726,7 +726,8 @@ async function handleLogin(event) {
     renderAllSections();
 }
 
-function logout() {
+async function logout() {
+    if (window.MV && !(await MV.confirm({fr:'Se déconnecter ?', zh:'退出登录？', en:'Log out?'}, '', 'warning', 'francais'))) return;
     localStorage.removeItem('french_user');
     currentUser = null;
     document.getElementById('userInfo').style.display = 'none';

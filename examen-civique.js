@@ -1532,7 +1532,8 @@ function toggleUserMenu() {
     document.getElementById('userDropdown').classList.toggle('show');
 }
 
-function logout() {
+async function logout() {
+    if (window.MV && !(await MV.confirm({fr:'Se déconnecter ?', zh:'退出登录？', en:'Log out?'}, '', 'warning', 'civique'))) return;
     logoutUser();
 }
 

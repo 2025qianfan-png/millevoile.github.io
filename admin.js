@@ -3080,7 +3080,7 @@ function handleUserSearch() {
 
 function applyUserFilters() {
     filteredUsers = allUsers.filter(u => {
-        if (userSearchTerm && !((u.name || '') + ' ' + (u.first_name || u.frist_name || '') + ' ' + (u.last_name || '')).toLowerCase().includes(userSearchTerm)) return false;
+        if (userSearchTerm && !((u.name || '') + ' ' + (u.first_name || u.frist_name || '') + ' ' + (u.last_name || '') + ' ' + (u.email || '')).toLowerCase().includes(userSearchTerm)) return false;
         if (userFilter !== 'all') {
             if (userFilter === 'expired') return isExpired(u);
             if (userFilter.startsWith('role-')) {
@@ -3137,7 +3137,7 @@ function renderUsersTable() {
     if (sig !== pageSig.users) { pageSig.users = sig; pageLimit.users = PAGE.users; }
 
     if (filteredUsers.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="empty-state"><i class="fas fa-users"></i><p>' + t('msg.noUser') + '</p></td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><i class="fas fa-users"></i><p>' + t('msg.noUser') + '</p></td></tr>';
         return;
     }
 
@@ -3146,20 +3146,7 @@ function renderUsersTable() {
         const rowClass = isExpired(u) ? 'expired-row' : '';
         const roleBadge = getRoleBadge(u.role);
 
-        const modules = u.modules || [];
-        let moduleHtml = '';
-        if (modules.includes('civique') && modules.includes('francais')) {
-            moduleHtml = '<span class="badge badge-both">' + t('module.both') + '</span>';
-        } else if (modules.includes('civique')) {
-            moduleHtml = '<span class="badge badge-civique">' + t('module.civique') + '</span>';
-        } else if (modules.includes('francais')) {
-            moduleHtml = '<span class="badge badge-francais">' + t('module.francais') + '</span>';
-        } else {
-            moduleHtml = '<span style="color:#999;">—</span>';
-        }
-
         const typeHtml = getUserTypeHtml(u);
-        const levelHtml = u.level || '—';
                 // 只有学员才显示 credit
         const isStudent = (u.role === 'stu' || u.role === 'stu_fr' || u.role === 'stu_all');
 
@@ -3191,13 +3178,10 @@ function renderUsersTable() {
         return '<tr class="' + rowClass + '">' +
             '<td' + L('th.name') + '><strong>' + escapeHtml(u.name) + '</strong>' + ((u.first_name || u.frist_name || u.last_name) ? '<div style="font-size:0.78rem;color:#888;">' + escapeHtml(((u.first_name || u.frist_name || '') + ' ' + (u.last_name || '')).trim()) + '</div>' : '') + '</td>' +
             '<td' + L('th.role') + '>' + roleBadge + '</td>' +
-            '<td' + L('th.modules') + '>' + moduleHtml + '</td>' +
             '<td' + L('th.type') + '>' + typeHtml + '</td>' +
-            '<td' + L('th.level') + '>' + levelHtml + '</td>' +
             '<td class="credit-cell"' + L('th.creditCivique') + '>' + civiqueCreditHtml + '</td>' +
             '<td class="credit-cell"' + L('th.creditFrench') + '>' + frenchCreditHtml + '</td>' +
             '<td' + L('th.expiry') + '>' + timerText + '</td>' +
-            '<td' + L('th.email') + '>' + escapeHtml(u.email || '—') + '</td>' +
             '<td' + L('th.password') + '><div class="password-cell"><span class="pwd">' + escapeHtml(u.password || '—') + '</span>' +
             (u.password ? '<button class="copy-password-btn" data-pwd="' + escapeHtml(u.password) + '"><i class="fas fa-copy"></i></button>' : '') +
             '</div></td>' +
@@ -3206,7 +3190,7 @@ function renderUsersTable() {
             '<button class="action-btn delete-btn" data-id="' + u.id + '"' + (u.role === 'admin' && u.id === currentAdmin.userId ? ' disabled' : '') + '><i class="fas fa-trash"></i></button>' +
             '</div></td>' +
             '</tr>';
-    }).join('') + (filteredUsers.length > visibleUsers.length ? loadMoreRow('users', visibleUsers.length, filteredUsers.length, 11) : '');
+    }).join('') + (filteredUsers.length > visibleUsers.length ? loadMoreRow('users', visibleUsers.length, filteredUsers.length, 8) : '');
 
     tbody.querySelectorAll('.edit-btn').forEach(btn => {
         btn.addEventListener('click', () => openUserModal(btn.dataset.id));
@@ -3404,6 +3388,7 @@ async function handleUserSubmit(e) {
             // l'identifiant a changé ou s'il s'agit d'une création.
             const original = id ? (allUsers.find(x => String(x.id) === String(id)) || {}).name : null;
             if (chk.taken && name !== original) { showToast(t('msg.nameExists'), 'error'); hideLoading(); return; }
+            if (chk.taken === null && name !== original) { showToast(t('msg.error', { err: (chk.error && chk.error.message) || 'check' }), 'error'); hideLoading(); return; }
         }
         let result;
         if (id) {
