@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title data-i18n="legal.title">Conditions générales · Mille Voiles</title>
+  <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
+  <link rel="stylesheet" href="../index_style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .legal-page {
+      padding: 60px 0 80px;
+    }
+    .legal-page .container {
+      max-width: 860px;
+    }
+    .legal-page h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+    .legal-page .subtitle {
+      color: var(--text-light);
+      margin-bottom: 36px;
+      font-size: 1rem;
+    }
+    .legal-page h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid rgba(26, 42, 92, 0.10);
+    }
+    .legal-page h2:first-of-type {
+      margin-top: 0;
+    }
+    .legal-page p,
+    .legal-page li {
+      color: var(--text-light);
+      font-size: 0.96rem;
+      line-height: 1.85;
+      margin-bottom: 10px;
+    }
+    .legal-page ul {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+    .legal-page strong {
+      color: var(--text);
+    }
+    .legal-page a {
+      color: var(--brand);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(26, 42, 92, 0.20);
+      transition: var(--transition);
+    }
+    .legal-page a:hover {
+      color: var(--brand-dark);
+      border-bottom-color: var(--brand);
+    }
+    .legal-page .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 40px;
+      padding: 10px 24px;
+      background: var(--brand-gradient);
+      color: var(--white);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-bottom: none;
+      transition: var(--transition);
+    }
+    .legal-page .back-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26, 42, 92, 0.25);
+      color: var(--white);
+    }
+    .legal-page .info-block {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--brand);
+    }
+    .legal-page .info-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lang-switcher { justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; flex-wrap: wrap; }
+    .lang-switcher .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 30px; border: 1.5px solid #e0e6ed; background: transparent; color: #5a6b7e; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .lang-switcher .back-btn:hover { border-color: var(--brand); color: var(--brand); }
+  </style>
+</head>
+<body>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle lang-switcher">
+  <button class="back-btn" onclick="window.location.href='../'" data-i18n="legal.backSite"><i class="fas fa-arrow-left"></i> Retour au site</button>
+  <div class="mv-lang-toggle" role="group" aria-label="Langue / 语言 / Language">
+    <button type="button" class="lang-btn active" id="langFr" data-lang="fr" onclick="switchLanguage('fr')">FR</button>
+    <button type="button" class="lang-btn" id="langZh" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+    <button type="button" class="lang-btn" id="langEn" data-lang="en" onclick="switchLanguage('en')">EN</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="header-logo">
+        <img src="../icons/logo.png" alt="Mille Voiles" class="header-logo-img" onerror="this.style.display='none'">
+      </div>
+      <div class="header-title">
+        <h1 data-i18n="legal.headerTitle">Association Mille Voiles</h1>
+        <p class="subhead" data-i18n="legal.subhead">Intégration · Formation · Innovation</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LEGAL CONTENT -->
+<section class="legal-page">
+  <div class="container">
+
+<h1 data-i18n="legal.h1">Conditions générales de vente</h1>
+<p class="subtitle" data-i18n="legal.updated">Dernière mise à jour : 11 décembre 2026</p>
+<div class="info-block">
+      <p data-i18n="legal.intro">Les présentes conditions générales de vente (CGV) régissent les ventes de formations et d’adhésions proposées à distance par l’association Mille Voiles sur le site <strong>www.assmv.fr</strong>. Toute inscription ou tout achat sur le site implique l’acceptation pleine et entière des présentes CGV.</p>
+    </div>
+<h2 data-i18n="legal.s1">1. Objet et champ d’application</h2>
+<p data-i18n="legal.s1p1">Les présentes CGV s’appliquent à toutes les ventes conclues à distance entre l’association Mille Voiles (ci-après « l’Association ») et toute personne physique (ci-après « le Client ») qui s’inscrit à une formation ou souscrit une adhésion sur le site <strong>www.assmv.fr</strong>.</p>
+<p data-i18n="legal.s1p2">Elles sont établies conformément aux dispositions du Code de la consommation, notamment ses articles L. 221-1 et suivants relatifs aux contrats conclus à distance, ainsi qu’au Règlement (UE) 2016/679 (RGPD) pour le traitement des données personnelles.</p>
+<p data-i18n="legal.s1p3">L’Association se réserve le droit de modifier les présentes CGV à tout moment ; la version applicable est celle en vigueur à la date de l’inscription ou de l’achat.</p>
+<h2 data-i18n="legal.s2">2. Identification du vendeur</h2>
+<p data-i18n="legal.s2p">Les formations et adhésions sont vendues par :</p>
+<ul>
+  <li data-i18n="legal.s2li1"><strong>Dénomination :</strong> MILLE VOILES</li>
+  <li data-i18n="legal.s2li2"><strong>Forme juridique :</strong> Association déclarée (loi du 1<sup>er</sup> juillet 1901)</li>
+  <li data-i18n="legal.s2li3"><strong>SIREN :</strong> 990 736 514</li>
+  <li data-i18n="legal.s2li4"><strong>SIRET (siège social) :</strong> 990 736 514 00011</li>
+  <li data-i18n="legal.s2li5"><strong>Code NAF/APE :</strong> 85.59A — Formation continue d’adultes</li>
+  <li data-i18n="legal.s2li6"><strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
+  <li data-i18n="legal.s2li7"><strong>Date de création :</strong> 1<sup>er</sup> septembre 2025</li>
+  <li data-i18n="legal.s2li8"><strong>Adresse e-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
+  <li data-i18n="legal.s2li9"><strong>WeChat :</strong> qfparis</li>
+</ul>
+<h2 data-i18n="legal.s3">3. Formations et services proposés</h2>
+<p data-i18n="legal.s3p1">L’Association propose quatre pôles de formation : la préparation à l’examen civique français (obligatoire depuis 2026), les cours de français (FLE, préparation DELF/DALF), les ateliers d’intelligence artificielle et de compétences numériques, et les cours de chinois (mandarin, préparation HSK).</p>
+<p data-i18n="legal.s3p2">Elle propose également des adhésions donnant accès au site et à ses ressources en ligne. Les caractéristiques essentielles de chaque formation et de chaque adhésion (contenu, durée, niveau, tarifs) sont présentées sur le site avant toute inscription.</p>
+<h2 data-i18n="legal.s4">4. Prix</h2>
+<p data-i18n="legal.s4p1">Les prix sont indiqués sur le site, en euros (€) pour les formations et en yuans (¥) pour les adhésions. Ils sont fermes au moment de l’inscription.</p>
+<p data-i18n="legal.s4p2"><strong>Préparation à l’examen civique :</strong></p>
+<ul>
+  <li data-i18n="legal.s4li1"><strong>Formule Débutant :</strong> 8 séances de 2 heures, soit 16 heures — 200 €</li>
+  <li data-i18n="legal.s4li2"><strong>Formule Intermédiaire :</strong> 4 séances de 2 heures, soit 8 heures — 120 €</li>
+  <li data-i18n="legal.s4li3"><strong>Formule Avancé :</strong> 2 séances de 2 heures, soit 4 heures — 70 €</li>
+  <li data-i18n="legal.s4li4"><strong>À la carte :</strong> 1 à 4 séances : 35 € la séance ; 5 à 8 séances : 30 € la séance ; 9 séances et plus : 25 € la séance (chaque séance dure 2 heures).</li>
+</ul>
+<p data-i18n="legal.s4p3"><strong>Cours de français :</strong></p>
+<ul>
+  <li data-i18n="legal.s4li5"><strong>Tarif :</strong> 30 € la séance de 2 heures</li>
+  <li data-i18n="legal.s4li6"><strong>Formule Débutant :</strong> 20 séances, 40 heures — 600 €</li>
+  <li data-i18n="legal.s4li7"><strong>Formule Intermédiaire :</strong> 10 séances, 20 heures — 300 €</li>
+  <li data-i18n="legal.s4li8"><strong>Formule Avancé :</strong> 5 séances, 10 heures — 150 €</li>
+  <li data-i18n="legal.s4li9"><strong>Cours à la carte :</strong> 35 € de l’heure</li>
+</ul>
+<p data-i18n="legal.s4p4"><strong>Adhésions (accès au site) :</strong></p>
+<ul>
+  <li data-i18n="legal.s4li10"><strong>À la journée :</strong> 2 ¥ par jour</li>
+  <li data-i18n="legal.s4li11"><strong>À la semaine :</strong> 10 ¥ par semaine</li>
+  <li data-i18n="legal.s4li12"><strong>Au mois :</strong> 40 ¥ par mois</li>
+  <li data-i18n="legal.s4li13"><strong>Au semestre :</strong> 80 ¥</li>
+  <li data-i18n="legal.s4li14"><strong>À vie :</strong> 120 ¥</li>
+</ul>
+<p data-i18n="legal.s4p5">Les frais éventuels de paiement en ligne sont indiqués avant la confirmation de l’achat. Aucun autre frais ne sera facturé sans l’accord exprès du Client.</p>
+<h2 data-i18n="legal.s5">5. Inscription et conclusion du contrat</h2>
+<p data-i18n="legal.s5p1">Pour s’inscrire, le Client remplit le formulaire de pré-inscription sur le site (identité, coordonnées, formation ou adhésion choisie) puis confirme son inscription. Le contrat est conclu lorsque l’Association confirme l’inscription, par e-mail ou via le compte du Client.</p>
+<p data-i18n="legal.s5p2">Le Client certifie l’exactitude des informations fournies. L’Association se réserve le droit de refuser une inscription en cas d’informations incomplètes ou inexactes, ou si le nombre de places est atteint.</p>
+<p data-i18n="legal.s5p3">Après confirmation, le Client reçoit ses identifiants d’accès au site et, le cas échéant, un contrat de formation à signer.</p>
+<h2 data-i18n="legal.s6">6. Paiement</h2>
+<p data-i18n="legal.s6p1">Le paiement s’effectue selon les moyens proposés sur le site au moment de l’inscription. Le paiement intégral est exigible à l’inscription, sauf mention contraire indiquée sur la page de la formation.</p>
+<p data-i18n="legal.s6p2">En cas de défaut de paiement, l’Association peut suspendre l’accès aux cours et au site jusqu’à régularisation.</p>
+<h2 data-i18n="legal.s7">7. Droit de rétractation (14 jours)</h2>
+<p data-i18n="legal.s7p1">Conformément aux articles L. 221-18 et suivants du Code de la consommation, le Client dispose d’un délai de quatorze (14) jours calendaires pour exercer son droit de rétractation, sans avoir à motiver sa décision ni à supporter d’autres coûts que ceux prévus à l’article L. 221-23. Ce délai court à compter de la conclusion du contrat.</p>
+<p data-i18n="legal.s7p2">Pour exercer ce droit, le Client doit notifier sa décision de rétractation à l’Association avant l’expiration du délai, par une déclaration dénuée d’ambiguïté envoyée par e-mail à <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a> (ou par WeChat : qfparis). Il peut utiliser le formulaire type de rétractation prévu par le Code de la consommation.</p>
+<p data-i18n="legal.s7p3">En cas de rétractation, l’Association rembourse tous les paiements reçus, sans retard excessif et au plus tard dans les quatorze (14) jours suivant la réception de la notification, en utilisant le même moyen de paiement que celui utilisé pour la transaction initiale, sauf accord exprès du Client pour un autre moyen.</p>
+<p data-i18n="legal.s7p4">Exceptions (article L. 221-28 du Code de la consommation) : le droit de rétractation ne peut pas être exercé pour la fourniture de services pleinement exécutés avant la fin du délai de rétractation et dont l’exécution a commencé avec l’accord préalable exprès du Client et la reconnaissance par celui-ci de la perte de son droit de rétractation ; ni pour la fourniture d’un contenu numérique non fourni sur un support matériel, dont l’exécution a commencé avec l’accord préalable exprès du Client.</p>
+<p data-i18n="legal.s7p5">Si le Client a expressément demandé que l’exécution des cours commence pendant le délai de rétractation, il est redevable, en cas de rétractation, du montant correspondant aux cours déjà dispensés jusqu’à la communication de sa décision (article L. 221-25 du Code de la consommation).</p>
+<h2 data-i18n="legal.s8">8. Exécution des cours, validité et accès</h2>
+<p data-i18n="legal.s8p1">Les cours sont dispensés en ligne et/ou en présentiel, aux dates et horaires convenus lors de l’inscription, en petits groupes.</p>
+<p data-i18n="legal.s8p2"><strong>Inscription élève :</strong> la validité de l’inscription est de six (6) mois à compter de la date d’inscription. Les cours doivent être suivis dans ce délai ; au-delà, l’accès expire.</p>
+<p data-i18n="legal.s8p3"><strong>Adhésion (accès au site) :</strong> la durée de l’accès dépend de la formule choisie : à la journée (chaque jour correspond à 24 heures à compter de l’inscription), à la semaine, au mois, au semestre (6 mois) ou à vie (sans date d’expiration). À l’expiration de la durée choisie, l’accès au site est suspendu jusqu’à renouvellement.</p>
+<p data-i18n="legal.s8p4">L’Association s’efforce d’assurer la continuité d’accès au site ; des interruptions temporaires pour maintenance restent possibles.</p>
+<h2 data-i18n="legal.s9">9. Annulation et report des cours</h2>
+<p data-i18n="legal.s9p1">Toute demande d’annulation ou de report d’un cours doit être adressée à l’Association par e-mail (<a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a>) ou par WeChat (qfparis) avant la date du cours.</p>
+<p data-i18n="legal.s9p2">Avant le début des cours, l’annulation relève du droit de rétractation prévu à l’article 7. Une fois les cours commencés, les séances déjà dispensées restent dues ; les séances non dispensées peuvent être reportées selon les disponibilités, sans frais supplémentaires.</p>
+<p data-i18n="legal.s9p3">Si l’Association doit annuler ou reporter un cours, elle en informe le Client dans les meilleurs délais et lui propose un report ou, à défaut, un remboursement au prorata des séances annulées.</p>
+<h2 data-i18n="legal.s10">10. Obligations de l’élève</h2>
+<p data-i18n="legal.s10p1">Le Client s’engage à fournir des informations exactes, à respecter les horaires des cours, à participer activement aux formations et à ne pas partager ses identifiants d’accès avec des tiers.</p>
+<p data-i18n="legal.s10p2">Tout comportement perturbant le bon déroulement des cours ou contraire aux règles de l’Association peut entraîner l’exclusion du Client, sans remboursement des sommes versées pour les cours déjà dispensés.</p>
+<h2 data-i18n="legal.s11">11. Responsabilité de l’association</h2>
+<p data-i18n="legal.s11p1">L’Association s’engage à mettre en œuvre les moyens raisonnables pour assurer la qualité des formations et l’accès au site. Sa responsabilité ne saurait être engagée en cas de force majeure, d’interruption des réseaux de télécommunication, ou d’une utilisation du site non conforme aux présentes CGV.</p>
+<p data-i18n="legal.s11p2">L’Association ne peut garantir la réussite à un examen officiel (examen civique, DELF/DALF, HSK) : la réussite dépend notamment du travail personnel et du niveau de l’élève.</p>
+<h2 data-i18n="legal.s12">12. Données personnelles</h2>
+<p data-i18n="legal.s12p">Les données personnelles collectées lors de l’inscription sont traitées conformément à notre <a href="../confidentialite/">Politique de confidentialité</a>, au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés. Le Client dispose d’un droit d’accès, de rectification, d’effacement, de limitation et de portabilité de ses données, qu’il peut exercer en écrivant à <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a>.</p>
+<h2 data-i18n="legal.s13">13. Propriété intellectuelle</h2>
+<p data-i18n="legal.s13p">L’ensemble des contenus pédagogiques, textes, vidéos, exercices et supports de cours fournis par l’Association reste sa propriété exclusive. Ils sont réservés à l’usage personnel du Client et ne peuvent être ni reproduits, ni diffusés, ni partagés sans autorisation écrite préalable.</p>
+<h2 data-i18n="legal.s14">14. Réclamations, médiation, droit applicable et juridiction</h2>
+<p data-i18n="legal.s14p1">Pour toute réclamation, le Client peut contacter l’Association par e-mail (<a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a>) ou par WeChat (qfparis). L’Association s’efforce de répondre dans les meilleurs délais.</p>
+<p data-i18n="legal.s14p2">Conformément à l’article L. 612-1 du Code de la consommation, le Client peut recourir gratuitement à une médiation de la consommation en cas de litige non résolu ; les coordonnées du médiateur sont communiquées sur simple demande auprès de l’Association. Il peut également utiliser la plateforme européenne de règlement en ligne des litiges : <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">https://ec.europa.eu/consumers/odr</a>.</p>
+<p data-i18n="legal.s14p3">Les présentes CGV sont soumises au droit français. En cas de litige, les tribunaux français sont compétents ; le Client peut également saisir les tribunaux de son lieu de domicile, conformément aux règles applicables.</p>
+<h2 data-i18n="legal.s15">15. Contact</h2>
+<p data-i18n="legal.s15p">Pour toute question relative aux présentes conditions générales, vous pouvez nous contacter :</p>
+<ul>
+  <li data-i18n="legal.s15li1"><strong>E-mail :</strong> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a></li>
+  <li data-i18n="legal.s15li2"><strong>WeChat :</strong> qfparis</li>
+  <li data-i18n="legal.s15li3"><strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France</li>
+</ul>
+<a href="../" class="back-link" data-i18n="legal.backHome">
+      <i class="fas fa-arrow-left"></i> Retour à l’accueil
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top: none; margin-top: 0;">
+      <span data-i18n="legal.copy">© 2025-2026 Mille Voiles · Tous droits réservés</span>
+      <span class="sep">|</span>
+      <a href="../mentions-legales/" data-i18n="footer.legal">Mentions légales</a>
+      <span class="sep">|</span>
+      <a href="../confidentialite/" data-i18n="footer.privacy">Politique de confidentialité</a>
+      <span class="sep">|</span>
+      <a href="../conditions-generales/" data-i18n="footer.terms">Conditions générales</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../lang.js"></script>
+<script>
+/* Dictionnaire de la page : conditions générales (FR / ZH / EN). */
+MVLang.register({
+  "fr": {
+    "legal.title": "Conditions générales · Mille Voiles",
+    "legal.subhead": "Intégration · Formation · Innovation",
+    "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Retour au site",
+    "legal.headerTitle": "Association Mille Voiles",
+    "legal.copy": "© 2025-2026 Mille Voiles · Tous droits réservés",
+    "footer.terms": "Conditions générales",
+    "legal.h1": "Conditions générales de vente",
+    "legal.updated": "Dernière mise à jour : 11 décembre 2026",
+    "legal.intro": "Les présentes conditions générales de vente (CGV) régissent les ventes de formations et d’adhésions proposées à distance par l’association Mille Voiles sur le site <strong>www.assmv.fr</strong>. Toute inscription ou tout achat sur le site implique l’acceptation pleine et entière des présentes CGV.",
+    "legal.s1": "1. Objet et champ d’application",
+    "legal.s1p1": "Les présentes CGV s’appliquent à toutes les ventes conclues à distance entre l’association Mille Voiles (ci-après « l’Association ») et toute personne physique (ci-après « le Client ») qui s’inscrit à une formation ou souscrit une adhésion sur le site <strong>www.assmv.fr</strong>.",
+    "legal.s1p2": "Elles sont établies conformément aux dispositions du Code de la consommation, notamment ses articles L. 221-1 et suivants relatifs aux contrats conclus à distance, ainsi qu’au Règlement (UE) 2016/679 (RGPD) pour le traitement des données personnelles.",
+    "legal.s1p3": "L’Association se réserve le droit de modifier les présentes CGV à tout moment ; la version applicable est celle en vigueur à la date de l’inscription ou de l’achat.",
+    "legal.s2": "2. Identification du vendeur",
+    "legal.s2p": "Les formations et adhésions sont vendues par :",
+    "legal.s2li1": "<strong>Dénomination :</strong> MILLE VOILES",
+    "legal.s2li2": "<strong>Forme juridique :</strong> Association déclarée (loi du 1<sup>er</sup> juillet 1901)",
+    "legal.s2li3": "<strong>SIREN :</strong> 990 736 514",
+    "legal.s2li4": "<strong>SIRET (siège social) :</strong> 990 736 514 00011",
+    "legal.s2li5": "<strong>Code NAF/APE :</strong> 85.59A — Formation continue d’adultes",
+    "legal.s2li6": "<strong>Siège social :</strong> 36 allée des Plantes, 94800 Villejuif, France",
+    "legal.s2li7": "<strong>Date de création :</strong> 1<sup>er</sup> septembre 2025",
+    "legal.s2li8": "<strong>Adresse e-mail :</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+    "legal.s2li9": "<strong>WeChat :</strong> qfparis",
+    "legal.s3": "3. Formations et services proposés",
+    "legal.s3p1": "L’Association propose quatre pôles de formation : la préparation à l’examen civique français (obligatoire depuis 2026), les cours de français (FLE, préparation DELF/DALF), les ateliers d’intelligence artificielle et de compétences numériques, et les cours de chinois (mandarin, préparation HSK).",
+    "legal.s3p2": "Elle propose également des adhésions donnant accès au site et à ses ressources en ligne. Les caractéristiques essentielles de chaque formation et de chaque adhésion (contenu, durée, niveau, tarifs) sont présentées sur le site avant toute inscription.",
+    "legal.s4": "4. Prix",
+    "legal.s4p1": "Les prix sont indiqués sur le site, en euros (€) pour les formations et en yuans (¥) pour les adhésions. Ils sont fermes au moment de l’inscription.",
+    "legal.s4p2": "<strong>Préparation à l’examen civique :</strong>",
+    "legal.s4li1": "<strong>Formule Débutant :</strong> 8 séances de 2 heures, soit 16 heures — 200 €",
+    "legal.s4li2": "<strong>Formule Intermédiaire :</strong> 4 séances de 2 heures, soit 8 heures — 120 €",
+    "legal.s4li3": "<strong>Formule Avancé :</strong> 2 séances de 2 heures, soit 4 heures — 70 €",
+    "legal.s4li4": "<strong>À la carte :</strong> 1 à 4 séances : 35 € la séance ; 5 à 8 séances : 30 € la séance ; 9 séances et plus : 25 € la séance (chaque séance dure 2 heures).",
+    "legal.s4p3": "<strong>Cours de français :</strong>",
+    "legal.s4li5": "<strong>Tarif :</strong> 30 € la séance de 2 heures",
+    "legal.s4li6": "<strong>Formule Débutant :</strong> 20 séances, 40 heures — 600 €",
+    "legal.s4li7": "<strong>Formule Intermédiaire :</strong> 10 séances, 20 heures — 300 €",
+    "legal.s4li8": "<strong>Formule Avancé :</strong> 5 séances, 10 heures — 150 €",
+    "legal.s4li9": "<strong>Cours à la carte :</strong> 35 € de l’heure",
+    "legal.s4p4": "<strong>Adhésions (accès au site) :</strong>",
+    "legal.s4li10": "<strong>À la journée :</strong> 2 ¥ par jour",
+    "legal.s4li11": "<strong>À la semaine :</strong> 10 ¥ par semaine",
+    "legal.s4li12": "<strong>Au mois :</strong> 40 ¥ par mois",
+    "legal.s4li13": "<strong>Au semestre :</strong> 80 ¥",
+    "legal.s4li14": "<strong>À vie :</strong> 120 ¥",
+    "legal.s4p5": "Les frais éventuels de paiement en ligne sont indiqués avant la confirmation de l’achat. Aucun autre frais ne sera facturé sans l’accord exprès du Client.",
+    "legal.s5": "5. Inscription et conclusion du contrat",
+    "legal.s5p1": "Pour s’inscrire, le Client remplit le formulaire de pré-inscription sur le site (identité, coordonnées, formation ou adhésion choisie) puis confirme son inscription. Le contrat est conclu lorsque l’Association confirme l’inscription, par e-mail ou via le compte du Client.",
+    "legal.s5p2": "Le Client certifie l’exactitude des informations fournies. L’Association se réserve le droit de refuser une inscription en cas d’informations incomplètes ou inexactes, ou si le nombre de places est atteint.",
+    "legal.s5p3": "Après confirmation, le Client reçoit ses identifiants d’accès au site et, le cas échéant, un contrat de formation à signer.",
+    "legal.s6": "6. Paiement",
+    "legal.s6p1": "Le paiement s’effectue selon les moyens proposés sur le site au moment de l’inscription. Le paiement intégral est exigible à l’inscription, sauf mention contraire indiquée sur la page de la formation.",
+    "legal.s6p2": "En cas de défaut de paiement, l’Association peut suspendre l’accès aux cours et au site jusqu’à régularisation.",
+    "legal.s7": "7. Droit de rétractation (14 jours)",
+    "legal.s7p1": "Conformément aux articles L. 221-18 et suivants du Code de la consommation, le Client dispose d’un délai de quatorze (14) jours calendaires pour exercer son droit de rétractation, sans avoir à motiver sa décision ni à supporter d’autres coûts que ceux prévus à l’article L. 221-23. Ce délai court à compter de la conclusion du contrat.",
+    "legal.s7p2": "Pour exercer ce droit, le Client doit notifier sa décision de rétractation à l’Association avant l’expiration du délai, par une déclaration dénuée d’ambiguïté envoyée par e-mail à <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a> (ou par WeChat : qfparis). Il peut utiliser le formulaire type de rétractation prévu par le Code de la consommation.",
+    "legal.s7p3": "En cas de rétractation, l’Association rembourse tous les paiements reçus, sans retard excessif et au plus tard dans les quatorze (14) jours suivant la réception de la notification, en utilisant le même moyen de paiement que celui utilisé pour la transaction initiale, sauf accord exprès du Client pour un autre moyen.",
+    "legal.s7p4": "Exceptions (article L. 221-28 du Code de la consommation) : le droit de rétractation ne peut pas être exercé pour la fourniture de services pleinement exécutés avant la fin du délai de rétractation et dont l’exécution a commencé avec l’accord préalable exprès du Client et la reconnaissance par celui-ci de la perte de son droit de rétractation ; ni pour la fourniture d’un contenu numérique non fourni sur un support matériel, dont l’exécution a commencé avec l’accord préalable exprès du Client.",
+    "legal.s7p5": "Si le Client a expressément demandé que l’exécution des cours commence pendant le délai de rétractation, il est redevable, en cas de rétractation, du montant correspondant aux cours déjà dispensés jusqu’à la communication de sa décision (article L. 221-25 du Code de la consommation).",
+    "legal.s8": "8. Exécution des cours, validité et accès",
+    "legal.s8p1": "Les cours sont dispensés en ligne et/ou en présentiel, aux dates et horaires convenus lors de l’inscription, en petits groupes.",
+    "legal.s8p2": "<strong>Inscription élève :</strong> la validité de l’inscription est de six (6) mois à compter de la date d’inscription. Les cours doivent être suivis dans ce délai ; au-delà, l’accès expire.",
+    "legal.s8p3": "<strong>Adhésion (accès au site) :</strong> la durée de l’accès dépend de la formule choisie : à la journée (chaque jour correspond à 24 heures à compter de l’inscription), à la semaine, au mois, au semestre (6 mois) ou à vie (sans date d’expiration). À l’expiration de la durée choisie, l’accès au site est suspendu jusqu’à renouvellement.",
+    "legal.s8p4": "L’Association s’efforce d’assurer la continuité d’accès au site ; des interruptions temporaires pour maintenance restent possibles.",
+    "legal.s9": "9. Annulation et report des cours",
+    "legal.s9p1": "Toute demande d’annulation ou de report d’un cours doit être adressée à l’Association par e-mail (<a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>) ou par WeChat (qfparis) avant la date du cours.",
+    "legal.s9p2": "Avant le début des cours, l’annulation relève du droit de rétractation prévu à l’article 7. Une fois les cours commencés, les séances déjà dispensées restent dues ; les séances non dispensées peuvent être reportées selon les disponibilités, sans frais supplémentaires.",
+    "legal.s9p3": "Si l’Association doit annuler ou reporter un cours, elle en informe le Client dans les meilleurs délais et lui propose un report ou, à défaut, un remboursement au prorata des séances annulées.",
+    "legal.s10": "10. Obligations de l’élève",
+    "legal.s10p1": "Le Client s’engage à fournir des informations exactes, à respecter les horaires des cours, à participer activement aux formations et à ne pas partager ses identifiants d’accès avec des tiers.",
+    "legal.s10p2": "Tout comportement perturbant le bon déroulement des cours ou contraire aux règles de l’Association peut entraîner l’exclusion du Client, sans remboursement des sommes versées pour les cours déjà dispensés.",
+    "legal.s11": "11. Responsabilité de l’association",
+    "legal.s11p1": "L’Association s’engage à mettre en œuvre les moyens raisonnables pour assurer la qualité des formations et l’accès au site. Sa responsabilité ne saurait être engagée en cas de force majeure, d’interruption des réseaux de télécommunication, ou d’une utilisation du site non conforme aux présentes CGV.",
+    "legal.s11p2": "L’Association ne peut garantir la réussite à un examen officiel (examen civique, DELF/DALF, HSK) : la réussite dépend notamment du travail personnel et du niveau de l’élève.",
+    "legal.s12": "12. Données personnelles",
+    "legal.s12p": "Les données personnelles collectées lors de l’inscription sont traitées conformément à notre <a href=\"../confidentialite/\">Politique de confidentialité</a>, au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés. Le Client dispose d’un droit d’accès, de rectification, d’effacement, de limitation et de portabilité de ses données, qu’il peut exercer en écrivant à <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>.",
+    "legal.s13": "13. Propriété intellectuelle",
+    "legal.s13p": "L’ensemble des contenus pédagogiques, textes, vidéos, exercices et supports de cours fournis par l’Association reste sa propriété exclusive. Ils sont réservés à l’usage personnel du Client et ne peuvent être ni reproduits, ni diffusés, ni partagés sans autorisation écrite préalable.",
+    "legal.s14": "14. Réclamations, médiation, droit applicable et juridiction",
+    "legal.s14p1": "Pour toute réclamation, le Client peut contacter l’Association par e-mail (<a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>) ou par WeChat (qfparis). L’Association s’efforce de répondre dans les meilleurs délais.",
+    "legal.s14p2": "Conformément à l’article L. 612-1 du Code de la consommation, le Client peut recourir gratuitement à une médiation de la consommation en cas de litige non résolu ; les coordonnées du médiateur sont communiquées sur simple demande auprès de l’Association. Il peut également utiliser la plateforme européenne de règlement en ligne des litiges : <a href=\"https://ec.europa.eu/consumers/odr\" target=\"_blank\" rel=\"noopener\">https://ec.europa.eu/consumers/odr</a>.",
+    "legal.s14p3": "Les présentes CGV sont soumises au droit français. En cas de litige, les tribunaux français sont compétents ; le Client peut également saisir les tribunaux de son lieu de domicile, conformément aux règles applicables.",
+    "legal.s15": "15. Contact",
+    "legal.s15p": "Pour toute question relative aux présentes conditions générales, vous pouvez nous contacter :",
+    "legal.s15li1": "<strong>E-mail :</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+    "legal.s15li2": "<strong>WeChat :</strong> qfparis",
+    "legal.s15li3": "<strong>Adresse :</strong> 36 allée des Plantes, 94800 Villejuif, France",
+    "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Retour à l’accueil"
+  },
+  "zh": {
+    "legal.title": "通用条款 · 千帆协会",
+    "legal.subhead": "融入 · 培训 · 创新",
+    "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> 返回网站",
+    "legal.headerTitle": "千帆协会",
+    "legal.copy": "© 2025-2026 千帆协会 · 版权所有",
+    "footer.terms": "通用条款",
+    "legal.h1": "通用销售条款",
+    "legal.updated": "最后更新：2026 年 12 月 11 日",
+    "legal.intro": "本通用销售条款（CGV）适用于千帆协会在网站 <strong>www.assmv.fr</strong> 上远程销售的课程与会员服务。凡在网站上报名或购买，即表示完全接受本条款。",
+    "legal.s1": "1. 适用范围与目的",
+    "legal.s1p1": "本条款适用于千帆协会（以下简称“协会”）与在网站 <strong>www.assmv.fr</strong> 上报名课程或购买会员的任何自然人（以下简称“客户”）之间远程订立的全部销售。",
+    "legal.s1p2": "本条款依据《消费法典》制定，特别是其中关于远程合同的第 L.221-1 条及后续条款；个人数据的处理依据欧盟《通用数据保护条例》（GDPR，第 2016/679 号条例）。",
+    "legal.s1p3": "协会保留随时修改本条款的权利；适用版本为报名或购买当日生效的版本。",
+    "legal.s2": "2. 销售方信息",
+    "legal.s2p": "课程与会员由以下单位销售：",
+    "legal.s2li1": "<strong>名称：</strong>MILLE VOILES",
+    "legal.s2li2": "<strong>法律形式：</strong>注册协会（1901 年 7 月 1 日协会法）",
+    "legal.s2li3": "<strong>SIREN 编号：</strong>990 736 514",
+    "legal.s2li4": "<strong>SIRET（总部）：</strong>990 736 514 00011",
+    "legal.s2li5": "<strong>NAF/APE 代码：</strong>85.59A — 成人继续教育",
+    "legal.s2li6": "<strong>注册地址：</strong>36 allée des Plantes, 94800 Villejuif, France",
+    "legal.s2li7": "<strong>成立日期：</strong>2025 年 9 月 1 日",
+    "legal.s2li8": "<strong>电子邮箱：</strong><a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+    "legal.s2li9": "<strong>微信：</strong>qfparis",
+    "legal.s3": "3. 课程与服务",
+    "legal.s3p1": "协会提供四大方向的培训：法语公民考试培训（自 2026 年起为必考）、法语课程（FLE，DELF/DALF 备考）、人工智能与计算机技能工作坊、中文课程（普通话、HSK 备考）。",
+    "legal.s3p2": "协会还提供会员服务，会员可进入网站并使用在线资源。每项课程与会员的核心内容（内容、时长、级别、价格）均在报名前于网站上说明。",
+    "legal.s4": "4. 价格",
+    "legal.s4p1": "价格以网站标示为准：课程以欧元（€）计价，会员以人民币（¥）计价。报名时的价格为确定价格。",
+    "legal.s4p2": "<strong>公民考试培训：</strong>",
+    "legal.s4li1": "<strong>初级套餐：</strong>8 节课，每节 2 小时，共 16 小时——200 €",
+    "legal.s4li2": "<strong>中级套餐：</strong>4 节课，每节 2 小时，共 8 小时——120 €",
+    "legal.s4li3": "<strong>高级套餐：</strong>2 节课，每节 2 小时，共 4 小时——70 €",
+    "legal.s4li4": "<strong>自选：</strong>1–4 节 35 €/节；5–8 节 30 €/节；9 节以上 25 €/节（每节 2 小时）。",
+    "legal.s4p3": "<strong>法语课程：</strong>",
+    "legal.s4li5": "<strong>单价：</strong>每节课 30 €（2 小时）",
+    "legal.s4li6": "<strong>初级套餐：</strong>20 节课，40 小时——600 €",
+    "legal.s4li7": "<strong>中级套餐：</strong>10 节课，20 小时——300 €",
+    "legal.s4li8": "<strong>高级套餐：</strong>5 节课，10 小时——150 €",
+    "legal.s4li9": "<strong>自选：</strong>35 €/小时",
+    "legal.s4p4": "<strong>会员（网站使用权限）：</strong>",
+    "legal.s4li10": "<strong>按天：</strong>2 元/天",
+    "legal.s4li11": "<strong>按周：</strong>10 元/周",
+    "legal.s4li12": "<strong>按月：</strong>40 元/月",
+    "legal.s4li13": "<strong>半年：</strong>80 元",
+    "legal.s4li14": "<strong>永久：</strong>120 元",
+    "legal.s4p5": "在线支付可能产生的手续费在确认购买前标明。未经客户明确同意，不收取任何其他费用。",
+    "legal.s5": "5. 报名与合同订立",
+    "legal.s5p1": "客户在网站上填写预注册表（身份、联系方式、所选课程或会员）并确认报名，即完成报名。协会通过电子邮件或客户账户确认报名后，合同即告成立。",
+    "legal.s5p2": "客户保证所提供的信息准确无误。如信息不完整或不准确，或名额已满，协会有权拒绝报名。",
+    "legal.s5p3": "确认后，客户将收到网站登录账号，适用时还会收到一份需要签署的培训合同。",
+    "legal.s6": "6. 付款",
+    "legal.s6p1": "付款按报名时网站提供的支付方式进行。除课程页面另有说明外，报名时应全额付款。",
+    "legal.s6p2": "如未付款，协会有权在款项付清前暂停课程与网站的使用权限。",
+    "legal.s7": "7. 撤回权（14 天）",
+    "legal.s7p1": "根据《消费法典》第 L.221-18 条及后续条款，客户享有十四（14）个自然日的撤回权，无需说明理由，也无需承担除第 L.221-23 条规定的费用以外的其他费用。撤回期自合同订立之日起算。",
+    "legal.s7p2": "行使撤回权时，客户须在期限届满前以明确无歧义的声明通知协会，可发送电子邮件至 <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>（或微信：qfparis）。客户可使用《消费法典》规定的标准撤回表。",
+    "legal.s7p3": "撤回时，协会将退还全部已收款项，不得无故拖延，最迟在收到撤回通知后十四（14）日内退款，退款使用与原交易相同的支付方式，除非客户明确同意使用其他方式。",
+    "legal.s7p4": "例外（《消费法典》第 L.221-28 条）：在撤回期届满前已全部履行完毕、且经客户事先明确同意并确认放弃撤回权而开始履行的服务，不得行使撤回权；以非有形载体提供的数字内容，在经客户事先明确同意而开始提供后，也不得行使撤回权。",
+    "legal.s7p5": "如客户明确要求在撤回期内开始上课，撤回时须按比例支付截至通知撤回之日已提供的课程费用（《消费法典》第 L.221-25 条）。",
+    "legal.s8": "8. 课程进行、有效期与使用权限",
+    "legal.s8p1": "课程以线上和/或线下形式进行，按报名时约定的日期与时间授课，采用小班教学。",
+    "legal.s8p2": "<strong>学员报名：</strong>报名有效期为报名之日起六（6）个月。课程须在有效期内完成；过期后使用权限失效。",
+    "legal.s8p3": "<strong>会员（网站使用权限）：</strong>使用期限取决于所选套餐：按天（每天为报名起 24 小时）、按周、按月、半年（6 个月）或永久（无到期日）。期限届满后，网站使用权限将被暂停，直至续费。",
+    "legal.s8p4": "协会努力保障网站的持续访问；因维护需要可能出现临时中断。",
+    "legal.s9": "9. 取消与改期",
+    "legal.s9p1": "取消或改期课程的请求，须在上课日期之前通过电子邮件（<a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>）或微信（qfparis）发送给协会。",
+    "legal.s9p2": "开课前取消适用第 7 条规定的撤回权。开课后，已上的课时费用不退；未上的课时可根据名额情况改期，不收取额外费用。",
+    "legal.s9p3": "如协会须取消或推迟课程，将尽快通知客户，并提供改期方案；如无法改期，按取消的课时比例退款。",
+    "legal.s10": "10. 学员义务",
+    "legal.s10p1": "客户承诺提供准确信息、遵守上课时间、积极参与课程，不得将登录账号分享给第三方。",
+    "legal.s10p2": "如客户行为扰乱课程正常进行或违反协会规定，协会有权将其除名，已上课程的费用不予退还。",
+    "legal.s11": "11. 协会责任",
+    "legal.s11p1": "协会承诺尽合理努力保证课程质量与网站访问。其责任不适用于不可抗力、电信网络中断，或客户未按本条款使用网站的情形。",
+    "legal.s11p2": "协会不能保证官方考试（公民考试、DELF/DALF、HSK）通过：考试通过取决于学员的个人努力与水平等因素。",
+    "legal.s12": "12. 个人数据",
+    "legal.s12p": "报名时收集的个人数据依据我们的<a href=\"../confidentialite/\">隐私政策</a>、欧盟《通用数据保护条例》（GDPR，第 2016/679 号条例）及《信息与自由法》处理。客户享有访问、更正、删除、限制处理及携带其数据的权利，可致信 <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a> 行使。",
+    "legal.s13": "13. 知识产权",
+    "legal.s13p": "协会提供的全部教学内容、文字、视频、练习与课程资料均为协会专有财产，仅供客户个人使用，未经协会事先书面授权，不得复制、传播或分享。",
+    "legal.s14": "14. 投诉、调解、适用法律与管辖",
+    "legal.s14p1": "如有投诉，客户可通过电子邮件（<a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>）或微信（qfparis）联系协会。协会将尽力尽快回复。",
+    "legal.s14p2": "根据《消费法典》第 L.612-1 条，如争议未能解决，客户可免费申请消费调解；调解员的联系方式可向协会索取。客户也可使用欧盟在线争议解决平台：<a href=\"https://ec.europa.eu/consumers/odr\" target=\"_blank\" rel=\"noopener\">https://ec.europa.eu/consumers/odr</a>。",
+    "legal.s14p3": "本条款受法国法律管辖。如发生争议，法国法院有管辖权；根据适用规则，客户也可向其住所地法院提起诉讼。",
+    "legal.s15": "15. 联系方式",
+    "legal.s15p": "如对本通用条款有任何疑问，请联系我们：",
+    "legal.s15li1": "<strong>电子邮箱：</strong><a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+    "legal.s15li2": "<strong>微信：</strong>qfparis",
+    "legal.s15li3": "<strong>地址：</strong>36 allée des Plantes, 94800 Villejuif, France",
+    "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> 返回首页"
+  },
+  "en": {
+    "legal.title": "Terms and Conditions · Mille Voiles",
+    "legal.subhead": "Integration · Training · Innovation",
+    "legal.backSite": "<i class=\"fas fa-arrow-left\"></i> Back to site",
+    "legal.headerTitle": "Mille Voiles Association",
+    "legal.copy": "© 2025-2026 Mille Voiles · All rights reserved",
+    "footer.terms": "Terms and Conditions",
+    "legal.h1": "General Terms and Conditions of Sale",
+    "legal.updated": "Last updated: 11 December 2026",
+    "legal.intro": "These general terms and conditions of sale (the “Terms”) govern the distance sales of training courses and memberships offered by the Mille Voiles association on the website <strong>www.assmv.fr</strong>. Any registration or purchase on the website implies full acceptance of these Terms.",
+    "legal.s1": "1. Purpose and scope",
+    "legal.s1p1": "These Terms apply to all distance sales concluded between the Mille Voiles association (hereinafter “the Association”) and any natural person (hereinafter “the Customer”) who registers for a course or subscribes to a membership on the website <strong>www.assmv.fr</strong>.",
+    "legal.s1p2": "They are drawn up in accordance with the French Consumer Code, in particular Articles L. 221-1 et seq. on distance contracts, and with Regulation (EU) 2016/679 (GDPR) as regards the processing of personal data.",
+    "legal.s1p3": "The Association reserves the right to amend these Terms at any time; the applicable version is the one in force on the date of registration or purchase.",
+    "legal.s2": "2. Seller identification",
+    "legal.s2p": "The courses and memberships are sold by:",
+    "legal.s2li1": "<strong>Name:</strong> MILLE VOILES",
+    "legal.s2li2": "<strong>Legal form:</strong> Registered association (French law of 1 July 1901)",
+    "legal.s2li3": "<strong>SIREN:</strong> 990 736 514",
+    "legal.s2li4": "<strong>SIRET (registered office):</strong> 990 736 514 00011",
+    "legal.s2li5": "<strong>NAF/APE code:</strong> 85.59A — Continuing adult education",
+    "legal.s2li6": "<strong>Registered office:</strong> 36 allée des Plantes, 94800 Villejuif, France",
+    "legal.s2li7": "<strong>Date of creation:</strong> 1 September 2025",
+    "legal.s2li8": "<strong>Email address:</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+    "legal.s2li9": "<strong>WeChat:</strong> qfparis",
+    "legal.s3": "3. Courses and services offered",
+    "legal.s3p1": "The Association offers four training areas: preparation for the French civic exam (compulsory since 2026), French courses (FLE, DELF/DALF preparation), artificial intelligence and digital skills workshops, and Chinese courses (Mandarin, HSK preparation).",
+    "legal.s3p2": "It also offers memberships giving access to the website and its online resources. The essential characteristics of each course and membership (content, duration, level, prices) are presented on the website before any registration.",
+    "legal.s4": "4. Prices",
+    "legal.s4p1": "Prices are shown on the website, in euros (€) for courses and in yuan (¥) for memberships. They are firm at the time of registration.",
+    "legal.s4p2": "<strong>Civic exam preparation:</strong>",
+    "legal.s4li1": "<strong>Beginner package:</strong> 8 lessons of 2 hours, i.e. 16 hours — €200",
+    "legal.s4li2": "<strong>Intermediate package:</strong> 4 lessons of 2 hours, i.e. 8 hours — €120",
+    "legal.s4li3": "<strong>Advanced package:</strong> 2 lessons of 2 hours, i.e. 4 hours — €70",
+    "legal.s4li4": "<strong>À la carte:</strong> 1 to 4 lessons: €35 per lesson; 5 to 8 lessons: €30 per lesson; 9 lessons or more: €25 per lesson (each lesson lasts 2 hours).",
+    "legal.s4p3": "<strong>French courses:</strong>",
+    "legal.s4li5": "<strong>Rate:</strong> €30 per 2-hour lesson",
+    "legal.s4li6": "<strong>Beginner package:</strong> 20 lessons, 40 hours — €600",
+    "legal.s4li7": "<strong>Intermediate package:</strong> 10 lessons, 20 hours — €300",
+    "legal.s4li8": "<strong>Advanced package:</strong> 5 lessons, 10 hours — €150",
+    "legal.s4li9": "<strong>À la carte:</strong> €35 per hour",
+    "legal.s4p4": "<strong>Memberships (website access):</strong>",
+    "legal.s4li10": "<strong>Daily:</strong> ¥2 per day",
+    "legal.s4li11": "<strong>Weekly:</strong> ¥10 per week",
+    "legal.s4li12": "<strong>Monthly:</strong> ¥40 per month",
+    "legal.s4li13": "<strong>Half-year:</strong> ¥80",
+    "legal.s4li14": "<strong>Lifetime:</strong> ¥120",
+    "legal.s4p5": "Any online payment fees are shown before the purchase is confirmed. No other fees will be charged without the Customer’s express agreement.",
+    "legal.s5": "5. Registration and conclusion of the contract",
+    "legal.s5p1": "To register, the Customer completes the pre-registration form on the website (identity, contact details, chosen course or membership) and confirms the registration. The contract is concluded when the Association confirms the registration, by email or via the Customer’s account.",
+    "legal.s5p2": "The Customer certifies that the information provided is accurate. The Association reserves the right to refuse a registration if the information is incomplete or inaccurate, or if the number of places has been reached.",
+    "legal.s5p3": "After confirmation, the Customer receives login credentials for the website and, where applicable, a training contract to sign.",
+    "legal.s6": "6. Payment",
+    "legal.s6p1": "Payment is made using the means offered on the website at the time of registration. Full payment is due at registration, unless otherwise stated on the course page.",
+    "legal.s6p2": "In the event of non-payment, the Association may suspend access to the courses and to the website until payment is made.",
+    "legal.s7": "7. Right of withdrawal (14 days)",
+    "legal.s7p1": "In accordance with Articles L. 221-18 et seq. of the French Consumer Code, the Customer has fourteen (14) calendar days to exercise the right of withdrawal, without giving any reason and without bearing any costs other than those provided for in Article L. 221-23. This period runs from the conclusion of the contract.",
+    "legal.s7p2": "To exercise this right, the Customer must notify the Association of the decision to withdraw before the end of the period, by an unambiguous statement sent by email to <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a> (or by WeChat: qfparis). The Customer may use the model withdrawal form provided for by the Consumer Code.",
+    "legal.s7p3": "In the event of withdrawal, the Association will refund all payments received, without undue delay and no later than fourteen (14) days after receipt of the notification, using the same means of payment as that used for the initial transaction, unless the Customer expressly agrees to another means.",
+    "legal.s7p4": "Exceptions (Article L. 221-28 of the Consumer Code): the right of withdrawal cannot be exercised for the supply of services fully performed before the end of the withdrawal period, where performance began with the Customer’s prior express agreement and acknowledgement that the right of withdrawal would be lost; nor for the supply of digital content not supplied on a tangible medium, where performance began with the Customer’s prior express agreement.",
+    "legal.s7p5": "If the Customer expressly requested that the courses begin during the withdrawal period, the Customer is liable, in the event of withdrawal, for the amount corresponding to the lessons already provided up to the communication of the withdrawal decision (Article L. 221-25 of the Consumer Code).",
+    "legal.s8": "8. Course delivery, validity and access",
+    "legal.s8p1": "Courses are delivered online and/or in person, on the dates and at the times agreed at registration, in small groups.",
+    "legal.s8p2": "<strong>Student registration:</strong> the registration is valid for six (6) months from the date of registration. Lessons must be taken within this period; after that, access expires.",
+    "legal.s8p3": "<strong>Membership (website access):</strong> the duration of access depends on the chosen package: daily (each day is 24 hours from registration), weekly, monthly, half-year (6 months) or lifetime (no expiry date). Once the chosen duration has expired, access to the website is suspended until renewal.",
+    "legal.s8p4": "The Association endeavours to ensure continuous access to the website; temporary interruptions for maintenance may occur.",
+    "legal.s9": "9. Cancellation and rescheduling",
+    "legal.s9p1": "Any request to cancel or reschedule a lesson must be sent to the Association by email (<a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>) or WeChat (qfparis) before the date of the lesson.",
+    "legal.s9p2": "Before the courses begin, cancellation is governed by the right of withdrawal in Article 7. Once the courses have begun, lessons already delivered remain payable; lessons not yet delivered may be rescheduled subject to availability, at no extra charge.",
+    "legal.s9p3": "If the Association has to cancel or postpone a lesson, it will inform the Customer as soon as possible and offer a rescheduled date or, failing that, a pro rata refund for the cancelled lessons.",
+    "legal.s10": "10. Customer obligations",
+    "legal.s10p1": "The Customer undertakes to provide accurate information, to respect lesson times, to take an active part in the courses and not to share login credentials with third parties.",
+    "legal.s10p2": "Any behaviour disrupting the smooth running of the lessons or contrary to the Association’s rules may lead to the exclusion of the Customer, without refund of the amounts paid for lessons already delivered.",
+    "legal.s11": "11. Liability of the Association",
+    "legal.s11p1": "The Association undertakes to use reasonable means to ensure the quality of the courses and access to the website. Its liability cannot be engaged in cases of force majeure, interruption of telecommunication networks, or use of the website not in accordance with these Terms.",
+    "legal.s11p2": "The Association cannot guarantee success in an official exam (civic exam, DELF/DALF, HSK): success depends in particular on the student’s personal work and level.",
+    "legal.s12": "12. Personal data",
+    "legal.s12p": "Personal data collected at registration is processed in accordance with our <a href=\"../confidentialite/\">Privacy Policy</a>, Regulation (EU) 2016/679 (GDPR) and the French Data Protection Act. The Customer has the right to access, rectify, erase, restrict and port their data, which may be exercised by writing to <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>.",
+    "legal.s13": "13. Intellectual property",
+    "legal.s13p": "All teaching content, texts, videos, exercises and course materials provided by the Association remain its exclusive property. They are reserved for the Customer’s personal use and may not be reproduced, distributed or shared without prior written authorisation.",
+    "legal.s14": "14. Complaints, mediation, governing law and jurisdiction",
+    "legal.s14p1": "For any complaint, the Customer may contact the Association by email (<a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>) or WeChat (qfparis). The Association endeavours to reply as soon as possible.",
+    "legal.s14p2": "In accordance with Article L. 612-1 of the French Consumer Code, the Customer may use free consumer mediation if a dispute is not resolved; the mediator’s contact details are provided on request by the Association. The Customer may also use the European online dispute resolution platform: <a href=\"https://ec.europa.eu/consumers/odr\" target=\"_blank\" rel=\"noopener\">https://ec.europa.eu/consumers/odr</a>.",
+    "legal.s14p3": "These Terms are governed by French law. In the event of a dispute, the French courts have jurisdiction; the Customer may also bring proceedings before the courts of their place of domicile, in accordance with the applicable rules.",
+    "legal.s15": "15. Contact",
+    "legal.s15p": "If you have any questions about these terms and conditions, you can contact us:",
+    "legal.s15li1": "<strong>Email:</strong> <a href=\"mailto:2025qianfan@gmail.com\">2025qianfan@gmail.com</a>",
+    "legal.s15li2": "<strong>WeChat:</strong> qfparis",
+    "legal.s15li3": "<strong>Address:</strong> 36 allée des Plantes, 94800 Villejuif, France",
+    "legal.backHome": "<i class=\"fas fa-arrow-left\"></i> Back to home"
+  }
+});
+</script>
+</body>
+</html>
