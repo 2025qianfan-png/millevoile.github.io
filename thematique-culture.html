@@ -1167,6 +1167,7 @@
     </a>
 
     <!-- JavaScript -->
+    <script src="lang.js"></script>
     <script>
         // 语言切换数据
         const translations = {
@@ -1346,11 +1347,15 @@
             }
         };
 
-        // 当前语言
-        let currentLang = 'fr';
+        // Langue globale : dictionnaire enregistré dans lang.js (clé unique siteLang).
+        let currentLang = (window.MVLang ? MVLang.get() : 'fr');
+        if (window.MVLang) MVLang.register(translations);
+        document.addEventListener('mv:langchange', function (e) { currentLang = e.detail.lang; });
 
         // 切换语言函数
         function switchLanguage(lang) {
+            if (window.MVLang) { MVLang.set(lang); return; }
+            // Secours si lang.js n'est pas chargé : ancien comportement local.
             currentLang = lang;
             
             // 更新语言按钮状态
@@ -1451,8 +1456,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     // ============ 404 逻辑结束 ============
     
-    // 设置默认语言
-    switchLanguage('fr');
+    // Langue du site (siteLang), pas de retour forcé au français
+    switchLanguage(currentLang);
     initHamburger();
     
     // 给所有按钮传 token
