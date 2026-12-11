@@ -127,7 +127,7 @@
         .main-nav {
             background-color: var(--white);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            position: relative; /* NAV-20261211: nav scrolls with the page like examen-civique, no longer sticky */
+            position: sticky; top: 0; /* NAV-20261211-fix: sticky like examen-civique - nav follows the user */
             z-index: 999;
         }
 
@@ -662,6 +662,7 @@
                 font-size: 1.15rem;
                 max-width: 48vw;
                 overflow: hidden;
+                white-space: nowrap;
             }
 
             .language-toggle {
@@ -669,6 +670,7 @@
                 margin-left: auto;
                 position: relative;
                 z-index: 2;
+                gap: 4px;
             }
 
             .nav-links {
@@ -718,7 +720,13 @@
             }
             
             .lang-btn {
-                padding: 8px 16px;
+                padding: 6px 10px;
+                font-size: 0.8rem;
+                min-width: 44px;
+            }
+
+            .lang-btn i {
+                display: none;
             }
             
             .action-cards-container {
@@ -765,7 +773,7 @@
             
             .language-toggle {
                 flex-direction: row;
-                gap: 10px;
+                gap: 4px;
             }
             
             .tooltip {
