@@ -1,2536 +1,3477 @@
 
 
 const question_resident = [
-  
 {
-    id: "ds0082",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "difficile",
-    typeQuestion: "examen original",
-    question: "À quoi correspond la date du 14 juillet ?",
-    options: [
-      "Le début de la Révolution française en 1789",
-      "L'adoption de la Déclaration des droits de l'homme et du citoyen en 1789",
-       "La proclamation de la Première République française en 1792",
-      "La fin de la Révolution française en 1799"
-    ],
-    answer: 0,
-    explanation: `A) ✅ Le début de la Révolution française en 1789\nFR : Exact ! La prise de la Bastille le 14 juillet 1789 marque le début de la Révolution française.\n中：正确！1789年7月14日攻占巴士底狱，标志法国大革命开始。\n\nB) ❌ L'adoption de la Déclaration des droits de l'homme et du citoyen en 1789\nFR : La Déclaration a été adoptée le 26 août 1789, pas le 14 juillet.\n中：《人权与公民权宣言》是在1789年8月26日，而不是7月14日。\n\nC) ❌ La proclamation de la Première République française en 1792\nFR : La Première République a été proclamée le 22 septembre 1792.\n中：法国第一共和国成立于1792年9月22日。\n\nD) ❌ La fin de la Révolution française en 1799\nFR : La Révolution française s'est terminée en 1799 avec l'arrivée de Napoléon au pouvoir.\n中：法国大革命结束于1799年拿破仑上台。`.trim()
-  },
-  {
-    id: "ds0083",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Où peut-on voir la devise de la République ?",
-    options: [
-      "Sur les actes de naissance",
-      "Sur les tickets de caisse des magasins",
-      "Sur les affiches publicitaires privées",
-      "Dans les bulletins de vote des élections uniquement"
-    ],
-    answer: 0,
-    explanation: `A) ✅ Sur les actes de naissance\nFR : Correct ! La devise figure sur certains documents officiels comme les actes de naissance.\n中：正确。共和国格言出现在一些官方文件上，如出生证明。\n\nB) ❌ Sur les tickets de caisse des magasins\nFR : Faux. Les tickets de caisse sont privés et n'ont pas de valeur officielle.\n中：错误。商店小票是私人文件，不属于官方场所。\n\nC) ❌ Sur les affiches publicitaires privées\nFR : Faux. Les publicités privées ne sont pas des supports officiels.\n中：错误。私人广告不是官方载体。\n\nD) ❌ Dans les bulletins de vote des élections uniquement\nFR : Faux. La devise n'est pas limitée aux bulletins de vote.\n中：错误。共和国格言不仅仅出现在选票上。`.trim()
-  },
-  {
-    id: "ds0084",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Que signifie la liberté ?",
-    options: [
-      "Peut insulter des inconnus",
-      "Peut exprimer ses idées à haute voix dans la rue",
-      "Peut publier tout sur les réseaux sociaux",
-      "Peut exprimer ses opinions dans le respect de la loi"
-    ],
-    answer: 3,
-    explanation: `A) ❌ Peut insulter des inconnus\nFR : Faux. Insulter les autres est interdit par la loi.\n中：错误。辱骂他人是违法的。\n\nB) ❌ Peut exprimer ses idées à haute voix dans la rue\nFR : Faux. C'est possible seulement si cela respecte la loi et les autres.\n中：错误。只有在不违法、不影响他人时才可以。\n\nC) ❌ Peut publier tout sur les réseaux sociaux\nFR : Faux. Les réseaux sociaux sont aussi soumis à la loi.\n中：错误。网络言论同样受法律约束。\n\nD) ✅ Peut exprimer ses opinions dans le respect de la loi\nFR : Correct ! La liberté existe dans le respect des règles.\n中：正确。自由是在法律允许范围内表达观点。`.trim()
-  },
-  {
-    id: "ds0085",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Que signifie la liberté ?",
-    options: [
-      "Tout le monde est égal",
-      "Nous devons aider les autres",
-      "Nous pouvons faire ce que nous voulons sans tenir compte des autres",
-      "Nous pouvons faire ce que nous voulons tant que cela ne nuit pas aux autres et respecte la loi"
-    ],
-    answer: 3,
-    explanation: `A) ❌ Tout le monde est égal\nFR : Faux. Cela correspond à l'égalité, pas à la liberté.\n中：错误。这是平等的定义。\n\nB) ❌ Nous devons aider les autres\nFR : Faux. Cela correspond à la fraternité.\n中：错误。这是博爱的含义。\n\nC) ❌ Nous pouvons faire ce que nous voulons sans tenir compte des autres\nFR : Faux. La liberté ne doit pas nuire aux autres.\n中：错误。自由不能伤害他人。\n\nD) ✅ Nous pouvons faire ce que nous voulons tant que cela respecte la loi et les autres\nFR : Correct ! C'est la définition de la liberté en République.\n中：正确。自由是在尊重法律和他人的前提下。`.trim()
-  },
-  {
-    id: "ds0086",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "La liberté de circulation permet à toute personne de :",
-    options: [
-      "Se déplacer librement sur le territoire",
-      "Choisir ses impôts",
-      "S'absenter de l'école",
-      "Voyager uniquement à l'étranger"
-    ],
-    answer: 0,
-    explanation: `A) ✅ Se déplacer librement sur le territoire\nFR : Correct ! La liberté de circulation garantit à toute personne le droit de se déplacer librement sur le territoire français, que ce soit pour travailler, étudier ou se rendre dans un autre lieu.\n中：正确。行动自由保障每个人在法国境内自由移动的权利，无论是工作、学习还是前往其他地方。\n\nB) ❌ Choisir ses impôts\nFR : Faux. Le choix des impôts relève des lois fiscales, pas de la liberté de circulation.\n中：错误。税收规定由法律决定，不属于行动自由的范畴。\n\nC) ❌ S'absenter de l'école\nFR : Faux. L'obligation scolaire impose à tous les enfants de suivre l'école, indépendamment de la liberté de circulation.\n中：错误。义务教育要求儿童上学，行动自由不能成为逃学的理由。\n\nD) ❌ Voyager uniquement à l'étranger\nFR : Faux. La liberté de circulation concerne principalement le territoire national, pas uniquement les voyages internationaux.\n中：错误。行动自由主要涉及国内流动，而不仅限于出国旅行。`.trim()
-  },
-  {
-    id: "ds0087",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "simple",
-    typeQuestion: "examen original",
-    question: "Complétez ces paroles de la Marseillaise : \"Aux armes [...] ! Formez vos bataillons\"",
-    options: ["Citoyens", "Patriotes", "Soldats", "Français"],
-    answer: 0,
-    explanation: `A) ✅ Citoyens\nFR : Correct ! Le refrain célèbre l'engagement des citoyens pour défendre la patrie et former les bataillons révolutionnaires.\n中：正确。这句歌词呼吁公民团结起来保卫祖国，并组建革命队伍。\n\nB) ❌ Patriotes\nFR : Faux. Bien que proche en sens, le texte officiel dit « citoyens ».\n中：错误。虽然意思接近，但官方歌词使用的是"citoyens"。\n\nC) ❌ Soldats\nFR : Faux. Le mot exact n'est pas « soldats » mais « citoyens ».\n中：错误。歌词中使用的不是"soldats"，而是"citoyens"。\n\nD) ❌ Français\nFR : Faux. 官方歌词中使用的是"citoyens"，而不是"français"。\n中：错误。官方歌词中用的是"citoyens"，不是"français"。`.trim()
-  },
-  {
-    id: "ds0088",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "simple",
-    typeQuestion: "examen original",
-    question: "Complétez les paroles de la Marseillaise : \"Allons enfants de la patrie [...]\"",
-    options: ["Le jour de gloire est arrivé", "Chantons ensemble", "À la victoire", "Ensemble pour la France"],
-    answer: 0,
-    explanation: `A) ✅ Le jour de gloire est arrivé\nFR : Correct ! Cette phrase emblématique est le début du refrain et symbolise l'appel à la défense de la nation et à la victoire.\n中：正确。这句经典歌词是副歌的开头，象征呼吁保卫国家和争取胜利。\n\nB) ❌ Chantons ensemble\nFR : Faux. Cette formulation ne figure pas dans le texte officiel.\n中：错误。歌词中没有"Chantons ensemble"这句话。\n\nC) ❌ À la victoire\nFR : Faux. Le sens est proche, mais la formule officielle est : « Le jour de gloire est arrivé ».
-\n中：错误。意思接近，但官方歌词是"Le jour de gloire est arrivé"。\n\nD) ❌ Ensemble pour la France\nFR : Faux. Ça ne fait pas partie des paroles officielles.\n中：错误。不是官方歌词的一部分。`.trim()
-  },
-  {
-    id: "ds0089",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Les impôts permettent de financer les dépenses publiques. Quelle proposition est correcte ?",
-    options: [
-      "Ils servent à financer les services publics",
-      "Ils servent uniquement à payer les fonctionnaires",
-      "Ils sont facultatifs",
-      "Ils financent seulement l'armée"
-    ],
-    answer: 0,
-    explanation: `A) ✅ Ils servent à financer les services publics\nFR : Correct ! Les impôts permettent de financer l'éducation, la santé, la sécurité, les routes et d'autres services essentiels pour la société.\n中：正确。税收用于资助教育、医疗、安全、道路等社会必需服务。\n\nB) ❌ Ils servent uniquement à payer les fonctionnaires\nFR : Faux. Les impôts servent à financer l'ensemble des dépenses publiques, pas seulement les salaires des fonctionnaires.\n中：错误。税收用于资助所有公共支出，而不仅仅是公务员工资。\n\nC) ❌ Ils sont facultatifs\nFR : Faux. Payer des impôts est une obligation légale pour tous ceux qui remplissent les conditions fiscales.\n中：错误。缴税是法律规定的义务，不是可选择的。\n\nD) ❌ Ils financent seulement l'armée\nFR : Faux. Les impôts financent l'ensemble des dépenses publiques, pas seulement l'armée.\n中：错误。税收资助所有公共支出，而不仅仅是军队。`.trim()
-  },
-  {
-    id: "ds0090",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Les impôts permettent de financer les dépenses publiques. Quelle proposition est correcte ?",
-    options: [
-      "C'est une manifestation de la fraternité",
-      "C'est une manifestation de l'égalité",
-      "C'est une manifestation de la liberté",
-      "C'est une manifestation de la monarchie"
-    ],
-    answer: 0,
-    explanation: `A) ✅ C'est une manifestation de la fraternité\nFR : Correct ! En contribuant aux impôts, chacun participe à la solidarité nationale : l'argent sert à aider ceux qui en ont besoin et à financer les services pour tous.\n中：正确。缴税体现了博爱精神：每个人都为国家的团结作贡献，税款用于帮助有需要的人和资助公共服务。\n\nB) ❌ C'est une manifestation de l'égalité\nFR : Faux. L'impôt ne garantit pas que tout le monde soit égal, bien que certains impôts progressifs visent à réduire les inégalités.\n中：错误。税收本身不保证人人平等，虽然某些累进税有助于缩小差距。\n\nC) ❌ C'est une manifestation de la liberté\nFR : Faux. Payer des impôts est une obligation légale, pas un exercice direct de liberté individuelle.\n中：错误。缴税是法律义务，不是直接体现个人自由。\n\nD) ❌ C'est une manifestation de la monarchie\nFR : Faux. Les impôts financent l'État républicain, pas une monarchie.\n中：错误。税收用于资助共和制国家，而不是君主制。`.trim()
-  },
-  {
-    id: "ds0091",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Quelle est la couleur du bonnet porté par Marianne sur certains timbres ?",
-    options: ["Bleu", "Rouge", "Blanc", "Vert"],
-    answer: 1,
-    explanation: `A) ❌ Bleu\nFR : Faux. Le bonnet phrygien de Marianne n'est pas bleu.\n中：错误。玛丽安（Marianne）佩戴的自由帽不是蓝色的。\n\nB) ✅ Rouge\nFR : Correct ! Sur de nombreux timbres et représentations officielles, Marianne porte un bonnet phrygien rouge, symbole de la liberté et de la Révolution française.\n中：正确。在许多邮票和官方形象中，玛丽安佩戴红色的自由帽，象征自由和法国大革命精神。\n\nC) ❌ Blanc\nFR : Faux. Le bonnet phrygien n'est pas blanc ; le blanc peut apparaître ailleurs dans le drapeau tricolore mais pas sur le bonnet de Marianne.\n中：错误。自由帽不是白色的；白色可能出现在三色旗中，但不是玛丽安的帽子颜色。\n\nD) ❌ Vert\nFR : Faux. Le vert n'est pas associé au bonnet de Marianne.\n中：错误。绿色与玛丽安的帽子无关。`.trim()
-  },
-  {
-    id: "ds0092",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Dans une démocratie, tous les citoyens :",
-    options: [
-      "Ont les mêmes droits",
-      "Ont le même revenu",
-      "Peuvent imposer leurs idées",
-      "Sont soumis à une religion obligatoire"
-    ],
-    answer: 0,
-    explanation: `A) ✅ Ont les mêmes droits\nFR : Correct ! Dans une démocratie, tous les citoyens sont égaux devant la loi et disposent des mêmes droits fondamentaux, indépendamment de leur richesse, religion ou statut social.\n中：正确。在民主国家，所有公民在法律面前平等，享有相同的基本权利，与财富、宗教或社会地位无关。\n\nB) ❌ Ont le même revenu\nFR : Faux. La démocratie ne signifie pas que tous doivent avoir le même revenu ; elle garantit l'égalité des droits, pas l'égalité économique.\n中：错误。民主不意味着所有人的收入都相同，它保障的是权利平等，而非经济平等。\n\nC) ❌ Peuvent imposer leurs idées\nFR : Faux. Dans une démocratie, chacun peut exprimer ses idées, mais personne ne peut les imposer aux autres.\n中：错误。在民主国家，每个人可以表达自己的观点，但不能强制他人接受。\n\nD) ❌ Sont soumis à une religion obligatoire\nFR : Faux. La démocratie garantit la liberté de conscience et aucune religion n'est obligatoire.\n中：错误。民主保障信仰自由，没有强制宗教。`.trim()
-  },
-  {
-    id: "ds0093",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Les impôts servent à :",
-    options: [
-      "Financer les services publics",
-      "Financer seulement les fonctionnaires",
-      "Financer seulement l'armée",
-      "Ne sont pas obligatoires"
-    ],
-    answer: 0,
-    explanation: `A) ✅ Financer les services publics\nFR : Correct.\nLes impôts permettent de financer les services publics et les dépenses de l'État.\n中：正确。\n税收用于资助公共服务和国家支出。\n\nB) ❌ Financer seulement les fonctionnaires\nFR : Faux.\nLes impôts financent beaucoup plus que les seuls fonctionnaires.\n中：错误。\n税收不仅用于支付公职人员，还用于其他公共支出。\n\nC) ❌ Financer seulement l'armée\nFR : Faux.\nL'armée est financée par les impôts, mais ce n'est pas la seule dépense.\n中：错误。\n军队是税收支出的一部分，但不是唯一用途。\n\nD) ❌ Ne sont pas obligatoires\nFR : Faux.\nLe paiement des impôts est obligatoire selon la loi.\n中：错误。\n缴纳税款是法律规定的义务。`.trim()
-  },
-  {
-    id: "ds0094",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Pour protéger les citoyens contre les discriminations, l'État :",
-    options: [
-      "Encourage que les hommes et les femmes aient des salaires différents",
-      "Sanctionne les actes de discrimination",
-      "Ne fait rien",
-      "Favorise certaines personnes selon leur origine"
-    ],
-    answer: 1,
-    explanation: `A) ❌ Encourage que les hommes et les femmes aient des salaires différents\nFR : Faux.\nL'État ne peut pas encourager des inégalités salariales entre hommes et femmes.\n中：错误。\n国家不会鼓励男女工资差异。\n\nB) ✅ Sanctionne les actes de discrimination\nFR : Correct.\nL'État sanctionne les discriminations pour protéger l'égalité des citoyens.\n中：正确。\n国家对歧视行为进行处罚，以保护公民平等权利。\n\nC) ❌ Ne fait rien\nFR : Faux.\nL'État agit contre les discriminations par la loi et les sanctions.\n中：错误。\n国家不会对歧视行为置之不理，而是通过法律进行干预。\n\nD) ❌ Favorise certaines personnes selon leur origine\nFR : Faux.\nL'État ne doit pas favoriser des personnes selon leur origine, cela serait discriminatoire.\n中：错误。\n国家不能根据出身偏袒某些人，否则就是歧视。`.trim()
-  },
-  {
-    id: "ds0095",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "La République est dite « sociale » car elle :",
-    options: [
-      "Favorise une classe",
-      "Protège les plus fragiles",
-      "Interdit le travail",
-      "Supprime les impôts"
-    ],
-    answer: 1,
-    explanation: `A) ❌ Favorise une classe\nFR : Faux.\nLa République sociale ne favorise pas une classe en particulier.\n中：错误。\n社会共和国不偏袒任何特定阶层。\n\nB) ✅ Protège les plus fragiles\nFR : Correct.\nLa République dite sociale vise à protéger les personnes les plus vulnérables.\n中：正确。\n社会共和国旨在保护最脆弱的人群。\n\nC) ❌ Interdit le travail\nFR : Faux.\nLa République ne prohibe pas le travail.\n中：错误。\n共和国不禁止工作。\n\nD) ❌ Supprime les impôts\nFR : Faux.\nLa République ne supprime pas les impôts.\n中：错误。\n共和国不会取消税收。`.trim()
-  },
-  {
-    id: "ds0096",
-    type: "carte resident",
-    category: "Devise et symboles de la République",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "La liberté d'opinion est :",
-    options: ["Interdite", "Garantie", "Réservée aux adultes", "Soumise à autorisation"],
-    answer: 1,
-    explanation: `A) ❌ Interdite\nFR : Faux.\nLa liberté d'opinion n'est pas interdite.\n中：错误。\n观点自由不是禁止的。\n\nB) ✅ Garantie\nFR : Correct.\nLa liberté d'opinion est garantie par la loi.\n中：正确。\n观点自由受法律保障。\n\nC) ❌ Réservée aux adultes\nFR : Faux.\nLa liberté d'opinion ne dépend pas uniquement de l'âge.\n中：错误。\n观点自由不只限于成年人。\n\nD) ❌ Soumise à autorisation\nFR : Faux.\nLa liberté d'opinion n'exige pas d'autorisation.\n中：错误。\n观点自由不需要许可。`.trim()
-  },
-
-  // === Laïcité 十年卡题目 ===
-  // 注：在原文档中，十年卡部分标注为"十年卡"
-  {
-    id: "la0020",
-    type: "carte resident",
-    category: "Laïcité",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Concernant la pratique de la religion, quelle proposition est correcte ?",
-    options: [
-      "Il est interdit d'exprimer ses convictions religieuses en public",
-      "Chacun peut pratiquer la religion de son choix ou ne pas en pratiquer",
-      "Tout le monde doit pratiquer la même religion",
-      "La famille doit avoir la même religion"
-    ],
-    answer: 1,
-    explanation: "❌ A. Il est interdit d'exprimer ses convictions religieuses en public - Faux. La liberté religieuse permet à chacun d'exprimer ses convictions dans le respect des lois et de l'ordre public.\n中：错误。宗教自由允许每个人在法律和公共秩序允许的范围内表达自己的宗教信仰。\n\n✅ B. Chacun peut pratiquer la religion de son choix ou ne pas en pratiquer - Correct ! La laïcité et la liberté de conscience garantissent le droit de croire, de ne pas croire, ou de choisir sa religion librement, sans contrainte de l'État ou de la famille.\n中：正确。世俗原则和良心自由保障每个人有权信仰、无信仰，或自由选择自己的宗教，不受国家或家庭强制。\n\n❌ C. Tout le monde doit pratiquer la même religion - Faux. La République française est laïque et interdit toute obligation religieuse uniforme pour tous.\n中：错误。法国是世俗国家，不允许对所有人统一强制信仰某种宗教。\n\n❌ D. La famille doit avoir la même religion - Faux. Les membres d'une même famille sont libres de croire ou ne pas croire selon leurs choix personnels.\n中：错误。同一家人中的每个人都可以根据个人选择自由决定是否信仰宗教。"
-  },
-  {
-    id: "la0021",
-    type: "carte resident",
-    category: "Laïcité",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Quel droit est garanti par la laïcité ?",
-    options: [
-      "Liberté de conscience et de ne pas adhérer à une religion",
-      "Ne pas payer d'impôts",
-      "Travailler moins",
-      "Ne pas respecter la loi"
-    ],
-    answer: 0,
-    explanation: "✅ A. Liberté de conscience et de ne pas adhérer à une religion - Correct ! La laïcité garantit à chaque personne la liberté de croire ou de ne pas croire, et assure la neutralité de l'État vis-à-vis des religions. Cela signifie que chacun peut pratiquer sa religion librement, ou choisir de ne pas en avoir, sans subir de pression ou de discrimination.\n中：正确。世俗原则保障每个人有信仰或不信仰的自由，并确保国家对宗教保持中立。这意味着每个人可以自由地信仰宗教，也可以选择不信仰，而不受到任何压力或歧视。\n\n❌ B. Ne pas payer d'impôts - Faux. La laïcité ne concerne pas les obligations fiscales ; elle ne dispense pas des impôts.\n中：错误。世俗原则不涉及缴税义务，不能免税。\n\n❌ C. Travailler moins - Faux. La laïcité ne modifie pas les règles du travail ou du temps de travail.\n中：错误。世俗原则不会改变工作时间或工作规定。\n\n❌ D. Ne pas respecter la loi - Faux. La liberté de conscience doit toujours s'exercer dans le respect de la loi. La laïcité ne permet pas de violer les lois.\n中：错误。信仰自由必须在遵守法律的前提下行使，世俗原则不允许违法行为。"
-  },
-  {
-    id: "la0022",
-    type: "carte resident",
-    category: "Laïcité",
-    difficulté: "simple",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Qu'est ce qui est interdit par la Charte de la laïcité à l'école ?",
-    options: [
-      "Porter des signes religieux très visibles",
-      "Apprendre à lire",
-      "Faire du sport",
-      "Manger à la cantine"
-    ],
-    answer: 0,
-    explanation: "✅ A. Porter des signes religieux très visibles - Correct ! La Charte de la laïcité à l'école interdit aux élèves de porter des signes religieux ostensibles (comme le voile, la kippa ou de grandes croix) afin de préserver la neutralité de l'école et le respect de la liberté de conscience de tous les élèves.\n中：正确。学校世俗宪章禁止学生佩戴明显宗教标志（如头巾、小圆帽或大十字架），以维护学校中立，并尊重所有学生的信仰自由。\n\n❌ B. Apprendre à lire - Faux. La lecture fait partie du programme scolaire obligatoire et n'a aucun lien avec la laïcité.\n中：错误。阅读是学校的必修课程，与世俗原则无关。\n\n❌ C. Faire du sport - Faux. Les élèves peuvent pratiquer le sport, même dans le cadre de cours mixtes, tant que cela respecte les règles de neutralité et d'égalité.\n中：错误。学生可以参加体育活动，即便男女混合，只要遵守中立和平等原则。\n\n❌ D. Manger à la cantine - Faux. Les repas à la cantine ne sont pas interdits ; certaines adaptations sont possibles pour respecter les convictions religieuses (repas sans porc, etc.).\n中：错误。学生可以在食堂用餐，必要时可根据宗教信仰进行饮食调整（如不吃猪肉等）。"
-  },
-  {
-    id: "la0023",
-    type: "carte resident",
-    category: "Laïcité",
-    difficulté: "difficile",
-    typeQuestion: "examen original", // 有红色o标志
-    question: "En application de la laïcité, que doit respecter un agent public ?",
-    options: [
-      "Porter ses convictions religieuses",
-      "Être neutre vis-à-vis des usagers",
-      "Faire la promotion d'une religion",
-      "Imposer sa religion"
-    ],
-    answer: 1,
-    explanation: "❌ A. Porter ses convictions religieuses - Faux. Un agent public ne doit pas afficher ses convictions religieuses pendant l'exercice de ses fonctions afin de respecter la neutralité du service public.\n中：错误。公职人员在履行职务期间不得展示个人宗教信仰，以维护公共服务的中立性。\n\n✅ B. Être neutre vis-à-vis des usagers - Correct ! La laïcité impose aux agents publics d'être neutres envers les usagers : ils doivent traiter chacun de manière égale, sans favoritisme ni discrimination liée à la religion.\n中：正确。世俗原则要求公职人员对服务对象保持中立：平等对待每个人，不因宗教信仰偏袒或歧视任何人。\n\n❌ C. Faire la promotion d'une religion - Faux. L'État est neutre, donc un agent public ne doit promouvoir aucune religion.\n中：错误。国家保持中立，公职人员不得推广任何宗教。\n\n❌ D. Imposer sa religion - Faux. Il est strictement interdit d'imposer sa religion à des usagers ou collègues.\n中：错误。禁止将个人宗教强加给服务对象或同事。"
-  },
-  {
-    id: "la0024",
-    type: "carte resident",
-    category: "Laïcité",
-    difficulté: "moyen",
-    typeQuestion: "examen original", // 有红色o标志
-    question: "La neutralité de l'État selon la laïcité signifie :",
-    options: [
-      "L'État favorise financièrement uniquement les religions qui lui donnent de l'argent",
-      "L'État ne reçoit ni ne donne de l'argent à aucune religion",
-      "L'État choisit quelle religion soutenir selon sa popularité",
-      "L'État peut subventionner certaines religions si elles sont très anciennes"
-    ],
-    answer: 1,
-    explanation: "❌ A. L'État favorise financièrement uniquement les religions qui lui donnent de l'argent - Faux. L'État ne favorise aucune religion, quelle que soit leur contribution financière.\n中：错误。国家不会因为宗教提供资金而偏袒任何宗教。\n\n✅ B. L'État ne reçoit ni ne donne de l'argent à aucune religion - Correct ! La laïcité impose que l'État ne finance ni ne soutienne financièrement aucune religion.\n中：正确。世俗原则要求国家不资助任何宗教，也不接受宗教资金。\n\n❌ C. L'État choisit quelle religion soutenir selon sa popularité - Faux. L'État ne doit soutenir aucune religion, même si elle est populaire.\n中：错误。国家不能根据宗教的受欢迎程度来支持某个宗教。\n\n❌ D. L'État peut subventionner certaines religions si elles sont très anciennes - Faux. L'ancienneté d'une religion ne justifie pas un financement public.\n中：错误。宗教是否古老不能作为国家资助的理由。"
-  },
-  {
-    id: "la0025",
-    type: "carte resident",
-    category: "Laïcité",
-    difficulté: "moyen",
-    typeQuestion: "examen original", // 有红色o标志
-    question: "La neutralité religieuse de l'État implique :",
-    options: [
-      "L'absence de croyance",
-      "L'impartialité",
-      "L'interdiction des religions",
-      "L'obligation de croire"
-    ],
-    answer: 1,
-    explanation: "❌ A. L'absence de croyance - Faux. La neutralité ne signifie pas que l'État doit être athée ou sans croyance.\n中：错误。中立并不意味着国家必须无神或不信仰。\n\n✅ B. L'impartialité - Correct ! La neutralité religieuse signifie que l'État doit être impartial envers toutes les religions.\n中：正确。宗教中立意味着国家对所有宗教保持公正、不偏袒。\n\n❌ C. L'interdiction des religions - Faux. La neutralité n'interdit pas les religions, elle interdit seulement leur influence sur l'État.\n中：错误。中立不禁止宗教，只是不允许宗教影响国家事务。\n\n❌ D. L'obligation de croire - Faux. La neutralité ne rend pas la croyance obligatoire.\n中：错误。中立不会强制信仰。"
-  },
-  // ==================== 入籍 Laïcité 补充 ====================
-
+  "id": "ds0082",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "difficile",
+  "typeQuestion": "examen original",
+  "question": "À quoi correspond la date du 14 juillet ?",
+  "options": [
+    "Le début de la Révolution française en 1789",
+    "L'adoption de la Déclaration des droits de l'homme et du citoyen en 1789",
+    "La proclamation de la Première République française en 1792",
+    "La fin de la Révolution française en 1799"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Le début de la Révolution française en 1789\nFR : Exact ! La prise de la Bastille le 14 juillet 1789 marque le début de la Révolution française.\n中：正确！1789年7月14日攻占巴士底狱，标志法国大革命开始。\n\nB) ❌ L'adoption de la Déclaration des droits de l'homme et du citoyen en 1789\nFR : La Déclaration a été adoptée le 26 août 1789, pas le 14 juillet.\n中：《人权与公民权宣言》是在1789年8月26日，而不是7月14日。\n\nC) ❌ La proclamation de la Première République française en 1792\nFR : La Première République a été proclamée le 22 septembre 1792.\n中：法国第一共和国成立于1792年9月22日。\n\nD) ❌ La fin de la Révolution française en 1799\nFR : La Révolution française s'est terminée en 1799 avec l'arrivée de Napoléon au pouvoir.\n中：法国大革命结束于1799年拿破仑上台。",
+  "question_zh": "7月14日对应什么？",
+  "question_en": "What does 14 July correspond to?",
+  "options_zh": [
+    "1789年法国大革命的开始",
+    "1789年《人权和公民权宣言》的通过",
+    "1792年法兰西第一共和国的宣告",
+    "1799年法国大革命的结束"
+  ],
+  "options_en": [
+    "The start of the French Revolution in 1789",
+    "The adoption of the Declaration of the Rights of Man and of the Citizen in 1789",
+    "The proclamation of the First French Republic in 1792",
+    "The end of the French Revolution in 1799"
+  ],
+  "explanation_en": "A) ✅\nEN: Exactly! The storming of the Bastille on 14 July 1789 marks the start of the French Revolution.\n\nB) ❌\nEN: The Declaration was adopted on 26 August 1789, not on 14 July.\n\nC) ❌\nEN: The First Republic was proclaimed on 22 September 1792.\n\nD) ❌\nEN: The French Revolution ended in 1799 with Napoleon coming to power."
+},
 {
-  id: "la0051",
-  type: "naturalisation",
-  category: "Laïcité",
-  difficulté: "difficile",
-  typeQuestion: "examen original",
-  question: "La laïcité en France a été influencée par quel courant de pensée ?",
-  options: [
+  "id": "ds0083",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Où peut-on voir la devise de la République ?",
+  "options": [
+    "Sur les actes de naissance",
+    "Sur les tickets de caisse des magasins",
+    "Sur les affiches publicitaires privées",
+    "Dans les bulletins de vote des élections uniquement"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Sur les actes de naissance\nFR : Correct ! La devise figure sur certains documents officiels comme les actes de naissance.\n中：正确。共和国格言出现在一些官方文件上，如出生证明。\n\nB) ❌ Sur les tickets de caisse des magasins\nFR : Faux. Les tickets de caisse sont privés et n'ont pas de valeur officielle.\n中：错误。商店小票是私人文件，不属于官方场所。\n\nC) ❌ Sur les affiches publicitaires privées\nFR : Faux. Les publicités privées ne sont pas des supports officiels.\n中：错误。私人广告不是官方载体。\n\nD) ❌ Dans les bulletins de vote des élections uniquement\nFR : Faux. La devise n'est pas limitée aux bulletins de vote.\n中：错误。共和国格言不仅仅出现在选票上。",
+  "question_zh": "在哪里可以看到共和国格言？",
+  "question_en": "Where can the motto of the Republic be seen?",
+  "options_zh": [
+    "在出生证明上",
+    "在商店的收据上",
+    "在私人广告海报上",
+    "仅在选举选票上"
+  ],
+  "options_en": [
+    "On birth certificates",
+    "On shop receipts",
+    "On private advertising posters",
+    "Only on election ballot papers"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The motto appears on certain official documents such as birth certificates.\n\nB) ❌\nEN: Wrong. Shop receipts are private and have no official value.\n\nC) ❌\nEN: Wrong. Private advertisements are not official media.\n\nD) ❌\nEN: Wrong. The motto is not limited to ballot papers."
+},
+{
+  "id": "ds0084",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Que signifie la liberté ?",
+  "options": [
+    "Peut insulter des inconnus",
+    "Peut exprimer ses idées à haute voix dans la rue",
+    "Peut publier tout sur les réseaux sociaux",
+    "Peut exprimer ses opinions dans le respect de la loi"
+  ],
+  "answer": 3,
+  "explanation": "A) ❌ Peut insulter des inconnus\nFR : Faux. Insulter les autres est interdit par la loi.\n中：错误。辱骂他人是违法的。\n\nB) ❌ Peut exprimer ses idées à haute voix dans la rue\nFR : Faux. C'est possible seulement si cela respecte la loi et les autres.\n中：错误。只有在不违法、不影响他人时才可以。\n\nC) ❌ Peut publier tout sur les réseaux sociaux\nFR : Faux. Les réseaux sociaux sont aussi soumis à la loi.\n中：错误。网络言论同样受法律约束。\n\nD) ✅ Peut exprimer ses opinions dans le respect de la loi\nFR : Correct ! La liberté existe dans le respect des règles.\n中：正确。自由是在法律允许范围内表达观点。",
+  "question_zh": "自由意味着什么？",
+  "question_en": "What does liberty mean?",
+  "options_zh": [
+    "可以侮辱陌生人",
+    "可以在街上大声表达自己的想法",
+    "可以在社交网络上发布一切",
+    "可以在尊重法律的前提下表达自己的意见"
+  ],
+  "options_en": [
+    "Being able to insult strangers",
+    "Being able to express one's ideas out loud in the street",
+    "Being able to publish anything on social networks",
+    "Being able to express one's opinions while respecting the law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Insulting others is prohibited by law.\n\nB) ❌\nEN: Wrong. This is possible only if it respects the law and other people.\n\nC) ❌\nEN: Wrong. Social networks are also subject to the law.\n\nD) ✅\nEN: Correct! Liberty exists within respect for the rules."
+},
+{
+  "id": "ds0085",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Que signifie la liberté ?",
+  "options": [
+    "Tout le monde est égal",
+    "Nous devons aider les autres",
+    "Nous pouvons faire ce que nous voulons sans tenir compte des autres",
+    "Nous pouvons faire ce que nous voulons tant que cela ne nuit pas aux autres et respecte la loi"
+  ],
+  "answer": 3,
+  "explanation": "A) ❌ Tout le monde est égal\nFR : Faux. Cela correspond à l'égalité, pas à la liberté.\n中：错误。这是平等的定义。\n\nB) ❌ Nous devons aider les autres\nFR : Faux. Cela correspond à la fraternité.\n中：错误。这是博爱的含义。\n\nC) ❌ Nous pouvons faire ce que nous voulons sans tenir compte des autres\nFR : Faux. La liberté ne doit pas nuire aux autres.\n中：错误。自由不能伤害他人。\n\nD) ✅ Nous pouvons faire ce que nous voulons tant que cela respecte la loi et les autres\nFR : Correct ! C'est la définition de la liberté en République.\n中：正确。自由是在尊重法律和他人的前提下。",
+  "question_zh": "自由意味着什么？",
+  "question_en": "What does liberty mean?",
+  "options_zh": [
+    "所有人都是平等的",
+    "我们必须帮助他人",
+    "我们可以做想做的事而不考虑他人",
+    "只要不伤害他人并尊重法律，我们可以做想做的事"
+  ],
+  "options_en": [
+    "Everyone is equal",
+    "We must help others",
+    "We can do what we want without regard for others",
+    "We can do what we want as long as it does not harm others and respects the law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. That corresponds to equality, not liberty.\n\nB) ❌\nEN: Wrong. That corresponds to fraternity.\n\nC) ❌\nEN: Wrong. Liberty must not harm others.\n\nD) ✅\nEN: Correct! That is the definition of liberty in the Republic."
+},
+{
+  "id": "ds0086",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "La liberté de circulation permet à toute personne de :",
+  "options": [
+    "Se déplacer librement sur le territoire",
+    "Choisir ses impôts",
+    "S'absenter de l'école",
+    "Voyager uniquement à l'étranger"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Se déplacer librement sur le territoire\nFR : Correct ! La liberté de circulation garantit à toute personne le droit de se déplacer librement sur le territoire français, que ce soit pour travailler, étudier ou se rendre dans un autre lieu.\n中：正确。行动自由保障每个人在法国境内自由移动的权利，无论是工作、学习还是前往其他地方。\n\nB) ❌ Choisir ses impôts\nFR : Faux. Le choix des impôts relève des lois fiscales, pas de la liberté de circulation.\n中：错误。税收规定由法律决定，不属于行动自由的范畴。\n\nC) ❌ S'absenter de l'école\nFR : Faux. L'obligation scolaire impose à tous les enfants de suivre l'école, indépendamment de la liberté de circulation.\n中：错误。义务教育要求儿童上学，行动自由不能成为逃学的理由。\n\nD) ❌ Voyager uniquement à l'étranger\nFR : Faux. La liberté de circulation concerne principalement le territoire national, pas uniquement les voyages internationaux.\n中：错误。行动自由主要涉及国内流动，而不仅限于出国旅行。",
+  "question_zh": "行动自由允许任何人：",
+  "question_en": "Freedom of movement allows everyone to:",
+  "options_zh": [
+    "在领土上自由出行",
+    "选择自己的税款",
+    "缺席学校",
+    "仅出国旅行"
+  ],
+  "options_en": [
+    "Move freely within the territory",
+    "Choose their taxes",
+    "Be absent from school",
+    "Travel only abroad"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Freedom of movement guarantees everyone the right to move freely within French territory, whether to work, study or go to another place.\n\nB) ❌\nEN: Wrong. The choice of taxes is governed by tax laws, not freedom of movement.\n\nC) ❌\nEN: Wrong. Compulsory schooling requires all children to attend school, regardless of freedom of movement.\n\nD) ❌\nEN: Wrong. Freedom of movement mainly concerns the national territory, not only international travel."
+},
+{
+  "id": "ds0087",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "simple",
+  "typeQuestion": "examen original",
+  "question": "Complétez ces paroles de la Marseillaise : \"Aux armes [...] ! Formez vos bataillons\"",
+  "options": [
+    "Citoyens",
+    "Patriotes",
+    "Soldats",
+    "Français"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Citoyens\nFR : Correct ! Le refrain célèbre l'engagement des citoyens pour défendre la patrie et former les bataillons révolutionnaires.\n中：正确。这句歌词呼吁公民团结起来保卫祖国，并组建革命队伍。\n\nB) ❌ Patriotes\nFR : Faux. Bien que proche en sens, le texte officiel dit « citoyens ».\n中：错误。虽然意思接近，但官方歌词使用的是\"citoyens\"。\n\nC) ❌ Soldats\nFR : Faux. Le mot exact n'est pas « soldats » mais « citoyens ».\n中：错误。歌词中使用的不是\"soldats\"，而是\"citoyens\"。\n\nD) ❌ Français\nFR : Faux. 官方歌词中使用的是\"citoyens\"，而不是\"français\"。\n中：错误。官方歌词中用的是\"citoyens\"，不是\"français\"。",
+  "question_zh": "补全《马赛曲》的歌词：“武装起来，[...]！组成你们的营队”",
+  "question_en": "Complete these words of La Marseillaise: \"Aux armes [...] ! Formez vos bataillons\"",
+  "options_zh": [
+    "公民们（Citoyens）",
+    "爱国者们（Patriotes）",
+    "士兵们（Soldats）",
+    "法国人们（Français）"
+  ],
+  "options_en": [
+    "Citoyens (citizens)",
+    "Patriotes (patriots)",
+    "Soldats (soldiers)",
+    "Français (French people)"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The refrain celebrates citizens' commitment to defend the homeland and form the revolutionary battalions.\n\nB) ❌\nEN: Wrong. Although close in meaning, the official text says \"citoyens\".\n\nC) ❌\nEN: Wrong. The exact word is not \"soldats\" but \"citoyens\".\n\nD) ❌\nEN: Wrong. The official lyrics use \"citoyens\", not \"français\"."
+},
+{
+  "id": "ds0088",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "simple",
+  "typeQuestion": "examen original",
+  "question": "Complétez les paroles de la Marseillaise : \"Allons enfants de la patrie [...]\"",
+  "options": [
+    "Le jour de gloire est arrivé",
+    "Chantons ensemble",
+    "À la victoire",
+    "Ensemble pour la France"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Le jour de gloire est arrivé\nFR : Correct ! Cette phrase emblématique est le début du refrain et symbolise l'appel à la défense de la nation et à la victoire.\n中：正确。这句经典歌词是副歌的开头，象征呼吁保卫国家和争取胜利。\n\nB) ❌ Chantons ensemble\nFR : Faux. Cette formulation ne figure pas dans le texte officiel.\n中：错误。歌词中没有\"Chantons ensemble\"这句话。\n\nC) ❌ À la victoire\nFR : Faux. Le sens est proche, mais la formule officielle est : « Le jour de gloire est arrivé ».\n\n中：错误。意思接近，但官方歌词是\"Le jour de gloire est arrivé\"。\n\nD) ❌ Ensemble pour la France\nFR : Faux. Ça ne fait pas partie des paroles officielles.\n中：错误。不是官方歌词的一部分。",
+  "question_zh": "补全《马赛曲》的歌词：“前进，祖国的儿女，[...]”",
+  "question_en": "Complete the words of La Marseillaise: \"Allons enfants de la patrie [...]\"",
+  "options_zh": [
+    "光荣的日子已经到来（Le jour de gloire est arrivé）",
+    "让我们一起歌唱",
+    "走向胜利",
+    "为了法国团结起来"
+  ],
+  "options_en": [
+    "Le jour de gloire est arrivé (the day of glory has arrived)",
+    "Let us sing together",
+    "To victory",
+    "Together for France"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! This emblematic phrase is the start of the refrain and symbolises the call to defend the nation and to victory.\n\nB) ❌\nEN: Wrong. This wording does not appear in the official text.\n\nC) ❌\nEN: Wrong. The meaning is close, but the official formula is: \"Le jour de gloire est arrivé\".\n\nD) ❌\nEN: Wrong. This is not part of the official lyrics."
+},
+{
+  "id": "ds0089",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Les impôts permettent de financer les dépenses publiques. Quelle proposition est correcte ?",
+  "options": [
+    "Ils servent à financer les services publics",
+    "Ils servent uniquement à payer les fonctionnaires",
+    "Ils sont facultatifs",
+    "Ils financent seulement l'armée"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Ils servent à financer les services publics\nFR : Correct ! Les impôts permettent de financer l'éducation, la santé, la sécurité, les routes et d'autres services essentiels pour la société.\n中：正确。税收用于资助教育、医疗、安全、道路等社会必需服务。\n\nB) ❌ Ils servent uniquement à payer les fonctionnaires\nFR : Faux. Les impôts servent à financer l'ensemble des dépenses publiques, pas seulement les salaires des fonctionnaires.\n中：错误。税收用于资助所有公共支出，而不仅仅是公务员工资。\n\nC) ❌ Ils sont facultatifs\nFR : Faux. Payer des impôts est une obligation légale pour tous ceux qui remplissent les conditions fiscales.\n中：错误。缴税是法律规定的义务，不是可选择的。\n\nD) ❌ Ils financent seulement l'armée\nFR : Faux. Les impôts financent l'ensemble des dépenses publiques, pas seulement l'armée.\n中：错误。税收资助所有公共支出，而不仅仅是军队。",
+  "question_zh": "税收用于为公共支出提供资金。哪种说法正确？",
+  "question_en": "Taxes are used to finance public spending. Which statement is correct?",
+  "options_zh": [
+    "它们用于为公共服务提供资金",
+    "它们仅用于支付公务员",
+    "它们是可选的",
+    "它们仅为军队提供资金"
+  ],
+  "options_en": [
+    "They are used to finance public services",
+    "They are used only to pay civil servants",
+    "They are optional",
+    "They finance only the army"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Taxes finance education, health, security, roads and other essential services for society.\n\nB) ❌\nEN: Wrong. Taxes finance all public spending, not only civil servants' salaries.\n\nC) ❌\nEN: Wrong. Paying taxes is a legal obligation for all those who meet the tax conditions.\n\nD) ❌\nEN: Wrong. Taxes finance all public spending, not only the army."
+},
+{
+  "id": "ds0090",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Les impôts permettent de financer les dépenses publiques. Quelle proposition est correcte ?",
+  "options": [
+    "C'est une manifestation de la fraternité",
+    "C'est une manifestation de l'égalité",
+    "C'est une manifestation de la liberté",
+    "C'est une manifestation de la monarchie"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ C'est une manifestation de la fraternité\nFR : Correct ! En contribuant aux impôts, chacun participe à la solidarité nationale : l'argent sert à aider ceux qui en ont besoin et à financer les services pour tous.\n中：正确。缴税体现了博爱精神：每个人都为国家的团结作贡献，税款用于帮助有需要的人和资助公共服务。\n\nB) ❌ C'est une manifestation de l'égalité\nFR : Faux. L'impôt ne garantit pas que tout le monde soit égal, bien que certains impôts progressifs visent à réduire les inégalités.\n中：错误。税收本身不保证人人平等，虽然某些累进税有助于缩小差距。\n\nC) ❌ C'est une manifestation de la liberté\nFR : Faux. Payer des impôts est une obligation légale, pas un exercice direct de liberté individuelle.\n中：错误。缴税是法律义务，不是直接体现个人自由。\n\nD) ❌ C'est une manifestation de la monarchie\nFR : Faux. Les impôts financent l'État républicain, pas une monarchie.\n中：错误。税收用于资助共和制国家，而不是君主制。",
+  "question_zh": "税收用于为公共支出提供资金。哪种说法正确？",
+  "question_en": "Taxes are used to finance public spending. Which statement is correct?",
+  "options_zh": [
+    "这是博爱的体现",
+    "这是平等的体现",
+    "这是自由的体现",
+    "这是君主制的体现"
+  ],
+  "options_en": [
+    "It is a manifestation of fraternity",
+    "It is a manifestation of equality",
+    "It is a manifestation of liberty",
+    "It is a manifestation of monarchy"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! By contributing through taxes, everyone takes part in national solidarity: the money is used to help those in need and to finance services for all.\n\nB) ❌\nEN: Wrong. Tax does not guarantee that everyone is equal, although some progressive taxes aim to reduce inequalities.\n\nC) ❌\nEN: Wrong. Paying taxes is a legal obligation, not a direct exercise of individual liberty.\n\nD) ❌\nEN: Wrong. Taxes finance the republican State, not a monarchy."
+},
+{
+  "id": "ds0091",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quelle est la couleur du bonnet porté par Marianne sur certains timbres ?",
+  "options": [
+    "Bleu",
+    "Rouge",
+    "Blanc",
+    "Vert"
+  ],
+  "answer": 1,
+  "explanation": "A) ❌ Bleu\nFR : Faux. Le bonnet phrygien de Marianne n'est pas bleu.\n中：错误。玛丽安（Marianne）佩戴的自由帽不是蓝色的。\n\nB) ✅ Rouge\nFR : Correct ! Sur de nombreux timbres et représentations officielles, Marianne porte un bonnet phrygien rouge, symbole de la liberté et de la Révolution française.\n中：正确。在许多邮票和官方形象中，玛丽安佩戴红色的自由帽，象征自由和法国大革命精神。\n\nC) ❌ Blanc\nFR : Faux. Le bonnet phrygien n'est pas blanc ; le blanc peut apparaître ailleurs dans le drapeau tricolore mais pas sur le bonnet de Marianne.\n中：错误。自由帽不是白色的；白色可能出现在三色旗中，但不是玛丽安的帽子颜色。\n\nD) ❌ Vert\nFR : Faux. Le vert n'est pas associé au bonnet de Marianne.\n中：错误。绿色与玛丽安的帽子无关。",
+  "question_zh": "玛丽安娜（Marianne）在某些邮票上戴的帽子是什么颜色？",
+  "question_en": "What colour is the cap worn by Marianne on some stamps?",
+  "options_zh": [
+    "蓝色",
+    "红色",
+    "白色",
+    "绿色"
+  ],
+  "options_en": [
+    "Blue",
+    "Red",
+    "White",
+    "Green"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Marianne's Phrygian cap is not blue.\n\nB) ✅\nEN: Correct! On many stamps and official representations, Marianne wears a red Phrygian cap, a symbol of liberty and the French Revolution.\n\nC) ❌\nEN: Wrong. The Phrygian cap is not white; white may appear elsewhere in the tricolour flag but not on Marianne's cap.\n\nD) ❌\nEN: Wrong. Green is not associated with Marianne's cap."
+},
+{
+  "id": "ds0092",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans une démocratie, tous les citoyens :",
+  "options": [
+    "Ont les mêmes droits",
+    "Ont le même revenu",
+    "Peuvent imposer leurs idées",
+    "Sont soumis à une religion obligatoire"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Ont les mêmes droits\nFR : Correct ! Dans une démocratie, tous les citoyens sont égaux devant la loi et disposent des mêmes droits fondamentaux, indépendamment de leur richesse, religion ou statut social.\n中：正确。在民主国家，所有公民在法律面前平等，享有相同的基本权利，与财富、宗教或社会地位无关。\n\nB) ❌ Ont le même revenu\nFR : Faux. La démocratie ne signifie pas que tous doivent avoir le même revenu ; elle garantit l'égalité des droits, pas l'égalité économique.\n中：错误。民主不意味着所有人的收入都相同，它保障的是权利平等，而非经济平等。\n\nC) ❌ Peuvent imposer leurs idées\nFR : Faux. Dans une démocratie, chacun peut exprimer ses idées, mais personne ne peut les imposer aux autres.\n中：错误。在民主国家，每个人可以表达自己的观点，但不能强制他人接受。\n\nD) ❌ Sont soumis à une religion obligatoire\nFR : Faux. La démocratie garantit la liberté de conscience et aucune religion n'est obligatoire.\n中：错误。民主保障信仰自由，没有强制宗教。",
+  "question_zh": "在民主制度中，所有公民：",
+  "question_en": "In a democracy, all citizens:",
+  "options_zh": [
+    "拥有相同的权利",
+    "拥有相同的收入",
+    "可以强加自己的想法",
+    "必须信奉一种强制性宗教"
+  ],
+  "options_en": [
+    "Have the same rights",
+    "Have the same income",
+    "Can impose their ideas",
+    "Are subject to a compulsory religion"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! In a democracy, all citizens are equal before the law and have the same fundamental rights, regardless of their wealth, religion or social status.\n\nB) ❌\nEN: Wrong. Democracy does not mean that everyone must have the same income; it guarantees equality of rights, not economic equality.\n\nC) ❌\nEN: Wrong. In a democracy, everyone can express their ideas, but no one can impose them on others.\n\nD) ❌\nEN: Wrong. Democracy guarantees freedom of conscience and no religion is compulsory."
+},
+{
+  "id": "ds0093",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Les impôts servent à :",
+  "options": [
+    "Financer les services publics",
+    "Financer seulement les fonctionnaires",
+    "Financer seulement l'armée",
+    "Ne sont pas obligatoires"
+  ],
+  "answer": 0,
+  "explanation": "A) ✅ Financer les services publics\nFR : Correct.\nLes impôts permettent de financer les services publics et les dépenses de l'État.\n中：正确。\n税收用于资助公共服务和国家支出。\n\nB) ❌ Financer seulement les fonctionnaires\nFR : Faux.\nLes impôts financent beaucoup plus que les seuls fonctionnaires.\n中：错误。\n税收不仅用于支付公职人员，还用于其他公共支出。\n\nC) ❌ Financer seulement l'armée\nFR : Faux.\nL'armée est financée par les impôts, mais ce n'est pas la seule dépense.\n中：错误。\n军队是税收支出的一部分，但不是唯一用途。\n\nD) ❌ Ne sont pas obligatoires\nFR : Faux.\nLe paiement des impôts est obligatoire selon la loi.\n中：错误。\n缴纳税款是法律规定的义务。",
+  "question_zh": "税收用于：",
+  "question_en": "Taxes are used to:",
+  "options_zh": [
+    "为公共服务提供资金",
+    "仅为公务员提供资金",
+    "仅为军队提供资金",
+    "不是强制的"
+  ],
+  "options_en": [
+    "Finance public services",
+    "Finance only civil servants",
+    "Finance only the army",
+    "They are not compulsory"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct. Taxes finance public services and State spending.\n\nB) ❌\nEN: Wrong. Taxes finance much more than civil servants alone.\n\nC) ❌\nEN: Wrong. The army is financed by taxes, but it is not the only expenditure.\n\nD) ❌\nEN: Wrong. Payment of taxes is compulsory under the law."
+},
+{
+  "id": "ds0094",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Pour protéger les citoyens contre les discriminations, l'État :",
+  "options": [
+    "Encourage que les hommes et les femmes aient des salaires différents",
+    "Sanctionne les actes de discrimination",
+    "Ne fait rien",
+    "Favorise certaines personnes selon leur origine"
+  ],
+  "answer": 1,
+  "explanation": "A) ❌ Encourage que les hommes et les femmes aient des salaires différents\nFR : Faux.\nL'État ne peut pas encourager des inégalités salariales entre hommes et femmes.\n中：错误。\n国家不会鼓励男女工资差异。\n\nB) ✅ Sanctionne les actes de discrimination\nFR : Correct.\nL'État sanctionne les discriminations pour protéger l'égalité des citoyens.\n中：正确。\n国家对歧视行为进行处罚，以保护公民平等权利。\n\nC) ❌ Ne fait rien\nFR : Faux.\nL'État agit contre les discriminations par la loi et les sanctions.\n中：错误。\n国家不会对歧视行为置之不理，而是通过法律进行干预。\n\nD) ❌ Favorise certaines personnes selon leur origine\nFR : Faux.\nL'État ne doit pas favoriser des personnes selon leur origine, cela serait discriminatoire.\n中：错误。\n国家不能根据出身偏袒某些人，否则就是歧视。",
+  "question_zh": "为了保护公民免受歧视，国家：",
+  "question_en": "To protect citizens against discrimination, the State:",
+  "options_zh": [
+    "鼓励男女工资不同",
+    "惩罚歧视行为",
+    "什么都不做",
+    "根据出身优待某些人"
+  ],
+  "options_en": [
+    "Encourages men and women to have different salaries",
+    "Sanctions acts of discrimination",
+    "Does nothing",
+    "Favours certain people according to their origin"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The State cannot encourage pay inequalities between men and women.\n\nB) ✅\nEN: Correct. The State sanctions discrimination to protect citizens' equality.\n\nC) ❌\nEN: Wrong. The State acts against discrimination through law and sanctions.\n\nD) ❌\nEN: Wrong. The State must not favour people according to their origin; that would be discriminatory."
+},
+{
+  "id": "ds0095",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "La République est dite « sociale » car elle :",
+  "options": [
+    "Favorise une classe",
+    "Protège les plus fragiles",
+    "Interdit le travail",
+    "Supprime les impôts"
+  ],
+  "answer": 1,
+  "explanation": "A) ❌ Favorise une classe\nFR : Faux.\nLa République sociale ne favorise pas une classe en particulier.\n中：错误。\n社会共和国不偏袒任何特定阶层。\n\nB) ✅ Protège les plus fragiles\nFR : Correct.\nLa République dite sociale vise à protéger les personnes les plus vulnérables.\n中：正确。\n社会共和国旨在保护最脆弱的人群。\n\nC) ❌ Interdit le travail\nFR : Faux.\nLa République ne prohibe pas le travail.\n中：错误。\n共和国不禁止工作。\n\nD) ❌ Supprime les impôts\nFR : Faux.\nLa République ne supprime pas les impôts.\n中：错误。\n共和国不会取消税收。",
+  "question_zh": "共和国被称为“社会的”，因为它：",
+  "question_en": "The Republic is said to be \"social\" because it:",
+  "options_zh": [
+    "优待某个阶级",
+    "保护最脆弱的人",
+    "禁止工作",
+    "取消税收"
+  ],
+  "options_en": [
+    "Favours one class",
+    "Protects the most vulnerable",
+    "Prohibits work",
+    "Abolishes taxes"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The social Republic does not favour any particular class.\n\nB) ✅\nEN: Correct. The Republic described as social aims to protect the most vulnerable people.\n\nC) ❌\nEN: Wrong. The Republic does not prohibit work.\n\nD) ❌\nEN: Wrong. The Republic does not abolish taxes."
+},
+{
+  "id": "ds0096",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "La liberté d'opinion est :",
+  "options": [
+    "Interdite",
+    "Garantie",
+    "Réservée aux adultes",
+    "Soumise à autorisation"
+  ],
+  "answer": 1,
+  "explanation": "A) ❌ Interdite\nFR : Faux.\nLa liberté d'opinion n'est pas interdite.\n中：错误。\n观点自由不是禁止的。\n\nB) ✅ Garantie\nFR : Correct.\nLa liberté d'opinion est garantie par la loi.\n中：正确。\n观点自由受法律保障。\n\nC) ❌ Réservée aux adultes\nFR : Faux.\nLa liberté d'opinion ne dépend pas uniquement de l'âge.\n中：错误。\n观点自由不只限于成年人。\n\nD) ❌ Soumise à autorisation\nFR : Faux.\nLa liberté d'opinion n'exige pas d'autorisation.\n中：错误。\n观点自由不需要许可。",
+  "question_zh": "意见自由是：",
+  "question_en": "Freedom of opinion is:",
+  "options_zh": [
+    "被禁止的",
+    "受到保障的",
+    "仅限成年人",
+    "须经授权"
+  ],
+  "options_en": [
+    "Prohibited",
+    "Guaranteed",
+    "Reserved for adults",
+    "Subject to authorisation"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Freedom of opinion is not prohibited.\n\nB) ✅\nEN: Correct. Freedom of opinion is guaranteed by law.\n\nC) ❌\nEN: Wrong. Freedom of opinion does not depend solely on age.\n\nD) ❌\nEN: Wrong. Freedom of opinion does not require authorisation."
+},
+{
+  "id": "la0020",
+  "type": "carte resident",
+  "category": "Laïcité",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Concernant la pratique de la religion, quelle proposition est correcte ?",
+  "options": [
+    "Il est interdit d'exprimer ses convictions religieuses en public",
+    "Chacun peut pratiquer la religion de son choix ou ne pas en pratiquer",
+    "Tout le monde doit pratiquer la même religion",
+    "La famille doit avoir la même religion"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Il est interdit d'exprimer ses convictions religieuses en public - Faux. La liberté religieuse permet à chacun d'exprimer ses convictions dans le respect des lois et de l'ordre public.\n中：错误。宗教自由允许每个人在法律和公共秩序允许的范围内表达自己的宗教信仰。\n\n✅ B. Chacun peut pratiquer la religion de son choix ou ne pas en pratiquer - Correct ! La laïcité et la liberté de conscience garantissent le droit de croire, de ne pas croire, ou de choisir sa religion librement, sans contrainte de l'État ou de la famille.\n中：正确。世俗原则和良心自由保障每个人有权信仰、无信仰，或自由选择自己的宗教，不受国家或家庭强制。\n\n❌ C. Tout le monde doit pratiquer la même religion - Faux. La République française est laïque et interdit toute obligation religieuse uniforme pour tous.\n中：错误。法国是世俗国家，不允许对所有人统一强制信仰某种宗教。\n\n❌ D. La famille doit avoir la même religion - Faux. Les membres d'une même famille sont libres de croire ou ne pas croire selon leurs choix personnels.\n中：错误。同一家人中的每个人都可以根据个人选择自由决定是否信仰宗教。",
+  "question_zh": "关于宗教实践，哪种说法正确？",
+  "question_en": "Concerning the practice of religion, which statement is correct?",
+  "options_zh": [
+    "禁止在公共场合表达宗教信仰",
+    "每个人都可以信奉自己选择的宗教或不信奉任何宗教",
+    "所有人都必须信奉同一种宗教",
+    "家庭必须信奉同一种宗教"
+  ],
+  "options_en": [
+    "It is forbidden to express one's religious beliefs in public",
+    "Everyone can practise the religion of their choice or practise none",
+    "Everyone must practise the same religion",
+    "The family must have the same religion"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Religious freedom allows everyone to express their beliefs while respecting the law and public order.\n\nB) ✅\nEN: Correct! Secularism (laïcité) and freedom of conscience guarantee the right to believe, not to believe, or to choose one's religion freely, without constraint from the State or the family.\n\nC) ❌\nEN: Wrong. The French Republic is secular and prohibits any uniform religious obligation for all.\n\nD) ❌\nEN: Wrong. Members of the same family are free to believe or not believe according to their personal choices."
+},
+{
+  "id": "la0021",
+  "type": "carte resident",
+  "category": "Laïcité",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quel droit est garanti par la laïcité ?",
+  "options": [
+    "Liberté de conscience et de ne pas adhérer à une religion",
+    "Ne pas payer d'impôts",
+    "Travailler moins",
+    "Ne pas respecter la loi"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Liberté de conscience et de ne pas adhérer à une religion - Correct ! La laïcité garantit à chaque personne la liberté de croire ou de ne pas croire, et assure la neutralité de l'État vis-à-vis des religions. Cela signifie que chacun peut pratiquer sa religion librement, ou choisir de ne pas en avoir, sans subir de pression ou de discrimination.\n中：正确。世俗原则保障每个人有信仰或不信仰的自由，并确保国家对宗教保持中立。这意味着每个人可以自由地信仰宗教，也可以选择不信仰，而不受到任何压力或歧视。\n\n❌ B. Ne pas payer d'impôts - Faux. La laïcité ne concerne pas les obligations fiscales ; elle ne dispense pas des impôts.\n中：错误。世俗原则不涉及缴税义务，不能免税。\n\n❌ C. Travailler moins - Faux. La laïcité ne modifie pas les règles du travail ou du temps de travail.\n中：错误。世俗原则不会改变工作时间或工作规定。\n\n❌ D. Ne pas respecter la loi - Faux. La liberté de conscience doit toujours s'exercer dans le respect de la loi. La laïcité ne permet pas de violer les lois.\n中：错误。信仰自由必须在遵守法律的前提下行使，世俗原则不允许违法行为。",
+  "question_zh": "世俗原则（laïcité）保障哪项权利？",
+  "question_en": "What right is guaranteed by secularism (laïcité)?",
+  "options_zh": [
+    "良心自由以及不信奉任何宗教的自由",
+    "不纳税",
+    "少工作",
+    "不遵守法律"
+  ],
+  "options_en": [
+    "Freedom of conscience and of not adhering to a religion",
+    "Not paying taxes",
+    "Working less",
+    "Not respecting the law"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Secularism guarantees everyone freedom to believe or not to believe, and ensures the State's neutrality towards religions. This means everyone can practise their religion freely, or choose not to have one, without pressure or discrimination.\n\nB) ❌\nEN: Wrong. Secularism does not concern tax obligations; it does not exempt anyone from taxes.\n\nC) ❌\nEN: Wrong. Secularism does not change the rules on work or working time.\n\nD) ❌\nEN: Wrong. Freedom of conscience must always be exercised in respect of the law. Secularism does not allow breaking the law."
+},
+{
+  "id": "la0022",
+  "type": "carte resident",
+  "category": "Laïcité",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Qu'est ce qui est interdit par la Charte de la laïcité à l'école ?",
+  "options": [
+    "Porter des signes religieux très visibles",
+    "Apprendre à lire",
+    "Faire du sport",
+    "Manger à la cantine"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Porter des signes religieux très visibles - Correct ! La Charte de la laïcité à l'école interdit aux élèves de porter des signes religieux ostensibles (comme le voile, la kippa ou de grandes croix) afin de préserver la neutralité de l'école et le respect de la liberté de conscience de tous les élèves.\n中：正确。学校世俗宪章禁止学生佩戴明显宗教标志（如头巾、小圆帽或大十字架），以维护学校中立，并尊重所有学生的信仰自由。\n\n❌ B. Apprendre à lire - Faux. La lecture fait partie du programme scolaire obligatoire et n'a aucun lien avec la laïcité.\n中：错误。阅读是学校的必修课程，与世俗原则无关。\n\n❌ C. Faire du sport - Faux. Les élèves peuvent pratiquer le sport, même dans le cadre de cours mixtes, tant que cela respecte les règles de neutralité et d'égalité.\n中：错误。学生可以参加体育活动，即便男女混合，只要遵守中立和平等原则。\n\n❌ D. Manger à la cantine - Faux. Les repas à la cantine ne sont pas interdits ; certaines adaptations sont possibles pour respecter les convictions religieuses (repas sans porc, etc.).\n中：错误。学生可以在食堂用餐，必要时可根据宗教信仰进行饮食调整（如不吃猪肉等）。",
+  "question_zh": "《学校世俗宪章》禁止什么？",
+  "question_en": "What is prohibited by the Charter of Secularism at school?",
+  "options_zh": [
+    "佩戴非常显眼的宗教标志",
+    "学习阅读",
+    "做运动",
+    "在食堂吃饭"
+  ],
+  "options_en": [
+    "Wearing very visible religious symbols",
+    "Learning to read",
+    "Doing sport",
+    "Eating in the canteen"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The Charter of Secularism at school prohibits pupils from wearing ostentatious religious symbols (such as the veil, the kippah or large crosses) in order to preserve the school's neutrality and respect for all pupils' freedom of conscience.\n\nB) ❌\nEN: Wrong. Reading is part of the compulsory school curriculum and has no connection with secularism.\n\nC) ❌\nEN: Wrong. Pupils can do sport, including in mixed classes, as long as this respects the rules of neutrality and equality.\n\nD) ❌\nEN: Wrong. Meals in the canteen are not prohibited; some adaptations are possible to respect religious beliefs (meals without pork, etc.)."
+},
+{
+  "id": "la0023",
+  "type": "carte resident",
+  "category": "Laïcité",
+  "difficulté": "difficile",
+  "typeQuestion": "examen original",
+  "question": "En application de la laïcité, que doit respecter un agent public ?",
+  "options": [
+    "Porter ses convictions religieuses",
+    "Être neutre vis-à-vis des usagers",
+    "Faire la promotion d'une religion",
+    "Imposer sa religion"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Porter ses convictions religieuses - Faux. Un agent public ne doit pas afficher ses convictions religieuses pendant l'exercice de ses fonctions afin de respecter la neutralité du service public.\n中：错误。公职人员在履行职务期间不得展示个人宗教信仰，以维护公共服务的中立性。\n\n✅ B. Être neutre vis-à-vis des usagers - Correct ! La laïcité impose aux agents publics d'être neutres envers les usagers : ils doivent traiter chacun de manière égale, sans favoritisme ni discrimination liée à la religion.\n中：正确。世俗原则要求公职人员对服务对象保持中立：平等对待每个人，不因宗教信仰偏袒或歧视任何人。\n\n❌ C. Faire la promotion d'une religion - Faux. L'État est neutre, donc un agent public ne doit promouvoir aucune religion.\n中：错误。国家保持中立，公职人员不得推广任何宗教。\n\n❌ D. Imposer sa religion - Faux. Il est strictement interdit d'imposer sa religion à des usagers ou collègues.\n中：错误。禁止将个人宗教强加给服务对象或同事。",
+  "question_zh": "根据世俗原则，公职人员必须遵守什么？",
+  "question_en": "Under secularism, what must a public official respect?",
+  "options_zh": [
+    "佩戴其宗教信仰标志",
+    "对服务对象保持中立",
+    "宣传一种宗教",
+    "强加自己的宗教"
+  ],
+  "options_en": [
+    "Displaying their religious beliefs",
+    "Being neutral towards users",
+    "Promoting a religion",
+    "Imposing their religion"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A public official must not display their religious beliefs while performing their duties, in order to respect the neutrality of the public service.\n\nB) ✅\nEN: Correct! Secularism requires public officials to be neutral towards users: they must treat everyone equally, without favouritism or discrimination linked to religion.\n\nC) ❌\nEN: Wrong. The State is neutral, so a public official must not promote any religion.\n\nD) ❌\nEN: Wrong. It is strictly forbidden to impose one's religion on users or colleagues."
+},
+{
+  "id": "la0024",
+  "type": "carte resident",
+  "category": "Laïcité",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "La neutralité de l'État selon la laïcité signifie :",
+  "options": [
+    "L'État favorise financièrement uniquement les religions qui lui donnent de l'argent",
+    "L'État ne reçoit ni ne donne de l'argent à aucune religion",
+    "L'État choisit quelle religion soutenir selon sa popularité",
+    "L'État peut subventionner certaines religions si elles sont très anciennes"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'État favorise financièrement uniquement les religions qui lui donnent de l'argent - Faux. L'État ne favorise aucune religion, quelle que soit leur contribution financière.\n中：错误。国家不会因为宗教提供资金而偏袒任何宗教。\n\n✅ B. L'État ne reçoit ni ne donne de l'argent à aucune religion - Correct ! La laïcité impose que l'État ne finance ni ne soutienne financièrement aucune religion.\n中：正确。世俗原则要求国家不资助任何宗教，也不接受宗教资金。\n\n❌ C. L'État choisit quelle religion soutenir selon sa popularité - Faux. L'État ne doit soutenir aucune religion, même si elle est populaire.\n中：错误。国家不能根据宗教的受欢迎程度来支持某个宗教。\n\n❌ D. L'État peut subventionner certaines religions si elles sont très anciennes - Faux. L'ancienneté d'une religion ne justifie pas un financement public.\n中：错误。宗教是否古老不能作为国家资助的理由。",
+  "question_zh": "世俗原则下的国家中立意味着：",
+  "question_en": "The neutrality of the State under secularism means:",
+  "options_zh": [
+    "国家仅在财政上优待给它钱的宗教",
+    "国家既不接受也不给予任何宗教钱财",
+    "国家根据受欢迎程度选择支持哪种宗教",
+    "如果某些宗教非常古老，国家可以资助它们"
+  ],
+  "options_en": [
+    "The State financially favours only religions that give it money",
+    "The State neither receives nor gives money to any religion",
+    "The State chooses which religion to support according to its popularity",
+    "The State can subsidise certain religions if they are very old"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The State favours no religion, whatever their financial contribution.\n\nB) ✅\nEN: Correct! Secularism requires that the State neither finance nor financially support any religion.\n\nC) ❌\nEN: Wrong. The State must support no religion, even if it is popular.\n\nD) ❌\nEN: Wrong. The age of a religion does not justify public funding."
+},
+{
+  "id": "la0025",
+  "type": "carte resident",
+  "category": "Laïcité",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "La neutralité religieuse de l'État implique :",
+  "options": [
+    "L'absence de croyance",
+    "L'impartialité",
+    "L'interdiction des religions",
+    "L'obligation de croire"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'absence de croyance - Faux. La neutralité ne signifie pas que l'État doit être athée ou sans croyance.\n中：错误。中立并不意味着国家必须无神或不信仰。\n\n✅ B. L'impartialité - Correct ! La neutralité religieuse signifie que l'État doit être impartial envers toutes les religions.\n中：正确。宗教中立意味着国家对所有宗教保持公正、不偏袒。\n\n❌ C. L'interdiction des religions - Faux. La neutralité n'interdit pas les religions, elle interdit seulement leur influence sur l'État.\n中：错误。中立不禁止宗教，只是不允许宗教影响国家事务。\n\n❌ D. L'obligation de croire - Faux. La neutralité ne rend pas la croyance obligatoire.\n中：错误。中立不会强制信仰。",
+  "question_zh": "国家的宗教中立意味着：",
+  "question_en": "The State's religious neutrality implies:",
+  "options_zh": [
+    "没有信仰",
+    "公正无偏",
+    "禁止宗教",
+    "必须信仰"
+  ],
+  "options_en": [
+    "Absence of belief",
+    "Impartiality",
+    "Prohibition of religions",
+    "Obligation to believe"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Neutrality does not mean that the State must be atheist or without belief.\n\nB) ✅\nEN: Correct! Religious neutrality means that the State must be impartial towards all religions.\n\nC) ❌\nEN: Wrong. Neutrality does not prohibit religions; it only prohibits their influence over the State.\n\nD) ❌\nEN: Wrong. Neutrality does not make belief compulsory."
+},
+{
+  "id": "la0051",
+  "type": "naturalisation",
+  "category": "Laïcité",
+  "difficulté": "difficile",
+  "typeQuestion": "examen original",
+  "question": "La laïcité en France a été influencée par quel courant de pensée ?",
+  "options": [
     "Le monarchisme",
     "Les Lumières (Voltaire, Rousseau)",
     "Le romantisme",
     "Le positivisme"
   ],
-  answer: 1,
-  explanation: `❌ A. Le monarchisme
-FR : Faux. Le monarchisme défend la monarchie, pas la laïcité.
-中：错误。君主主义捍卫君主制，而非世俗原则。
-
-✅ B. Les Lumières (Voltaire, Rousseau)
-FR : Correct ! Les philosophes des Lumières ont défendu la liberté de conscience et la tolérance.
-中：正确！启蒙思想家捍卫信仰自由和宽容。
-
-❌ C. Le romantisme
-FR : Faux. Le romantisme est un mouvement littéraire et artistique.
-中：错误。浪漫主义是文学艺术运动。
-
-❌ D. Le positivisme
-FR : Faux. Le positivisme est une philosophie scientifique, pas directement liée à la laïcité.
-中：错误。实证主义是一种科学哲学，与世俗原则无直接关系。`
+  "answer": 1,
+  "explanation": "❌ A. Le monarchisme\nFR : Faux. Le monarchisme défend la monarchie, pas la laïcité.\n中：错误。君主主义捍卫君主制，而非世俗原则。\n\n✅ B. Les Lumières (Voltaire, Rousseau)\nFR : Correct ! Les philosophes des Lumières ont défendu la liberté de conscience et la tolérance.\n中：正确！启蒙思想家捍卫信仰自由和宽容。\n\n❌ C. Le romantisme\nFR : Faux. Le romantisme est un mouvement littéraire et artistique.\n中：错误。浪漫主义是文学艺术运动。\n\n❌ D. Le positivisme\nFR : Faux. Le positivisme est une philosophie scientifique, pas directement liée à la laïcité.\n中：错误。实证主义是一种科学哲学，与世俗原则无直接关系。",
+  "question_zh": "法国的世俗原则受哪个思想流派影响？",
+  "question_en": "Secularism in France was influenced by which school of thought?",
+  "options_zh": [
+    "君主主义",
+    "启蒙思想（伏尔泰、卢梭）",
+    "浪漫主义",
+    "实证主义"
+  ],
+  "options_en": [
+    "Monarchism",
+    "The Enlightenment (Voltaire, Rousseau)",
+    "Romanticism",
+    "Positivism"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Monarchism defends monarchy, not secularism.\n\nB) ✅\nEN: Correct! The Enlightenment philosophers defended freedom of conscience and tolerance.\n\nC) ❌\nEN: Wrong. Romanticism is a literary and artistic movement.\n\nD) ❌\nEN: Wrong. Positivism is a scientific philosophy, not directly linked to secularism."
 },
-
 {
-  id: "la0052",
-  type: "naturalisation",
-  category: "Laïcité",
-  difficulté: "difficile",
-  typeQuestion: "examen original",
-  question: "Quel article de la Constitution française mentionne explicitement la laïcité ?",
-  options: [
+  "id": "la0052",
+  "type": "naturalisation",
+  "category": "Laïcité",
+  "difficulté": "difficile",
+  "typeQuestion": "examen original",
+  "question": "Quel article de la Constitution française mentionne explicitement la laïcité ?",
+  "options": [
     "L'article 1er",
     "L'article 2",
     "L'article 3",
     "L'article 4"
   ],
-  answer: 0,
-  explanation: `✅ A. L'article 1er
-FR : Correct ! L'article 1er dispose : "La France est une République indivisible, laïque, démocratique et sociale."
-中：正确！第1条规定："法国是一个不可分割、世俗、民主和社会的共和国。"
-
-❌ B. L'article 2
-FR : Faux. L'article 2 concerne la langue, le drapeau, la devise et l'hymne.
-中：错误。第2条涉及语言、国旗、格言和国歌。
-
-❌ C. L'article 3
-FR : Faux. L'article 3 concerne la souveraineté nationale.
-中：错误。第3条涉及国家主权。
-
-❌ D. L'article 4
-FR : Faux. L'article 4 concerne les partis politiques.
-中：错误。第4条涉及政党。`
+  "answer": 0,
+  "explanation": "✅ A. L'article 1er\nFR : Correct ! L'article 1er dispose : \"La France est une République indivisible, laïque, démocratique et sociale.\"\n中：正确！第1条规定：\"法国是一个不可分割、世俗、民主和社会的共和国。\"\n\n❌ B. L'article 2\nFR : Faux. L'article 2 concerne la langue, le drapeau, la devise et l'hymne.\n中：错误。第2条涉及语言、国旗、格言和国歌。\n\n❌ C. L'article 3\nFR : Faux. L'article 3 concerne la souveraineté nationale.\n中：错误。第3条涉及国家主权。\n\n❌ D. L'article 4\nFR : Faux. L'article 4 concerne les partis politiques.\n中：错误。第4条涉及政党。",
+  "question_zh": "法国宪法哪一条明确提及世俗原则？",
+  "question_en": "Which article of the French Constitution explicitly mentions secularism?",
+  "options_zh": [
+    "第1条",
+    "第2条",
+    "第3条",
+    "第4条"
+  ],
+  "options_en": [
+    "Article 1",
+    "Article 2",
+    "Article 3",
+    "Article 4"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Article 1 provides: \"France is an indivisible, secular, democratic and social Republic.\"\n\nB) ❌\nEN: Wrong. Article 2 concerns the language, the flag, the motto and the anthem.\n\nC) ❌\nEN: Wrong. Article 3 concerns national sovereignty.\n\nD) ❌\nEN: Wrong. Article 4 concerns political parties."
 },
-
 {
-  id: "la0053",
-  type: "naturalisation",
-  category: "Laïcité",
-  difficulté: "difficile",
-  typeQuestion: "examen original",
-  question: "Le principe de laïcité a-t-il été renforcé par la loi du 24 août 2021 ?",
-  options: [
+  "id": "la0053",
+  "type": "naturalisation",
+  "category": "Laïcité",
+  "difficulté": "difficile",
+  "typeQuestion": "examen original",
+  "question": "Le principe de laïcité a-t-il été renforcé par la loi du 24 août 2021 ?",
+  "options": [
     "Oui, pour renforcer le respect des principes républicains",
     "Non, cette loi concerne autre chose",
     "Oui, pour interdire toutes les religions",
     "Non, la laïcité n'a jamais été modifiée"
   ],
-  answer: 0,
-  explanation: `✅ A. Oui, pour renforcer le respect des principes républicains
-FR : Correct ! La loi du 24 août 2021 renforce le respect des principes républicains et lutte contre le séparatisme.
-中：正确！2021年8月24日法律加强了对共和原则的尊重，并打击分裂主义。
-
-❌ B. Non, cette loi concerne autre chose
-FR : Faux. Cette loi concerne directement la laïcité et les principes républicains.
-中：错误。这部法律直接涉及世俗原则和共和原则。
-
-❌ C. Oui, pour interdire toutes les religions
-FR : Faux. La loi ne vise pas à interdire les religions.
-中：错误。该法不旨在禁止宗教。
-
-❌ D. Non, la laïcité n'a jamais été modifiée
-FR : Faux. La laïcité a été renforcée par plusieurs lois.
-中：错误。世俗原则通过多项法律得到了加强。`
+  "answer": 0,
+  "explanation": "✅ A. Oui, pour renforcer le respect des principes républicains\nFR : Correct ! La loi du 24 août 2021 renforce le respect des principes républicains et lutte contre le séparatisme.\n中：正确！2021年8月24日法律加强了对共和原则的尊重，并打击分裂主义。\n\n❌ B. Non, cette loi concerne autre chose\nFR : Faux. Cette loi concerne directement la laïcité et les principes républicains.\n中：错误。这部法律直接涉及世俗原则和共和原则。\n\n❌ C. Oui, pour interdire toutes les religions\nFR : Faux. La loi ne vise pas à interdire les religions.\n中：错误。该法不旨在禁止宗教。\n\n❌ D. Non, la laïcité n'a jamais été modifiée\nFR : Faux. La laïcité a été renforcée par plusieurs lois.\n中：错误。世俗原则通过多项法律得到了加强。",
+  "question_zh": "2021年8月24日的法律是否加强了世俗原则？",
+  "question_en": "Was the principle of secularism reinforced by the law of 24 August 2021?",
+  "options_zh": [
+    "是的，为了加强对共和国原则的尊重",
+    "不，这部法律涉及其他事项",
+    "是的，为了禁止所有宗教",
+    "不，世俗原则从未被修改"
+  ],
+  "options_en": [
+    "Yes, to reinforce respect for republican principles",
+    "No, this law concerns something else",
+    "Yes, to prohibit all religions",
+    "No, secularism has never been modified"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The law of 24 August 2021 reinforces respect for republican principles and fights separatism.\n\nB) ❌\nEN: Wrong. This law directly concerns secularism and republican principles.\n\nC) ❌\nEN: Wrong. The law does not aim to prohibit religions.\n\nD) ❌\nEN: Wrong. Secularism has been reinforced by several laws."
 },
-
 {
-  id: "la0054",
-  type: "naturalisation",
-  category: "Laïcité",
-  difficulté: "difficile",
-  typeQuestion: "examen original",
-  question: "Le Conseil d'État a-t-il un rôle dans l'application de la laïcité ?",
-  options: [
+  "id": "la0054",
+  "type": "naturalisation",
+  "category": "Laïcité",
+  "difficulté": "difficile",
+  "typeQuestion": "examen original",
+  "question": "Le Conseil d'État a-t-il un rôle dans l'application de la laïcité ?",
+  "options": [
     "Oui, il veille au respect de la laïcité dans les services publics",
     "Non, seul le Parlement s'en occupe",
     "Oui, mais seulement pour les écoles",
     "Non, la laïcité ne concerne pas le droit administratif"
   ],
-  answer: 0,
-  explanation: `✅ A. Oui, il veille au respect de la laïcité dans les services publics
-FR : Correct ! Le Conseil d'État veille à ce que la laïcité soit respectée dans les services publics.
-中：正确！国家行政法院确保世俗原则在公共服务中得到尊重。
-
-❌ B. Non, seul le Parlement s'en occupe
-FR : Faux. Le Conseil d'État joue un rôle important dans l'application de la laïcité.
-中：错误。国家行政法院在世俗原则的适用中发挥重要作用。
-
-❌ C. Oui, mais seulement pour les écoles
-FR : Faux. Le Conseil d'État s'applique à tous les services publics.
-中：错误。国家行政法院适用于所有公共服务。
-
-❌ D. Non, la laïcité ne concerne pas le droit administratif
-FR : Faux. La laïcité est un principe important du droit administratif français.
-中：错误。世俗原则是法国行政法的重要原则。`
+  "answer": 0,
+  "explanation": "✅ A. Oui, il veille au respect de la laïcité dans les services publics\nFR : Correct ! Le Conseil d'État veille à ce que la laïcité soit respectée dans les services publics.\n中：正确！国家行政法院确保世俗原则在公共服务中得到尊重。\n\n❌ B. Non, seul le Parlement s'en occupe\nFR : Faux. Le Conseil d'État joue un rôle important dans l'application de la laïcité.\n中：错误。国家行政法院在世俗原则的适用中发挥重要作用。\n\n❌ C. Oui, mais seulement pour les écoles\nFR : Faux. Le Conseil d'État s'applique à tous les services publics.\n中：错误。国家行政法院适用于所有公共服务。\n\n❌ D. Non, la laïcité ne concerne pas le droit administratif\nFR : Faux. La laïcité est un principe important du droit administratif français.\n中：错误。世俗原则是法国行政法的重要原则。",
+  "question_zh": "最高行政法院（Conseil d'État）在实施世俗原则方面有作用吗？",
+  "question_en": "Does the Conseil d'État have a role in applying secularism?",
+  "options_zh": [
+    "有，它确保公共服务中尊重世俗原则",
+    "没有，只有议会负责",
+    "有，但仅限学校",
+    "没有，世俗原则与行政法无关"
+  ],
+  "options_en": [
+    "Yes, it ensures secularism is respected in public services",
+    "No, only Parliament deals with it",
+    "Yes, but only for schools",
+    "No, secularism does not concern administrative law"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The Conseil d'État ensures that secularism is respected in public services.\n\nB) ❌\nEN: Wrong. The Conseil d'État plays an important role in applying secularism.\n\nC) ❌\nEN: Wrong. The Conseil d'État applies to all public services.\n\nD) ❌\nEN: Wrong. Secularism is an important principle of French administrative law."
 },
-    // === Mises en situation 情景模块（十年卡）===
-  {
-    id: "si0169",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Madame X a une entreprise de logistique. Madame Y, qui a des difficultés de mobilité, vient postuler. Que peut faire Madame X ?",
-    options: [
-      "Madame X peut la refuser directement à cause de son handicap",
-      "Madame X doit lui faire passer l'entretien comme pour un candidat valide",
-      "Madame X doit l'embaucher immédiatement",
-      "Madame Y ne devrait pas venir passer l'entretien"
-    ],
-    answer: 1,
-    explanation: "❌ A. Madame X peut la refuser directement à cause de son handicap - Faux. Refuser un candidat à cause de son handicap est une discrimination interdite par la loi.\n中：错误。因为残疾而直接拒绝求职者属于违法歧视。\n\n✅ B. Madame X doit lui faire passer l'entretien comme pour un candidat valide - Correct ! Tous les candidats doivent être traités de manière égale.\n中：正确！所有候选人都应被平等对待，包括面试机会。\n\n❌ C. Madame X doit l'embaucher immédiatement - Faux. L'employeur n'est pas obligé d'embaucher, mais doit évaluer les compétences.\n中：错误。雇主没有义务立刻录用，但必须公平评估能力。\n\n❌ D. Madame Y ne devrait pas venir passer l'entretien - Faux. Toute personne a le droit de postuler à un emploi.\n中：错误。任何人都有应聘工作的权利。"
-  },
-  {
-    id: "si0170",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Monsieur X publie une critique du gouvernement sur Facebook. Que dit la liberté d'expression ?",
-    options: [
-      "Il peut en parler seulement avec sa famille, pas sur Internet",
-      "Il doit uniquement say du bien du gouvernement",
-      "Il peut exprimer son opinion tant qu'il respecte la loi",
-      "Il n'a pas le droit de parler de politique"
-    ],
-    answer: 2,
-    explanation: "❌ A. Il peut en parler seulement avec sa famille, pas sur Internet - Faux. La liberté d'expression ne se limite pas à la famille.\n中：错误。言论自由不限于家庭内部。\n\n❌ B. Il doit uniquement say du bien du gouvernement - Faux. La liberté d'expression permet de critiquer le gouvernement.\n中：错误。言论自由允许批评政府。\n\n✅ C. Il peut exprimer son opinion tant qu'il respecte la loi - Correct ! La liberté d'expression s'exerce dans le respect des lois et des autres.\n中：正确。言论自由是在遵守法律和尊重他人的前提下表达观点。\n\n❌ D. Il n'a pas le droit de parler de politique - Faux. Les citoyens peuvent discuter de politique librement dans le cadre légal.\n中：错误。公民可以在法律允许范围内自由讨论政治。"
-  },
-  {
-    id: "si0171",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Un homme peut-il avoir plusieurs épouses en France ?",
-    options: [
-      "C'est interdit",
-      "C'est possible",
-      "C'est autorisé pour certaines religions",
-      "C'est décidé par le ministre"
-    ],
-    answer: 0,
-    explanation: "✅ A. C'est interdit - Correct ! La polygamie est strictement interdite en France pour tous, quelle que soit la religion ou la culture. Le mariage doit être monogame.\n中：正确。法国严格禁止一夫多妻制，不论宗教或文化背景如何，婚姻必须是一夫一妻制。\n\n❌ B. C'est possible - Faux. La loi française ne permet pas d'avoir plusieurs épouses simultanément.\n中：错误。法国法律不允许同时有多个妻子。\n\n❌ C. C'est autorisé pour certaines religions - Faux. Aucune religion ne peut légalement autoriser la polygamie en France ; la loi prime toujours sur la religion.\n中：错误。在法国，没有宗教可以合法允许一夫多妻制；法律高于宗教。\n\n❌ D. C'est décidé par le ministre - Faux. Le mariage polygame n'est pas une question de décision administrative, c'est interdit par la loi.\n中：错误。一夫多妻制不是行政决定问题，而是法律禁止的行为。"
-  },
-  {
-    id: "si0172",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "examen original", // 有红色o标志
-    question: "La répudiation de sa femme est :",
-    options: [
-      "Légale",
-      "Interdite",
-      "Autorisée seulement pour certaines religions",
-      "Facultative"
-    ],
-    answer: 1,
-    explanation: "❌ A. Légale - Faux. La répudiation unilatérale (mettre fin au mariage sans procédure judiciaire) est interdite en France. Le divorce doit suivre une procédure légale.\n中：错误。在法国，单方面驱逐妻子（无司法程序解除婚姻）是非法的。离婚必须经过法律程序。\n\n✅ B. Interdite - Correct ! On ne peut pas répudier sa femme comme dans certaines traditions anciennes. La loi protège le mariage et les droits de chacun.\n中：正确。在法国，不能像某些古老传统那样随意休妻。法律保护婚姻及每个人的权利。\n\n❌ C. Autorisée seulement pour certaines religions - Faux. La loi française interdit la répudiation quelle que soit la religion.\n中：错误。无论宗教信仰如何，法国法律都禁止驱逐妻子。\n\n❌ D. Facultative - Faux. La répudiation n'est pas une option légale ; seule la procédure de divorce encadrée par la loi est possible.\n中：错误。驱逐妻子不是合法选择，只有通过法律程序的离婚才被允许。"
-  },
-  {
-    id: "si0173",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "examen original", // 有红色o标志
-    question: "Que peut faire un usager du service public dans une mairie ?",
-    options: [
-      "Demander un document administratif",
-      "Organiser un événement religieux",
-      "Imposer sa religion",
-      "Modifier la loi"
-    ],
-    answer: 0,
-    explanation: "✅ A. Demander un document administratif - Correct ! Les usagers des services publics, comme dans une mairie, peuvent effectuer des démarches administratives : demander une carte d'identité, un passeport, un acte de naissance, ou tout autre document officiel. Cela relève de leurs droits civiques et de l'accès aux services publics.\n中：正确。公共服务的使用者（如市政厅）可以办理行政事务：申请身份证、护照、出生证明或其他官方文件。这属于公民权利和公共服务的基本保障。\n\n❌ B. Organiser un événement religieux - Faux. Une mairie est un service public laïc ; elle ne peut pas organiser ou promouvoir un événement religieux.\n中：错误。市政厅是世俗公共机构，不能组织或推广宗教活动。\n\n❌ C. Imposer sa religion - Faux. Selon le principe de laïcité, personne ne peut imposer sa religion dans un service public.\n中：错误。根据世俗原则，任何人都不能在公共服务机构中强制推广自己的宗教信仰。\n\n❌ D. Modifier la loi - Faux. Les citoyens ne peuvent pas modifier la loi directement dans une mairie ; cela relève du pouvoir législatif.\n中：错误。公民不能直接在市政厅修改法律，这是立法机关的职权范围。"
-  },
-  {
-    id: "si0174",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Madame X et Monsieur Y occupent des postes similaires dans la même entreprise. Laquelle des situations suivantes n'est pas conforme au principe d'égalité ?",
-    options: [
-      "Monsieur Y perçoit un salaire plus élevé que Madame X en raison d'une expérience professionnelle plus importante.",
-      "Bien que Madame X soit en situation de handicap, elle bénéficie des mêmes conditions de travail et de traitement que Monsieur Y.",
-      "Le congé maternité de Madame X est plus long que le congé de Monsieur Y.",
-      "Le salaire de Madame X est réduit en raison de ses opinions politiques différentes de celles de son employeur"
-    ],
-    answer: 3,
-    explanation: "❌ A. Monsieur Y perçoit un salaire plus élevé que Madame X en raison d'une expérience professionnelle plus importante - Faux. Ici, la différence de salaire est justifiée par l'expérience professionnelle, ce qui respecte le principe d'égalité puisque les critères sont objectifs.\n中：错误。这里工资差异是由于工作经验不同造成的，这是客观标准，符合平等原则。\n\n❌ B. Bien que Madame X soit en situation de handicap, elle bénéficie des mêmes conditions de travail et de traitement que Monsieur Y - Faux. Cette situation est conforme à l'égalité : les personnes en situation de handicap doivent avoir un traitement équitable, avec des adaptations si nécessaire.\n中：错误。这种情况符合平等原则：残障人士应享有公平待遇，并根据需要进行适当调整。\n\n❌ C. Le congé maternité de Madame X est plus long que le congé de Monsieur Y - Faux. Le congé maternité est spécifique à la maternité et ne constitue pas une violation du principe d'égalité.\n中：错误。产假是针对生育的特殊安排，不违反平等原则。\n\n✅ D. Le salaire de Madame X est réduit en raison de ses opinions politiques différentes de celles de son employeur - Correct ! Réduire le salaire d'une personne pour ses opinions politiques constitue une discrimination, ce qui est contraire au principe d'égalité.\n中：正确。因政治观点不同而降低工资属于歧视行为，违反平等原则。"
-  },
-
-  {
-    id: "si0175",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Monsieur Y se rend à la préfecture pour effectuer une démarche concernant son permis de conduire. Il souhaite être reçu par un agent qui partage la religion bouddhiste afin d'échanger avec lui. Laquelle des propositions suivantes est correcte ?",
-    options: [
-      "Il a le droit de choisir, car il est possible de discuter librement de sa religion dans un service public.",
-      "Il n'a pas le droit de choisir, car la religion ne peut pas être prise en compte dans un service public.",
-      "Seuls les agents peuvent le choisir, car eux seuls ont le droit d'exprimer et de discuter de leur religion.",
-      "Les agents ne peuvent pas le choisir, car ils n'ont pas le droit de discuter de religion dans l'exercice de leurs fonctions."
-    ],
-    answer: 1,
-    explanation: "❌ A. Il a le droit de choisir, car il est possible de discuter librement de sa religion dans un service public - Faux. Dans un service public, la religion des agents ne doit pas influencer le service rendu aux usagers ; choisir un agent en fonction de sa religion serait contraire au principe de neutralité.\n中：错误。在公共服务中，公职人员的宗教信仰不得影响服务；根据宗教选择工作人员违反中立原则。\n\n✅ B. Il n'a pas le droit de choisir, car la religion ne peut pas être prise en compte dans un service public - Correct ! Le principe de neutralité impose que les usagers soient traités de manière égale, indépendamment de leur religion ou de celle de l'agent.\n中：正确。中立原则要求服务对象不受自己或工作人员宗教信仰的影响，每个人都应平等对待。\n\n❌ C. Seuls les agents peuvent le choisir, car eux seuls ont le droit d'exprimer et de discuter de leur religion - Faux. Les agents ne peuvent pas utiliser leur religion pour influencer les choix des usagers.\n中：错误。公职人员不得利用宗教信仰影响服务对象的选择。\n\n❌ D. Les agents ne peuvent pas le choisir, car ils n'ont pas le droit de discuter de religion dans l'exercice de leurs fonctions - Faux. Les agents peuvent avoir des croyances personnelles, mais le principe de neutralité impose qu'ils ne les affichent pas et ne les utilisent pas dans le cadre du service public.\n中：错误。公职人员可以有个人信仰，但中立原则要求他们在工作中不展示或利用宗教信仰。"
-  },
-  {
-    id: "si0176",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Madame X a organisé une activité terroriste au nom de la liberté de réunion. Que dit la loi ?",
-    options: [
-      "C'est autorisé",
-      "C'est interdit",
-      "C'est toléré si personne n'est blessé",
-      "C'est seulement interdit si l'État l'interdit formellement"
-    ],
-    answer: 1,
-    explanation: "❌ A. C'est autorisé - Faux. La liberté de réunion ne peut jamais justifier une activité terroriste.\n中：错误。集会自由不能成为恐怖主义活动的正当理由。\n\n✅ B. C'est interdit - Correct ! Toute activité terroriste est strictement interdite par la loi, quelle que soit la justification invoquée.\n中：正确。任何恐怖主义活动都被法律严格禁止，不论以何种理由进行。\n\n❌ C. C'est toléré si personne n'est blessé - Faux. Une activité terroriste est interdite même en l'absence de victimes.\n中：错误。即使没有人员受伤，恐怖主义活动仍然是非法的。\n\n❌ D. C'est seulement interdit si l'État l'interdit formellement - Faux. La loi interdit le terrorisme de manière générale, sans nécessité d'une interdiction spécifique de l'État.\n中：错误。恐怖主义行为本身即被法律禁止，不需要国家另行特别禁止。"
-  },
-  {
-    id: "si0177",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Madame X veut organiser un événement religieux à la mairie. Que peut-elle faire ?",
-    options: [
-      "Elle peut organiser librement son événement religieux dans la mairie",
-      "Elle ne peut pas organiser d'événement religieux dans la mairie",
-      "Elle peut organiser l'événement uniquement si la mairie appartient à sa religion",
-      "Elle peut organiser l'événement seulement si elle paie un droit spécial"
-    ],
-    answer: 1,
-    explanation: "❌ A. Elle peut organiser librement son événement religieux dans la mairie - Faux. La mairie est un lieu de service public soumis au principe de neutralité.\n中：错误。市政厅属于公共服务场所，必须遵守中立原则。\n\n✅ B. Elle ne peut pas organiser d'événement religieux dans la mairie - Correct ! Les événements religieux ne peuvent pas être organisés dans un lieu de service public.\n中：正确。宗教活动不得在公共服务场所组织举行。\n\n❌ C. Elle peut organiser l'événement uniquement si la mairie appartient à sa religion - Faux. Une mairie n'appartient à aucune religion.\n中：错误。市政厅不属于任何宗教。\n\n❌ D. Elle peut organiser l'événement seulement si elle paie un droit spécial - Faux. Le paiement d'un droit ne permet pas de déroger au principe de neutralité.\n中：错误。缴纳费用不能使公共服务场所偏离中立原则。"
-  },
-  {
-    id: "si0178",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Madame X est enseignante dans un collège public. Elle souhaite faire la promotion de sa religion auprès des élèves. Que dit la loi ?",
-    options: [
-      "Elle peut le faire librement pendant les cours",
-      "Elle ne peut pas promouvoir sa religion auprès des élèves",
-      "Elle peut le faire seulement avec l'autorisation des parents",
-      "Elle peut le faire mais uniquement en dehors de l'établissement"
-    ],
-    answer: 1,
-    explanation: "❌ A. Elle peut le faire librement pendant les cours - Faux. Dans un établissement public, les enseignants doivent respecter la neutralité et ne peuvent pas promouvoir une religion.\n中：错误。在公立学校，教师必须保持中立，不能在课堂上宣传宗教。\n\n✅ B. Elle ne peut pas promouvoir sa religion auprès des élèves - Correct ! La neutralité du service public interdit toute promotion religieuse par un enseignant dans un établissement public.\n中：正确。公共服务中立原则禁止教师在公立学校宣传宗教。\n\n❌ C. Elle peut le faire seulement avec l'autorisation des parents - Faux. Même avec l'autorisation des parents, un enseignant ne peut pas promouvoir sa religion dans un établissement public.\n中：错误。即使得到家长同意，教师在公立学校仍不能宣传宗教。\n\n❌ D. Elle peut le faire mais uniquement en dehors de l'établissement - Faux. Même en dehors de l'établissement, un enseignant ne doit pas utiliser sa position professionnelle pour promouvoir une religion auprès des élèves.\n中：错误。教师不能利用其职业身份向学生宣传宗教，即使在校外也不允许。"
-  },
-  {
-    id: "si0179",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Un élève veut pratiquer sa religion en dehors des cours. Il peut :",
-    options: [
-      "Oui, librement",
-      "Non",
-      "Seulement si les enseignants le permettent",
-      "Seulement les jours fériés"
-    ],
-    answer: 0,
-    explanation: "✅ A. Oui, librement - Correct ! Hors des heures de cours, un élève peut pratiquer sa religion dans le respect des règles de l'établissement.\n中：正确。在课外时间，学生可以自由进行宗教活动，但需遵守学校规定。\n\n❌ B. Non - Faux. La pratique religieuse en dehors des cours est autorisée.\n中：错误。课外时间的宗教活动是允许的。\n\n❌ C. Seulement si les enseignants le permettent - Faux. Les enseignants ne peuvent pas interdire la pratique religieuse en dehors des cours, sauf si cela viole les règles de l'établissement.\n中：错误。教师不能单方面禁止课外宗教活动，除非违反学校规则。\n\n❌ D. Seulement les jours fériés - Faux. La pratique religieuse n'est pas limitée aux seuls jours fériés.\n中：错误。宗教活动不只限于节假日。"
-  },
-  {
-    id: "si0180",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Un citoyen critique une décision politique dans un journal. Il agit :",
-    options: [
-      "Illégalement",
-      "Dans le cadre de la liberté d'expression",
-      "Contre la Constitution",
-      "Contre la démocratie"
-    ],
-    answer: 1,
-    explanation: "❌ A. Illégalement - Faux. La critique politique est autorisée dans le cadre de la liberté d'expression.\n中：错误。在报纸上批评政治决定属于言论自由范围，不是违法。\n\n✅ B. Dans le cadre de la liberté d'expression - Correct ! La liberté d'expression permet de critiquer les décisions politiques.\n中：正确。言论自由允许对政治决定进行批评。\n\n❌ C. Contre la Constitution - Faux. La Constitution protège la liberté d'expression.\n中：错误。宪法保障言论自由，因此不违反宪法。\n\n❌ D. Contre la démocratie - Faux. La critique politique fait partie du débat démocratique.\n中：错误。政治批评属于民主讨论的一部分，不反对民主。"
-  },
-  {
-    id: "si0181",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无o标志
-    question: "Un élève est traité différemment à cause de son origine. Cela viole :",
-    options: [
-      "L'égalité",
-      "La fraternité",
-      "La neutralité",
-      "La tradition"
-    ],
-    answer: 0,
-    explanation: "✅ A. L'égalité - Correct ! Traiter un élève différemment en raison de son origine constitue une violation de l'égalité.\n中：正确。因出身而区别对待学生违反平等原则。\n\n❌ B. La fraternité - Faux. Cela concerne surtout l'égalité et la non-discrimination.\n中：错误。这主要违反平等与反歧视原则，而非博爱。\n\n❌ C. La neutralité - Faux. La neutralité concerne l'État et les services publics, pas directement la situation.\n中：错误。中立主要适用于公共服务与国家机构，不直接指向此情境。\n\n❌ D. La tradition - Faux. La tradition n'est pas une norme juridique protégée dans ce contexte.\n中：错误。传统不是该情境下的法律原则。"
-  },
-  
- {
-  id: "si0182",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "simple",
-  typeQuestion: "examen original", // 有红色o标志
-  question: "En France, peut-on créer librement une association pour aider les personnes âgées ?",
-  options: [
+{
+  "id": "si0169",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X a une entreprise de logistique. Madame Y, qui a des difficultés de mobilité, vient postuler. Que peut faire Madame X ?",
+  "options": [
+    "Madame X peut la refuser directement à cause de son handicap",
+    "Madame X doit lui faire passer l'entretien comme pour un candidat valide",
+    "Madame X doit l'embaucher immédiatement",
+    "Madame Y ne devrait pas venir passer l'entretien"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Madame X peut la refuser directement à cause de son handicap - Faux. Refuser un candidat à cause de son handicap est une discrimination interdite par la loi.\n中：错误。因为残疾而直接拒绝求职者属于违法歧视。\n\n✅ B. Madame X doit lui faire passer l'entretien comme pour un candidat valide - Correct ! Tous les candidats doivent être traités de manière égale.\n中：正确！所有候选人都应被平等对待，包括面试机会。\n\n❌ C. Madame X doit l'embaucher immédiatement - Faux. L'employeur n'est pas obligé d'embaucher, mais doit évaluer les compétences.\n中：错误。雇主没有义务立刻录用，但必须公平评估能力。\n\n❌ D. Madame Y ne devrait pas venir passer l'entretien - Faux. Toute personne a le droit de postuler à un emploi.\n中：错误。任何人都有应聘工作的权利。",
+  "question_zh": "X女士有一家物流公司。行动不便的Y女士前来应聘。X女士可以怎么做？",
+  "question_en": "Mrs X has a logistics company. Mrs Y, who has mobility difficulties, comes to apply. What can Mrs X do?",
+  "options_zh": [
+    "X女士可以因她的残疾直接拒绝她",
+    "X女士必须像对待健全候选人一样让她参加面试",
+    "X女士必须立即雇用她",
+    "Y女士不应该来参加面试"
+  ],
+  "options_en": [
+    "Mrs X can refuse her directly because of her disability",
+    "Mrs X must interview her as she would an able-bodied candidate",
+    "Mrs X must hire her immediately",
+    "Mrs Y should not come to the interview"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Refusing a candidate because of their disability is discrimination prohibited by law.\n\nB) ✅\nEN: Correct! All candidates must be treated equally.\n\nC) ❌\nEN: Wrong. The employer is not obliged to hire, but must assess skills.\n\nD) ❌\nEN: Wrong. Everyone has the right to apply for a job."
+},
+{
+  "id": "si0170",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X publie une critique du gouvernement sur Facebook. Que dit la liberté d'expression ?",
+  "options": [
+    "Il peut en parler seulement avec sa famille, pas sur Internet",
+    "Il doit uniquement say du bien du gouvernement",
+    "Il peut exprimer son opinion tant qu'il respecte la loi",
+    "Il n'a pas le droit de parler de politique"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Il peut en parler seulement avec sa famille, pas sur Internet - Faux. La liberté d'expression ne se limite pas à la famille.\n中：错误。言论自由不限于家庭内部。\n\n❌ B. Il doit uniquement say du bien du gouvernement - Faux. La liberté d'expression permet de critiquer le gouvernement.\n中：错误。言论自由允许批评政府。\n\n✅ C. Il peut exprimer son opinion tant qu'il respecte la loi - Correct ! La liberté d'expression s'exerce dans le respect des lois et des autres.\n中：正确。言论自由是在遵守法律和尊重他人的前提下表达观点。\n\n❌ D. Il n'a pas le droit de parler de politique - Faux. Les citoyens peuvent discuter de politique librement dans le cadre légal.\n中：错误。公民可以在法律允许范围内自由讨论政治。",
+  "question_zh": "X先生在Facebook上发布对政府的批评。言论自由怎么说？",
+  "question_en": "Mr X publishes criticism of the government on Facebook. What does freedom of expression say?",
+  "options_zh": [
+    "他只能与家人谈论，不能在网上谈论",
+    "他只能说政府的好话",
+    "只要尊重法律，他可以表达自己的意见",
+    "他没有谈论政治的权利"
+  ],
+  "options_en": [
+    "He can talk about it only with his family, not on the Internet",
+    "He must only say good things about the government",
+    "He can express his opinion as long as he respects the law",
+    "He does not have the right to talk about politics"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Freedom of expression is not limited to the family.\n\nB) ❌\nEN: Wrong. Freedom of expression allows criticising the government.\n\nC) ✅\nEN: Correct! Freedom of expression is exercised in respect of the law and of others.\n\nD) ❌\nEN: Wrong. Citizens can discuss politics freely within the legal framework."
+},
+{
+  "id": "si0171",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un homme peut-il avoir plusieurs épouses en France ?",
+  "options": [
+    "C'est interdit",
+    "C'est possible",
+    "C'est autorisé pour certaines religions",
+    "C'est décidé par le ministre"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. C'est interdit - Correct ! La polygamie est strictement interdite en France pour tous, quelle que soit la religion ou la culture. Le mariage doit être monogame.\n中：正确。法国严格禁止一夫多妻制，不论宗教或文化背景如何，婚姻必须是一夫一妻制。\n\n❌ B. C'est possible - Faux. La loi française ne permet pas d'avoir plusieurs épouses simultanément.\n中：错误。法国法律不允许同时有多个妻子。\n\n❌ C. C'est autorisé pour certaines religions - Faux. Aucune religion ne peut légalement autoriser la polygamie en France ; la loi prime toujours sur la religion.\n中：错误。在法国，没有宗教可以合法允许一夫多妻制；法律高于宗教。\n\n❌ D. C'est décidé par le ministre - Faux. Le mariage polygame n'est pas une question de décision administrative, c'est interdit par la loi.\n中：错误。一夫多妻制不是行政决定问题，而是法律禁止的行为。",
+  "question_zh": "一个男人可以在法国有多个妻子吗？",
+  "question_en": "Can a man have several wives in France?",
+  "options_zh": [
+    "这是被禁止的",
+    "这是可能的",
+    "某些宗教允许",
+    "由部长决定"
+  ],
+  "options_en": [
+    "It is prohibited",
+    "It is possible",
+    "It is authorised for certain religions",
+    "It is decided by the minister"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Polygamy is strictly prohibited in France for everyone, whatever the religion or culture. Marriage must be monogamous.\n\nB) ❌\nEN: Wrong. French law does not allow having several wives at the same time.\n\nC) ❌\nEN: Wrong. No religion can legally authorise polygamy in France; the law always takes precedence over religion.\n\nD) ❌\nEN: Wrong. Polygamous marriage is not a matter of administrative decision; it is prohibited by law."
+},
+{
+  "id": "si0172",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "La répudiation de sa femme est :",
+  "options": [
+    "Légale",
+    "Interdite",
+    "Autorisée seulement pour certaines religions",
+    "Facultative"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Légale - Faux. La répudiation unilatérale (mettre fin au mariage sans procédure judiciaire) est interdite en France. Le divorce doit suivre une procédure légale.\n中：错误。在法国，单方面驱逐妻子（无司法程序解除婚姻）是非法的。离婚必须经过法律程序。\n\n✅ B. Interdite - Correct ! On ne peut pas répudier sa femme comme dans certaines traditions anciennes. La loi protège le mariage et les droits de chacun.\n中：正确。在法国，不能像某些古老传统那样随意休妻。法律保护婚姻及每个人的权利。\n\n❌ C. Autorisée seulement pour certaines religions - Faux. La loi française interdit la répudiation quelle que soit la religion.\n中：错误。无论宗教信仰如何，法国法律都禁止驱逐妻子。\n\n❌ D. Facultative - Faux. La répudiation n'est pas une option légale ; seule la procédure de divorce encadrée par la loi est possible.\n中：错误。驱逐妻子不是合法选择，只有通过法律程序的离婚才被允许。",
+  "question_zh": "休弃妻子是：",
+  "question_en": "Repudiating one's wife is:",
+  "options_zh": [
+    "合法的",
+    "被禁止的",
+    "仅某些宗教允许",
+    "可选的"
+  ],
+  "options_en": [
+    "Legal",
+    "Prohibited",
+    "Authorised only for certain religions",
+    "Optional"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Unilateral repudiation (ending a marriage without judicial procedure) is prohibited in France. Divorce must follow a legal procedure.\n\nB) ✅\nEN: Correct! You cannot repudiate your wife as in some old traditions. The law protects marriage and everyone's rights.\n\nC) ❌\nEN: Wrong. French law prohibits repudiation whatever the religion.\n\nD) ❌\nEN: Wrong. Repudiation is not a legal option; only the divorce procedure governed by law is possible."
+},
+{
+  "id": "si0173",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Que peut faire un usager du service public dans une mairie ?",
+  "options": [
+    "Demander un document administratif",
+    "Organiser un événement religieux",
+    "Imposer sa religion",
+    "Modifier la loi"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Demander un document administratif - Correct ! Les usagers des services publics, comme dans une mairie, peuvent effectuer des démarches administratives : demander une carte d'identité, un passeport, un acte de naissance, ou tout autre document officiel. Cela relève de leurs droits civiques et de l'accès aux services publics.\n中：正确。公共服务的使用者（如市政厅）可以办理行政事务：申请身份证、护照、出生证明或其他官方文件。这属于公民权利和公共服务的基本保障。\n\n❌ B. Organiser un événement religieux - Faux. Une mairie est un service public laïc ; elle ne peut pas organiser ou promouvoir un événement religieux.\n中：错误。市政厅是世俗公共机构，不能组织或推广宗教活动。\n\n❌ C. Imposer sa religion - Faux. Selon le principe de laïcité, personne ne peut imposer sa religion dans un service public.\n中：错误。根据世俗原则，任何人都不能在公共服务机构中强制推广自己的宗教信仰。\n\n❌ D. Modifier la loi - Faux. Les citoyens ne peuvent pas modifier la loi directement dans une mairie ; cela relève du pouvoir législatif.\n中：错误。公民不能直接在市政厅修改法律，这是立法机关的职权范围。",
+  "question_zh": "公共服务使用者在市政府可以做什么？",
+  "question_en": "What can a public service user do at a mairie?",
+  "options_zh": [
+    "申请行政文件",
+    "组织宗教活动",
+    "强加自己的宗教",
+    "修改法律"
+  ],
+  "options_en": [
+    "Request an administrative document",
+    "Organise a religious event",
+    "Impose their religion",
+    "Change the law"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Users of public services, such as at a mairie, can carry out administrative procedures: request an identity card, a passport, a birth certificate, or any other official document. This falls within their civic rights and access to public services.\n\nB) ❌\nEN: Wrong. A mairie is a secular public service; it cannot organise or promote a religious event.\n\nC) ❌\nEN: Wrong. Under the principle of secularism, no one can impose their religion in a public service.\n\nD) ❌\nEN: Wrong. Citizens cannot change the law directly at a mairie; that falls within legislative power."
+},
+{
+  "id": "si0174",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X et Monsieur Y occupent des postes similaires dans la même entreprise. Laquelle des situations suivantes n'est pas conforme au principe d'égalité ?",
+  "options": [
+    "Monsieur Y perçoit un salaire plus élevé que Madame X en raison d'une expérience professionnelle plus importante.",
+    "Bien que Madame X soit en situation de handicap, elle bénéficie des mêmes conditions de travail et de traitement que Monsieur Y.",
+    "Le congé maternité de Madame X est plus long que le congé de Monsieur Y.",
+    "Le salaire de Madame X est réduit en raison de ses opinions politiques différentes de celles de son employeur"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Monsieur Y perçoit un salaire plus élevé que Madame X en raison d'une expérience professionnelle plus importante - Faux. Ici, la différence de salaire est justifiée par l'expérience professionnelle, ce qui respecte le principe d'égalité puisque les critères sont objectifs.\n中：错误。这里工资差异是由于工作经验不同造成的，这是客观标准，符合平等原则。\n\n❌ B. Bien que Madame X soit en situation de handicap, elle bénéficie des mêmes conditions de travail et de traitement que Monsieur Y - Faux. Cette situation est conforme à l'égalité : les personnes en situation de handicap doivent avoir un traitement équitable, avec des adaptations si nécessaire.\n中：错误。这种情况符合平等原则：残障人士应享有公平待遇，并根据需要进行适当调整。\n\n❌ C. Le congé maternité de Madame X est plus long que le congé de Monsieur Y - Faux. Le congé maternité est spécifique à la maternité et ne constitue pas une violation du principe d'égalité.\n中：错误。产假是针对生育的特殊安排，不违反平等原则。\n\n✅ D. Le salaire de Madame X est réduit en raison de ses opinions politiques différentes de celles de son employeur - Correct ! Réduire le salaire d'une personne pour ses opinions politiques constitue une discrimination, ce qui est contraire au principe d'égalité.\n中：正确。因政治观点不同而降低工资属于歧视行为，违反平等原则。",
+  "question_zh": "X女士和Y先生在同一家公司担任类似职位。以下哪种情况不符合平等原则？",
+  "question_en": "Mrs X and Mr Y hold similar posts in the same company. Which of the following situations is not consistent with the principle of equality?",
+  "options_zh": [
+    "Y先生因职业经验更丰富而获得比X女士更高的工资。",
+    "尽管X女士有残疾，她享有与Y先生相同的工作条件和待遇。",
+    "X女士的产假比Y先生的假期长。",
+    "X女士的工资因其政治观点与雇主不同而被削减"
+  ],
+  "options_en": [
+    "Mr Y receives a higher salary than Mrs X because of greater professional experience.",
+    "Although Mrs X has a disability, she enjoys the same working conditions and treatment as Mr Y.",
+    "Mrs X's maternity leave is longer than Mr Y's leave.",
+    "Mrs X's salary is reduced because her political opinions differ from her employer's"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Here, the salary difference is justified by professional experience, which respects the principle of equality since the criteria are objective.\n\nB) ❌\nEN: Wrong. This situation is consistent with equality: people with disabilities must receive fair treatment, with adaptations if necessary.\n\nC) ❌\nEN: Wrong. Maternity leave is specific to maternity and does not constitute a violation of the principle of equality.\n\nD) ✅\nEN: Correct! Reducing a person's salary for their political opinions constitutes discrimination, which is contrary to the principle of equality."
+},
+{
+  "id": "si0175",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y se rend à la préfecture pour effectuer une démarche concernant son permis de conduire. Il souhaite être reçu par un agent qui partage la religion bouddhiste afin d'échanger avec lui. Laquelle des propositions suivantes est correcte ?",
+  "options": [
+    "Il a le droit de choisir, car il est possible de discuter librement de sa religion dans un service public.",
+    "Il n'a pas le droit de choisir, car la religion ne peut pas être prise en compte dans un service public.",
+    "Seuls les agents peuvent le choisir, car eux seuls ont le droit d'exprimer et de discuter de leur religion.",
+    "Les agents ne peuvent pas le choisir, car ils n'ont pas le droit de discuter de religion dans l'exercice de leurs fonctions."
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Il a le droit de choisir, car il est possible de discuter librement de sa religion dans un service public - Faux. Dans un service public, la religion des agents ne doit pas influencer le service rendu aux usagers ; choisir un agent en fonction de sa religion serait contraire au principe de neutralité.\n中：错误。在公共服务中，公职人员的宗教信仰不得影响服务；根据宗教选择工作人员违反中立原则。\n\n✅ B. Il n'a pas le droit de choisir, car la religion ne peut pas être prise en compte dans un service public - Correct ! Le principe de neutralité impose que les usagers soient traités de manière égale, indépendamment de leur religion ou de celle de l'agent.\n中：正确。中立原则要求服务对象不受自己或工作人员宗教信仰的影响，每个人都应平等对待。\n\n❌ C. Seuls les agents peuvent le choisir, car eux seuls ont le droit d'exprimer et de discuter de leur religion - Faux. Les agents ne peuvent pas utiliser leur religion pour influencer les choix des usagers.\n中：错误。公职人员不得利用宗教信仰影响服务对象的选择。\n\n❌ D. Les agents ne peuvent pas le choisir, car ils n'ont pas le droit de discuter de religion dans l'exercice de leurs fonctions - Faux. Les agents peuvent avoir des croyances personnelles, mais le principe de neutralité impose qu'ils ne les affichent pas et ne les utilisent pas dans le cadre du service public.\n中：错误。公职人员可以有个人信仰，但中立原则要求他们在工作中不展示或利用宗教信仰。",
+  "question_zh": "Y先生去省政府办理驾驶执照相关手续。他希望由一位信奉佛教的工作人员接待，以便与他交流。以下哪种说法正确？",
+  "question_en": "Mr Y goes to the préfecture for a procedure concerning his driving licence. He wishes to be received by an official who shares the Buddhist religion in order to talk with him. Which of the following statements is correct?",
+  "options_zh": [
+    "他有权选择，因为在公共服务中可以自由谈论宗教。",
+    "他无权选择，因为在公共服务中不能考虑宗教。",
+    "只有工作人员可以选择，因为只有他们有权表达和谈论自己的宗教。",
+    "工作人员不能选择，因为他们在履行职责时无权谈论宗教。"
+  ],
+  "options_en": [
+    "He has the right to choose, because it is possible to discuss one's religion freely in a public service.",
+    "He does not have the right to choose, because religion cannot be taken into account in a public service.",
+    "Only officials can choose, because they alone have the right to express and discuss their religion.",
+    "Officials cannot choose, because they do not have the right to discuss religion in the performance of their duties."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. In a public service, officials' religion must not influence the service provided to users; choosing an official according to their religion would be contrary to the principle of neutrality.\n\nB) ✅\nEN: Correct! The principle of neutrality requires that users be treated equally, regardless of their religion or that of the official.\n\nC) ❌\nEN: Wrong. Officials cannot use their religion to influence users' choices.\n\nD) ❌\nEN: Wrong. Officials may have personal beliefs, but the principle of neutrality requires that they do not display them or use them in the context of the public service."
+},
+{
+  "id": "si0176",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X a organisé une activité terroriste au nom de la liberté de réunion. Que dit la loi ?",
+  "options": [
+    "C'est autorisé",
+    "C'est interdit",
+    "C'est toléré si personne n'est blessé",
+    "C'est seulement interdit si l'État l'interdit formellement"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. C'est autorisé - Faux. La liberté de réunion ne peut jamais justifier une activité terroriste.\n中：错误。集会自由不能成为恐怖主义活动的正当理由。\n\n✅ B. C'est interdit - Correct ! Toute activité terroriste est strictement interdite par la loi, quelle que soit la justification invoquée.\n中：正确。任何恐怖主义活动都被法律严格禁止，不论以何种理由进行。\n\n❌ C. C'est toléré si personne n'est blessé - Faux. Une activité terroriste est interdite même en l'absence de victimes.\n中：错误。即使没有人员受伤，恐怖主义活动仍然是非法的。\n\n❌ D. C'est seulement interdit si l'État l'interdit formellement - Faux. La loi interdit le terrorisme de manière générale, sans nécessité d'une interdiction spécifique de l'État.\n中：错误。恐怖主义行为本身即被法律禁止，不需要国家另行特别禁止。",
+  "question_zh": "X女士以集会自由之名组织了恐怖活动。法律怎么说？",
+  "question_en": "Mrs X organised a terrorist activity in the name of freedom of assembly. What does the law say?",
+  "options_zh": [
+    "这是允许的",
+    "这是被禁止的",
+    "如果无人受伤则可容忍",
+    "只有国家正式禁止时才被禁止"
+  ],
+  "options_en": [
+    "It is authorised",
+    "It is prohibited",
+    "It is tolerated if no one is injured",
+    "It is prohibited only if the State formally prohibits it"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Freedom of assembly can never justify a terrorist activity.\n\nB) ✅\nEN: Correct! Any terrorist activity is strictly prohibited by law, whatever the justification invoked.\n\nC) ❌\nEN: Wrong. A terrorist activity is prohibited even in the absence of victims.\n\nD) ❌\nEN: Wrong. The law prohibits terrorism in general, without the need for a specific prohibition by the State."
+},
+{
+  "id": "si0177",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X veut organiser un événement religieux à la mairie. Que peut-elle faire ?",
+  "options": [
+    "Elle peut organiser librement son événement religieux dans la mairie",
+    "Elle ne peut pas organiser d'événement religieux dans la mairie",
+    "Elle peut organiser l'événement uniquement si la mairie appartient à sa religion",
+    "Elle peut organiser l'événement seulement si elle paie un droit spécial"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Elle peut organiser librement son événement religieux dans la mairie - Faux. La mairie est un lieu de service public soumis au principe de neutralité.\n中：错误。市政厅属于公共服务场所，必须遵守中立原则。\n\n✅ B. Elle ne peut pas organiser d'événement religieux dans la mairie - Correct ! Les événements religieux ne peuvent pas être organisés dans un lieu de service public.\n中：正确。宗教活动不得在公共服务场所组织举行。\n\n❌ C. Elle peut organiser l'événement uniquement si la mairie appartient à sa religion - Faux. Une mairie n'appartient à aucune religion.\n中：错误。市政厅不属于任何宗教。\n\n❌ D. Elle peut organiser l'événement seulement si elle paie un droit spécial - Faux. Le paiement d'un droit ne permet pas de déroger au principe de neutralité.\n中：错误。缴纳费用不能使公共服务场所偏离中立原则。",
+  "question_zh": "X女士想在市政府组织宗教活动。她可以怎么做？",
+  "question_en": "Mrs X wants to organise a religious event at the mairie. What can she do?",
+  "options_zh": [
+    "她可以在市政府自由组织宗教活动",
+    "她不能在市政府组织宗教活动",
+    "只有当市政府属于她的宗教时她才能组织",
+    "只有当她支付特殊费用时她才能组织"
+  ],
+  "options_en": [
+    "She can freely organise her religious event in the mairie",
+    "She cannot organise a religious event in the mairie",
+    "She can organise the event only if the mairie belongs to her religion",
+    "She can organise the event only if she pays a special fee"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The mairie is a public service premises subject to the principle of neutrality.\n\nB) ✅\nEN: Correct! Religious events cannot be organised in public service premises.\n\nC) ❌\nEN: Wrong. A mairie belongs to no religion.\n\nD) ❌\nEN: Wrong. Paying a fee does not allow derogating from the principle of neutrality."
+},
+{
+  "id": "si0178",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X est enseignante dans un collège public. Elle souhaite faire la promotion de sa religion auprès des élèves. Que dit la loi ?",
+  "options": [
+    "Elle peut le faire librement pendant les cours",
+    "Elle ne peut pas promouvoir sa religion auprès des élèves",
+    "Elle peut le faire seulement avec l'autorisation des parents",
+    "Elle peut le faire mais uniquement en dehors de l'établissement"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Elle peut le faire librement pendant les cours - Faux. Dans un établissement public, les enseignants doivent respecter la neutralité et ne peuvent pas promouvoir une religion.\n中：错误。在公立学校，教师必须保持中立，不能在课堂上宣传宗教。\n\n✅ B. Elle ne peut pas promouvoir sa religion auprès des élèves - Correct ! La neutralité du service public interdit toute promotion religieuse par un enseignant dans un établissement public.\n中：正确。公共服务中立原则禁止教师在公立学校宣传宗教。\n\n❌ C. Elle peut le faire seulement avec l'autorisation des parents - Faux. Même avec l'autorisation des parents, un enseignant ne peut pas promouvoir sa religion dans un établissement public.\n中：错误。即使得到家长同意，教师在公立学校仍不能宣传宗教。\n\n❌ D. Elle peut le faire mais uniquement en dehors de l'établissement - Faux. Même en dehors de l'établissement, un enseignant ne doit pas utiliser sa position professionnelle pour promouvoir une religion auprès des élèves.\n中：错误。教师不能利用其职业身份向学生宣传宗教，即使在校外也不允许。",
+  "question_zh": "X女士是公立初中的教师。她希望向学生宣传自己的宗教。法律怎么说？",
+  "question_en": "Mrs X is a teacher in a state collège. She wishes to promote her religion to pupils. What does the law say?",
+  "options_zh": [
+    "她可以在课堂上自由这样做",
+    "她不能向学生宣传自己的宗教",
+    "只有经家长授权她才能这样做",
+    "她可以这样做，但只能在学校外"
+  ],
+  "options_en": [
+    "She can do so freely during lessons",
+    "She cannot promote her religion to pupils",
+    "She can do so only with parents' authorisation",
+    "She can do so but only outside the school"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. In a state school, teachers must respect neutrality and cannot promote a religion.\n\nB) ✅\nEN: Correct! The neutrality of the public service prohibits any religious promotion by a teacher in a state school.\n\nC) ❌\nEN: Wrong. Even with parents' authorisation, a teacher cannot promote their religion in a state school.\n\nD) ❌\nEN: Wrong. Even outside the school, a teacher must not use their professional position to promote a religion to pupils."
+},
+{
+  "id": "si0179",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un élève veut pratiquer sa religion en dehors des cours. Il peut :",
+  "options": [
+    "Oui, librement",
+    "Non",
+    "Seulement si les enseignants le permettent",
+    "Seulement les jours fériés"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Oui, librement - Correct ! Hors des heures de cours, un élève peut pratiquer sa religion dans le respect des règles de l'établissement.\n中：正确。在课外时间，学生可以自由进行宗教活动，但需遵守学校规定。\n\n❌ B. Non - Faux. La pratique religieuse en dehors des cours est autorisée.\n中：错误。课外时间的宗教活动是允许的。\n\n❌ C. Seulement si les enseignants le permettent - Faux. Les enseignants ne peuvent pas interdire la pratique religieuse en dehors des cours, sauf si cela viole les règles de l'établissement.\n中：错误。教师不能单方面禁止课外宗教活动，除非违反学校规则。\n\n❌ D. Seulement les jours fériés - Faux. La pratique religieuse n'est pas limitée aux seuls jours fériés.\n中：错误。宗教活动不只限于节假日。",
+  "question_zh": "一名学生想在课外践行自己的宗教。他可以：",
+  "question_en": "A pupil wants to practise their religion outside lessons. They can:",
+  "options_zh": [
+    "可以，自由地",
+    "不可以",
+    "只有教师允许时才可以",
+    "只有在公共假日才可以"
+  ],
+  "options_en": [
+    "Yes, freely",
+    "No",
+    "Only if the teachers allow it",
+    "Only on public holidays"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Outside lesson hours, a pupil can practise their religion in compliance with the school's rules.\n\nB) ❌\nEN: Wrong. Religious practice outside lessons is authorised.\n\nC) ❌\nEN: Wrong. Teachers cannot prohibit religious practice outside lessons, unless it violates the school's rules.\n\nD) ❌\nEN: Wrong. Religious practice is not limited to public holidays alone."
+},
+{
+  "id": "si0180",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un citoyen critique une décision politique dans un journal. Il agit :",
+  "options": [
+    "Illégalement",
+    "Dans le cadre de la liberté d'expression",
+    "Contre la Constitution",
+    "Contre la démocratie"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Illégalement - Faux. La critique politique est autorisée dans le cadre de la liberté d'expression.\n中：错误。在报纸上批评政治决定属于言论自由范围，不是违法。\n\n✅ B. Dans le cadre de la liberté d'expression - Correct ! La liberté d'expression permet de critiquer les décisions politiques.\n中：正确。言论自由允许对政治决定进行批评。\n\n❌ C. Contre la Constitution - Faux. La Constitution protège la liberté d'expression.\n中：错误。宪法保障言论自由，因此不违反宪法。\n\n❌ D. Contre la démocratie - Faux. La critique politique fait partie du débat démocratique.\n中：错误。政治批评属于民主讨论的一部分，不反对民主。",
+  "question_zh": "一位公民在报纸上批评一项政治决定。他是在：",
+  "question_en": "A citizen criticises a political decision in a newspaper. He is acting:",
+  "options_zh": [
+    "非法地",
+    "在言论自由的框架内",
+    "违反宪法",
+    "反对民主"
+  ],
+  "options_en": [
+    "Illegally",
+    "Within the framework of freedom of expression",
+    "Against the Constitution",
+    "Against democracy"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Political criticism is authorised within the framework of freedom of expression.\n\nB) ✅\nEN: Correct! Freedom of expression allows criticising political decisions.\n\nC) ❌\nEN: Wrong. The Constitution protects freedom of expression.\n\nD) ❌\nEN: Wrong. Political criticism is part of democratic debate."
+},
+{
+  "id": "si0181",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un élève est traité différemment à cause de son origine. Cela viole :",
+  "options": [
+    "L'égalité",
+    "La fraternité",
+    "La neutralité",
+    "La tradition"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'égalité - Correct ! Traiter un élève différemment en raison de son origine constitue une violation de l'égalité.\n中：正确。因出身而区别对待学生违反平等原则。\n\n❌ B. La fraternité - Faux. Cela concerne surtout l'égalité et la non-discrimination.\n中：错误。这主要违反平等与反歧视原则，而非博爱。\n\n❌ C. La neutralité - Faux. La neutralité concerne l'État et les services publics, pas directement la situation.\n中：错误。中立主要适用于公共服务与国家机构，不直接指向此情境。\n\n❌ D. La tradition - Faux. La tradition n'est pas une norme juridique protégée dans ce contexte.\n中：错误。传统不是该情境下的法律原则。",
+  "question_zh": "一名学生因其出身受到不同对待。这违反了：",
+  "question_en": "A pupil is treated differently because of their origin. This violates:",
+  "options_zh": [
+    "平等",
+    "博爱",
+    "中立",
+    "传统"
+  ],
+  "options_en": [
+    "Equality",
+    "Fraternity",
+    "Neutrality",
+    "Tradition"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Treating a pupil differently because of their origin constitutes a violation of equality.\n\nB) ❌\nEN: Wrong. This mainly concerns equality and non-discrimination.\n\nC) ❌\nEN: Wrong. Neutrality concerns the State and public services, not directly this situation.\n\nD) ❌\nEN: Wrong. Tradition is not a legal norm protected in this context."
+},
+{
+  "id": "si0182",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "examen original",
+  "question": "En France, peut-on créer librement une association pour aider les personnes âgées ?",
+  "options": [
     "Oui, on peut la créer librement",
     "Il faut obligatoirement l’autorisation de la mairie",
     "Il faut l’autorisation de la police",
     "Il faut l’accord des parents"
   ],
-  answer: 0,
-  explanation: 
-"✅ A. Oui, on peut la créer librement – Correct !\n\
-FR : En France, la liberté d’association est garantie par la loi de 1901. Toute personne peut créer librement une association, notamment pour aider les personnes âgées, dans le respect de la loi.\n\
-中：正确。\n\
-法国《1901年结社法》保障结社自由，任何人都可以依法自由成立协会，例如帮助老年人的协会。\n\n\
-❌ B. Il faut obligatoirement l’autorisation de la mairie – Faux.\n\
-FR : Il n’est pas nécessaire d’obtenir une autorisation préalable de la mairie pour créer une association.\n\
-中：错误。\n\
-成立协会不需要事先获得市政府的批准。\n\n\
-❌ C. Il faut l’autorisation de la police – Faux.\n\
-FR : La police n’intervient pas dans la création d’une association.\n\
-中：错误。\n\
-警察机构不参与协会成立的审批。\n\n\
-❌ D. Il faut l’accord des parents – Faux.\n\
-FR : L’accord des parents n’est pas requis pour créer une association.\n\
-中：错误。\n\
-成立协会不需要家长同意。"
+  "answer": 0,
+  "explanation": "✅ A. Oui, on peut la créer librement – Correct !\nFR : En France, la liberté d’association est garantie par la loi de 1901. Toute personne peut créer librement une association, notamment pour aider les personnes âgées, dans le respect de la loi.\n中：正确。\n法国《1901年结社法》保障结社自由，任何人都可以依法自由成立协会，例如帮助老年人的协会。\n\n❌ B. Il faut obligatoirement l’autorisation de la mairie – Faux.\nFR : Il n’est pas nécessaire d’obtenir une autorisation préalable de la mairie pour créer une association.\n中：错误。\n成立协会不需要事先获得市政府的批准。\n\n❌ C. Il faut l’autorisation de la police – Faux.\nFR : La police n’intervient pas dans la création d’une association.\n中：错误。\n警察机构不参与协会成立的审批。\n\n❌ D. Il faut l’accord des parents – Faux.\nFR : L’accord des parents n’est pas requis pour créer une association.\n中：错误。\n成立协会不需要家长同意。",
+  "question_zh": "在法国，可以自由创建帮助老年人的协会吗？",
+  "question_en": "In France, can you freely create an association to help elderly people?",
+  "options_zh": [
+    "可以，可以自由创建",
+    "必须获得市政府授权",
+    "必须获得警方授权",
+    "必须获得家长同意"
+  ],
+  "options_en": [
+    "Yes, you can create it freely",
+    "Authorisation from the mairie is compulsory",
+    "Authorisation from the police is required",
+    "Parents' agreement is required"
+  ],
+  "explanation_en": "A) ✅\nEN: In France, freedom of association is guaranteed by the law of 1901. Anyone can freely create an association, in particular to help elderly people, in compliance with the law.\n\nB) ❌\nEN: It is not necessary to obtain prior authorisation from the mairie to create an association.\n\nC) ❌\nEN: The police do not intervene in the creation of an association.\n\nD) ❌\nEN: Parents' agreement is not required to create an association."
 },
 {
-  id: "si0183",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "moyen",
-  typeQuestion: "examen original", // 有红色o标志
-  question: "En France, peut-on répudier sa femme ?",
-  options: [
+  "id": "si0183",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, peut-on répudier sa femme ?",
+  "options": [
     "Oui, si le père de la femme est d’accord",
     "Non, c’est interdit par la loi",
     "Oui, si le frère de la femme est d’accord",
     "Non, car on ne peut pas hériter de sa femme"
   ],
-  answer: 1,
-  explanation:
-"❌ A. Oui, si le père de la femme est d’accord – Faux.\n\
-FR : L’accord du père n’a aucune valeur juridique. La répudiation est interdite en France, quelle que soit l’opinion de la famille.\n\
-中：错误。\n\
-妻子父亲的同意在法律上没有任何效力，在法国，无论家庭是否同意，休妻都是被禁止的。\n\n\
-✅ B. Non, c’est interdit par la loi – Correct !\n\
-FR : En France, la répudiation est interdite. La fin d’un mariage ne peut se faire que par une procédure légale de divorce devant un juge.\n\
-中：正确。\n\
-在法国，休妻是被法律禁止的。婚姻只能通过依法进行的离婚程序来解除。\n\n\
-❌ C. Oui, si le frère de la femme est d’accord – Faux.\n\
-FR : Le frère de la femme n’a aucun pouvoir légal sur le mariage.\n\
-中：错误。\n\
-妻子的兄弟对婚姻没有任何法律决定权。\n\n\
-❌ D. Non, car on ne peut pas hériter de sa femme – Faux.\n\
-FR : La raison de l’interdiction n’est pas liée à l’héritage, mais au respect de l’égalité et des droits des époux.\n\
-中：错误。\n\
-禁止休妻的原因不是继承问题，而是为了保护夫妻平等与个人权利。"
+  "answer": 1,
+  "explanation": "❌ A. Oui, si le père de la femme est d’accord – Faux.\nFR : L’accord du père n’a aucune valeur juridique. La répudiation est interdite en France, quelle que soit l’opinion de la famille.\n中：错误。\n妻子父亲的同意在法律上没有任何效力，在法国，无论家庭是否同意，休妻都是被禁止的。\n\n✅ B. Non, c’est interdit par la loi – Correct !\nFR : En France, la répudiation est interdite. La fin d’un mariage ne peut se faire que par une procédure légale de divorce devant un juge.\n中：正确。\n在法国，休妻是被法律禁止的。婚姻只能通过依法进行的离婚程序来解除。\n\n❌ C. Oui, si le frère de la femme est d’accord – Faux.\nFR : Le frère de la femme n’a aucun pouvoir légal sur le mariage.\n中：错误。\n妻子的兄弟对婚姻没有任何法律决定权。\n\n❌ D. Non, car on ne peut pas hériter de sa femme – Faux.\nFR : La raison de l’interdiction n’est pas liée à l’héritage, mais au respect de l’égalité et des droits des époux.\n中：错误。\n禁止休妻的原因不是继承问题，而是为了保护夫妻平等与个人权利。",
+  "question_zh": "在法国，可以休弃妻子吗？",
+  "question_en": "In France, can you repudiate your wife?",
+  "options_zh": [
+    "可以，如果妻子的父亲同意",
+    "不可以，这是法律禁止的",
+    "可以，如果妻子的兄弟同意",
+    "不可以，因为不能继承妻子的财产"
+  ],
+  "options_en": [
+    "Yes, if the wife's father agrees",
+    "No, it is prohibited by law",
+    "Yes, if the wife's brother agrees",
+    "No, because you cannot inherit from your wife"
+  ],
+  "explanation_en": "A) ❌\nEN: The father's agreement has no legal value. Repudiation is prohibited in France, whatever the family's opinion.\n\nB) ✅\nEN: In France, repudiation is prohibited. A marriage can end only through a legal divorce procedure before a judge.\n\nC) ❌\nEN: The wife's brother has no legal power over the marriage.\n\nD) ❌\nEN: The reason for the prohibition is not linked to inheritance, but to respect for equality and spouses' rights."
 },
 {
-  id: "si0184",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "moyen",
-  typeQuestion: "examen original", // 有红色o标志
-  question: "Une femme peut-elle porter un voile religieux dans la rue en France ?",
-  options: [
+  "id": "si0184",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Une femme peut-elle porter un voile religieux dans la rue en France ?",
+  "options": [
     "Non, c’est interdit par la loi",
     "Oui, au nom de la liberté de conscience",
     "Non, personne n’a le droit de le porter",
     "Oui, seulement dans certaines régions"
   ],
-  answer: 0,
-  explanation:
-"✅ A. Non, c’est interdit par la loi – Correct !\n\
-FR : En France, le port du voile intégral couvrant le visage (comme le niqab ou la burqa) est interdit dans l’espace public, y compris dans la rue, afin de garantir l’ordre public et le vivre-ensemble.\n\
-中：正确。\n\
-在法国，遮挡整个面部的宗教头巾（如罩袍、面纱）在公共空间（包括街道）是被法律禁止的，这是为了维护公共秩序和社会共同生活。\n\n\
-❌ B. Oui, au nom de la liberté de conscience – Faux.\n\
-FR : La liberté de conscience existe, mais elle connaît des limites. Elle ne permet pas de porter un voile couvrant entièrement le visage dans l’espace public.\n\
-中：错误。\n\
-良心自由是存在的，但并非无限，不能据此在公共场所佩戴遮挡面部的头巾。\n\n\
-❌ C. Non, personne n’a le droit de le porter – Faux.\n\
-FR : La loi n’interdit pas tous les signes religieux, mais uniquement ceux qui dissimulent le visage dans l’espace public.\n\
-中：错误。\n\
-法律并未禁止所有宗教标志，而是针对在公共场所遮挡面部的行为。\n\n\
-❌ D. Oui, seulement dans certaines régions – Faux.\n\
-FR : L’interdiction s’applique sur tout le territoire français, sans exception régionale.\n\
-中：错误。\n\
-该禁令适用于整个法国，没有任何地区例外。"
+  "answer": 0,
+  "explanation": "✅ A. Non, c’est interdit par la loi – Correct !\nFR : En France, le port du voile intégral couvrant le visage (comme le niqab ou la burqa) est interdit dans l’espace public, y compris dans la rue, afin de garantir l’ordre public et le vivre-ensemble.\n中：正确。\n在法国，遮挡整个面部的宗教头巾（如罩袍、面纱）在公共空间（包括街道）是被法律禁止的，这是为了维护公共秩序和社会共同生活。\n\n❌ B. Oui, au nom de la liberté de conscience – Faux.\nFR : La liberté de conscience existe, mais elle connaît des limites. Elle ne permet pas de porter un voile couvrant entièrement le visage dans l’espace public.\n中：错误。\n良心自由是存在的，但并非无限，不能据此在公共场所佩戴遮挡面部的头巾。\n\n❌ C. Non, personne n’a le droit de le porter – Faux.\nFR : La loi n’interdit pas tous les signes religieux, mais uniquement ceux qui dissimulent le visage dans l’espace public.\n中：错误。\n法律并未禁止所有宗教标志，而是针对在公共场所遮挡面部的行为。\n\n❌ D. Oui, seulement dans certaines régions – Faux.\nFR : L’interdiction s’applique sur tout le territoire français, sans exception régionale.\n中：错误。\n该禁令适用于整个法国，没有任何地区例外。",
+  "question_zh": "女性可以在法国街头佩戴宗教头巾吗？",
+  "question_en": "Can a woman wear a religious veil in the street in France?",
+  "options_zh": [
+    "不可以，这是法律禁止的",
+    "可以，以良心自由之名",
+    "不可以，任何人都无权佩戴",
+    "可以，仅在某些地区"
+  ],
+  "options_en": [
+    "No, it is prohibited by law",
+    "Yes, in the name of freedom of conscience",
+    "No, no one has the right to wear it",
+    "Yes, only in certain regions"
+  ],
+  "explanation_en": "A) ✅\nEN: In France, wearing a full veil covering the face (such as the niqab or burqa) is prohibited in public space, including in the street, in order to guarantee public order and living together.\n\nB) ❌\nEN: Freedom of conscience exists, but it has limits. It does not allow wearing a veil fully covering the face in public space.\n\nC) ❌\nEN: The law does not prohibit all religious symbols, only those that conceal the face in public space.\n\nD) ❌\nEN: The prohibition applies throughout French territory, with no regional exception."
 },
 {
-  id: "si0185",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "simple",
-  typeQuestion: "examen original", // 有红色o标志
-  question: "Une entreprise recrute un homme et une femme pour le même poste mais leur propose des salaires différents. Cette situation est :",
-  options: [
+  "id": "si0185",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "examen original",
+  "question": "Une entreprise recrute un homme et une femme pour le même poste mais leur propose des salaires différents. Cette situation est :",
+  "options": [
     "Une discrimination interdite",
     "Autorisée si l’employeur le souhaite",
     "Interdite car tous les salariés doivent avoir exactement le même salaire",
     "Autorisée dans certains secteurs"
   ],
-  answer: 0,
-  explanation:
-"✅ A. Une discrimination interdite – Correct !\n\
-FR : La discrimination salariale fondée sur le sexe est interdite par la loi. Tous les salariés occupant le même poste doivent recevoir un salaire équitable selon des critères objectifs.\n\
-中：正确。\n\
-基于性别的薪资歧视是违法的。担任同一岗位的员工应根据客观标准获得公平薪酬。\n\n\
-❌ B. Autorisée si l’employeur le souhaite – Faux.\n\
-FR : L’employeur ne peut pas décider arbitrairement de payer différemment hommes et femmes pour le même travail.\n\
-中：错误。\n\
-雇主不能随意决定对同一岗位的男女支付不同薪酬。\n\n\
-❌ C. Interdite car tous les salariés doivent avoir exactement le même salaire – Faux.\n\
-FR : La loi interdit la discrimination, mais les salaires peuvent varier selon l’expérience, les qualifications ou la performance, pas selon le sexe.\n\
-中：错误。\n\
-法律禁止歧视，但工资可以因经验、资历或绩效不同而有所差异，不能因性别不同。\n\n\
-❌ D. Autorisée dans certains secteurs – Faux.\n\
-FR : La loi sur l’égalité salariale s’applique à tous les secteurs professionnels.\n\
-中：错误。\n\
-平等薪酬的法律适用于所有行业，没有行业例外。"
+  "answer": 0,
+  "explanation": "✅ A. Une discrimination interdite – Correct !\nFR : La discrimination salariale fondée sur le sexe est interdite par la loi. Tous les salariés occupant le même poste doivent recevoir un salaire équitable selon des critères objectifs.\n中：正确。\n基于性别的薪资歧视是违法的。担任同一岗位的员工应根据客观标准获得公平薪酬。\n\n❌ B. Autorisée si l’employeur le souhaite – Faux.\nFR : L’employeur ne peut pas décider arbitrairement de payer différemment hommes et femmes pour le même travail.\n中：错误。\n雇主不能随意决定对同一岗位的男女支付不同薪酬。\n\n❌ C. Interdite car tous les salariés doivent avoir exactement le même salaire – Faux.\nFR : La loi interdit la discrimination, mais les salaires peuvent varier selon l’expérience, les qualifications ou la performance, pas selon le sexe.\n中：错误。\n法律禁止歧视，但工资可以因经验、资历或绩效不同而有所差异，不能因性别不同。\n\n❌ D. Autorisée dans certains secteurs – Faux.\nFR : La loi sur l’égalité salariale s’applique à tous les secteurs professionnels.\n中：错误。\n平等薪酬的法律适用于所有行业，没有行业例外。",
+  "question_zh": "一家企业招聘一名男子和一名女子担任同一职位，但提出不同工资。这种情况是：",
+  "question_en": "A company recruits a man and a woman for the same post but offers them different salaries. This situation is:",
+  "options_zh": [
+    "被禁止的歧视",
+    "如果雇主愿意则允许",
+    "被禁止，因为所有员工必须有完全相同的工资",
+    "在某些行业允许"
+  ],
+  "options_en": [
+    "Prohibited discrimination",
+    "Authorised if the employer wishes",
+    "Prohibited because all employees must have exactly the same salary",
+    "Authorised in certain sectors"
+  ],
+  "explanation_en": "A) ✅\nEN: Pay discrimination based on sex is prohibited by law. All employees in the same post must receive fair pay according to objective criteria.\n\nB) ❌\nEN: The employer cannot arbitrarily decide to pay men and women differently for the same work.\n\nC) ❌\nEN: The law prohibits discrimination, but salaries may vary according to experience, qualifications or performance, not according to sex.\n\nD) ❌\nEN: The law on equal pay applies to all professional sectors."
 },
 {
-  id: "si0186",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "moyen",
-  typeQuestion: "examen original", // 有红色o标志
-  question: "Un employeur refuse d’embaucher une femme parce qu’elle est enceinte. Cette situation est :",
-  options: [
+  "id": "si0186",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Un employeur refuse d’embaucher une femme parce qu’elle est enceinte. Cette situation est :",
+  "options": [
     "Une discrimination interdite",
     "Autorisée si l’employeur le souhaite",
     "Interdite seulement avec l’accord de la police",
     "Autorisée car la grossesse est une situation particulière"
   ],
-  answer: 0,
-  explanation:
-"✅ A. Une discrimination interdite – Correct !\n\
-FR : Refuser l’embauche d’une personne en raison de sa grossesse constitue une discrimination prohibée par la loi. La grossesse ne peut pas être un motif de refus d’emploi.\n\
-中：正确。\n\
-因怀孕而拒绝招聘属于法律禁止的歧视。怀孕不能成为拒绝就业的理由。\n\n\
-❌ B. Autorisée si l’employeur le souhaite – Faux.\n\
-FR : L’employeur n’a pas le droit d’agir ainsi, même s’il s’agit de son choix personnel.\n\
-中：错误。\n\
-即使是雇主的个人意愿，也不能因怀孕而拒绝招聘。\n\n\
-❌ C. Interdite seulement avec l’accord de la police – Faux.\n\
-FR : La police n’a aucun rôle dans l’autorisation ou l’interdiction des discriminations à l’embauche.\n\
-中：错误。\n\
-警方无权决定招聘中的歧视是否合法。\n\n\
-❌ D. Autorisée car la grossesse est une situation particulière – Faux.\n\
-FR : La loi protège les femmes enceintes contre toute discrimination professionnelle.\n\
-中：错误。\n\
-法律明确保护孕妇不受职业歧视，怀孕不能作为拒绝录用的理由。"
+  "answer": 0,
+  "explanation": "✅ A. Une discrimination interdite – Correct !\nFR : Refuser l’embauche d’une personne en raison de sa grossesse constitue une discrimination prohibée par la loi. La grossesse ne peut pas être un motif de refus d’emploi.\n中：正确。\n因怀孕而拒绝招聘属于法律禁止的歧视。怀孕不能成为拒绝就业的理由。\n\n❌ B. Autorisée si l’employeur le souhaite – Faux.\nFR : L’employeur n’a pas le droit d’agir ainsi, même s’il s’agit de son choix personnel.\n中：错误。\n即使是雇主的个人意愿，也不能因怀孕而拒绝招聘。\n\n❌ C. Interdite seulement avec l’accord de la police – Faux.\nFR : La police n’a aucun rôle dans l’autorisation ou l’interdiction des discriminations à l’embauche.\n中：错误。\n警方无权决定招聘中的歧视是否合法。\n\n❌ D. Autorisée car la grossesse est une situation particulière – Faux.\nFR : La loi protège les femmes enceintes contre toute discrimination professionnelle.\n中：错误。\n法律明确保护孕妇不受职业歧视，怀孕不能作为拒绝录用的理由。",
+  "question_zh": "雇主因女性怀孕而拒绝雇用她。这种情况是：",
+  "question_en": "An employer refuses to hire a woman because she is pregnant. This situation is:",
+  "options_zh": [
+    "被禁止的歧视",
+    "如果雇主愿意则允许",
+    "只有经警方同意才被禁止",
+    "允许，因为怀孕是特殊情况"
+  ],
+  "options_en": [
+    "Prohibited discrimination",
+    "Authorised if the employer wishes",
+    "Prohibited only with the police's agreement",
+    "Authorised because pregnancy is a special situation"
+  ],
+  "explanation_en": "A) ✅\nEN: Refusing to hire a person because of their pregnancy constitutes discrimination prohibited by law. Pregnancy cannot be a ground for refusing employment.\n\nB) ❌\nEN: The employer does not have the right to act in this way, even if it is their personal choice.\n\nC) ❌\nEN: The police have no role in authorising or prohibiting hiring discrimination.\n\nD) ❌\nEN: The law protects pregnant women against any professional discrimination."
 },
 {
-  id: "si0187",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "moyen",
-  typeQuestion: "examen original", // 有红色o标志
-  question: "Madame X et Monsieur Y sont en couple mais n’ont pas la même religion. Monsieur Y exige que Madame X adopte sa religion pour se marier. Cette situation :",
-  options: [
+  "id": "si0187",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Madame X et Monsieur Y sont en couple mais n’ont pas la même religion. Monsieur Y exige que Madame X adopte sa religion pour se marier. Cette situation :",
+  "options": [
     "Porte atteinte à la liberté de conscience",
     "Est conforme aux valeurs de la République",
     "Est obligatoire selon la loi française",
     "Est justifiée par la tradition"
   ],
-  answer: 0,
-  explanation:
-"✅ A. Porte atteinte à la liberté de conscience – Correct !\n\
-FR : Obliger quelqu’un à changer de religion pour se marier viole sa liberté de conscience et son droit à choisir ses croyances.\n\
-中：正确。\n\
-强迫某人为了结婚而改变宗教信仰侵犯了其良心自由以及选择信仰的权利。\n\n\
-❌ B. Est conforme aux valeurs de la République – Faux.\n\
-FR : Les valeurs républicaines respectent la liberté de conscience ; imposer un changement de religion est donc contraire à ces valeurs.\n\
-中：错误。\n\
-共和价值观强调尊重良心自由，强迫改变宗教信仰违背这些价值观。\n\n\
-❌ C. Est obligatoire selon la loi française – Faux.\n\
-FR : La loi française n’impose aucune religion pour le mariage.\n\
-中：错误。\n\
-法国法律不要求结婚必须信奉某种宗教。\n\n\
-❌ D. Est justifiée par la tradition – Faux.\n\
-FR : La tradition ne peut jamais justifier une atteinte aux droits individuels et à la liberté de conscience.\n\
-中：错误。\n\
-传统不能成为侵犯个人权利和良心自由的理由。"
+  "answer": 0,
+  "explanation": "✅ A. Porte atteinte à la liberté de conscience – Correct !\nFR : Obliger quelqu’un à changer de religion pour se marier viole sa liberté de conscience et son droit à choisir ses croyances.\n中：正确。\n强迫某人为了结婚而改变宗教信仰侵犯了其良心自由以及选择信仰的权利。\n\n❌ B. Est conforme aux valeurs de la République – Faux.\nFR : Les valeurs républicaines respectent la liberté de conscience ; imposer un changement de religion est donc contraire à ces valeurs.\n中：错误。\n共和价值观强调尊重良心自由，强迫改变宗教信仰违背这些价值观。\n\n❌ C. Est obligatoire selon la loi française – Faux.\nFR : La loi française n’impose aucune religion pour le mariage.\n中：错误。\n法国法律不要求结婚必须信奉某种宗教。\n\n❌ D. Est justifiée par la tradition – Faux.\nFR : La tradition ne peut jamais justifier une atteinte aux droits individuels et à la liberté de conscience.\n中：错误。\n传统不能成为侵犯个人权利和良心自由的理由。",
+  "question_zh": "X女士和Y先生是伴侣，但宗教不同。Y先生要求X女士为了结婚而改信他的宗教。这种情况：",
+  "question_en": "Mrs X and Mr Y are a couple but do not have the same religion. Mr Y requires Mrs X to adopt his religion in order to marry. This situation:",
+  "options_zh": [
+    "侵犯良心自由",
+    "符合共和国价值观",
+    "法国法律强制要求",
+    "传统可以证明其正当"
+  ],
+  "options_en": [
+    "Infringes freedom of conscience",
+    "Is consistent with the values of the Republic",
+    "Is compulsory under French law",
+    "Is justified by tradition"
+  ],
+  "explanation_en": "A) ✅\nEN: Forcing someone to change religion in order to marry violates their freedom of conscience and their right to choose their beliefs.\n\nB) ❌\nEN: Republican values respect freedom of conscience; imposing a change of religion is therefore contrary to these values.\n\nC) ❌\nEN: French law imposes no religion for marriage.\n\nD) ❌\nEN: Tradition can never justify an infringement of individual rights and freedom of conscience."
 },
-
 {
-  id: "si0188",
-   type: "carte resident",
-  category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-  question: "Monsieur Y porte une croix visible en se rendant à la mairie pour effectuer une démarche. Que dit le principe de neutralité ?",
-  options: [
+  "id": "si0188",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Monsieur Y porte une croix visible en se rendant à la mairie pour effectuer une démarche. Que dit le principe de neutralité ?",
+  "options": [
     "C’est autorisé",
     "Ce n’est pas autorisé",
     "Autorisé seulement si l’usager est d’accord",
     "Autorisé selon la religion de l’agent"
   ],
-  answer: 0,
-  explanation: "✅ A. C’est autorisé - Correct ! Le principe de neutralité concerne principalement les agents publics dans l’exercice de leurs fonctions. Un usager (citoyen) peut porter des signes religieux dans un service public, tant que cela ne trouble pas l’ordre public. Monsieur Y peut donc porter une croix visible en se rendant à la mairie.\n中：正确。法国的中立原则主要适用于公共服务人员（agent public），要求其在工作中保持宗教中立。普通市民（usager）在公共服务场所佩戴宗教标志是允许的，只要不影响公共秩序。因此，Y先生前往市政厅办理事务时佩戴十字架是允许的。\n\n❌ B. Ce n’est pas autorisé - Faux. Le principe de neutralité ne s’applique pas aux usagers. Interdire à un citoyen de porter un signe religieux constituerait une atteinte excessive à la liberté de conscience.\n中：错误。中立原则并不适用于普通市民，禁止市民佩戴宗教标志会过度限制其思想和宗教自由。\n\n❌ C. Autorisé seulement si l’usager est d’accord - Faux. Le principe de neutralité ne dépend pas de l’accord d’un autre usager. La question porte sur le droit individuel du citoyen.\n中：错误。中立原则与其他人是否同意无关，关注的是市民个人的权利。\n\n❌ D. Autorisé selon la religion de l’agent - Faux. La neutralité ne dépend pas de la religion de l’agent. Au contraire, l’agent public doit rester neutre quelles que soient ses convictions. De plus, la situation concerne un usager, non un agent.\n中：错误。中立原则不是根据工作人员的宗教信仰来判断的，而且本题讨论的是市民而非公共服务人员。"
-}
-
-,
-
-  {
-    id: "in0063", // 延续多年卡编号
-    type: "carte resident",
-    category: "Institutions", 
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Quel rôle principal a le Sénat dans le processus législatif ?",
-    options: [
-      "Élire le Président de la République",
-      "Proposer, amender et voter les lois",
-      "Nommer les ministres",
-      "Organiser les élections"
-    ],
-    answer: 1, // B
-    explanation: `❌ A. Élire le Président de la République - Faux. Le Président de la République est élu au suffrage universel direct (ou indirect pour certains cas). Le Sénat ne l'élit pas.
-中：错误。总统由全民投票选举，参议院不选总统。
-
-✅ B. Proposer, amender et voter les lois - Correct. Le Sénat participe à l'élaboration des lois : il peut proposer des amendements et voter les textes, au même titre que l'Assemblée nationale.
-中：正确。参议院参与法律制定，可提出修正案并投票通过法律。
-
-❌ C. Nommer les ministres - Faux. Les ministres sont nommés par le Président de la République, sur proposition du Premier ministre.
-中：错误。部长由总统任命，总理提名。
-
-❌ D. Organiser les élections - Faux. L'organisation des élections est une compétence de l'État, pas du Sénat.
-中：错误。选举组织属于国家职能，不是参议院。`
-  },
-  {
-    id: "in0064",
-    type: "carte resident",
-    category: "Institutions",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Dans quel bâtiment siège l'Assemblée nationale ?",
-    options: [
-      "Hôtel de Matignon",
-      "Palais Bourbon", 
-      "Palais de l'Élysée",
-      "Conseil d'État"
-    ],
-    answer: 1, // B
-    explanation: `❌ A. Hôtel de Matignon - Faux. L'Hôtel de Matignon est la résidence du Premier ministre.
-中：错误。马蒂尼翁是总理官邸。
-
-✅ B. Palais Bourbon - Correct. L'Assemblée nationale siège au Palais Bourbon, à Paris.
-中：正确。国民议会在巴黎的波旁宫开会。
-
-❌ C. Palais de l'Élysée - Faux. L'Élysée est la résidence du Président.
-中：错误。爱丽舍宫是总统官邸。
-
-❌ D. Conseil d'État - Faux. Le Conseil d'État est une institution administrative, pas le siège du Parlement.
-中：错误。国务委员会是行政机构，不是议会所在地。`
-  },
-
-  {
-    id: "de0070",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：1 中（没有o）
-    question: "A-t-on le droit de ne pas respecter une loi ?",
-    options: [
-      "Oui, lorsqu'une loi paraît injuste selon l'opinion personnelle",
-      "Oui, lorsqu'une personne pense agir pour une bonne cause",
-      "Non, seulement si la loi concerne la sécurité publique",
-      "Non, car il existe des moyens légaux pour contester ou changer une loi (vote, justice)"
-    ],
-    answer: 3,
-    explanation: `❌ A. Faux. Une opinion personnelle ne permet pas de désobéir à la loi.
-中：错误。个人认为法律不公，并不赋予不遵守法律的权利。
-
-❌ B. Faux. Agir pour une « bonne cause » ne justifie pas le non-respect de la loi.
-中：错误。即使出于"好意"，也不能作为违法的理由。
-
-❌ C. Faux. Toutes les lois doivent être respectées, pas uniquement celles liées à la sécurité.
-中：错误。法律并不仅在涉及公共安全时才必须遵守。
-
-✅ D. Correct ! Dans un État de droit, on ne désobéit pas à la loi : on la conteste par des moyens légaux.
-中：正确。在法治国家中，法律不能被随意违反，而应通过合法方式（投票、司法）来修改或挑战。`
-  },
-  {
-    id: "de0071",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：2 中（没有o）
-    question: "Quand sont élus les sénateurs ?",
-    options: [
-      "Tous les cinq ans, avec un renouvellement total à chaque fois",
-      "Tous les six ans, mais la moitié est renouvelée tous les trois ans",
-      "Tous les trois ans, avec un renouvellement total à chaque fois",
-      "Tous les six ans, avec un renouvellement total à chaque fois"
-    ],
-    answer: 1,
-    explanation: `❌ A. Faux. Les sénateurs ne sont pas élus tous les cinq ans.
-中：错误。参议员不是每五年选举一次。
-
-✅ B. Correct ! Le Sénat est renouvelé par moitié tous les trois ans.
-中：正确。参议院每三年改选一半，参议员任期为六年。
-
-❌ C. Faux. Le renouvellement est partiel, pas total.
-中：错误。参议院不是整体改选。
-
-❌ D. Faux. Le renouvellement n'est jamais total.
-中：错误。参议院不会一次性全部改选。`
-  },
-  {
-    id: "de0072",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：3 中（没有o）
-    question: "Qui peut voter aux élections en France ?",
-    options: [
-      "Toute personne vivant en France, quelle que soit sa nationalité",
-      "Seules les personnes âgées de 18 ans et plus, quelle que soit leur nationalité",
-      "Les citoyens français âgés de 18 ans et plus, inscrits sur les listes électorales",
-      "Les citoyens français et les citoyens de l'Union européenne, sans condition d'âge"
-    ],
-    answer: 2,
-    explanation: `❌ A. Faux. Le droit de vote est lié à la citoyenneté.
-中：错误。投票权与公民身份有关。
-
-❌ B. Faux. La nationalité est une condition essentielle.
-中：错误。国籍是重要条件。
-
-✅ C. Correct ! Ce sont les conditions légales du droit de vote en France.
-中：正确。这是法国投票权的法定条件。
-
-❌ D. Faux. L'âge minimum reste 18 ans.
-中：错误。投票仍需年满 18 岁。`
-  },
-  {
-    id: "de0073",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：4 中（没有o）
-    question: "Qu'est-ce que le multipartisme ?",
-    options: [
-      "Une manifestation de la démocratie",
-      "Une manifestation de la monarchie",
-      "Une manifestation de la dictature",
-      "Une forme de régime autoritaire"
-    ],
-    answer: 0,
-    explanation: `✅ A. Correct ! Le multipartisme permet l'expression de différentes opinions politiques.
-中：正确。多党制体现了民主中多元政治观点的表达。
-
-❌ B. Faux. La monarchie ne repose pas sur le pluralisme politique.
-中：错误。君主制不以政治多元为基础。
-
-❌ C. Faux. Les dictatures interdisent souvent les partis politiques.
-中：错误。独裁政权通常禁止多党制。
-
-❌ D. Faux. Le multipartisme s'oppose aux régimes autoritaires.
-中：错误。多党制与威权体制相对立。`
-  },
-  {
-    id: "de0074",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：5 中（没有o）
-    question: "Qu'est-ce qu'un référendum ?",
-    options: [
-      "Une consultation directe des citoyens par vote",
-      "Une décision prise uniquement par le gouvernement",
-      "Une élection des représentants politiques",
-      "Une réunion des chefs d'État"
-    ],
-    answer: 0,
-    explanation: `✅ A. Correct ! Le référendum permet au peuple de se prononcer directement.
-中：正确。公投让公民直接通过投票表达意见。
-
-❌ B. Faux. Le référendum implique les citoyens.
-中：错误。公投不是政府单方面决定。
-
-❌ C. Faux. Le référendum porte sur une question, pas sur des personnes.
-中：错误。公投不是选举代表。
-
-❌ D. Faux. Il ne s'agit pas d'une réunion politique.
-中：错误。公投不是国家领导人会议。`
-  },
-  {
-    id: "de0075",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：6 中（没有o）
-    question: "Quelle est une manifestation concrète de l'État de droit ?",
-    options: [
-      "La loi est au-dessus du pouvoir et des autorités politiques",
-      "Le gouvernement peut modifier la loi à volonté",
-      "Seuls les tribunaux peuvent promulguer des lois",
-      "Les autorités politiques ne sont pas soumises à la loi"
-    ],
-    answer: 0,
-    explanation: `✅ A. Correct ! Dans un État de droit, le pouvoir est soumis à la loi.
-中：正确。在法治国家，权力必须服从法律。
-
-❌ B. Faux. Les lois sont modifiées selon une procédure démocratique.
-中：错误。法律修改必须遵循民主程序。
-
-❌ C. Faux. Les lois sont votées par le Parlement.
-中：错误。法律由议会制定，而非法院。
-
-❌ D. Faux. Elles sont soumises au droit comme tous.
-中：错误。政治当局同样必须遵守法律。`
-  },
-  {
-    id: "de0076",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：7 中（没有o）
-    question: "Le droit à la sûreté protège contre :",
-    options: [
-      "Les maladies",
-      "Les arrestations et emprisonnements arbitraires",
-      "La fiscalité",
-      "La corruption politique"
-    ],
-    answer: 1,
-    explanation: `❌ A. Faux. La sûreté concerne la liberté individuelle.
-中：错误。人身安全权不涉及疾病。
-
-✅ B. Correct ! Le droit à la sûreté protège contre l'arbitraire de l'État.
-中：正确。人身安全权防止任意逮捕和拘禁。
-
-❌ C. Faux. Les impôts relèvent du droit fiscal.
-中：错误。税收属于财政法律问题。
-
-❌ D. Faux. La corruption est un autre domaine juridique.
-中：错误。腐败属于其他法律领域。`
-  },
-  {
-    id: "de0077",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 文档：8 难（没有o）
-    question: "L'État arbitraire est :",
-    options: [
-      "Respectueux de la loi",
-      "Un État de droit",
-      "Le contraire de l'État de droit",
-      "Un système démocratique parfait"
-    ],
-    answer: 2,
-    explanation: `❌ A. Faux. L'arbitraire signifie l'absence de respect de la loi.
-中：错误。专断意味着不尊重法律。
-
-❌ B. Faux. L'État arbitraire est l'opposé de l'État de droit.
-中：错误。专断国家与法治国家相对立。
-
-✅ C. Correct ! L'État arbitraire agit sans respecter la loi.
-中：正确。专断国家是不受法律约束的国家。
-
-❌ D. Faux. L'arbitraire est incompatible avec la démocratie.
-中：错误。专断与民主不相容。`
-  },
-  {
-    id: "de0078",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：9 中（没有o）
-    question: "Madame X veut que son mari vote à sa place car elle est malade. Que doit-elle faire ?",
-    options: [
-      "Lui remettre son bulletin et il vote pour elle",
-      "Rien, elle ne peut pas voter si elle est malade",
-      "Faire une procuration officielle afin que son mari puisse voter en son nom",
-      "Voter ensemble dans l'isoloir"
-    ],
-    answer: 2,
-    explanation: `❌ A. Faux. Cela est interdit par la loi.
-中：错误。这种行为是违法的。
-
-❌ B. Faux. Elle peut voter par procuration.
-中：错误。她可以通过投票委托。
-
-✅ C. Correct ! La procuration est la seule solution légale.
-中：正确。正式投票委托是唯一合法方式。
-
-❌ D. Faux. Le vote doit être strictement individuel.
-中：错误。投票必须是个人行为。`
-  },
-  {
-    id: "de0079",
-    type: "carte resident",
-    category: "Démocratie et droit de vote",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 文档：10 中（没有o）
-    question: "Un voisin offre de l'argent à Monsieur Y pour qu'il vote pour un candidat précis. Que doit faire pour lui ?",
-    options: [
-      "Accepter, c'est légal car chacun choisit librement",
-      "Refuser, le vote doit être personnel et la corruption est interdite",
-      "Accepter, mais partager le vote avec un ami",
-      "Voter pour un autre candidat pour tromper le voisin"
-    ],
-    answer: 1,
-    explanation: `❌ A. Faux. Il s'agit d'une corruption électorale.
-中：错误。这属于选举贿赂。
-
-✅ B. Correct ! Acheter un vote est illégal.
-中：正确。贿赂选票是违法行为。
-
-❌ C. Faux. Le vote ne se partage pas et la corruption reste interdite.
-中：错误。投票不可分享，贿赂仍然违法。
-
-❌ D. Faux. La situation doit être refusée, pas contournée.
-中：错误。应直接拒绝，而不是规避。`
-  },
-
-  {
-    id: "dr1001",
-    type: "carte resident",
-    category: "Droits fondamentaux",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 标记为"难"，无"o"
-    question: "La présomption d'innocence signifie que :",
-    options: [
-      "Tout accusé est coupable",
-      "Toute personne est innocente avant jugement",
-      "La police décide de la culpabilité",
-      "Le procès n'est pas nécessaire"
-    ],
-    answer: 1,
-    explanation: `❌ A. Tout accusé est coupable - Faux. La présomption d'innocence suppose le contraire.
-中：错误。推定无罪正好相反。
-
-✅ B. Toute personne est innocente avant jugement - Correct ! Tant que le jugement n'est pas rendu, la personne est présumée innocente.
-中：正确。判决前任何人都被视为无罪。
-
-❌ C. La police décide de la culpabilité - Faux. La culpabilité est décidée par un juge.
-中：错误。是否有罪由法官判定。
-
-❌ D. Le procès n'est pas nécessaire - Faux. Le procès est nécessaire pour établir la vérité.
-中：错误。需要审判程序。`
-  },
-  {
-    id: "dr1002",
-    type: "carte resident",
-    category: "Droits fondamentaux",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 标记为"难"，无"o"
-    question: "La Charte de l'environnement a été intégrée à la Constitution en :",
-    options: [
-      "1789",
-      "1946",
-      "2004",
-      "2005"
-    ],
-    answer: 3,
-    explanation: `❌ A. 1789 - Faux. À cette époque, la Charte n'existait pas encore.
-中：错误。1789年时环境宪章尚不存在。
-
-❌ B. 1946 - Faux. Ce n'est pas l'année d'intégration de la Charte.
-中：错误。1946年并未将环境宪章纳入宪法。
-
-❌ C. 2004 - Faux. La Charte a été adoptée en 2004 mais intégrée l'année suivante.
-中：错误。2004年通过但不是纳入宪法的年份。
-
-✅ D. 2005 - Correct ! La Charte de l'environnement a été intégrée à la Constitution en 2005.
-中：正确。环境宪章于2005年纳入宪法。`
-  },
-  {
-    id: "dr1003",
-    type: "carte resident",
-    category: "Droits fondamentaux",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无"o"标记
-    question: "Le droit à l'intégrité de la personne concerne :",
-    options: [
-      "Le patrimoine",
-      "Le corps et l'esprit",
-      "La nationalité",
-      "Le logement"
-    ],
-    answer: 1,
-    explanation: `❌ A. Le patrimoine - Faux. Le patrimoine concerne les biens, pas l'intégrité.
-中：错误。财产属于财产权，不属于人身完整权。
-
-✅ B. Le corps et l'esprit - Correct ! Il protège le corps et l'esprit contre toute atteinte.
-中：正确。保护身体与精神完整不受侵害。
-
-❌ C. La nationalité - Faux. La nationalité concerne l'appartenance à un État.
-中：错误。国籍属于身份权。
-
-❌ D. Le logement - Faux. Le logement relève du droit au logement, pas de l'intégrité.
-中：错误。住房权不是人身完整权。`
-  },
-  {
-    id: "dr1004",
-    type: "carte resident",
-    category: "Droits fondamentaux",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 标记为"难"，无"o"
-    question: "Le consentement libre et éclairé est obligatoire notamment pour :",
-    options: [
-      "Les élections",
-      "Les actes médicaux",
-      "Les contrats de travail",
-      "Les voyages"
-    ],
-    answer: 1,
-    explanation: `❌ A. Les élections - Faux. Les élections reposent sur le vote, pas sur un consentement médical.
-中：错误。选举不是"知情同意"的范畴。
-
-✅ B. Les actes médicaux - Correct ! Toute intervention médicale nécessite un consentement libre et éclairé.
-中：正确。医疗行为必须取得知情同意。
-
-❌ C. Les contrats de travail - Faux. Ils reposent sur un accord, mais pas sur le principe du consentement médical.
-中：错误。劳动合同不是医疗知情同意。
-
-❌ D. Les voyages - Faux. Voyager ne nécessite pas un consentement libre et éclairé.
-中：错误。旅行不涉及此概念。`
-  },
-  {
-    id: "dr1005",
-    type: "carte resident",
-    category: "Droits fondamentaux",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 标记为"难"，无"o"
-    question: "La DDHC affirme des droits :",
-    options: [
-      "Temporaires",
-      "Universels",
-      "Conditionnels",
-      "Réservés aux citoyens"
-    ],
-    answer: 1,
-    explanation: `❌ A. Temporaires - Faux. Les droits énoncés sont considérés comme permanents.
-中：错误。宣言所述权利被认为是永久的。
-
-✅ B. Universels - Correct ! La Déclaration des droits de l'homme et du citoyen affirme des droits universels.
-中：正确。宣言强调普遍人权。
-
-❌ C. Conditionnels - Faux. Les droits ne sont pas conditionnés à une situation particulière.
-中：错误。不是有条件的权利。
-
-❌ D. Réservés aux citoyens - Faux. Beaucoup de droits sont reconnus à tous les êtres humains.
-中：错误。不是仅限公民。`
-  },
-  {
-    id: "dr1006",
-    type: "carte resident",
-    category: "Droits fondamentaux",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 无"o"标记
-    question: "Un avocat a pour rôle principal de :",
-    options: [
-      "Arrêter les suspects",
-      "Conseiller et défendre",
-      "Écrire les lois",
-      "Surveiller les prisons"
-    ],
-    answer: 1,
-    explanation: `❌ A. Arrêter les suspects - Faux. L'arrestation est le rôle de la police.
-中：错误。逮捕由警察执行。
-
-✅ B. Conseiller et défendre - Correct ! L'avocat conseille et défend son client devant la justice.
-中：正确。律师的主要职责是提供法律咨询并为当事人辩护。
-
-❌ C. Écrire les lois - Faux. Les lois sont rédigées par le législateur (Parlement).
-中：错误。立法由议会负责。
-
-❌ D. Surveiller les prisons - Faux. La surveillance des prisons est une mission de l'administration pénitentiaire.
-中：错误。监狱由监狱管理机构负责。`
-  },
-  {
-    id: "dr1007",
-    type: "carte resident",
-    category: "Droits fondamentaux",
-    difficulté: "difficile",
-    typeQuestion: "question simulée", // 标记为"难"，无"o"
-    question: "La déchéance de nationalité correspond :",
-    options: [
-      "À une peine de prison",
-      "À la perte de la nationalité française",
-      "À une expulsion automatique",
-      "À une amende administrative"
-    ],
-    answer: 1,
-    explanation: `❌ A. À une peine de prison - Faux. Ce n'est pas la même chose qu'une peine de prison.
-中：错误。不是监禁刑罚。
-
-✅ B. À la perte de la nationalité française - Correct ! La déchéance de nationalité est la perte de la nationalité française par décision de justice.
-中：正确。剥夺国籍是指通过司法决定失去法国国籍。
-
-❌ C. À une expulsion automatique - Faux. Ce n'est pas automatique et dépend de la situation.
-中：错误。不是自动驱逐。
-
-❌ D. À une amende administrative - Faux. Ce n'est pas une amende.
-中：错误。不是罚款。`
-  },
-
- {
-    id: "od0070",
-    type: "carte resident",
-    category: "Obligations et devoirs des personnes résidant en France",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "La prostitution correspond à :",
-    options: [
-      "Un échange gratuit",
-      "Un échange d'un acte sexuel contre de l'argent",
-      "Une relation amoureuse",
-      "Un travail ordinaire"
-    ],
-    answer: 1,
-    explanation: "❌ A. Un échange gratuit - Faux. La prostitution implique une rémunération, pas un échange gratuit.\n中：错误。卖淫是有报酬的，不是免费交换。\n\n✅ B. Un échange d'un acte sexuel contre de l'argent - Correct ! La prostitution consiste à fournir un acte sexuel en échange d'une rémunération.\n中：正确。卖淫是以金钱换取性行为。\n\n❌ C. Une relation amoureuse - Faux. La prostitution n'est pas une relation sentimentale, c'est un échange économique.\n中：错误。卖淫不是恋爱关系，而是经济交换。\n\n❌ D. Un travail ordinaire - Faux. La prostitution n'est pas considérée comme un travail ordinaire au sens légal ; elle est souvent liée à l'exploitation.\n中：错误。从法律意义上讲，卖淫不是普通工作，并常与剥削相关。"
-  },
-  {
-    id: "od0071",
-    type: "carte resident",
-    category: "Obligations et devoirs des personnes résidant en France",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Le proxénétisme consiste à :",
-    options: [
-      "Aider une personne",
-      "Tirer profit de la prostitution d'autrui",
-      "Informer la police",
-      "Protéger une victime"
-    ],
-    answer: 1,
-    explanation: "❌ A. Aider une personne - Faux. Le proxénétisme n'est pas une aide, c'est une exploitation.\n中：错误。拉皮条不是帮助，而是剥削。\n\n✅ B. Tirer profit de la prostitution d'autrui - Correct ! Le proxénétisme consiste à exploiter la prostitution d'une autre personne pour en tirer un bénéfice.\n中：正确。拉皮条是利用他人卖淫获利。\n\n❌ C. Informer la police - Faux. Informer la police n'a rien à voir avec le proxénétisme.\n中：错误。向警方举报与拉皮条无关。\n\n❌ D. Protéger une victime - Faux. Le proxénétisme exploite la victime, ne la protège pas.\n中：错误。拉皮条剥削受害者，不是保护。"
-  },
-  // 以下是十年卡部分（从si0119开始）
-  {
-    id: "si0119",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Monsieur Y perd sa nationalité française par décision de l'État. De quoi s'agit-il ?",
-    options: [
-      "D'une expulsion",
-      "D'une déchéance de nationalité",
-      "D'une sanction pénale",
-      "D'un divorce"
-    ],
-    answer: 1,
-    explanation: "❌ A. D'une expulsion - Faux. L'expulsion concerne le fait de renvoyer une personne hors du territoire, pas la perte de la nationalité.\n中：错误。驱逐是将人遣返出境，不等于丧失国籍。\n\n✅ B. D'une déchéance de nationalité - Correct ! La déchéance de nationalité signifie que l'État retire la nationalité française à une personne.\n中：正确。剥夺国籍指国家决定取消某人的法国国籍。\n\n❌ C. D'une sanction pénale - Faux. La déchéance peut être liée à une décision politique/administrative, ce n'est pas une peine pénale directe.\n中：错误。剥夺国籍不是普通刑罚，不等同刑事处罚。\n\n❌ D. D'un divorce - Faux. Le divorce concerne le mariage, pas la nationalité.\n中：错误。离婚是婚姻关系问题，与国籍无关。"
-  },
-  {
-    id: "si0120",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Monsieur Y est convoqué devant un tribunal. Que peut-il demander ?",
-    options: [
-      "Être jugé sans défense",
-      "Être assisté par un avocat",
-      "Ne pas se présenter",
-      "Choisir seul sa peine"
-    ],
-    answer: 1,
-    explanation: "❌ A. Être jugé sans défense - Faux. Tout accusé a le droit à une défense, donc être jugé sans défense n'est pas un choix normal.\n中：错误。被告有权获得辩护，不能选择无辩护审判。\n\n✅ B. Être assisté par un avocat - Correct ! Toute personne convoquée peut demander à être assistée ou défendue par un avocat.\n中：正确。任何被传唤者可要求律师协助或辩护。\n\n❌ C. Ne pas se présenter - Faux. Ne pas se présenter peut entraîner des sanctions ou une procédure particulière.\n中：错误。不出庭可能会被处罚或启动特殊程序。\n\n❌ D. Choisir seul sa peine - Faux. La peine est décidée par le juge selon la loi, pas par l'accusé.\n中：错误。刑罚由法官依法决定，不能由当事人自行选择。"
-  },
-  {
-    id: "si0121",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Monsieur Y entend un enfant crier régulièrement chez son voisin. Quelle attitude est correcte ?",
-    options: [
-      "Ignorer la situation",
-      "Signaler la situation aux services compétents",
-      "Punir l'enfant lui-même",
-      "Publier sur les réseaux sociaux"
-    ],
-    answer: 1,
-    explanation: "❌ A. Ignorer la situation - Faux. Ignorer peut laisser une situation de danger se poursuivre.\n中：错误。忽视可能导致危险持续发生。\n\n✅ B. Signaler la situation aux services compétents - Correct ! En cas de suspicion de danger ou de maltraitance, il faut alerter les autorités ou services compétents.\n中：正确。若怀疑存在危险或虐待，应向有关部门举报。\n\n❌ C. Punir l'enfant lui-même - Faux. Ce n'est pas à un voisin de punir un enfant.\n中：错误。邻居无权自行惩罚孩子。\n\n❌ D. Publier sur les réseaux sociaux - Faux. Publier peut être dangereux et ne résout pas la situation.\n中：错误。发布到网络可能造成伤害且无法解决问题。"
-  },
-  {
-    id: "si0122",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Madame X donne une gifle à son enfant pour le corriger. En France, ce geste est :",
-    options: [
-      "Autorisé",
-      "Interdit par la loi",
-      "Recommandé",
-      "Sans conséquence"
-    ],
-    answer: 1,
-    explanation: "❌ A. Autorisé - Faux. La violence physique sur un enfant est interdite.\n中：错误。对儿童施加身体暴力是违法的。\n\n✅ B. Interdit par la loi - Correct ! Les violences physiques sur un enfant sont interdites et peuvent être sanctionnées.\n中：正确。对儿童的身体暴力是禁止的，会受到处罚。\n\n❌ C. Recommandé - Faux. La loi ne recommande pas la violence.\n中：错误。法律不建议使用暴力。\n\n❌ D. Sans conséquence - Faux. Cela peut être considéré comme maltraitance et entraîner des sanctions.\n中：错误。可能被认定为虐待并受到处罚。"
-  },
-  {
-    id: "si0123",
-    type: "carte resident",
-    category: "Mises en situation",
-    difficulté: "moyen",
-    typeQuestion: "question simulée",
-    question: "Madame X est tirée au sort pour être jurée d'assises. Cela signifie qu'elle va :",
-    options: [
-      "Être avocate",
-      "Participer à un procès criminel",
-      "Être policière",
-      "Écrire la loi"
-    ],
-    answer: 1,
-    explanation: "❌ A. Être avocate - Faux. Être jurée n'est pas être avocat.\n中：错误。陪审员不是律师。\n\n✅ B. Participer à un procès criminel - Correct ! Les jurés d'assises participent aux procès de crimes (cour d'assises).\n中：正确。陪审员参与重罪审判（刑事法庭）。\n\n❌ C. Être policière - Faux. La police n'a rien à voir avec le rôle de juré.\n中：错误。陪审员不是警察。\n\n❌ D. Écrire la loi - Faux. Les lois sont écrites par le Parlement, pas par les jurés.\n中：错误。法律由议会制定，陪审员不负责立法。"
-  },
-  
-  {
-    id: "gh0082",
-    type: "carte resident",
-    category: "Grandes périodes et personnages historiques",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 1 中 → 没有o
-    question: "Comment appelle-t-on le régime politique de la France avant 1789 ?",
-    options: ["Une république", "Une monarchie constitutionnelle", "Une monarchie absolue de droit divin", "Un empire"],
-    answer: 2,
-    explanation: `❌ A. Une république - Faux. Avant 1789, la France n'était pas une république.\n中：错误。1789年前法国不是共和国。\n\n❌ B. Une monarchie constitutionnelle - Faux. La monarchie constitutionnelle apparaît après 1789 (après la Révolution).\n中：错误。君主立宪制是在1789年后出现的。\n\n✅ C. Une monarchie absolue de droit divin - Correct ! Avant 1789, la France est une monarchie absolue fondée sur le droit divin (le roi a un pouvoir total).\n中：正确！1789年前法国是神授绝对君主制，国王拥有全部权力。\n\n❌ D. Un empire - Faux. L'Empire apparaît plus tard, sous Napoléon.\n中：错误。帝国是在拿破仑时期出现的。`
-  },
-  {
-    id: "gh0083",
-    type: "carte resident",
-    category: "Grandes périodes et personnages historiques",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 2 中 → 没有o
-    question: "Quelle défaite affaiblit fortement Napoléon en 1812 ?",
-    options: ["Austerlitz", "Leipzig", "La campagne de Russie", "Waterloo"],
-    answer: 2,
-    explanation: `❌ A. Austerlitz - Faux. Austerlitz est une grande victoire de Napoléon (1805).\n中：错误。奥斯特利茨是拿破仑的胜利。\n\n❌ B. Leipzig - Faux. Leipzig est une défaite importante, mais en 1813.\n中：错误。莱比锡战役发生在1813年。\n\n✅ C. La campagne de Russie - Correct ! La campagne de Russie (1812) est une défaite majeure qui affaiblit Napoléon.\n中：正确！1812年俄国远征失败严重削弱了拿破仑。\n\n❌ D. Waterloo - Faux. Waterloo (1815) met fin à l'Empire, mais ce n'est pas 1812.\n中：错误。滑铁卢是1815年，结束帝国。`
-  },
-  {
-    id: "gh0084",
-    type: "carte resident",
-    category: "Grandes périodes et personnages historiques",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 3 中 → 没有o
-    question: "Quel droit reste limité sous la Monarchie de Juillet ?",
-    options: ["La liberté de la presse", "Le suffrage universel", "Le droit de propriété", "Le droit à l'éducation"],
-    answer: 1,
-    explanation: `❌ A. La liberté de la presse - Faux. La liberté de la presse existe, mais elle est contrôlée et limitée, ce n'est pas le droit le plus restreint.\n中：错误。新闻自由存在但受控制，并不是最核心的受限权利。\n\n✅ B. Le suffrage universel - Correct ! Sous la Monarchie de Juillet, le suffrage est censitaire : seuls les hommes riches peuvent voter, donc le droit de vote est limité.\n中：正确！七月王政时期实行财产选举制，只有富人才能投票，选举权受到限制。\n\n❌ C. Le droit de propriété - Faux. Le droit de propriété est protégé et reconnu.\n中：错误。财产权受到保护。\n\n❌ D. Le droit à l'éducation - Faux. L'éducation n'est pas le droit le plus limité à cette période.\n中：错误。教育权不是最受限制的权利。`
-  },
-  {
-    id: "gh0085",
-    type: "carte resident",
-    category: "Grandes périodes et personnages historiques",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 4 中 → 没有o
-    question: "Quel événement marque la fin de la monarchie en France en 1792 ?",
-    options: ["La prise de la Bastille", "La fuite à Varennes", "La proclamation de la République", "Le sacre de Napoléon"],
-    answer: 2,
-    explanation: `❌ A. La prise de la Bastille - Faux. La prise de la Bastille a lieu en 1789, c'est le début de la Révolution, pas la fin de la monarchie.\n中：错误。巴士底狱被攻占发生在1789年，是革命开始。\n\n❌ B. La fuite à Varennes - Faux. La fuite à Varennes se déroule en 1791, c'est une tentative d'évasion du roi, mais la monarchie n'est pas encore officiellement abolie.\n中：错误。凡尔赛逃亡发生在1791年，君主制尚未正式结束。\n\n✅ C. La proclamation de la République - Correct ! En 1792, la République est proclamée (9 août 1792), ce qui marque la fin officielle de la monarchie.\n中：正确！1792年（8月9日）宣布共和国，标志着君主制正式结束。\n\n❌ D. Le sacre de Napoléon - Faux. Le sacre de Napoléon a lieu en 1804, bien après la fin de la monarchie.\n中：错误。拿破仑加冕发生在1804年，远在君主制结束之后。`
-  },
-  {
-  id: "tg0086",
-  type: "carte resident",
-  category: "Territoires et géographie",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Quel est le premier traité ayant établi la base de l’Union européenne ?",
-  options: [
+  "answer": 0,
+  "explanation": "✅ A. C’est autorisé - Correct ! Le principe de neutralité concerne principalement les agents publics dans l’exercice de leurs fonctions. Un usager (citoyen) peut porter des signes religieux dans un service public, tant que cela ne trouble pas l’ordre public. Monsieur Y peut donc porter une croix visible en se rendant à la mairie.\n中：正确。法国的中立原则主要适用于公共服务人员（agent public），要求其在工作中保持宗教中立。普通市民（usager）在公共服务场所佩戴宗教标志是允许的，只要不影响公共秩序。因此，Y先生前往市政厅办理事务时佩戴十字架是允许的。\n\n❌ B. Ce n’est pas autorisé - Faux. Le principe de neutralité ne s’applique pas aux usagers. Interdire à un citoyen de porter un signe religieux constituerait une atteinte excessive à la liberté de conscience.\n中：错误。中立原则并不适用于普通市民，禁止市民佩戴宗教标志会过度限制其思想和宗教自由。\n\n❌ C. Autorisé seulement si l’usager est d’accord - Faux. Le principe de neutralité ne dépend pas de l’accord d’un autre usager. La question porte sur le droit individuel du citoyen.\n中：错误。中立原则与其他人是否同意无关，关注的是市民个人的权利。\n\n❌ D. Autorisé selon la religion de l’agent - Faux. La neutralité ne dépend pas de la religion de l’agent. Au contraire, l’agent public doit rester neutre quelles que soient ses convictions. De plus, la situation concerne un usager, non un agent.\n中：错误。中立原则不是根据工作人员的宗教信仰来判断的，而且本题讨论的是市民而非公共服务人员。",
+  "question_zh": "Y先生去市政府办事时佩戴显眼的十字架。中立原则怎么说？",
+  "question_en": "Mr Y wears a visible cross when going to the mairie for a procedure. What does the principle of neutrality say?",
+  "options_zh": [
+    "这是允许的",
+    "这不允许",
+    "只有服务对象同意时才允许",
+    "根据工作人员的宗教而定"
+  ],
+  "options_en": [
+    "It is authorised",
+    "It is not authorised",
+    "Authorised only if the user agrees",
+    "Authorised according to the official's religion"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The principle of neutrality mainly concerns public officials in the performance of their duties. A user (citizen) can wear religious symbols in a public service, as long as this does not disturb public order. Mr Y can therefore wear a visible cross when going to the mairie.\n\nB) ❌\nEN: Wrong. The principle of neutrality does not apply to users. Prohibiting a citizen from wearing a religious symbol would constitute an excessive infringement of freedom of conscience.\n\nC) ❌\nEN: Wrong. The principle of neutrality does not depend on another user's agreement. The question concerns the citizen's individual right.\n\nD) ❌\nEN: Wrong. Neutrality does not depend on the official's religion. On the contrary, the public official must remain neutral whatever their beliefs. Moreover, the situation concerns a user, not an official."
+},
+{
+  "id": "in0063",
+  "type": "carte resident",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Quel rôle principal a le Sénat dans le processus législatif ?",
+  "options": [
+    "Élire le Président de la République",
+    "Proposer, amender et voter les lois",
+    "Nommer les ministres",
+    "Organiser les élections"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Élire le Président de la République - Faux. Le Président de la République est élu au suffrage universel direct (ou indirect pour certains cas). Le Sénat ne l'élit pas.\n中：错误。总统由全民投票选举，参议院不选总统。\n\n✅ B. Proposer, amender et voter les lois - Correct. Le Sénat participe à l'élaboration des lois : il peut proposer des amendements et voter les textes, au même titre que l'Assemblée nationale.\n中：正确。参议院参与法律制定，可提出修正案并投票通过法律。\n\n❌ C. Nommer les ministres - Faux. Les ministres sont nommés par le Président de la République, sur proposition du Premier ministre.\n中：错误。部长由总统任命，总理提名。\n\n❌ D. Organiser les élections - Faux. L'organisation des élections est une compétence de l'État, pas du Sénat.\n中：错误。选举组织属于国家职能，不是参议院。",
+  "question_zh": "参议院在立法过程中的主要作用是什么？",
+  "question_en": "What is the Senate's main role in the legislative process?",
+  "options_zh": [
+    "选举共和国总统",
+    "提出、修正和表决法律",
+    "任命部长",
+    "组织选举"
+  ],
+  "options_en": [
+    "Elect the President of the Republic",
+    "Propose, amend and vote on laws",
+    "Appoint ministers",
+    "Organise elections"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The President of the Republic is elected by direct universal suffrage (or indirect in certain cases). The Senate does not elect them.\n\nB) ✅\nEN: Correct. The Senate takes part in drafting laws: it can propose amendments and vote on texts, in the same way as the National Assembly.\n\nC) ❌\nEN: Wrong. Ministers are appointed by the President of the Republic, on the proposal of the Prime Minister.\n\nD) ❌\nEN: Wrong. Organising elections is a responsibility of the State, not the Senate."
+},
+{
+  "id": "in0064",
+  "type": "carte resident",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Dans quel bâtiment siège l'Assemblée nationale ?",
+  "options": [
+    "Hôtel de Matignon",
+    "Palais Bourbon",
+    "Palais de l'Élysée",
+    "Conseil d'État"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Hôtel de Matignon - Faux. L'Hôtel de Matignon est la résidence du Premier ministre.\n中：错误。马蒂尼翁是总理官邸。\n\n✅ B. Palais Bourbon - Correct. L'Assemblée nationale siège au Palais Bourbon, à Paris.\n中：正确。国民议会在巴黎的波旁宫开会。\n\n❌ C. Palais de l'Élysée - Faux. L'Élysée est la résidence du Président.\n中：错误。爱丽舍宫是总统官邸。\n\n❌ D. Conseil d'État - Faux. Le Conseil d'État est une institution administrative, pas le siège du Parlement.\n中：错误。国务委员会是行政机构，不是议会所在地。",
+  "question_zh": "国民议会在哪座建筑中开会？",
+  "question_en": "In which building does the National Assembly sit?",
+  "options_zh": [
+    "马蒂尼翁府（Hôtel de Matignon）",
+    "波旁宫（Palais Bourbon）",
+    "爱丽舍宫（Palais de l'Élysée）",
+    "最高行政法院（Conseil d'État）"
+  ],
+  "options_en": [
+    "Hôtel de Matignon",
+    "Palais Bourbon",
+    "Palais de l'Élysée",
+    "Conseil d'État"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The Hôtel de Matignon is the Prime Minister's residence.\n\nB) ✅\nEN: Correct. The National Assembly sits at the Palais Bourbon, in Paris.\n\nC) ❌\nEN: Wrong. The Élysée is the President's residence.\n\nD) ❌\nEN: Wrong. The Conseil d'État is an administrative institution, not the seat of Parliament."
+},
+{
+  "id": "de0070",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "A-t-on le droit de ne pas respecter une loi ?",
+  "options": [
+    "Oui, lorsqu'une loi paraît injuste selon l'opinion personnelle",
+    "Oui, lorsqu'une personne pense agir pour une bonne cause",
+    "Non, seulement si la loi concerne la sécurité publique",
+    "Non, car il existe des moyens légaux pour contester ou changer une loi (vote, justice)"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Faux. Une opinion personnelle ne permet pas de désobéir à la loi.\n中：错误。个人认为法律不公，并不赋予不遵守法律的权利。\n\n❌ B. Faux. Agir pour une « bonne cause » ne justifie pas le non-respect de la loi.\n中：错误。即使出于\"好意\"，也不能作为违法的理由。\n\n❌ C. Faux. Toutes les lois doivent être respectées, pas uniquement celles liées à la sécurité.\n中：错误。法律并不仅在涉及公共安全时才必须遵守。\n\n✅ D. Correct ! Dans un État de droit, on ne désobéit pas à la loi : on la conteste par des moyens légaux.\n中：正确。在法治国家中，法律不能被随意违反，而应通过合法方式（投票、司法）来修改或挑战。",
+  "question_zh": "有权不遵守法律吗？",
+  "question_en": "Do you have the right not to respect a law?",
+  "options_zh": [
+    "有，当法律根据个人意见显得不公正时",
+    "有，当一个人认为自己是为正当事业行动时",
+    "没有，只有当法律涉及公共安全时才必须遵守",
+    "没有，因为存在质疑或改变法律的合法手段（投票、司法）"
+  ],
+  "options_en": [
+    "Yes, when a law seems unjust in one's personal opinion",
+    "Yes, when a person thinks they are acting for a good cause",
+    "No, only if the law concerns public safety",
+    "No, because there are legal means to challenge or change a law (voting, the courts)"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A personal opinion does not allow disobeying the law.\n\nB) ❌\nEN: Wrong. Acting for a \"good cause\" does not justify not respecting the law.\n\nC) ❌\nEN: Wrong. All laws must be respected, not only those linked to security.\n\nD) ✅\nEN: Correct! In a State governed by the rule of law, you do not disobey the law: you challenge it by legal means."
+},
+{
+  "id": "de0071",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quand sont élus les sénateurs ?",
+  "options": [
+    "Tous les cinq ans, avec un renouvellement total à chaque fois",
+    "Tous les six ans, mais la moitié est renouvelée tous les trois ans",
+    "Tous les trois ans, avec un renouvellement total à chaque fois",
+    "Tous les six ans, avec un renouvellement total à chaque fois"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Faux. Les sénateurs ne sont pas élus tous les cinq ans.\n中：错误。参议员不是每五年选举一次。\n\n✅ B. Correct ! Le Sénat est renouvelé par moitié tous les trois ans.\n中：正确。参议院每三年改选一半，参议员任期为六年。\n\n❌ C. Faux. Le renouvellement est partiel, pas total.\n中：错误。参议院不是整体改选。\n\n❌ D. Faux. Le renouvellement n'est jamais total.\n中：错误。参议院不会一次性全部改选。",
+  "question_zh": "参议员何时选举？",
+  "question_en": "When are senators elected?",
+  "options_zh": [
+    "每五年一次，每次全部改选",
+    "每六年一次，但每三年改选一半",
+    "每三年一次，每次全部改选",
+    "每六年一次，每次全部改选"
+  ],
+  "options_en": [
+    "Every five years, with a complete renewal each time",
+    "Every six years, but half are renewed every three years",
+    "Every three years, with a complete renewal each time",
+    "Every six years, with a complete renewal each time"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Senators are not elected every five years.\n\nB) ✅\nEN: Correct! The Senate is renewed by half every three years.\n\nC) ❌\nEN: Wrong. The renewal is partial, not complete.\n\nD) ❌\nEN: Wrong. The renewal is never complete."
+},
+{
+  "id": "de0072",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Qui peut voter aux élections en France ?",
+  "options": [
+    "Toute personne vivant en France, quelle que soit sa nationalité",
+    "Seules les personnes âgées de 18 ans et plus, quelle que soit leur nationalité",
+    "Les citoyens français âgés de 18 ans et plus, inscrits sur les listes électorales",
+    "Les citoyens français et les citoyens de l'Union européenne, sans condition d'âge"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Faux. Le droit de vote est lié à la citoyenneté.\n中：错误。投票权与公民身份有关。\n\n❌ B. Faux. La nationalité est une condition essentielle.\n中：错误。国籍是重要条件。\n\n✅ C. Correct ! Ce sont les conditions légales du droit de vote en France.\n中：正确。这是法国投票权的法定条件。\n\n❌ D. Faux. L'âge minimum reste 18 ans.\n中：错误。投票仍需年满 18 岁。",
+  "question_zh": "谁可以在法国选举中投票？",
+  "question_en": "Who can vote in elections in France?",
+  "options_zh": [
+    "任何居住在法国的人，无论国籍",
+    "仅18岁及以上的人，无论国籍",
+    "18岁及以上、在选民名单上登记的法国公民",
+    "法国公民和欧盟公民，无年龄条件"
+  ],
+  "options_en": [
+    "Any person living in France, whatever their nationality",
+    "Only people aged 18 and over, whatever their nationality",
+    "French citizens aged 18 and over, registered on the electoral roll",
+    "French citizens and citizens of the European Union, with no age condition"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The right to vote is linked to citizenship.\n\nB) ❌\nEN: Wrong. Nationality is an essential condition.\n\nC) ✅\nEN: Correct! These are the legal conditions for the right to vote in France.\n\nD) ❌\nEN: Wrong. The minimum age remains 18."
+},
+{
+  "id": "de0073",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Qu'est-ce que le multipartisme ?",
+  "options": [
+    "Une manifestation de la démocratie",
+    "Une manifestation de la monarchie",
+    "Une manifestation de la dictature",
+    "Une forme de régime autoritaire"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Correct ! Le multipartisme permet l'expression de différentes opinions politiques.\n中：正确。多党制体现了民主中多元政治观点的表达。\n\n❌ B. Faux. La monarchie ne repose pas sur le pluralisme politique.\n中：错误。君主制不以政治多元为基础。\n\n❌ C. Faux. Les dictatures interdisent souvent les partis politiques.\n中：错误。独裁政权通常禁止多党制。\n\n❌ D. Faux. Le multipartisme s'oppose aux régimes autoritaires.\n中：错误。多党制与威权体制相对立。",
+  "question_zh": "多党制是什么？",
+  "question_en": "What is a multi-party system?",
+  "options_zh": [
+    "民主的体现",
+    "君主制的体现",
+    "独裁的体现",
+    "一种威权政体形式"
+  ],
+  "options_en": [
+    "A manifestation of democracy",
+    "A manifestation of monarchy",
+    "A manifestation of dictatorship",
+    "A form of authoritarian regime"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! A multi-party system allows the expression of different political opinions.\n\nB) ❌\nEN: Wrong. Monarchy is not based on political pluralism.\n\nC) ❌\nEN: Wrong. Dictatorships often prohibit political parties.\n\nD) ❌\nEN: Wrong. A multi-party system is opposed to authoritarian regimes."
+},
+{
+  "id": "de0074",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Qu'est-ce qu'un référendum ?",
+  "options": [
+    "Une consultation directe des citoyens par vote",
+    "Une décision prise uniquement par le gouvernement",
+    "Une élection des représentants politiques",
+    "Une réunion des chefs d'État"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Correct ! Le référendum permet au peuple de se prononcer directement.\n中：正确。公投让公民直接通过投票表达意见。\n\n❌ B. Faux. Le référendum implique les citoyens.\n中：错误。公投不是政府单方面决定。\n\n❌ C. Faux. Le référendum porte sur une question, pas sur des personnes.\n中：错误。公投不是选举代表。\n\n❌ D. Faux. Il ne s'agit pas d'une réunion politique.\n中：错误。公投不是国家领导人会议。",
+  "question_zh": "什么是公民投票（référendum）？",
+  "question_en": "What is a referendum?",
+  "options_zh": [
+    "通过投票直接咨询公民",
+    "仅由政府作出的决定",
+    "政治代表的选举",
+    "国家元首会议"
+  ],
+  "options_en": [
+    "Direct consultation of citizens by vote",
+    "A decision taken solely by the government",
+    "An election of political representatives",
+    "A meeting of heads of State"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! A referendum allows the people to decide directly.\n\nB) ❌\nEN: Wrong. A referendum involves citizens.\n\nC) ❌\nEN: Wrong. A referendum concerns a question, not people.\n\nD) ❌\nEN: Wrong. It is not a political meeting."
+},
+{
+  "id": "de0075",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quelle est une manifestation concrète de l'État de droit ?",
+  "options": [
+    "La loi est au-dessus du pouvoir et des autorités politiques",
+    "Le gouvernement peut modifier la loi à volonté",
+    "Seuls les tribunaux peuvent promulguer des lois",
+    "Les autorités politiques ne sont pas soumises à la loi"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Correct ! Dans un État de droit, le pouvoir est soumis à la loi.\n中：正确。在法治国家，权力必须服从法律。\n\n❌ B. Faux. Les lois sont modifiées selon une procédure démocratique.\n中：错误。法律修改必须遵循民主程序。\n\n❌ C. Faux. Les lois sont votées par le Parlement.\n中：错误。法律由议会制定，而非法院。\n\n❌ D. Faux. Elles sont soumises au droit comme tous.\n中：错误。政治当局同样必须遵守法律。",
+  "question_zh": "法治国家的具体体现是什么？",
+  "question_en": "What is a concrete manifestation of the rule of law (État de droit)?",
+  "options_zh": [
+    "法律高于权力和政治当局",
+    "政府可以随意修改法律",
+    "只有法院可以颁布法律",
+    "政治当局不受法律约束"
+  ],
+  "options_en": [
+    "The law is above power and the political authorities",
+    "The government can change the law at will",
+    "Only the courts can promulgate laws",
+    "The political authorities are not subject to the law"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! In a State governed by the rule of law, power is subject to the law.\n\nB) ❌\nEN: Wrong. Laws are changed according to a democratic procedure.\n\nC) ❌\nEN: Wrong. Laws are voted on by Parliament.\n\nD) ❌\nEN: Wrong. They are subject to the law like everyone else."
+},
+{
+  "id": "de0076",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le droit à la sûreté protège contre :",
+  "options": [
+    "Les maladies",
+    "Les arrestations et emprisonnements arbitraires",
+    "La fiscalité",
+    "La corruption politique"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Faux. La sûreté concerne la liberté individuelle.\n中：错误。人身安全权不涉及疾病。\n\n✅ B. Correct ! Le droit à la sûreté protège contre l'arbitraire de l'État.\n中：正确。人身安全权防止任意逮捕和拘禁。\n\n❌ C. Faux. Les impôts relèvent du droit fiscal.\n中：错误。税收属于财政法律问题。\n\n❌ D. Faux. La corruption est un autre domaine juridique.\n中：错误。腐败属于其他法律领域。",
+  "question_zh": "人身安全权保护免受：",
+  "question_en": "The right to security (sûreté) protects against:",
+  "options_zh": [
+    "疾病",
+    "任意逮捕和监禁",
+    "税收",
+    "政治腐败"
+  ],
+  "options_en": [
+    "Illness",
+    "Arbitrary arrests and imprisonment",
+    "Taxation",
+    "Political corruption"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Security (sûreté) concerns individual liberty.\n\nB) ✅\nEN: Correct! The right to security protects against arbitrariness by the State.\n\nC) ❌\nEN: Wrong. Taxes fall under tax law.\n\nD) ❌\nEN: Wrong. Corruption is another legal field."
+},
+{
+  "id": "de0077",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "L'État arbitraire est :",
+  "options": [
+    "Respectueux de la loi",
+    "Un État de droit",
+    "Le contraire de l'État de droit",
+    "Un système démocratique parfait"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Faux. L'arbitraire signifie l'absence de respect de la loi.\n中：错误。专断意味着不尊重法律。\n\n❌ B. Faux. L'État arbitraire est l'opposé de l'État de droit.\n中：错误。专断国家与法治国家相对立。\n\n✅ C. Correct ! L'État arbitraire agit sans respecter la loi.\n中：正确。专断国家是不受法律约束的国家。\n\n❌ D. Faux. L'arbitraire est incompatible avec la démocratie.\n中：错误。专断与民主不相容。",
+  "question_zh": "任意专断的国家是：",
+  "question_en": "An arbitrary State is:",
+  "options_zh": [
+    "尊重法律的",
+    "法治国家",
+    "法治国家的反面",
+    "完美的民主制度"
+  ],
+  "options_en": [
+    "Respectful of the law",
+    "A State governed by the rule of law",
+    "The opposite of a State governed by the rule of law",
+    "A perfect democratic system"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Arbitrariness means an absence of respect for the law.\n\nB) ❌\nEN: Wrong. An arbitrary State is the opposite of a State governed by the rule of law.\n\nC) ✅\nEN: Correct! An arbitrary State acts without respecting the law.\n\nD) ❌\nEN: Wrong. Arbitrariness is incompatible with democracy."
+},
+{
+  "id": "de0078",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X veut que son mari vote à sa place car elle est malade. Que doit-elle faire ?",
+  "options": [
+    "Lui remettre son bulletin et il vote pour elle",
+    "Rien, elle ne peut pas voter si elle est malade",
+    "Faire une procuration officielle afin que son mari puisse voter en son nom",
+    "Voter ensemble dans l'isoloir"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Faux. Cela est interdit par la loi.\n中：错误。这种行为是违法的。\n\n❌ B. Faux. Elle peut voter par procuration.\n中：错误。她可以通过投票委托。\n\n✅ C. Correct ! La procuration est la seule solution légale.\n中：正确。正式投票委托是唯一合法方式。\n\n❌ D. Faux. Le vote doit être strictement individuel.\n中：错误。投票必须是个人行为。",
+  "question_zh": "X女士想让丈夫代替她投票，因为她生病了。她应该怎么做？",
+  "question_en": "Mrs X wants her husband to vote in her place because she is ill. What must she do?",
+  "options_zh": [
+    "把选票给他，他代她投票",
+    "什么都做不了，她生病就不能投票",
+    "办理正式委托投票，以便丈夫以她的名义投票",
+    "一起在投票间投票"
+  ],
+  "options_en": [
+    "Give him her ballot paper and he votes for her",
+    "Nothing; she cannot vote if she is ill",
+    "Arrange an official proxy so that her husband can vote in her name",
+    "Vote together in the polling booth"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. This is prohibited by law.\n\nB) ❌\nEN: Wrong. She can vote by proxy.\n\nC) ✅\nEN: Correct! Proxy voting is the only legal solution.\n\nD) ❌\nEN: Wrong. Voting must be strictly individual."
+},
+{
+  "id": "de0079",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un voisin offre de l'argent à Monsieur Y pour qu'il vote pour un candidat précis. Que doit faire pour lui ?",
+  "options": [
+    "Accepter, c'est légal car chacun choisit librement",
+    "Refuser, le vote doit être personnel et la corruption est interdite",
+    "Accepter, mais partager le vote avec un ami",
+    "Voter pour un autre candidat pour tromper le voisin"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Faux. Il s'agit d'une corruption électorale.\n中：错误。这属于选举贿赂。\n\n✅ B. Correct ! Acheter un vote est illégal.\n中：正确。贿赂选票是违法行为。\n\n❌ C. Faux. Le vote ne se partage pas et la corruption reste interdite.\n中：错误。投票不可分享，贿赂仍然违法。\n\n❌ D. Faux. La situation doit être refusée, pas contournée.\n中：错误。应直接拒绝，而不是规避。",
+  "question_zh": "一位邻居向Y先生提供金钱，让他投票给某个候选人。他应该怎么做？",
+  "question_en": "A neighbour offers Mr Y money to vote for a specific candidate. What should he do?",
+  "options_zh": [
+    "接受，这是合法的，因为每个人自由选择",
+    "拒绝，投票必须是个人行为，贿赂被禁止",
+    "接受，但与朋友分享投票",
+    "投票给另一位候选人来欺骗邻居"
+  ],
+  "options_en": [
+    "Accept; it is legal because everyone chooses freely",
+    "Refuse; voting must be personal and corruption is prohibited",
+    "Accept, but share the vote with a friend",
+    "Vote for another candidate to deceive the neighbour"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. This is electoral corruption.\n\nB) ✅\nEN: Correct! Buying a vote is illegal.\n\nC) ❌\nEN: Wrong. A vote cannot be shared and corruption remains prohibited.\n\nD) ❌\nEN: Wrong. The situation must be refused, not circumvented."
+},
+{
+  "id": "dr1001",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "La présomption d'innocence signifie que :",
+  "options": [
+    "Tout accusé est coupable",
+    "Toute personne est innocente avant jugement",
+    "La police décide de la culpabilité",
+    "Le procès n'est pas nécessaire"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Tout accusé est coupable - Faux. La présomption d'innocence suppose le contraire.\n中：错误。推定无罪正好相反。\n\n✅ B. Toute personne est innocente avant jugement - Correct ! Tant que le jugement n'est pas rendu, la personne est présumée innocente.\n中：正确。判决前任何人都被视为无罪。\n\n❌ C. La police décide de la culpabilité - Faux. La culpabilité est décidée par un juge.\n中：错误。是否有罪由法官判定。\n\n❌ D. Le procès n'est pas nécessaire - Faux. Le procès est nécessaire pour établir la vérité.\n中：错误。需要审判程序。",
+  "question_zh": "无罪推定意味着：",
+  "question_en": "The presumption of innocence means that:",
+  "options_zh": [
+    "所有被告都有罪",
+    "每个人在判决前都是无罪的",
+    "警方决定是否有罪",
+    "不需要审判"
+  ],
+  "options_en": [
+    "Every accused person is guilty",
+    "Everyone is innocent before judgment",
+    "The police decide guilt",
+    "A trial is not necessary"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The presumption of innocence assumes the opposite.\n\nB) ✅\nEN: Correct! Until judgment is delivered, the person is presumed innocent.\n\nC) ❌\nEN: Wrong. Guilt is decided by a judge.\n\nD) ❌\nEN: Wrong. A trial is necessary to establish the truth."
+},
+{
+  "id": "dr1002",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "La Charte de l'environnement a été intégrée à la Constitution en :",
+  "options": [
+    "1789",
+    "1946",
+    "2004",
+    "2005"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. 1789 - Faux. À cette époque, la Charte n'existait pas encore.\n中：错误。1789年时环境宪章尚不存在。\n\n❌ B. 1946 - Faux. Ce n'est pas l'année d'intégration de la Charte.\n中：错误。1946年并未将环境宪章纳入宪法。\n\n❌ C. 2004 - Faux. La Charte a été adoptée en 2004 mais intégrée l'année suivante.\n中：错误。2004年通过但不是纳入宪法的年份。\n\n✅ D. 2005 - Correct ! La Charte de l'environnement a été intégrée à la Constitution en 2005.\n中：正确。环境宪章于2005年纳入宪法。",
+  "question_zh": "《环境宪章》在哪一年被纳入宪法？",
+  "question_en": "The Charter for the Environment was incorporated into the Constitution in:",
+  "options_zh": [
+    "1789年",
+    "1946年",
+    "2004年",
+    "2005年"
+  ],
+  "options_en": [
+    "1789",
+    "1946",
+    "2004",
+    "2005"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. At that time, the Charter did not yet exist.\n\nB) ❌\nEN: Wrong. This is not the year the Charter was incorporated.\n\nC) ❌\nEN: Wrong. The Charter was adopted in 2004 but incorporated the following year.\n\nD) ✅\nEN: Correct! The Charter for the Environment was incorporated into the Constitution in 2005."
+},
+{
+  "id": "dr1003",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le droit à l'intégrité de la personne concerne :",
+  "options": [
+    "Le patrimoine",
+    "Le corps et l'esprit",
+    "La nationalité",
+    "Le logement"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Le patrimoine - Faux. Le patrimoine concerne les biens, pas l'intégrité.\n中：错误。财产属于财产权，不属于人身完整权。\n\n✅ B. Le corps et l'esprit - Correct ! Il protège le corps et l'esprit contre toute atteinte.\n中：正确。保护身体与精神完整不受侵害。\n\n❌ C. La nationalité - Faux. La nationalité concerne l'appartenance à un État.\n中：错误。国籍属于身份权。\n\n❌ D. Le logement - Faux. Le logement relève du droit au logement, pas de l'intégrité.\n中：错误。住房权不是人身完整权。",
+  "question_zh": "人身完整权涉及：",
+  "question_en": "The right to personal integrity concerns:",
+  "options_zh": [
+    "财产",
+    "身体和精神",
+    "国籍",
+    "住房"
+  ],
+  "options_en": [
+    "Property",
+    "The body and the mind",
+    "Nationality",
+    "Housing"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Property concerns assets, not integrity.\n\nB) ✅\nEN: Correct! It protects the body and the mind against any harm.\n\nC) ❌\nEN: Wrong. Nationality concerns belonging to a State.\n\nD) ❌\nEN: Wrong. Housing falls under the right to housing, not integrity."
+},
+{
+  "id": "dr1004",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Le consentement libre et éclairé est obligatoire notamment pour :",
+  "options": [
+    "Les élections",
+    "Les actes médicaux",
+    "Les contrats de travail",
+    "Les voyages"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Les élections - Faux. Les élections reposent sur le vote, pas sur un consentement médical.\n中：错误。选举不是\"知情同意\"的范畴。\n\n✅ B. Les actes médicaux - Correct ! Toute intervention médicale nécessite un consentement libre et éclairé.\n中：正确。医疗行为必须取得知情同意。\n\n❌ C. Les contrats de travail - Faux. Ils reposent sur un accord, mais pas sur le principe du consentement médical.\n中：错误。劳动合同不是医疗知情同意。\n\n❌ D. Les voyages - Faux. Voyager ne nécessite pas un consentement libre et éclairé.\n中：错误。旅行不涉及此概念。",
+  "question_zh": "自由和知情同意尤其对以下哪项是强制性的？",
+  "question_en": "Free and informed consent is mandatory in particular for:",
+  "options_zh": [
+    "选举",
+    "医疗行为",
+    "劳动合同",
+    "旅行"
+  ],
+  "options_en": [
+    "Elections",
+    "Medical procedures",
+    "Employment contracts",
+    "Travel"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Elections are based on voting, not on medical consent.\n\nB) ✅\nEN: Correct! Every medical procedure requires free and informed consent.\n\nC) ❌\nEN: Wrong. They are based on an agreement, but not on the principle of medical consent.\n\nD) ❌\nEN: Wrong. Travelling does not require free and informed consent."
+},
+{
+  "id": "dr1005",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "La DDHC affirme des droits :",
+  "options": [
+    "Temporaires",
+    "Universels",
+    "Conditionnels",
+    "Réservés aux citoyens"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Temporaires - Faux. Les droits énoncés sont considérés comme permanents.\n中：错误。宣言所述权利被认为是永久的。\n\n✅ B. Universels - Correct ! La Déclaration des droits de l'homme et du citoyen affirme des droits universels.\n中：正确。宣言强调普遍人权。\n\n❌ C. Conditionnels - Faux. Les droits ne sont pas conditionnés à une situation particulière.\n中：错误。不是有条件的权利。\n\n❌ D. Réservés aux citoyens - Faux. Beaucoup de droits sont reconnus à tous les êtres humains.\n中：错误。不是仅限公民。",
+  "question_zh": "《人权和公民权宣言》（DDHC）宣告的权利是：",
+  "question_en": "The DDHC proclaims rights that are:",
+  "options_zh": [
+    "暂时的",
+    "普遍的",
+    "有条件的",
+    "仅限公民的"
+  ],
+  "options_en": [
+    "Temporary",
+    "Universal",
+    "Conditional",
+    "Reserved for citizens"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The rights proclaimed are considered permanent.\n\nB) ✅\nEN: Correct! The Declaration of the Rights of Man and of the Citizen proclaims universal rights.\n\nC) ❌\nEN: Wrong. The rights are not conditional on a particular situation.\n\nD) ❌\nEN: Wrong. Many rights are recognised for all human beings."
+},
+{
+  "id": "dr1006",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un avocat a pour rôle principal de :",
+  "options": [
+    "Arrêter les suspects",
+    "Conseiller et défendre",
+    "Écrire les lois",
+    "Surveiller les prisons"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Arrêter les suspects - Faux. L'arrestation est le rôle de la police.\n中：错误。逮捕由警察执行。\n\n✅ B. Conseiller et défendre - Correct ! L'avocat conseille et défend son client devant la justice.\n中：正确。律师的主要职责是提供法律咨询并为当事人辩护。\n\n❌ C. Écrire les lois - Faux. Les lois sont rédigées par le législateur (Parlement).\n中：错误。立法由议会负责。\n\n❌ D. Surveiller les prisons - Faux. La surveillance des prisons est une mission de l'administration pénitentiaire.\n中：错误。监狱由监狱管理机构负责。",
+  "question_zh": "律师的主要职责是：",
+  "question_en": "A lawyer's main role is to:",
+  "options_zh": [
+    "逮捕嫌疑人",
+    "提供咨询和辩护",
+    "制定法律",
+    "监督监狱"
+  ],
+  "options_en": [
+    "Arrest suspects",
+    "Advise and defend",
+    "Write the laws",
+    "Supervise prisons"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Arresting people is the role of the police.\n\nB) ✅\nEN: Correct! A lawyer advises and defends their client before the courts.\n\nC) ❌\nEN: Wrong. Laws are drafted by the legislator (Parliament).\n\nD) ❌\nEN: Wrong. Supervising prisons is a task of the prison administration."
+},
+{
+  "id": "dr1007",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "La déchéance de nationalité correspond :",
+  "options": [
+    "À une peine de prison",
+    "À la perte de la nationalité française",
+    "À une expulsion automatique",
+    "À une amende administrative"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. À une peine de prison - Faux. Ce n'est pas la même chose qu'une peine de prison.\n中：错误。不是监禁刑罚。\n\n✅ B. À la perte de la nationalité française - Correct ! La déchéance de nationalité est la perte de la nationalité française par décision de justice.\n中：正确。剥夺国籍是指通过司法决定失去法国国籍。\n\n❌ C. À une expulsion automatique - Faux. Ce n'est pas automatique et dépend de la situation.\n中：错误。不是自动驱逐。\n\n❌ D. À une amende administrative - Faux. Ce n'est pas une amende.\n中：错误。不是罚款。",
+  "question_zh": "剥夺国籍对应于：",
+  "question_en": "Deprivation of nationality corresponds to:",
+  "options_zh": [
+    "监禁刑罚",
+    "丧失法国国籍",
+    "自动驱逐",
+    "行政罚款"
+  ],
+  "options_en": [
+    "A prison sentence",
+    "The loss of French nationality",
+    "Automatic expulsion",
+    "An administrative fine"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. It is not the same thing as a prison sentence.\n\nB) ✅\nEN: Correct! Deprivation of nationality is the loss of French nationality by a court decision.\n\nC) ❌\nEN: Wrong. It is not automatic and depends on the situation.\n\nD) ❌\nEN: Wrong. It is not a fine."
+},
+{
+  "id": "od0070",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "La prostitution correspond à :",
+  "options": [
+    "Un échange gratuit",
+    "Un échange d'un acte sexuel contre de l'argent",
+    "Une relation amoureuse",
+    "Un travail ordinaire"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Un échange gratuit - Faux. La prostitution implique une rémunération, pas un échange gratuit.\n中：错误。卖淫是有报酬的，不是免费交换。\n\n✅ B. Un échange d'un acte sexuel contre de l'argent - Correct ! La prostitution consiste à fournir un acte sexuel en échange d'une rémunération.\n中：正确。卖淫是以金钱换取性行为。\n\n❌ C. Une relation amoureuse - Faux. La prostitution n'est pas une relation sentimentale, c'est un échange économique.\n中：错误。卖淫不是恋爱关系，而是经济交换。\n\n❌ D. Un travail ordinaire - Faux. La prostitution n'est pas considérée comme un travail ordinaire au sens légal ; elle est souvent liée à l'exploitation.\n中：错误。从法律意义上讲，卖淫不是普通工作，并常与剥削相关。",
+  "question_zh": "卖淫对应于：",
+  "question_en": "Prostitution corresponds to:",
+  "options_zh": [
+    "无偿交换",
+    "以金钱换取性行为",
+    "恋爱关系",
+    "普通工作"
+  ],
+  "options_en": [
+    "A free exchange",
+    "Exchanging a sexual act for money",
+    "A romantic relationship",
+    "Ordinary work"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Prostitution involves payment, not a free exchange.\n\nB) ✅\nEN: Correct! Prostitution consists of providing a sexual act in exchange for payment.\n\nC) ❌\nEN: Wrong. Prostitution is not a romantic relationship; it is an economic exchange.\n\nD) ❌\nEN: Wrong. Prostitution is not considered ordinary work in the legal sense; it is often linked to exploitation."
+},
+{
+  "id": "od0071",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le proxénétisme consiste à :",
+  "options": [
+    "Aider une personne",
+    "Tirer profit de la prostitution d'autrui",
+    "Informer la police",
+    "Protéger une victime"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Aider une personne - Faux. Le proxénétisme n'est pas une aide, c'est une exploitation.\n中：错误。拉皮条不是帮助，而是剥削。\n\n✅ B. Tirer profit de la prostitution d'autrui - Correct ! Le proxénétisme consiste à exploiter la prostitution d'une autre personne pour en tirer un bénéfice.\n中：正确。拉皮条是利用他人卖淫获利。\n\n❌ C. Informer la police - Faux. Informer la police n'a rien à voir avec le proxénétisme.\n中：错误。向警方举报与拉皮条无关。\n\n❌ D. Protéger une victime - Faux. Le proxénétisme exploite la victime, ne la protège pas.\n中：错误。拉皮条剥削受害者，不是保护。",
+  "question_zh": "拉皮条（利用他人卖淫）是指：",
+  "question_en": "Pimping (proxénétisme) consists of:",
+  "options_zh": [
+    "帮助一个人",
+    "利用他人卖淫获利",
+    "向警方举报",
+    "保护受害者"
+  ],
+  "options_en": [
+    "Helping a person",
+    "Profiting from someone else's prostitution",
+    "Informing the police",
+    "Protecting a victim"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Pimping is not help; it is exploitation.\n\nB) ✅\nEN: Correct! Pimping consists of exploiting another person's prostitution to profit from it.\n\nC) ❌\nEN: Wrong. Informing the police has nothing to do with pimping.\n\nD) ❌\nEN: Wrong. Pimping exploits the victim; it does not protect them."
+},
+{
+  "id": "si0119",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y perd sa nationalité française par décision de l'État. De quoi s'agit-il ?",
+  "options": [
+    "D'une expulsion",
+    "D'une déchéance de nationalité",
+    "D'une sanction pénale",
+    "D'un divorce"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. D'une expulsion - Faux. L'expulsion concerne le fait de renvoyer une personne hors du territoire, pas la perte de la nationalité.\n中：错误。驱逐是将人遣返出境，不等于丧失国籍。\n\n✅ B. D'une déchéance de nationalité - Correct ! La déchéance de nationalité signifie que l'État retire la nationalité française à une personne.\n中：正确。剥夺国籍指国家决定取消某人的法国国籍。\n\n❌ C. D'une sanction pénale - Faux. La déchéance peut être liée à une décision politique/administrative, ce n'est pas une peine pénale directe.\n中：错误。剥夺国籍不是普通刑罚，不等同刑事处罚。\n\n❌ D. D'un divorce - Faux. Le divorce concerne le mariage, pas la nationalité.\n中：错误。离婚是婚姻关系问题，与国籍无关。",
+  "question_zh": "Y先生因国家决定而丧失法国国籍。这是什么？",
+  "question_en": "Mr Y loses his French nationality by a decision of the State. What is this?",
+  "options_zh": [
+    "驱逐",
+    "剥夺国籍",
+    "刑事处罚",
+    "离婚"
+  ],
+  "options_en": [
+    "Expulsion",
+    "Deprivation of nationality",
+    "A criminal penalty",
+    "Divorce"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Expulsion means sending a person out of the territory, not the loss of nationality.\n\nB) ✅\nEN: Correct! Deprivation of nationality means the State withdraws French nationality from a person.\n\nC) ❌\nEN: Wrong. Deprivation may be linked to a political/administrative decision; it is not a direct criminal penalty.\n\nD) ❌\nEN: Wrong. Divorce concerns marriage, not nationality."
+},
+{
+  "id": "si0120",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y est convoqué devant un tribunal. Que peut-il demander ?",
+  "options": [
+    "Être jugé sans défense",
+    "Être assisté par un avocat",
+    "Ne pas se présenter",
+    "Choisir seul sa peine"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Être jugé sans défense - Faux. Tout accusé a le droit à une défense, donc être jugé sans défense n'est pas un choix normal.\n中：错误。被告有权获得辩护，不能选择无辩护审判。\n\n✅ B. Être assisté par un avocat - Correct ! Toute personne convoquée peut demander à être assistée ou défendue par un avocat.\n中：正确。任何被传唤者可要求律师协助或辩护。\n\n❌ C. Ne pas se présenter - Faux. Ne pas se présenter peut entraîner des sanctions ou une procédure particulière.\n中：错误。不出庭可能会被处罚或启动特殊程序。\n\n❌ D. Choisir seul sa peine - Faux. La peine est décidée par le juge selon la loi, pas par l'accusé.\n中：错误。刑罚由法官依法决定，不能由当事人自行选择。",
+  "question_zh": "Y先生被传唤到法庭。他可以要求什么？",
+  "question_en": "Mr Y is summoned before a court. What can he ask for?",
+  "options_zh": [
+    "在没有辩护的情况下受审",
+    "由律师协助",
+    "不出庭",
+    "自己选择刑罚"
+  ],
+  "options_en": [
+    "To be tried without a defence",
+    "To be assisted by a lawyer",
+    "Not to appear",
+    "To choose his own sentence"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Every accused person has the right to a defence, so being tried without a defence is not a normal choice.\n\nB) ✅\nEN: Correct! Anyone summoned may ask to be assisted or defended by a lawyer.\n\nC) ❌\nEN: Wrong. Failing to appear may lead to sanctions or a special procedure.\n\nD) ❌\nEN: Wrong. The sentence is decided by the judge in accordance with the law, not by the accused."
+},
+{
+  "id": "si0121",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y entend un enfant crier régulièrement chez son voisin. Quelle attitude est correcte ?",
+  "options": [
+    "Ignorer la situation",
+    "Signaler la situation aux services compétents",
+    "Punir l'enfant lui-même",
+    "Publier sur les réseaux sociaux"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Ignorer la situation - Faux. Ignorer peut laisser une situation de danger se poursuivre.\n中：错误。忽视可能导致危险持续发生。\n\n✅ B. Signaler la situation aux services compétents - Correct ! En cas de suspicion de danger ou de maltraitance, il faut alerter les autorités ou services compétents.\n中：正确。若怀疑存在危险或虐待，应向有关部门举报。\n\n❌ C. Punir l'enfant lui-même - Faux. Ce n'est pas à un voisin de punir un enfant.\n中：错误。邻居无权自行惩罚孩子。\n\n❌ D. Publier sur les réseaux sociaux - Faux. Publier peut être dangereux et ne résout pas la situation.\n中：错误。发布到网络可能造成伤害且无法解决问题。",
+  "question_zh": "Y先生经常听到邻居家有孩子哭喊。正确的做法是什么？",
+  "question_en": "Mr Y regularly hears a child screaming at his neighbour's home. What is the correct attitude?",
+  "options_zh": [
+    "忽视这一情况",
+    "向有关部门报告这一情况",
+    "自己惩罚孩子",
+    "发布到社交网络上"
+  ],
+  "options_en": [
+    "Ignore the situation",
+    "Report the situation to the competent services",
+    "Punish the child himself",
+    "Post it on social media"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Ignoring it may allow a dangerous situation to continue.\n\nB) ✅\nEN: Correct! If danger or abuse is suspected, the competent authorities or services must be alerted.\n\nC) ❌\nEN: Wrong. It is not for a neighbour to punish a child.\n\nD) ❌\nEN: Wrong. Posting it can be dangerous and does not resolve the situation."
+},
+{
+  "id": "si0122",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X donne une gifle à son enfant pour le corriger. En France, ce geste est :",
+  "options": [
+    "Autorisé",
+    "Interdit par la loi",
+    "Recommandé",
+    "Sans conséquence"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Autorisé - Faux. La violence physique sur un enfant est interdite.\n中：错误。对儿童施加身体暴力是违法的。\n\n✅ B. Interdit par la loi - Correct ! Les violences physiques sur un enfant sont interdites et peuvent être sanctionnées.\n中：正确。对儿童的身体暴力是禁止的，会受到处罚。\n\n❌ C. Recommandé - Faux. La loi ne recommande pas la violence.\n中：错误。法律不建议使用暴力。\n\n❌ D. Sans conséquence - Faux. Cela peut être considéré comme maltraitance et entraîner des sanctions.\n中：错误。可能被认定为虐待并受到处罚。",
+  "question_zh": "X女士打了孩子一耳光来管教他。在法国，这一行为是：",
+  "question_en": "Mrs X slaps her child to correct him. In France, this act is:",
+  "options_zh": [
+    "允许的",
+    "法律禁止的",
+    "推荐的",
+    "没有后果的"
+  ],
+  "options_en": [
+    "Permitted",
+    "Prohibited by law",
+    "Recommended",
+    "Without consequences"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Physical violence against a child is prohibited.\n\nB) ✅\nEN: Correct! Physical violence against a child is prohibited and may be punished.\n\nC) ❌\nEN: Wrong. The law does not recommend violence.\n\nD) ❌\nEN: Wrong. It may be considered abuse and lead to sanctions."
+},
+{
+  "id": "si0123",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X est tirée au sort pour être jurée d'assises. Cela signifie qu'elle va :",
+  "options": [
+    "Être avocate",
+    "Participer à un procès criminel",
+    "Être policière",
+    "Écrire la loi"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Être avocate - Faux. Être jurée n'est pas être avocat.\n中：错误。陪审员不是律师。\n\n✅ B. Participer à un procès criminel - Correct ! Les jurés d'assises participent aux procès de crimes (cour d'assises).\n中：正确。陪审员参与重罪审判（刑事法庭）。\n\n❌ C. Être policière - Faux. La police n'a rien à voir avec le rôle de juré.\n中：错误。陪审员不是警察。\n\n❌ D. Écrire la loi - Faux. Les lois sont écrites par le Parlement, pas par les jurés.\n中：错误。法律由议会制定，陪审员不负责立法。",
+  "question_zh": "X女士被抽签选为重罪法庭陪审员。这意味着她将：",
+  "question_en": "Mrs X is drawn by lot to be a juror at the Assize Court. This means she will:",
+  "options_zh": [
+    "成为律师",
+    "参与一起刑事重罪审判",
+    "成为警察",
+    "制定法律"
+  ],
+  "options_en": [
+    "Be a lawyer",
+    "Take part in a criminal trial",
+    "Be a police officer",
+    "Write the law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Being a juror is not being a lawyer.\n\nB) ✅\nEN: Correct! Assize Court jurors take part in trials for serious crimes (cour d'assises).\n\nC) ❌\nEN: Wrong. The police have nothing to do with the role of juror.\n\nD) ❌\nEN: Wrong. Laws are written by Parliament, not by jurors."
+},
+{
+  "id": "gh0082",
+  "type": "carte resident",
+  "category": "Grandes périodes et personnages historiques",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Comment appelle-t-on le régime politique de la France avant 1789 ?",
+  "options": [
+    "Une république",
+    "Une monarchie constitutionnelle",
+    "Une monarchie absolue de droit divin",
+    "Un empire"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Une république - Faux. Avant 1789, la France n'était pas une république.\n中：错误。1789年前法国不是共和国。\n\n❌ B. Une monarchie constitutionnelle - Faux. La monarchie constitutionnelle apparaît après 1789 (après la Révolution).\n中：错误。君主立宪制是在1789年后出现的。\n\n✅ C. Une monarchie absolue de droit divin - Correct ! Avant 1789, la France est une monarchie absolue fondée sur le droit divin (le roi a un pouvoir total).\n中：正确！1789年前法国是神授绝对君主制，国王拥有全部权力。\n\n❌ D. Un empire - Faux. L'Empire apparaît plus tard, sous Napoléon.\n中：错误。帝国是在拿破仑时期出现的。",
+  "question_zh": "1789年之前法国的政治制度叫什么？",
+  "question_en": "What was France's political regime called before 1789?",
+  "options_zh": [
+    "共和国",
+    "君主立宪制",
+    "神授绝对君主制",
+    "帝国"
+  ],
+  "options_en": [
+    "A republic",
+    "A constitutional monarchy",
+    "An absolute monarchy by divine right",
+    "An empire"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Before 1789, France was not a republic.\n\nB) ❌\nEN: Wrong. Constitutional monarchy appeared after 1789 (after the Revolution).\n\nC) ✅\nEN: Correct! Before 1789, France was an absolute monarchy based on divine right (the king had total power).\n\nD) ❌\nEN: Wrong. The Empire appeared later, under Napoleon."
+},
+{
+  "id": "gh0083",
+  "type": "carte resident",
+  "category": "Grandes périodes et personnages historiques",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quelle défaite affaiblit fortement Napoléon en 1812 ?",
+  "options": [
+    "Austerlitz",
+    "Leipzig",
+    "La campagne de Russie",
+    "Waterloo"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Austerlitz - Faux. Austerlitz est une grande victoire de Napoléon (1805).\n中：错误。奥斯特利茨是拿破仑的胜利。\n\n❌ B. Leipzig - Faux. Leipzig est une défaite importante, mais en 1813.\n中：错误。莱比锡战役发生在1813年。\n\n✅ C. La campagne de Russie - Correct ! La campagne de Russie (1812) est une défaite majeure qui affaiblit Napoléon.\n中：正确！1812年俄国远征失败严重削弱了拿破仑。\n\n❌ D. Waterloo - Faux. Waterloo (1815) met fin à l'Empire, mais ce n'est pas 1812.\n中：错误。滑铁卢是1815年，结束帝国。",
+  "question_zh": "1812年哪场失败严重削弱了拿破仑？",
+  "question_en": "Which defeat greatly weakened Napoleon in 1812?",
+  "options_zh": [
+    "奥斯特利茨",
+    "莱比锡",
+    "俄国远征",
+    "滑铁卢"
+  ],
+  "options_en": [
+    "Austerlitz",
+    "Leipzig",
+    "The Russian campaign",
+    "Waterloo"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Austerlitz was a great victory for Napoleon (1805).\n\nB) ❌\nEN: Wrong. Leipzig was an important defeat, but in 1813.\n\nC) ✅\nEN: Correct! The Russian campaign (1812) was a major defeat that weakened Napoleon.\n\nD) ❌\nEN: Wrong. Waterloo (1815) ended the Empire, but it was not in 1812."
+},
+{
+  "id": "gh0084",
+  "type": "carte resident",
+  "category": "Grandes périodes et personnages historiques",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quel droit reste limité sous la Monarchie de Juillet ?",
+  "options": [
+    "La liberté de la presse",
+    "Le suffrage universel",
+    "Le droit de propriété",
+    "Le droit à l'éducation"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. La liberté de la presse - Faux. La liberté de la presse existe, mais elle est contrôlée et limitée, ce n'est pas le droit le plus restreint.\n中：错误。新闻自由存在但受控制，并不是最核心的受限权利。\n\n✅ B. Le suffrage universel - Correct ! Sous la Monarchie de Juillet, le suffrage est censitaire : seuls les hommes riches peuvent voter, donc le droit de vote est limité.\n中：正确！七月王政时期实行财产选举制，只有富人才能投票，选举权受到限制。\n\n❌ C. Le droit de propriété - Faux. Le droit de propriété est protégé et reconnu.\n中：错误。财产权受到保护。\n\n❌ D. Le droit à l'éducation - Faux. L'éducation n'est pas le droit le plus limité à cette période.\n中：错误。教育权不是最受限制的权利。",
+  "question_zh": "七月王政时期，哪项权利仍然受到限制？",
+  "question_en": "Which right remained limited under the July Monarchy?",
+  "options_zh": [
+    "新闻自由",
+    "普选权",
+    "财产权",
+    "受教育权"
+  ],
+  "options_en": [
+    "Freedom of the press",
+    "Universal suffrage",
+    "The right to property",
+    "The right to education"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Freedom of the press existed, but it was controlled and limited; it was not the most restricted right.\n\nB) ✅\nEN: Correct! Under the July Monarchy, suffrage was based on wealth (censitaire): only rich men could vote, so the right to vote was limited.\n\nC) ❌\nEN: Wrong. The right to property was protected and recognised.\n\nD) ❌\nEN: Wrong. Education was not the most limited right in this period."
+},
+{
+  "id": "gh0085",
+  "type": "carte resident",
+  "category": "Grandes périodes et personnages historiques",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quel événement marque la fin de la monarchie en France en 1792 ?",
+  "options": [
+    "La prise de la Bastille",
+    "La fuite à Varennes",
+    "La proclamation de la République",
+    "Le sacre de Napoléon"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La prise de la Bastille - Faux. La prise de la Bastille a lieu en 1789, c'est le début de la Révolution, pas la fin de la monarchie.\n中：错误。巴士底狱被攻占发生在1789年，是革命开始。\n\n❌ B. La fuite à Varennes - Faux. La fuite à Varennes se déroule en 1791, c'est une tentative d'évasion du roi, mais la monarchie n'est pas encore officiellement abolie.\n中：错误。凡尔赛逃亡发生在1791年，君主制尚未正式结束。\n\n✅ C. La proclamation de la République - Correct ! En 1792, la République est proclamée (9 août 1792), ce qui marque la fin officielle de la monarchie.\n中：正确！1792年（8月9日）宣布共和国，标志着君主制正式结束。\n\n❌ D. Le sacre de Napoléon - Faux. Le sacre de Napoléon a lieu en 1804, bien après la fin de la monarchie.\n中：错误。拿破仑加冕发生在1804年，远在君主制结束之后。",
+  "question_zh": "1792年什么事件标志着法国君主制的终结？",
+  "question_en": "What event marked the end of the monarchy in France in 1792?",
+  "options_zh": [
+    "攻占巴士底狱",
+    "逃往瓦雷讷",
+    "宣布成立共和国",
+    "拿破仑加冕"
+  ],
+  "options_en": [
+    "The storming of the Bastille",
+    "The flight to Varennes",
+    "The proclamation of the Republic",
+    "Napoleon's coronation"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The storming of the Bastille took place in 1789; it was the start of the Revolution, not the end of the monarchy.\n\nB) ❌\nEN: Wrong. The flight to Varennes took place in 1791; it was an attempt by the king to escape, but the monarchy was not yet officially abolished.\n\nC) ✅\nEN: Correct! In 1792, the Republic was proclaimed (9 August 1792), marking the official end of the monarchy.\n\nD) ❌\nEN: Wrong. Napoleon's coronation took place in 1804, well after the end of the monarchy."
+},
+{
+  "id": "tg0086",
+  "type": "carte resident",
+  "category": "Territoires et géographie",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Quel est le premier traité ayant établi la base de l’Union européenne ?",
+  "options": [
     "Traité de Maastricht",
     "Traité de Rome",
     "Traité de Lisbonne",
     "Traité de Nice"
   ],
-  answer: 1,
-  explanation: "❌ A. Traité de Maastricht - Faux, parce que le traité de Maastricht (1992) a créé l'Union européenne, mais ce n'est pas le premier traité fondateur.\n中：错误，因为《马斯特里赫特条约》虽然创建了欧盟，但不是第一个奠基条约。\n\n✅ B. Traité de Rome - Correct, parce que le traité de Rome (1957) est le premier traité important qui a créé la Communauté économique européenne, base de l'Union européenne.\n中：正确，因为《罗马条约》（1957）是第一个建立欧洲经济共同体的关键条约，是欧盟成立的基础。\n\n❌ C. Traité de Lisbonne - Faux, parce que le traité de Lisbonne (2007) réforme les institutions de l'Union, mais ce n'est pas le premier traité.\n中：错误，因为《里斯本条约》是对欧盟机构的改革条约，不是第一个。\n\n❌ D. Traité de Nice - Faux, parce que le traité de Nice (2001) a modifié les règles de fonctionnement de l'Union, mais ce n'est pas le premier traité.\n中：错误，因为《尼斯条约》只是修改欧盟运作规则，不是第一个。"
+  "answer": 1,
+  "explanation": "❌ A. Traité de Maastricht - Faux, parce que le traité de Maastricht (1992) a créé l'Union européenne, mais ce n'est pas le premier traité fondateur.\n中：错误，因为《马斯特里赫特条约》虽然创建了欧盟，但不是第一个奠基条约。\n\n✅ B. Traité de Rome - Correct, parce que le traité de Rome (1957) est le premier traité important qui a créé la Communauté économique européenne, base de l'Union européenne.\n中：正确，因为《罗马条约》（1957）是第一个建立欧洲经济共同体的关键条约，是欧盟成立的基础。\n\n❌ C. Traité de Lisbonne - Faux, parce que le traité de Lisbonne (2007) réforme les institutions de l'Union, mais ce n'est pas le premier traité.\n中：错误，因为《里斯本条约》是对欧盟机构的改革条约，不是第一个。\n\n❌ D. Traité de Nice - Faux, parce que le traité de Nice (2001) a modifié les règles de fonctionnement de l'Union, mais ce n'est pas le premier traité.\n中：错误，因为《尼斯条约》只是修改欧盟运作规则，不是第一个。",
+  "question_zh": "建立欧盟基础的第一个条约是什么？",
+  "question_en": "What was the first treaty that laid the foundations of the European Union?",
+  "options_zh": [
+    "《马斯特里赫特条约》",
+    "《罗马条约》",
+    "《里斯本条约》",
+    "《尼斯条约》"
+  ],
+  "options_en": [
+    "Treaty of Maastricht",
+    "Treaty of Rome",
+    "Treaty of Lisbon",
+    "Treaty of Nice"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong, because the Treaty of Maastricht (1992) created the European Union, but it was not the first founding treaty.\n\nB) ✅\nEN: Correct, because the Treaty of Rome (1957) was the first important treaty that created the European Economic Community, the basis of the European Union.\n\nC) ❌\nEN: Wrong, because the Treaty of Lisbon (2007) reforms the Union's institutions, but it was not the first treaty.\n\nD) ❌\nEN: Wrong, because the Treaty of Nice (2001) changed the Union's operating rules, but it was not the first treaty."
 },
 {
-  id: "tg0087",
-  type: "carte resident",
-  category: "Culture générale",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Qui est Marguerite Yourcenar ?",
-  options: [
+  "id": "tg0087",
+  "type": "carte resident",
+  "category": "Culture générale",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Qui est Marguerite Yourcenar ?",
+  "options": [
     "Une peintre",
     "Une écrivaine",
     "Une musicienne",
     "Une scientifique"
   ],
-  answer: 1,
-  explanation: "❌ A. Une peintre - Faux. Yourcenar n’était pas peintre, mais écrivaine.\n中：错误。于尔瑟纳不是画家，而是作家。\n\n✅ B. Une écrivaine - Correct. Marguerite Yourcenar (1903-1987) est une célèbre écrivaine française, connue notamment pour son roman Mémoires d’Hadrien. Elle est la première femme élue à l’Académie française en 1980.\n中：正确。玛格丽特·于尔瑟纳（1903-1987）是法国著名作家，代表作包括《哈德良回忆录》。她于1980年成为第一位当选法国科学院的女性成员。\n\n❌ C. Une musicienne - Faux. Elle n’était pas musicienne et n’a pas composé de musique.\n中：错误。她不是音乐家，也没有创作音乐。\n\n❌ D. Une scientifique - Faux. Yourcenar n’était pas scientifique, mais écrivain et intellectuelle.\n中：错误。于尔瑟纳不是科学家，而是作家和知识分子。"
+  "answer": 1,
+  "explanation": "❌ A. Une peintre - Faux. Yourcenar n’était pas peintre, mais écrivaine.\n中：错误。于尔瑟纳不是画家，而是作家。\n\n✅ B. Une écrivaine - Correct. Marguerite Yourcenar (1903-1987) est une célèbre écrivaine française, connue notamment pour son roman Mémoires d’Hadrien. Elle est la première femme élue à l’Académie française en 1980.\n中：正确。玛格丽特·于尔瑟纳（1903-1987）是法国著名作家，代表作包括《哈德良回忆录》。她于1980年成为第一位当选法国科学院的女性成员。\n\n❌ C. Une musicienne - Faux. Elle n’était pas musicienne et n’a pas composé de musique.\n中：错误。她不是音乐家，也没有创作音乐。\n\n❌ D. Une scientifique - Faux. Yourcenar n’était pas scientifique, mais écrivain et intellectuelle.\n中：错误。于尔瑟纳不是科学家，而是作家和知识分子。",
+  "question_zh": "玛格丽特·于尔瑟纳是谁？",
+  "question_en": "Who is Marguerite Yourcenar?",
+  "options_zh": [
+    "画家",
+    "作家",
+    "音乐家",
+    "科学家"
+  ],
+  "options_en": [
+    "A painter",
+    "A writer",
+    "A musician",
+    "A scientist"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Yourcenar was not a painter, but a writer.\n\nB) ✅\nEN: Correct. Marguerite Yourcenar (1903-1987) was a famous French writer, known in particular for her novel Mémoires d'Hadrien. She was the first woman elected to the Académie française, in 1980.\n\nC) ❌\nEN: Wrong. She was not a musician and did not compose music.\n\nD) ❌\nEN: Wrong. Yourcenar was not a scientist, but a writer and intellectual."
 },
-
-
-
-  {
-    id: "ap0051", // 十年卡ID从0101开始
-    type: "carte resident",
-    category: "Autorité parentale et système éducatif",
-    difficulté: "moyen",
-    typeQuestion: "question simulée", // 十年卡题目没有"o"标记
-    question: "La jouissance légale des biens signifie que les parents peuvent :",
-    options: [
-      "Vendre les biens librement",
-      "Utiliser les revenus pour l'enfant",
-      "Garder l'argent sans limite",
-      "Transférer les biens"
-    ],
-    answer: 1,
-    explanation: `❌ A. Vendre les biens librement - Faux. **parce que** la vente des biens de l'enfant est encadrée par la loi.\n中：错误，因为出售孩子财产受法律限制。\n\n✅ B. Utiliser les revenus pour l'enfant - Correct ! **parce que** les parents doivent gérer les biens dans l'intérêt de l'enfant.\n中：正确，因为父母必须用这些财产收益为孩子利益服务。\n\n❌ C. Garder l'argent sans limite - Faux. **parce que** l'argent doit être utilisé pour l'enfant.\n中：错误，因为资金需用于孩子。\n\n❌ D. Transférer les biens - Faux. **parce que** les transferts sont réglementés.\n中：错误，因为不能随意转让。`
-  },
-  {
-  id: "ap0052",
-  type: "examen original",
-  category: "Autorité parentale et système éducatif",
-  difficulté: "moyen",
-  question: "Un père peut-il donner une fessée à son enfant ?",
-  options: [
+{
+  "id": "ap0051",
+  "type": "carte resident",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "La jouissance légale des biens signifie que les parents peuvent :",
+  "options": [
+    "Vendre les biens librement",
+    "Utiliser les revenus pour l'enfant",
+    "Garder l'argent sans limite",
+    "Transférer les biens"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Vendre les biens librement - Faux. **parce que** la vente des biens de l'enfant est encadrée par la loi.\n中：错误，因为出售孩子财产受法律限制。\n\n✅ B. Utiliser les revenus pour l'enfant - Correct ! **parce que** les parents doivent gérer les biens dans l'intérêt de l'enfant.\n中：正确，因为父母必须用这些财产收益为孩子利益服务。\n\n❌ C. Garder l'argent sans limite - Faux. **parce que** l'argent doit être utilisé pour l'enfant.\n中：错误，因为资金需用于孩子。\n\n❌ D. Transférer les biens - Faux. **parce que** les transferts sont réglementés.\n中：错误，因为不能随意转让。",
+  "question_zh": "对财产的法定用益权意味着父母可以：",
+  "question_en": "Legal usufruct (jouissance légale) of assets means parents may:",
+  "options_zh": [
+    "自由出售财产",
+    "将收益用于孩子",
+    "无限制地保留钱财",
+    "转让财产"
+  ],
+  "options_en": [
+    "Sell the assets freely",
+    "Use the income for the child",
+    "Keep the money without limit",
+    "Transfer the assets"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong, because the sale of the child's assets is regulated by law.\n\nB) ✅\nEN: Correct! Because parents must manage the assets in the child's interest.\n\nC) ❌\nEN: Wrong, because the money must be used for the child.\n\nD) ❌\nEN: Wrong, because transfers are regulated."
+},
+{
+  "id": "ap0052",
+  "type": "examen original",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "moyen",
+  "question": "Un père peut-il donner une fessée à son enfant ?",
+  "options": [
     "Oui, s’il a l’accord de la mère",
     "Oui, si c’est pour corriger",
     "Non, parce que toute violence éducative est interdite par la loi",
     "Oui, si l’enfant a fait une faute grave"
   ],
-  answer: 2,
-  explanation: "a) Faux : même avec accord, la violence est interdite.\nb) Faux : toute violence éducative est interdite.\nc) Correct : depuis 2019, toute violence physique ou psychologique est interdite.\nd) Faux : aucune faute ne justifie la violence."
+  "answer": 2,
+  "explanation": "a) Faux : même avec accord, la violence est interdite.\nb) Faux : toute violence éducative est interdite.\nc) Correct : depuis 2019, toute violence physique ou psychologique est interdite.\nd) Faux : aucune faute ne justifie la violence.",
+  "question_zh": "父亲可以打孩子的屁股吗？",
+  "question_en": "May a father spank his child?",
+  "options_zh": [
+    "可以，如果得到母亲同意",
+    "可以，如果是为了管教",
+    "不可以，因为法律禁止一切教育暴力",
+    "可以，如果孩子犯了严重错误"
+  ],
+  "options_en": [
+    "Yes, if he has the mother's agreement",
+    "Yes, if it is to correct the child",
+    "No, because all educational violence is prohibited by law",
+    "Yes, if the child has committed a serious fault"
+  ],
+  "explanation_zh": "A) ❌\nZH: 错误：即使得到同意，暴力也是被禁止的。\n\nB) ❌\nZH: 错误：一切教育暴力都被禁止。\n\nC) ✅\nZH: 正确：自2019年起，一切身体或心理暴力都被禁止。\n\nD) ❌\nZH: 错误：任何过错都不能成为使用暴力的理由。",
+  "explanation_en": "A) ❌\nEN: Wrong: even with agreement, violence is prohibited.\n\nB) ❌\nEN: Wrong: all educational violence is prohibited.\n\nC) ✅\nEN: Correct: since 2019, all physical or psychological violence has been prohibited.\n\nD) ❌\nEN: Wrong: no fault justifies violence."
 },
 {
-  id: "ap0053",
-  type: "examen original",
-  category:" Autorité parentale et système éducatif",
-  difficulté: "moyen",
-  question: "Les parents peuvent faire quoi pour un enfant de 6 ans ? Quelle réponse est fausse ?",
-  options: [
+  "id": "ap0053",
+  "type": "examen original",
+  "category": " Autorité parentale et système éducatif",
+  "difficulté": "moyen",
+  "question": "Les parents peuvent faire quoi pour un enfant de 6 ans ? Quelle réponse est fausse ?",
+  "options": [
     "Participer aux élections des représentants des parents d’élèves",
     "Suivre la scolarité et les progrès de l’enfant",
-   " Discuter avec l’enseignant des difficultés de l’enfant",
+    " Discuter avec l’enseignant des difficultés de l’enfant",
     "hoisir les matières et les cours de l’enfant"
   ],
-  answer: 3,
-  explanation:" A) Correct : droit de voter aux élections des représentants.\nB) Correct : suivre l’éducation et les progrès.\nC) Correct : échanger avec l’enseignant.\nD) Faux : matières et emploi du temps définis par l’école, pas par les parents."
-}
-,
-    {
-    id: "tr0053",
-    type: "carte resident",
-    category: "Travail",
-    difficulté: "moyen",
-    typeQuestion: "examen original", // 十年卡题目，视为原题
-    question: "Le contrat de professionnalisation permet de :",
-    options: [
-      "Travailler sans contrat",
-      "Suivre une formation en travaillant",
-      "Faire du bénévolat",
-      "Recevoir le RSA"
-    ],
-    answer: 1,
-    explanation: `❌ A. Travailler sans contrat - Faux, parce que c'est justement un contrat de travail. Donc ce n'est pas sans contrat.
-    中：错误，因为它本身就是劳动合同，所以不是无合同工作。
-    
-    ✅ B. Suivre une formation en travaillant - Correct, parce que le contrat de professionnalisation combine emploi et formation. Donc on apprend tout en travaillant.
-    中：正确，因为职业培训合同是工作与培训结合，所以边工作边学习。
-    
-    ❌ C. Faire du bénévolat - Faux, parce que le bénévolat n'est pas rémunéré et n'est pas un contrat de professionnalisation.
-    中：错误，因为志愿服务无薪，不属于此合同。
-    
-    ❌ D. Recevoir le RSA - Faux, parce que le RSA est une aide sociale, pas un contrat.
-    中：错误，因为RSA不是合同。`
-  },
-  {
-    id: "tr0054",
-    type: "carte resident",
-    category: "Travail",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Le **règlement intérieur** s'applique dans une entreprise de :",
-    options: [
-      "Plus de 10 salariés",
-      "Plus de 50 salariés",
-      "Moins de 5 salariés",
-      "Toutes les entreprises"
-    ],
-    answer: 1,
-    explanation: `❌ A. Plus de 10 salariés - Faux, parce que le seuil légal est 50 salariés, pas 10.
-    中：错误，因为法律规定的门槛是50人，不是10人。
-    
-    ✅ B. Plus de 50 salariés - Correct, parce que le règlement intérieur est obligatoire uniquement dans les entreprises qui ont **au moins 50 salariés**. Donc si l'entreprise a 50 salariés ou plus, elle doit en avoir un.
-    中：正确，因为内部规章制度只在员工人数≥50的公司中是强制性的，所以只有50人以上公司必须制定。
-    
-    ❌ C. Moins de 5 salariés - Faux, parce que ce sont les très petites entreprises, où le règlement intérieur n'est pas obligatoire.
-    中：错误，因为小于5人的企业不需要强制制定。
-    
-    ❌ D. Toutes les entreprises - Faux, parce que ce n'est pas obligatoire pour toutes.
-    中：错误，因为并非所有公司都需要。`
-  },
-  {
-    id: "tr0055",
-    type: "carte resident",
-    category: "Travail",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Le travail non déclaré entraîne :",
-    options: [
-      "La sécurité sociale pour le salarié",
-      "L'absence de droits sociaux et des sanctions pour l'employeur",
-      "Des vacances supplémentaires",
-      "Un bonus de l'employeur"
-    ],
-    answer: 1,
-    explanation: `❌ A. La sécurité sociale pour le salarié - Faux, parce que sans déclaration il n'y a pas de cotisations sociales. Donc le salarié n'a pas de sécurité sociale.
-    中：错误，因为未申报没有缴纳社保，所以员工没有社会保障。
-    
-    ✅ B. L'absence de droits sociaux et des sanctions pour l'employeur - Correct, parce que le travail non déclaré prive le salarié de droits et expose l'employeur à des sanctions. Donc c'est une infraction grave.
-    中：正确，因为未申报剥夺员工权益并使雇主受罚，所以是严重违法。
-    
-    ❌ C. Des vacances supplémentaires - Faux, parce que il n'y a pas de congés payés sans déclaration.
-    中：错误，因为未申报没有带薪假。
-    
-    ❌ D. Un bonus de l'employeur - Faux, parce que la loi ne prévoit pas de bonus pour l'illégalité.
-    中：错误，因为违法不会得到奖金。`
-  },
-  {
-    id: "tr0056",
-    type: "carte resident",
-    category: "Travail",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "L'inspection du travail :",
-    options: [
-      "Donne des cours de français",
-      "Vérifie le respect du droit du travail",
-      "Organise les mariages",
-      "Distribue le RSA"
-    ],
-    answer: 1,
-    explanation: `❌ A. Donne des cours de français - Faux, parce que ce n'est pas sa mission.
-    中：错误，因为不是它的职责。
-    
-    ✅ B. Vérifie le respect du droit du travail - Correct, parce que l'inspection contrôle les conditions de travail, contrats, heures, sécurité, etc. Donc elle veille au respect de la loi.
-    中：正确，因为劳动监察检查劳动法执行情况，所以确保合法。
-    
-    ❌ C. Organise les mariages - Faux, parce que cela relève de la mairie.
-    中：错误，因为婚姻由市政府处理。
-    
-    ❌ D. Distribue le RSA - Faux, parce que le RSA est géré par la CAF.
-    中：错误，因为RSA由CAF管理。`
-  },
-  {
-    id: "tr0057",
-    type: "carte resident",
-    category: "Travail",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Un employeur peut rompre un CDI pour :",
-    options: [
-      "Faute grave du salarié",
-      "Changer de quartier",
-      "Acheter une maison",
-      "Décider de vacances"
-    ],
-    answer: 0,
-    explanation: `✅ A. Faute grave du salarié - Correct, parce que un CDI peut être rompu pour une cause réelle et sérieuse comme une faute grave. Donc c'est une raison légale.
-    中：正确，因为CDI可以因真实且严重的原因（如重大过失）而解除，所以这是合法理由。
-    
-    ❌ B. Changer de quartier - Faux, parce que ce n'est pas une raison valable pour rompre un CDI.
-    中：错误，因为搬家不是解除CDI的有效理由。
-    
-    ❌ C. Acheter une maison - Faux, parce que les raisons personnelles de l'employeur ne justifient pas une rupture de CDI.
-    中：错误，因为雇主的个人原因不能作为解除CDI的理由。
-    
-    ❌ D. Décider de vacances - Faux, parce que les vacances ne sont pas une cause de rupture de contrat.
-    中：错误，因为假期不是解除合同的原因。`
-  },
+  "answer": 3,
+  "explanation": " A) Correct : droit de voter aux élections des représentants.\nB) Correct : suivre l’éducation et les progrès.\nC) Correct : échanger avec l’enseignant.\nD) Faux : matières et emploi du temps définis par l’école, pas par les parents.",
+  "question_zh": "父母可以为6岁的孩子做什么？哪个回答是错误的？",
+  "question_en": "What can parents do for a 6-year-old child? Which answer is false?",
+  "options_zh": [
+    "参加家长代表选举",
+    "跟进孩子的学业和进步",
+    "与教师讨论孩子的困难",
+    "选择孩子的科目和课程"
+  ],
+  "options_en": [
+    "Take part in elections for parent representatives",
+    "Follow the child's schooling and progress",
+    "Discuss the child's difficulties with the teacher",
+    "Choose the child's subjects and courses"
+  ],
+  "explanation_zh": "A) ❌\nZH: 正确：有权参加家长代表选举投票。\n\nB) ❌\nZH: 正确：跟进孩子的教育和进步。\n\nC) ❌\nZH: 正确：与教师交流。\n\nD) ✅\nZH: 错误：科目和课程表由学校决定，不由父母决定。",
+  "explanation_en": "A) ❌\nEN: Correct: the right to vote in elections for representatives.\n\nB) ❌\nEN: Correct: follow the child's education and progress.\n\nC) ❌\nEN: Correct: talk with the teacher.\n\nD) ✅\nEN: Wrong: subjects and the timetable are set by the school, not by parents."
+},
 {
-  id: "tr0058",
-  type: "carte resident",
-  category: "Travail",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Un employeur peut rompre un CDI pour :",
-  options: [
+  "id": "tr0053",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Le contrat de professionnalisation permet de :",
+  "options": [
+    "Travailler sans contrat",
+    "Suivre une formation en travaillant",
+    "Faire du bénévolat",
+    "Recevoir le RSA"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Travailler sans contrat - Faux, parce que c'est justement un contrat de travail. Donc ce n'est pas sans contrat.\n    中：错误，因为它本身就是劳动合同，所以不是无合同工作。\n    \n    ✅ B. Suivre une formation en travaillant - Correct, parce que le contrat de professionnalisation combine emploi et formation. Donc on apprend tout en travaillant.\n    中：正确，因为职业培训合同是工作与培训结合，所以边工作边学习。\n    \n    ❌ C. Faire du bénévolat - Faux, parce que le bénévolat n'est pas rémunéré et n'est pas un contrat de professionnalisation.\n    中：错误，因为志愿服务无薪，不属于此合同。\n    \n    ❌ D. Recevoir le RSA - Faux, parce que le RSA est une aide sociale, pas un contrat.\n    中：错误，因为RSA不是合同。",
+  "question_zh": "职业培训合同（contrat de professionnalisation）可以让人：",
+  "question_en": "A professionalisation contract (contrat de professionnalisation) allows you to:",
+  "options_zh": [
+    "无合同工作",
+    "边工作边接受培训",
+    "做志愿者",
+    "领取RSA（积极互助收入）"
+  ],
+  "options_en": [
+    "Work without a contract",
+    "Follow training while working",
+    "Do voluntary work",
+    "Receive the RSA"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong, because it is precisely an employment contract. So it is not working without a contract.\n\nB) ✅\nEN: Correct, because the professionalisation contract combines employment and training. So you learn while working.\n\nC) ❌\nEN: Wrong, because voluntary work is unpaid and is not a professionalisation contract.\n\nD) ❌\nEN: Wrong, because the RSA is social assistance, not a contract."
+},
+{
+  "id": "tr0054",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Le **règlement intérieur** s'applique dans une entreprise de :",
+  "options": [
+    "Plus de 10 salariés",
+    "Plus de 50 salariés",
+    "Moins de 5 salariés",
+    "Toutes les entreprises"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Plus de 10 salariés - Faux, parce que le seuil légal est 50 salariés, pas 10.\n    中：错误，因为法律规定的门槛是50人，不是10人。\n    \n    ✅ B. Plus de 50 salariés - Correct, parce que le règlement intérieur est obligatoire uniquement dans les entreprises qui ont **au moins 50 salariés**. Donc si l'entreprise a 50 salariés ou plus, elle doit en avoir un.\n    中：正确，因为内部规章制度只在员工人数≥50的公司中是强制性的，所以只有50人以上公司必须制定。\n    \n    ❌ C. Moins de 5 salariés - Faux, parce que ce sont les très petites entreprises, où le règlement intérieur n'est pas obligatoire.\n    中：错误，因为小于5人的企业不需要强制制定。\n    \n    ❌ D. Toutes les entreprises - Faux, parce que ce n'est pas obligatoire pour toutes.\n    中：错误，因为并非所有公司都需要。",
+  "question_zh": "内部规章适用于多少人的企业？",
+  "question_en": "Internal regulations (règlement intérieur) apply in a company with:",
+  "options_zh": [
+    "10名以上员工",
+    "50名以上员工",
+    "少于5名员工",
+    "所有企业"
+  ],
+  "options_en": [
+    "More than 10 employees",
+    "More than 50 employees",
+    "Fewer than 5 employees",
+    "All companies"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong, because the legal threshold is 50 employees, not 10.\n\nB) ✅\nEN: Correct, because internal regulations are mandatory only in companies with at least 50 employees. So if a company has 50 employees or more, it must have them.\n\nC) ❌\nEN: Wrong, because these are very small companies, where internal regulations are not mandatory.\n\nD) ❌\nEN: Wrong, because they are not mandatory for all companies."
+},
+{
+  "id": "tr0055",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Le travail non déclaré entraîne :",
+  "options": [
+    "La sécurité sociale pour le salarié",
+    "L'absence de droits sociaux et des sanctions pour l'employeur",
+    "Des vacances supplémentaires",
+    "Un bonus de l'employeur"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. La sécurité sociale pour le salarié - Faux, parce que sans déclaration il n'y a pas de cotisations sociales. Donc le salarié n'a pas de sécurité sociale.\n    中：错误，因为未申报没有缴纳社保，所以员工没有社会保障。\n    \n    ✅ B. L'absence de droits sociaux et des sanctions pour l'employeur - Correct, parce que le travail non déclaré prive le salarié de droits et expose l'employeur à des sanctions. Donc c'est une infraction grave.\n    中：正确，因为未申报剥夺员工权益并使雇主受罚，所以是严重违法。\n    \n    ❌ C. Des vacances supplémentaires - Faux, parce que il n'y a pas de congés payés sans déclaration.\n    中：错误，因为未申报没有带薪假。\n    \n    ❌ D. Un bonus de l'employeur - Faux, parce que la loi ne prévoit pas de bonus pour l'illégalité.\n    中：错误，因为违法不会得到奖金。",
+  "question_zh": "未申报的工作会导致：",
+  "question_en": "Undeclared work leads to:",
+  "options_zh": [
+    "员工享有社会保障",
+    "没有社会权利，雇主受处罚",
+    "额外假期",
+    "雇主的奖金"
+  ],
+  "options_en": [
+    "Social security for the employee",
+    "No social rights and sanctions for the employer",
+    "Extra holidays",
+    "A bonus from the employer"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong, because without a declaration there are no social contributions. So the employee has no social security.\n\nB) ✅\nEN: Correct, because undeclared work deprives the employee of rights and exposes the employer to sanctions. So it is a serious offence.\n\nC) ❌\nEN: Wrong, because there is no paid leave without a declaration.\n\nD) ❌\nEN: Wrong, because the law provides no bonus for illegality."
+},
+{
+  "id": "tr0056",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "L'inspection du travail :",
+  "options": [
+    "Donne des cours de français",
+    "Vérifie le respect du droit du travail",
+    "Organise les mariages",
+    "Distribue le RSA"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Donne des cours de français - Faux, parce que ce n'est pas sa mission.\n    中：错误，因为不是它的职责。\n    \n    ✅ B. Vérifie le respect du droit du travail - Correct, parce que l'inspection contrôle les conditions de travail, contrats, heures, sécurité, etc. Donc elle veille au respect de la loi.\n    中：正确，因为劳动监察检查劳动法执行情况，所以确保合法。\n    \n    ❌ C. Organise les mariages - Faux, parce que cela relève de la mairie.\n    中：错误，因为婚姻由市政府处理。\n    \n    ❌ D. Distribue le RSA - Faux, parce que le RSA est géré par la CAF.\n    中：错误，因为RSA由CAF管理。",
+  "question_zh": "劳动监察部门：",
+  "question_en": "The Labour Inspectorate (inspection du travail):",
+  "options_zh": [
+    "开设法语课程",
+    "检查劳动法是否得到遵守",
+    "组织婚礼",
+    "发放RSA"
+  ],
+  "options_en": [
+    "Gives French lessons",
+    "Checks compliance with labour law",
+    "Organises marriages",
+    "Distributes the RSA"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong, because that is not its mission.\n\nB) ✅\nEN: Correct, because the inspectorate checks working conditions, contracts, hours, safety, etc. So it ensures the law is respected.\n\nC) ❌\nEN: Wrong, because that is a matter for the town hall (mairie).\n\nD) ❌\nEN: Wrong, because the RSA is managed by the CAF."
+},
+{
+  "id": "tr0057",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Un employeur peut rompre un CDI pour :",
+  "options": [
+    "Faute grave du salarié",
+    "Changer de quartier",
+    "Acheter une maison",
+    "Décider de vacances"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Faute grave du salarié - Correct, parce que un CDI peut être rompu pour une cause réelle et sérieuse comme une faute grave. Donc c'est une raison légale.\n    中：正确，因为CDI可以因真实且严重的原因（如重大过失）而解除，所以这是合法理由。\n    \n    ❌ B. Changer de quartier - Faux, parce que ce n'est pas une raison valable pour rompre un CDI.\n    中：错误，因为搬家不是解除CDI的有效理由。\n    \n    ❌ C. Acheter une maison - Faux, parce que les raisons personnelles de l'employeur ne justifient pas une rupture de CDI.\n    中：错误，因为雇主的个人原因不能作为解除CDI的理由。\n    \n    ❌ D. Décider de vacances - Faux, parce que les vacances ne sont pas une cause de rupture de contrat.\n    中：错误，因为假期不是解除合同的原因。",
+  "question_zh": "雇主可以因以下哪项解除无固定期限合同（CDI）？",
+  "question_en": "An employer may terminate a permanent contract (CDI) for:",
+  "options_zh": [
+    "员工的严重过失",
+    "换街区",
+    "买房",
+    "决定休假"
+  ],
+  "options_en": [
+    "Serious misconduct by the employee",
+    "Changing neighbourhood",
+    "Buying a house",
+    "Deciding on holidays"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct, because a CDI may be terminated for a real and serious cause such as serious misconduct. So it is a legal reason.\n\nB) ❌\nEN: Wrong, because that is not a valid reason to terminate a CDI.\n\nC) ❌\nEN: Wrong, because the employer's personal reasons do not justify terminating a CDI.\n\nD) ❌\nEN: Wrong, because holidays are not a cause for terminating a contract."
+},
+{
+  "id": "tr0058",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Un employeur peut rompre un CDI pour :",
+  "options": [
     "Pour un motif réel et sérieux",
     "Pour changer de quartier",
     "Pour acheter une maison",
     "Pour décider de vacances"
   ],
-  answer: 0,
-  explanation: "✅ A. Pour un motif réel et sérieux - Correct ! Un employeur peut rompre un CDI uniquement s’il existe un motif réel et sérieux (ex : faute, insuffisance professionnelle, motif économique, etc.).\n中：正确！雇主只有在存在真实且合理的理由时才能解除CDI（例如：员工犯错、工作能力不足、经济原因等）。\n\n❌ B. Pour changer de quartier - Faux. Changer de quartier est un choix personnel du salarié, ce n’est pas un motif légal pour rompre un CDI.\n中：错误。搬家换区是个人原因，不构成合法解雇理由。\n\n❌ C. Pour acheter une maison - Faux. Acheter une maison est un projet personnel, cela ne justifie pas la rupture d’un CDI par l’employeur.\n中：错误。买房属于个人生活安排，不是合法解雇理由。\n\n❌ D. Pour décider de vacances - Faux. Décider de prendre des vacances n’est pas un motif pour rompre un CDI.\n中：错误。休假不是合法解雇理由。"
-}
-,
-  {
-    id: "tr0059",
-    type: "carte resident",
-    category: "Travail",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Le CHSCT (Comité d'Hygiène, de Sécurité et des Conditions de Travail) a pour rôle :",
-    options: [
-      "D'améliorer les conditions de travail et prévenir les risques professionnels",
-      "D'organiser les fêtes d'entreprise",
-      "De gérer les salaires",
-      "De recruter du personnel"
-    ],
-    answer: 0,
-    explanation: `✅ A. D'améliorer les conditions de travail et prévenir les risques professionnels - Correct, parce que le CHSCT est chargé de veiller à la protection de la santé et sécurité des salariés. Donc c'est sa mission principale.
-    中：正确，因为CHSCT负责确保员工的健康与安全保护，所以这是其主要任务。
-    
-    ❌ B. D'organiser les fêtes d'entreprise - Faux, parce que ce n'est pas son rôle.
-    中：错误，因为这不是它的职责。
-    
-    ❌ C. De gérer les salaires - Faux, parce que cela relève de la direction et des ressources humaines.
-    中：错误，因为这属于管理层和人力资源部门。
-    
-    ❌ D. De recruter du personnel - Faux, parce que le recrutement n'est pas la mission du CHSCT.
-    中：错误，因为招聘不是CHSCT的职责。`
-  },
-  {
-    id: "tr0060",
-    type: "carte resident",
-    category: "Travail",
-    difficulté: "moyen",
-    typeQuestion: "examen original",
-    question: "Le délégué du personnel a pour mission :",
-    options: [
-      "De représenter les salariés auprès de l'employeur",
-      "De diriger l'entreprise",
-      "De fixer les salaires",
-      "D'embaucher et licencier"
-    ],
-    answer: 0,
-    explanation: `✅ A. De représenter les salariés auprès de l'employeur - Correct, parce que le délégué du personnel est élu pour présenter les réclamations individuelles ou collectives des salariés. Donc c'est son rôle principal.
-    中：正确，因为员工代表被选举出来向雇主提出个人或集体诉求，所以这是其主要职责。
-    
-    ❌ B. De diriger l'entreprise - Faux, parce que cela relève de la direction, pas des délégués.
-    中：错误，因为这属于管理层，不是员工代表的职责。
-    
-    ❌ C. De fixer les salaires - Faux, parce que les salaires sont fixés par l'employeur dans le respect de la loi et des conventions collectives.
-    中：错误，因为工资由雇主在法律和集体协议框架内确定。
-    
-    ❌ D. D'embaucher et licencier - Faux, parce que ce sont des prérogatives de l'employeur.
-    中：错误，因为这是雇主的权力。`
-  }
-  ,
-  {
-    id: "ir0048",
-    type: "carte resident",
-    category: "S'installer et résider en France",
-    difficulté: "moyen",
-    typeQuestion: "examen original", // 十年卡题目
-    question: "Qui a droit à la résiliation du bail avant terme sous certaines conditions ?",
-    options: [
-      "Le bailleur uniquement",
-      "Le locataire uniquement",
-      "Le bailleur et le locataire",
-      "La mairie"
-    ],
-    answer: 2,
-    explanation: `❌ A. Le bailleur uniquement - Faux, parce que le bailleur ne peut pas résilier seul sans respecter la loi.
-    中：错误，因为房东不能单方面在任何条件下提前终止合同。
-    
-    ❌ B. Le locataire uniquement - Faux, parce que le locataire peut résilier, mais le bailleur peut aussi le faire dans certains cas (ex : non-paiement).
-    中：错误，因为房客能提前解约，但房东在特定情况下也可。
-    
-    ✅ C. Le bailleur et le locataire - Correct, parce que la loi prévoit des cas où chacun peut résilier selon les règles (préavis, motifs légaux). Donc les deux parties peuvent y avoir droit.
-    中：正确，因为法律规定在合法理由下双方都可以提前解约，所以房东和房客都有可能。
-    
-    ❌ D. La mairie - Faux, parce que la mairie n'intervient pas directement dans la résiliation du bail.
-    中：错误，因为市政府不直接决定合同解除。`
-  },
-
+  "answer": 0,
+  "explanation": "✅ A. Pour un motif réel et sérieux - Correct ! Un employeur peut rompre un CDI uniquement s’il existe un motif réel et sérieux (ex : faute, insuffisance professionnelle, motif économique, etc.).\n中：正确！雇主只有在存在真实且合理的理由时才能解除CDI（例如：员工犯错、工作能力不足、经济原因等）。\n\n❌ B. Pour changer de quartier - Faux. Changer de quartier est un choix personnel du salarié, ce n’est pas un motif légal pour rompre un CDI.\n中：错误。搬家换区是个人原因，不构成合法解雇理由。\n\n❌ C. Pour acheter une maison - Faux. Acheter une maison est un projet personnel, cela ne justifie pas la rupture d’un CDI par l’employeur.\n中：错误。买房属于个人生活安排，不是合法解雇理由。\n\n❌ D. Pour décider de vacances - Faux. Décider de prendre des vacances n’est pas un motif pour rompre un CDI.\n中：错误。休假不是合法解雇理由。",
+  "question_zh": "雇主可以因以下哪项解除无固定期限合同（CDI）？",
+  "question_en": "An employer may terminate a permanent contract (CDI):",
+  "options_zh": [
+    "出于真实且严重的理由",
+    "为了换街区",
+    "为了买房",
+    "为了决定休假"
+  ],
+  "options_en": [
+    "For a real and serious reason",
+    "To change neighbourhood",
+    "To buy a house",
+    "To decide on holidays"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! An employer may terminate a CDI only if there is a real and serious reason (e.g. misconduct, professional inadequacy, economic reason, etc.).\n\nB) ❌\nEN: Wrong. Changing neighbourhood is the employee's personal choice; it is not a legal reason to terminate a CDI.\n\nC) ❌\nEN: Wrong. Buying a house is a personal project; it does not justify the employer terminating a CDI.\n\nD) ❌\nEN: Wrong. Deciding to take holidays is not a reason to terminate a CDI."
+},
 {
-  id: "la0068",
-  type: "carte resident",
-  category: "Laïcité",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Un maire peut-il refuser de célébrer un mariage entre deux personnes du même sexe pour des raisons religieuses ?",
-  options: [
+  "id": "tr0059",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Le CHSCT (Comité d'Hygiène, de Sécurité et des Conditions de Travail) a pour rôle :",
+  "options": [
+    "D'améliorer les conditions de travail et prévenir les risques professionnels",
+    "D'organiser les fêtes d'entreprise",
+    "De gérer les salaires",
+    "De recruter du personnel"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. D'améliorer les conditions de travail et prévenir les risques professionnels - Correct, parce que le CHSCT est chargé de veiller à la protection de la santé et sécurité des salariés. Donc c'est sa mission principale.\n    中：正确，因为CHSCT负责确保员工的健康与安全保护，所以这是其主要任务。\n    \n    ❌ B. D'organiser les fêtes d'entreprise - Faux, parce que ce n'est pas son rôle.\n    中：错误，因为这不是它的职责。\n    \n    ❌ C. De gérer les salaires - Faux, parce que cela relève de la direction et des ressources humaines.\n    中：错误，因为这属于管理层和人力资源部门。\n    \n    ❌ D. De recruter du personnel - Faux, parce que le recrutement n'est pas la mission du CHSCT.\n    中：错误，因为招聘不是CHSCT的职责。",
+  "question_zh": "CHSCT（卫生、安全和工作条件委员会）的职责是：",
+  "question_en": "The role of the CHSCT (Health, Safety and Working Conditions Committee) is:",
+  "options_zh": [
+    "改善工作条件并预防职业风险",
+    "组织企业聚会",
+    "管理工资",
+    "招聘人员"
+  ],
+  "options_en": [
+    "To improve working conditions and prevent occupational risks",
+    "To organise company parties",
+    "To manage salaries",
+    "To recruit staff"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct, because the CHSCT is responsible for protecting employees' health and safety. So that is its main mission.\n\nB) ❌\nEN: Wrong, because that is not its role.\n\nC) ❌\nEN: Wrong, because that is a matter for management and human resources.\n\nD) ❌\nEN: Wrong, because recruitment is not the CHSCT's mission."
+},
+{
+  "id": "tr0060",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Le délégué du personnel a pour mission :",
+  "options": [
+    "De représenter les salariés auprès de l'employeur",
+    "De diriger l'entreprise",
+    "De fixer les salaires",
+    "D'embaucher et licencier"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. De représenter les salariés auprès de l'employeur - Correct, parce que le délégué du personnel est élu pour présenter les réclamations individuelles ou collectives des salariés. Donc c'est son rôle principal.\n    中：正确，因为员工代表被选举出来向雇主提出个人或集体诉求，所以这是其主要职责。\n    \n    ❌ B. De diriger l'entreprise - Faux, parce que cela relève de la direction, pas des délégués.\n    中：错误，因为这属于管理层，不是员工代表的职责。\n    \n    ❌ C. De fixer les salaires - Faux, parce que les salaires sont fixés par l'employeur dans le respect de la loi et des conventions collectives.\n    中：错误，因为工资由雇主在法律和集体协议框架内确定。\n    \n    ❌ D. D'embaucher et licencier - Faux, parce que ce sont des prérogatives de l'employeur.\n    中：错误，因为这是雇主的权力。",
+  "question_zh": "员工代表的职责是：",
+  "question_en": "The mission of the staff representative (délégué du personnel) is:",
+  "options_zh": [
+    "代表员工向雇主反映诉求",
+    "领导企业",
+    "确定工资",
+    "招聘和解雇"
+  ],
+  "options_en": [
+    "To represent employees to the employer",
+    "To run the company",
+    "To set salaries",
+    "To hire and dismiss"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct, because the staff representative is elected to present employees' individual or collective complaints. So that is their main role.\n\nB) ❌\nEN: Wrong, because that is a matter for management, not the representatives.\n\nC) ❌\nEN: Wrong, because salaries are set by the employer in compliance with the law and collective agreements.\n\nD) ❌\nEN: Wrong, because those are the employer's prerogatives."
+},
+{
+  "id": "ir0048",
+  "type": "carte resident",
+  "category": "S'installer et résider en France",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Qui a droit à la résiliation du bail avant terme sous certaines conditions ?",
+  "options": [
+    "Le bailleur uniquement",
+    "Le locataire uniquement",
+    "Le bailleur et le locataire",
+    "La mairie"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Le bailleur uniquement - Faux, parce que le bailleur ne peut pas résilier seul sans respecter la loi.\n    中：错误，因为房东不能单方面在任何条件下提前终止合同。\n    \n    ❌ B. Le locataire uniquement - Faux, parce que le locataire peut résilier, mais le bailleur peut aussi le faire dans certains cas (ex : non-paiement).\n    中：错误，因为房客能提前解约，但房东在特定情况下也可。\n    \n    ✅ C. Le bailleur et le locataire - Correct, parce que la loi prévoit des cas où chacun peut résilier selon les règles (préavis, motifs légaux). Donc les deux parties peuvent y avoir droit.\n    中：正确，因为法律规定在合法理由下双方都可以提前解约，所以房东和房客都有可能。\n    \n    ❌ D. La mairie - Faux, parce que la mairie n'intervient pas directement dans la résiliation du bail.\n    中：错误，因为市政府不直接决定合同解除。",
+  "question_zh": "谁有权在一定条件下提前终止租约？",
+  "question_en": "Who has the right to terminate a lease early under certain conditions?",
+  "options_zh": [
+    "仅房东",
+    "仅房客",
+    "房东和房客",
+    "市政府"
+  ],
+  "options_en": [
+    "The landlord only",
+    "The tenant only",
+    "The landlord and the tenant",
+    "The town hall"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong, because the landlord cannot terminate alone without complying with the law.\n\nB) ❌\nEN: Wrong, because the tenant can terminate, but the landlord can also do so in certain cases (e.g. non-payment).\n\nC) ✅\nEN: Correct, because the law provides cases in which each party may terminate in accordance with the rules (notice period, legal grounds). So both parties may have this right.\n\nD) ❌\nEN: Wrong, because the town hall does not intervene directly in terminating a lease."
+},
+{
+  "id": "la0068",
+  "type": "carte resident",
+  "category": "Laïcité",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Un maire peut-il refuser de célébrer un mariage entre deux personnes du même sexe pour des raisons religieuses ?",
+  "options": [
     "Oui, il peut refuser en invoquant sa liberté de conscience",
     "Non, il doit célébrer tous les mariages conformément à la loi",
     "Oui, si la majorité des habitants de sa commune est contre",
     "Non, mais il peut déléguer à un adjoint"
   ],
-  answer: 1,
-  explanation: `❌ A. Oui, il peut refuser en invoquant sa liberté de conscience
-FR : Faux. Un officier d'état civil ne peut pas refuser de célébrer un mariage pour des raisons religieuses ou personnelles. Il doit appliquer la loi.
-中：错误。民事登记官员不能因宗教或个人原因拒绝主持婚礼。他必须执行法律。
-
-✅ B. Non, il doit célébrer tous les mariages conformément à la loi
-FR : Correct ! Depuis la loi du 17 mai 2013, le mariage entre personnes de même sexe est légal en France. Le maire ou son adjoint doit célébrer le mariage comme pour tout couple.
-中：正确。自2013年5月17日法律起，同性婚姻在法国是合法的。市长或其副手必须像对待任何夫妻一样主持婚礼。
-
-❌ C. Oui, si la majorité des habitants de sa commune est contre
-FR : Faux. L'opinion des administrés ne peut pas justifier le non-respect de la loi par un officier d'état civil.
-中：错误。居民的意见不能成为民事登记官员不遵守法律的理由。
-
-❌ D. Non, mais il peut déléguer à un adjoint
-FR : Faux. La délégation ne permet pas de contourner l'obligation légale. L'adjoint est également tenu de célébrer le mariage.
-中：错误。授权不能规避法律义务。副手同样有义务主持婚礼。`
+  "answer": 1,
+  "explanation": "❌ A. Oui, il peut refuser en invoquant sa liberté de conscience\nFR : Faux. Un officier d'état civil ne peut pas refuser de célébrer un mariage pour des raisons religieuses ou personnelles. Il doit appliquer la loi.\n中：错误。民事登记官员不能因宗教或个人原因拒绝主持婚礼。他必须执行法律。\n\n✅ B. Non, il doit célébrer tous les mariages conformément à la loi\nFR : Correct ! Depuis la loi du 17 mai 2013, le mariage entre personnes de même sexe est légal en France. Le maire ou son adjoint doit célébrer le mariage comme pour tout couple.\n中：正确。自2013年5月17日法律起，同性婚姻在法国是合法的。市长或其副手必须像对待任何夫妻一样主持婚礼。\n\n❌ C. Oui, si la majorité des habitants de sa commune est contre\nFR : Faux. L'opinion des administrés ne peut pas justifier le non-respect de la loi par un officier d'état civil.\n中：错误。居民的意见不能成为民事登记官员不遵守法律的理由。\n\n❌ D. Non, mais il peut déléguer à un adjoint\nFR : Faux. La délégation ne permet pas de contourner l'obligation légale. L'adjoint est également tenu de célébrer le mariage.\n中：错误。授权不能规避法律义务。副手同样有义务主持婚礼。",
+  "question_zh": "市长可以出于宗教原因拒绝为同性伴侣主持婚礼吗？",
+  "question_en": "May a mayor refuse to officiate a marriage between two people of the same sex for religious reasons?",
+  "options_zh": [
+    "可以，他可以以良心自由为由拒绝",
+    "不可以，他必须依法主持所有婚礼",
+    "可以，如果他所在市镇的大多数居民反对",
+    "不可以，但他可以委托副市长"
+  ],
+  "options_en": [
+    "Yes, he may refuse by invoking his freedom of conscience",
+    "No, he must officiate all marriages in accordance with the law",
+    "Yes, if most residents of his commune are against it",
+    "No, but he may delegate to a deputy mayor"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A civil registrar cannot refuse to officiate a marriage for religious or personal reasons. He must apply the law.\n\nB) ✅\nEN: Correct! Since the law of 17 May 2013, marriage between people of the same sex has been legal in France. The mayor or his deputy must officiate the marriage as for any couple.\n\nC) ❌\nEN: Wrong. Residents' opinions cannot justify a civil registrar failing to comply with the law.\n\nD) ❌\nEN: Wrong. Delegation does not allow the legal obligation to be circumvented. The deputy is also required to officiate the marriage."
 },
 {
-  id: "dr1028",
-  type: "carte resident",
-  category: "Droits fondamentaux",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En France, la présomption d'innocence signifie que :",
-  options: [
+  "id": "dr1028",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, la présomption d'innocence signifie que :",
+  "options": [
     "Toute personne accusée doit prouver son innocence",
     "Toute personne est innocente jusqu'à ce qu'un jugement définitif déclare le contraire",
     "La police peut détenir une personne sans raison",
     "Le juge doit toujours croire l'accusation"
   ],
-  answer: 1,
-  explanation: `❌ A. Toute personne accusée doit prouver son innocence
-FR : Faux. En France, c'est à l'accusation de prouver la culpabilité, pas à l'accusé de prouver son innocence.
-中：错误。在法国，是控方需要证明有罪，而不是被告需要证明自己无罪。
-
-✅ B. Toute personne est innocente jusqu'à ce qu'un jugement définitif déclare le contraire
-FR : Correct ! La présomption d'innocence est un principe fondamental du droit français. Toute personne est considérée comme innocente tant qu'elle n'a pas été déclarée coupable par un jugement définitif.
-中：正确。无罪推定是法国法律的基本原则。任何人在未被终审判决宣布有罪之前都被视为无罪。
-
-❌ C. La police peut détenir une personne sans raison
-FR : Faux. Toute privation de liberté doit être justifiée par la loi et contrôlée par un juge.
-中：错误。任何剥夺自由的行为都必须有法律依据并受法官监督。
-
-❌ D. Le juge doit toujours croire l'accusation
-FR : Faux. Le juge doit être impartial et examiner toutes les preuves avant de rendre sa décision.
-中：错误。法官必须公正，在作出判决前审查所有证据。`
+  "answer": 1,
+  "explanation": "❌ A. Toute personne accusée doit prouver son innocence\nFR : Faux. En France, c'est à l'accusation de prouver la culpabilité, pas à l'accusé de prouver son innocence.\n中：错误。在法国，是控方需要证明有罪，而不是被告需要证明自己无罪。\n\n✅ B. Toute personne est innocente jusqu'à ce qu'un jugement définitif déclare le contraire\nFR : Correct ! La présomption d'innocence est un principe fondamental du droit français. Toute personne est considérée comme innocente tant qu'elle n'a pas été déclarée coupable par un jugement définitif.\n中：正确。无罪推定是法国法律的基本原则。任何人在未被终审判决宣布有罪之前都被视为无罪。\n\n❌ C. La police peut détenir une personne sans raison\nFR : Faux. Toute privation de liberté doit être justifiée par la loi et contrôlée par un juge.\n中：错误。任何剥夺自由的行为都必须有法律依据并受法官监督。\n\n❌ D. Le juge doit toujours croire l'accusation\nFR : Faux. Le juge doit être impartial et examiner toutes les preuves avant de rendre sa décision.\n中：错误。法官必须公正，在作出判决前审查所有证据。",
+  "question_zh": "在法国，无罪推定意味着：",
+  "question_en": "In France, the presumption of innocence means that:",
+  "options_zh": [
+    "每个被告必须证明自己无罪",
+    "每个人在终审判决宣布相反之前都是无罪的",
+    "警察可以无理由拘留一个人",
+    "法官必须总是相信控方"
+  ],
+  "options_en": [
+    "Every accused person must prove their innocence",
+    "Everyone is innocent until a final judgment declares otherwise",
+    "The police may detain a person without reason",
+    "The judge must always believe the prosecution"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. In France, it is for the prosecution to prove guilt, not for the accused to prove innocence.\n\nB) ✅\nEN: Correct! The presumption of innocence is a fundamental principle of French law. Everyone is considered innocent until declared guilty by a final judgment.\n\nC) ❌\nEN: Wrong. Any deprivation of liberty must be justified by law and supervised by a judge.\n\nD) ❌\nEN: Wrong. The judge must be impartial and examine all the evidence before deciding."
 },
-
 {
-  id: "dr1029",
-  type: "carte resident",
-  category: "Droits fondamentaux",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En France, une personne peut-elle être arrêtée sans motif valable ?",
-  options: [
+  "id": "dr1029",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, une personne peut-elle être arrêtée sans motif valable ?",
+  "options": [
     "Oui, la police peut arrêter qui elle veut",
     "Non, toute arrestation doit être justifiée par la loi",
     "Oui, en cas d'enquête préliminaire",
     "Non, sauf si la personne est étrangère"
   ],
-  answer: 1,
-  explanation: `❌ A. Oui, la police peut arrêter qui elle veut
-FR : Faux. La police ne peut pas arrêter une personne sans motif légal.
-中：错误。警察不能在没有合法理由的情况下逮捕一个人。
-
-✅ B. Non, toute arrestation doit être justifiée par la loi
-FR : Correct ! En France, toute arrestation ou privation de liberté doit être justifiée par la loi et respecter les droits de la personne.
-中：正确。在法国，任何逮捕或剥夺自由的行为都必须有法律依据并尊重个人权利。
-
-❌ C. Oui, en cas d'enquête préliminaire
-FR : Faux. Même en cas d'enquête, toute arrestation doit respecter le cadre légal.
-中：错误。即使在调查期间，任何逮捕也必须遵守法律框架。
-
-❌ D. Non, sauf si la personne est étrangère
-FR : Faux. La loi s'applique à toutes les personnes sur le territoire français, quelle que soit leur nationalité.
-中：错误。法律适用于法国领土上的所有人，无论国籍。`
+  "answer": 1,
+  "explanation": "❌ A. Oui, la police peut arrêter qui elle veut\nFR : Faux. La police ne peut pas arrêter une personne sans motif légal.\n中：错误。警察不能在没有合法理由的情况下逮捕一个人。\n\n✅ B. Non, toute arrestation doit être justifiée par la loi\nFR : Correct ! En France, toute arrestation ou privation de liberté doit être justifiée par la loi et respecter les droits de la personne.\n中：正确。在法国，任何逮捕或剥夺自由的行为都必须有法律依据并尊重个人权利。\n\n❌ C. Oui, en cas d'enquête préliminaire\nFR : Faux. Même en cas d'enquête, toute arrestation doit respecter le cadre légal.\n中：错误。即使在调查期间，任何逮捕也必须遵守法律框架。\n\n❌ D. Non, sauf si la personne est étrangère\nFR : Faux. La loi s'applique à toutes les personnes sur le territoire français, quelle que soit leur nationalité.\n中：错误。法律适用于法国领土上的所有人，无论国籍。",
+  "question_zh": "在法国，一个人可以在没有正当理由的情况下被逮捕吗？",
+  "question_en": "In France, can a person be arrested without a valid reason?",
+  "options_zh": [
+    "可以，警察可以逮捕任何人",
+    "不可以，任何逮捕都必须有法律依据",
+    "可以，在初步调查的情况下",
+    "不可以，除非该人是外国人"
+  ],
+  "options_en": [
+    "Yes, the police can arrest whoever they want",
+    "No, every arrest must be justified by law",
+    "Yes, in the case of a preliminary investigation",
+    "No, unless the person is a foreigner"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The police cannot arrest a person without a legal reason.\n\nB) ✅\nEN: Correct! In France, every arrest or deprivation of liberty must be justified by law and respect the person's rights.\n\nC) ❌\nEN: Wrong. Even during an investigation, every arrest must comply with the legal framework.\n\nD) ❌\nEN: Wrong. The law applies to everyone on French territory, whatever their nationality."
 },
 {
-  id: "in0121",
-  type: "carte resident",
-  category: "Institutions",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Quelle est la durée du mandat du Président de la République française ?",
-  options: [
+  "id": "in0121",
+  "type": "carte resident",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Quelle est la durée du mandat du Président de la République française ?",
+  "options": [
     "4 ans",
     "5 ans",
     "6 ans",
     "7 ans"
   ],
-  answer: 1,
-  explanation: `❌ A. 4 ans
-FR : Faux. Le mandat présidentiel n'est pas de 4 ans en France. Cette durée existe aux États-Unis.
-中：错误。法国总统任期不是4年。这个年限在美国存在。
-
-✅ B. 5 ans
-FR : Correct ! Le Président de la République est élu pour 5 ans depuis le référendum de 2000 (quinquennat).
-中：正确。自2000年公投以来，共和国总统任期5年（五年制）。
-
-❌ C. 6 ans
-FR : Faux. Le mandat de 6 ans est celui des sénateurs et des conseillers municipaux.
-中：错误。6年任期是参议员和市议员的任期。
-
-❌ D. 7 ans
-FR : Faux. Le septennat (7 ans) a été remplacé par le quinquennat en 2002 après le référendum de 2000.
-中：错误。七年制在2000年公投后被五年制取代，于2002年生效。`
+  "answer": 1,
+  "explanation": "❌ A. 4 ans\nFR : Faux. Le mandat présidentiel n'est pas de 4 ans en France. Cette durée existe aux États-Unis.\n中：错误。法国总统任期不是4年。这个年限在美国存在。\n\n✅ B. 5 ans\nFR : Correct ! Le Président de la République est élu pour 5 ans depuis le référendum de 2000 (quinquennat).\n中：正确。自2000年公投以来，共和国总统任期5年（五年制）。\n\n❌ C. 6 ans\nFR : Faux. Le mandat de 6 ans est celui des sénateurs et des conseillers municipaux.\n中：错误。6年任期是参议员和市议员的任期。\n\n❌ D. 7 ans\nFR : Faux. Le septennat (7 ans) a été remplacé par le quinquennat en 2002 après le référendum de 2000.\n中：错误。七年制在2000年公投后被五年制取代，于2002年生效。",
+  "question_zh": "法兰西共和国总统的任期是多长？",
+  "question_en": "How long is the term of office of the President of the French Republic?",
+  "options_zh": [
+    "4年",
+    "5年",
+    "6年",
+    "7年"
+  ],
+  "options_en": [
+    "4 years",
+    "5 years",
+    "6 years",
+    "7 years"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The presidential term is not 4 years in France. That term exists in the United States.\n\nB) ✅\nEN: Correct! The President of the Republic is elected for 5 years since the 2000 referendum (quinquennat).\n\nC) ❌\nEN: Wrong. The 6-year term is that of senators and municipal councillors.\n\nD) ❌\nEN: Wrong. The seven-year term (septennat) was replaced by the five-year term in 2002 after the 2000 referendum."
 },
-
 {
-  id: "in0122",
-  type: "carte resident",
-  category: "Institutions",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Le Conseil constitutionnel en France est composé de :",
-  options: [
+  "id": "in0122",
+  "type": "carte resident",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Le Conseil constitutionnel en France est composé de :",
+  "options": [
     "9 membres",
     "12 membres",
     "15 membres",
     "18 membres"
   ],
-  answer: 0,
-  explanation: `✅ A. 9 membres - Correct ! Le Conseil constitutionnel est composé de 9 membres nommés pour 9 ans, renouvelés par tiers tous les 3 ans. Il comprend également les anciens présidents de la République de droit.
-中：正确。宪法委员会由9名任期9年的成员组成，每3年更换三分之一。前总统也是当然成员。
-
-❌ B. 12 membres
-FR : Faux. Le Conseil constitutionnel n'est pas composé de 12 membres.
-中：错误。宪法委员会不是由12名成员组成的。
-
-❌ C. 15 membres
-FR : Faux. Ce nombre ne correspond pas à la composition du Conseil constitutionnel.
-中：错误。这个数字与宪法委员会的组成不符。
-
-❌ D. 18 membres
-FR : Faux. Le Conseil constitutionnel n'a pas 18 membres.
-中：错误。宪法委员会没有18名成员。`
+  "answer": 0,
+  "explanation": "✅ A. 9 membres - Correct ! Le Conseil constitutionnel est composé de 9 membres nommés pour 9 ans, renouvelés par tiers tous les 3 ans. Il comprend également les anciens présidents de la République de droit.\n中：正确。宪法委员会由9名任期9年的成员组成，每3年更换三分之一。前总统也是当然成员。\n\n❌ B. 12 membres\nFR : Faux. Le Conseil constitutionnel n'est pas composé de 12 membres.\n中：错误。宪法委员会不是由12名成员组成的。\n\n❌ C. 15 membres\nFR : Faux. Ce nombre ne correspond pas à la composition du Conseil constitutionnel.\n中：错误。这个数字与宪法委员会的组成不符。\n\n❌ D. 18 membres\nFR : Faux. Le Conseil constitutionnel n'a pas 18 membres.\n中：错误。宪法委员会没有18名成员。",
+  "question_zh": "法国宪法委员会由以下人员组成：",
+  "question_en": "The Constitutional Council in France is composed of:",
+  "options_zh": [
+    "9名成员",
+    "12名成员",
+    "15名成员",
+    "18名成员"
+  ],
+  "options_en": [
+    "9 members",
+    "12 members",
+    "15 members",
+    "18 members"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The Constitutional Council is composed of 9 members appointed for 9 years, renewed by thirds every 3 years. It also includes former Presidents of the Republic as of right.\n\nB) ❌\nEN: Wrong. The Constitutional Council is not composed of 12 members.\n\nC) ❌\nEN: Wrong. This number does not correspond to the composition of the Constitutional Council.\n\nD) ❌\nEN: Wrong. The Constitutional Council does not have 18 members."
 },
 {
-  id: "de0109",
-  type: "carte resident",
-  category: "Démocratie et droit de vote",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Les citoyens de l'Union européenne résidant en France peuvent-ils voter aux élections municipales ?",
-  options: [
+  "id": "de0109",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Les citoyens de l'Union européenne résidant en France peuvent-ils voter aux élections municipales ?",
+  "options": [
     "Oui, s'ils sont inscrits sur les listes électorales",
     "Non, seuls les citoyens français peuvent voter",
     "Oui, mais seulement aux élections européennes",
     "Non, ils doivent attendre 5 ans de résidence"
   ],
-  answer: 0,
-  explanation: `✅ A. Oui, s'ils sont inscrits sur les listes électorales - Correct ! Les citoyens européens résidant en France peuvent voter aux élections municipales s'ils s'inscrivent sur les listes électorales de leur commune.
-中：正确。居住在法国的欧盟公民如果在其市镇选民名单上登记，可以参加市镇选举投票。
-
-❌ B. Non, seuls les citoyens français peuvent voter
-FR : Faux. Les citoyens européens peuvent voter aux élections municipales en France.
-中：错误。欧盟公民可以在法国参加市镇选举投票。
-
-❌ C. Oui, mais seulement aux élections européennes
-FR : Faux. Ils peuvent voter à la fois aux élections municipales et européennes.
-中：错误。他们可以同时参加市镇选举和欧洲选举投票。
-
-❌ D. Non, ils doivent attendre 5 ans de résidence
-FR : Faux. Il n'y a pas de condition de durée de résidence minimale pour voter aux élections municipales.
-中：错误。参加市镇选举投票没有最低居住期限的条件。`
+  "answer": 0,
+  "explanation": "✅ A. Oui, s'ils sont inscrits sur les listes électorales - Correct ! Les citoyens européens résidant en France peuvent voter aux élections municipales s'ils s'inscrivent sur les listes électorales de leur commune.\n中：正确。居住在法国的欧盟公民如果在其市镇选民名单上登记，可以参加市镇选举投票。\n\n❌ B. Non, seuls les citoyens français peuvent voter\nFR : Faux. Les citoyens européens peuvent voter aux élections municipales en France.\n中：错误。欧盟公民可以在法国参加市镇选举投票。\n\n❌ C. Oui, mais seulement aux élections européennes\nFR : Faux. Ils peuvent voter à la fois aux élections municipales et européennes.\n中：错误。他们可以同时参加市镇选举和欧洲选举投票。\n\n❌ D. Non, ils doivent attendre 5 ans de résidence\nFR : Faux. Il n'y a pas de condition de durée de résidence minimale pour voter aux élections municipales.\n中：错误。参加市镇选举投票没有最低居住期限的条件。",
+  "question_zh": "居住在法国的欧盟公民可以在市镇选举中投票吗？",
+  "question_en": "Can European Union citizens residing in France vote in municipal elections?",
+  "options_zh": [
+    "可以，如果他们登记在选民名单上",
+    "不可以，只有法国公民可以投票",
+    "可以，但只能在欧洲选举中",
+    "不可以，他们必须等居住满5年"
+  ],
+  "options_en": [
+    "Yes, if they are registered on the electoral rolls",
+    "No, only French citizens can vote",
+    "Yes, but only in European elections",
+    "No, they must wait 5 years of residence"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! European citizens residing in France can vote in municipal elections if they register on the electoral rolls of their commune.\n\nB) ❌\nEN: Wrong. European citizens can vote in municipal elections in France.\n\nC) ❌\nEN: Wrong. They can vote in both municipal and European elections.\n\nD) ❌\nEN: Wrong. There is no minimum residence requirement to vote in municipal elections."
 },
-
 {
-  id: "de0110",
-  type: "carte resident",
-  category: "Démocratie et droit de vote",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En France, l'élection du Président de la République se fait :",
-  options: [
+  "id": "de0110",
+  "type": "carte resident",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, l'élection du Président de la République se fait :",
+  "options": [
     "Au suffrage universel direct",
     "Au suffrage universel indirect",
     "Par l'Assemblée nationale",
     "Par le Conseil constitutionnel"
   ],
-  answer: 0,
-  explanation: `✅ A. Au suffrage universel direct - Correct ! Le Président de la République est élu au suffrage universel direct depuis le référendum de 1962.
-中：正确。自1962年公投以来，共和国总统由直接普选产生。
-
-❌ B. Au suffrage universel indirect
-FR : Faux. Le président n'est pas élu au suffrage indirect, contrairement aux sénateurs.
-中：错误。总统不像参议员那样由间接选举产生。
-
-❌ C. Par l'Assemblée nationale
-FR : Faux. L'Assemblée nationale n'élit pas le président.
-中：错误。国民议会不选举总统。
-
-❌ D. Par le Conseil constitutionnel
-FR : Faux. Le Conseil constitutionnel ne participe pas à l'élection du président.
-中：错误。宪法委员会不参与总统选举。`
+  "answer": 0,
+  "explanation": "✅ A. Au suffrage universel direct - Correct ! Le Président de la République est élu au suffrage universel direct depuis le référendum de 1962.\n中：正确。自1962年公投以来，共和国总统由直接普选产生。\n\n❌ B. Au suffrage universel indirect\nFR : Faux. Le président n'est pas élu au suffrage indirect, contrairement aux sénateurs.\n中：错误。总统不像参议员那样由间接选举产生。\n\n❌ C. Par l'Assemblée nationale\nFR : Faux. L'Assemblée nationale n'élit pas le président.\n中：错误。国民议会不选举总统。\n\n❌ D. Par le Conseil constitutionnel\nFR : Faux. Le Conseil constitutionnel ne participe pas à l'élection du président.\n中：错误。宪法委员会不参与总统选举。",
+  "question_zh": "在法国，共和国总统的选举是：",
+  "question_en": "In France, the President of the Republic is elected:",
+  "options_zh": [
+    "通过直接普选",
+    "通过间接普选",
+    "由国民议会选举",
+    "由宪法委员会选举"
+  ],
+  "options_en": [
+    "By direct universal suffrage",
+    "By indirect universal suffrage",
+    "By the National Assembly",
+    "By the Constitutional Council"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The President of the Republic has been elected by direct universal suffrage since the 1962 referendum.\n\nB) ❌\nEN: Wrong. The president is not elected by indirect suffrage, unlike senators.\n\nC) ❌\nEN: Wrong. The National Assembly does not elect the president.\n\nD) ❌\nEN: Wrong. The Constitutional Council does not take part in electing the president."
 },
 {
-  id: "od0090",
-  type: "carte resident",
-  category: "Obligations et devoirs des personnes résidant en France",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Une personne résidant en France a-t-elle le devoir de porter secours à une personne en danger ?",
-  options: [
+  "id": "od0090",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Une personne résidant en France a-t-elle le devoir de porter secours à une personne en danger ?",
+  "options": [
     "Oui, c'est un devoir légal",
     "Non, c'est seulement un conseil moral",
     "Oui, mais uniquement si la personne est un proche",
     "Non, c'est facultatif"
   ],
-  answer: 0,
-  explanation: `✅ A. Oui, c'est un devoir légal
-FR : Correct ! Le non-assistance à personne en danger est un délit pénal prévu par l'article 223-6 du Code pénal.
-中：正确。见危不救是刑法典第223-6条规定的刑事犯罪。
-
-❌ B. Non, c'est seulement un conseil moral
-FR : Faux. En France, porter secours à une personne en danger n'est pas seulement un devoir moral, c'est aussi une obligation légale.
-中：错误。在法国，救助处于危险中的人不仅是道德义务，也是法律义务。
-
-❌ C. Oui, mais uniquement si la personne est un proche
-FR : Faux. L'obligation de porter secours s'applique à toute personne en danger, pas seulement aux proches.
-中：错误。救助义务适用于任何处于危险中的人，不仅限于亲属。
-
-❌ D. Non, c'est facultatif
-FR : Faux. Ce n'est pas facultatif, c'est une obligation légale qui peut être sanctionnée.
-中：错误。这不是可选的，而是一项可能受到制裁的法律义务。`
+  "answer": 0,
+  "explanation": "✅ A. Oui, c'est un devoir légal\nFR : Correct ! Le non-assistance à personne en danger est un délit pénal prévu par l'article 223-6 du Code pénal.\n中：正确。见危不救是刑法典第223-6条规定的刑事犯罪。\n\n❌ B. Non, c'est seulement un conseil moral\nFR : Faux. En France, porter secours à une personne en danger n'est pas seulement un devoir moral, c'est aussi une obligation légale.\n中：错误。在法国，救助处于危险中的人不仅是道德义务，也是法律义务。\n\n❌ C. Oui, mais uniquement si la personne est un proche\nFR : Faux. L'obligation de porter secours s'applique à toute personne en danger, pas seulement aux proches.\n中：错误。救助义务适用于任何处于危险中的人，不仅限于亲属。\n\n❌ D. Non, c'est facultatif\nFR : Faux. Ce n'est pas facultatif, c'est une obligation légale qui peut être sanctionnée.\n中：错误。这不是可选的，而是一项可能受到制裁的法律义务。",
+  "question_zh": "居住在法国的人有义务救助处于危险中的人吗？",
+  "question_en": "Does a person residing in France have a duty to help a person in danger?",
+  "options_zh": [
+    "有，这是法律义务",
+    "没有，这只是道德建议",
+    "有，但仅当对方是亲近的人时",
+    "没有，这是可选的"
+  ],
+  "options_en": [
+    "Yes, it is a legal duty",
+    "No, it is only moral advice",
+    "Yes, but only if the person is a close relation",
+    "No, it is optional"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Failure to assist a person in danger is a criminal offence under Article 223-6 of the Penal Code.\n\nB) ❌\nEN: Wrong. In France, helping a person in danger is not only a moral duty; it is also a legal obligation.\n\nC) ❌\nEN: Wrong. The duty to help applies to any person in danger, not only to close relations.\n\nD) ❌\nEN: Wrong. It is not optional; it is a legal obligation that can be punished."
 },
-
 {
-  id: "od0091",
-  type: "carte resident",
-  category: "Obligations et devoirs des personnes résidant en France",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En France, la déclaration de revenus est :",
-  options: [
+  "id": "od0091",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, la déclaration de revenus est :",
+  "options": [
     "Obligatoire pour tous les résidents",
     "Facultative pour les personnes sans emploi",
     "Obligatoire uniquement pour les salariés",
     "Facultative pour les retraités"
   ],
-  answer: 0,
-  explanation: `✅ A. Obligatoire pour tous les résidents
-FR : Correct ! Toute personne majeure résidant en France doit déclarer ses revenus chaque année, même si ses revenus sont faibles ou nuls.
-中：正确。所有居住在法国的成年人都必须每年申报收入，即使收入很低或为零。
-
-❌ B. Facultative pour les personnes sans emploi
-FR : Faux. Même sans emploi, il faut déclarer ses revenus (ou l'absence de revenus).
-中：错误。即使没有工作，也必须申报收入（或无收入）。
-
-❌ C. Obligatoire uniquement pour les salariés
-FR : Faux. Tous les résidents doivent déclarer, pas seulement les salariés.
-中：错误。所有居民都必须申报，不仅限于雇员。
-
-❌ D. Facultative pour les retraités
-FR : Faux. Les retraités doivent également déclarer leurs revenus.
-中：错误。退休人员也必须申报收入。`
+  "answer": 0,
+  "explanation": "✅ A. Obligatoire pour tous les résidents\nFR : Correct ! Toute personne majeure résidant en France doit déclarer ses revenus chaque année, même si ses revenus sont faibles ou nuls.\n中：正确。所有居住在法国的成年人都必须每年申报收入，即使收入很低或为零。\n\n❌ B. Facultative pour les personnes sans emploi\nFR : Faux. Même sans emploi, il faut déclarer ses revenus (ou l'absence de revenus).\n中：错误。即使没有工作，也必须申报收入（或无收入）。\n\n❌ C. Obligatoire uniquement pour les salariés\nFR : Faux. Tous les résidents doivent déclarer, pas seulement les salariés.\n中：错误。所有居民都必须申报，不仅限于雇员。\n\n❌ D. Facultative pour les retraités\nFR : Faux. Les retraités doivent également déclarer leurs revenus.\n中：错误。退休人员也必须申报收入。",
+  "question_zh": "在法国，收入申报是：",
+  "question_en": "In France, declaring income is:",
+  "options_zh": [
+    "所有居民都必须申报",
+    "无业人员可自愿申报",
+    "只有雇员必须申报",
+    "退休人员可自愿申报"
+  ],
+  "options_en": [
+    "Mandatory for all residents",
+    "Optional for people without a job",
+    "Mandatory only for employees",
+    "Optional for retirees"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Every adult residing in France must declare their income each year, even if their income is low or nil.\n\nB) ❌\nEN: Wrong. Even without a job, you must declare your income (or lack of income).\n\nC) ❌\nEN: Wrong. All residents must declare, not only employees.\n\nD) ❌\nEN: Wrong. Retirees must also declare their income."
 },
 {
-  id: "pf0073",
-  type: "carte resident",
-  category: "Patrimoine français",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Qui était Victor Hugo ?",
-  options: [
+  "id": "pf0073",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Qui était Victor Hugo ?",
+  "options": [
     "Un peintre",
     "Un écrivain",
     "Un musicien",
     "Un sculpteur"
   ],
-  answer: 1,
-  explanation: `❌ A. Un peintre
-FR : Faux. Victor Hugo n'était pas peintre, mais écrivain.
-中：错误。维克多·雨果不是画家，而是作家。
-
-✅ B. Un écrivain
-FR : Correct ! Victor Hugo est un écrivain français célèbre, auteur de "Les Misérables" et de "Notre-Dame de Paris".
-中：正确。维克多·雨果是法国著名作家，《悲惨世界》和《巴黎圣母院》的作者。
-
-❌ C. Un musicien
-FR : Faux. Victor Hugo n'était pas musicien.
-中：错误。维克多·雨果不是音乐家。
-
-❌ D. Un sculpteur
-FR : Faux. Victor Hugo n'était pas sculpteur.
-中：错误。维克多·雨果不是雕塑家。`
+  "answer": 1,
+  "explanation": "❌ A. Un peintre\nFR : Faux. Victor Hugo n'était pas peintre, mais écrivain.\n中：错误。维克多·雨果不是画家，而是作家。\n\n✅ B. Un écrivain\nFR : Correct ! Victor Hugo est un écrivain français célèbre, auteur de \"Les Misérables\" et de \"Notre-Dame de Paris\".\n中：正确。维克多·雨果是法国著名作家，《悲惨世界》和《巴黎圣母院》的作者。\n\n❌ C. Un musicien\nFR : Faux. Victor Hugo n'était pas musicien.\n中：错误。维克多·雨果不是音乐家。\n\n❌ D. Un sculpteur\nFR : Faux. Victor Hugo n'était pas sculpteur.\n中：错误。维克多·雨果不是雕塑家。",
+  "question_zh": "维克多·雨果是谁？",
+  "question_en": "Who was Victor Hugo?",
+  "options_zh": [
+    "画家",
+    "作家",
+    "音乐家",
+    "雕塑家"
+  ],
+  "options_en": [
+    "A painter",
+    "A writer",
+    "A musician",
+    "A sculptor"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Victor Hugo was not a painter, but a writer.\n\nB) ✅\nEN: Correct! Victor Hugo was a famous French writer, author of Les Misérables and Notre-Dame de Paris.\n\nC) ❌\nEN: Wrong. Victor Hugo was not a musician.\n\nD) ❌\nEN: Wrong. Victor Hugo was not a sculptor."
 },
-
 {
-  id: "pf0074",
-  type: "carte resident",
-  category: "Patrimoine français",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Auguste Rodin était un célèbre :",
-  options: [
+  "id": "pf0074",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Auguste Rodin était un célèbre :",
+  "options": [
     "Peintre",
     "Sculpteur",
     "Écrivain",
     "Compositeur"
   ],
-  answer: 1,
-  explanation: `❌ A. Peintre
-FR : Faux. Rodin était sculpteur, pas peintre.
-中：错误。罗丹是雕塑家，不是画家。
-
-✅ B. Sculpteur
-FR : Correct ! Auguste Rodin est un célèbre sculpteur français, auteur du "Penseur" et du "Baiser".
-中：正确。奥古斯特·罗丹是法国著名雕塑家，《思想者》和《吻》的作者。
-
-❌ C. Écrivain
-FR : Faux. Rodin n'était pas écrivain.
-中：错误。罗丹不是作家。
-
-❌ D. Compositeur
-FR : Faux. Rodin n'était pas compositeur.
-中：错误。罗丹不是作曲家。`
+  "answer": 1,
+  "explanation": "❌ A. Peintre\nFR : Faux. Rodin était sculpteur, pas peintre.\n中：错误。罗丹是雕塑家，不是画家。\n\n✅ B. Sculpteur\nFR : Correct ! Auguste Rodin est un célèbre sculpteur français, auteur du \"Penseur\" et du \"Baiser\".\n中：正确。奥古斯特·罗丹是法国著名雕塑家，《思想者》和《吻》的作者。\n\n❌ C. Écrivain\nFR : Faux. Rodin n'était pas écrivain.\n中：错误。罗丹不是作家。\n\n❌ D. Compositeur\nFR : Faux. Rodin n'était pas compositeur.\n中：错误。罗丹不是作曲家。",
+  "question_zh": "奥古斯特·罗丹是著名的：",
+  "question_en": "Auguste Rodin was a famous:",
+  "options_zh": [
+    "画家",
+    "雕塑家",
+    "作家",
+    "作曲家"
+  ],
+  "options_en": [
+    "Painter",
+    "Sculptor",
+    "Writer",
+    "Composer"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Rodin was a sculptor, not a painter.\n\nB) ✅\nEN: Correct! Auguste Rodin was a famous French sculptor, author of The Thinker and The Kiss.\n\nC) ❌\nEN: Wrong. Rodin was not a writer.\n\nD) ❌\nEN: Wrong. Rodin was not a composer."
 },
 {
-  id: "tg0121",
-  type: "carte resident",
-  category: "Territoires et géographie",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Quelle mer sépare la France du Royaume-Uni ?",
-  options: [
+  "id": "tg0121",
+  "type": "carte resident",
+  "category": "Territoires et géographie",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Quelle mer sépare la France du Royaume-Uni ?",
+  "options": [
     "La mer Méditerranée",
     "La mer du Nord",
     "La Manche",
     "L'océan Atlantique"
   ],
-  answer: 2,
-  explanation: `❌ A. La mer Méditerranée
-FR : Faux. La Méditerranée est au sud de la France.
-中：错误。地中海在法国南部。
-
-❌ B. La mer du Nord
-FR : Faux. La mer du Nord est au nord-est de la France.
-中：错误。北海在法国东北部。
-
-✅ C. La Manche
-FR : Correct ! La Manche sépare la France du Royaume-Uni.
-中：正确。英吉利海峡分隔法国和英国。
-
-❌ D. L'océan Atlantique
-FR : Faux. L'océan Atlantique est à l'ouest de la France.
-中：错误。大西洋在法国西部。`
+  "answer": 2,
+  "explanation": "❌ A. La mer Méditerranée\nFR : Faux. La Méditerranée est au sud de la France.\n中：错误。地中海在法国南部。\n\n❌ B. La mer du Nord\nFR : Faux. La mer du Nord est au nord-est de la France.\n中：错误。北海在法国东北部。\n\n✅ C. La Manche\nFR : Correct ! La Manche sépare la France du Royaume-Uni.\n中：正确。英吉利海峡分隔法国和英国。\n\n❌ D. L'océan Atlantique\nFR : Faux. L'océan Atlantique est à l'ouest de la France.\n中：错误。大西洋在法国西部。",
+  "question_zh": "哪片海将法国与英国隔开？",
+  "question_en": "Which sea separates France from the United Kingdom?",
+  "options_zh": [
+    "地中海",
+    "北海",
+    "英吉利海峡",
+    "大西洋"
+  ],
+  "options_en": [
+    "The Mediterranean Sea",
+    "The North Sea",
+    "The English Channel",
+    "The Atlantic Ocean"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The Mediterranean is to the south of France.\n\nB) ❌\nEN: Wrong. The North Sea is to the north-east of France.\n\nC) ✅\nEN: Correct! The English Channel separates France from the United Kingdom.\n\nD) ❌\nEN: Wrong. The Atlantic Ocean is to the west of France."
 },
-
 {
-  id: "tg0122",
-  type: "carte resident",
-  category: "Territoires et géographie",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "La Réunion est située dans quel océan ?",
-  options: [
+  "id": "tg0122",
+  "type": "carte resident",
+  "category": "Territoires et géographie",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "La Réunion est située dans quel océan ?",
+  "options": [
     "Océan Atlantique",
     "Océan Indien",
     "Océan Pacifique",
     "Océan Arctique"
   ],
-  answer: 1,
-  explanation: `❌ A. Océan Atlantique
-FR : Faux. La Réunion n'est pas dans l'Atlantique.
-中：错误。留尼汪不在大西洋。
-
-✅ B. Océan Indien
-FR : Correct ! La Réunion est située dans l'océan Indien, à l'est de Madagascar.
-中：正确。留尼汪位于印度洋，在马达加斯加以东。
-
-❌ C. Océan Pacifique
-FR : Faux. La Réunion n'est pas dans le Pacifique.
-中：错误。留尼汪不在太平洋。
-
-❌ D. Océan Arctique
-FR : Faux. La Réunion n'est pas dans l'Arctique.
-中：错误。留尼汪不在北冰洋。`
+  "answer": 1,
+  "explanation": "❌ A. Océan Atlantique\nFR : Faux. La Réunion n'est pas dans l'Atlantique.\n中：错误。留尼汪不在大西洋。\n\n✅ B. Océan Indien\nFR : Correct ! La Réunion est située dans l'océan Indien, à l'est de Madagascar.\n中：正确。留尼汪位于印度洋，在马达加斯加以东。\n\n❌ C. Océan Pacifique\nFR : Faux. La Réunion n'est pas dans le Pacifique.\n中：错误。留尼汪不在太平洋。\n\n❌ D. Océan Arctique\nFR : Faux. La Réunion n'est pas dans l'Arctique.\n中：错误。留尼汪不在北冰洋。",
+  "question_zh": "留尼汪岛位于哪个大洋？",
+  "question_en": "In which ocean is Réunion located?",
+  "options_zh": [
+    "大西洋",
+    "印度洋",
+    "太平洋",
+    "北冰洋"
+  ],
+  "options_en": [
+    "Atlantic Ocean",
+    "Indian Ocean",
+    "Pacific Ocean",
+    "Arctic Ocean"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Réunion is not in the Atlantic.\n\nB) ✅\nEN: Correct! Réunion is located in the Indian Ocean, east of Madagascar.\n\nC) ❌\nEN: Wrong. Réunion is not in the Pacific.\n\nD) ❌\nEN: Wrong. Réunion is not in the Arctic."
 },
 {
-  id: "tr0075",
-  type: "carte resident",
-  category: "Travail",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En France, à partir de quel âge un mineur peut-il travailler avec l'accord des parents ?",
-  options: [
+  "id": "tr0075",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, à partir de quel âge un mineur peut-il travailler avec l'accord des parents ?",
+  "options": [
     "14 ans",
     "15 ans",
     "16 ans",
     "17 ans"
   ],
-  answer: 0,
-  explanation: `✅ A. 14 ans
-FR : Correct ! Un mineur peut travailler à partir de 14 ans, dans certaines conditions, avec l'accord des parents et dans le respect des règles sur le travail des jeunes.
-中：正确。未成年人在满足一定条件、经父母同意并遵守青年劳动规则的情况下，从14岁起可以工作。
-
-❌ B. 15 ans
-FR : Faux. L'âge minimum légal est 14 ans, pas 15 ans.
-中：错误。法定最低年龄是14岁，不是15岁。
-
-❌ C. 16 ans
-FR : Faux. Bien que 16 ans soit l'âge le plus courant, le minimum légal est 14 ans.
-中：错误。虽然16岁是最常见的年龄，但法定最低年龄是14岁。
-
-❌ D. 17 ans
-FR : Faux. L'âge légal est plus bas.
-中：错误。法定年龄更低。`
+  "answer": 0,
+  "explanation": "✅ A. 14 ans\nFR : Correct ! Un mineur peut travailler à partir de 14 ans, dans certaines conditions, avec l'accord des parents et dans le respect des règles sur le travail des jeunes.\n中：正确。未成年人在满足一定条件、经父母同意并遵守青年劳动规则的情况下，从14岁起可以工作。\n\n❌ B. 15 ans\nFR : Faux. L'âge minimum légal est 14 ans, pas 15 ans.\n中：错误。法定最低年龄是14岁，不是15岁。\n\n❌ C. 16 ans\nFR : Faux. Bien que 16 ans soit l'âge le plus courant, le minimum légal est 14 ans.\n中：错误。虽然16岁是最常见的年龄，但法定最低年龄是14岁。\n\n❌ D. 17 ans\nFR : Faux. L'âge légal est plus bas.\n中：错误。法定年龄更低。",
+  "question_zh": "在法国，未成年人在父母同意下从几岁起可以工作？",
+  "question_en": "In France, from what age may a minor work with parental agreement?",
+  "options_zh": [
+    "14岁",
+    "15岁",
+    "16岁",
+    "17岁"
+  ],
+  "options_en": [
+    "14 years old",
+    "15 years old",
+    "16 years old",
+    "17 years old"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! A minor may work from the age of 14, under certain conditions, with parental agreement and in compliance with the rules on youth work.\n\nB) ❌\nEN: Wrong. The legal minimum age is 14, not 15.\n\nC) ❌\nEN: Wrong. Although 16 is the most common age, the legal minimum is 14.\n\nD) ❌\nEN: Wrong. The legal age is lower."
 },
-
 {
-  id: "tr0076",
-  type: "carte resident",
-  category: "Travail",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Une femme enceinte peut-elle être licenciée en raison de sa grossesse en France ?",
-  options: [
+  "id": "tr0076",
+  "type": "carte resident",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Une femme enceinte peut-elle être licenciée en raison de sa grossesse en France ?",
+  "options": [
     "Oui, l'employeur peut licencier pour n'importe quelle raison",
     "Non, c'est interdit par la loi",
     "Oui, si elle est en période d'essai",
     "Non, seulement si elle travaille dans le secteur public"
   ],
-  answer: 1,
-  explanation: `❌ A. Oui, l'employeur peut licencier pour n'importe quelle raison
-FR : Faux. La grossesse ne peut pas être un motif de licenciement.
-中：错误。怀孕不能成为解雇的理由。
-
-✅ B. Non, c'est interdit par la loi
-FR : Correct ! La loi interdit de licencier une femme enceinte en raison de sa grossesse. La salariée bénéficie d'une protection spéciale.
-中：正确。法律禁止因怀孕解雇女性。女雇员享有特殊保护。
-
-❌ C. Oui, si elle est en période d'essai
-FR : Faux. Même en période d'essai, le licenciement ne peut pas être motivé par la grossesse.
-中：错误。即使在试用期，解雇也不能以怀孕为由。
-
-❌ D. Non, seulement si elle travaille dans le secteur public
-FR : Faux. La protection s'applique à tous les secteurs, publics comme privés.
-中：错误。这种保护适用于所有行业，包括公共和私营部门。`
+  "answer": 1,
+  "explanation": "❌ A. Oui, l'employeur peut licencier pour n'importe quelle raison\nFR : Faux. La grossesse ne peut pas être un motif de licenciement.\n中：错误。怀孕不能成为解雇的理由。\n\n✅ B. Non, c'est interdit par la loi\nFR : Correct ! La loi interdit de licencier une femme enceinte en raison de sa grossesse. La salariée bénéficie d'une protection spéciale.\n中：正确。法律禁止因怀孕解雇女性。女雇员享有特殊保护。\n\n❌ C. Oui, si elle est en période d'essai\nFR : Faux. Même en période d'essai, le licenciement ne peut pas être motivé par la grossesse.\n中：错误。即使在试用期，解雇也不能以怀孕为由。\n\n❌ D. Non, seulement si elle travaille dans le secteur public\nFR : Faux. La protection s'applique à tous les secteurs, publics comme privés.\n中：错误。这种保护适用于所有行业，包括公共和私营部门。",
+  "question_zh": "在法国，孕妇可以因怀孕被解雇吗？",
+  "question_en": "In France, can a pregnant woman be dismissed because of her pregnancy?",
+  "options_zh": [
+    "可以，雇主可以出于任何理由解雇",
+    "不可以，法律禁止",
+    "可以，如果她在试用期",
+    "不可以，只有在公共部门工作时"
+  ],
+  "options_en": [
+    "Yes, the employer can dismiss for any reason",
+    "No, it is prohibited by law",
+    "Yes, if she is in a trial period",
+    "No, only if she works in the public sector"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Pregnancy cannot be a reason for dismissal.\n\nB) ✅\nEN: Correct! The law prohibits dismissing a pregnant woman because of her pregnancy. The employee has special protection.\n\nC) ❌\nEN: Wrong. Even during a trial period, dismissal cannot be motivated by pregnancy.\n\nD) ❌\nEN: Wrong. The protection applies to all sectors, public and private."
 },
 {
-  id: "so0068",
-  type: "carte resident",
-  category: "Accès aux soins",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Qu'est-ce que la carte Vitale en France ?",
-  options: [
+  "id": "so0068",
+  "type": "carte resident",
+  "category": "Accès aux soins",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Qu'est-ce que la carte Vitale en France ?",
+  "options": [
     "Une carte de crédit",
     "Une carte pour s'identifier et faciliter les remboursements de santé",
     "Une carte de transport",
     "Une carte d'identité obligatoire"
   ],
-  answer: 1,
-  explanation: `❌ A. Une carte de crédit
-FR : Faux. La carte Vitale n'est pas une carte de crédit, elle sert pour la santé.
-中：错误。Vitale卡不是信用卡，它用于医疗。
-
-✅ B. Une carte pour s'identifier et faciliter les remboursements de santé
-FR : Correct ! La carte Vitale permet d'identifier l'assuré social et de faciliter le remboursement des soins par l'Assurance maladie.
-中：正确。Vitale卡用于识别参保人身份，并方便医疗保险报销。
-
-❌ C. Une carte de transport
-FR : Faux. La carte Vitale n'est pas une carte de transport.
-中：错误。Vitale卡不是交通卡。
-
-❌ D. Une carte d'identité obligatoire
-FR : Faux. La carte Vitale n'est pas une carte d'identité.
-中：错误。Vitale卡不是身份证。`
+  "answer": 1,
+  "explanation": "❌ A. Une carte de crédit\nFR : Faux. La carte Vitale n'est pas une carte de crédit, elle sert pour la santé.\n中：错误。Vitale卡不是信用卡，它用于医疗。\n\n✅ B. Une carte pour s'identifier et faciliter les remboursements de santé\nFR : Correct ! La carte Vitale permet d'identifier l'assuré social et de faciliter le remboursement des soins par l'Assurance maladie.\n中：正确。Vitale卡用于识别参保人身份，并方便医疗保险报销。\n\n❌ C. Une carte de transport\nFR : Faux. La carte Vitale n'est pas une carte de transport.\n中：错误。Vitale卡不是交通卡。\n\n❌ D. Une carte d'identité obligatoire\nFR : Faux. La carte Vitale n'est pas une carte d'identité.\n中：错误。Vitale卡不是身份证。",
+  "question_zh": "法国的Vitale卡（carte Vitale）是什么？",
+  "question_en": "What is the carte Vitale in France?",
+  "options_zh": [
+    "信用卡",
+    "用于识别身份和方便医疗报销的卡",
+    "交通卡",
+    "强制性身份证"
+  ],
+  "options_en": [
+    "A credit card",
+    "A card to identify oneself and facilitate health reimbursements",
+    "A transport card",
+    "A mandatory identity card"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The carte Vitale is not a credit card; it is for healthcare.\n\nB) ✅\nEN: Correct! The carte Vitale identifies the insured person and facilitates reimbursement of care by the Assurance maladie.\n\nC) ❌\nEN: Wrong. The carte Vitale is not a transport card.\n\nD) ❌\nEN: Wrong. The carte Vitale is not an identity card."
 },
-
 {
-  id: "so0069",
-  type: "carte resident",
-  category: "Accès aux soins",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Le tiers payant en France permet au patient :",
-  options: [
+  "id": "so0069",
+  "type": "carte resident",
+  "category": "Accès aux soins",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Le tiers payant en France permet au patient :",
+  "options": [
     "De ne pas avancer les frais remboursés par l'Assurance maladie",
     "De payer moins d'impôts",
     "De consulter un médecin sans rendez-vous",
     "D'obtenir des médicaments sans ordonnance"
   ],
-  answer: 0,
-  explanation: `✅ A. De ne pas avancer les frais remboursés par l'Assurance maladie
-FR : Correct ! Le tiers payant permet au patient de ne pas payer les frais pris en charge par l'Assurance maladie.
-中：正确。第三方支付允许患者不支付医疗保险承担的费用。
-
-❌ B. De payer moins d'impôts
-FR : Faux. Le tiers payant n'a aucun lien avec les impôts.
-中：错误。第三方支付与税收无关。
-
-❌ C. De consulter un médecin sans rendez-vous
-FR : Faux. Le tiers payant ne facilite pas la prise de rendez-vous.
-中：错误。第三方支付不便于预约。
-
-❌ D. D'obtenir des médicaments sans ordonnance
-FR : Faux. Le tiers payant ne dispense pas de l'ordonnance pour les médicaments qui en nécessitent une.
-中：错误。第三方支付不能免除需要处方的药物。`
+  "answer": 0,
+  "explanation": "✅ A. De ne pas avancer les frais remboursés par l'Assurance maladie\nFR : Correct ! Le tiers payant permet au patient de ne pas payer les frais pris en charge par l'Assurance maladie.\n中：正确。第三方支付允许患者不支付医疗保险承担的费用。\n\n❌ B. De payer moins d'impôts\nFR : Faux. Le tiers payant n'a aucun lien avec les impôts.\n中：错误。第三方支付与税收无关。\n\n❌ C. De consulter un médecin sans rendez-vous\nFR : Faux. Le tiers payant ne facilite pas la prise de rendez-vous.\n中：错误。第三方支付不便于预约。\n\n❌ D. D'obtenir des médicaments sans ordonnance\nFR : Faux. Le tiers payant ne dispense pas de l'ordonnance pour les médicaments qui en nécessitent une.\n中：错误。第三方支付不能免除需要处方的药物。",
+  "question_zh": "法国的第三方支付（tiers payant）允许患者：",
+  "question_en": "Third-party payment (tiers payant) in France allows the patient:",
+  "options_zh": [
+    "不预付由医疗保险报销的费用",
+    "少缴税",
+    "不预约看医生",
+    "无处方获得药品"
+  ],
+  "options_en": [
+    "Not to advance the costs reimbursed by the Assurance maladie",
+    "To pay less tax",
+    "To see a doctor without an appointment",
+    "To obtain medicines without a prescription"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Third-party payment allows the patient not to pay the costs covered by the Assurance maladie.\n\nB) ❌\nEN: Wrong. Third-party payment has no link with taxes.\n\nC) ❌\nEN: Wrong. Third-party payment does not make it easier to make an appointment.\n\nD) ❌\nEN: Wrong. Third-party payment does not exempt you from a prescription for medicines that require one."
 },
 {
-  id: "ap0070",
-  type: "carte resident",
-  category: "Autorité parentale et système éducatif",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En France, l'instruction est obligatoire jusqu'à quel âge ?",
-  options: [
+  "id": "ap0070",
+  "type": "carte resident",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, l'instruction est obligatoire jusqu'à quel âge ?",
+  "options": [
     "14 ans",
     "15 ans",
     "16 ans",
     "18 ans"
   ],
-  answer: 2,
-  explanation: `❌ A. 14 ans
-FR : Faux. L'instruction obligatoire va jusqu'à 16 ans.
-中：错误。义务教育到16岁。
-
-❌ B. 15 ans
-FR : Faux. L'instruction obligatoire va jusqu'à 16 ans.
-中：错误。义务教育到16岁。
-
-✅ C. 16 ans
-FR : Correct ! En France, l'instruction est obligatoire de 3 à 16 ans.
-中：正确。在法国，义务教育从3岁到16岁。
-
-❌ D. 18 ans
-FR : Faux. L'instruction obligatoire s'arrête à 16 ans, pas 18 ans.
-中：错误。义务教育到16岁结束，不是18岁。`
+  "answer": 2,
+  "explanation": "❌ A. 14 ans\nFR : Faux. L'instruction obligatoire va jusqu'à 16 ans.\n中：错误。义务教育到16岁。\n\n❌ B. 15 ans\nFR : Faux. L'instruction obligatoire va jusqu'à 16 ans.\n中：错误。义务教育到16岁。\n\n✅ C. 16 ans\nFR : Correct ! En France, l'instruction est obligatoire de 3 à 16 ans.\n中：正确。在法国，义务教育从3岁到16岁。\n\n❌ D. 18 ans\nFR : Faux. L'instruction obligatoire s'arrête à 16 ans, pas 18 ans.\n中：错误。义务教育到16岁结束，不是18岁。",
+  "question_zh": "在法国，义务教育到几岁？",
+  "question_en": "In France, until what age is education compulsory?",
+  "options_zh": [
+    "14岁",
+    "15岁",
+    "16岁",
+    "18岁"
+  ],
+  "options_en": [
+    "14 years old",
+    "15 years old",
+    "16 years old",
+    "18 years old"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Compulsory education goes up to age 16.\n\nB) ❌\nEN: Wrong. Compulsory education goes up to age 16.\n\nC) ✅\nEN: Correct! In France, education is compulsory from age 3 to 16.\n\nD) ❌\nEN: Wrong. Compulsory education ends at 16, not 18."
 },
-
 {
-  id: "ap0071",
-  type: "carte resident",
-  category: "Autorité parentale et système éducatif",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En cas de divorce, l'autorité parentale en France est :",
-  options: [
+  "id": "ap0071",
+  "type": "carte resident",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En cas de divorce, l'autorité parentale en France est :",
+  "options": [
     "Exercée uniquement par la mère",
     "Exercée uniquement par le père",
     "Exercée par les deux parents, sauf décision contraire du juge",
     "Exercée par le juge"
   ],
-  answer: 2,
-  explanation: `❌ A. Exercée uniquement par la mère
-FR : Faux. En général, l'autorité parentale est conjointe.
-中：错误。一般情况下，父母双方共同行使亲权。
-
-❌ B. Exercée uniquement par le père
-FR : Faux. L'autorité parentale n'est pas réservée au père.
-中：错误。亲权不专属于父亲。
-
-✅ C. Exercée par les deux parents, sauf décision contraire du juge
-FR : Correct ! Le principe est l'exercice conjoint de l'autorité parentale, sauf si le juge décide autrement.
-中：正确。原则是父母双方共同行使亲权，除非法官另有决定。
-
-❌ D. Exercée par le juge
-FR : Faux. Le juge peut intervenir, mais n'exerce pas l'autorité parentale.
-中：错误。法官可以干预，但不亲自行使亲权。`
+  "answer": 2,
+  "explanation": "❌ A. Exercée uniquement par la mère\nFR : Faux. En général, l'autorité parentale est conjointe.\n中：错误。一般情况下，父母双方共同行使亲权。\n\n❌ B. Exercée uniquement par le père\nFR : Faux. L'autorité parentale n'est pas réservée au père.\n中：错误。亲权不专属于父亲。\n\n✅ C. Exercée par les deux parents, sauf décision contraire du juge\nFR : Correct ! Le principe est l'exercice conjoint de l'autorité parentale, sauf si le juge décide autrement.\n中：正确。原则是父母双方共同行使亲权，除非法官另有决定。\n\n❌ D. Exercée par le juge\nFR : Faux. Le juge peut intervenir, mais n'exerce pas l'autorité parentale.\n中：错误。法官可以干预，但不亲自行使亲权。",
+  "question_zh": "离婚时，法国的亲权：",
+  "question_en": "In the event of divorce, parental authority in France is:",
+  "options_zh": [
+    "仅由母亲行使",
+    "仅由父亲行使",
+    "由父母双方行使，除非法官另有决定",
+    "由法官行使"
+  ],
+  "options_en": [
+    "Exercised only by the mother",
+    "Exercised only by the father",
+    "Exercised by both parents, unless the judge decides otherwise",
+    "Exercised by the judge"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. In general, parental authority is joint.\n\nB) ❌\nEN: Wrong. Parental authority is not reserved for the father.\n\nC) ✅\nEN: Correct! The principle is joint exercise of parental authority, unless the judge decides otherwise.\n\nD) ❌\nEN: Wrong. The judge may intervene, but does not exercise parental authority."
 },
 {
-  id: "ir0065",
-  type: "carte resident",
-  category: "S'installer et résider en France",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "En France, un bailleur peut-il refuser de louer un logement à une personne en raison de son origine ?",
-  options: [
+  "id": "ir0065",
+  "type": "carte resident",
+  "category": "S'installer et résider en France",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "En France, un bailleur peut-il refuser de louer un logement à une personne en raison de son origine ?",
+  "options": [
     "Oui, il est libre de choisir son locataire",
     "Non, c'est une discrimination interdite",
     "Oui, s'il a une bonne raison",
     "Non, seulement si le logement est social"
   ],
-  answer: 1,
-  explanation: `❌ A. Oui, il est libre de choisir son locataire
-FR : Faux. Le choix du locataire ne peut pas être fondé sur des critères discriminatoires.
-中：错误。选择租客不能基于歧视性标准。
-
-✅ B. Non, c'est une discrimination interdite
-FR : Correct ! Refuser un logement pour des raisons d'origine est une discrimination interdite par la loi.
-中：正确。因出身原因拒绝租房是法律禁止的歧视。
-
-❌ C. Oui, s'il a une bonne raison
-FR : Faux. L'origine n'est jamais une bonne raison pour refuser un logement.
-中：错误。出身永远不是拒绝租房的正当理由。
-
-❌ D. Non, seulement si le logement est social
-FR : Faux. L'interdiction de discrimination s'applique à tous les logements.
-中：错误。反歧视禁令适用于所有住房。`
+  "answer": 1,
+  "explanation": "❌ A. Oui, il est libre de choisir son locataire\nFR : Faux. Le choix du locataire ne peut pas être fondé sur des critères discriminatoires.\n中：错误。选择租客不能基于歧视性标准。\n\n✅ B. Non, c'est une discrimination interdite\nFR : Correct ! Refuser un logement pour des raisons d'origine est une discrimination interdite par la loi.\n中：正确。因出身原因拒绝租房是法律禁止的歧视。\n\n❌ C. Oui, s'il a une bonne raison\nFR : Faux. L'origine n'est jamais une bonne raison pour refuser un logement.\n中：错误。出身永远不是拒绝租房的正当理由。\n\n❌ D. Non, seulement si le logement est social\nFR : Faux. L'interdiction de discrimination s'applique à tous les logements.\n中：错误。反歧视禁令适用于所有住房。",
+  "question_zh": "在法国，房东可以因出身拒绝把住房租给一个人吗？",
+  "question_en": "In France, may a landlord refuse to rent housing to a person because of their origin?",
+  "options_zh": [
+    "可以，他可以自由选择房客",
+    "不可以，这是被禁止的歧视",
+    "可以，如果他有正当理由",
+    "不可以，只有社会住房才如此"
+  ],
+  "options_en": [
+    "Yes, he is free to choose his tenant",
+    "No, it is prohibited discrimination",
+    "Yes, if he has a good reason",
+    "No, only if the housing is social housing"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The choice of tenant cannot be based on discriminatory criteria.\n\nB) ✅\nEN: Correct! Refusing housing for reasons of origin is discrimination prohibited by law.\n\nC) ❌\nEN: Wrong. Origin is never a good reason to refuse housing.\n\nD) ❌\nEN: Wrong. The prohibition of discrimination applies to all housing."
 },
 {
-  id: "si0202",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Madame X est agent public à la mairie. Un usager lui demande de retirer une croix qu'elle porte en signe religieux. Que dit la loi ?",
-  options: [
+  "id": "si0202",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Madame X est agent public à la mairie. Un usager lui demande de retirer une croix qu'elle porte en signe religieux. Que dit la loi ?",
+  "options": [
     "Elle doit la retirer car elle doit respecter la neutralité",
     "Elle peut la garder car la neutralité s'impose aux usagers",
     "Elle doit la retirer uniquement si l'usager est croyant",
     "Elle peut la garder car elle est dans un bureau privé"
   ],
-  answer: 0,
-  explanation: `✅ A. Elle doit la retirer car elle doit respecter la neutralité
-FR : Correct ! Les agents publics doivent respecter la neutralité religieuse pendant leur service. Ils ne peuvent pas porter de signes religieux visibles.
-中：正确。公职人员在执行公务时必须尊重宗教中立。他们不能佩戴明显的宗教标志。
-
-❌ B. Elle peut la garder car la neutralité s'impose aux usagers
-FR : Faux. La neutralité s'impose aux agents publics, pas aux usagers.
-中：错误。中立原则约束公职人员，不约束使用者。
-
-❌ C. Elle doit la retirer uniquement si l'usager est croyant
-FR : Faux. L'obligation de neutralité ne dépend pas de la religion de l'usager.
-中：错误。中立义务不取决于使用者的宗教。
-
-❌ D. Elle peut la garder car elle est dans un bureau privé
-FR : Faux. Le bureau est un lieu de service public, même s'il est fermé.
-中：错误。办公室是公共服务场所，即使是关着门的。`
+  "answer": 0,
+  "explanation": "✅ A. Elle doit la retirer car elle doit respecter la neutralité\nFR : Correct ! Les agents publics doivent respecter la neutralité religieuse pendant leur service. Ils ne peuvent pas porter de signes religieux visibles.\n中：正确。公职人员在执行公务时必须尊重宗教中立。他们不能佩戴明显的宗教标志。\n\n❌ B. Elle peut la garder car la neutralité s'impose aux usagers\nFR : Faux. La neutralité s'impose aux agents publics, pas aux usagers.\n中：错误。中立原则约束公职人员，不约束使用者。\n\n❌ C. Elle doit la retirer uniquement si l'usager est croyant\nFR : Faux. L'obligation de neutralité ne dépend pas de la religion de l'usager.\n中：错误。中立义务不取决于使用者的宗教。\n\n❌ D. Elle peut la garder car elle est dans un bureau privé\nFR : Faux. Le bureau est un lieu de service public, même s'il est fermé.\n中：错误。办公室是公共服务场所，即使是关着门的。",
+  "question_zh": "X女士是市政府的公职人员。一名用户要求她摘下作为宗教标志佩戴的十字架。法律怎么说？",
+  "question_en": "Mrs X is a public official at the town hall. A user asks her to remove a cross she wears as a religious sign. What does the law say?",
+  "options_zh": [
+    "她必须摘下，因为她必须遵守中立原则",
+    "她可以保留，因为中立原则适用于用户",
+    "她只有在用户是信徒时才必须摘下",
+    "她可以保留，因为她在私人办公室里"
+  ],
+  "options_en": [
+    "She must remove it because she must respect neutrality",
+    "She may keep it because neutrality applies to users",
+    "She must remove it only if the user is a believer",
+    "She may keep it because she is in a private office"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Public officials must respect religious neutrality during their service. They may not wear visible religious signs.\n\nB) ❌\nEN: Wrong. Neutrality applies to public officials, not to users.\n\nC) ❌\nEN: Wrong. The duty of neutrality does not depend on the user's religion.\n\nD) ❌\nEN: Wrong. The office is a place of public service, even if it is closed."
 },
-
 {
-  id: "si0203",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Un propriétaire refuse de louer son appartement à un couple parce qu'ils ne sont pas mariés. Cette pratique est :",
-  options: [
+  "id": "si0203",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Un propriétaire refuse de louer son appartement à un couple parce qu'ils ne sont pas mariés. Cette pratique est :",
+  "options": [
     "Légale, le propriétaire est libre",
     "Illégale, c'est une discrimination",
     "Légale, si le couple a moins de 25 ans",
     "Illégale, seulement si le logement est meublé"
   ],
-  answer: 1,
-  explanation: `❌ A. Légale, le propriétaire est libre
-FR : Faux. La liberté du propriétaire n'est pas absolue et ne permet pas la discrimination.
-中：错误。业主的自由不是绝对的，不允许歧视。
-
-✅ B. Illégale, c'est une discrimination
-FR : Correct ! Refuser un logement à un couple non marié constitue une discrimination fondée sur la situation familiale, interdite par la loi.
-中：正确。因未婚而拒绝租房给一对夫妻构成基于家庭状况的歧视，这是法律禁止的。
-
-❌ C. Légale, si le couple a moins de 25 ans
-FR : Faux. L'âge n'est pas un critère autorisé pour refuser une location.
-中：错误。年龄不是允许拒绝租房的合法标准。
-
-❌ D. Illégale, seulement si le logement est meublé
-FR : Faux. L'interdiction de discrimination s'applique à tous les logements, meublés ou non.
-中：错误。反歧视禁令适用于所有住房，无论是否带家具。`
+  "answer": 1,
+  "explanation": "❌ A. Légale, le propriétaire est libre\nFR : Faux. La liberté du propriétaire n'est pas absolue et ne permet pas la discrimination.\n中：错误。业主的自由不是绝对的，不允许歧视。\n\n✅ B. Illégale, c'est une discrimination\nFR : Correct ! Refuser un logement à un couple non marié constitue une discrimination fondée sur la situation familiale, interdite par la loi.\n中：正确。因未婚而拒绝租房给一对夫妻构成基于家庭状况的歧视，这是法律禁止的。\n\n❌ C. Légale, si le couple a moins de 25 ans\nFR : Faux. L'âge n'est pas un critère autorisé pour refuser une location.\n中：错误。年龄不是允许拒绝租房的合法标准。\n\n❌ D. Illégale, seulement si le logement est meublé\nFR : Faux. L'interdiction de discrimination s'applique à tous les logements, meublés ou non.\n中：错误。反歧视禁令适用于所有住房，无论是否带家具。",
+  "question_zh": "房主因一对伴侣未结婚而拒绝把公寓租给他们。这种做法是：",
+  "question_en": "A landlord refuses to rent his flat to a couple because they are not married. This practice is:",
+  "options_zh": [
+    "合法的，房主是自由的",
+    "非法的，这是歧视",
+    "合法的，如果这对伴侣不满25岁",
+    "非法的，只有住房带家具时"
+  ],
+  "options_en": [
+    "Legal; the landlord is free",
+    "Illegal; it is discrimination",
+    "Legal, if the couple is under 25",
+    "Illegal, only if the housing is furnished"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The landlord's freedom is not absolute and does not permit discrimination.\n\nB) ✅\nEN: Correct! Refusing housing to an unmarried couple constitutes discrimination based on family situation, prohibited by law.\n\nC) ❌\nEN: Wrong. Age is not an authorised criterion for refusing a rental.\n\nD) ❌\nEN: Wrong. The prohibition of discrimination applies to all housing, furnished or not."
 },
-
 {
-  id: "si0204",
-  type: "carte resident",
-  category: "Mises en situation",
-  difficulté: "moyen",
-  typeQuestion: "examen original",
-  question: "Un élève ne parle pas français à son arrivée en France. L'école doit-elle l'accueillir ?",
-  options: [
+  "id": "si0204",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "examen original",
+  "question": "Un élève ne parle pas français à son arrivée en France. L'école doit-elle l'accueillir ?",
+  "options": [
     "Non, il doit d'abord apprendre le français",
     "Oui, l'école doit l'accueillir et lui proposer un enseignement adapté",
     "Oui, mais seulement s'il a moins de 10 ans",
     "Non, il doit aller dans une école privée"
   ],
-  answer: 1,
-  explanation: `❌ A. Non, il doit d'abord apprendre le français
-FR : Faux. L'école ne peut pas refuser un enfant parce qu'il ne parle pas français.
-中：错误。学校不能因为孩子不会说法语而拒绝他。
-
-✅ B. Oui, l'école doit l'accueillir et lui proposer un enseignement adapté
-FR : Correct ! L'école doit accueillir tous les enfants et proposer un enseignement du français comme langue seconde pour faciliter leur intégration.
-中：正确。学校必须接待所有儿童，并提供法语作为第二语言的教学，以促进他们的融入。
-
-❌ C. Oui, mais seulement s'il a moins de 10 ans
-FR : Faux. L'obligation d'accueil s'applique à tous les enfants d'âge scolaire.
-中：错误。接待义务适用于所有学龄儿童。
-
-❌ D. Non, il doit aller dans une école privée
-FR : Faux. L'école publique doit accueillir tous les enfants, quelle que soit leur langue maternelle.
-中：错误。公立学校必须接待所有儿童，无论其母语是什么。`
+  "answer": 1,
+  "explanation": "❌ A. Non, il doit d'abord apprendre le français\nFR : Faux. L'école ne peut pas refuser un enfant parce qu'il ne parle pas français.\n中：错误。学校不能因为孩子不会说法语而拒绝他。\n\n✅ B. Oui, l'école doit l'accueillir et lui proposer un enseignement adapté\nFR : Correct ! L'école doit accueillir tous les enfants et proposer un enseignement du français comme langue seconde pour faciliter leur intégration.\n中：正确。学校必须接待所有儿童，并提供法语作为第二语言的教学，以促进他们的融入。\n\n❌ C. Oui, mais seulement s'il a moins de 10 ans\nFR : Faux. L'obligation d'accueil s'applique à tous les enfants d'âge scolaire.\n中：错误。接待义务适用于所有学龄儿童。\n\n❌ D. Non, il doit aller dans une école privée\nFR : Faux. L'école publique doit accueillir tous les enfants, quelle que soit leur langue maternelle.\n中：错误。公立学校必须接待所有儿童，无论其母语是什么。",
+  "question_zh": "一名学生到达法国时不会说法语。学校必须接收他吗？",
+  "question_en": "A pupil does not speak French when he arrives in France. Must the school admit him?",
+  "options_zh": [
+    "不，他必须先学法语",
+    "是的，学校必须接收他并为他提供适合的教学",
+    "是的，但仅当他不满10岁时",
+    "不，他必须去私立学校"
+  ],
+  "options_en": [
+    "No, he must first learn French",
+    "Yes, the school must admit him and offer him suitable teaching",
+    "Yes, but only if he is under 10",
+    "No, he must go to a private school"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The school cannot refuse a child because he does not speak French.\n\nB) ✅\nEN: Correct! The school must admit all children and offer teaching of French as a second language to facilitate their integration.\n\nC) ❌\nEN: Wrong. The duty to admit applies to all children of school age.\n\nD) ❌\nEN: Wrong. The public school must admit all children, whatever their mother tongue."
 }
 ];
 
