@@ -176,13 +176,19 @@ var dict = {
     }
 };
 
-var currentLang = 'fr';
+var currentLang = (window.MVLang ? MVLang.get() : 'fr');
 var currentUser = null;
+
+// Langue globale : dictionnaire de la page enregistré dans lang.js (clé unique siteLang).
+if (window.MVLang) MVLang.register(dict);
+document.addEventListener('mv:langchange', function (e) { currentLang = e.detail.lang; });
 
 // ============================================================
 // 语言切换
 // ============================================================
 function switchLanguage(lang) {
+    if (window.MVLang) { MVLang.set(lang); return; }
+    // Secours si lang.js n'est pas chargé : ancien comportement local.
     currentLang = lang;
     var data = dict[lang];
 
@@ -485,7 +491,7 @@ function initHamburger() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    switchLanguage('fr');
+    switchLanguage(currentLang);
     checkAuth();
     initHamburger();
 });

@@ -267,12 +267,18 @@ const dict = {
 // ============================================================
 // 全局变量
 // ============================================================
-let currentLang = 'fr';
+let currentLang = (window.MVLang ? MVLang.get() : 'fr');
+
+// Langue globale : dictionnaire de la page enregistré dans lang.js (clé unique siteLang).
+if (window.MVLang) MVLang.register(dict);
+document.addEventListener('mv:langchange', function (e) { currentLang = e.detail.lang; });
 
 // ============================================================
 // 语言切换
 // ============================================================
 function switchLanguage(lang) {
+    if (window.MVLang) { MVLang.set(lang); return; }
+    // Secours si lang.js n'est pas chargé : ancien comportement local.
     currentLang = lang;
     const data = dict[lang];
 
@@ -397,7 +403,7 @@ function initHamburger() {
 // 初始化
 // ============================================================
 document.addEventListener('DOMContentLoaded', function() {
-    switchLanguage('fr');
+    switchLanguage(currentLang);
     initHamburger();
 });
 
