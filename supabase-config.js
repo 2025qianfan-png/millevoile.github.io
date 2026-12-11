@@ -1522,7 +1522,21 @@ async function recordMistakeToDB(studentInfo, question, userAnswer, testType) {
             correct_answer: correctAnswer,
             user_answer: userAnswerIdx,
             test_type: testType || null,
-            explanation: question.explanation || question['解释'] || '',
+            explanation: (function () {
+                var base = question.explanation || question['解释'] || '';
+                if (question.explanation_en || question.explanation_zh || question.question_zh || question.question_en) {
+                    return JSON.stringify({
+                        explanation: base,
+                        explanation_zh: question.explanation_zh || '',
+                        explanation_en: question.explanation_en || '',
+                        question_zh: question.question_zh || '',
+                        question_en: question.question_en || '',
+                        options_zh: question.options_zh || null,
+                        options_en: question.options_en || null
+                    });
+                }
+                return base;
+            })(),
             times_wrong: 1,
             mastered: false,
             created_at: new Date().toISOString(),

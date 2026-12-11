@@ -1293,3 +1293,183 @@
         if (a) rewrite(a);
     }, true);
 })();
+
+/* ============================================================================
+   MVExplain — 解析多语种分开显示（中 / 英 / 法跟着 siteLang，只显示一种）
+   ----------------------------------------------------------------------------
+   题库 explanation 原文是中法混排一个字符串（A/B/C/D 分块，FR : / 中：交替，
+   也有 a) 法语原文 + 中：、✅ A. 选项 等写法），本函数按当前语言只抽一种：
+     fr -> 只抽法语段；zh -> 只抽中文段（或 explanation_zh）；
+     en -> explanation_en，没有就回退法语段。缺失一律回退法语，不空白。
+   入参可以是题目对象 {question, options, answer, explanation,
+   question_zh/en, options_zh/en, explanation_zh/en}，也可以是错题记录
+   {question, options, correct_answer, explanation}（旧记录 explanation 是
+   中法混排快照，新记录可能是 JSON 字符串带翻译字段），或纯字符串。
+   解析区顶部：中文/英文界面下显示题干和选项的翻译（连原题一块翻译）；
+   做题时题干选项仍是法语，这里只在答完看解析/回顾时调用。
+   返回已转义的 HTML；MVExplainPlain 返回纯文本（邮件等场景）。
+   ============================================================================ */
+(function () {
+    'use strict';
+    function lang() {
+        try {
+            if (window.MVLang && typeof window.MVLang.get === 'function') return window.MVLang.get();
+            var s = localStorage.getItem('siteLang');
+            if (s === 'fr' || s === 'zh' || s === 'en') return s;
+        } catch (e) { /* ignore */ }
+        return 'fr';
+    }
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function hasCJK(s) { return /[㐀-鿿]/.test(s); }
+
+    // 把混排解析拆成 A/B/C/D 块，每块含 fr/zh/en 段；拆不出块返回 null
+    function parseBlocks(text) {
+        if (!text) return null;
+        var lines = String(text).split(/\r?\n/);
+        var blocks = [], cur = null, curLang = null, preamble = [];
+        lines.forEach(function (raw) {
+            var line = raw.trim();
+            if (!line) return;
+            var m = line.match(/^(✅|❌)?\s*([A-Da-d])\s*[).]\s*(✅|❌)?\s*(.*)$/);
+            // 块头：字母后跟 ) 或 .；避免把正文里 "A. ..." 误判——块头字母须递进
+            if (m && (!cur || 'ABCD'.indexOf(m[2].toUpperCase()) > 'ABCD'.indexOf(cur.letter))) {
+                cur = { letter: m[2].toUpperCase(), mark: m[1] || m[3] || '', head: (m[4] || '').trim(), seg: { fr: [], zh: [], en: [] } };
+                blocks.push(cur); curLang = null;
+                return;
+            }
+            var t = line.match(/^(FR|EN)\s*[:：]\s*(.*)$/i) || line.match(/^(中)\s*[:：]\s*(.*)$/);
+            if (t && cur) {
+                curLang = t[1] === '中' ? 'zh' : t[1].toLowerCase();
+                if (t[2]) cur.seg[curLang].push(t[2].trim());
+                return;
+            }
+            if (!cur) { preamble.push(line); return; }
+            var lg = hasCJK(line) ? 'zh' : (curLang === 'en' ? 'en' : 'fr');
+            curLang = lg;
+            cur.seg[lg].push(line);
+        });
+        if (blocks.length < 2) return null;
+        return { blocks: blocks, preamble: preamble };
+    }
+
+    function blockText(b, lg) {
+        var seg = b.seg[lg] || [];
+        if (seg.length) return seg.join(' ');
+        if (lg === 'fr') return b.head || '';
+        return '';
+    }
+
+    // 归一化入参 -> {q, opts, answer, expl, explZh, explEn, qZh, qEn, optsZh, optsEn}
+    function normalize(input) {
+        var o = { q: '', opts: [], answer: -1, expl: '', explZh: '', explEn: '', qZh: '', qEn: '', optsZh: null, optsEn: null };
+        if (!input) return o;
+        if (typeof input === 'string') { o.expl = input; return o; }
+        o.q = input.question || '';
+        o.opts = input.options || [];
+        o.answer = (typeof input.answer === 'number') ? input.answer
+            : (typeof input.correct_answer === 'number' ? input.correct_answer : -1);
+        o.expl = input.explanation || '';
+        o.explZh = input.explanation_zh || '';
+        o.explEn = input.explanation_en || '';
+        o.qZh = input.question_zh || '';
+        o.qEn = input.question_en || '';
+        o.optsZh = input.options_zh || null;
+        o.optsEn = input.options_en || null;
+        // 错题新记录：explanation 是 JSON 字符串，带翻译字段
+        if (typeof o.expl === 'string' && o.expl.charAt(0) === '{') {
+            try {
+                var j = JSON.parse(o.expl);
+                if (j && (j.explanation || j.explanation_en || j.explanation_zh)) {
+                    o.expl = j.explanation || '';
+                    o.explZh = o.explZh || j.explanation_zh || '';
+                    o.explEn = o.explEn || j.explanation_en || '';
+                    o.qZh = o.qZh || j.question_zh || '';
+                    o.qEn = o.qEn || j.question_en || '';
+                    o.optsZh = o.optsZh || j.options_zh || null;
+                    o.optsEn = o.optsEn || j.options_en || null;
+                }
+            } catch (e) { /* 不是 JSON，按原文处理 */ }
+        }
+        return o;
+    }
+
+    function render(input, plain) {
+        var o = normalize(input);
+        var lg = lang();
+        var out = [];
+
+        // 顶部：题干 + 选项翻译（仅中文/英文界面且有翻译时）
+        var qT = lg === 'zh' ? o.qZh : (lg === 'en' ? o.qEn : '');
+        var optsT = lg === 'zh' ? o.optsZh : (lg === 'en' ? o.optsEn : null);
+        if (qT) {
+            if (plain) {
+                out.push(qT);
+                if (optsT && optsT.length) {
+                    optsT.forEach(function (op, i) {
+                        out.push('ABCD'[i] + ') ' + (i === o.answer ? '✅ ' : '') + op);
+                    });
+                }
+                out.push('');
+            } else {
+                var head = '<div class="mv-explain-q" style="margin-bottom:10px"><div style="font-weight:700;margin-bottom:6px">' + esc(qT) + '</div>';
+                if (optsT && optsT.length) {
+                    head += optsT.map(function (op, i) {
+                        return '<div style="margin:2px 0">' + 'ABCD'[i] + ') ' + (i === o.answer ? '✅ ' : '') + esc(op) + '</div>';
+                    }).join('');
+                }
+                head += '</div>';
+                out.push(head);
+            }
+        }
+
+        // 解析正文：优先当前语言的整块翻译字段，否则从混排原文抽段
+        var srcText = lg === 'zh' && o.explZh ? o.explZh
+            : lg === 'en' && o.explEn ? o.explEn
+            : o.expl;
+        var parsed = parseBlocks(srcText);
+        if (!parsed && srcText !== o.expl) parsed = parseBlocks(o.expl);
+        if (parsed) {
+            parsed.blocks.forEach(function (b, i) {
+                var body = blockText(b, lg) || blockText(b, 'fr');
+                var title = '';
+                if (lg === 'fr') {
+                    // 法语：块头是选项原文时作标题；块头本身是解析时已并入正文
+                    if (b.seg.fr.length && b.head) title = b.head;
+                } else if (optsT && optsT[i]) {
+                    title = optsT[i];
+                }
+                var mark = b.mark || (o.answer === i ? '✅' : (o.answer >= 0 ? '❌' : ''));
+                if (plain) {
+                    out.push(b.letter + ') ' + (mark ? mark + ' ' : '') + title);
+                    if (body) out.push(body);
+                    out.push('');
+                } else {
+                    out.push('<div class="mv-explain-block" style="margin:8px 0">'
+                        + '<div style="font-weight:700">' + b.letter + ') ' + (mark ? mark + ' ' : '') + esc(title) + '</div>'
+                        + (body ? '<p style="margin:4px 0 0;line-height:1.65">' + esc(body) + '</p>' : '')
+                        + '</div>');
+                }
+            });
+        } else {
+            // 无分块（单句解析等）：当前语言字段优先，缺失回退法语原文
+            var txt = (lg === 'zh' && o.explZh) || (lg === 'en' && o.explEn) || o.expl || '';
+            // 原文若是混排但拆不出块，按行过滤语言
+            if (txt === o.expl && /中：/.test(txt)) {
+                var keep = String(txt).split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).filter(function (line) {
+                    if (lg === 'zh') return hasCJK(line);
+                    return !hasCJK(line);
+                }).map(function (line) { return line.replace(/^(FR|EN|中)\s*[:：]\s*/i, ''); });
+                if (keep.length) txt = keep.join('\n');
+            }
+            if (txt) out.push(plain ? txt : '<p style="margin:4px 0;line-height:1.65">' + esc(txt).replace(/\n/g, '<br>') + '</p>');
+        }
+        return out.join(plain ? '\n' : '').trim();
+    }
+
+    window.MVExplain = function (input) { return render(input, false); };
+    window.MVExplainPlain = function (input) { return render(input, true); };
+})();

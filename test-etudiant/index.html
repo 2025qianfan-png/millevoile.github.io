@@ -903,7 +903,7 @@ function showDetail(i){
     <div class="box"><div class="d-q">${q.question}</div>
       ${q.options.map((o,k)=>`<div class="do ${k===q.answer?'right':k===u?'wrong':''}"><b>${L[k]}</b><span>${o}</span>
         <em style="color:${k===q.answer?'var(--green)':'var(--red)'}">${k===q.answer?'<i class="fas fa-check"></i> '+teT('Correct','正确答案','Correct'):k===u?'<i class="fas fa-times"></i> '+teT('Votre réponse','您的答案','Your answer'):''}</em></div>`).join('')}
-      ${q.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> ${teT('Explication','解释','Explanation')}</h5>${fmt(window.MVExplain ? MVExplain(q.explanation) : q.explanation)}</div>`:''}</div>
+      ${q.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> ${teT('Explication','解释','Explanation')}</h5>${MVExplain(q)}</div>`:''}</div>
     <div class="row"><button class="btn p" onclick="showMap()"><i class="fas fa-map"></i> ${teT('Retour à la carte des questions','返回题目地图','Back to the question map')}</button></div>`;
   show('vDetail',teT(`Question ${i+1}`,`第${i+1}题`,`Question ${i+1}`));
 }
@@ -960,7 +960,7 @@ function renderMistakes(){
       ${(m.options||[]).map((o,k)=>{const r=k===m.correct_answer,u=k===m.last||k===m.user_answer;
         return `<div class="do ${r?'right':u?'wrong':''}"><b>${L[k]}</b><span>${o}</span><em style="color:${r?'var(--green)':'var(--red)'}">${r&&u?teT('✅ Votre réponse (correcte)','✅ 您的答案（正确）','✅ Your answer (correct)'):r?teT('✅ Réponse correcte','✅ 正确答案','✅ Correct answer'):u?teT('❌ Votre réponse (incorrecte)','❌ 您的答案（错误）','❌ Your answer (incorrect)'):''}</em></div>`;}).join('')}
       ${m.hist.length>1?`<div class="hist"><i class="fas fa-history"></i> ${teT('Historique des réponses :','答案历史：','Answer history:')} ${m.hist.map(a=>L[a]||'?').join(' → ')}</div>`:''}
-      ${m.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> ${teT('Explication','解释','Explanation')}</h5>${fmt(window.MVExplain ? MVExplain(m.explanation) : m.explanation)}</div>`:''}
+      ${m.explanation?`<div class="expl"><h5><i class="fas fa-lightbulb"></i> ${teT('Explication','解释','Explanation')}</h5>${MVExplain(m)}</div>`:''}
       <div class="row" style="justify-content:space-between;margin-top:12px">
         <button class="btn sm" onclick="markMastered('${m.id}',${!m.mastered})">${m.mastered?'<i class="fas fa-times"></i> '+teT('Marquer comme non maîtrisé','标记为未掌握','Mark as not mastered'):'<i class="fas fa-check"></i> '+teT('Marquer comme maîtrisé','标记为已掌握','Mark as mastered')}</button>
         <button class="btn sm d" onclick="deleteMistake('${m.id}')"><i class="fas fa-trash"></i> ${teT('Supprimer','删除','Delete')}</button></div></div>`;}).join('');

@@ -1108,7 +1108,7 @@ function showAnswerFeedback(index) {
     const explainBlock = question.explanation ? `
         <div class="fb-explain">
             <h5><i class="fas fa-lightbulb"></i> ${pgT('pg.explTitle')}</h5>
-            ${formatExplanation(question.explanation)}
+            ${MVExplain(question)}
         </div>` : '';
 
     feedbackDiv.innerHTML = `
@@ -1241,7 +1241,7 @@ function showQuestionReview(index) {
         reviewHTML += `
             <div class="review-explanation">
                 <h5><i class="fas fa-lightbulb" style="color: var(--orange);"></i> ${pgT('pg.explTitle')}</h5>
-                ${formatExplanation(question.explanation)}
+                ${MVExplain(question)}
             </div>
         `;
     }

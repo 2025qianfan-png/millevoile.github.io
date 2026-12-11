@@ -2043,7 +2043,7 @@ function renderMistakesList() {
                 ${mistake.explanation ? `
                 <div class="explanation">
                     <strong><i class="fas fa-lightbulb"></i> ${t('explanationLabel')}:</strong>
-                    <p style="margin-top: 6px;">${formatExplanation(mistake.explanation)}</p>
+                    ${MVExplain(mistake)}
                 </div>
                 ` : ''}
 
@@ -2214,7 +2214,7 @@ async function selectQuizOption(selectedIndex) {
         feedback.className = 'quiz-feedback show success';
         feedback.innerHTML = `
             <div class="feedback-title">${t('quizCorrect')}</div>
-            ${q.explanation ? `<div class="feedback-detail">💡 ${esc(q.explanation)}</div>` : ''}
+            ${q.explanation ? `<div class="feedback-detail">💡 ${MVExplain(q)}</div>` : ''}
         `;
 
         // ---- 数据库 ----
@@ -2252,7 +2252,7 @@ async function selectQuizOption(selectedIndex) {
         feedback.innerHTML = `
             <div class="feedback-title">${t('quizWrong')}</div>
             <div class="feedback-detail">✅ ${t('correctAnswerLabel')}: ${optionLetters[q.correct_answer]}. ${esc(q.options[q.correct_answer])}</div>
-            ${q.explanation ? `<div class="feedback-detail">💡 ${esc(q.explanation)}</div>` : ''}
+            ${q.explanation ? `<div class="feedback-detail">💡 ${MVExplain(q)}</div>` : ''}
         `;
 
         // ---- 数据库：走统一的 recordMistake，触发器 +1 ----

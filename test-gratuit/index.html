@@ -2653,7 +2653,7 @@ function displayResults(isAutoSubmit) {
       </div>
       ${!isCorrect ? `<div class="result-answer"><strong>${tgT("Réponse correcte :", "正确答案：", "Correct answer:")}</strong> ${correctAnswer}</div>` : ''}
       <div class="result-explanation">
-        <strong>${tgT("Explication :", "解析：", "Explanation:")}</strong> ${question.explanation}
+        <strong>${tgT("Explication :", "解析：", "Explanation:")}</strong> ${MVExplain(question)}
       </div>
     `;
     
@@ -2746,7 +2746,7 @@ function prepareEmailData() {
     if (!isCorrect) {
       emailBody += `Réponse correcte: ${correctAnswer}\n`;
     }
-    emailBody += `Explication: ${question.explanation}\n`;
+    emailBody += `Explication: ${window.MVExplainPlain ? MVExplainPlain(question) : question.explanation}\n`;
     emailBody += `---\n\n`;
   });
   

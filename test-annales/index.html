@@ -815,7 +815,7 @@ function showAnswerFeedback(index) {
             </div>
             <div class="feedback-title">${isCorrect ? T3({fr: 'Correct !', zh: '回答正确！', en: 'Correct!'}) : T3({fr: 'Incorrect !', zh: '回答错误！', en: 'Incorrect!'})}</div>
         </div>
-        ${question.explanation ? `<div class="feedback-explanation"><strong>${T3({fr: 'Explication :', zh: '解析：', en: 'Explanation:'})}</strong> ${question.explanation}</div>` : ''}
+        ${question.explanation ? `<div class="feedback-explanation"><strong>${T3({fr: 'Explication :', zh: '解析：', en: 'Explanation:'})}</strong> ${MVExplain(question)}</div>` : ''}
     `;
     feedbackDiv.style.display = 'block';
 
@@ -1078,7 +1078,7 @@ function showQuestionReview(index) {
 
     reviewHTML += `</div>`;
     if (question.explanation) {
-        reviewHTML += `<div class="review-explanation"><h5>${T3({fr: 'Explication', zh: '解析', en: 'Explanation'})}</h5><p>${question.explanation}</p></div>`;
+        reviewHTML += `<div class="review-explanation"><h5>${T3({fr: 'Explication', zh: '解析', en: 'Explanation'})}</h5>${MVExplain(question)}</div>`;
     }
 
     document.getElementById('questionReview').innerHTML = reviewHTML;
