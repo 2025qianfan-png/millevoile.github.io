@@ -4,6 +4,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
 <script src="../lang.js"></script>
+<script src="../modal.js"></script>
 <script src="../question_multia.js"></script>
 <script src="../question_resident.js"></script>
 <script src="../question_nat.js"></script>
@@ -520,13 +521,29 @@ function modal({title,msg='',html='',type='info',buttons,wide}){
     e.onclick=()=>{$('ov').classList.remove('on');b.f&&b.f();};mb.appendChild(e);});
   $('ov').classList.add('on');
 }
-const showAlert=(title,msg,type='info')=>modal({title,msg,type});
+// ==================== 弹窗 / Toast（三语，共享 modal.js）====================
+// 文案一律传 {fr, zh, en}，MV.alert / MV.confirm 按 siteLang 取对应语言；
+// modal.js 未加载时回退到本站旧弹窗（仍是个性化样式，不用系统 alert/confirm）。
+// 本地 modal() 保留，仅供加载 spinner / 说明 / 历史等自定义 HTML 弹窗使用。
+function T3(v){
+  if(v&&typeof v==='object'){
+    var l='fr';
+    try{var s=(localStorage.getItem('siteLang')||'fr').toLowerCase();if(s.indexOf('zh')===0)l='zh';else if(s.indexOf('en')===0)l='en';}catch(e){}
+    return v[l]!=null?v[l]:(v.fr!=null?v.fr:'');
+  }
+  return v==null?'':v;
+}
+const showAlert=(title,msg,type='info')=>{
+  if(window.MV&&MV.alert) return MV.alert(title,msg,type);
+  return modal({title:T3(title),msg:T3(msg),type});
+};
 function showConfirm(title,msg,type,onOk,onCancel){
-  modal({title,msg,type,buttons:[{t:'<i class="fas fa-times"></i> Annuler / 取消',c:'g',f:onCancel},{t:'<i class="fas fa-check"></i> Confirmer / 确认',c:type==='danger'?'d':'p',f:onOk}]});
+  if(window.MV&&MV.confirm){MV.confirm(title,msg,type).then(function(ok){if(ok){if(onOk)onOk();}else if(onCancel){onCancel();}});return;}
+  modal({title:T3(title),msg:T3(msg),type,buttons:[{t:'<i class="fas fa-times"></i> '+T3({fr:'Annuler',zh:'取消',en:'Cancel'}),c:'g',f:onCancel},{t:'<i class="fas fa-check"></i> '+T3({fr:'Confirmer',zh:'确认',en:'Confirm'}),c:type==='danger'?'d':'p',f:onOk}]});
 }
 let toastT;
 function showToast(title,msg,type='info'){
-  const t=$('toast'); t.className=type; t.innerHTML=`<b>${title}</b>${msg}`; t.style.display='block';
+  const t=$('toast'); t.className=type; t.innerHTML=`<b>${T3(title)}</b>${T3(msg)}`; t.style.display='block';
   clearTimeout(toastT); toastT=setTimeout(()=>t.style.display='none',3000);
 }
 
@@ -555,11 +572,11 @@ function renderCards(){
   else p.style.display='none';
 }
 function goSelect(){
-  showConfirm("Retour à l'écran de sélection / 返回选择界面","Êtes-vous sûr de vouloir retourner à l'écran de sélection ? / 您确定要返回选择界面吗？",'warning',()=>{
+  showConfirm({fr:"Retour à l'écran de sélection",zh:'返回选择界面',en:'Back to test selection'},{fr:"Êtes-vous sûr de vouloir retourner à l'écran de sélection ?",zh:'您确定要返回选择界面吗？',en:'Are you sure you want to go back to the test selection screen?'},'warning',()=>{
     clearInterval(timerId);timerId=null;resetState();renderCards();show('vSelect','Test Civique');});
 }
 function goHome(){
-  showConfirm("Retour à l'accueil / 返回主页","Êtes-vous sûr de vouloir retourner à l'accueil? / 您确定要返回主页吗？",'warning',()=>{
+  showConfirm({fr:"Retour à l'accueil",zh:'返回主页',en:'Back to home'},{fr:"Êtes-vous sûr de vouloir retourner à l'accueil ?",zh:'您确定要返回主页吗？',en:'Are you sure you want to go back to the home page?'},'warning',()=>{
     clearInterval(timerId); window.location.href='../examen-civique/';});
 }
 function resetState(){selType=null;questions=[];answers=[];cur=0;timeLeft=totalTime;score=0;pctScore=0;allQ=[];}
@@ -568,7 +585,7 @@ function resetState(){selType=null;questions=[];answers=[];cur=0;timeLeft=totalT
 function startTestIfAllowed(type){
   if(!(access[studentInfo.type]||[]).includes(type)){
     const m={m:["Titre de Séjour 2-4 Ans","2-4年居留许可"],n:["Nationalité Française","法国国籍"],r:["Carte de Résident 10 Ans","10年长期居留卡"]}[studentInfo.type];
-    return showAlert("Accès refusé / 访问被拒绝",m?`Votre compte est réservé au test '${m[0]}' uniquement. / 您的账户仅限用于'${m[1]}'测试。`:"Type d'étudiant non reconnu. / 学生类型不被识别。",'error');}
+    return showAlert({fr:'Accès refusé',zh:'访问被拒绝',en:'Access denied'},m?{fr:`Votre compte est réservé au test '${m[0]}' uniquement.`,zh:`您的账户仅限用于“${m[1]}”测试。`,en:`Your account is only allowed to take the '${m[0]}' test.`}:{fr:"Type d'étudiant non reconnu.",zh:'学生类型不被识别。',en:'Unrecognized student type.'},'error');}
   startTest(type);
 }
 function buildBank(type){
@@ -592,7 +609,7 @@ function startTest(type){
       initTest();
     }catch(e){
       $('ov').classList.remove('on');
-      showAlert("Erreur d'initialisation / 初始化错误",e.message||"Erreur",'error');
+      showAlert({fr:"Erreur d'initialisation",zh:'初始化错误',en:'Initialization error'},e.message||{fr:'Erreur',zh:'出错',en:'Error'},'error');
     }
   },400);
 }
@@ -652,7 +669,7 @@ function startTimer(){
   tick();
   timerId=setInterval(()=>{
     if(timeLeft>0){timeLeft--;tick();}
-    else{clearInterval(timerId);timerId=null;showAlert('Temps écoulé / 时间到',"Le temps est écoulé! Votre test sera soumis automatiquement. / 时间到！您的测试将自动提交。",'warning');finish();}
+    else{clearInterval(timerId);timerId=null;showAlert({fr:'Temps écoulé',zh:'时间到',en:"Time's up"},{fr:"Le temps est écoulé ! Votre test sera soumis automatiquement.",zh:'时间到！您的测试将自动提交。',en:"Time's up! Your test will be submitted automatically."},'warning');finish();}
   },1000);
 }
 function tick(){
@@ -668,7 +685,7 @@ function tick(){
 // ==================== 提交与评分 ====================
 function submitTest(){
   const un=answers.filter(a=>a===null).length;
-  if(un) showConfirm("Questions non répondues / 未回答的题目",`${un} question(s) non répondues. Soumettre quand même? / ${un}道题未回答，仍要提交吗？`,'warning',finish);
+  if(un) showConfirm({fr:'Questions non répondues',zh:'未回答的题目',en:'Unanswered questions'},{fr:`${un} question(s) non répondues. Soumettre quand même ?`,zh:`${un}道题未回答，仍要提交吗？`,en:`${un} question(s) unanswered. Submit anyway?`},'warning',finish);
   else finish();
 }
 function finish(){
@@ -679,8 +696,8 @@ function finish(){
   const result={score,total:questions.length,percentage:pctScore,passed:score>=t.threshold,testType:selType,duration:totalTime-timeLeft,
     questions:questions.map((q,i)=>({id:q.id||q.question_id||i,correct:q.answer,userAnswer:answers[i],isCorrect:answers[i]===q.answer}))};
   if(window.supabaseAuth&&window.supabaseAuth.recordTestScore){
-    window.supabaseAuth.recordTestScore(studentInfo,result).then(r=>r?showToast('✅ Succès','Score enregistré! / 成绩已保存!','success'):(saveLocal(result),showToast('⚠️ Attention','Score sauvegardé localement. / 成绩已保存到本地。','warning')))
-      .catch(()=>showToast('⚠️ Attention','Erreur de sauvegarde / 保存错误','error'));
+    window.supabaseAuth.recordTestScore(studentInfo,result).then(r=>r?showToast({fr:'✅ Succès',zh:'✅ 成功',en:'✅ Success'},{fr:'Score enregistré!',zh:'成绩已保存!',en:'Score saved!'},'success'):(saveLocal(result),showToast({fr:'⚠️ Attention',zh:'⚠️ 注意',en:'⚠️ Warning'},{fr:'Score sauvegardé localement.',zh:'成绩已保存到本地。',en:'Score saved locally.'},'warning')))
+      .catch(()=>showToast({fr:'⚠️ Attention',zh:'⚠️ 注意',en:'⚠️ Warning'},{fr:'Erreur de sauvegarde',zh:'保存错误',en:'Save error'},'error'));
   } else saveLocal(result);
   recordMistakes().catch(e=>console.error(e));
   renderResults();
@@ -734,7 +751,7 @@ function renderResults(){
 }
 function showResults(){show('vResults','Résultats du test / 测试结果','Vérifiez votre performance / 查看您的表现');}
 function restartTest(){
-  showConfirm("Nouveau test / 新测试","Commencer un nouveau test avec de nouvelles questions? / 开始一个包含新题目的测试吗？",'info',()=>{
+  showConfirm({fr:'Nouveau test',zh:'新测试',en:'New test'},{fr:'Commencer un nouveau test avec de nouvelles questions ?',zh:'开始一个包含新题目的测试吗？',en:'Start a new test with new questions?'},'info',()=>{
     allQ=buildBank(selType); show('vTest',testTypes[selType].name,testTypes[selType].desc); initTest();});
 }
 
@@ -805,7 +822,7 @@ async function showMistakes(){
   try{
     mistakes=(window.supabaseAuth&&window.supabaseAuth.getStudentMistakes)?(await window.supabaseAuth.getStudentMistakes(studentInfo.name))||[]:[];
     renderFilters(); renderMistakes();
-  }catch(e){console.error(e);showToast('❌ Erreur / 错误','Impossible de charger les erreurs. / 无法加载错题。','error');}
+  }catch(e){console.error(e);showToast({fr:'❌ Erreur',zh:'❌ 错误',en:'❌ Error'},{fr:'Impossible de charger les erreurs.',zh:'无法加载错题。',en:'Could not load the mistakes.'},'error');}
 }
 const mTheme=m=>m.category||m.theme||'Autre';
 function renderFilters(){
@@ -858,39 +875,39 @@ function renderMistakes(){
 }
 function refreshM(){renderFilters();renderMistakes();}
 function deleteMistake(id){
-  showConfirm('Supprimer / 删除错题','Supprimer cette erreur de votre collection? / 从错题集中删除此错题？','danger',async()=>{
+  showConfirm({fr:'Supprimer',zh:'删除错题',en:'Delete mistake'},{fr:'Supprimer cette erreur de votre collection ?',zh:'从错题集中删除此错题？',en:'Delete this mistake from your collection?'},'danger',async()=>{
     try{const ok=window.supabaseAuth&&window.supabaseAuth.deleteMistake&&await window.supabaseAuth.deleteMistake(id);
-      if(!ok)throw 0; mistakes=mistakes.filter(m=>m.id!==id); refreshM(); showToast('✅ Supprimée / 已删除','','success');
-    }catch(e){showToast('❌ Erreur / 错误','Suppression impossible / 无法删除','error');}});
+      if(!ok)throw 0; mistakes=mistakes.filter(m=>m.id!==id); refreshM(); showToast({fr:'✅ Supprimée',zh:'✅ 已删除',en:'✅ Deleted'},'','success');
+    }catch(e){showToast({fr:'❌ Erreur',zh:'❌ 错误',en:'❌ Error'},{fr:'Suppression impossible',zh:'无法删除',en:'Could not delete'},'error');}});
 }
 function clearAllMistakes(){
-  if(!mistakes.length) return showToast('ℹ️ Aucune erreur / 没有错题','Collection déjà vide. / 错题集已经是空的。','info');
-  showConfirm('Tout effacer / 清空所有错题',`Effacer les ${mistakes.length} erreurs? Irréversible. / 清空所有${mistakes.length}道错题？此操作不可撤销。`,'danger',async()=>{
+  if(!mistakes.length) return showToast({fr:'ℹ️ Aucune erreur',zh:'ℹ️ 没有错题',en:'ℹ️ No mistakes'},{fr:'Collection déjà vide.',zh:'错题集已经是空的。',en:'The collection is already empty.'},'info');
+  showConfirm({fr:'Tout effacer',zh:'清空所有错题',en:'Clear all'},{fr:`Effacer les ${mistakes.length} erreurs ? Irréversible.`,zh:`清空所有${mistakes.length}道错题？此操作不可撤销。`,en:`Delete all ${mistakes.length} mistakes? This cannot be undone.`},'danger',async()=>{
     try{const ok=window.supabaseAuth&&window.supabaseAuth.clearAllMistakes&&await window.supabaseAuth.clearAllMistakes(studentInfo.name);
-      if(!ok)throw 0; mistakes=[]; refreshM(); showToast('✅ Collection vidée / 已清空','','success');
-    }catch(e){showToast('❌ Erreur / 错误','无法清空 / Impossible','error');}});
+      if(!ok)throw 0; mistakes=[]; refreshM(); showToast({fr:'✅ Collection vidée',zh:'✅ 已清空',en:'✅ Collection cleared'},'','success');
+    }catch(e){showToast({fr:'❌ Erreur',zh:'❌ 错误',en:'❌ Error'},{fr:'Impossible',zh:'无法清空',en:'Could not clear'},'error');}});
 }
 function markMastered(id,v){
-  showConfirm(v?'Marquer maîtrisé / 标记为已掌握':'Marquer non maîtrisé / 标记为未掌握',v?'Marquer comme maîtrisée? / 标记为已掌握？':'Marquer comme non maîtrisée? / 标记为未掌握？',v?'info':'warning',async()=>{
+  showConfirm(v?{fr:'Marquer maîtrisé',zh:'标记为已掌握',en:'Mark as mastered'}:{fr:'Marquer non maîtrisé',zh:'标记为未掌握',en:'Mark as not mastered'},v?{fr:'Marquer comme maîtrisée ?',zh:'标记为已掌握？',en:'Mark as mastered?'}:{fr:'Marquer comme non maîtrisée ?',zh:'标记为未掌握？',en:'Mark as not mastered?'},v?'info':'warning',async()=>{
     try{const ok=window.supabaseAuth&&window.supabaseAuth.markMistakeAsMastered&&await window.supabaseAuth.markMistakeAsMastered(id,v);
       if(!ok)throw 0; const m=mistakes.find(x=>x.id===id); if(m){m.mastered=v;m.last_practiced=new Date().toISOString();}
-      refreshM(); showToast(v?'✅ Maîtrisé / 已掌握':'ℹ️ Non maîtrisé / 未掌握','','success');
-    }catch(e){showToast('❌ Erreur / 错误','Mise à jour impossible / 无法更新','error');}});
+      refreshM(); showToast(v?{fr:'✅ Maîtrisé',zh:'✅ 已掌握',en:'✅ Mastered'}:{fr:'ℹ️ Non maîtrisé',zh:'ℹ️ 未掌握',en:'ℹ️ Not mastered'},'','success');
+    }catch(e){showToast({fr:'❌ Erreur',zh:'❌ 错误',en:'❌ Error'},{fr:'Mise à jour impossible',zh:'无法更新',en:'Could not update'},'error');}});
 }
 
 // ==================== 成绩历史 ====================
 async function showScoreHistory(){
-  if(!window.supabaseAuth||!window.supabaseAuth.getStudentScores) return showToast('⚠️ Erreur','Historique non disponible / 历史功能不可用','error');
-  showToast('⏳ Chargement...','正在加载历史成绩...','info');
+  if(!window.supabaseAuth||!window.supabaseAuth.getStudentScores) return showToast({fr:'⚠️ Erreur',zh:'⚠️ 错误',en:'⚠️ Error'},{fr:'Historique non disponible',zh:'历史功能不可用',en:'History unavailable'},'error');
+  showToast({fr:'⏳ Chargement...',zh:'⏳ 加载中...',en:'⏳ Loading...'},{fr:"Chargement de l'historique des scores...",zh:'正在加载历史成绩...',en:'Loading score history...'},'info');
   try{
     const sc=await window.supabaseAuth.getStudentScores(studentInfo.name), st=await window.supabaseAuth.getScoreStats(studentInfo.name);
-    if(!sc.length) return showToast('ℹ️ Aucun historique','还没有成绩记录 / Pas encore de scores','info');
+    if(!sc.length) return showToast({fr:'ℹ️ Aucun historique',zh:'ℹ️ 没有历史记录',en:'ℹ️ No history'},{fr:'Pas encore de scores',zh:'还没有成绩记录',en:'No scores yet'},'info');
     const rows=sc.map((s,i)=>{const d=new Date(s.test_date||s.created_at),p=s.percentage||Math.round(s.score/s.total*100),ok=s.passed||s.score>=32;
       return `<tr><td>${i+1}</td><td>${d.toLocaleDateString('fr-FR')} ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</td><td><b>${s.score}/${s.total}</b></td><td class="${p>=80?'hi':p>=60?'me':'lo'}"><b>${p}%</b></td><td class="${ok?'hi':'lo'}">${ok?'✅':'❌'}</td></tr>`;}).join('');
     modal({wide:true,type:'info',buttons:[{t:'Fermer / 关闭',c:'p'}],html:`<h3 style="margin-bottom:6px"><i class="fas fa-history"></i> Historique / 成绩历史</h3>
       <div class="kp"><div><b>${st.total}</b><small>Tests / 次数</small></div><div><b>${st.average}%</b><small>Moyenne / 平均</small></div><div><b>${st.best}%</b><small>Meilleur / 最高</small></div><div><b>${st.passed}/${st.total}</b><small>Réussites / 通过</small></div></div>
       <div style="max-height:45dvh;overflow:auto"><table><thead><tr><th>#</th><th>Date</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`});
-  }catch(e){console.error(e);showToast('❌ Erreur','Impossible de charger l\'historique / 无法加载历史','error');}
+  }catch(e){console.error(e);showToast({fr:'❌ Erreur',zh:'❌ 错误',en:'❌ Error'},{fr:"Impossible de charger l'historique",zh:'无法加载历史',en:'Could not load the history'},'error');}
 }
 
 // ==================== 初始化 ====================
