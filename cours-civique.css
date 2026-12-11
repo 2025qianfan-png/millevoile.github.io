@@ -879,6 +879,17 @@ body.menu-open {
     justify-content: center;
 }
 
+.modal-preregister {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+.modal-preregister a {
+    color: var(--primary-blue);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
 .btn-secondary {
     background: var(--light-gray);
     color: var(--dark-gray);
