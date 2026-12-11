@@ -10,10 +10,10 @@
 // Les 42 pages publiques sont en URL propres /slug/ ; les 9 pages
 // d'administration restent en .html à la racine.
 // ============================================================================
-const CACHE_NAME = 'civique-exam-v3.27-20261211';
+const CACHE_NAME = 'civique-exam-v3.28-20261211';
 const urlsToCache = [
   '/',
- 
+
   '/404.html',
   '/robots.txt',
   '/index.html',
