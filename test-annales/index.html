@@ -8,6 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../supabase-config.js"></script>
 <script src="../lang.js"></script>
+<script src="../modal.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -216,15 +217,15 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
   <div class="training-info-content">
     <div class="ti-head">
       <i class="fas fa-clipboard-list"></i>
-      <h2>Informations sur votre formation</h2>
-      <p>Entraînement aux annales officielles</p>
+      <h2 id="tiTitle">Informations sur votre formation</h2>
+      <p id="tiSub">Entraînement aux annales officielles</p>
     </div>
     <div class="ti-scroll">
       <div class="training-type-info" id="trainingTypeInfo"></div>
       <div class="access-days-info" id="accessDaysInfo" style="display: none;"></div>
       <div class="ti-tips">
-        <h3><i class="fas fa-lightbulb"></i> Conseils pour les annales</h3>
-        <ul>
+        <h3 id="tiTipsTitle"><i class="fas fa-lightbulb"></i> Conseils pour les annales</h3>
+        <ul id="tiTipsList">
           <li>Prenez votre temps, il n'y a pas de limite de temps</li>
           <li>Ces questions sont issues d'examens originaux</li>
           <li>Lisez attentivement chaque question</li>
@@ -234,7 +235,7 @@ h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.3;
       </div>
     </div>
     <div class="alert-btns">
-      <button class="btn btn-primary" onclick="closeTrainingInfo()">
+      <button class="btn btn-primary" id="tiStartBtn" onclick="closeTrainingInfo()">
         <i class="fas fa-play-circle"></i> Commencer le test
       </button>
     </div>
@@ -381,10 +382,26 @@ const userTypeDisplay = {
     't': { fr: 'Tous les tests (accès complet)', zh: '所有测试（完全访问）', icon: 'fa-graduation-cap', color: '#f1c40f' }
 };
 
-function showAlert(title, message, type = 'info') {
+// ==================== 弹框（三语，共享 modal.js）====================
+// 文案一律传 {fr, zh, en}，MV.alert / MV.confirm 按 siteLang 取对应语言；
+// modal.js 未加载时回退到本站旧弹框（仍是个性化样式，不用系统 alert/confirm）。
+// 旧弹框的残留按钮 bug 已修：每次打开先还原为单个 OK 按钮。
+function T3(v){
+    if(v&&typeof v==='object'){
+        var l='fr';
+        try{var s=(localStorage.getItem('siteLang')||'fr').toLowerCase();if(s.indexOf('zh')===0)l='zh';else if(s.indexOf('en')===0)l='en';}catch(e){}
+        return v[l]!=null?v[l]:(v.fr!=null?v.fr:'');
+    }
+    return v==null?'':v;
+}
+function _showAlertLegacy(title, message, type){
+    title=T3(title); message=T3(message); type=type||'info';
     const alertModal = document.getElementById('alertModal');
     document.getElementById('alertTitle').textContent = title;
     document.getElementById('alertMessage').textContent = message;
+    // 每次打开都还原为默认的 OK 按钮（避免残留上一次的 Annuler/Recommencer）
+    alertModal.querySelector('.alert-btns').innerHTML =
+        '<button class="btn btn-primary" onclick="closeAlert()">OK</button>';
     const alertIcon = document.getElementById('alertIcon');
     alertIcon.className = 'alert-icon';
     switch(type) {
@@ -395,15 +412,56 @@ function showAlert(title, message, type = 'info') {
     }
     alertModal.style.display = 'flex';
 }
-
+function showAlert(title, message, type = 'info') {
+    if(window.MV&&MV.alert) return MV.alert(title, message, type);
+    return _showAlertLegacy(title, message, type);
+}
+function showConfirm(title, message, type = 'warning') {
+    if(window.MV&&MV.confirm) return MV.confirm(title, message, type);
+    return new Promise(function(resolve){
+        _showAlertLegacy(title, message, type);
+        window.__mvConfirmOk=function(){ closeAlert(); resolve(true); };
+        window.__mvConfirmCancel=function(){ closeAlert(); resolve(false); };
+        document.querySelector('#alertModal .alert-btns').innerHTML =
+            '<button class="btn" onclick="window.__mvConfirmCancel()">'+T3({fr:'Annuler',zh:'取消',en:'Cancel'})+'</button>'
+            +'<button class="btn btn-primary" onclick="window.__mvConfirmOk()">'+T3({fr:'Confirmer',zh:'确认',en:'Confirm'})+'</button>';
+    });
+}
 function closeAlert() {
-    document.getElementById('alertModal').style.display = 'none';
+    var mv=document.getElementById('mv-ov');
+    if(mv) mv.classList.remove('on');
+    var m=document.getElementById('alertModal');
+    if(m) m.style.display = 'none';
 }
 
 function closeTrainingInfo() {
     document.getElementById('trainingInfoModal').style.display = 'none';
     startTest();
 }
+
+// 须知弹窗静态文案跟语言走（打开时 + 语言切换时重渲染）
+function renderTrainingInfoStatic(){
+    var t;
+    t=document.getElementById('tiTitle'); if(t) t.textContent=T3({fr:'Informations sur votre formation',zh:'培训信息',en:'Your training information'});
+    t=document.getElementById('tiSub'); if(t) t.textContent=T3({fr:'Entraînement aux annales officielles',zh:'官方真题训练',en:'Official past papers training'});
+    t=document.getElementById('tiTipsTitle'); if(t) t.innerHTML='<i class="fas fa-lightbulb"></i> '+T3({fr:'Conseils pour les annales',zh:'真题训练建议',en:'Tips for the past papers'});
+    t=document.getElementById('tiTipsList');
+    if(t){
+        var tips=[
+            {fr:"Prenez votre temps, il n'y a pas de limite de temps",zh:'慢慢来，没有时间限制',en:'Take your time, there is no time limit'},
+            {fr:"Ces questions sont issues d'examens originaux",zh:'这些题目来自原版考试',en:'These questions come from original exams'},
+            {fr:'Lisez attentivement chaque question',zh:'请仔细阅读每道题',en:'Read each question carefully'},
+            {fr:'Consultez les explications après chaque réponse',zh:'每答一题后查看解析',en:'Check the explanations after each answer'},
+            {fr:'Seuil de réussite : 16/20 (80%)',zh:'通过标准：16/20 (80%)',en:'Pass mark: 16/20 (80%)'}
+        ];
+        t.innerHTML=tips.map(function(x){return '<li>'+T3(x)+'</li>';}).join('');
+    }
+    t=document.getElementById('tiStartBtn'); if(t) t.innerHTML='<i class="fas fa-play-circle"></i> '+T3({fr:'Commencer le test',zh:'开始测试',en:'Start the test'});
+}
+document.addEventListener('mv:langchange', function(){
+    var m=document.getElementById('trainingInfoModal');
+    if(m && m.style.display==='flex') showTrainingInfo();
+});
 
 function getUrlParameter(name) {
     const urlParams = new URLSearchParams(window.location.search);
@@ -470,51 +528,24 @@ function updateUserTypeDisplay() {
 function showTrainingInfo() {
     const trainingTypeInfo = document.getElementById('trainingTypeInfo');
     const accessDaysInfo = document.getElementById('accessDaysInfo');
+    renderTrainingInfoStatic();
 
-    let userTypeText = '';
-    let userTypeChinese = '';
-    let userTypeIcon = '';
-
-    switch(studentInfo.type) {
-        case 'm':
-            userTypeText = 'Titre de Séjour 2-4 Ans';
-            userTypeChinese = '2-4年居留许可申请者';
-            userTypeIcon = 'fa-passport';
-            break;
-        case 'n':
-            userTypeText = 'Nationalité Française';
-            userTypeChinese = '法国入籍申请者';
-            userTypeIcon = 'fa-flag';
-            break;
-        case 'r':
-            userTypeText = 'Carte de Résident 10 Ans';
-            userTypeChinese = '10年长期居留卡申请者';
-            userTypeIcon = 'fa-id-card-alt';
-            break;
-        case 't':
-            userTypeText = 'Tous les tests (accès complet)';
-            userTypeChinese = '所有测试（完全访问）';
-            userTypeIcon = 'fa-graduation-cap';
-            break;
-        default:
-            userTypeText = 'Visiteur';
-            userTypeChinese = '访客模式';
-            userTypeIcon = 'fa-user';
-    }
+    var TI_TYPES = {
+        m: {fr:'Titre de Séjour 2-4 Ans', zh:'2-4年居留许可申请者', en:'2–4 year residence permit applicant', icon:'fa-passport'},
+        n: {fr:'Nationalité Française', zh:'法国入籍申请者', en:'French nationality applicant', icon:'fa-flag'},
+        r: {fr:'Carte de Résident 10 Ans', zh:'10年长期居留卡申请者', en:'10-year resident card applicant', icon:'fa-id-card-alt'},
+        t: {fr:'Tous les tests (accès complet)', zh:'所有测试（完全访问）', en:'All tests (full access)', icon:'fa-graduation-cap'}
+    };
+    var ti = TI_TYPES[studentInfo.type] || {fr:'Visiteur', zh:'访客模式', en:'Visitor', icon:'fa-user'};
 
     let trainingHTML = `
-        <h3><i class="fas fa-history"></i> Entraînement aux Annales Officielles</h3>
-        <p><strong><i class="fas fa-user"></i> Utilisateur :</strong> ${studentInfo.name}</p>
-        <p><strong><i class="${userTypeIcon}"></i> Type de test :</strong> ${userTypeText}</p>
-        <p><strong><i class="fas fa-language"></i> 测试类型：</strong> ${userTypeChinese}</p>
+        <h3><i class="fas fa-history"></i> ${T3({fr:'Entraînement aux Annales Officielles',zh:'官方真题训练',en:'Official Past Papers Training'})}</h3>
+        <p><strong><i class="fas fa-user"></i> ${T3({fr:'Utilisateur :',zh:'用户：',en:'User:'})}</strong> ${studentInfo.name}</p>
+        <p><strong><i class="${ti.icon}"></i> ${T3({fr:'Type de test :',zh:'测试类型：',en:'Test type:'})}</strong> ${T3(ti)}</p>
         <div style="margin-top:15px; padding:12px; background:rgba(0,64,128,0.08); border-radius:6px;">
-            <p><strong><i class="fas fa-question-circle"></i> Test spécialisé :</strong></p>
-            <p>• 20 questions issues des annales - Pas de limite de temps</p>
-            <p>• Seuil de réussite : 16/20 (80%)</p>
-            <div class="chinese" style="margin-top:10px;">
-                <p>• 20道真题 - 无时间限制</p>
-                <p>• 通过标准：16/20 (80%)</p>
-            </div>
+            <p><strong><i class="fas fa-question-circle"></i> ${T3({fr:'Test spécialisé :',zh:'专项测试：',en:'Specialized test:'})}</strong></p>
+            <p>• ${T3({fr:"20 questions issues des annales - Pas de limite de temps",zh:'20道真题 - 无时间限制',en:'20 questions from past papers - No time limit'})}</p>
+            <p>• ${T3({fr:'Seuil de réussite : 16/20 (80%)',zh:'通过标准：16/20 (80%)',en:'Pass mark: 16/20 (80%)'})}</p>
         </div>
     `;
 
@@ -522,10 +553,11 @@ function showTrainingInfo() {
 
     if (studentInfo.daysLeft > 0) {
         accessDaysInfo.style.display = 'block';
-        accessDaysInfo.innerHTML = `<p><i class="fas fa-calendar-alt"></i> Votre accès est valide pour encore <strong>${studentInfo.daysLeft} jour${studentInfo.daysLeft>1?'s':''}</strong>.</p>`;
+        var d = studentInfo.daysLeft;
+        accessDaysInfo.innerHTML = '<p><i class="fas fa-calendar-alt"></i> ' + T3({fr:'Votre accès est valide pour encore <strong>' + d + ' jour' + (d>1?'s':'') + '</strong>.', zh:'您的访问权限还剩<strong>' + d + '天</strong>。', en:'Your access is valid for <strong>' + d + ' more day' + (d>1?'s':'') + '</strong>.'}) + '</p>';
     } else if (studentInfo.daysLeft === -1) {
         accessDaysInfo.style.display = 'block';
-        accessDaysInfo.innerHTML = `<p><i class="fas fa-infinity"></i> Votre accès est valide <strong>sans limitation de durée</strong>.</p>`;
+        accessDaysInfo.innerHTML = '<p><i class="fas fa-infinity"></i> ' + T3({fr:'Votre accès est valide <strong>sans limitation de durée</strong>.', zh:'您的访问权限<strong>没有时间限制</strong>。', en:'Your access is valid <strong>without time limit</strong>.'}) + '</p>';
     }
 
     document.getElementById('trainingInfoModal').style.display = 'flex';
@@ -533,7 +565,7 @@ function showTrainingInfo() {
 
 function startTest() {
     document.getElementById('trainingInfoModal').style.display = 'none';
-    showAlert("Préparation du test", "Chargement des questions en cours...", 'info');
+    showAlert({fr:'Préparation du test',zh:'正在准备测试',en:'Preparing the test'}, {fr:'Chargement des questions en cours...',zh:'正在加载题目...',en:'Loading questions...'}, 'info');
 
     setTimeout(() => {
         try {
@@ -586,7 +618,7 @@ function startTest() {
             initializeTest();
         } catch (error) {
             console.error("初始化测试失败:", error);
-            showAlert("Erreur d'initialisation", error.message || "Erreur lors de l'initialisation du test.", 'error');
+            showAlert({fr:"Erreur d'initialisation",zh:'初始化错误',en:'Initialization error'}, error.message || {fr:"Erreur lors de l'initialisation du test.",zh:'初始化测试时出错。',en:'Error while initializing the test.'}, 'error');
         }
     }, 1500);
 }
@@ -709,7 +741,7 @@ function showAnswerFeedback(index) {
 
 function submitCurrentQuestion() {
     if (userAnswers[currentQuestionIndex] === null) {
-        showAlert("Sélection requise", "Veuillez sélectionner une réponse avant de valider.", 'warning');
+        showAlert({fr:'Sélection requise',zh:'请选择答案',en:'Selection required'}, {fr:'Veuillez sélectionner une réponse avant de valider.',zh:'请先选择一个答案再确认。',en:'Please select an answer before confirming.'}, 'warning');
         return;
     }
     answeredQuestions.add(currentQuestionIndex);
@@ -753,14 +785,7 @@ function updateNavigationButtons() {
 function submitTest() {
     if (answeredQuestions.size < selectedQuestions.length) {
         const unanswered = selectedQuestions.length - answeredQuestions.size;
-        showAlert("Questions non répondues", `${unanswered} question(s) non répondues. Souhaitez-vous soumettre quand même?`, 'warning');
-        setTimeout(() => {
-            const alertBtns = document.querySelector('.alert-btns');
-            alertBtns.innerHTML = `
-                <button class="btn" onclick="closeAlert();">Annuler</button>
-                <button class="btn btn-primary" onclick="closeAlert(); proceedWithSubmission();">Soumettre</button>
-            `;
-        }, 100);
+        showConfirm({fr:'Questions non répondues',zh:'未回答的题目',en:'Unanswered questions'}, {fr:`${unanswered} question(s) non répondues. Souhaitez-vous soumettre quand même?`,zh:`还有${unanswered}道题未回答，仍要提交吗？`,en:`${unanswered} question(s) unanswered. Submit anyway?`}, 'warning').then(function(ok){ if(ok) proceedWithSubmission(); });
         return;
     }
     proceedWithSubmission();
@@ -979,13 +1004,7 @@ function showQuestionReview(index) {
 }
 
 function restartTest() {
-    showAlert("Recommencer le test", "Voulez-vous vraiment recommencer? Vos réponses actuelles seront perdues.", 'warning');
-    setTimeout(() => {
-        document.querySelector('.alert-btns').innerHTML = `
-            <button class="btn" onclick="closeAlert();">Annuler</button>
-            <button class="btn btn-primary" onclick="closeAlert(); proceedWithRestart();">Recommencer</button>
-        `;
-    }, 100);
+    showConfirm({fr:'Recommencer le test',zh:'重新开始测试',en:'Restart the test'}, {fr:`Voulez-vous vraiment recommencer? Vos réponses actuelles seront perdues.`,zh:'您确定要重新开始测试吗？当前答案将丢失。',en:'Do you really want to restart the test? Your current answers will be lost.'}, 'warning').then(function(ok){ if(ok) proceedWithRestart(); });
 }
 
 function proceedWithRestart() {
@@ -1032,25 +1051,41 @@ function proceedWithRestart() {
 }
 
 function showInstructions() {
-    showAlert("Instructions",
-        "ENTRAÎNEMENT AUX ANNALES\n\n" +
-        "1. 20 questions à choix multiples issues d'examens originaux\n" +
-        "2. Pas de limite de temps\n" +
-        "3. Cliquez sur une réponse pour la sélectionner\n" +
-        "4. Cliquez sur 'Valider la réponse' pour voir la correction\n" +
-        "5. Utilisez le bouton 'Question suivante' pour continuer\n" +
-        "6. Seuil de réussite : 16/20 (80%)\n\n" +
-        "Bonne chance!", 'info');
+    showAlert({fr:`Instructions`,zh:'测试说明',en:'Test instructions'},
+        {fr:`ENTRAÎNEMENT AUX ANNALES
+
+1. 20 questions à choix multiples issues d'examens originaux
+2. Pas de limite de temps
+3. Cliquez sur une réponse pour la sélectionner
+4. Cliquez sur 'Valider la réponse' pour voir la correction
+5. Utilisez le bouton 'Question suivante' pour continuer
+6. Seuil de réussite : 16/20 (80%)
+
+Bonne chance!`,
+         zh:`官方真题训练
+
+1. 20道原版考试选择题
+2. 无时间限制
+3. 点击答案进行选择
+4. 点击“确认答案”查看解析
+5. 使用“下一题”按钮继续
+6. 通过标准：16/20 (80%)
+
+祝你好运！`,
+         en:`OFFICIAL PAST PAPERS TRAINING
+
+1. 20 multiple-choice questions from original exams
+2. No time limit
+3. Click an answer to select it
+4. Click "Validate answer" to see the correction
+5. Use the "Next question" button to continue
+6. Pass mark: 16/20 (80%)
+
+Good luck!`}, 'info');
 }
 
 function goBackToHome() {
-    showAlert("Quitter le test", "Êtes-vous sûr de vouloir quitter? Votre progression sera perdue.", 'warning');
-    setTimeout(() => {
-        document.querySelector('.alert-btns').innerHTML = `
-            <button class="btn" onclick="closeAlert();">Annuler</button>
-            <button class="btn btn-primary" onclick="window.location.href='../examen-civique/';">Quitter</button>
-        `;
-    }, 100);
+    showConfirm({fr:'Quitter le test',zh:'退出测试',en:'Quit the test'}, {fr:'Êtes-vous sûr de vouloir quitter? Votre progression sera perdue.',zh:'您确定要退出吗？当前进度将丢失。',en:'Are you sure you want to quit? Your progress will be lost.'}, 'warning').then(function(ok){ if(ok) window.location.href='../examen-civique/'; });
 }
 
 document.addEventListener('DOMContentLoaded', function() {
