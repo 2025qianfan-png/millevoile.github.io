@@ -20,7 +20,7 @@
             </div>
             <div class="header-text">
                 <h1 data-i18n="ex.grammaireTitle">📘 Grammaire française</h1>
-                <p>Maîtrisez la grammaire du A1 au C2 avec des leçons, exercices et quiz</p>
+                <p data-i18n="ex.grammaireSub">Maîtrisez la grammaire du A1 au C2 avec des leçons, exercices et quiz</p>
             </div>
         </div>
     </div>
@@ -49,7 +49,7 @@
 
         <!-- LEVEL FILTER -->
         <div class="level-filter">
-            <span class="filter-label">Niveau :</span>
+            <span class="filter-label" data-i18n="ex.level">Niveau :</span>
             <div class="level-buttons" id="levelButtons">
                 <button class="level-btn active" data-level="A1" onclick="switchLevel('A1')">A1</button>
                 <button class="level-btn" data-level="A2" onclick="switchLevel('A2')">A2</button>
@@ -93,17 +93,17 @@
                         <p class="topic-description" id="topicDescription">Le présent est le temps le plus utilisé en français...</p>
 
                         <div class="topic-section">
-                            <h4><i class="fas fa-gavel"></i> Règle</h4>
+                            <h4><i class="fas fa-gavel"></i> <span data-i18n="ex.rule">Règle</span></h4>
                             <div class="topic-rule" id="topicRule">🔹 1er groupe (-er) : radical + e, es, e, ons, ez, ent</div>
                         </div>
 
                         <div class="topic-section">
-                            <h4><i class="fas fa-lightbulb"></i> Astuce</h4>
+                            <h4><i class="fas fa-lightbulb"></i> <span data-i18n="ex.tip">Astuce</span></h4>
                             <div class="topic-tips" id="topicTips">💡 Les verbes du 1er groupe sont les plus réguliers.</div>
                         </div>
 
                         <div class="topic-section">
-                            <h4><i class="fas fa-examples"></i> Exemples</h4>
+                            <h4><i class="fas fa-examples"></i> <span data-i18n="ex.examples">Exemples</span></h4>
                             <div class="topic-examples" id="topicExamples">
                                 <div class="example-item">
                                     <span class="ex-fr">"Je parle français."</span>
@@ -113,12 +113,12 @@
                         </div>
 
                         <div class="topic-section" id="commonMistakesSection">
-                            <h4><i class="fas fa-exclamation-triangle"></i> Erreurs fréquentes</h4>
+                            <h4><i class="fas fa-exclamation-triangle"></i> <span data-i18n="ex.commonMistakes">Erreurs fréquentes</span></h4>
                             <div class="topic-mistakes" id="topicMistakes"></div>
                         </div>
 
                         <button class="btn-mark-learned" onclick="markTopicLearned()">
-                            <i class="fas fa-check"></i> Marquer comme appris
+                            <i class="fas fa-check"></i> <span data-i18n="ex.markLearned">Marquer comme appris</span>
                         </button>
                     </div>
                 </div>
@@ -162,7 +162,7 @@
                 <div class="quiz-container">
                     <!-- Quiz Selection -->
                     <div class="quiz-select" id="quizSelect">
-                        <h3><i class="fas fa-list"></i> Choisissez un quiz</h3>
+                        <h3><i class="fas fa-list"></i> <span data-i18n="ex.chooseQuiz">Choisissez un quiz</span></h3>
                         <div class="quiz-list" id="quizList"></div>
                     </div>
 
@@ -185,9 +185,9 @@
                         </div>
 
                         <div class="quiz-actions">
-                            <button class="btn-prev" onclick="prevQuizQuestion()"><i class="fas fa-chevron-left"></i> Précédent</button>
-                            <button class="btn-next" onclick="nextQuizQuestion()">Suivant <i class="fas fa-chevron-right"></i></button>
-                            <button class="btn-submit-quiz" onclick="submitQuiz()"><i class="fas fa-check"></i> Terminer</button>
+                            <button class="btn-prev" onclick="prevQuizQuestion()"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
+                            <button class="btn-next" onclick="nextQuizQuestion()"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
+                            <button class="btn-submit-quiz" onclick="submitQuiz()"><i class="fas fa-check"></i> <span data-i18n="ex.finish">Terminer</span></button>
                         </div>
                     </div>
 
@@ -199,8 +199,8 @@
                         <div class="result-percentage" id="resultPercentage">80%</div>
                         <div class="result-level" id="resultLevel">Niveau estimé : A2</div>
                         <div class="result-details" id="resultDetails">
-                            <span>✅ Bonnes réponses : <strong id="resultCorrect">8</strong></span>
-                            <span>❌ Erreurs : <strong id="resultWrong">2</strong></span>
+                            <span><span data-i18n="ex.correctCount">✅ Bonnes réponses :</span> <strong id="resultCorrect">8</strong></span>
+                            <span><span data-i18n="ex.wrongCount">❌ Erreurs :</span> <strong id="resultWrong">2</strong></span>
                         </div>
                         <div class="result-actions">
                             <button class="btn-primary" onclick="showQuizDetails()"><i class="fas fa-list"></i> <span data-i18n="ex.viewDetails">Voir les détails</span></button>
@@ -211,7 +211,7 @@
 
                     <!-- Quiz Details -->
                     <div class="quiz-details" id="quizDetails" style="display:none;">
-                        <h4><i class="fas fa-list"></i> Détail des réponses</h4>
+                        <h4><i class="fas fa-list"></i> <span data-i18n="ex.answerDetails">Détail des réponses</span></h4>
                         <div id="quizDetailsList"></div>
                         <button class="btn-secondary" onclick="closeQuizDetails()"><i class="fas fa-arrow-left"></i> <span data-i18n="nav.back">Retour</span></button>
                     </div>

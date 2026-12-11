@@ -20,7 +20,7 @@
             </div>
             <div class="header-text">
                 <h1 data-i18n="ex.ecritureTitle">✍️ Expression écrite</h1>
-                <p>Entraînez-vous aux 3 tâches du DELF avec correction IA</p>
+                <p data-i18n="ex.ecritureSub">Entraînez-vous aux 3 tâches du DELF avec correction IA</p>
             </div>
         </div>
     </div>
@@ -50,16 +50,16 @@
         <!-- TASK TABS -->
         <div class="task-tabs">
             <button class="task-tab active" data-task="tache1" onclick="switchTask('tache1')">
-                <span class="tab-icon">📝</span> Tâche 1
-                <span class="tab-badge">4 pts</span>
+                <span class="tab-icon">📝</span> <span data-i18n="ex.task1">Tâche 1</span>
+                <span class="tab-badge" data-i18n="ex.task1Pts">4 pts</span>
             </button>
             <button class="task-tab" data-task="tache2" onclick="switchTask('tache2')">
-                <span class="tab-icon">📖</span> Tâche 2
-                <span class="tab-badge">6 pts</span>
+                <span class="tab-icon">📖</span> <span data-i18n="ex.task2">Tâche 2</span>
+                <span class="tab-badge" data-i18n="ex.task2Pts">6 pts</span>
             </button>
             <button class="task-tab" data-task="tache3" onclick="switchTask('tache3')">
-                <span class="tab-icon">💬</span> Tâche 3
-                <span class="tab-badge">10 pts</span>
+                <span class="tab-icon">💬</span> <span data-i18n="ex.task3">Tâche 3</span>
+                <span class="tab-badge" data-i18n="ex.task3Pts">10 pts</span>
             </button>
         </div>
 
@@ -90,7 +90,7 @@
                         <div class="detail-content">
                             <div class="detail-empty">
                                 <i class="fas fa-hand-pointer"></i>
-                                <p>Sélectionnez un sujet dans la liste</p>
+                                <p data-i18n="ex.selectTopicHint">Sélectionnez un sujet dans la liste</p>
                             </div>
                         </div>
                     </div>
@@ -103,7 +103,7 @@
                 <!-- WRITING PANEL -->
                 <div class="writing-panel">
                     <div class="writing-header">
-                        <h3><i class="fas fa-pen-fancy"></i> Votre production</h3>
+                        <h3><i class="fas fa-pen-fancy"></i> <span data-i18n="ex.yourWriting">Votre production</span></h3>
                         <div class="writing-stats">
                             <span class="word-counter" id="wordCounter">0 mots</span>
                             <span class="word-target" id="wordTarget">📏 30-60 mots</span>
@@ -161,7 +161,7 @@
 <div id="exampleModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h3><i class="fas fa-book-open"></i> Exemple</h3>
+            <h3><i class="fas fa-book-open"></i> <span data-i18n="ex.example">Exemple</span></h3>
             <button class="close-modal" onclick="closeExampleModal()">&times;</button>
         </div>
         <div class="modal-body">
@@ -189,7 +189,7 @@
 <div id="viewHistoryModal" class="modal">
     <div class="modal-content history-modal">
         <div class="modal-header">
-            <h3><i class="fas fa-file-alt"></i> Détail</h3>
+            <h3><i class="fas fa-file-alt"></i> <span data-i18n="ex.detail">Détail</span></h3>
             <button class="close-modal" onclick="closeViewHistory()">&times;</button>
         </div>
         <div class="modal-body">
@@ -202,8 +202,8 @@
 <div class="loading-overlay" id="loadingOverlay" style="display:none;">
     <div class="loading-box">
         <i class="fas fa-spinner fa-spin"></i>
-        <p>Correction en cours...</p>
-        <span class="loading-sub">Cela peut prendre quelques secondes</span>
+        <p data-i18n="ex.correcting">Correction en cours...</p>
+        <span class="loading-sub" data-i18n="ex.correctingSub">Cela peut prendre quelques secondes</span>
     </div>
 </div>
 

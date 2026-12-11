@@ -68,7 +68,7 @@
             </div>
             <div class="task-info-right">
                 <span class="duration-badge">
-                    <i class="fas fa-clock"></i> <span id="taskDuration">—</span> min
+                    <i class="fas fa-clock"></i> <span id="taskDuration">—</span> <span data-i18n="ex.min">min</span>
                 </span>
                 <span class="framework-badge">
                     <i class="fas fa-route"></i> <span id="taskFramework">—</span>
@@ -82,7 +82,7 @@
             <!-- LEFT: 主题列表 -->
             <div class="oral-col oral-col-topics">
                 <div class="col-header">
-                    <i class="fas fa-list"></i> Sujets
+                    <i class="fas fa-list"></i> <span data-i18n="ex.topics">Sujets</span>
                 </div>
                 <div class="topics-list" id="topicsList">
                     <div class="loading-state">
@@ -94,12 +94,12 @@
             <!-- MIDDLE: 题目详情 + 示例 -->
             <div class="oral-col oral-col-detail">
                 <div class="col-header">
-                    <i class="fas fa-info-circle"></i> Détail du sujet
+                    <i class="fas fa-info-circle"></i> <span data-i18n="ex.topicDetail">Détail du sujet</span>
                 </div>
                 <div class="detail-panel" id="detailPanel">
                     <div class="empty-state">
                         <i class="fas fa-hand-pointer"></i>
-                        <p>Sélectionnez un sujet</p>
+                        <p data-i18n="ex.selectTopic">Sélectionnez un sujet</p>
                     </div>
                 </div>
             </div>
@@ -107,7 +107,7 @@
             <!-- RIGHT: 语音练习 -->
             <div class="oral-col oral-col-practice">
                 <div class="col-header">
-                    <i class="fas fa-microphone"></i> Entraînement
+                    <i class="fas fa-microphone"></i> <span data-i18n="ex.training">Entraînement</span>
                 </div>
                 <div class="timer-bar" id="timerBar" style="display:none;">
                     <i class="fas fa-clock"></i>
@@ -118,7 +118,7 @@
                 <div class="chat-history" id="chatHistory">
                     <div class="chat-empty">
                         <i class="fas fa-comments"></i>
-                        <p>Appuyez sur le micro pour commencer</p>
+                        <p data-i18n="ex.micHint">Appuyez sur le micro pour commencer</p>
                     </div>
                 </div>
 
@@ -126,11 +126,11 @@
                 <div class="mic-controls">
                     <button class="mic-btn" id="micBtn">
                         <i class="fas fa-microphone"></i>
-                        <span>Parler</span>
+                        <span data-i18n="ex.speak">Parler</span>
                     </button>
                     <button class="stop-btn" id="stopBtn" style="display:none;">
                         <i class="fas fa-stop"></i>
-                        <span>Arrêter</span>
+                        <span data-i18n="ex.stop">Arrêter</span>
                     </button>
                 </div>
 
@@ -139,10 +139,10 @@
                 <!-- 操作 -->
                 <div class="practice-actions">
                     <button class="btn-secondary" id="endBtn" onclick="endPractice()">
-                        <i class="fas fa-flag-checkered"></i> Terminer & Évaluer
+                        <i class="fas fa-flag-checkered"></i> <span data-i18n="ex.finishEvaluate">Terminer &amp; Évaluer</span>
                     </button>
                     <button class="btn-secondary" onclick="resetPractice()">
-                        <i class="fas fa-redo"></i> Recommencer
+                        <i class="fas fa-redo"></i> <span data-i18n="btn.restart">Recommencer</span>
                     </button>
                 </div>
             </div>
@@ -155,7 +155,7 @@
 <div id="reportModal" class="modal">
     <div class="modal-content modal-lg">
         <div class="modal-header">
-            <h3><i class="fas fa-clipboard-check"></i> Rapport d'évaluation</h3>
+            <h3><i class="fas fa-clipboard-check"></i> <span data-i18n="ex.report">Rapport d'évaluation</span></h3>
             <button class="close-modal" onclick="closeReport()">&times;</button>
         </div>
         <div class="modal-body">
@@ -166,9 +166,9 @@
             <div class="report-body" id="reportBody"></div>
         </div>
         <div class="modal-footer">
-            <button class="btn-secondary" onclick="closeReport()">Fermer</button>
+            <button class="btn-secondary" onclick="closeReport()" data-i18n="btn.close">Fermer</button>
             <button class="btn-primary" onclick="copyReport()">
-                <i class="fas fa-copy"></i> Copier
+                <i class="fas fa-copy"></i> <span data-i18n="btn.copy">Copier</span>
             </button>
         </div>
     </div>
@@ -178,7 +178,7 @@
 <div id="historyModal" class="modal">
     <div class="modal-content">
         <div class="modal-header">
-            <h3><i class="fas fa-history"></i> Historique</h3>
+            <h3><i class="fas fa-history"></i> <span data-i18n="ex.history">Historique</span></h3>
             <button class="close-modal" onclick="closeHistory()">&times;</button>
         </div>
         <div class="modal-body">
@@ -193,8 +193,8 @@
 <div class="loading-overlay" id="loadingOverlay" style="display:none;">
     <div class="loading-box">
         <i class="fas fa-spinner fa-spin"></i>
-        <p id="loadingText">Traitement en cours...</p>
-        <span class="loading-sub">Veuillez patienter</span>
+        <p id="loadingText" data-i18n="ex.processing">Traitement en cours...</p>
+        <span class="loading-sub" data-i18n="ex.pleaseWait">Veuillez patienter</span>
     </div>
 </div>
 
