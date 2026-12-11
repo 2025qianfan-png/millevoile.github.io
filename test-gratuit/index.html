@@ -1346,56 +1346,44 @@ h1, h2, h3, h4 {
 <div id="disclaimerModal" class="disclaimer-overlay">
   <div class="disclaimer-content">
     <div class="disclaimer-header">
-      <h2>Test de positionnement pour la formation à l’examen civique </h2>
-      <p class="disclaimer-subtitle">公民考试培训入学水平测试</p>
+      <h2 data-i18n="tg.discTitle">Test de positionnement pour la formation à l’examen civique</h2>
     </div>
     
     <div class="disclaimer-body">
       <div class="disclaimer-section">
-        <h3><i class="fas fa-exclamation-triangle"></i> Attention</h3>
+        <h3><i class="fas fa-exclamation-triangle"></i> <span data-i18n="tg.discAttention">Attention</span></h3>
         <div class="disclaimer-warning">
-          <p>Cet examen est un test blanc à visée prédictive, destiné à évaluer le niveau des apprenants de l'association Qianfan afin de recommander le cours le plus approprié. Il est strictement interdit de le divulguer ou de l'utiliser à d'autres fins.</p>
+          <p data-i18n="tg.discWarning">Cet examen est un test blanc à visée prédictive, destiné à évaluer le niveau des apprenants de l'association Qianfan afin de recommander le cours le plus approprié. Il est strictement interdit de le divulguer ou de l'utiliser à d'autres fins.</p>
         </div>
-        <p class="disclaimer-text">本考试为模拟预测，旨在评估千帆协会学员水平以推荐适合的课程，严谨外泄和其他用途。</p>
       </div>
       
       <div class="disclaimer-section">
-        <h3><i class="fas fa-clock"></i> Durée recommandée</h3>
-        <p class="disclaimer-text">Durée recommandée : 20 minutes.<br>本考试建议时间 20mins</p>
-        
-        <h3><i class="fas fa-question-circle"></i> Nombre de questions</h3>
-        <p class="disclaimer-text">Nombre de questions : 16 toutes correctes pour réussir.<br>16 题即为通过</p>
+        <h3><i class="fas fa-clock"></i> <span data-i18n="tg.discDuration">Durée recommandée</span></h3>
+        <p class="disclaimer-text" data-i18n="tg.discDurationText">Durée recommandée : 20 minutes.</p>
+        <h3><i class="fas fa-question-circle"></i> <span data-i18n="tg.discQuestions">Nombre de questions</span></h3>
+        <p class="disclaimer-text" data-i18n="tg.discQuestionsText">Nombre de questions : 16 toutes correctes pour réussir.</p>
       </div>
       
       <div class="disclaimer-recommendations">
-        <h4><i class="fas fa-graduation-cap"></i> Recommandations / 课程推荐</h4>
+        <h4><i class="fas fa-graduation-cap"></i> <span data-i18n="tg.discReco">Recommandations</span></h4>
         
         <div class="recommendation-item">
-          <p><strong>Moins de 14 réponses correctes : </strong> il est conseillé de suivre le cours complet avec explications détaillées, afin d'aider les candidats à réussir l'examen civique de manière efficace et sereine.</p>
-
-          
-          <p><strong>正确率少于 14 题：</strong> 建议报名全能讲解课程，以帮助考生顺利且高效地通过公民考试</p>
+          <p data-i18n="tg.reco1"><strong>Moins de 14 réponses correctes : </strong> il est conseillé de suivre le cours complet avec explications détaillées, afin d'aider les candidats à réussir l'examen civique de manière efficace et sereine.</p>
         </div>
         <div class="recommendation-item">
-          <p><strong>Entre 14 — 18 réponses correctes :</strong> il est conseillé de s'inscrire au cours accéléré du centre d'examen.</p>
-
-         
-          <p><strong>正确率 14-18 题： </strong> 建议报名考点速通课程</p>
-        
+          <p data-i18n="tg.reco2"><strong>Entre 14 — 18 réponses correctes :</strong> il est conseillé de s'inscrire au cours accéléré du centre d'examen.</p>
         </div>
         
         <div class="recommendation-item">
-          <p><strong>Plus de 18 réponses correctes :</strong> votre niveau est excellent, vous êtes prêt pour l'examen officiel !</p>
-          <p><strong>正确率超过 18 题：</strong> 您的水平非常优秀，已准备好参加正式考试！</p>
+          <p data-i18n="tg.reco3"><strong>Plus de 18 réponses correctes :</strong> votre niveau est excellent, vous êtes prêt pour l'examen officiel !</p>
         </div>
       </div>
       
       <div class="disclaimer-agreement">
         <div class="agreement-checkbox">
           <input type="checkbox" id="agreeCheckbox">
-          <label for="agreeCheckbox">J'ai lu et compris toutes les informations ci-dessus, et j'accepte les conditions.</label>
+          <label for="agreeCheckbox" data-i18n="tg.agreeLabel">J'ai lu et compris toutes les informations ci-dessus, et j'accepte les conditions.</label>
         </div>
-        <p>我已阅读并理解以上所有信息，并同意相关条件。</p>
       </div>
     </div>
     
@@ -1403,10 +1391,10 @@ h1, h2, h3, h4 {
       <p>© 2026 Association Mille Voiles / Qianfan Association</p>
       <div class="disclaimer-btns">
         <button class="btn btn-primary btn-disclaimer" id="agreeBtn" onclick="acceptDisclaimer()" disabled>
-          <i class="fas fa-check-circle"></i> J'accepte et je continue
+          <i class="fas fa-check-circle"></i> <span data-i18n="tg.accept">J'accepte et je continue</span>
         </button>
         <button class="btn btn-disclaimer" onclick="rejectDisclaimer()">
-          <i class="fas fa-times-circle"></i> Je refuse et je quitte
+          <i class="fas fa-times-circle"></i> <span data-i18n="tg.decline">Je refuse et je quitte</span>
         </button>
       </div>
     </div>
@@ -1416,38 +1404,37 @@ h1, h2, h3, h4 {
 <!-- Name Collection Modal -->
 <div id="nameModal" class="name-overlay" style="display: none;">
   <div class="name-content">
-    <h2>Informations du candidat</h2>
-    <p>Veuillez entrer vos informations personnelles pour que nous puissions vous envoyer vos résultats.</p>
+    <h2 data-i18n="tg.nameTitle">Informations du candidat</h2>
+    <p data-i18n="tg.nameText">Veuillez entrer vos informations personnelles pour que nous puissions vous envoyer vos résultats.</p>
     
     <form id="nameForm" class="name-form">
       <div class="form-group">
-        <label for="firstName">Prénom *</label>
-        <input type="text" id="firstName" placeholder="Votre prénom" required>
+        <label for="firstName" data-i18n="tg.firstName">Prénom *</label>
+        <input type="text" id="firstName" placeholder="Votre prénom" data-i18n-placeholder="tg.phFirstName" required>
       </div>
       
       <div class="form-group">
-        <label for="lastName">Nom de famille *</label>
-        <input type="text" id="lastName" placeholder="Votre nom de famille" required>
+        <label for="lastName" data-i18n="tg.lastName">Nom de famille *</label>
+        <input type="text" id="lastName" placeholder="Votre nom de famille" data-i18n-placeholder="tg.phLastName" required>
       </div>
       
       <div class="form-group">
-        <label for="studentEmail">Votre email *</label>
-        <input type="email" id="studentEmail" placeholder="votre.email@exemple.com" required>
-        <div class="form-error" id="emailError">Veuillez entrer une adresse email valide</div>
+        <label for="studentEmail" data-i18n="tg.emailLabel">Votre email *</label>
+        <input type="email" id="studentEmail" placeholder="votre.email@exemple.com" data-i18n-placeholder="tg.phEmail" required>
+        <div class="form-error" id="emailError" data-i18n="tg.emailError">Veuillez entrer une adresse email valide</div>
       </div>
       
       <div class="email-info">
-        <p><strong>Note importante :</strong> Une copie de vos résultats sera automatiquement envoyée à <strong>2025qianfan@gmail.com</strong> pour archivage par l'association.</p>
-        <p>重要提示：您的成绩副本将自动发送至 <strong>2025qianfan@gmail.com</strong> 供协会存档。</p>
+        <p data-i18n="tg.emailNote"><strong>Note importante :</strong> Une copie de vos résultats sera automatiquement envoyée à <strong>2025qianfan@gmail.com</strong> pour archivage par l'association.</p>
       </div>
     </form>
     
     <div class="name-btns">
       <button class="btn btn-primary btn-modal" onclick="saveStudentInfo()">
-        <i class="fas fa-save"></i> Enregistrer et continuer
+        <i class="fas fa-save"></i> <span data-i18n="tg.saveContinue">Enregistrer et continuer</span>
       </button>
       <button class="btn btn-modal" onclick="goBackToDisclaimer()">
-        <i class="fas fa-arrow-left"></i> Retour
+        <i class="fas fa-arrow-left"></i> <span data-i18n="tg.back">Retour</span>
       </button>
     </div>
   </div>
@@ -1456,19 +1443,19 @@ h1, h2, h3, h4 {
 <!-- Password Modal -->
 <div id="passwordModal" class="password-overlay" style="display: none;">
   <div class="password-content">
-    <h2>Accès au Test Civique</h2>
-    <p>Pour accéder au Test Civique, veuillez entrer le mot de passe fourni par l'association Mille Voiles.</p>
+    <h2 data-i18n="tg.pwdTitle">Accès au Test Civique</h2>
+    <p data-i18n="tg.pwdText">Pour accéder au Test Civique, veuillez entrer le mot de passe fourni par l'association Mille Voiles.</p>
     
-    <input type="password" id="passwordInput" class="password-input" placeholder="Entrez le mot de passe" autofocus>
+    <input type="password" id="passwordInput" class="password-input" placeholder="Entrez le mot de passe" data-i18n-placeholder="tg.phPassword" autofocus>
     
     <div id="passwordError" class="password-error">
-      <i class="fas fa-exclamation-circle"></i> Mot de passe incorrect. Veuillez réessayer.
+      <i class="fas fa-exclamation-circle"></i> <span data-i18n="tg.pwdError">Mot de passe incorrect. Veuillez réessayer.</span>
     </div>
     
     <div class="password-btns">
-      <button class="btn btn-primary btn-modal" onclick="validatePassword()">Accéder au test</button>
+      <button class="btn btn-primary btn-modal" onclick="validatePassword()"><span data-i18n="tg.pwdGo">Accéder au test</span></button>
       <button class="btn btn-modal" onclick="goBackToName()">
-        <i class="fas fa-arrow-left"></i> Retour
+        <i class="fas fa-arrow-left"></i> <span data-i18n="tg.back">Retour</span>
       </button>
     </div>
   </div>
@@ -1529,15 +1516,15 @@ h1, h2, h3, h4 {
     <!-- Timer -->
     <div class="timer-container">
       <div class="timer-display" id="timerDisplay">20:00</div>
-      <div class="timer-label">Temps restant</div>
+      <div class="timer-label" data-i18n="tg.timeLeft">Temps restant</div>
       <div class="timer-progress">
         <div class="timer-progress-fill" id="timerProgress"></div>
       </div>
       <div class="timer-warning" id="timerWarning">
-        <i class="fas fa-exclamation-triangle"></i> Plus que 5 minutes!
+        <i class="fas fa-exclamation-triangle"></i> <span data-i18n="tg.warn5">Plus que 5 minutes !</span>
       </div>
       <div class="timer-critical" id="timerCritical">
-        <i class="fas fa-skull-crossbones"></i> Dernière minute!
+        <i class="fas fa-skull-crossbones"></i> <span data-i18n="tg.lastMin">Dernière minute !</span>
       </div>
     </div>
     
@@ -1545,11 +1532,11 @@ h1, h2, h3, h4 {
     <div class="question-counter">
       <div class="counter-info">
         <div>
-          <h3>Question <span id="currentQuestion">1</span> sur <span id="totalQuestions">20</span></h3>
-          <p>Examen civique pour carte de séjour pluriannuelle</p>
+          <h3><span data-i18n="tg.qWord">Question</span> <span id="currentQuestion">1</span> <span data-i18n="tg.qOf">sur</span> <span id="totalQuestions">20</span></h3>
+          <p data-i18n="tg.counterSub">Examen civique pour carte de séjour pluriannuelle</p>
         </div>
         <div class="progress-container">
-          <div>Progression: <span id="progressPercent">0%</span></div>
+          <div><span data-i18n="tg.progress">Progression :</span> <span id="progressPercent">0%</span></div>
           <div class="progress-bar">
             <div class="progress-fill" id="progressFill"></div>
           </div>
@@ -1570,13 +1557,13 @@ h1, h2, h3, h4 {
     <!-- 底部操作栏 -->
     <div class="action-bar">
       <button class="btn nav-btn" id="prevBtn" onclick="previousQuestion()" disabled>
-        <i class="fas fa-arrow-left"></i> Précédente
+        <i class="fas fa-arrow-left"></i> <span data-i18n="tg.prev">Précédente</span>
       </button>
       <button class="btn btn-success nav-btn" id="submitBtn" onclick="submitTest()" style="display: none;">
-        <i class="fas fa-paper-plane"></i> Terminer le test
+        <i class="fas fa-paper-plane"></i> <span data-i18n="tg.submit">Terminer le test</span>
       </button>
       <button class="btn btn-primary nav-btn" id="nextBtn" onclick="nextQuestion()">
-        Question suivante <i class="fas fa-arrow-right"></i>
+        <span data-i18n="tg.next">Question suivante</span> <i class="fas fa-arrow-right"></i>
       </button>
     </div>
   </div>
@@ -1589,7 +1576,7 @@ h1, h2, h3, h4 {
         <div class="score-text" id="scoreText">Chargement de votre résultat...</div>
         
         <div class="recommendation-result" id="courseRecommendation">
-          <h4><i class="fas fa-graduation-cap"></i> Recommandation de cours</h4>
+          <h4><i class="fas fa-graduation-cap"></i> <span data-i18n="tg.recoTitle">Recommandation de cours</span></h4>
           <p id="recommendationText">Calcul en cours...</p>
           <p id="recommendationDetails"></p>
         </div>
@@ -1605,7 +1592,7 @@ h1, h2, h3, h4 {
       
       <div class="results-actions">
   <button class="btn" onclick="restartTest()">
-    <i class="fas fa-redo"></i> Refaire le test
+    <i class="fas fa-redo"></i> <span data-i18n="tg.retry">Refaire le test</span>
   </button>
   <button class="btn btn-primary" onclick="goBackToHome()">
     <i class="fas fa-home"></i> <span data-i18n="test.homeLong">Retour à l'accueil</span>
@@ -1619,8 +1606,8 @@ h1, h2, h3, h4 {
 <footer class="test-footer" style="display: none;">
   <div class="container">
     <p>© 2026 Association Mille Voiles - Examen blanc civique</p>
-    <p>Ce test est un examen blanc à visée prédictive pour la carte de séjour pluriannuelle. Temps limité: 20 minutes.</p>
-    <p><a href="../examen-civique/">Retour au site principal</a></p>
+    <p data-i18n="tg.footerNote">Ce test est un examen blanc à visée prédictive pour la carte de séjour pluriannuelle. Temps limité : 20 minutes.</p>
+    <p><a href="../examen-civique/" data-i18n="tg.backHome">Retour au site principal</a></p>
   </div>
 </footer>
 
@@ -2586,13 +2573,13 @@ function calculateScore() {
   
   // Déterminer le texte du score
   if (currentPercentage >= 90) {
-    currentScoreText = "Excellent! Votre niveau est excellent, vous êtes prêt pour l'examen officiel !";
+    currentScoreText = tgT("Excellent ! Votre niveau est excellent, vous êtes prêt pour l'examen officiel !", "太棒了！您的水平非常优秀，已准备好参加正式考试！", "Excellent! Your level is excellent, you are ready for the official exam!");
   } else if (currentPercentage >= 70) {
-    currentScoreText = "Très bien! Vous avez de bonnes connaissances civiques.";
+    currentScoreText = tgT("Très bien ! Vous avez de bonnes connaissances civiques.", "非常好！您具备良好的公民知识。", "Very good! You have solid civic knowledge.");
   } else if (currentPercentage >= 50) {
-    currentScoreText = "Bon travail! Vous avez des bases solides.";
+    currentScoreText = tgT("Bon travail ! Vous avez des bases solides.", "做得不错！您的基础很扎实。", "Good work! You have a solid foundation.");
   } else {
-    currentScoreText = "Continuez à apprendre! La culture civique est importante.";
+    currentScoreText = tgT("Continuez à apprendre ! La culture civique est importante.", "请继续学习！公民文化很重要。", "Keep learning! Civic culture matters.");
   }
 }
 
@@ -2601,14 +2588,14 @@ function getCourseRecommendation(score) {
   let details = "";
   
   if (score >= 14 && score <= 18) {
-    recommendation = "Cours accéléré du centre d'examen";
-    details = "Il est conseillé de s'inscrire au cours accéléré du centre d'examen. 正确率 14-18 题：建议报名考点速通课程";
+    recommendation = tgT("Cours accéléré du centre d'examen", "考点速通课程", "Exam centre accelerated course");
+    details = tgT("Il est conseillé de s'inscrire au cours accéléré du centre d'examen.", "建议报名考点速通课程", "We recommend signing up for the exam centre's accelerated course.");
   } else if (score < 14 ) {
-    recommendation = "Cours complet avec explications détaillées";
-    details = "Il est conseillé de suivre le cours complet avec explications détaillées, afin d'aider les candidats à réussir l'examen civique de manière efficace et sereine.  正确率少于 14 题：建议报名全能讲解课程，以帮助考生顺利且高效地通过公民考试";
+    recommendation = tgT("Cours complet avec explications détaillées", "全能讲解课程", "Full course with detailed explanations");
+    details = tgT("Il est conseillé de suivre le cours complet avec explications détaillées, afin d'aider les candidats à réussir l'examen civique de manière efficace et sereine.", "建议报名全能讲解课程，以帮助考生顺利且高效地通过公民考试", "We recommend the full course with detailed explanations, to help candidates pass the civic exam effectively and with confidence.");
   } else {
-    recommendation = "Prêt pour l'examen officiel";
-    details = "Votre niveau est excellent! Vous êtes prêt pour l'examen officiel de la carte de séjour pluriannuelle. 正确率超过 18 题：您的水平非常优秀，已准备好参加正式考试！";
+    recommendation = tgT("Prêt pour l'examen officiel", "已准备好参加正式考试", "Ready for the official exam");
+    details = tgT("Votre niveau est excellent ! Vous êtes prêt pour l'examen officiel de la carte de séjour pluriannuelle.", "您的水平非常优秀，已准备好参加正式考试！", "Your level is excellent! You are ready for the official exam for the multi-year residence permit.");
   }
   
   return { recommendation, details };
@@ -2622,7 +2609,7 @@ function displayResults(isAutoSubmit) {
   document.getElementById('scoreDisplay').textContent = `${currentScore}/${questions.length}`;
   
   // Texte selon le score
-  let displayText = isAutoSubmit ? "Temps écoulé! " : "";
+  let displayText = isAutoSubmit ? tgT("Temps écoulé ! ", "时间到！", "Time is up! ") : "";
   displayText += currentScoreText;
   
   document.getElementById('scoreText').textContent = displayText;
@@ -2644,8 +2631,8 @@ function displayResults(isAutoSubmit) {
   questions.forEach((question, index) => {
     const userAnswerIndex = userAnswers[index];
     const isCorrect = userAnswerIndex === question.answer;
-    const userAnswer = userAnswerIndex !== null ? 
-      question.options[userAnswerIndex] : "Non répondue";
+    const userAnswer = userAnswerIndex !== null ?
+      question.options[userAnswerIndex] : tgT("Non répondue", "未回答", "Unanswered");
     const correctAnswer = question.options[question.answer];
     
     const resultItem = document.createElement('div');
@@ -2658,11 +2645,11 @@ function displayResults(isAutoSubmit) {
     resultItem.innerHTML = `
       <div class="result-question">${icon} Question ${index + 1}: ${question.question}</div>
       <div class="result-answer">
-        <strong>Votre réponse:</strong> ${userAnswer}
+        <strong>${tgT("Votre réponse :", "您的答案：", "Your answer:")}</strong> ${userAnswer}
       </div>
-      ${!isCorrect ? `<div class="result-answer"><strong>Réponse correcte:</strong> ${correctAnswer}</div>` : ''}
+      ${!isCorrect ? `<div class="result-answer"><strong>${tgT("Réponse correcte :", "正确答案：", "Correct answer:")}</strong> ${correctAnswer}</div>` : ''}
       <div class="result-explanation">
-        <strong>Explication:</strong> ${question.explanation}
+        <strong>${tgT("Explication :", "解析：", "Explanation:")}</strong> ${question.explanation}
       </div>
     `;
     
@@ -2710,13 +2697,13 @@ function prepareEmailData() {
   // 获取当前考试类型
   let testType = "";
   if (questions === questions_multi) {
-    testType = "Carte de séjour pluriannuelle (多年卡)";
+    testType = tgT("Carte de séjour pluriannuelle", "多年居留卡", "Multi-year residence permit");
   } else if (questions === questions_resident) {
-    testType = "Carte de résident (十年卡)";
+    testType = tgT("Carte de résident", "十年居留卡", "Resident card");
   } else if (questions === questions_naturalisation) {
-    testType = "Naturalisation (入籍)";
+    testType = tgT("Naturalisation", "入籍", "Naturalisation");
   } else {
-    testType = "Test civique général (通用测试)";
+    testType = tgT("Test civique général", "通用公民测试", "General civic test");
   }
   
   // 构建邮件正文
@@ -2822,7 +2809,7 @@ function sendEmailWithEmailJS(emailData) {
   
   if (missingVars.length > 0) {
     console.error("缺少必要的模板变量:", missingVars);
-    showEmailStatus("error", `缺少必要的邮件数据: ${missingVars.join(', ')}`);
+    showEmailStatus("error", tgT(`Données d\u2019e-mail manquantes : ${missingVars.join(', ')}`, `缺少必要的邮件数据：${missingVars.join(', ')}`, `Missing email data: ${missingVars.join(', ')}`));
     return;
   }
   
@@ -2839,20 +2826,20 @@ function sendEmailWithEmailJS(emailData) {
       console.error('❌ 邮件发送失败:', error);
       
       // 分析错误类型
-      let errorMsg = "邮件发送失败";
+      let errorMsg = tgT("Erreur inconnue", "未知错误", "Unknown error");
       let errorDetails = "";
       
       if (error.text) {
         errorDetails = error.text;
         
         if (error.text.includes("Invalid template ID")) {
-          errorMsg = "模板ID无效，请检查Template ID";
+          errorMsg = tgT("ID de modèle invalide, vérifiez le Template ID", "模板ID无效，请检查Template ID", "Invalid template ID, please check the Template ID");
         } else if (error.text.includes("Invalid service ID")) {
-          errorMsg = "服务ID无效，请检查Service ID";
+          errorMsg = tgT("ID de service invalide, vérifiez le Service ID", "服务ID无效，请检查Service ID", "Invalid service ID, please check the Service ID");
         } else if (error.text.includes("Public Key")) {
-          errorMsg = "Public Key错误";
+          errorMsg = tgT("Erreur de Public Key", "Public Key错误", "Public Key error");
         } else if (error.text.includes("user_id")) {
-          errorMsg = "用户ID错误，请检查Public Key";
+          errorMsg = tgT("Erreur d\u2019ID utilisateur, vérifiez la Public Key", "用户ID错误，请检查Public Key", "User ID error, please check the Public Key");
         }
       }
       
@@ -2861,22 +2848,22 @@ function sendEmailWithEmailJS(emailData) {
         
         switch(error.status) {
           case 0:
-            errorMsg = "网络错误，请检查网络连接";
+            errorMsg = tgT("Erreur réseau, vérifiez votre connexion", "网络错误，请检查网络连接", "Network error, please check your connection");
             break;
           case 400:
-            errorMsg = "请求参数错误";
+            errorMsg = tgT("Paramètres de la requête invalides", "请求参数错误", "Invalid request parameters");
             break;
           case 401:
-            errorMsg = "认证失败，请检查Public Key";
+            errorMsg = tgT("Échec de l\u2019authentification, vérifiez la Public Key", "认证失败，请检查Public Key", "Authentication failed, please check the Public Key");
             break;
           case 404:
-            errorMsg = "服务或模板不存在";
+            errorMsg = tgT("Service ou modèle introuvable", "服务或模板不存在", "Service or template not found");
             break;
           case 429:
-            errorMsg = "发送次数过多，请稍后重试";
+            errorMsg = tgT("Trop d\u2019envois, veuillez réessayer plus tard", "发送次数过多，请稍后重试", "Too many sends, please try again later");
             break;
           case 500:
-            errorMsg = "服务器错误";
+            errorMsg = tgT("Erreur du serveur", "服务器错误", "Server error");
             break;
         }
       }
@@ -2917,84 +2904,84 @@ function showEmailStatus(status, errorDetails = "") {
   const title = document.getElementById('statusTitle');
   const message = document.getElementById('statusMessage');
   const button = document.getElementById('statusButton');
-  
+
   modal.style.display = 'flex';
-  
+
   switch(status) {
     case "sending":
       icon.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
       icon.style.color = 'var(--primary-blue)';
-      title.textContent = "Envoi en cours";
+      title.textContent = tgT("Envoi en cours", "正在发送", "Sending…");
       message.innerHTML = `
         <div style="text-align: left; background: rgba(0,64,128,0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
-          <p><strong>Destinataire :</strong> 2025qianfan@gmail.com</p>
-          <p><strong>Copie à :</strong> ${studentInfo.email}</p>
-          <p><strong>Étudiant :</strong> ${studentInfo.firstName} ${studentInfo.lastName}</p>
-          <p><strong>Score :</strong> ${currentScore}/${questions.length}</p>
+          <p><strong>${tgT("Destinataire :", "收件人：", "Recipient:")}</strong> 2025qianfan@gmail.com</p>
+          <p><strong>${tgT("Copie à :", "抄送：", "Copy to:")}</strong> ${studentInfo.email}</p>
+          <p><strong>${tgT("Étudiant :", "学员：", "Student:")}</strong> ${studentInfo.firstName} ${studentInfo.lastName}</p>
+          <p><strong>${tgT("Score :", "得分：", "Score:")}</strong> ${currentScore}/${questions.length}</p>
         </div>
-        <p>Envoi des résultats via EmailJS...</p>
+        <p>${tgT("Envoi des résultats via EmailJS...", "正在通过 EmailJS 发送成绩……", "Sending results via EmailJS...")}</p>
       `;
       button.style.display = 'none';
       break;
-      
+
     case "success":
       icon.innerHTML = '<i class="fas fa-check-circle"></i>';
       icon.className = "status-icon status-success";
-      title.textContent = "Succès !";
+      title.textContent = tgT("Succès !", "发送成功！", "Success!");
       message.innerHTML = `
-        <p style="color: var(--green); font-weight: bold;">✅ Email envoyé avec succès !</p>
+        <p style="color: var(--green); font-weight: bold;">${tgT("✅ Email envoyé avec succès !", "✅ 邮件发送成功！", "✅ Email sent successfully!")}</p>
         <div style="text-align: left; background: rgba(39,174,96,0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
-          <p><strong>Destinataire :</strong> 2025qianfan@gmail.com</p>
-          <p><strong>Copie envoyée à :</strong> ${studentInfo.email}</p>
-          <p><strong>Score :</strong> ${currentScore}/${questions.length}</p>
-          <p><strong>Recommandation :</strong> ${getCourseRecommendation(currentScore).recommendation}</p>
+          <p><strong>${tgT("Destinataire :", "收件人：", "Recipient:")}</strong> 2025qianfan@gmail.com</p>
+          <p><strong>${tgT("Copie envoyée à :", "已抄送至：", "Copy sent to:")}</strong> ${studentInfo.email}</p>
+          <p><strong>${tgT("Score :", "得分：", "Score:")}</strong> ${currentScore}/${questions.length}</p>
+          <p><strong>${tgT("Recommandation :", "课程推荐：", "Recommendation:")}</strong> ${getCourseRecommendation(currentScore).recommendation}</p>
         </div>
-        <p style="font-size: 0.9em; color: #666;">L'association recevra vos résultats sous peu.</p>
+        <p style="font-size: 0.9em; color: #666;">${tgT("L'association recevra vos résultats sous peu.", "协会将很快收到您的成绩。", "The association will receive your results shortly.")}</p>
       `;
-      button.textContent = "Fermer";
+      button.textContent = tgT("Fermer", "关闭", "Close");
       button.style.display = 'block';
       button.onclick = closeStatusModal;
       break;
-      
+
     case "error":
       icon.innerHTML = '<i class="fas fa-times-circle"></i>';
       icon.className = "status-icon status-error";
-      title.textContent = "Erreur d'envoi";
+      title.textContent = tgT("Erreur d'envoi", "发送失败", "Send error");
       message.innerHTML = `
-        <p style="color: var(--red); font-weight: bold;">❌ L'envoi a échoué</p>
+        <p style="color: var(--red); font-weight: bold;">${tgT("❌ L'envoi a échoué", "❌ 发送失败", "❌ Sending failed")}</p>
         <div style="text-align: left; background: rgba(231,76,60,0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
-          <p><strong>Erreur :</strong> ${errorDetails || "Erreur inconnue"}</p>
-          <p><strong>Veuillez contacter :</strong> 2025qianfan@gmail.com</p>
-          <p><strong>Score à rapporter :</strong> ${currentScore}/${questions.length}</p>
+          <p><strong>${tgT("Erreur :", "错误：", "Error:")}</strong> ${errorDetails || tgT("Erreur inconnue", "未知错误", "Unknown error")}</p>
+          <p><strong>${tgT("Veuillez contacter :", "请联系：", "Please contact:")}</strong> 2025qianfan@gmail.com</p>
+          <p><strong>${tgT("Score à rapporter :", "需报告的得分：", "Score to report:")}</strong> ${currentScore}/${questions.length}</p>
         </div>
         <p style="font-size: 0.9em; color: #666;">
-          Conseil : Prenez une capture d'écran de vos résultats pour référence.
+          ${tgT("Conseil : Prenez une capture d'écran de vos résultats pour référence.", "提示：请截屏保存您的成绩以备参考。", "Tip: Take a screenshot of your results for reference.")}
         </p>
       `;
-      button.textContent = "Réessayer";
+      button.textContent = tgT("Réessayer", "重试", "Retry");
       button.style.display = 'block';
       button.onclick = function() {
         closeStatusModal();
         setTimeout(() => sendResultsToEmail(), 500);
       };
       break;
-      
+
     case "fallback":
       icon.innerHTML = '<i class="fas fa-envelope-open"></i>';
       icon.className = "status-icon";
       icon.style.color = 'var(--orange)';
-      title.textContent = "Envoi manuel";
+      title.textContent = tgT("Envoi manuel", "手动发送", "Manual sending");
       message.innerHTML = `
-        <p>Veuillez utiliser votre client email :</p>
+        <p>${tgT("Veuillez utiliser votre client email :", "请使用您的电子邮件客户端：", "Please use your email client:")}</p>
         <div style="text-align: left; background: rgba(243,156,18,0.1); padding: 15px; border-radius: 8px; margin: 15px 0;">
-          <p><strong>Destinataire :</strong> 2025qianfan@gmail.com</p>
-          <p><strong>Copie à :</strong> ${studentInfo.email}</p>
-          <p><strong>Sujet :</strong> Résultats Test Civique - ${studentInfo.firstName} ${studentInfo.lastName}</p>
-          <p><strong>Votre score :</strong> ${currentScore}/${questions.length}</p>
+          <p><strong>${tgT("Destinataire :", "收件人：", "Recipient:")}</strong> 2025qianfan@gmail.com</p>
+          <p><strong>${tgT("Copie à :", "抄送：", "Copy to:")}</strong> ${studentInfo.email}</p>
+          <p><strong>${tgT("Sujet :", "主题：", "Subject:")}</strong> Résultats Test Civique - ${studentInfo.firstName} ${studentInfo.lastName}</p>
+          <p><strong>${tgT("Votre score :", "您的得分：", "Your score:")}</strong> ${currentScore}/${questions.length}</p>
         </div>
-        <p style="font-size: 0.9em; color: #666;">Votre client email va s'ouvrir automatiquement...</p>
+        <p style="font-size: 0.9em; color: #666;">${tgT("Votre client email va s'ouvrir automatiquement...", "您的电子邮件客户端将自动打开……", "Your email client will open automatically...")}</p>
       `;
-      button.textContent = "Ouvrir maintenant";
+      button.textContent = tgT("Ouvrir maintenant", "立即打开", "Open now");
       button.style.display = 'block';
       button.onclick = function() {
         const emailData = prepareEmailData();
@@ -3054,9 +3041,9 @@ function goBackToHome() {
 function showInstructions() {
   showCustomModal({
     icon: 'info',
-    title: 'Instructions du test',
-    message: `
-      <div style="text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 10px;">
+    title: tgT('Instructions du test', '考试说明', 'Test instructions'),
+    message: tgT(
+      `<div style="text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 10px;">
         <p style="margin: 8px 0;"><strong>⏱️ Temps :</strong> 20 minutes</p>
         <p style="margin: 8px 0;"><strong>📝 Questions :</strong> 20 questions</p>
         <p style="margin: 8px 0;"><strong>✅ Réussite :</strong> 16 bonnes réponses</p>
@@ -3064,9 +3051,26 @@ function showInstructions() {
         <p style="margin: 8px 0;"><strong>🔄 Navigation :</strong> Précédente / Suivante</p>
         <p style="margin: 8px 0;"><strong>📧 Résultats :</strong> Envoyés à 2025qianfan@gmail.com</p>
         <p style="margin: 15px 0 5px 0; text-align: center; font-weight: bold; color: #004080;">Bonne chance !</p>
-      </div>
-    `,
-    buttons: [{ text: 'Compris', class: 'custom-modal-btn-primary', value: true }]
+      </div>`,
+      `<div style="text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 10px;">
+        <p style="margin: 8px 0;"><strong>⏱️ 时间：</strong> 20 分钟</p>
+        <p style="margin: 8px 0;"><strong>📝 题目：</strong> 20 道题</p>
+        <p style="margin: 8px 0;"><strong>✅ 通过：</strong> 答对 16 题</p>
+        <p style="margin: 8px 0;"><strong>⚠️ 提醒：</strong> 剩 5 分钟和 1 分钟时提醒</p>
+        <p style="margin: 8px 0;"><strong>🔄 导航：</strong> 上一题 / 下一题</p>
+        <p style="margin: 8px 0;"><strong>📧 成绩：</strong> 将发送至 2025qianfan@gmail.com</p>
+        <p style="margin: 15px 0 5px 0; text-align: center; font-weight: bold; color: #004080;">祝您好运！</p>
+      </div>`,
+      `<div style="text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 10px;">
+        <p style="margin: 8px 0;"><strong>⏱️ Time:</strong> 20 minutes</p>
+        <p style="margin: 8px 0;"><strong>📝 Questions:</strong> 20 questions</p>
+        <p style="margin: 8px 0;"><strong>✅ Pass:</strong> 16 correct answers</p>
+        <p style="margin: 8px 0;"><strong>⚠️ Alerts:</strong> at 5 min and 1 min</p>
+        <p style="margin: 8px 0;"><strong>🔄 Navigation:</strong> Previous / Next</p>
+        <p style="margin: 8px 0;"><strong>📧 Results:</strong> Sent to 2025qianfan@gmail.com</p>
+        <p style="margin: 15px 0 5px 0; text-align: center; font-weight: bold; color: #004080;">Good luck!</p>
+      </div>`),
+    buttons: [{ text: tgT('Compris', '知道了', 'Got it'), class: 'custom-modal-btn-primary', value: true }]
   });
 }
 // Permettre l'appui sur Entrée dans le champ de mot de passe
@@ -3178,6 +3182,154 @@ function tgPick(v) {
   if (v && typeof v === 'object') return tgT(v.fr, v.zh, v.en);
   return v;
 }
+
+
+// Dictionnaire de la page (textes statiques : modales, minuteur, compteur,
+// barre d’action, résultats, pied de page) — une seule langue affichée
+// à la fois, selon siteLang (lang.js). Enregistré avant DOMContentLoaded,
+// lang.js l’applique via data-i18n / data-i18n-placeholder.
+var TG_DICT_FR = {
+  "discTitle": "Test de positionnement pour la formation à l’examen civique",
+  "discAttention": "Attention",
+  "discWarning": "Cet examen est un test blanc à visée prédictive, destiné à évaluer le niveau des apprenants de l'association Qianfan afin de recommander le cours le plus approprié. Il est strictement interdit de le divulguer ou de l'utiliser à d'autres fins.",
+  "discDuration": "Durée recommandée",
+  "discDurationText": "Durée recommandée : 20 minutes.",
+  "discQuestions": "Nombre de questions",
+  "discQuestionsText": "Nombre de questions : 16 toutes correctes pour réussir.",
+  "discReco": "Recommandations",
+  "reco1": "<strong>Moins de 14 réponses correctes : </strong> il est conseillé de suivre le cours complet avec explications détaillées, afin d'aider les candidats à réussir l'examen civique de manière efficace et sereine.",
+  "reco2": "<strong>Entre 14 — 18 réponses correctes :</strong> il est conseillé de s'inscrire au cours accéléré du centre d'examen.",
+  "reco3": "<strong>Plus de 18 réponses correctes :</strong> votre niveau est excellent, vous êtes prêt pour l'examen officiel !",
+  "agreeLabel": "J'ai lu et compris toutes les informations ci-dessus, et j'accepte les conditions.",
+  "accept": "J'accepte et je continue",
+  "decline": "Je refuse et je quitte",
+  "nameTitle": "Informations du candidat",
+  "nameText": "Veuillez entrer vos informations personnelles pour que nous puissions vous envoyer vos résultats.",
+  "firstName": "Prénom *",
+  "lastName": "Nom de famille *",
+  "emailLabel": "Votre email *",
+  "phFirstName": "Votre prénom",
+  "phLastName": "Votre nom de famille",
+  "phEmail": "votre.email@exemple.com",
+  "emailError": "Veuillez entrer une adresse email valide",
+  "emailNote": "<strong>Note importante :</strong> Une copie de vos résultats sera automatiquement envoyée à <strong>2025qianfan@gmail.com</strong> pour archivage par l'association.",
+  "saveContinue": "Enregistrer et continuer",
+  "back": "Retour",
+  "pwdTitle": "Accès au Test Civique",
+  "pwdText": "Pour accéder au Test Civique, veuillez entrer le mot de passe fourni par l'association Mille Voiles.",
+  "phPassword": "Entrez le mot de passe",
+  "pwdError": "Mot de passe incorrect. Veuillez réessayer.",
+  "pwdGo": "Accéder au test",
+  "timeLeft": "Temps restant",
+  "warn5": "Plus que 5 minutes !",
+  "lastMin": "Dernière minute !",
+  "qWord": "Question",
+  "qOf": "sur",
+  "counterSub": "Examen civique pour carte de séjour pluriannuelle",
+  "progress": "Progression :",
+  "prev": "Précédente",
+  "submit": "Terminer le test",
+  "next": "Question suivante",
+  "recoTitle": "Recommandation de cours",
+  "retry": "Refaire le test",
+  "footerNote": "Ce test est un examen blanc à visée prédictive pour la carte de séjour pluriannuelle. Temps limité : 20 minutes.",
+  "backHome": "Retour au site principal"
+};
+var TG_DICT_ZH = {
+  "discTitle": "公民考试培训入学水平测试",
+  "discAttention": "注意",
+  "discWarning": "本考试为模拟预测，旨在评估千帆协会学员水平以推荐适合的课程，严禁外泄和其他用途。",
+  "discDuration": "建议时间",
+  "discDurationText": "本考试建议时间 20 分钟",
+  "discQuestions": "题目数量",
+  "discQuestionsText": "题目数量：答对 16 题即为通过",
+  "discReco": "课程推荐",
+  "reco1": "<strong>正确率少于 14 题：</strong> 建议报名全能讲解课程，以帮助考生顺利且高效地通过公民考试",
+  "reco2": "<strong>正确率 14-18 题：</strong> 建议报名考点速通课程",
+  "reco3": "<strong>正确率超过 18 题：</strong> 您的水平非常优秀，已准备好参加正式考试！",
+  "agreeLabel": "我已阅读并理解以上所有信息，并同意相关条件。",
+  "accept": "我接受并继续",
+  "decline": "我拒绝并退出",
+  "nameTitle": "考生信息",
+  "nameText": "请填写您的个人信息，以便我们向您发送成绩。",
+  "firstName": "名字 *",
+  "lastName": "姓氏 *",
+  "emailLabel": "您的邮箱 *",
+  "phFirstName": "您的名字",
+  "phLastName": "您的姓氏",
+  "phEmail": "votre.email@exemple.com",
+  "emailError": "请输入有效的电子邮件地址",
+  "emailNote": "<strong>重要提示：</strong> 您的成绩副本将自动发送至 <strong>2025qianfan@gmail.com</strong> 供协会存档。",
+  "saveContinue": "保存并继续",
+  "back": "返回",
+  "pwdTitle": "公民测试入口",
+  "pwdText": "请输入千帆协会提供的密码以进入公民测试。",
+  "phPassword": "请输入密码",
+  "pwdError": "密码错误，请重试。",
+  "pwdGo": "进入测试",
+  "timeLeft": "剩余时间",
+  "warn5": "仅剩 5 分钟！",
+  "lastMin": "最后一分钟！",
+  "qWord": "题目",
+  "qOf": "/",
+  "counterSub": "多年居留卡公民考试",
+  "progress": "进度：",
+  "prev": "上一题",
+  "submit": "交卷",
+  "next": "下一题",
+  "recoTitle": "课程推荐",
+  "retry": "重新测试",
+  "footerNote": "本测试为多年居留卡公民考试模拟预测考试，限时 20 分钟。",
+  "backHome": "返回主站"
+};
+var TG_DICT_EN = {
+  "discTitle": "Placement test for civic exam training",
+  "discAttention": "Attention",
+  "discWarning": "This exam is a mock predictive test designed to assess the level of Qianfan Association learners in order to recommend the most suitable course. It is strictly forbidden to disclose it or use it for any other purpose.",
+  "discDuration": "Recommended duration",
+  "discDurationText": "Recommended duration: 20 minutes.",
+  "discQuestions": "Number of questions",
+  "discQuestionsText": "Number of questions: 16 correct answers to pass.",
+  "discReco": "Course recommendations",
+  "reco1": "<strong>Fewer than 14 correct answers:</strong> we recommend the full course with detailed explanations, to help candidates pass the civic exam effectively and with confidence.",
+  "reco2": "<strong>Between 14 and 18 correct answers:</strong> we recommend the exam centre's accelerated course.",
+  "reco3": "<strong>More than 18 correct answers:</strong> your level is excellent, you are ready for the official exam!",
+  "agreeLabel": "I have read and understood all the information above, and I accept the terms.",
+  "accept": "I accept and continue",
+  "decline": "I decline and quit",
+  "nameTitle": "Candidate information",
+  "nameText": "Please enter your personal information so we can send you your results.",
+  "firstName": "First name *",
+  "lastName": "Last name *",
+  "emailLabel": "Your email *",
+  "phFirstName": "Your first name",
+  "phLastName": "Your last name",
+  "phEmail": "votre.email@exemple.com",
+  "emailError": "Please enter a valid email address",
+  "emailNote": "<strong>Important note:</strong> A copy of your results will automatically be sent to <strong>2025qianfan@gmail.com</strong> for archiving by the association.",
+  "saveContinue": "Save and continue",
+  "back": "Back",
+  "pwdTitle": "Access to the Civic Test",
+  "pwdText": "To access the Civic Test, please enter the password provided by the Mille Voiles association.",
+  "phPassword": "Enter the password",
+  "pwdError": "Incorrect password. Please try again.",
+  "pwdGo": "Access the test",
+  "timeLeft": "Time left",
+  "warn5": "Only 5 minutes left!",
+  "lastMin": "Last minute!",
+  "qWord": "Question",
+  "qOf": "of",
+  "counterSub": "Civic exam for the multi-year residence permit",
+  "progress": "Progress:",
+  "prev": "Previous",
+  "submit": "Submit the test",
+  "next": "Next question",
+  "recoTitle": "Course recommendation",
+  "retry": "Retake the test",
+  "footerNote": "This test is a mock predictive exam for the multi-year residence permit. Time limit: 20 minutes.",
+  "backHome": "Back to the main site"
+};
+if (window.MVLang && MVLang.register) MVLang.register({ fr: TG_DICT_FR, zh: TG_DICT_ZH, en: TG_DICT_EN });
 
 // 替换 alert
 function customAlert(message, title) {
