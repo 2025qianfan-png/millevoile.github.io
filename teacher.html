@@ -1232,6 +1232,15 @@ var TH_DICT = {
     }
 };
 if (window.MVLang && MVLang.register) MVLang.register(TH_DICT);
+// Onglet du navigateur : suit la langue.
+function applyTeacherTitle() {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    var titles = { fr: 'Espace Intervenant - Association Mille Voiles', zh: '教师空间 - 千帆协会', en: 'Teacher Space - Mille Voiles Association' };
+    document.title = titles[l] || titles.fr;
+}
+applyTeacherTitle();
+document.addEventListener('mv:langchange', applyTeacherTitle);
 
 // 语言对应的 locale（日期格式化用）
 function siteLocale() {

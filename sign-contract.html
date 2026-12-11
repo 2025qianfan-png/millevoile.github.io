@@ -47,7 +47,7 @@
   <div style="display:flex;justify-content:flex-end"><div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button><button type="button" class="lang-btn" data-lang="en">EN</button></div></div>
   <header>
     <h1 data-i18n="sc.title">✍️ Signature du contrat</h1>
-    <p>Association Mille Voiles / 千帆协会</p>
+    <p data-i18n="sc.org">Association Mille Voiles</p>
   </header>
 
   <!-- Chargement / erreur / déjà signé -->
@@ -94,7 +94,7 @@
     <h2 data-i18n="sc.doneTitle">Contrat signé, merci !</h2>
     <p class="hint" data-i18n="sc.doneHint">Votre signature a été enregistrée. Conservez une copie du contrat :</p>
     <a class="dl" id="dlLink" download="contrat.pdf" data-i18n="sc.download">📄 Télécharger le contrat signé</a>
-    <p class="hint" style="margin-top:18px">Contact : <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a> · WeChat : qfparis</p>
+    <p class="hint" style="margin-top:18px"><span data-i18n="sc.contact">Contact :</span> <a href="mailto:2025qianfan@gmail.com">2025qianfan@gmail.com</a> · WeChat : qfparis</p>
   </div>
 </div>
 
@@ -127,7 +127,10 @@
     'sc.errNotFoundText': "Contactez l'association : 2025qianfan@gmail.com",
     'sc.errAlready': "Contrat déjà signé",
     'sc.errAlreadyText': "Ce contrat a été signé le {d}.",
-    'sc.errRetry': "Une erreur est survenue, veuillez réessayer."
+    'sc.errRetry': "Une erreur est survenue, veuillez réessayer.",
+    'sc.org': "Association Mille Voiles",
+    'sc.contact': "Contact :",
+    'sc.pageTitle': "Signature du contrat · Mille Voiles"
   }, zh: {
     'sc.title': "✍️ 合同签名",
     'sc.loading': "加载中…",
@@ -152,7 +155,10 @@
     'sc.errNotFoundText': "请联系协会：2025qianfan@gmail.com",
     'sc.errAlready': "合同已签署",
     'sc.errAlreadyText': "该合同已于 {d} 签署。",
-    'sc.errRetry': "出错了，请重试。"
+    'sc.errRetry': "出错了，请重试。",
+    'sc.org': "千帆协会",
+    'sc.contact': "联系方式：",
+    'sc.pageTitle': "合同签名 · 千帆协会"
   }, en: {
     'sc.title': "✍️ Sign the contract",
     'sc.loading': "Loading…",
@@ -177,10 +183,17 @@
     'sc.errNotFoundText': "Please contact the association: 2025qianfan@gmail.com",
     'sc.errAlready': "Contract already signed",
     'sc.errAlreadyText': "This contract was signed on {d}.",
-    'sc.errRetry': "An error occurred, please try again."
+    'sc.errRetry': "An error occurred, please try again.",
+    'sc.org': "Mille Voiles Association",
+    'sc.contact': "Contact:",
+    'sc.pageTitle': "Sign the contract · Mille Voiles"
   } };
   if (window.MVLang) MVLang.register(SC);
   function t(k) { var l = (window.MVLang ? MVLang.get() : 'fr'); return (SC[l] && SC[l][k]) || SC.fr[k] || k; }
+  // Onglet du navigateur : suit la langue.
+  function applyPageTitle() { document.title = t('sc.pageTitle'); }
+  applyPageTitle();
+  document.addEventListener('mv:langchange', applyPageTitle);
   function loc() { var l = (window.MVLang ? MVLang.get() : 'fr'); return l === 'zh' ? 'zh-CN' : (l === 'en' ? 'en-GB' : 'fr-FR'); }
 
   var CONTRACT_BUCKET = 'contracts';

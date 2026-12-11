@@ -1018,6 +1018,7 @@ function esc(v) {
 // ============================================================
 const i18n = {
     fr: {
+        pageTitle: 'Tableau de bord · Mille Voiles',
         refresh: 'Rafraîchir', test: 'Test', home: 'Accueil', close: 'Fermer',
         readonlyBanner: 'Mode enseignant : consultation uniquement',
         totalTests: 'Tests passés', passed: 'Réussis', failed: 'Échoués', avg: 'Moyenne', mistakes: 'Erreurs totales',
@@ -1099,6 +1100,7 @@ const i18n = {
         toastCleared: 'Toutes les erreurs ont été supprimées!',
     },
     zh: {
+        pageTitle: '学习看板 · 千帆协会',
         refresh: '刷新', test: '测试', home: '首页', close: '关闭',
         readonlyBanner: '老师模式：仅供查看',
         totalTests: '测试次数', passed: '通过', failed: '未通过', avg: '平均分', mistakes: '总错题数',
@@ -1180,6 +1182,7 @@ const i18n = {
         toastCleared: '所有错题已删除！',
     },
     en: {
+        pageTitle: 'Dashboard · Mille Voiles',
         refresh: 'Refresh',
         test: 'Test',
         home: 'Home',
@@ -1332,6 +1335,7 @@ function setLang(lang) {
         const key = el.dataset.i18n;
         if (i18n[lang]?.[key]) el.textContent = i18n[lang][key];
     });
+    if (i18n[lang]?.pageTitle) document.title = '📊 ' + i18n[lang].pageTitle;
     renderHistoryTable();
     renderMistakesList();
     renderStatsTab();

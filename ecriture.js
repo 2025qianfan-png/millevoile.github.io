@@ -113,6 +113,7 @@ async function switchTask(task) {
 
     // 清空搜索
     searchInput.value = '';
+    searchInput.placeholder = t3('Rechercher un sujet...', '搜索题目…', 'Search a topic...');
 
     // 更新字数目标
     const targets = {
@@ -731,6 +732,9 @@ document.addEventListener('mv:langchange', function () {
     }
     if (writingArea && writingArea.disabled && !selectedTopic) {
         writingArea.placeholder = t3('Aucun sujet trouvé', '未找到题目', 'No topic found');
+    }
+    if (typeof searchInput !== 'undefined' && searchInput) {
+        searchInput.placeholder = t3('Rechercher un sujet...', '搜索题目…', 'Search a topic...');
     }
 });
 

@@ -1117,11 +1117,11 @@ body { font-family: 'Open Sans', sans-serif; background: var(--light-gray); colo
 <div class="form-group">
 <label><i class="fas fa-file-alt"></i> <span data-i18n="feedbackExamText">Type d'examen</span></label>
 <select id="feedbackExamType" required>
-<option value="">-- <span data-i18n="selectOption">Sélectionnez</span> --</option>
+<option value="" data-i18n="fbSelectDefault">-- Sélectionnez --</option>
 <optgroup label="📘 Civique" id="feedbackCiviqueGroup">
-<option value="carte_sejour_4ans">🎫 Carte de séjour 2-4 ans</option>
-<option value="carte_resident_10ans">📚 Carte de résident 10 ans</option>
-<option value="nationalite_francaise">🇫🇷 Nationalité française</option>
+<option value="carte_sejour_4ans" data-i18n="fbOptSejour">🎫 Carte de séjour 2-4 ans</option>
+<option value="carte_resident_10ans" data-i18n="fbOptResident">📚 Carte de résident 10 ans</option>
+<option value="nationalite_francaise" data-i18n="fbOptNat">🇫🇷 Nationalité française</option>
 </optgroup>
 <optgroup label="🇫🇷 Français" id="feedbackFrancaisGroup">
 <option value="delf">📝 DELF</option>
@@ -1253,6 +1253,12 @@ let bookingActiveCat = 'civique';
 const I18N = {
     fr: {
         pageTitle: 'Espace Étudiant',
+        fbSelectDefault: '-- Sélectionnez --',
+        fbOptSejour: '🎫 Carte de séjour 2-4 ans',
+        fbOptResident: '📚 Carte de résident 10 ans',
+        fbOptNat: '🇫🇷 Nationalité française',
+        fbGroupCivique: '📘 Civique',
+        fbGroupFrancais: '🇫🇷 Français',
         backBtnText: 'Retour',
         logoutText: 'Déconnexion',
         tabCivique: 'Civique',
@@ -1461,6 +1467,12 @@ const I18N = {
     },
     zh: {
         pageTitle: '学生空间',
+        fbSelectDefault: '-- 请选择 --',
+        fbOptSejour: '🎫 2-4年居留卡',
+        fbOptResident: '📚 10年居留卡',
+        fbOptNat: '🇫🇷 法国国籍',
+        fbGroupCivique: '📘 公民考试',
+        fbGroupFrancais: '🇫🇷 法语',
         backBtnText: '返回',
         logoutText: '退出登录',
         tabCivique: '公民课',
@@ -1668,6 +1680,12 @@ const I18N = {
     },
     en: {
         pageTitle: 'Student Space',
+        fbSelectDefault: '-- Select --',
+        fbOptSejour: '🎫 2–4 year residence permit',
+        fbOptResident: '📚 10-year resident card',
+        fbOptNat: '🇫🇷 French nationality',
+        fbGroupCivique: '📘 Civic exam',
+        fbGroupFrancais: '🇫🇷 French',
         backBtnText: 'Back',
         logoutText: 'Log out',
         tabCivique: 'Civic Exam',
@@ -2127,6 +2145,10 @@ function applyLanguage() {
 
     // Header title
     document.getElementById('pageTitle').textContent = t('pageTitle');
+    document.title = t('pageTitle') + ' - Association Mille Voiles';
+    // Libellés des groupes d'examens (label d'optgroup : pas de data-i18n possible)
+    var _cg = document.getElementById('feedbackCiviqueGroup'); if (_cg) _cg.label = t('fbGroupCivique');
+    var _fg = document.getElementById('feedbackFrancaisGroup'); if (_fg) _fg.label = t('fbGroupFrancais');
     document.getElementById('backBtnText').textContent = t('backBtnText');
 
     // Lang 按钮

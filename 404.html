@@ -102,7 +102,7 @@
       </div>
       <div class="header-title">
         <h1>Association Mille Voiles</h1>
-        <p class="subhead">Intégration · Formation · Innovation</p>
+        <p class="subhead" data-i18n="error.slogan">Intégration · Formation · Innovation</p>
       </div>
       <div class="lang-toggle mv-lang-toggle"><button type="button" class="lang-btn" data-lang="fr">FR</button><button type="button" class="lang-btn" data-lang="zh">中文</button><button type="button" class="lang-btn" data-lang="en">EN</button></div>
     </div>
@@ -140,7 +140,7 @@
 <footer class="main-footer">
   <div class="container">
     <div class="footer-bottom" style="border-top: none; margin-top: 0;">
-      <span>© 2025-2026 Mille Voiles · Tous droits réservés</span>
+      <span data-i18n="error.copy">© 2025-2026 Mille Voiles · Tous droits réservés</span>
       <span class="sep">|</span>
       <a href="/mentions-legales/" data-i18n="footer.legal">Mentions légales</a>
       <span class="sep">|</span>
@@ -152,7 +152,10 @@
 <script src="lang.js"></script>
 <script>
   // Dictionnaire de page (404) : enregistré pour lang.js, 3 langues.
-  if (window.MVLang) MVLang.register({ fr: {
+  var ERR404 = { fr: {
+    'error.slogan': 'Intégration · Formation · Innovation',
+    'error.copy': '© 2025-2026 Mille Voiles · Tous droits réservés',
+    'error.pageTitle': 'Page introuvable · Mille Voiles',
     'error.desc': "La page que vous recherchez n'existe pas, a été déplacée ou est temporairement indisponible.",
     'error.rights': "<strong>Vous n'avez peut-être pas les droits d'accès à cette page.</strong><br>Veuillez vous connecter ou contacter l'association si vous pensez qu'il s'agit d'une erreur.",
     'error.redirectBefore': "Redirection automatique dans",
@@ -161,13 +164,28 @@
     'error.desc': "您要查找的页面不存在、已被移动或暂时无法访问。",
     'error.rights': "<strong>您可能没有访问此页面的权限。</strong><br>请先登录，或联系协会。如果您认为这是错误，请联系我们。",
     'error.redirectBefore': "将于",
-    'error.redirectAfter': "秒后自动跳转"
+    'error.redirectAfter': "秒后自动跳转",
+    'error.slogan': '融入 · 培训 · 创新',
+    'error.copy': '© 2025-2026 千帆协会 · 版权所有',
+    'error.pageTitle': '页面未找到 · 千帆协会'
   }, en: {
     'error.desc': "The page you are looking for does not exist, has been moved or is temporarily unavailable.",
     'error.rights': "<strong>You may not have permission to access this page.</strong><br>Please log in or contact the association if you think this is a mistake.",
     'error.redirectBefore': "Redirecting automatically in",
-    'error.redirectAfter': "s..."
-  } });
+    'error.redirectAfter': "s...",
+    'error.slogan': 'Integration · Training · Innovation',
+    'error.copy': '© 2025-2026 Mille Voiles · All rights reserved',
+    'error.pageTitle': 'Page not found · Mille Voiles'
+  } };
+  if (window.MVLang) MVLang.register(ERR404);
+  // Onglet du navigateur : suit la langue (lang.js ne touche pas à <title>).
+  function applyErrorTitle() {
+    var l = 'fr';
+    try { l = (window.MVLang && MVLang.get) ? MVLang.get() : (localStorage.getItem('siteLang') || 'fr'); } catch (e) {}
+    document.title = (ERR404[l] && ERR404[l]['error.pageTitle']) || ERR404.fr['error.pageTitle'];
+  }
+  applyErrorTitle();
+  document.addEventListener('mv:langchange', applyErrorTitle);
   // ============ 自动跳转倒计时 ============
   (function() {
     const REDIRECT_URL = '/';

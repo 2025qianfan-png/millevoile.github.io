@@ -751,17 +751,17 @@
                 <div class="pack-selector">
                     <div class="pack-card active" data-hours="16" data-price="200" onclick="selectPack('16','200')">
                         <span class="name"><span id="packComplete">Complet</span></span>
-                        <span class="sub">16 heures</span>
+                        <span class="sub" id="pack16h">16 heures</span>
                         <span class="price">200 €</span>
                     </div>
                     <div class="pack-card" data-hours="8" data-price="100" onclick="selectPack('8','100')">
                         <span class="name"><span id="packMedium">Intermédiaire</span></span>
-                        <span class="sub">8 heures</span>
+                        <span class="sub" id="pack8h">8 heures</span>
                         <span class="price">100 €</span>
                     </div>
                     <div class="pack-card" data-hours="4" data-price="50" onclick="selectPack('4','50')">
                         <span class="name"><span id="packExpress">Express</span></span>
-                        <span class="sub">4 heures</span>
+                        <span class="sub" id="pack4h">4 heures</span>
                         <span class="price">50 €</span>
                     </div>
                 </div>
@@ -895,7 +895,10 @@ const LANG = {
         errorGeneric: 'Erreur',
         errorGenericMsg: 'Une erreur est survenue. Veuillez réessayer.',
         optional: '(facultatif)',
-        noPack: 'Aucun forfait'
+        noPack: 'Aucun forfait',
+        pack16h: '16 heures',
+        pack8h: '8 heures',
+        pack4h: '4 heures'
     },
     zh: {
         title: '预注册',
@@ -976,7 +979,10 @@ const LANG = {
         errorGeneric: '错误',
         errorGenericMsg: '发生错误，请重试。',
         optional: '(选填)',
-        noPack: '未选套餐'
+        noPack: '未选套餐',
+        pack16h: '16 小时',
+        pack8h: '8 小时',
+        pack4h: '4 小时'
     },
     en: {
         title: 'Pre-registration',
@@ -1057,7 +1063,10 @@ const LANG = {
         errorGeneric: 'Error',
         errorGenericMsg: 'An error occurred. Please try again.',
         optional: '(optional)',
-        noPack: 'No package'
+        noPack: 'No package',
+        pack16h: '16 hours',
+        pack8h: '8 hours',
+        pack4h: '4 hours'
     }
 };
 
@@ -1134,6 +1143,10 @@ function setLang(lang) {
     document.getElementById('packMedium').textContent = t.packMedium;
     document.getElementById('packExpress').textContent = t.packExpress;
     document.getElementById('packHint').textContent = t.packHint;
+    document.getElementById('pack16h').textContent = t.pack16h;
+    document.getElementById('pack8h').textContent = t.pack8h;
+    document.getElementById('pack4h').textContent = t.pack4h;
+    document.title = t.title + ' - ' + t.subtitle;
     document.getElementById('totalLabel').textContent = t.totalLabel;
     document.getElementById('cguLabel').innerHTML = t.cguLabel + ' <span class="required">*</span>';
     document.getElementById('submitText').textContent = t.submitText;
