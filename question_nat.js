@@ -7874,6 +7874,627 @@ const question_nat = [
   ],
   "explanation_en": "A) ✅\nEN: Correct! The labour court settles salary disputes.\n\nB) ❌\nEN: Wrong. Paying oneself in equipment is forbidden.\n\nC) ❌\nEN: Wrong. Overtime must be paid according to law.\n\nD) ❌\nEN: Wrong. Threats are forbidden and punishable."
 }
+,
+{
+  "id": "si0249",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X, agent à la mairie, prie seul dans son bureau pendant sa pause déjeuner, sans recevoir de public. Que dit le principe de neutralité ?",
+  "options": [
+    "C'est possible pendant sa pause, tant qu'il reste neutre pendant son service",
+    "C'est toujours interdit pour un agent public, même pendant une pause",
+    "Il doit d'abord obtenir l'accord de tous ses collègues",
+    "Il peut le faire seulement s'il ferme la mairie"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. C'est possible pendant sa pause, tant qu'il reste neutre pendant son service - Correct ! Pendant sa pause et sans public, l'agent retrouve sa liberté de conscience, sans prosélytisme.\n中：休息时且不面对公众，工作人员恢复信仰自由，但不能传教。\n\n❌ B. C'est toujours interdit pour un agent public, même pendant une pause - Faux. La neutralité s'impose pendant le service ; la pause relève de la vie privée de l'agent.\n中：中立义务在工作时适用；休息时间属于工作人员的私人生活。\n\n❌ C. Il doit d'abord obtenir l'accord de tous ses collègues - Faux. Aucun accord des collègues n'est requis pour un acte privé pendant la pause.\n中：休息时的私人行为不需要同事同意。\n\n❌ D. Il peut le faire seulement s'il ferme la mairie - Faux. Fermer le service n'est ni nécessaire ni autorisé pour prier.\n中：为祈祷关闭服务既不必要也不允许。",
+  "question_zh": "X 先生是市政府工作人员，午休时独自在办公室祈祷，不接待公众。中立原则怎么说？",
+  "question_en": "Monsieur X, a town hall employee, prays alone in his office during his lunch break, without receiving the public. What does the neutrality principle say?",
+  "options_zh": [
+    "休息时可以，只要工作时保持中立",
+    "公务员任何时候都禁止，哪怕休息时",
+    "须先得到所有同事同意",
+    "只有把市政府关门时才可以"
+  ],
+  "options_en": [
+    "It is possible during his break, as long as he remains neutral while on duty",
+    "It is always forbidden for a public employee, even during a break",
+    "He must first get all his colleagues' agreement",
+    "He may do so only if he closes the town hall"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! During a break with no public, the employee regains freedom of conscience, without proselytising.\n\nB) ❌\nEN: Wrong. Neutrality applies while on duty; break time belongs to the employee's private life.\n\nC) ❌\nEN: Wrong. No colleague agreement is required for a private act during a break.\n\nD) ❌\nEN: Wrong. Closing the service is neither necessary nor allowed in order to pray."
+},
+{
+  "id": "si0251",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Une commune finance la réparation du toit d'une église classée monument historique, propriété de la commune. Est-ce contraire à la laïcité ?",
+  "options": [
+    "Oui, une commune ne peut jamais dépenser d'argent pour une église",
+    "Oui, sauf si l'église sert aussi de salle de concert",
+    "Non, entretenir un monument historique communal relève de la protection du patrimoine",
+    "Non, à condition de financer aussi tous les autres cultes"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Oui, une commune ne peut jamais dépenser d'argent pour une église - Faux. La loi de 1905 interdit de financer le culte, mais la commune propriétaire entretient son patrimoine.\n中：1905 年法禁止资助宗教活动，但作为业主的市镇要维护自己的遗产。\n\n❌ B. Oui, sauf si l'église sert aussi de salle de concert - Faux. L'usage en concert n'est pas la condition de légalité des travaux.\n中：是否用作音乐厅不是修缮合法的条件。\n\n✅ C. Non, entretenir un monument historique communal relève de la protection du patrimoine - Correct ! Les églises d'avant 1905 appartiennent souvent aux communes, qui doivent les entretenir.\n中：1905 年前的教堂多归市镇所有，市镇须负责维护。\n\n❌ D. Non, à condition de financer aussi tous les autres cultes - Faux. La laïcité n'impose pas de financer les cultes, au contraire.\n中：世俗原则不要求资助宗教，恰恰相反。",
+  "question_zh": "一个市镇出资修缮一座被列为历史古迹、归市镇所有的教堂屋顶。这违反世俗原则吗？",
+  "question_en": "A municipality funds roof repairs to a church listed as a historic monument and owned by the municipality. Is this contrary to secularism?",
+  "options_zh": [
+    "违反，市镇永远不能为教堂花钱",
+    "违反，除非教堂也用作音乐厅",
+    "不违反，维护市镇历史古迹属于保护文化遗产",
+    "不违反，条件是同时资助所有其他宗教"
+  ],
+  "options_en": [
+    "Yes, a municipality may never spend money on a church",
+    "Yes, unless the church is also used as a concert hall",
+    "No, maintaining a municipal historic monument is heritage protection",
+    "No, provided it also funds all other religions"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The 1905 law bans funding worship, but the owning municipality maintains its heritage.\n\nB) ❌\nEN: Wrong. Concert use is not the condition for lawful repairs.\n\nC) ✅\nEN: Correct! Pre-1905 churches often belong to municipalities, which must maintain them.\n\nD) ❌\nEN: Wrong. Secularism does not require funding religions, quite the opposite."
+},
+{
+  "id": "si0252",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z inscrit son fils dans une école privée sous contrat qui autorise les signes religieux discrets ou visibles. La loi de 2004 sur les signes ostensibles s'y applique-t-elle ?",
+  "options": [
+    "Oui, elle s'applique à toutes les écoles sans exception",
+    "Oui, mais seulement pour les enseignants",
+    "Non, car aucun règlement ne peut encadrer les signes religieux",
+    "Non, elle vise les écoles publiques ; l'école privée fixe ses règles dans son règlement"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Oui, elle s'applique à toutes les écoles sans exception - Faux. La loi du 15 mars 2004 vise les écoles, collèges et lycées publics.\n中：2004 年 3 月 15 日法针对公立中小学。\n\n❌ B. Oui, mais seulement pour les enseignants - Faux. La loi de 2004 concerne d'abord les élèves du public, pas seulement les enseignants.\n中：2004 年法主要针对公立学校学生，不只是教师。\n\n❌ C. Non, car aucun règlement ne peut encadrer les signes religieux - Faux. Un règlement intérieur peut encadrer la tenue, de façon proportionnée.\n中：校规可以适度规范着装。\n\n✅ D. Non, elle vise les écoles publiques ; l'école privée fixe ses règles dans son règlement - Correct ! Dans le privé sous contrat, le règlement intérieur peut encadrer les signes, dans le respect des libertés.\n中：签约私立学校校规可在尊重自由前提下规范宗教标志。",
+  "question_zh": "Z 先生把儿子送进一所签约私立学校，该校允许宗教标志。2004 年明显宗教标志法适用于该校吗？",
+  "question_en": "Monsieur Z enrols his son in a state-contracted private school that allows religious symbols. Does the 2004 law on conspicuous symbols apply there?",
+  "options_zh": [
+    "适用，所有学校无例外",
+    "适用，但只针对教师",
+    "不适用，因为任何校规都不能管宗教标志",
+    "不适用，该法针对公立学校；私立学校在校规中定规则"
+  ],
+  "options_en": [
+    "Yes, it applies to all schools without exception",
+    "Yes, but only for teachers",
+    "No, because no regulation may govern religious symbols",
+    "No, it targets public schools; the private school sets rules in its internal regulations"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The law of 15 March 2004 targets public schools.\n\nB) ❌\nEN: Wrong. The 2004 law mainly concerns public school pupils, not only teachers.\n\nC) ❌\nEN: Wrong. Internal rules may regulate dress proportionately.\n\nD) ✅\nEN: Correct! In contracted private schools, internal rules may govern symbols while respecting freedoms."
+},
+{
+  "id": "si0253",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, salariée d'une entreprise privée, demande un jour d'absence pour une fête religieuse qui n'est pas un jour férié. Que peut faire l'employeur ?",
+  "options": [
+    "Il peut refuser si l'organisation du travail l'exige, sans discriminer",
+    "Il doit toujours accorder ce jour, payé",
+    "Il peut refuser seulement aux salariés d'une religion précise",
+    "Il doit fermer l'entreprise ce jour-là"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Il peut refuser si l'organisation du travail l'exige, sans discriminer - Correct ! L'employeur peut accorder un congé ou un aménagement, ou refuser pour des raisons d'organisation.\n中：雇主可批准休假或调整安排，也可因工作安排拒绝。\n\n❌ B. Il doit toujours accorder ce jour, payé - Faux. Il n'existe pas de droit automatique à un jour d'absence pour fête religieuse dans le privé.\n中：私营部门没有宗教节日自动休假权。\n\n❌ C. Il peut refuser seulement aux salariés d'une religion précise - Faux. Refuser selon la religion serait une discrimination.\n中：按宗教区别拒绝是歧视。\n\n❌ D. Il doit fermer l'entreprise ce jour-là - Faux. Aucune obligation de fermeture n'existe.\n中：没有关门停业的义务。",
+  "question_zh": "私企员工 X 女士申请在非法定假日的宗教节日请假一天。雇主可以怎么做？",
+  "question_en": "Madame X, a private-sector employee, asks for a day off for a religious festival that is not a public holiday. What may the employer do?",
+  "options_zh": [
+    "如工作安排需要可以拒绝，但不能歧视",
+    "必须批准且带薪",
+    "只能拒绝某个特定宗教的员工",
+    "必须那天关门停业"
+  ],
+  "options_en": [
+    "It may refuse if work organisation requires it, without discriminating",
+    "It must always grant the day, paid",
+    "It may refuse only employees of one specific religion",
+    "It must close the business that day"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The employer may grant leave or an adjustment, or refuse for organisational reasons.\n\nB) ❌\nEN: Wrong. There is no automatic right to a day off for a religious festival in the private sector.\n\nC) ❌\nEN: Wrong. Refusing based on religion would be discrimination.\n\nD) ❌\nEN: Wrong. There is no obligation to close."
+},
+{
+  "id": "si0254",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z travaille dans une crèche municipale et veut porter un voile pendant l'accueil des enfants. Que dit la laïcité ?",
+  "options": [
+    "C'est autorisé car les enfants sont trop petits pour comprendre",
+    "C'est interdit : agent d'un service public, elle doit rester neutre pendant son service",
+    "C'est autorisé si les parents sont d'accord",
+    "C'est autorisé seulement le vendredi"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. C'est autorisé car les enfants sont trop petits pour comprendre - Faux. L'âge des enfants ne change pas l'obligation de neutralité de l'agent.\n中：孩子年龄不改变工作人员的中立义务。\n\n✅ B. C'est interdit : agent d'un service public, elle doit rester neutre pendant son service - Correct ! Les agents des services publics, y compris les crèches municipales, sont soumis à la neutralité.\n中：包括市立托儿所在内的公共服务工作人员都受中立义务约束。\n\n❌ C. C'est autorisé si les parents sont d'accord - Faux. L'accord des parents ne supprime pas la neutralité du service public.\n中：家长同意不能取消公共服务中立原则。\n\n❌ D. C'est autorisé seulement le vendredi - Faux. Aucune exception selon le jour de la semaine n'existe.\n中：不存在按星期几的例外。",
+  "question_zh": "Z 女士在市立托儿所工作，想在接待孩子时戴头巾。世俗原则怎么说？",
+  "question_en": "Madame Z works in a municipal nursery and wants to wear a headscarf while receiving children. What does secularism say?",
+  "options_zh": [
+    "可以，孩子太小不懂",
+    "不可以：她是公共服务工作人员，工作时须保持中立",
+    "家长同意就可以",
+    "只有周五可以"
+  ],
+  "options_en": [
+    "It is allowed because the children are too young to understand",
+    "It is forbidden: as a public service employee, she must remain neutral on duty",
+    "It is allowed if the parents agree",
+    "It is allowed only on Fridays"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The children's age does not change the employee's neutrality duty.\n\nB) ✅\nEN: Correct! Public service employees, including municipal nursery staff, are subject to neutrality.\n\nC) ❌\nEN: Wrong. Parental agreement does not remove public service neutrality.\n\nD) ❌\nEN: Wrong. There is no exception by day of the week."
+},
+{
+  "id": "si0255",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Une mairie loue sa salle des fêtes à des associations, mais refuse à une association religieuse au seul motif qu'elle est religieuse. Que dit la loi ?",
+  "options": [
+    "La mairie peut toujours refuser aux associations religieuses",
+    "La mairie doit d'abord demander l'avis du curé ou de l'imam",
+    "La mairie doit traiter les demandes selon des critères égaux, sans discrimination",
+    "La mairie peut refuser si la salle est gratuite"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La mairie peut toujours refuser aux associations religieuses - Faux. La laïcité n'autorise pas à exclure une association pour sa seule nature religieuse.\n中：世俗原则不允许仅因宗教性质排除协会。\n\n❌ B. La mairie doit d'abord demander l'avis du curé ou de l'imam - Faux. Aucun avis d'une autorité religieuse n'est requis.\n中：不需要征求宗教权威意见。\n\n✅ C. La mairie doit traiter les demandes selon des critères égaux, sans discrimination - Correct ! L'accès aux salles communales doit respecter l'égalité de traitement des associations.\n中：市镇礼堂使用须尊重协会平等待遇。\n\n❌ D. La mairie peut refuser si la salle est gratuite - Faux. La gratuité ne justifie pas une discrimination.\n中：免费不能成为歧视理由。",
+  "question_zh": "市政府把礼堂租给各协会，却仅因一个协会是宗教性质而拒绝。法律怎么说？",
+  "question_en": "A town hall rents its hall to associations but refuses a religious association solely because it is religious. What does the law say?",
+  "options_zh": [
+    "市政府永远可以拒绝宗教协会",
+    "市政府须先征求神父或伊玛目意见",
+    "市政府须按平等标准处理申请，不能歧视",
+    "礼堂免费时可以拒绝"
+  ],
+  "options_en": [
+    "The town hall may always refuse religious associations",
+    "The town hall must first ask the priest or imam",
+    "The town hall must handle requests by equal criteria, without discrimination",
+    "The town hall may refuse if the hall is free"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Secularism does not allow excluding an association for its religious nature alone.\n\nB) ❌\nEN: Wrong. No opinion from a religious authority is required.\n\nC) ✅\nEN: Correct! Access to municipal halls must respect equal treatment of associations.\n\nD) ❌\nEN: Wrong. Free use does not justify discrimination."
+},
+{
+  "id": "si0257",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, hospitalisée dans un hôpital public, demande des repas sans porc pour des raisons religieuses. Que doit faire l'hôpital ?",
+  "options": [
+    "Essayer de respecter ses convictions dans l'organisation des repas, sans obligation de menu religieux",
+    "Refuser, car l'hôpital public est laïque",
+    "Lui demander de sortir de l'hôpital pour manger",
+    "Lui servir du porc en lui disant que c'est du poulet"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Essayer de respecter ses convictions dans l'organisation des repas, sans obligation de menu religieux - Correct ! La charte du patient prévoit le respect des convictions, dans la mesure du possible.\n中：患者宪章规定在可能范围内尊重信仰。\n\n❌ B. Refuser, car l'hôpital public est laïque - Faux. La laïcité n'interdit pas de tenir compte des convictions des patients.\n中：世俗原则不禁止考虑患者的信仰。\n\n❌ C. Lui demander de sortir de l'hôpital pour manger - Faux. On ne fait pas sortir un patient pour ses repas.\n中：不能让患者出院吃饭。\n\n❌ D. Lui servir du porc en lui disant que c'est du poulet - Faux. Tromper la patiente serait contraire à l'éthique et à sa liberté de conscience.\n中：欺骗患者违背伦理和她的信仰自由。",
+  "question_zh": "X 女士在公立医院住院，因宗教原因要求无猪肉餐。医院应怎么做？",
+  "question_en": "Madame X, in a public hospital, asks for pork-free meals for religious reasons. What should the hospital do?",
+  "options_zh": [
+    "在配餐安排中尽量尊重她的信仰，但无义务提供宗教菜单",
+    "拒绝，因为公立医院是世俗的",
+    "让她出院去吃饭",
+    "给她猪肉却说是鸡肉"
+  ],
+  "options_en": [
+    "Try to respect her convictions in meal organisation, without an obligation to provide a religious menu",
+    "Refuse, because the public hospital is secular",
+    "Ask her to leave the hospital to eat",
+    "Serve her pork while saying it is chicken"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The patient charter provides for respecting convictions as far as possible.\n\nB) ❌\nEN: Wrong. Secularism does not forbid taking patients' convictions into account.\n\nC) ❌\nEN: Wrong. A patient is not sent out for meals.\n\nD) ❌\nEN: Wrong. Deceiving the patient would breach ethics and her freedom of conscience."
+},
+{
+  "id": "si0258",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, professeur d'histoire dans un collège public, explique en cours les grandes religions et leurs fêtes. Est-ce contraire à la laïcité ?",
+  "options": [
+    "Oui, on ne doit jamais parler de religion à l'école publique",
+    "Non, enseigner le fait religieux de façon neutre fait partie des programmes",
+    "Oui, sauf si tous les parents sont d'accord",
+    "Non, seulement s'il présente sa propre religion comme la meilleure"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Oui, on ne doit jamais parler de religion à l'école publique - Faux. La laïcité n'interdit pas l'enseignement du fait religieux.\n中：世俗原则不禁止讲授宗教知识。\n\n✅ B. Non, enseigner le fait religieux de façon neutre fait partie des programmes - Correct ! L'enseignement doit rester neutre et conforme aux programmes officiels.\n中：教学须保持中立并符合官方课程。\n\n❌ C. Oui, sauf si tous les parents sont d'accord - Faux. L'accord des parents n'est pas requis pour appliquer les programmes.\n中：执行课程不需要家长同意。\n\n❌ D. Non, seulement s'il présente sa propre religion comme la meilleure - Faux. Présenter une religion comme supérieure violerait la neutralité.\n中：把一种宗教说成优越违反中立。",
+  "question_zh": "Z 先生是公立初中历史老师，课堂上讲解各大宗教及其节日。这违反世俗原则吗？",
+  "question_en": "Monsieur Z, a history teacher in a public middle school, explains the major religions and their festivals in class. Is this contrary to secularism?",
+  "options_zh": [
+    "违反，公立学校永远不能谈宗教",
+    "不违反，以中立方式讲授宗教知识是课程内容",
+    "违反，除非所有家长同意",
+    "不违反，只要他把自己的宗教说成最好"
+  ],
+  "options_en": [
+    "Yes, religion must never be mentioned in public school",
+    "No, teaching about religions neutrally is part of the curriculum",
+    "Yes, unless all parents agree",
+    "No, only if he presents his own religion as the best"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Secularism does not forbid teaching about religions.\n\nB) ✅\nEN: Correct! Teaching must remain neutral and follow official curricula.\n\nC) ❌\nEN: Wrong. Parental agreement is not required to apply the curriculum.\n\nD) ❌\nEN: Wrong. Presenting one religion as superior would breach neutrality."
+},
+{
+  "id": "si0259",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, fonctionnaire, demande une autorisation d'absence pour une fête religieuse figurant sur la liste officielle des fêtes pouvant donner lieu à autorisation. Que peut faire son administration ?",
+  "options": [
+    "Elle doit toujours refuser au nom de la laïcité",
+    "Elle doit accorder un mois de congé",
+    "Elle peut accorder l'absence si le service le permet",
+    "Elle peut exiger une preuve de pratique religieuse régulière"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Elle doit toujours refuser au nom de la laïcité - Faux. Des autorisations d'absence pour fêtes religieuses existent dans la fonction publique.\n中：公务员制度中有宗教节日休假批准。\n\n❌ B. Elle doit accorder un mois de congé - Faux. Aucun mois de congé n'est prévu pour une fête.\n中：节日不给一个月假期。\n\n✅ C. Elle peut accorder l'absence si le service le permet - Correct ! L'autorisation est accordée sous réserve des nécessités du service.\n中：批准以不影响工作为前提。\n\n❌ D. Elle peut exiger une preuve de pratique religieuse régulière - Faux. L'administration n'a pas à contrôler la pratique religieuse de l'agent.\n中：单位无权检查工作人员的宗教实践。",
+  "question_zh": "公务员 Y 女士申请在官方可批准宗教节日清单中的节日休假。单位可以怎么做？",
+  "question_en": "Madame Y, a civil servant, requests leave for a religious festival on the official list of festivals that may give rise to authorisation. What may her administration do?",
+  "options_zh": [
+    "以世俗原则为由必须拒绝",
+    "必须批准一个月假期",
+    "如工作允许可以批准休假",
+    "可以要求证明她经常参加宗教活动"
+  ],
+  "options_en": [
+    "It must always refuse in the name of secularism",
+    "It must grant a month of leave",
+    "It may grant the absence if the service allows it",
+    "It may demand proof of regular religious practice"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Leave authorisations for religious festivals exist in the civil service.\n\nB) ❌\nEN: Wrong. No month of leave is provided for a festival.\n\nC) ✅\nEN: Correct! Authorisation is granted subject to service needs.\n\nD) ❌\nEN: Wrong. The administration must not monitor the employee's religious practice."
+},
+{
+  "id": "si0261",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Une association cultuelle demande à la mairie une subvention pour payer le salaire de son ministre du culte. Que doit répondre la mairie ?",
+  "options": [
+    "Elle doit refuser : les collectivités ne financent pas l'exercice d'un culte",
+    "Elle peut payer si l'association est ancienne",
+    "Elle peut payer la moitié du salaire",
+    "Elle doit organiser un référendum local"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Elle doit refuser : les collectivités ne financent pas l'exercice d'un culte - Correct ! L'article 2 de la loi de 1905 interdit de salarier ou subventionner un culte.\n中：1905 年法第 2 条禁止为宗教发薪或补贴。\n\n❌ B. Elle peut payer si l'association est ancienne - Faux. L'ancienneté de l'association ne crée pas de droit à subvention du culte.\n中：协会历史久不产生宗教补贴权。\n\n❌ C. Elle peut payer la moitié du salaire - Faux. Un financement partiel du culte reste interdit.\n中：部分资助宗教同样禁止。\n\n❌ D. Elle doit organiser un référendum local - Faux. Un référendum ne peut pas autoriser ce que la loi interdit.\n中：公投不能批准法律禁止的事。",
+  "question_zh": "一个宗教协会向市政府申请补贴支付其神职人员工资。市政府应如何答复？",
+  "question_en": "A religious association asks the town hall for a subsidy to pay its minister's salary. How must the town hall respond?",
+  "options_zh": [
+    "必须拒绝：地方政府不资助宗教活动",
+    "协会历史悠久就可以付",
+    "可以付一半工资",
+    "必须组织地方公投"
+  ],
+  "options_en": [
+    "It must refuse: local authorities do not fund the practice of a religion",
+    "It may pay if the association is long-standing",
+    "It may pay half the salary",
+    "It must organise a local referendum"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Article 2 of the 1905 law bans paying or subsidising a religion.\n\nB) ❌\nEN: Wrong. The association's age creates no right to worship subsidies.\n\nC) ❌\nEN: Wrong. Partial funding of worship remains forbidden.\n\nD) ❌\nEN: Wrong. A referendum cannot authorise what the law forbids."
+},
+{
+  "id": "si0262",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z, salariée en contact avec les clients, conteste la clause de neutralité de son entreprise privée qui interdit tout signe religieux visible au poste d'accueil. Que dit le droit ?",
+  "options": [
+    "Une entreprise privée ne peut jamais prévoir de clause de neutralité",
+    "La clause est possible si elle est justifiée par l'image de l'entreprise et proportionnée",
+    "La clause est valable seulement pour une religion précise",
+    "La salariée doit démissionner sans recours"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Une entreprise privée ne peut jamais prévoir de clause de neutralité - Faux. Le Code du travail permet une clause de neutralité encadrée.\n中：劳动法允许受规范的中立条款。\n\n✅ B. La clause est possible si elle est justifiée par l'image de l'entreprise et proportionnée - Correct ! La clause doit être générale, justifiée et proportionnée au but recherché.\n中：条款须普遍适用、有正当理由且适度。\n\n❌ C. La clause est valable seulement pour une religion précise - Faux. Viser une seule religion serait discriminatoire.\n中：只针对一种宗教是歧视。\n\n❌ D. La salariée doit démissionner sans recours - Faux. La salariée peut contester la clause devant le conseil de prud'hommes.\n中：员工可向劳动法庭质疑条款。",
+  "question_zh": "与客户接触的员工 Z 女士质疑私企中立条款，该条款禁止接待岗位佩戴明显宗教标志。法律怎么说？",
+  "question_en": "Madame Z, an employee in contact with clients, challenges her private employer's neutrality clause banning visible religious symbols at the reception desk. What does the law say?",
+  "options_zh": [
+    "私企永远不能设中立条款",
+    "如为企业形象且适度，条款可以成立",
+    "条款只针对某个宗教才有效",
+    "员工只能辞职无救济"
+  ],
+  "options_en": [
+    "A private company may never have a neutrality clause",
+    "The clause is possible if justified by the company's image and proportionate",
+    "The clause is valid only for one specific religion",
+    "The employee must resign with no remedy"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The Labour Code allows a regulated neutrality clause.\n\nB) ✅\nEN: Correct! The clause must be general, justified and proportionate.\n\nC) ❌\nEN: Wrong. Targeting one religion would be discriminatory.\n\nD) ❌\nEN: Wrong. The employee can challenge the clause before the labour court."
+},
+{
+  "id": "si0264",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y et Monsieur Z veulent célébrer leur mariage religieux avant le mariage civil à la mairie. Que dit la loi ?",
+  "options": [
+    "C'est possible si le ministre du culte est d'accord",
+    "L'ordre n'a aucune importance en France",
+    "Le mariage religieux suffit, le civil est facultatif",
+    "Le mariage civil doit être célébré avant toute cérémonie religieuse"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. C'est possible si le ministre du culte est d'accord - Faux. Un ministre du culte qui célèbre avant le civil commet une infraction.\n中：神职人员在民事婚礼前主持宗教婚礼构成违法。\n\n❌ B. L'ordre n'a aucune importance en France - Faux. L'ordre est imposé par le Code civil et le Code pénal.\n中：顺序由民法典和刑法典规定。\n\n❌ C. Le mariage religieux suffit, le civil est facultatif - Faux. Sans mariage civil, le couple n'est pas marié aux yeux de la loi.\n中：没有民事婚礼，法律上不算结婚。\n\n✅ D. Le mariage civil doit être célébré avant toute cérémonie religieuse - Correct ! Seul le mariage civil a une valeur légale et il doit précéder la cérémonie religieuse.\n中：只有民事婚礼有法律效力，且须在宗教仪式之前。",
+  "question_zh": "Y 女士和 Z 先生想在市政府民事婚礼前先举行宗教婚礼。法律怎么说？",
+  "question_en": "Madame Y and Monsieur Z want to celebrate their religious marriage before the civil marriage at the town hall. What does the law say?",
+  "options_zh": [
+    "神职人员同意就可以",
+    "在法国顺序不重要",
+    "宗教婚礼就够，民事可选",
+    "民事婚礼必须在任何宗教仪式之前举行"
+  ],
+  "options_en": [
+    "It is possible if the minister agrees",
+    "The order does not matter in France",
+    "The religious marriage is enough, the civil one is optional",
+    "The civil marriage must be celebrated before any religious ceremony"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A minister who celebrates before the civil marriage commits an offence.\n\nB) ❌\nEN: Wrong. The order is imposed by the Civil and Penal Codes.\n\nC) ❌\nEN: Wrong. Without civil marriage, the couple is not married in law.\n\nD) ✅\nEN: Correct! Only civil marriage has legal value and it must precede the religious ceremony."
+},
+{
+  "id": "si0266",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z demande une assurance auto. L'assureur lui propose un tarif beaucoup plus élevé en raison de son origine supposée. Que dit la loi ?",
+  "options": [
+    "L'assureur fixe librement ses tarifs selon l'origine",
+    "Une différence de tarif fondée sur l'origine est une discrimination interdite",
+    "C'est autorisé pour les nouveaux clients",
+    "C'est autorisé si le tarif est affiché en agence"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'assureur fixe librement ses tarifs selon l'origine - Faux. L'origine ne peut pas fonder une différence de traitement dans l'accès aux services.\n中：出身不能作为服务待遇差异依据。\n\n✅ B. Une différence de tarif fondée sur l'origine est une discrimination interdite - Correct ! La discrimination dans la fourniture de biens et services est interdite.\n中：商品和服务提供中的歧视被禁止。\n\n❌ C. C'est autorisé pour les nouveaux clients - Faux. Être nouveau client ne justifie pas un tarif discriminatoire.\n中：新客户身份不能证明歧视性价格合理。\n\n❌ D. C'est autorisé si le tarif est affiché en agence - Faux. Afficher un tarif discriminatoire ne le rend pas légal.\n中：公示歧视性价格不使它合法。",
+  "question_zh": "Z 先生申请汽车保险，保险公司因其被推测的出身开出高得多价格。法律怎么说？",
+  "question_en": "Monsieur Z applies for car insurance. The insurer offers a much higher price because of his supposed origin. What does the law say?",
+  "options_zh": [
+    "保险公司可按出身自由定价",
+    "基于出身的价格差异是禁止的歧视",
+    "对新客户可以",
+    "价格在网点公示就可以"
+  ],
+  "options_en": [
+    "The insurer freely sets prices by origin",
+    "A price difference based on origin is forbidden discrimination",
+    "It is allowed for new customers",
+    "It is allowed if the price is displayed in the agency"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Origin cannot ground different treatment in access to services.\n\nB) ✅\nEN: Correct! Discrimination in providing goods and services is forbidden.\n\nC) ❌\nEN: Wrong. Being a new customer does not justify a discriminatory price.\n\nD) ❌\nEN: Wrong. Displaying a discriminatory price does not make it legal."
+},
+{
+  "id": "si0267",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y revient de congé maternité. Son employeur veut la placer sur un poste moins bien payé parce qu'elle a eu un enfant. Que dit la loi ?",
+  "options": [
+    "L'employeur peut toujours changer le poste après un congé maternité",
+    "Elle doit accepter si elle travaille à temps partiel",
+    "La salariée doit retrouver son poste ou un poste équivalent, sans baisse de salaire",
+    "L'employeur peut la licencier pendant le congé maternité"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'employeur peut toujours changer le poste après un congé maternité - Faux. Le retour de congé maternité est protégé par le Code du travail.\n中：产假归来受劳动法保护。\n\n❌ B. Elle doit accepter si elle travaille à temps partiel - Faux. Le temps partiel ne supprime pas cette protection.\n中：兼职不取消这项保护。\n\n✅ C. La salariée doit retrouver son poste ou un poste équivalent, sans baisse de salaire - Correct ! La rémunération et la qualification doivent être maintenues au retour.\n中：归来时薪酬和职级须保持。\n\n❌ D. L'employeur peut la licencier pendant le congé maternité - Faux. Le licenciement pendant le congé maternité est en principe interdit.\n中：产假期间原则上禁止解雇。",
+  "question_zh": "Y 女士产假归来，雇主因她生了孩子想把她调到低薪岗位。法律怎么说？",
+  "question_en": "Madame Y returns from maternity leave. Her employer wants to move her to a lower-paid post because she had a child. What does the law say?",
+  "options_zh": [
+    "产假后雇主永远可以换岗",
+    "她兼职就必须接受",
+    "员工应回到原岗或同等岗位，工资不降",
+    "产假期间雇主可以解雇她"
+  ],
+  "options_en": [
+    "The employer may always change the post after maternity leave",
+    "She must accept if she works part-time",
+    "She must return to her post or an equivalent one, without a pay cut",
+    "The employer may dismiss her during maternity leave"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Return from maternity leave is protected by the Labour Code.\n\nB) ❌\nEN: Wrong. Part-time work does not remove this protection.\n\nC) ✅\nEN: Correct! Pay and qualification must be maintained on return.\n\nD) ❌\nEN: Wrong. Dismissal during maternity leave is in principle forbidden."
+},
+{
+  "id": "si0269",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z apprend que sa candidature a été écartée parce qu'elle habite un quartier défavorisé, alors que son profil correspond au poste. Que dit la loi ?",
+  "options": [
+    "Écarter un candidat en raison de son lieu de résidence est une discrimination interdite",
+    "L'employeur peut choisir selon le quartier des candidats",
+    "C'est autorisé si le trajet est long",
+    "C'est autorisé pour les postes en contact avec les clients"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Écarter un candidat en raison de son lieu de résidence est une discrimination interdite - Correct ! Le recrutement doit se fonder sur les compétences et l'aptitude au poste.\n中：招聘须基于能力和岗位胜任力。\n\n❌ B. L'employeur peut choisir selon le quartier des candidats - Faux. Le lieu de résidence est un motif de discrimination interdit au travail.\n中：居住地是工作中禁止的歧视理由。\n\n❌ C. C'est autorisé si le trajet est long - Faux. La distance du trajet ne justifie pas un tri selon le quartier.\n中：路程远不能证明按街区筛选合理。\n\n❌ D. C'est autorisé pour les postes en contact avec les clients - Faux. Aucune exception pour les postes en contact avec les clients n'existe.\n中：客户接触岗位没有例外。",
+  "question_zh": "Z 女士得知自己因住在贫困街区被淘汰，尽管条件符合岗位。法律怎么说？",
+  "question_en": "Madame Z learns her application was rejected because she lives in a disadvantaged neighbourhood, although her profile fits the job. What does the law say?",
+  "options_zh": [
+    "因居住地淘汰候选人是禁止的歧视",
+    "雇主可按候选人街区挑选",
+    "路程远就可以",
+    "客户接触岗位可以"
+  ],
+  "options_en": [
+    "Rejecting a candidate because of place of residence is forbidden discrimination",
+    "The employer may choose by candidates' neighbourhood",
+    "It is allowed if the commute is long",
+    "It is allowed for client-facing posts"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Recruitment must be based on skills and fitness for the post.\n\nB) ❌\nEN: Wrong. Place of residence is a forbidden ground of discrimination at work.\n\nC) ❌\nEN: Wrong. Commute distance does not justify sorting by neighbourhood.\n\nD) ❌\nEN: Wrong. There is no exception for client-facing posts."
+},
+{
+  "id": "si0270",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Une école refuse d'inscrire l'enfant de Madame X parce qu'il est en situation de handicap, sans chercher d'aménagement. Que dit la loi ?",
+  "options": [
+    "Une école peut toujours refuser un enfant handicapé",
+    "L'enfant a droit à la scolarisation ; l'école doit chercher les aménagements nécessaires",
+    "L'enfant doit obligatoirement aller dans un établissement spécialisé",
+    "Les parents doivent payer un enseignant supplémentaire"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Une école peut toujours refuser un enfant handicapé - Faux. Le handicap ne peut pas fonder un refus de scolarisation.\n中：残疾不能作为拒绝入学理由。\n\n✅ B. L'enfant a droit à la scolarisation ; l'école doit chercher les aménagements nécessaires - Correct ! La loi de 2005 pose le droit à la scolarisation en milieu ordinaire avec accompagnement.\n中：2005 年法确立在普通环境受教育并获陪伴的权利。\n\n❌ C. L'enfant doit obligatoirement aller dans un établissement spécialisé - Faux. L'orientation vers un établissement spécialisé n'est pas automatique.\n中：去特殊机构不是自动的。\n\n❌ D. Les parents doivent payer un enseignant supplémentaire - Faux. L'accompagnement relève des dispositifs publics, pas d'un paiement imposé aux parents.\n中：陪伴由公共机制承担，不是强加家长付费。",
+  "question_zh": "一所学校因 X 女士的孩子残疾而拒绝入学，也不寻找便利安排。法律怎么说？",
+  "question_en": "A school refuses to enrol Madame X's child because he has a disability, without seeking adjustments. What does the law say?",
+  "options_zh": [
+    "学校永远可以拒绝残疾孩子",
+    "孩子有受教育权；学校须寻找必要便利安排",
+    "孩子必须去特殊机构",
+    "家长须自费请额外教师"
+  ],
+  "options_en": [
+    "A school may always refuse a disabled child",
+    "The child has a right to schooling; the school must seek necessary adjustments",
+    "The child must go to a specialised institution",
+    "The parents must pay for an extra teacher"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Disability cannot ground refusal of schooling.\n\nB) ✅\nEN: Correct! The 2005 law establishes schooling in mainstream settings with support.\n\nC) ❌\nEN: Wrong. Placement in a specialised institution is not automatic.\n\nD) ❌\nEN: Wrong. Support comes from public schemes, not imposed parental payment."
+},
+{
+  "id": "si0271",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y prend un congé parental. À son retour, elle perd une prime accordée aux salariés présents sans interruption. Que dit le droit ?",
+  "options": [
+    "C'est toujours légal car elle était absente",
+    "C'est légal seulement pour les mères",
+    "Cela peut être une discrimination indirecte si la prime pénalise le congé parental sans justification",
+    "Elle doit rembourser les primes passées"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. C'est toujours légal car elle était absente - Faux. Une absence protégée ne peut pas être traitée comme une faute.\n中：受保护的休假不能当过错处理。\n\n❌ B. C'est légal seulement pour les mères - Faux. Le sexe ne rend pas la mesure légale.\n中：性别不使措施合法。\n\n✅ C. Cela peut être une discrimination indirecte si la prime pénalise le congé parental sans justification - Correct ! Un critère apparemment neutre qui désavantage les parents en congé doit être justifié objectivement.\n中：表面中立但不利育儿假父母的标准须有客观理由。\n\n❌ D. Elle doit rembourser les primes passées - Faux. Aucun remboursement des primes passées n'est dû pour ce motif.\n中：不因此退还过去奖金。",
+  "question_zh": "Y 女士休育儿假，归来后失去一项发给不间断在岗员工的奖金。法律怎么说？",
+  "question_en": "Madame Y takes parental leave. On return, she loses a bonus given to employees present without interruption. What does the law say?",
+  "options_zh": [
+    "永远合法，因为她缺席了",
+    "只对母亲合法",
+    "如奖金无正当理由惩罚育儿假，可能构成间接歧视",
+    "她须退还过去奖金"
+  ],
+  "options_en": [
+    "It is always legal because she was absent",
+    "It is legal only for mothers",
+    "It may be indirect discrimination if the bonus penalises parental leave without justification",
+    "She must repay past bonuses"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Protected leave cannot be treated as a fault.\n\nB) ❌\nEN: Wrong. Sex does not make the measure legal.\n\nC) ✅\nEN: Correct! An apparently neutral criterion disadvantaging parents on leave must be objectively justified.\n\nD) ❌\nEN: Wrong. No repayment of past bonuses is due for this reason."
+},
+{
+  "id": "si0272",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un coiffeur refuse de coiffer Monsieur Z parce qu'il est homosexuel. Que dit la loi ?",
+  "options": [
+    "Un commerçant choisit ses clients selon ses convictions",
+    "C'est autorisé si un autre salon est à proximité",
+    "C'est autorisé si le refus est discret",
+    "Refuser un service en raison de l'orientation sexuelle est une discrimination interdite"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Un commerçant choisit ses clients selon ses convictions - Faux. Les convictions du commerçant ne justifient pas un refus discriminatoire.\n中：商家信念不能证明歧视性拒绝合理。\n\n❌ B. C'est autorisé si un autre salon est à proximité - Faux. L'existence d'un autre salon ne rend pas le refus légal.\n中：有另一家店不使拒绝合法。\n\n❌ C. C'est autorisé si le refus est discret - Faux. Un refus discret reste une discrimination.\n中：低调拒绝仍是歧视。\n\n✅ D. Refuser un service en raison de l'orientation sexuelle est une discrimination interdite - Correct ! L'orientation sexuelle est un motif de discrimination interdit.\n中：性取向是禁止的歧视理由。",
+  "question_zh": "一位理发师因 Z 先生是同性恋而拒绝为他理发。法律怎么说？",
+  "question_en": "A hairdresser refuses to cut Monsieur Z's hair because he is homosexual. What does the law say?",
+  "options_zh": [
+    "商家可按信念选择客人",
+    "附近有另一家店就可以",
+    "拒绝得低调就可以",
+    "因性取向拒绝服务是禁止的歧视"
+  ],
+  "options_en": [
+    "A trader chooses customers according to his convictions",
+    "It is allowed if another salon is nearby",
+    "It is allowed if the refusal is discreet",
+    "Refusing a service because of sexual orientation is forbidden discrimination"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The trader's convictions do not justify a discriminatory refusal.\n\nB) ❌\nEN: Wrong. Another salon nearby does not make the refusal legal.\n\nC) ❌\nEN: Wrong. A discreet refusal is still discrimination.\n\nD) ✅\nEN: Correct! Sexual orientation is a forbidden ground of discrimination."
+},
+{
+  "id": "si0273",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un propriétaire exige de Madame X, locataire étrangère, deux garants, alors qu'il n'en demande qu'un aux locataires français. Que dit la loi ?",
+  "options": [
+    "Exiger des garanties supplémentaires en raison de la nationalité est discriminatoire",
+    "Le propriétaire peut exiger plus de garanties aux étrangers",
+    "C'est autorisé pour un premier logement en France",
+    "C'est autorisé si le loyer est élevé"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Exiger des garanties supplémentaires en raison de la nationalité est discriminatoire - Correct ! Les garanties demandées doivent être les mêmes pour tous, à situation comparable.\n中：同等情况下担保要求须一致。\n\n❌ B. Le propriétaire peut exiger plus de garanties aux étrangers - Faux. La nationalité ne peut pas fonder des conditions de location différentes.\n中：国籍不能作为不同租房条件依据。\n\n❌ C. C'est autorisé pour un premier logement en France - Faux. Un premier logement ne justifie pas un traitement selon la nationalité.\n中：第一次租房不能证明按国籍区别对待合理。\n\n❌ D. C'est autorisé si le loyer est élevé - Faux. Le montant du loyer ne justifie pas une discrimination.\n中：租金金额不能证明歧视合理。",
+  "question_zh": "房东要求外国租客 X 女士提供两个担保人，却只要求法国租客一个。法律怎么说？",
+  "question_en": "A landlord requires Madame X, a foreign tenant, to provide two guarantors, while asking French tenants for only one. What does the law say?",
+  "options_zh": [
+    "因国籍要求额外担保是歧视",
+    "房东可向外国人要求更多担保",
+    "在法国第一次租房可以",
+    "租金高就可以"
+  ],
+  "options_en": [
+    "Requiring extra guarantees because of nationality is discriminatory",
+    "The landlord may require more guarantees from foreigners",
+    "It is allowed for a first home in France",
+    "It is allowed if the rent is high"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Guarantees required must be the same for all in comparable situations.\n\nB) ❌\nEN: Wrong. Nationality cannot ground different rental conditions.\n\nC) ❌\nEN: Wrong. A first home does not justify nationality-based treatment.\n\nD) ❌\nEN: Wrong. Rent level does not justify discrimination."
+},
+{
+  "id": "si0274",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Une entreprise utilise un logiciel qui écarte automatiquement les CV dont le nom « sonne étranger ». L'entreprise dit que c'est la machine qui décide. Que dit la loi ?",
+  "options": [
+    "L'entreprise n'est pas responsable des décisions du logiciel",
+    "L'entreprise reste responsable : ce tri est une discrimination à l'embauche",
+    "C'est autorisé si le logiciel est vendu par une société étrangère",
+    "C'est autorisé pour les candidatures spontanées"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'entreprise n'est pas responsable des décisions du logiciel - Faux. L'employeur répond des outils de recrutement qu'il utilise.\n中：雇主对所用招聘工具负责。\n\n✅ B. L'entreprise reste responsable : ce tri est une discrimination à l'embauche - Correct ! Écarter selon le nom ou l'origine supposée est une discrimination, même automatisée.\n中：按名字或推测出身淘汰是歧视，哪怕自动化。\n\n❌ C. C'est autorisé si le logiciel est vendu par une société étrangère - Faux. L'origine du logiciel ne change rien à la responsabilité.\n中：软件来源不改变责任。\n\n❌ D. C'est autorisé pour les candidatures spontanées - Faux. Toutes les candidatures sont protégées contre la discrimination.\n中：所有求职都受反歧视保护。",
+  "question_zh": "一家企业用软件自动淘汰名字「听起来像外国人」的简历，企业说机器决定的。法律怎么说？",
+  "question_en": "A company uses software that automatically rejects CVs whose name 'sounds foreign'. The company says the machine decides. What does the law say?",
+  "options_zh": [
+    "企业不对软件决定负责",
+    "企业仍负责：这种筛选是招聘歧视",
+    "软件是外国公司卖的就可以",
+    "主动投递的简历可以"
+  ],
+  "options_en": [
+    "The company is not responsible for the software's decisions",
+    "The company remains responsible: this sorting is hiring discrimination",
+    "It is allowed if the software is sold by a foreign firm",
+    "It is allowed for unsolicited applications"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The employer is responsible for the recruitment tools it uses.\n\nB) ✅\nEN: Correct! Rejecting by name or supposed origin is discrimination, even automated.\n\nC) ❌\nEN: Wrong. The software's origin changes nothing about responsibility.\n\nD) ❌\nEN: Wrong. All applications are protected against discrimination."
+}
 ]
 
 // ------------------------------------------------------------------

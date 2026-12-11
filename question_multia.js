@@ -37696,6 +37696,1247 @@ const question_multi = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. Dismissal for striking is void.\n\nB) ❌\nEN: Wrong. Private-sector employees also have the right to strike.\n\nC) ❌\nEN: Wrong. No prefect authorisation is needed to strike.\n\nD) ✅\nEN: Correct! The right to strike is recognised by the Constitution."
 }
+,
+{
+  "id": "si0249",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X, agent à la mairie, prie seul dans son bureau pendant sa pause déjeuner, sans recevoir de public. Que dit le principe de neutralité ?",
+  "options": [
+    "C'est possible pendant sa pause, tant qu'il reste neutre pendant son service",
+    "C'est toujours interdit pour un agent public, même pendant une pause",
+    "Il doit d'abord obtenir l'accord de tous ses collègues",
+    "Il peut le faire seulement s'il ferme la mairie"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. C'est possible pendant sa pause, tant qu'il reste neutre pendant son service - Correct ! Pendant sa pause et sans public, l'agent retrouve sa liberté de conscience, sans prosélytisme.\n中：休息时且不面对公众，工作人员恢复信仰自由，但不能传教。\n\n❌ B. C'est toujours interdit pour un agent public, même pendant une pause - Faux. La neutralité s'impose pendant le service ; la pause relève de la vie privée de l'agent.\n中：中立义务在工作时适用；休息时间属于工作人员的私人生活。\n\n❌ C. Il doit d'abord obtenir l'accord de tous ses collègues - Faux. Aucun accord des collègues n'est requis pour un acte privé pendant la pause.\n中：休息时的私人行为不需要同事同意。\n\n❌ D. Il peut le faire seulement s'il ferme la mairie - Faux. Fermer le service n'est ni nécessaire ni autorisé pour prier.\n中：为祈祷关闭服务既不必要也不允许。",
+  "question_zh": "X 先生是市政府工作人员，午休时独自在办公室祈祷，不接待公众。中立原则怎么说？",
+  "question_en": "Monsieur X, a town hall employee, prays alone in his office during his lunch break, without receiving the public. What does the neutrality principle say?",
+  "options_zh": [
+    "休息时可以，只要工作时保持中立",
+    "公务员任何时候都禁止，哪怕休息时",
+    "须先得到所有同事同意",
+    "只有把市政府关门时才可以"
+  ],
+  "options_en": [
+    "It is possible during his break, as long as he remains neutral while on duty",
+    "It is always forbidden for a public employee, even during a break",
+    "He must first get all his colleagues' agreement",
+    "He may do so only if he closes the town hall"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! During a break with no public, the employee regains freedom of conscience, without proselytising.\n\nB) ❌\nEN: Wrong. Neutrality applies while on duty; break time belongs to the employee's private life.\n\nC) ❌\nEN: Wrong. No colleague agreement is required for a private act during a break.\n\nD) ❌\nEN: Wrong. Closing the service is neither necessary nor allowed in order to pray."
+},
+{
+  "id": "si0250",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, mère d'élève portant un voile, accompagne bénévolement une sortie scolaire de l'école publique. Peut-elle participer ?",
+  "options": [
+    "Non, la laïcité interdit tout signe religieux pendant une sortie scolaire",
+    "Oui, les parents accompagnateurs ne sont pas soumis à la neutralité des agents",
+    "Oui, seulement si elle reste à l'arrière du groupe",
+    "Non, sauf autorisation écrite du préfet"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Non, la laïcité interdit tout signe religieux pendant une sortie scolaire - Faux. L'interdiction des signes ostensibles vise les élèves et les agents, pas les parents bénévoles.\n中：明显宗教标志禁令针对学生和工作人员，不是志愿家长。\n\n✅ B. Oui, les parents accompagnateurs ne sont pas soumis à la neutralité des agents - Correct ! Le Conseil d'État a jugé que les parents accompagnateurs ne sont pas des agents du service public.\n中：最高行政法院认定陪同家长不是公共服务工作人员。\n\n❌ C. Oui, seulement si elle reste à l'arrière du groupe - Faux. Aucune règle n'impose une place particulière dans le groupe.\n中：没有规则要求她站在队伍特定位置。\n\n❌ D. Non, sauf autorisation écrite du préfet - Faux. Aucune autorisation du préfet n'est nécessaire.\n中：不需要省长批准。",
+  "question_zh": "戴头巾的家长 Y 女士自愿陪同公立学校外出活动。她可以参加吗？",
+  "question_en": "Madame Y, a parent wearing a headscarf, volunteers to accompany a public school trip. May she take part?",
+  "options_zh": [
+    "不可以，世俗原则禁止外出活动有任何宗教标志",
+    "可以，陪同家长不受公务员中立义务约束",
+    "可以，但只能走在队伍后面",
+    "不可以，除非省长书面批准"
+  ],
+  "options_en": [
+    "No, secularism bans all religious symbols during a school trip",
+    "Yes, accompanying parents are not subject to employees' neutrality duty",
+    "Yes, only if she stays at the back of the group",
+    "No, unless the prefect gives written authorisation"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The ban on conspicuous symbols targets pupils and staff, not volunteer parents.\n\nB) ✅\nEN: Correct! The Conseil d'État ruled that accompanying parents are not public service employees.\n\nC) ❌\nEN: Wrong. No rule imposes a particular place in the group.\n\nD) ❌\nEN: Wrong. No prefect authorisation is needed."
+},
+{
+  "id": "si0251",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Une commune finance la réparation du toit d'une église classée monument historique, propriété de la commune. Est-ce contraire à la laïcité ?",
+  "options": [
+    "Oui, une commune ne peut jamais dépenser d'argent pour une église",
+    "Oui, sauf si l'église sert aussi de salle de concert",
+    "Non, entretenir un monument historique communal relève de la protection du patrimoine",
+    "Non, à condition de financer aussi tous les autres cultes"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Oui, une commune ne peut jamais dépenser d'argent pour une église - Faux. La loi de 1905 interdit de financer le culte, mais la commune propriétaire entretient son patrimoine.\n中：1905 年法禁止资助宗教活动，但作为业主的市镇要维护自己的遗产。\n\n❌ B. Oui, sauf si l'église sert aussi de salle de concert - Faux. L'usage en concert n'est pas la condition de légalité des travaux.\n中：是否用作音乐厅不是修缮合法的条件。\n\n✅ C. Non, entretenir un monument historique communal relève de la protection du patrimoine - Correct ! Les églises d'avant 1905 appartiennent souvent aux communes, qui doivent les entretenir.\n中：1905 年前的教堂多归市镇所有，市镇须负责维护。\n\n❌ D. Non, à condition de financer aussi tous les autres cultes - Faux. La laïcité n'impose pas de financer les cultes, au contraire.\n中：世俗原则不要求资助宗教，恰恰相反。",
+  "question_zh": "一个市镇出资修缮一座被列为历史古迹、归市镇所有的教堂屋顶。这违反世俗原则吗？",
+  "question_en": "A municipality funds roof repairs to a church listed as a historic monument and owned by the municipality. Is this contrary to secularism?",
+  "options_zh": [
+    "违反，市镇永远不能为教堂花钱",
+    "违反，除非教堂也用作音乐厅",
+    "不违反，维护市镇历史古迹属于保护文化遗产",
+    "不违反，条件是同时资助所有其他宗教"
+  ],
+  "options_en": [
+    "Yes, a municipality may never spend money on a church",
+    "Yes, unless the church is also used as a concert hall",
+    "No, maintaining a municipal historic monument is heritage protection",
+    "No, provided it also funds all other religions"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The 1905 law bans funding worship, but the owning municipality maintains its heritage.\n\nB) ❌\nEN: Wrong. Concert use is not the condition for lawful repairs.\n\nC) ✅\nEN: Correct! Pre-1905 churches often belong to municipalities, which must maintain them.\n\nD) ❌\nEN: Wrong. Secularism does not require funding religions, quite the opposite."
+},
+{
+  "id": "si0252",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z inscrit son fils dans une école privée sous contrat qui autorise les signes religieux discrets ou visibles. La loi de 2004 sur les signes ostensibles s'y applique-t-elle ?",
+  "options": [
+    "Oui, elle s'applique à toutes les écoles sans exception",
+    "Oui, mais seulement pour les enseignants",
+    "Non, car aucun règlement ne peut encadrer les signes religieux",
+    "Non, elle vise les écoles publiques ; l'école privée fixe ses règles dans son règlement"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Oui, elle s'applique à toutes les écoles sans exception - Faux. La loi du 15 mars 2004 vise les écoles, collèges et lycées publics.\n中：2004 年 3 月 15 日法针对公立中小学。\n\n❌ B. Oui, mais seulement pour les enseignants - Faux. La loi de 2004 concerne d'abord les élèves du public, pas seulement les enseignants.\n中：2004 年法主要针对公立学校学生，不只是教师。\n\n❌ C. Non, car aucun règlement ne peut encadrer les signes religieux - Faux. Un règlement intérieur peut encadrer la tenue, de façon proportionnée.\n中：校规可以适度规范着装。\n\n✅ D. Non, elle vise les écoles publiques ; l'école privée fixe ses règles dans son règlement - Correct ! Dans le privé sous contrat, le règlement intérieur peut encadrer les signes, dans le respect des libertés.\n中：签约私立学校校规可在尊重自由前提下规范宗教标志。",
+  "question_zh": "Z 先生把儿子送进一所签约私立学校，该校允许宗教标志。2004 年明显宗教标志法适用于该校吗？",
+  "question_en": "Monsieur Z enrols his son in a state-contracted private school that allows religious symbols. Does the 2004 law on conspicuous symbols apply there?",
+  "options_zh": [
+    "适用，所有学校无例外",
+    "适用，但只针对教师",
+    "不适用，因为任何校规都不能管宗教标志",
+    "不适用，该法针对公立学校；私立学校在校规中定规则"
+  ],
+  "options_en": [
+    "Yes, it applies to all schools without exception",
+    "Yes, but only for teachers",
+    "No, because no regulation may govern religious symbols",
+    "No, it targets public schools; the private school sets rules in its internal regulations"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The law of 15 March 2004 targets public schools.\n\nB) ❌\nEN: Wrong. The 2004 law mainly concerns public school pupils, not only teachers.\n\nC) ❌\nEN: Wrong. Internal rules may regulate dress proportionately.\n\nD) ✅\nEN: Correct! In contracted private schools, internal rules may govern symbols while respecting freedoms."
+},
+{
+  "id": "si0253",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, salariée d'une entreprise privée, demande un jour d'absence pour une fête religieuse qui n'est pas un jour férié. Que peut faire l'employeur ?",
+  "options": [
+    "Il peut refuser si l'organisation du travail l'exige, sans discriminer",
+    "Il doit toujours accorder ce jour, payé",
+    "Il peut refuser seulement aux salariés d'une religion précise",
+    "Il doit fermer l'entreprise ce jour-là"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Il peut refuser si l'organisation du travail l'exige, sans discriminer - Correct ! L'employeur peut accorder un congé ou un aménagement, ou refuser pour des raisons d'organisation.\n中：雇主可批准休假或调整安排，也可因工作安排拒绝。\n\n❌ B. Il doit toujours accorder ce jour, payé - Faux. Il n'existe pas de droit automatique à un jour d'absence pour fête religieuse dans le privé.\n中：私营部门没有宗教节日自动休假权。\n\n❌ C. Il peut refuser seulement aux salariés d'une religion précise - Faux. Refuser selon la religion serait une discrimination.\n中：按宗教区别拒绝是歧视。\n\n❌ D. Il doit fermer l'entreprise ce jour-là - Faux. Aucune obligation de fermeture n'existe.\n中：没有关门停业的义务。",
+  "question_zh": "私企员工 X 女士申请在非法定假日的宗教节日请假一天。雇主可以怎么做？",
+  "question_en": "Madame X, a private-sector employee, asks for a day off for a religious festival that is not a public holiday. What may the employer do?",
+  "options_zh": [
+    "如工作安排需要可以拒绝，但不能歧视",
+    "必须批准且带薪",
+    "只能拒绝某个特定宗教的员工",
+    "必须那天关门停业"
+  ],
+  "options_en": [
+    "It may refuse if work organisation requires it, without discriminating",
+    "It must always grant the day, paid",
+    "It may refuse only employees of one specific religion",
+    "It must close the business that day"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The employer may grant leave or an adjustment, or refuse for organisational reasons.\n\nB) ❌\nEN: Wrong. There is no automatic right to a day off for a religious festival in the private sector.\n\nC) ❌\nEN: Wrong. Refusing based on religion would be discrimination.\n\nD) ❌\nEN: Wrong. There is no obligation to close."
+},
+{
+  "id": "si0254",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z travaille dans une crèche municipale et veut porter un voile pendant l'accueil des enfants. Que dit la laïcité ?",
+  "options": [
+    "C'est autorisé car les enfants sont trop petits pour comprendre",
+    "C'est interdit : agent d'un service public, elle doit rester neutre pendant son service",
+    "C'est autorisé si les parents sont d'accord",
+    "C'est autorisé seulement le vendredi"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. C'est autorisé car les enfants sont trop petits pour comprendre - Faux. L'âge des enfants ne change pas l'obligation de neutralité de l'agent.\n中：孩子年龄不改变工作人员的中立义务。\n\n✅ B. C'est interdit : agent d'un service public, elle doit rester neutre pendant son service - Correct ! Les agents des services publics, y compris les crèches municipales, sont soumis à la neutralité.\n中：包括市立托儿所在内的公共服务工作人员都受中立义务约束。\n\n❌ C. C'est autorisé si les parents sont d'accord - Faux. L'accord des parents ne supprime pas la neutralité du service public.\n中：家长同意不能取消公共服务中立原则。\n\n❌ D. C'est autorisé seulement le vendredi - Faux. Aucune exception selon le jour de la semaine n'existe.\n中：不存在按星期几的例外。",
+  "question_zh": "Z 女士在市立托儿所工作，想在接待孩子时戴头巾。世俗原则怎么说？",
+  "question_en": "Madame Z works in a municipal nursery and wants to wear a headscarf while receiving children. What does secularism say?",
+  "options_zh": [
+    "可以，孩子太小不懂",
+    "不可以：她是公共服务工作人员，工作时须保持中立",
+    "家长同意就可以",
+    "只有周五可以"
+  ],
+  "options_en": [
+    "It is allowed because the children are too young to understand",
+    "It is forbidden: as a public service employee, she must remain neutral on duty",
+    "It is allowed if the parents agree",
+    "It is allowed only on Fridays"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The children's age does not change the employee's neutrality duty.\n\nB) ✅\nEN: Correct! Public service employees, including municipal nursery staff, are subject to neutrality.\n\nC) ❌\nEN: Wrong. Parental agreement does not remove public service neutrality.\n\nD) ❌\nEN: Wrong. There is no exception by day of the week."
+},
+{
+  "id": "si0255",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Une mairie loue sa salle des fêtes à des associations, mais refuse à une association religieuse au seul motif qu'elle est religieuse. Que dit la loi ?",
+  "options": [
+    "La mairie peut toujours refuser aux associations religieuses",
+    "La mairie doit d'abord demander l'avis du curé ou de l'imam",
+    "La mairie doit traiter les demandes selon des critères égaux, sans discrimination",
+    "La mairie peut refuser si la salle est gratuite"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La mairie peut toujours refuser aux associations religieuses - Faux. La laïcité n'autorise pas à exclure une association pour sa seule nature religieuse.\n中：世俗原则不允许仅因宗教性质排除协会。\n\n❌ B. La mairie doit d'abord demander l'avis du curé ou de l'imam - Faux. Aucun avis d'une autorité religieuse n'est requis.\n中：不需要征求宗教权威意见。\n\n✅ C. La mairie doit traiter les demandes selon des critères égaux, sans discrimination - Correct ! L'accès aux salles communales doit respecter l'égalité de traitement des associations.\n中：市镇礼堂使用须尊重协会平等待遇。\n\n❌ D. La mairie peut refuser si la salle est gratuite - Faux. La gratuité ne justifie pas une discrimination.\n中：免费不能成为歧视理由。",
+  "question_zh": "市政府把礼堂租给各协会，却仅因一个协会是宗教性质而拒绝。法律怎么说？",
+  "question_en": "A town hall rents its hall to associations but refuses a religious association solely because it is religious. What does the law say?",
+  "options_zh": [
+    "市政府永远可以拒绝宗教协会",
+    "市政府须先征求神父或伊玛目意见",
+    "市政府须按平等标准处理申请，不能歧视",
+    "礼堂免费时可以拒绝"
+  ],
+  "options_en": [
+    "The town hall may always refuse religious associations",
+    "The town hall must first ask the priest or imam",
+    "The town hall must handle requests by equal criteria, without discrimination",
+    "The town hall may refuse if the hall is free"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Secularism does not allow excluding an association for its religious nature alone.\n\nB) ❌\nEN: Wrong. No opinion from a religious authority is required.\n\nC) ✅\nEN: Correct! Access to municipal halls must respect equal treatment of associations.\n\nD) ❌\nEN: Wrong. Free use does not justify discrimination."
+},
+{
+  "id": "si0256",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y est témoin devant un tribunal. Il ne veut pas prêter serment sur un livre religieux. Que peut-il faire ?",
+  "options": [
+    "Il doit obligatoirement jurer sur un livre religieux",
+    "Il peut refuser de témoigner pour cette raison",
+    "Il doit payer une amende",
+    "Il peut prêter serment de dire la vérité, sans référence religieuse"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il doit obligatoirement jurer sur un livre religieux - Faux. Le serment judiciaire français est laïque.\n中：法国司法宣誓是世俗的。\n\n❌ B. Il peut refuser de témoigner pour cette raison - Faux. Refuser de témoigner sans motif légal peut être sanctionné.\n中：无合法理由拒绝作证可被处罚。\n\n❌ C. Il doit payer une amende - Faux. Aucune amende n'est due pour ce refus de formule religieuse.\n中：拒绝宗教措辞不罚款。\n\n✅ D. Il peut prêter serment de dire la vérité, sans référence religieuse - Correct ! Le témoin jure de dire toute la vérité, sans formule religieuse imposée.\n中：证人宣誓说出全部真相，不强制宗教措辞。",
+  "question_zh": "Y 先生在法庭作证，不想对着宗教书籍宣誓。他可以怎么做？",
+  "question_en": "Monsieur Y is a witness in court. He does not want to swear on a religious book. What can he do?",
+  "options_zh": [
+    "必须对着宗教书籍宣誓",
+    "可以因此拒绝作证",
+    "必须交罚款",
+    "可以宣誓说真话，不涉及宗教"
+  ],
+  "options_en": [
+    "He must swear on a religious book",
+    "He can refuse to testify for this reason",
+    "He must pay a fine",
+    "He can swear to tell the truth, without religious reference"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The French judicial oath is secular.\n\nB) ❌\nEN: Wrong. Refusing to testify without legal grounds can be sanctioned.\n\nC) ❌\nEN: Wrong. No fine is due for refusing a religious formula.\n\nD) ✅\nEN: Correct! The witness swears to tell the whole truth, with no imposed religious formula."
+},
+{
+  "id": "si0257",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, hospitalisée dans un hôpital public, demande des repas sans porc pour des raisons religieuses. Que doit faire l'hôpital ?",
+  "options": [
+    "Essayer de respecter ses convictions dans l'organisation des repas, sans obligation de menu religieux",
+    "Refuser, car l'hôpital public est laïque",
+    "Lui demander de sortir de l'hôpital pour manger",
+    "Lui servir du porc en lui disant que c'est du poulet"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Essayer de respecter ses convictions dans l'organisation des repas, sans obligation de menu religieux - Correct ! La charte du patient prévoit le respect des convictions, dans la mesure du possible.\n中：患者宪章规定在可能范围内尊重信仰。\n\n❌ B. Refuser, car l'hôpital public est laïque - Faux. La laïcité n'interdit pas de tenir compte des convictions des patients.\n中：世俗原则不禁止考虑患者的信仰。\n\n❌ C. Lui demander de sortir de l'hôpital pour manger - Faux. On ne fait pas sortir un patient pour ses repas.\n中：不能让患者出院吃饭。\n\n❌ D. Lui servir du porc en lui disant que c'est du poulet - Faux. Tromper la patiente serait contraire à l'éthique et à sa liberté de conscience.\n中：欺骗患者违背伦理和她的信仰自由。",
+  "question_zh": "X 女士在公立医院住院，因宗教原因要求无猪肉餐。医院应怎么做？",
+  "question_en": "Madame X, in a public hospital, asks for pork-free meals for religious reasons. What should the hospital do?",
+  "options_zh": [
+    "在配餐安排中尽量尊重她的信仰，但无义务提供宗教菜单",
+    "拒绝，因为公立医院是世俗的",
+    "让她出院去吃饭",
+    "给她猪肉却说是鸡肉"
+  ],
+  "options_en": [
+    "Try to respect her convictions in meal organisation, without an obligation to provide a religious menu",
+    "Refuse, because the public hospital is secular",
+    "Ask her to leave the hospital to eat",
+    "Serve her pork while saying it is chicken"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The patient charter provides for respecting convictions as far as possible.\n\nB) ❌\nEN: Wrong. Secularism does not forbid taking patients' convictions into account.\n\nC) ❌\nEN: Wrong. A patient is not sent out for meals.\n\nD) ❌\nEN: Wrong. Deceiving the patient would breach ethics and her freedom of conscience."
+},
+{
+  "id": "si0258",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, professeur d'histoire dans un collège public, explique en cours les grandes religions et leurs fêtes. Est-ce contraire à la laïcité ?",
+  "options": [
+    "Oui, on ne doit jamais parler de religion à l'école publique",
+    "Non, enseigner le fait religieux de façon neutre fait partie des programmes",
+    "Oui, sauf si tous les parents sont d'accord",
+    "Non, seulement s'il présente sa propre religion comme la meilleure"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Oui, on ne doit jamais parler de religion à l'école publique - Faux. La laïcité n'interdit pas l'enseignement du fait religieux.\n中：世俗原则不禁止讲授宗教知识。\n\n✅ B. Non, enseigner le fait religieux de façon neutre fait partie des programmes - Correct ! L'enseignement doit rester neutre et conforme aux programmes officiels.\n中：教学须保持中立并符合官方课程。\n\n❌ C. Oui, sauf si tous les parents sont d'accord - Faux. L'accord des parents n'est pas requis pour appliquer les programmes.\n中：执行课程不需要家长同意。\n\n❌ D. Non, seulement s'il présente sa propre religion comme la meilleure - Faux. Présenter une religion comme supérieure violerait la neutralité.\n中：把一种宗教说成优越违反中立。",
+  "question_zh": "Z 先生是公立初中历史老师，课堂上讲解各大宗教及其节日。这违反世俗原则吗？",
+  "question_en": "Monsieur Z, a history teacher in a public middle school, explains the major religions and their festivals in class. Is this contrary to secularism?",
+  "options_zh": [
+    "违反，公立学校永远不能谈宗教",
+    "不违反，以中立方式讲授宗教知识是课程内容",
+    "违反，除非所有家长同意",
+    "不违反，只要他把自己的宗教说成最好"
+  ],
+  "options_en": [
+    "Yes, religion must never be mentioned in public school",
+    "No, teaching about religions neutrally is part of the curriculum",
+    "Yes, unless all parents agree",
+    "No, only if he presents his own religion as the best"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Secularism does not forbid teaching about religions.\n\nB) ✅\nEN: Correct! Teaching must remain neutral and follow official curricula.\n\nC) ❌\nEN: Wrong. Parental agreement is not required to apply the curriculum.\n\nD) ❌\nEN: Wrong. Presenting one religion as superior would breach neutrality."
+},
+{
+  "id": "si0259",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, fonctionnaire, demande une autorisation d'absence pour une fête religieuse figurant sur la liste officielle des fêtes pouvant donner lieu à autorisation. Que peut faire son administration ?",
+  "options": [
+    "Elle doit toujours refuser au nom de la laïcité",
+    "Elle doit accorder un mois de congé",
+    "Elle peut accorder l'absence si le service le permet",
+    "Elle peut exiger une preuve de pratique religieuse régulière"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Elle doit toujours refuser au nom de la laïcité - Faux. Des autorisations d'absence pour fêtes religieuses existent dans la fonction publique.\n中：公务员制度中有宗教节日休假批准。\n\n❌ B. Elle doit accorder un mois de congé - Faux. Aucun mois de congé n'est prévu pour une fête.\n中：节日不给一个月假期。\n\n✅ C. Elle peut accorder l'absence si le service le permet - Correct ! L'autorisation est accordée sous réserve des nécessités du service.\n中：批准以不影响工作为前提。\n\n❌ D. Elle peut exiger une preuve de pratique religieuse régulière - Faux. L'administration n'a pas à contrôler la pratique religieuse de l'agent.\n中：单位无权检查工作人员的宗教实践。",
+  "question_zh": "公务员 Y 女士申请在官方可批准宗教节日清单中的节日休假。单位可以怎么做？",
+  "question_en": "Madame Y, a civil servant, requests leave for a religious festival on the official list of festivals that may give rise to authorisation. What may her administration do?",
+  "options_zh": [
+    "以世俗原则为由必须拒绝",
+    "必须批准一个月假期",
+    "如工作允许可以批准休假",
+    "可以要求证明她经常参加宗教活动"
+  ],
+  "options_en": [
+    "It must always refuse in the name of secularism",
+    "It must grant a month of leave",
+    "It may grant the absence if the service allows it",
+    "It may demand proof of regular religious practice"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Leave authorisations for religious festivals exist in the civil service.\n\nB) ❌\nEN: Wrong. No month of leave is provided for a festival.\n\nC) ✅\nEN: Correct! Authorisation is granted subject to service needs.\n\nD) ❌\nEN: Wrong. The administration must not monitor the employee's religious practice."
+},
+{
+  "id": "si0260",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Un maire veut installer une grande croix religieuse nouvelle sur la façade de la mairie. Que dit la loi de 1905 ?",
+  "options": [
+    "C'est autorisé si la majorité des habitants est d'accord",
+    "C'est autorisé seulement pendant les fêtes de Noël",
+    "C'est autorisé si la croix est payée par des dons privés",
+    "C'est interdit : aucun emblème religieux ne peut être apposé sur un bâtiment public"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. C'est autorisé si la majorité des habitants est d'accord - Faux. L'accord des habitants ne rend pas l'installation légale.\n中：居民同意不能使安装合法。\n\n❌ B. C'est autorisé seulement pendant les fêtes de Noël - Faux. Aucune exception pour Noël n'existe pour un emblème permanent.\n中：永久标志没有圣诞例外。\n\n❌ C. C'est autorisé si la croix est payée par des dons privés - Faux. Le financement privé ne change pas l'interdiction.\n中：私人出资不改变禁令。\n\n✅ D. C'est interdit : aucun emblème religieux ne peut être apposé sur un bâtiment public - Correct ! L'article 28 de la loi de 1905 interdit les emblèmes religieux sur les monuments et bâtiments publics.\n中：1905 年法第 28 条禁止公共建筑和纪念物上的宗教标志。",
+  "question_zh": "一位市长想在市政府外墙新装一个大十字架。1905 年法怎么说？",
+  "question_en": "A mayor wants to install a large new religious cross on the town hall façade. What does the 1905 law say?",
+  "options_zh": [
+    "多数居民同意就可以",
+    "只有圣诞节期间可以",
+    "私人捐款支付就可以",
+    "禁止：公共建筑上不能设置宗教标志"
+  ],
+  "options_en": [
+    "It is allowed if most residents agree",
+    "It is allowed only during Christmas",
+    "It is allowed if the cross is paid for by private donations",
+    "It is forbidden: no religious emblem may be placed on a public building"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Residents' agreement does not make the installation legal.\n\nB) ❌\nEN: Wrong. There is no Christmas exception for a permanent emblem.\n\nC) ❌\nEN: Wrong. Private funding does not change the ban.\n\nD) ✅\nEN: Correct! Article 28 of the 1905 law bans religious emblems on public monuments and buildings."
+},
+{
+  "id": "si0261",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Une association cultuelle demande à la mairie une subvention pour payer le salaire de son ministre du culte. Que doit répondre la mairie ?",
+  "options": [
+    "Elle doit refuser : les collectivités ne financent pas l'exercice d'un culte",
+    "Elle peut payer si l'association est ancienne",
+    "Elle peut payer la moitié du salaire",
+    "Elle doit organiser un référendum local"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Elle doit refuser : les collectivités ne financent pas l'exercice d'un culte - Correct ! L'article 2 de la loi de 1905 interdit de salarier ou subventionner un culte.\n中：1905 年法第 2 条禁止为宗教发薪或补贴。\n\n❌ B. Elle peut payer si l'association est ancienne - Faux. L'ancienneté de l'association ne crée pas de droit à subvention du culte.\n中：协会历史久不产生宗教补贴权。\n\n❌ C. Elle peut payer la moitié du salaire - Faux. Un financement partiel du culte reste interdit.\n中：部分资助宗教同样禁止。\n\n❌ D. Elle doit organiser un référendum local - Faux. Un référendum ne peut pas autoriser ce que la loi interdit.\n中：公投不能批准法律禁止的事。",
+  "question_zh": "一个宗教协会向市政府申请补贴支付其神职人员工资。市政府应如何答复？",
+  "question_en": "A religious association asks the town hall for a subsidy to pay its minister's salary. How must the town hall respond?",
+  "options_zh": [
+    "必须拒绝：地方政府不资助宗教活动",
+    "协会历史悠久就可以付",
+    "可以付一半工资",
+    "必须组织地方公投"
+  ],
+  "options_en": [
+    "It must refuse: local authorities do not fund the practice of a religion",
+    "It may pay if the association is long-standing",
+    "It may pay half the salary",
+    "It must organise a local referendum"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Article 2 of the 1905 law bans paying or subsidising a religion.\n\nB) ❌\nEN: Wrong. The association's age creates no right to worship subsidies.\n\nC) ❌\nEN: Wrong. Partial funding of worship remains forbidden.\n\nD) ❌\nEN: Wrong. A referendum cannot authorise what the law forbids."
+},
+{
+  "id": "si0262",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z, salariée en contact avec les clients, conteste la clause de neutralité de son entreprise privée qui interdit tout signe religieux visible au poste d'accueil. Que dit le droit ?",
+  "options": [
+    "Une entreprise privée ne peut jamais prévoir de clause de neutralité",
+    "La clause est possible si elle est justifiée par l'image de l'entreprise et proportionnée",
+    "La clause est valable seulement pour une religion précise",
+    "La salariée doit démissionner sans recours"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Une entreprise privée ne peut jamais prévoir de clause de neutralité - Faux. Le Code du travail permet une clause de neutralité encadrée.\n中：劳动法允许受规范的中立条款。\n\n✅ B. La clause est possible si elle est justifiée par l'image de l'entreprise et proportionnée - Correct ! La clause doit être générale, justifiée et proportionnée au but recherché.\n中：条款须普遍适用、有正当理由且适度。\n\n❌ C. La clause est valable seulement pour une religion précise - Faux. Viser une seule religion serait discriminatoire.\n中：只针对一种宗教是歧视。\n\n❌ D. La salariée doit démissionner sans recours - Faux. La salariée peut contester la clause devant le conseil de prud'hommes.\n中：员工可向劳动法庭质疑条款。",
+  "question_zh": "与客户接触的员工 Z 女士质疑私企中立条款，该条款禁止接待岗位佩戴明显宗教标志。法律怎么说？",
+  "question_en": "Madame Z, an employee in contact with clients, challenges her private employer's neutrality clause banning visible religious symbols at the reception desk. What does the law say?",
+  "options_zh": [
+    "私企永远不能设中立条款",
+    "如为企业形象且适度，条款可以成立",
+    "条款只针对某个宗教才有效",
+    "员工只能辞职无救济"
+  ],
+  "options_en": [
+    "A private company may never have a neutrality clause",
+    "The clause is possible if justified by the company's image and proportionate",
+    "The clause is valid only for one specific religion",
+    "The employee must resign with no remedy"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The Labour Code allows a regulated neutrality clause.\n\nB) ✅\nEN: Correct! The clause must be general, justified and proportionate.\n\nC) ❌\nEN: Wrong. Targeting one religion would be discriminatory.\n\nD) ❌\nEN: Wrong. The employee can challenge the clause before the labour court."
+},
+{
+  "id": "si0263",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X refuse que sa fille participe aux cours de natation mixtes de l'école publique pour des raisons religieuses. Que dit la loi ?",
+  "options": [
+    "Les parents peuvent toujours refuser un enseignement pour raison religieuse",
+    "La fille peut rester à la maison les jours de piscine",
+    "L'enseignement est obligatoire : l'élève doit participer aux activités prévues",
+    "L'école doit organiser des cours séparés filles-garçons"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Les parents peuvent toujours refuser un enseignement pour raison religieuse - Faux. La liberté de conscience ne permet pas de refuser les enseignements obligatoires.\n中：信仰自由不允许拒绝义务课程。\n\n❌ B. La fille peut rester à la maison les jours de piscine - Faux. L'absence sans motif légitime expose les parents à des sanctions.\n中：无正当理由缺席，家长可受处罚。\n\n✅ C. L'enseignement est obligatoire : l'élève doit participer aux activités prévues - Correct ! Les élèves doivent suivre l'ensemble des enseignements et activités scolaires.\n中：学生须参加全部课程和学校活动。\n\n❌ D. L'école doit organiser des cours séparés filles-garçons - Faux. L'école publique n'a pas à séparer filles et garçons pour un motif religieux.\n中：公立学校无须因宗教男女分开。",
+  "question_zh": "X 先生以宗教为由拒绝女儿参加公立学校男女混合游泳课。法律怎么说？",
+  "question_en": "Monsieur X refuses to let his daughter take part in mixed swimming lessons at public school for religious reasons. What does the law say?",
+  "options_zh": [
+    "家长永远可以以宗教为由拒绝课程",
+    "游泳日女儿可以留在家",
+    "教学是义务性的：学生须参加规定活动",
+    "学校必须男女分开上课"
+  ],
+  "options_en": [
+    "Parents may always refuse a lesson for religious reasons",
+    "The girl may stay home on swimming days",
+    "Teaching is compulsory: the pupil must take part in planned activities",
+    "The school must organise separate lessons for girls and boys"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Freedom of conscience does not allow refusing compulsory lessons.\n\nB) ❌\nEN: Wrong. Absence without legitimate reason exposes parents to sanctions.\n\nC) ✅\nEN: Correct! Pupils must follow all lessons and school activities.\n\nD) ❌\nEN: Wrong. Public school need not separate girls and boys for a religious reason."
+},
+{
+  "id": "si0264",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y et Monsieur Z veulent célébrer leur mariage religieux avant le mariage civil à la mairie. Que dit la loi ?",
+  "options": [
+    "C'est possible si le ministre du culte est d'accord",
+    "L'ordre n'a aucune importance en France",
+    "Le mariage religieux suffit, le civil est facultatif",
+    "Le mariage civil doit être célébré avant toute cérémonie religieuse"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. C'est possible si le ministre du culte est d'accord - Faux. Un ministre du culte qui célèbre avant le civil commet une infraction.\n中：神职人员在民事婚礼前主持宗教婚礼构成违法。\n\n❌ B. L'ordre n'a aucune importance en France - Faux. L'ordre est imposé par le Code civil et le Code pénal.\n中：顺序由民法典和刑法典规定。\n\n❌ C. Le mariage religieux suffit, le civil est facultatif - Faux. Sans mariage civil, le couple n'est pas marié aux yeux de la loi.\n中：没有民事婚礼，法律上不算结婚。\n\n✅ D. Le mariage civil doit être célébré avant toute cérémonie religieuse - Correct ! Seul le mariage civil a une valeur légale et il doit précéder la cérémonie religieuse.\n中：只有民事婚礼有法律效力，且须在宗教仪式之前。",
+  "question_zh": "Y 女士和 Z 先生想在市政府民事婚礼前先举行宗教婚礼。法律怎么说？",
+  "question_en": "Madame Y and Monsieur Z want to celebrate their religious marriage before the civil marriage at the town hall. What does the law say?",
+  "options_zh": [
+    "神职人员同意就可以",
+    "在法国顺序不重要",
+    "宗教婚礼就够，民事可选",
+    "民事婚礼必须在任何宗教仪式之前举行"
+  ],
+  "options_en": [
+    "It is possible if the minister agrees",
+    "The order does not matter in France",
+    "The religious marriage is enough, the civil one is optional",
+    "The civil marriage must be celebrated before any religious ceremony"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A minister who celebrates before the civil marriage commits an offence.\n\nB) ❌\nEN: Wrong. The order is imposed by the Civil and Penal Codes.\n\nC) ❌\nEN: Wrong. Without civil marriage, the couple is not married in law.\n\nD) ✅\nEN: Correct! Only civil marriage has legal value and it must precede the religious ceremony."
+},
+{
+  "id": "si0265",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Une annonce de location précise : « Pas d'enfants ». Madame X, mère de deux enfants, veut visiter l'appartement. Que dit la loi ?",
+  "options": [
+    "Refuser un locataire en raison de sa situation de famille est une discrimination interdite",
+    "Le propriétaire peut refuser les familles avec enfants",
+    "C'est autorisé si l'appartement est petit",
+    "C'est autorisé si l'annonce le précise clairement"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Refuser un locataire en raison de sa situation de famille est une discrimination interdite - Correct ! Le refus de location fondé sur la présence d'enfants est illégal.\n中：因有孩子拒绝出租违法。\n\n❌ B. Le propriétaire peut refuser les familles avec enfants - Faux. La situation de famille est un motif de discrimination interdit.\n中：家庭状况是禁止的歧视理由。\n\n❌ C. C'est autorisé si l'appartement est petit - Faux. La taille du logement ne justifie pas une exclusion générale des enfants.\n中：房子大小不能证明全面排除孩子合理。\n\n❌ D. C'est autorisé si l'annonce le précise clairement - Faux. Écrire l'interdiction dans l'annonce ne la rend pas légale.\n中：写进广告不使它合法。",
+  "question_zh": "一则租房广告写着「不要孩子」。两个孩子的母亲 X 女士想看房。法律怎么说？",
+  "question_en": "A rental advert states: 'No children'. Madame X, mother of two, wants to visit the flat. What does the law say?",
+  "options_zh": [
+    "因家庭状况拒绝租客是禁止的歧视",
+    "房东可以拒绝有孩子的家庭",
+    "房子小就可以",
+    "广告写清楚就可以"
+  ],
+  "options_en": [
+    "Refusing a tenant because of family situation is forbidden discrimination",
+    "The landlord may refuse families with children",
+    "It is allowed if the flat is small",
+    "It is allowed if the advert states it clearly"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Refusing to rent because of children is illegal.\n\nB) ❌\nEN: Wrong. Family situation is a forbidden ground of discrimination.\n\nC) ❌\nEN: Wrong. Flat size does not justify a blanket exclusion of children.\n\nD) ❌\nEN: Wrong. Writing it in the advert does not make it legal."
+},
+{
+  "id": "si0266",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z demande une assurance auto. L'assureur lui propose un tarif beaucoup plus élevé en raison de son origine supposée. Que dit la loi ?",
+  "options": [
+    "L'assureur fixe librement ses tarifs selon l'origine",
+    "Une différence de tarif fondée sur l'origine est une discrimination interdite",
+    "C'est autorisé pour les nouveaux clients",
+    "C'est autorisé si le tarif est affiché en agence"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'assureur fixe librement ses tarifs selon l'origine - Faux. L'origine ne peut pas fonder une différence de traitement dans l'accès aux services.\n中：出身不能作为服务待遇差异依据。\n\n✅ B. Une différence de tarif fondée sur l'origine est une discrimination interdite - Correct ! La discrimination dans la fourniture de biens et services est interdite.\n中：商品和服务提供中的歧视被禁止。\n\n❌ C. C'est autorisé pour les nouveaux clients - Faux. Être nouveau client ne justifie pas un tarif discriminatoire.\n中：新客户身份不能证明歧视性价格合理。\n\n❌ D. C'est autorisé si le tarif est affiché en agence - Faux. Afficher un tarif discriminatoire ne le rend pas légal.\n中：公示歧视性价格不使它合法。",
+  "question_zh": "Z 先生申请汽车保险，保险公司因其被推测的出身开出高得多价格。法律怎么说？",
+  "question_en": "Monsieur Z applies for car insurance. The insurer offers a much higher price because of his supposed origin. What does the law say?",
+  "options_zh": [
+    "保险公司可按出身自由定价",
+    "基于出身的价格差异是禁止的歧视",
+    "对新客户可以",
+    "价格在网点公示就可以"
+  ],
+  "options_en": [
+    "The insurer freely sets prices by origin",
+    "A price difference based on origin is forbidden discrimination",
+    "It is allowed for new customers",
+    "It is allowed if the price is displayed in the agency"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Origin cannot ground different treatment in access to services.\n\nB) ✅\nEN: Correct! Discrimination in providing goods and services is forbidden.\n\nC) ❌\nEN: Wrong. Being a new customer does not justify a discriminatory price.\n\nD) ❌\nEN: Wrong. Displaying a discriminatory price does not make it legal."
+},
+{
+  "id": "si0267",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y revient de congé maternité. Son employeur veut la placer sur un poste moins bien payé parce qu'elle a eu un enfant. Que dit la loi ?",
+  "options": [
+    "L'employeur peut toujours changer le poste après un congé maternité",
+    "Elle doit accepter si elle travaille à temps partiel",
+    "La salariée doit retrouver son poste ou un poste équivalent, sans baisse de salaire",
+    "L'employeur peut la licencier pendant le congé maternité"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'employeur peut toujours changer le poste après un congé maternité - Faux. Le retour de congé maternité est protégé par le Code du travail.\n中：产假归来受劳动法保护。\n\n❌ B. Elle doit accepter si elle travaille à temps partiel - Faux. Le temps partiel ne supprime pas cette protection.\n中：兼职不取消这项保护。\n\n✅ C. La salariée doit retrouver son poste ou un poste équivalent, sans baisse de salaire - Correct ! La rémunération et la qualification doivent être maintenues au retour.\n中：归来时薪酬和职级须保持。\n\n❌ D. L'employeur peut la licencier pendant le congé maternité - Faux. Le licenciement pendant le congé maternité est en principe interdit.\n中：产假期间原则上禁止解雇。",
+  "question_zh": "Y 女士产假归来，雇主因她生了孩子想把她调到低薪岗位。法律怎么说？",
+  "question_en": "Madame Y returns from maternity leave. Her employer wants to move her to a lower-paid post because she had a child. What does the law say?",
+  "options_zh": [
+    "产假后雇主永远可以换岗",
+    "她兼职就必须接受",
+    "员工应回到原岗或同等岗位，工资不降",
+    "产假期间雇主可以解雇她"
+  ],
+  "options_en": [
+    "The employer may always change the post after maternity leave",
+    "She must accept if she works part-time",
+    "She must return to her post or an equivalent one, without a pay cut",
+    "The employer may dismiss her during maternity leave"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Return from maternity leave is protected by the Labour Code.\n\nB) ❌\nEN: Wrong. Part-time work does not remove this protection.\n\nC) ✅\nEN: Correct! Pay and qualification must be maintained on return.\n\nD) ❌\nEN: Wrong. Dismissal during maternity leave is in principle forbidden."
+},
+{
+  "id": "si0268",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X se voit refuser l'entrée d'une boîte de nuit en raison de la couleur de sa peau. Que dit la loi ?",
+  "options": [
+    "Un établissement privé choisit librement ses clients",
+    "C'est autorisé le week-end",
+    "C'est autorisé si le videur reste poli",
+    "C'est une discrimination interdite, punie par la loi"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Un établissement privé choisit librement ses clients - Faux. Un lieu ouvert au public ne peut pas trier selon la couleur de peau.\n中：向公众开放场所不能按肤色筛选。\n\n❌ B. C'est autorisé le week-end - Faux. Le jour de la semaine ne change rien à l'interdiction.\n中：星期几不改变禁令。\n\n❌ C. C'est autorisé si le videur reste poli - Faux. La politesse du refus ne le rend pas légal.\n中：拒绝得有礼貌不使它合法。\n\n✅ D. C'est une discrimination interdite, punie par la loi - Correct ! Le refus d'accès fondé sur l'origine ou l'apparence est une discrimination.\n中：基于出身或外貌拒绝入内是歧视。",
+  "question_zh": "X 先生因肤色被夜总会拒绝入内。法律怎么说？",
+  "question_en": "Monsieur X is refused entry to a nightclub because of his skin colour. What does the law say?",
+  "options_zh": [
+    "私人场所可自由选择客人",
+    "周末可以",
+    "保安有礼貌就可以",
+    "这是禁止的歧视，法律处罚"
+  ],
+  "options_en": [
+    "A private establishment freely chooses its customers",
+    "It is allowed at weekends",
+    "It is allowed if the bouncer stays polite",
+    "It is forbidden discrimination, punished by law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. A place open to the public cannot select by skin colour.\n\nB) ❌\nEN: Wrong. The day of the week changes nothing.\n\nC) ❌\nEN: Wrong. A polite refusal is still illegal.\n\nD) ✅\nEN: Correct! Refusal of access based on origin or appearance is discrimination."
+},
+{
+  "id": "si0269",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z apprend que sa candidature a été écartée parce qu'elle habite un quartier défavorisé, alors que son profil correspond au poste. Que dit la loi ?",
+  "options": [
+    "Écarter un candidat en raison de son lieu de résidence est une discrimination interdite",
+    "L'employeur peut choisir selon le quartier des candidats",
+    "C'est autorisé si le trajet est long",
+    "C'est autorisé pour les postes en contact avec les clients"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Écarter un candidat en raison de son lieu de résidence est une discrimination interdite - Correct ! Le recrutement doit se fonder sur les compétences et l'aptitude au poste.\n中：招聘须基于能力和岗位胜任力。\n\n❌ B. L'employeur peut choisir selon le quartier des candidats - Faux. Le lieu de résidence est un motif de discrimination interdit au travail.\n中：居住地是工作中禁止的歧视理由。\n\n❌ C. C'est autorisé si le trajet est long - Faux. La distance du trajet ne justifie pas un tri selon le quartier.\n中：路程远不能证明按街区筛选合理。\n\n❌ D. C'est autorisé pour les postes en contact avec les clients - Faux. Aucune exception pour les postes en contact avec les clients n'existe.\n中：客户接触岗位没有例外。",
+  "question_zh": "Z 女士得知自己因住在贫困街区被淘汰，尽管条件符合岗位。法律怎么说？",
+  "question_en": "Madame Z learns her application was rejected because she lives in a disadvantaged neighbourhood, although her profile fits the job. What does the law say?",
+  "options_zh": [
+    "因居住地淘汰候选人是禁止的歧视",
+    "雇主可按候选人街区挑选",
+    "路程远就可以",
+    "客户接触岗位可以"
+  ],
+  "options_en": [
+    "Rejecting a candidate because of place of residence is forbidden discrimination",
+    "The employer may choose by candidates' neighbourhood",
+    "It is allowed if the commute is long",
+    "It is allowed for client-facing posts"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Recruitment must be based on skills and fitness for the post.\n\nB) ❌\nEN: Wrong. Place of residence is a forbidden ground of discrimination at work.\n\nC) ❌\nEN: Wrong. Commute distance does not justify sorting by neighbourhood.\n\nD) ❌\nEN: Wrong. There is no exception for client-facing posts."
+},
+{
+  "id": "si0270",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Une école refuse d'inscrire l'enfant de Madame X parce qu'il est en situation de handicap, sans chercher d'aménagement. Que dit la loi ?",
+  "options": [
+    "Une école peut toujours refuser un enfant handicapé",
+    "L'enfant a droit à la scolarisation ; l'école doit chercher les aménagements nécessaires",
+    "L'enfant doit obligatoirement aller dans un établissement spécialisé",
+    "Les parents doivent payer un enseignant supplémentaire"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Une école peut toujours refuser un enfant handicapé - Faux. Le handicap ne peut pas fonder un refus de scolarisation.\n中：残疾不能作为拒绝入学理由。\n\n✅ B. L'enfant a droit à la scolarisation ; l'école doit chercher les aménagements nécessaires - Correct ! La loi de 2005 pose le droit à la scolarisation en milieu ordinaire avec accompagnement.\n中：2005 年法确立在普通环境受教育并获陪伴的权利。\n\n❌ C. L'enfant doit obligatoirement aller dans un établissement spécialisé - Faux. L'orientation vers un établissement spécialisé n'est pas automatique.\n中：去特殊机构不是自动的。\n\n❌ D. Les parents doivent payer un enseignant supplémentaire - Faux. L'accompagnement relève des dispositifs publics, pas d'un paiement imposé aux parents.\n中：陪伴由公共机制承担，不是强加家长付费。",
+  "question_zh": "一所学校因 X 女士的孩子残疾而拒绝入学，也不寻找便利安排。法律怎么说？",
+  "question_en": "A school refuses to enrol Madame X's child because he has a disability, without seeking adjustments. What does the law say?",
+  "options_zh": [
+    "学校永远可以拒绝残疾孩子",
+    "孩子有受教育权；学校须寻找必要便利安排",
+    "孩子必须去特殊机构",
+    "家长须自费请额外教师"
+  ],
+  "options_en": [
+    "A school may always refuse a disabled child",
+    "The child has a right to schooling; the school must seek necessary adjustments",
+    "The child must go to a specialised institution",
+    "The parents must pay for an extra teacher"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Disability cannot ground refusal of schooling.\n\nB) ✅\nEN: Correct! The 2005 law establishes schooling in mainstream settings with support.\n\nC) ❌\nEN: Wrong. Placement in a specialised institution is not automatic.\n\nD) ❌\nEN: Wrong. Support comes from public schemes, not imposed parental payment."
+},
+{
+  "id": "si0271",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y prend un congé parental. À son retour, elle perd une prime accordée aux salariés présents sans interruption. Que dit le droit ?",
+  "options": [
+    "C'est toujours légal car elle était absente",
+    "C'est légal seulement pour les mères",
+    "Cela peut être une discrimination indirecte si la prime pénalise le congé parental sans justification",
+    "Elle doit rembourser les primes passées"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. C'est toujours légal car elle était absente - Faux. Une absence protégée ne peut pas être traitée comme une faute.\n中：受保护的休假不能当过错处理。\n\n❌ B. C'est légal seulement pour les mères - Faux. Le sexe ne rend pas la mesure légale.\n中：性别不使措施合法。\n\n✅ C. Cela peut être une discrimination indirecte si la prime pénalise le congé parental sans justification - Correct ! Un critère apparemment neutre qui désavantage les parents en congé doit être justifié objectivement.\n中：表面中立但不利育儿假父母的标准须有客观理由。\n\n❌ D. Elle doit rembourser les primes passées - Faux. Aucun remboursement des primes passées n'est dû pour ce motif.\n中：不因此退还过去奖金。",
+  "question_zh": "Y 女士休育儿假，归来后失去一项发给不间断在岗员工的奖金。法律怎么说？",
+  "question_en": "Madame Y takes parental leave. On return, she loses a bonus given to employees present without interruption. What does the law say?",
+  "options_zh": [
+    "永远合法，因为她缺席了",
+    "只对母亲合法",
+    "如奖金无正当理由惩罚育儿假，可能构成间接歧视",
+    "她须退还过去奖金"
+  ],
+  "options_en": [
+    "It is always legal because she was absent",
+    "It is legal only for mothers",
+    "It may be indirect discrimination if the bonus penalises parental leave without justification",
+    "She must repay past bonuses"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Protected leave cannot be treated as a fault.\n\nB) ❌\nEN: Wrong. Sex does not make the measure legal.\n\nC) ✅\nEN: Correct! An apparently neutral criterion disadvantaging parents on leave must be objectively justified.\n\nD) ❌\nEN: Wrong. No repayment of past bonuses is due for this reason."
+},
+{
+  "id": "si0272",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un coiffeur refuse de coiffer Monsieur Z parce qu'il est homosexuel. Que dit la loi ?",
+  "options": [
+    "Un commerçant choisit ses clients selon ses convictions",
+    "C'est autorisé si un autre salon est à proximité",
+    "C'est autorisé si le refus est discret",
+    "Refuser un service en raison de l'orientation sexuelle est une discrimination interdite"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Un commerçant choisit ses clients selon ses convictions - Faux. Les convictions du commerçant ne justifient pas un refus discriminatoire.\n中：商家信念不能证明歧视性拒绝合理。\n\n❌ B. C'est autorisé si un autre salon est à proximité - Faux. L'existence d'un autre salon ne rend pas le refus légal.\n中：有另一家店不使拒绝合法。\n\n❌ C. C'est autorisé si le refus est discret - Faux. Un refus discret reste une discrimination.\n中：低调拒绝仍是歧视。\n\n✅ D. Refuser un service en raison de l'orientation sexuelle est une discrimination interdite - Correct ! L'orientation sexuelle est un motif de discrimination interdit.\n中：性取向是禁止的歧视理由。",
+  "question_zh": "一位理发师因 Z 先生是同性恋而拒绝为他理发。法律怎么说？",
+  "question_en": "A hairdresser refuses to cut Monsieur Z's hair because he is homosexual. What does the law say?",
+  "options_zh": [
+    "商家可按信念选择客人",
+    "附近有另一家店就可以",
+    "拒绝得低调就可以",
+    "因性取向拒绝服务是禁止的歧视"
+  ],
+  "options_en": [
+    "A trader chooses customers according to his convictions",
+    "It is allowed if another salon is nearby",
+    "It is allowed if the refusal is discreet",
+    "Refusing a service because of sexual orientation is forbidden discrimination"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The trader's convictions do not justify a discriminatory refusal.\n\nB) ❌\nEN: Wrong. Another salon nearby does not make the refusal legal.\n\nC) ❌\nEN: Wrong. A discreet refusal is still discrimination.\n\nD) ✅\nEN: Correct! Sexual orientation is a forbidden ground of discrimination."
+},
+{
+  "id": "si0273",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un propriétaire exige de Madame X, locataire étrangère, deux garants, alors qu'il n'en demande qu'un aux locataires français. Que dit la loi ?",
+  "options": [
+    "Exiger des garanties supplémentaires en raison de la nationalité est discriminatoire",
+    "Le propriétaire peut exiger plus de garanties aux étrangers",
+    "C'est autorisé pour un premier logement en France",
+    "C'est autorisé si le loyer est élevé"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Exiger des garanties supplémentaires en raison de la nationalité est discriminatoire - Correct ! Les garanties demandées doivent être les mêmes pour tous, à situation comparable.\n中：同等情况下担保要求须一致。\n\n❌ B. Le propriétaire peut exiger plus de garanties aux étrangers - Faux. La nationalité ne peut pas fonder des conditions de location différentes.\n中：国籍不能作为不同租房条件依据。\n\n❌ C. C'est autorisé pour un premier logement en France - Faux. Un premier logement ne justifie pas un traitement selon la nationalité.\n中：第一次租房不能证明按国籍区别对待合理。\n\n❌ D. C'est autorisé si le loyer est élevé - Faux. Le montant du loyer ne justifie pas une discrimination.\n中：租金金额不能证明歧视合理。",
+  "question_zh": "房东要求外国租客 X 女士提供两个担保人，却只要求法国租客一个。法律怎么说？",
+  "question_en": "A landlord requires Madame X, a foreign tenant, to provide two guarantors, while asking French tenants for only one. What does the law say?",
+  "options_zh": [
+    "因国籍要求额外担保是歧视",
+    "房东可向外国人要求更多担保",
+    "在法国第一次租房可以",
+    "租金高就可以"
+  ],
+  "options_en": [
+    "Requiring extra guarantees because of nationality is discriminatory",
+    "The landlord may require more guarantees from foreigners",
+    "It is allowed for a first home in France",
+    "It is allowed if the rent is high"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Guarantees required must be the same for all in comparable situations.\n\nB) ❌\nEN: Wrong. Nationality cannot ground different rental conditions.\n\nC) ❌\nEN: Wrong. A first home does not justify nationality-based treatment.\n\nD) ❌\nEN: Wrong. Rent level does not justify discrimination."
+},
+{
+  "id": "si0274",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Une entreprise utilise un logiciel qui écarte automatiquement les CV dont le nom « sonne étranger ». L'entreprise dit que c'est la machine qui décide. Que dit la loi ?",
+  "options": [
+    "L'entreprise n'est pas responsable des décisions du logiciel",
+    "L'entreprise reste responsable : ce tri est une discrimination à l'embauche",
+    "C'est autorisé si le logiciel est vendu par une société étrangère",
+    "C'est autorisé pour les candidatures spontanées"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'entreprise n'est pas responsable des décisions du logiciel - Faux. L'employeur répond des outils de recrutement qu'il utilise.\n中：雇主对所用招聘工具负责。\n\n✅ B. L'entreprise reste responsable : ce tri est une discrimination à l'embauche - Correct ! Écarter selon le nom ou l'origine supposée est une discrimination, même automatisée.\n中：按名字或推测出身淘汰是歧视，哪怕自动化。\n\n❌ C. C'est autorisé si le logiciel est vendu par une société étrangère - Faux. L'origine du logiciel ne change rien à la responsabilité.\n中：软件来源不改变责任。\n\n❌ D. C'est autorisé pour les candidatures spontanées - Faux. Toutes les candidatures sont protégées contre la discrimination.\n中：所有求职都受反歧视保护。",
+  "question_zh": "一家企业用软件自动淘汰名字「听起来像外国人」的简历，企业说机器决定的。法律怎么说？",
+  "question_en": "A company uses software that automatically rejects CVs whose name 'sounds foreign'. The company says the machine decides. What does the law say?",
+  "options_zh": [
+    "企业不对软件决定负责",
+    "企业仍负责：这种筛选是招聘歧视",
+    "软件是外国公司卖的就可以",
+    "主动投递的简历可以"
+  ],
+  "options_en": [
+    "The company is not responsible for the software's decisions",
+    "The company remains responsible: this sorting is hiring discrimination",
+    "It is allowed if the software is sold by a foreign firm",
+    "It is allowed for unsolicited applications"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The employer is responsible for the recruitment tools it uses.\n\nB) ✅\nEN: Correct! Rejecting by name or supposed origin is discrimination, even automated.\n\nC) ❌\nEN: Wrong. The software's origin changes nothing about responsibility.\n\nD) ❌\nEN: Wrong. All applications are protected against discrimination."
+},
+{
+  "id": "si0275",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y, en arrêt maladie de longue durée, est licencié au seul motif qu'il est malade. Que dit la loi ?",
+  "options": [
+    "Un employeur peut toujours licencier un salarié malade",
+    "C'est autorisé après un mois d'arrêt",
+    "Licencier en raison de l'état de santé est en principe interdit",
+    "C'est autorisé si l'entreprise est petite"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Un employeur peut toujours licencier un salarié malade - Faux. L'état de santé est un motif de discrimination interdit.\n中：健康状况是禁止的歧视理由。\n\n❌ B. C'est autorisé après un mois d'arrêt - Faux. La durée d'un mois ne rend pas le licenciement automatique.\n中：一个月期限不使解雇自动合法。\n\n✅ C. Licencier en raison de l'état de santé est en principe interdit - Correct ! Seules des situations précises, comme l'inaptitude constatée, peuvent conduire à une rupture encadrée.\n中：只有经认定的不适岗等特定情形才可依法解除。\n\n❌ D. C'est autorisé si l'entreprise est petite - Faux. La taille de l'entreprise ne supprime pas la protection.\n中：企业规模不取消保护。",
+  "question_zh": "长期病假的 Y 先生仅因生病被解雇。法律怎么说？",
+  "question_en": "Monsieur Y, on long-term sick leave, is dismissed solely because he is ill. What does the law say?",
+  "options_zh": [
+    "雇主永远可以解雇生病员工",
+    "病假一个月后可以",
+    "因健康状况解雇原则上禁止",
+    "企业小就可以"
+  ],
+  "options_en": [
+    "An employer may always dismiss a sick employee",
+    "It is allowed after one month of leave",
+    "Dismissal because of health status is in principle forbidden",
+    "It is allowed if the company is small"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Health status is a forbidden ground of discrimination.\n\nB) ❌\nEN: Wrong. One month does not make dismissal automatic.\n\nC) ✅\nEN: Correct! Only specific situations, such as established unfitness, can lead to a regulated termination.\n\nD) ❌\nEN: Wrong. Company size does not remove protection."
+},
+{
+  "id": "si0276",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un club de football refuse d'inscrire la fille de Madame Z dans l'équipe des enfants de 8 ans parce que « le football est un sport de garçons ». Que dit la loi ?",
+  "options": [
+    "Un club privé peut réserver un sport aux garçons",
+    "C'est autorisé si l'équipe est complète de garçons",
+    "C'est autorisé avec l'accord des autres parents",
+    "Refuser une enfant en raison de son sexe est une discrimination"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Un club privé peut réserver un sport aux garçons - Faux. Le sport des enfants doit être ouvert sans discrimination de sexe.\n中：儿童体育应不分性别开放。\n\n❌ B. C'est autorisé si l'équipe est complète de garçons - Faux. Une équipe pleine se gère par des critères neutres, pas par le sexe.\n中：队伍满员用中立标准处理，不按性别。\n\n❌ C. C'est autorisé avec l'accord des autres parents - Faux. L'accord des parents ne rend pas la discrimination légale.\n中：家长同意不使歧视合法。\n\n✅ D. Refuser une enfant en raison de son sexe est une discrimination - Correct ! Le sexe ne peut pas fonder un refus d'inscription dans ce cas.\n中：此情形性别不能作为拒绝报名理由。",
+  "question_zh": "一家足球俱乐部以「足球是男孩运动」拒绝 Z 女士的女儿加入 8 岁儿童队。法律怎么说？",
+  "question_en": "A football club refuses to enrol Madame Z's daughter in the under-8 team because 'football is a boys' sport'. What does the law say?",
+  "options_zh": [
+    "私人俱乐部可把运动只留给男孩",
+    "队伍已满男孩就可以",
+    "其他家长同意就可以",
+    "因性别拒绝孩子是歧视"
+  ],
+  "options_en": [
+    "A private club may reserve a sport for boys",
+    "It is allowed if the team is full of boys",
+    "It is allowed with other parents' agreement",
+    "Refusing a child because of her sex is discrimination"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Children's sport must be open without sex discrimination.\n\nB) ❌\nEN: Wrong. A full team is managed by neutral criteria, not sex.\n\nC) ❌\nEN: Wrong. Parental agreement does not make discrimination legal.\n\nD) ✅\nEN: Correct! Sex cannot ground refusal of enrolment in this case."
+},
+{
+  "id": "si0277",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un propriétaire demande à une agence immobilière de ne lui présenter que des locataires « d'origine européenne ». L'agence accepte. Que dit la loi ?",
+  "options": [
+    "Le propriétaire et l'agence commettent une discrimination interdite",
+    "L'agence doit obéir à son client propriétaire",
+    "C'est autorisé si rien n'est écrit",
+    "C'est autorisé pour les logements meublés"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Le propriétaire et l'agence commettent une discrimination interdite - Correct ! Trier les locataires selon l'origine est illégal pour le propriétaire comme pour l'agence.\n中：按出身筛选租客对房东和中介都违法。\n\n❌ B. L'agence doit obéir à son client propriétaire - Faux. L'ordre discriminatoire d'un client ne doit pas être exécuté.\n中：客户的歧视指令不能执行。\n\n❌ C. C'est autorisé si rien n'est écrit - Faux. L'absence d'écrit ne rend pas la pratique légale.\n中：没写下来不使做法合法。\n\n❌ D. C'est autorisé pour les logements meublés - Faux. Les meublés sont soumis aux mêmes interdictions.\n中：家具房受同样禁令约束。",
+  "question_zh": "房东要求中介只介绍「欧洲出身」的租客，中介同意。法律怎么说？",
+  "question_en": "A landlord asks an estate agency to present only tenants 'of European origin'. The agency agrees. What does the law say?",
+  "options_zh": [
+    "房东和中介都构成禁止的歧视",
+    "中介须服从房东客户",
+    "不写下来就可以",
+    "家具房可以"
+  ],
+  "options_en": [
+    "The landlord and the agency commit forbidden discrimination",
+    "The agency must obey its landlord client",
+    "It is allowed if nothing is written",
+    "It is allowed for furnished housing"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Sorting tenants by origin is illegal for landlord and agency alike.\n\nB) ❌\nEN: Wrong. A client's discriminatory instruction must not be carried out.\n\nC) ❌\nEN: Wrong. Absence of writing does not make the practice legal.\n\nD) ❌\nEN: Wrong. Furnished housing is subject to the same bans."
+},
+{
+  "id": "si0278",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, aveugle, se voit refuser l'entrée d'un restaurant parce qu'elle est accompagnée de son chien guide. Que dit la loi ?",
+  "options": [
+    "Les chiens sont toujours interdits dans les restaurants",
+    "Le chien guide doit être accepté : le refus est discriminatoire",
+    "Elle doit laisser son chien dehors et entrer seule",
+    "Le restaurant peut exiger un supplément"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Les chiens sont toujours interdits dans les restaurants - Faux. Les chiens guides bénéficient d'une exception d'accès aux lieux publics.\n中：导盲犬享有进入公共场所的例外。\n\n✅ B. Le chien guide doit être accepté : le refus est discriminatoire - Correct ! Refuser un chien guide porte atteinte aux droits de la personne handicapée.\n中：拒绝导盲犬侵害残疾人权利。\n\n❌ C. Elle doit laisser son chien dehors et entrer seule - Faux. Elle n'a pas à se séparer de son chien guide.\n中：她无须与导盲犬分开。\n\n❌ D. Le restaurant peut exiger un supplément - Faux. Aucun supplément ne peut être exigé pour le chien guide.\n中：导盲犬不能收额外费用。",
+  "question_zh": "盲人 X 女士因带导盲犬被餐厅拒绝入内。法律怎么说？",
+  "question_en": "Madame X, who is blind, is refused entry to a restaurant because she is with her guide dog. What does the law say?",
+  "options_zh": [
+    "餐厅永远禁止狗",
+    "导盲犬须被接受：拒绝是歧视",
+    "她须把狗留在外面独自进去",
+    "餐厅可收额外费用"
+  ],
+  "options_en": [
+    "Dogs are always banned in restaurants",
+    "The guide dog must be accepted: refusal is discriminatory",
+    "She must leave her dog outside and enter alone",
+    "The restaurant may charge a supplement"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Guide dogs benefit from an access exception to public places.\n\nB) ✅\nEN: Correct! Refusing a guide dog infringes the disabled person's rights.\n\nC) ❌\nEN: Wrong. She need not part from her guide dog.\n\nD) ❌\nEN: Wrong. No supplement may be charged for the guide dog."
+},
+{
+  "id": "si0279",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Une annonce d'emploi précise : « Candidats de moins de 25 ans uniquement », sans lien avec les exigences du poste. Que dit la loi ?",
+  "options": [
+    "L'employeur fixe librement l'âge de ses salariés",
+    "C'est autorisé pour les emplois saisonniers",
+    "C'est une discrimination fondée sur l'âge, interdite sans justification objective",
+    "C'est autorisé si le salaire est faible"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'employeur fixe librement l'âge de ses salariés - Faux. L'âge est un motif de discrimination interdit au travail.\n中：年龄是工作中禁止的歧视理由。\n\n❌ B. C'est autorisé pour les emplois saisonniers - Faux. Le caractère saisonnier ne justifie pas à lui seul une limite d'âge.\n中：季节性本身不能证明年龄限制合理。\n\n✅ C. C'est une discrimination fondée sur l'âge, interdite sans justification objective - Correct ! Une limite d'âge doit être objectivement justifiée par le poste.\n中：年龄限制须由岗位客观证明。\n\n❌ D. C'est autorisé si le salaire est faible - Faux. Le niveau de salaire ne rend pas la discrimination légale.\n中：工资水平不使歧视合法。",
+  "question_zh": "一则招聘广告写「只限 25 岁以下」，与岗位要求无关。法律怎么说？",
+  "question_en": "A job advert states: 'Candidates under 25 only', unrelated to the job's requirements. What does the law say?",
+  "options_zh": [
+    "雇主可自由定员工年龄",
+    "季节性工作可以",
+    "这是基于年龄的歧视，无客观理由禁止",
+    "工资低就可以"
+  ],
+  "options_en": [
+    "The employer freely sets employees' age",
+    "It is allowed for seasonal jobs",
+    "It is age discrimination, forbidden without objective justification",
+    "It is allowed if the pay is low"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Age is a forbidden ground of discrimination at work.\n\nB) ❌\nEN: Wrong. Seasonal work alone does not justify an age limit.\n\nC) ✅\nEN: Correct! An age limit must be objectively justified by the post.\n\nD) ❌\nEN: Wrong. Pay level does not make discrimination legal."
+},
+{
+  "id": "si0280",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Des collègues se moquent chaque jour de l'accent de Monsieur Z et l'excluent des pauses. Il en parle à son employeur, qui ne fait rien. Que dit la loi ?",
+  "options": [
+    "Ce sont de simples plaisanteries sans conséquence",
+    "Monsieur Z doit changer d'accent",
+    "L'employeur ne peut intervenir qu'après un an",
+    "Ce sont des faits de harcèlement discriminatoire ; l'employeur doit agir"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Ce sont de simples plaisanteries sans conséquence - Faux. Des moqueries répétées liées à l'origine peuvent constituer un harcèlement.\n中：与出身相关的反复嘲笑可构成骚扰。\n\n❌ B. Monsieur Z doit changer d'accent - Faux. La victime n'a pas à changer son accent.\n中：受害者无须改变口音。\n\n❌ C. L'employeur ne peut intervenir qu'après un an - Faux. L'intervention doit être rapide, sans délai d'un an.\n中：须迅速介入，不等一年。\n\n✅ D. Ce sont des faits de harcèlement discriminatoire ; l'employeur doit agir - Correct ! L'employeur a une obligation de prévention et doit faire cesser ces agissements.\n中：雇主有预防义务，须制止这些行为。",
+  "question_zh": "同事每天嘲笑 Z 先生的口音并排斥他休息，他告诉雇主，雇主无动于衷。法律怎么说？",
+  "question_en": "Colleagues mock Monsieur Z's accent daily and exclude him from breaks. He tells his employer, who does nothing. What does the law say?",
+  "options_zh": [
+    "只是玩笑无后果",
+    "Z 先生应改变口音",
+    "雇主一年后才能介入",
+    "这是歧视性骚扰；雇主须采取行动"
+  ],
+  "options_en": [
+    "These are mere jokes with no consequence",
+    "Monsieur Z must change his accent",
+    "The employer may intervene only after a year",
+    "This is discriminatory harassment; the employer must act"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Repeated mockery linked to origin can constitute harassment.\n\nB) ❌\nEN: Wrong. The victim need not change his accent.\n\nC) ❌\nEN: Wrong. Intervention must be prompt, with no one-year delay.\n\nD) ✅\nEN: Correct! The employer must prevent and stop such behaviour."
+},
+{
+  "id": "si0281",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X veut faire travailler son fils de 14 ans la nuit dans son restaurant pendant les vacances. Que dit la loi ?",
+  "options": [
+    "Le travail des mineurs est strictement encadré et le travail de nuit leur est en principe interdit",
+    "Un parent peut faire travailler son enfant comme il veut",
+    "C'est autorisé pendant les vacances scolaires",
+    "C'est autorisé si l'enfant est d'accord"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Le travail des mineurs est strictement encadré et le travail de nuit leur est en principe interdit - Correct ! L'âge, les horaires et la nature des travaux des mineurs sont encadrés par le Code du travail.\n中：未成年人年龄、工时和工作性质由劳动法规范。\n\n❌ B. Un parent peut faire travailler son enfant comme il veut - Faux. L'autorité parentale ne supprime pas les règles de protection des mineurs.\n中：亲权不取消未成年人保护规则。\n\n❌ C. C'est autorisé pendant les vacances scolaires - Faux. Les vacances ne suppriment pas l'interdiction du travail de nuit.\n中：假期不取消夜班禁令。\n\n❌ D. C'est autorisé si l'enfant est d'accord - Faux. L'accord de l'enfant ne rend pas le travail légal.\n中：孩子同意不使工作合法。",
+  "question_zh": "X 先生想让 14 岁儿子假期在自家餐馆上夜班。法律怎么说？",
+  "question_en": "Monsieur X wants his 14-year-old son to work nights in his restaurant during the holidays. What does the law say?",
+  "options_zh": [
+    "未成年人工作严格规范，原则上禁止夜班",
+    "家长可随意让孩子工作",
+    "学校假期可以",
+    "孩子同意就可以"
+  ],
+  "options_en": [
+    "Minors' work is strictly regulated and night work is in principle forbidden for them",
+    "A parent may make his child work as he wishes",
+    "It is allowed during school holidays",
+    "It is allowed if the child agrees"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Minors' age, hours and type of work are regulated by the Labour Code.\n\nB) ❌\nEN: Wrong. Parental authority does not remove child protection rules.\n\nC) ❌\nEN: Wrong. Holidays do not remove the night-work ban.\n\nD) ❌\nEN: Wrong. The child's agreement does not make the work legal."
+},
+{
+  "id": "si0282",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y refuse de faire vacciner son enfant contre les maladies pour lesquelles la vaccination est obligatoire avant l'entrée à l'école. Que dit la loi ?",
+  "options": [
+    "Les parents décident librement de toutes les vaccinations",
+    "Les vaccinations obligatoires conditionnent l'admission en collectivité, sauf contre-indication médicale",
+    "L'enfant peut entrer à l'école sans aucun vaccin",
+    "Seul le maire peut décider"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Les parents décident librement de toutes les vaccinations - Faux. Certaines vaccinations sont obligatoires pour les enfants.\n中：某些疫苗对儿童是强制的。\n\n✅ B. Les vaccinations obligatoires conditionnent l'admission en collectivité, sauf contre-indication médicale - Correct ! L'admission en crèche ou à l'école suppose les vaccinations obligatoires à jour.\n中：入托或入学须强制疫苗齐全。\n\n❌ C. L'enfant peut entrer à l'école sans aucun vaccin - Faux. Sans vaccination obligatoire ni contre-indication, l'admission peut être refusée.\n中：无强制疫苗又无禁忌，可拒绝入学。\n\n❌ D. Seul le maire peut décider - Faux. La décision relève de la loi et du médecin, pas du maire seul.\n中：决定由法律和医生作出，不是市长一人。",
+  "question_zh": "Y 女士拒绝给孩子接种入学前强制疫苗。法律怎么说？",
+  "question_en": "Madame Y refuses to vaccinate her child against diseases for which vaccination is compulsory before school entry. What does the law say?",
+  "options_zh": [
+    "家长可自由决定所有疫苗",
+    "强制疫苗是入集体机构条件，医学禁忌除外",
+    "孩子不打疫苗也能入学",
+    "只有市长能决定"
+  ],
+  "options_en": [
+    "Parents freely decide all vaccinations",
+    "Compulsory vaccinations condition admission to collective settings, except medical contraindication",
+    "The child may enter school with no vaccine",
+    "Only the mayor may decide"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Certain vaccinations are compulsory for children.\n\nB) ✅\nEN: Correct! Admission to nursery or school requires compulsory vaccinations up to date.\n\nC) ❌\nEN: Wrong. Without compulsory vaccination or contraindication, admission may be refused.\n\nD) ❌\nEN: Wrong. The decision rests on law and the doctor, not the mayor alone."
+},
+{
+  "id": "si0283",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z fait des travaux très bruyants chez lui tous les dimanches dès 6 heures, malgré un arrêté municipal qui les interdit à ces horaires. Que peut faire sa voisine Madame X ?",
+  "options": [
+    "Détruire les outils de Monsieur Z",
+    "Faire encore plus de bruit en représailles",
+    "Saisir la mairie ou la police municipale pour faire respecter l'arrêté",
+    "Rien, chacun fait ce qu'il veut chez lui"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Détruire les outils de Monsieur Z - Faux. Se faire justice soi-même est interdit.\n中：私下报复被禁止。\n\n❌ B. Faire encore plus de bruit en représailles - Faux. Les représailles sonores sont elles-mêmes punissables.\n中：报复性噪音本身可处罚。\n\n✅ C. Saisir la mairie ou la police municipale pour faire respecter l'arrêté - Correct ! Les arrêtés municipaux sur le bruit doivent être respectés et peuvent être sanctionnés.\n中：市政噪音令须遵守，违反可处罚。\n\n❌ D. Rien, chacun fait ce qu'il veut chez lui - Faux. La liberté chez soi s'arrête aux troubles de voisinage.\n中：在家自由止于邻里滋扰。",
+  "question_zh": "Z 先生不顾市政令禁止，每周日 6 点起在家大声施工。邻居 X 女士可以怎么做？",
+  "question_en": "Monsieur Z does very noisy work at home every Sunday from 6 a.m., despite a municipal order banning it at those times. What can his neighbour Madame X do?",
+  "options_zh": [
+    "毁掉 Z 先生的工具",
+    "报复性制造更大噪音",
+    "找市政府或市政警察执行法令",
+    "什么都不能做，在家想怎样就怎样"
+  ],
+  "options_en": [
+    "Destroy Monsieur Z's tools",
+    "Make even more noise in retaliation",
+    "Contact the town hall or municipal police to enforce the order",
+    "Nothing, everyone does as they please at home"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Taking the law into one's own hands is forbidden.\n\nB) ❌\nEN: Wrong. Retaliatory noise is itself punishable.\n\nC) ✅\nEN: Correct! Municipal noise orders must be respected and can be sanctioned.\n\nD) ❌\nEN: Wrong. Freedom at home stops at neighbourhood disturbance."
+},
+{
+  "id": "si0284",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X publie sur un réseau social la photo de l'enfant de sa voisine sans l'accord des parents. Que dit la loi ?",
+  "options": [
+    "Une photo prise dans la rue peut toujours être publiée",
+    "C'est autorisé si la photo est jolie",
+    "C'est autorisé si l'enfant sourit",
+    "Publier l'image d'un enfant sans l'accord des parents porte atteinte à son droit à l'image"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Une photo prise dans la rue peut toujours être publiée - Faux. Le lieu de la prise de vue ne supprime pas le droit à l'image.\n中：拍摄地点不取消肖像权。\n\n❌ B. C'est autorisé si la photo est jolie - Faux. La qualité de la photo ne rend pas la publication légale.\n中：照片质量不使发布合法。\n\n❌ C. C'est autorisé si l'enfant sourit - Faux. Le sourire de l'enfant ne vaut pas consentement des parents.\n中：孩子微笑不等于家长同意。\n\n✅ D. Publier l'image d'un enfant sans l'accord des parents porte atteinte à son droit à l'image - Correct ! L'accord des titulaires de l'autorité parentale est nécessaire pour diffuser l'image d'un mineur.\n中：传播未成年人照片须亲权人同意。",
+  "question_zh": "X 女士未经家长同意在社交网络发布邻居孩子的照片。法律怎么说？",
+  "question_en": "Madame X posts a photo of her neighbour's child on social media without the parents' agreement. What does the law say?",
+  "options_zh": [
+    "街上拍的照片永远可以发布",
+    "照片好看就可以",
+    "孩子在笑就可以",
+    "未经家长同意发布孩子照片侵犯其肖像权"
+  ],
+  "options_en": [
+    "A photo taken in the street may always be posted",
+    "It is allowed if the photo is pretty",
+    "It is allowed if the child is smiling",
+    "Posting a child's image without parental agreement infringes the child's image rights"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Where the photo was taken does not remove image rights.\n\nB) ❌\nEN: Wrong. Photo quality does not make posting legal.\n\nC) ❌\nEN: Wrong. The child's smile is not parental consent.\n\nD) ✅\nEN: Correct! Parental authority holders' agreement is needed to share a minor's image."
+},
+{
+  "id": "si0285",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y, salarié, signale à sa direction des faits de corruption dans son entreprise. Son employeur le menace de licenciement pour cette alerte. Que dit la loi ?",
+  "options": [
+    "Le lanceur d'alerte de bonne foi est protégé contre les représailles",
+    "Un salarié ne doit jamais signaler les fautes de son entreprise",
+    "Il peut être licencié s'il a parlé à un journaliste",
+    "Il doit d'abord démissionner pour alerter"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Le lanceur d'alerte de bonne foi est protégé contre les représailles - Correct ! La loi protège les lanceurs d'alerte contre le licenciement et les sanctions.\n中：法律保护举报人免遭解雇和处罚。\n\n❌ B. Un salarié ne doit jamais signaler les fautes de son entreprise - Faux. Signaler des faits graves de bonne foi est un droit protégé.\n中：善意举报严重事实是受保护权利。\n\n❌ C. Il peut être licencié s'il a parlé à un journaliste - Faux. La protection peut aussi couvrir une divulgation publique dans des conditions prévues par la loi.\n中：在法定条件下公开披露也可受保护。\n\n❌ D. Il doit d'abord démissionner pour alerter - Faux. Aucune démission préalable n'est exigée.\n中：不要求先辞职。",
+  "question_zh": "员工 Y 先生向管理层举报企业腐败，雇主威胁因举报解雇他。法律怎么说？",
+  "question_en": "Monsieur Y, an employee, reports corruption in his company to management. His employer threatens to dismiss him for this alert. What does the law say?",
+  "options_zh": [
+    "善意举报人受保护，免遭报复",
+    "员工永远不应举报企业过错",
+    "他跟记者说了就可以解雇",
+    "他须先辞职才能举报"
+  ],
+  "options_en": [
+    "A good-faith whistleblower is protected against retaliation",
+    "An employee must never report his company's wrongdoing",
+    "He may be dismissed if he spoke to a journalist",
+    "He must resign first in order to alert"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The law protects whistleblowers against dismissal and sanctions.\n\nB) ❌\nEN: Wrong. Reporting serious wrongdoing in good faith is a protected right.\n\nC) ❌\nEN: Wrong. Protection can also cover public disclosure under legal conditions.\n\nD) ❌\nEN: Wrong. No prior resignation is required."
+},
+{
+  "id": "si0286",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z veut organiser une manifestation pacifique dans sa ville. Que doit-elle faire ?",
+  "options": [
+    "Rien, on peut manifester n'importe quand sans prévenir",
+    "Déclarer la manifestation à la préfecture ou à la mairie selon les cas",
+    "Demander l'autorisation du parti au pouvoir",
+    "Manifester seulement la nuit"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Rien, on peut manifester n'importe quand sans prévenir - Faux. La liberté de manifester s'exerce dans un cadre déclaré.\n中：示威自由在申报框架内行使。\n\n✅ B. Déclarer la manifestation à la préfecture ou à la mairie selon les cas - Correct ! La déclaration préalable permet d'organiser la sécurité et la circulation.\n中：事先申报便于安排安全和交通。\n\n❌ C. Demander l'autorisation du parti au pouvoir - Faux. Aucune autorisation d'un parti politique n'est requise.\n中：不需要政党许可。\n\n❌ D. Manifester seulement la nuit - Faux. Aucune règle n'impose de manifester la nuit.\n中：没有规则要求夜间示威。",
+  "question_zh": "Z 女士想在所在城市组织和平示威。她须怎么做？",
+  "question_en": "Madame Z wants to organise a peaceful demonstration in her town. What must she do?",
+  "options_zh": [
+    "什么都不用，任何时候不通知就能示威",
+    "按情况向省政府或市政府申报示威",
+    "向执政党申请许可",
+    "只能夜间示威"
+  ],
+  "options_en": [
+    "Nothing, one may demonstrate anytime without notice",
+    "Declare the demonstration to the prefecture or town hall as applicable",
+    "Ask the ruling party for authorisation",
+    "Demonstrate only at night"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Freedom to demonstrate is exercised within a declared framework.\n\nB) ✅\nEN: Correct! Prior declaration allows organising safety and traffic.\n\nC) ❌\nEN: Wrong. No political party authorisation is required.\n\nD) ❌\nEN: Wrong. No rule imposes demonstrating at night."
+},
+{
+  "id": "si0287",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X achète un produit lors d'un démarchage à son domicile, puis regrette le lendemain. Que dit la loi ?",
+  "options": [
+    "Il ne peut jamais revenir sur son achat",
+    "Il doit payer une pénalité égale au prix",
+    "Il dispose d'un délai de rétractation de 14 jours pour changer d'avis",
+    "Il doit garder le produit un an minimum"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Il ne peut jamais revenir sur son achat - Faux. Le démarchage à domicile ouvre un droit de rétractation.\n中：上门推销产生反悔权。\n\n❌ B. Il doit payer une pénalité égale au prix - Faux. Aucune pénalité de ce type n'est due en cas de rétractation régulière.\n中：正常反悔不付此类罚金。\n\n✅ C. Il dispose d'un délai de rétractation de 14 jours pour changer d'avis - Correct ! Le délai est de 14 jours à compter de la conclusion du contrat ou de la livraison selon les cas.\n中：期限为签约或交付起 14 天，视情况。\n\n❌ D. Il doit garder le produit un an minimum - Faux. Aucune durée minimale de conservation n'existe.\n中：没有最低保留期限。",
+  "question_zh": "X 先生在家中上门推销时买了产品，次日后悔。法律怎么说？",
+  "question_en": "Monsieur X buys a product during door-to-door selling at his home, then regrets it the next day. What does the law say?",
+  "options_zh": [
+    "永远不能反悔",
+    "须付等于价格的罚金",
+    "他有 14 天冷静期改变主意",
+    "须至少保留产品一年"
+  ],
+  "options_en": [
+    "He can never go back on his purchase",
+    "He must pay a penalty equal to the price",
+    "He has a 14-day withdrawal period to change his mind",
+    "He must keep the product for at least a year"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Door-to-door selling opens a right of withdrawal.\n\nB) ❌\nEN: Wrong. No such penalty is due for regular withdrawal.\n\nC) ✅\nEN: Correct! The period is 14 days from contract or delivery as applicable.\n\nD) ❌\nEN: Wrong. There is no minimum keeping period."
+},
+{
+  "id": "si0288",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Au guichet d'une administration, Monsieur Y insulte et menace l'agent qui traite son dossier. Que peut faire l'agent ?",
+  "options": [
+    "Il doit tout accepter car il est au service du public",
+    "Il peut refuser définitivement tous les dossiers de Monsieur Y",
+    "Il peut répondre par des insultes",
+    "Il peut interrompre l'entretien et signaler les faits ; les menaces sont punies par la loi"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il doit tout accepter car il est au service du public - Faux. Le service du public n'oblige pas à subir insultes et menaces.\n中：服务公众不意味着忍受辱骂威胁。\n\n❌ B. Il peut refuser définitivement tous les dossiers de Monsieur Y - Faux. Un refus définitif de tout service serait disproportionné.\n中：永久拒绝一切服务不适度。\n\n❌ C. Il peut répondre par des insultes - Faux. L'agent doit rester neutre et ne pas insulter l'usager.\n中：工作人员须保持中立，不能辱骂群众。\n\n✅ D. Il peut interrompre l'entretien et signaler les faits ; les menaces sont punies par la loi - Correct ! L'agent est protégé par son administration et les menaces contre un agent public sont sanctionnées.\n中：工作人员受单位保护，威胁公务员受处罚。",
+  "question_zh": "在行政窗口，Y 先生辱骂并威胁办理其档案的工作人员。工作人员可以怎么做？",
+  "question_en": "At an administration counter, Monsieur Y insults and threatens the employee handling his file. What may the employee do?",
+  "options_zh": [
+    "他服务公众，必须全盘接受",
+    "他可永久拒绝 Y 先生的所有档案",
+    "他可回骂",
+    "他可中止接待并报告事实；威胁受法律处罚"
+  ],
+  "options_en": [
+    "He must accept everything as he serves the public",
+    "He may permanently refuse all of Monsieur Y's files",
+    "He may respond with insults",
+    "He may end the meeting and report the facts; threats are punished by law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. Serving the public does not mean enduring insults and threats.\n\nB) ❌\nEN: Wrong. Permanently refusing all service would be disproportionate.\n\nC) ❌\nEN: Wrong. The employee must remain neutral and not insult the user.\n\nD) ✅\nEN: Correct! The employee is protected by his administration and threats against a public employee are sanctioned."
+}
 ]
 
 // ------------------------------------------------------------------
