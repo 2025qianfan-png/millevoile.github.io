@@ -299,6 +299,13 @@ const I18N = {
         'msg.contractGenerating': 'Génération du contrat...',
         'msg.contractReady': '📄 Contrat généré',
         'msg.contractFailed': '⚠️ Contrat non généré (voir la console)',
+        'msg.invalidValue': 'valeur invalide',
+        'msg.noAutoContract': 'ℹ️ Aucun contrat généré automatiquement : rôle « {role} » (seuls stu / stu_all génèrent un contrat automatiquement). Vous pouvez le générer manuellement dans les détails.',
+        'msg.creditShort': '⚠️ Crédits insuffisants pour :\n\n',
+        'msg.creditShortEdit': '⚠️ Crédits insuffisants pour les modifications :\n\n',
+        'msg.creditShortSuffix': '(manque {diff}h)',
+        'msg.creditShortSuffixEdit': 'disponibles, {needed}h nécessaires (manque {diff}h)',
+        'msg.creditShortContinue': '\nContinuer quand même ? Les crédits seront mis à 0.',
         'pd.contract': 'Contrat',
         'btn.contract': '📄 Contrat (PDF)',
         'pd.sign': 'Signature du contrat',
@@ -620,6 +627,13 @@ const I18N = {
         'msg.contractGenerating': '正在生成合同...',
         'msg.contractReady': '📄 合同已生成',
         'msg.contractFailed': '⚠️ 合同生成失败（请查看控制台）',
+        'msg.invalidValue': '数值无效',
+        'msg.noAutoContract': 'ℹ️ 未自动生成合同：角色为「{role}」（仅 stu / stu_all 自动生成）。可在详情里手动生成。',
+        'msg.creditShort': '⚠️ 以下学员课时不足：\n\n',
+        'msg.creditShortEdit': '⚠️ 以下学员课时不足以完成修改：\n\n',
+        'msg.creditShortSuffix': '(缺 {diff}h)',
+        'msg.creditShortSuffixEdit': '可用, 需要 {needed}h (缺 {diff}h)',
+        'msg.creditShortContinue': '\n仍要继续吗？课时将被归零。',
         'pd.contract': '合同',
         'btn.contract': '📄 合同 (PDF)',
         'pd.sign': '合同签名',
@@ -822,6 +836,7 @@ const I18N = {
         'cm.mode.group.desc': 'Several students',
         'cm.student': 'Student *',
         'cm.groupStudents': 'Group students *',
+        'cm.groupCount': '(0 selected)',
         'cm.selected': '✅ Selected:',
         'cm.teacher': 'Teacher *',
         'cm.type': 'Lesson type *',
@@ -883,6 +898,10 @@ const I18N = {
         'cal.filter.inProgress': '🔄 In progress',
         'cal.filter.completed': '✅ Finished',
         'cal.filter.cancelled': '❌ Cancelled',
+        'type.n': 'N — Naturalisation',
+        'type.r': 'R — 10-year card',
+        'type.m': 'M — Multi-year card',
+        'type.t': 'T — All rights',
         'footer': '© 2025-2026 Association Mille Voiles / 千帆协会',
         'loading': 'Loading...',
         'msg.noUser': 'No users',
@@ -918,6 +937,13 @@ const I18N = {
         'msg.contractGenerating': 'Generating the contract...',
         'msg.contractReady': '📄 Contract generated',
         'msg.contractFailed': '⚠️ Contract not generated (see console)',
+        'msg.invalidValue': 'Invalid value',
+        'msg.noAutoContract': 'ℹ️ No contract auto-generated: role "{role}" (only stu / stu_all auto-generate one). You can generate it manually from the details.',
+        'msg.creditShort': '⚠️ Insufficient credits for:\n\n',
+        'msg.creditShortEdit': '⚠️ Insufficient credits for these changes:\n\n',
+        'msg.creditShortSuffix': '(missing {diff}h)',
+        'msg.creditShortSuffixEdit': 'available, {needed}h needed (missing {diff}h)',
+        'msg.creditShortContinue': '\nContinue anyway? Credits will be set to 0.',
         'pd.contract': 'Contract',
         'btn.contract': '📄 Contract (PDF)',
         'pd.sign': 'Contract signature',
@@ -1724,6 +1750,18 @@ async function init() {
 }
 
 function bindLanguageButtons() {
+    // admin.html uses .lang-switch (not .lang-toggle), so lang.js does not
+    // auto-add an EN button here — inject one so EN is reachable on this page.
+    const _switch = document.querySelector('.lang-switch');
+    if (_switch && !_switch.querySelector('[data-lang="en"]')) {
+        const _en = document.createElement('button');
+        _en.type = 'button';
+        _en.className = 'lang-btn';
+        _en.setAttribute('data-lang', 'en');
+        _en.setAttribute('aria-label', 'English');
+        _en.textContent = 'EN';
+        _switch.appendChild(_en);
+    }
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             setLang(this.dataset.lang);
@@ -1732,7 +1770,7 @@ function bindLanguageButtons() {
 }
 
 function applyLanguage() {
-    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'fr';
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : currentLang === 'en' ? 'en' : 'fr';
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
@@ -2710,7 +2748,7 @@ async function handleUserSubmit(e) {
         const raw = String(el.value).trim().replace(',', '.');
         if (raw === '') return { skip: true };
         const v = parseFloat(raw);
-        if (!isFinite(v) || v < 0) { showToast(label + ' : valeur invalide / 数值无效', 'error'); return { error: true }; }
+        if (!isFinite(v) || v < 0) { showToast(label + ' : ' + t('msg.invalidValue'), 'error'); return { error: true }; }
         return { value: v };
     };
     const c1 = parseCredit('userCredit', 'Civique');
@@ -3176,7 +3214,7 @@ async function validatePreReg(id) {
 
         let contract = null;
         if (!preRegNeedsContract(reg) && reg.role !== 'user') {
-            showToast('ℹ️ 未自动生成合同：角色为「' + (reg.role || '—') + '」（仅 stu / stu_all 自动生成）。可在详情里手动生成。', 'info');
+            showToast(t('msg.noAutoContract', { role: reg.role || '—' }), 'info');
         }
         if (preRegNeedsContract(reg)) {
             // 只更新提示文字，不能再 showLoading（否则计数 +1，finally 里只 hideLoading 一次，遮罩永远关不掉）
@@ -3809,15 +3847,11 @@ async function handleCourseSubmit(e) {
             }
         }
         if (insufficient.length > 0) {
-            let msg = currentLang === 'fr'
-                ? '⚠️ Crédits insuffisants pour :\n\n'
-                : '⚠️ 以下学员课时不足：\n\n';
+            let msg = t('msg.creditShort');
             insufficient.forEach(s => {
-                msg += `• ${s.name} : ${s.current}h / ${s.needed}h ${currentLang === 'fr' ? '(manque ' + s.diff + 'h)' : '(缺 ' + s.diff + 'h)'}\n`;
+                msg += `• ${s.name} : ${s.current}h / ${s.needed}h ${t('msg.creditShortSuffix', { diff: s.diff })}\n`;
             });
-            msg += currentLang === 'fr'
-                ? '\nContinuer quand même ? Les crédits seront mis à 0.'
-                : '\n仍要继续吗？课时将被归零。';
+            msg += t('msg.creditShortContinue');
             if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, msg, 'warning'))) return;
         }
     } else {
@@ -3851,15 +3885,11 @@ async function handleCourseSubmit(e) {
                 }
             }
             if (insufficient.length > 0) {
-                let msg = currentLang === 'fr'
-                    ? '⚠️ Crédits insuffisants pour les modifications :\n\n'
-                    : '⚠️ 以下学员课时不足以完成修改：\n\n';
+                let msg = t('msg.creditShortEdit');
                 insufficient.forEach(s => {
-                    msg += `• ${s.name} : ${s.current}h ${currentLang === 'fr' ? 'disponibles, ' + s.needed + 'h nécessaires (manque ' + s.diff + 'h)' : '可用, 需要 ' + s.needed + 'h (缺 ' + s.diff + 'h)'}\n`;
+                    msg += `• ${s.name} : ${s.current}h ${t('msg.creditShortSuffixEdit', { needed: s.needed, diff: s.diff })}\n`;
                 });
-                msg += currentLang === 'fr'
-                    ? '\nContinuer quand même ? Les crédits seront mis à 0.'
-                    : '\n仍要继续吗？课时将被归零。';
+                msg += t('msg.creditShortContinue');
                 if (!(await MV.confirm({fr:'Confirmation', zh:'确认', en:'Confirmation'}, msg, 'warning'))) return;
             }
         }
