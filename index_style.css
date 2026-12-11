@@ -1568,3 +1568,6 @@ body.menu-open {
     font-size: 1.15rem;
   }
 }
+
+/* Single language: the second slogan line is never shown; #slogan carries the current language. */
+#sloganZh { display: none; }
