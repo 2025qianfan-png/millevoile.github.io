@@ -89,8 +89,8 @@
     <!-- Le "slot" garde la place dans la page quand la vidéo passe en fenêtre flottante -->
     <div class="video-slot" id="vpSlot">
       <div class="video-player is-paused is-muted" id="vpPlayer">
-        <!-- YouTube d'abord ; si YouTube ne marche pas, videos/promo.mp4 prend le relais -->
-        <div class="vp-frame"><div id="promoVideo" data-youtube-id="SD0Wb4K7PQU" data-mp4="videos/promo.mp4"></div></div>
+        <!-- YouTube ; source selon la langue, réglée dans l'admin (Outils → Vidéos) -->
+        <div class="vp-frame"><div id="promoVideo" data-youtube-id="SD0Wb4K7PQU"></div></div>
 
         <!-- Clic n'importe où sur la vidéo = lecture / pause -->
         <button type="button" class="vp-surface" id="vpSurface" aria-label="Lecture">
@@ -363,6 +363,7 @@
 </div>
 
 <script src="lang.js"></script>
+<script src="video-sources.js"></script>
 <script src="index_script.js" charset="UTF-8"></script>
 <script>
 // Clés de langue supplémentaires (liens du pied de page, sans id) — même mécanisme MVLang.register, clé unique siteLang.

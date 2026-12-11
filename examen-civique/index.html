@@ -111,8 +111,8 @@
             <!-- Le "slot" garde la place dans la page quand la vidéo passe en fenêtre flottante -->
             <div class="video-slot" id="vpSlot">
                 <div class="video-player is-paused is-muted" id="vpPlayer">
-                    <!-- YouTube d'abord ; si YouTube ne marche pas, videos/promo2.mp4 prend le relais -->
-                    <div class="vp-frame"><div id="promoVideo" data-youtube-id="duVrbm8ZAqo" data-mp4="../videos/promo2.mp4"></div></div>
+                    <!-- YouTube ; source selon la langue, réglée dans l'admin (Outils → Vidéos) -->
+                    <div class="vp-frame"><div id="promoVideo" data-youtube-id="duVrbm8ZAqo"></div></div>
 
                     <!-- Clic n'importe où sur la vidéo = lecture / pause -->
                     <button type="button" class="vp-surface" id="vpSurface" aria-label="Lecture">
@@ -798,6 +798,7 @@
     <script src="../supabase-config.js"></script>
     <script src="../lang.js"></script>
     <script src="../modal.js"></script>
+    <script src="../video-sources.js"></script>
     <script src="../examen-civique.js"></script>
 </body>
 </html>

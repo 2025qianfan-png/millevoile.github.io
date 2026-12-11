@@ -398,6 +398,23 @@ const I18N = {
         'meeting.errHttp': '⚠️ Le lien doit commencer par http',
         'meeting.errSave': 'Erreur lors de l\'enregistrement',
         'meeting.refreshed': 'Liens rafraîchis ✓',
+        'tab.videos': 'Vidéos',
+        'videos.title': 'Sources vidéo',
+        'videos.subtitle': "Vidéo YouTube selon la langue d'interface (accueil et examen civique)",
+        'videos.refresh': 'Rafraîchir',
+        'videos.hint': "Collez le lien YouTube complet ou l'identifiant de la vidéo. Laissez vide si une langue n'a pas de version : la version française sera utilisée.",
+        'videos.home': "Page d'accueil",
+        'videos.civique': 'Examen civique',
+        'videos.langFr': 'Français',
+        'videos.langZh': '中文',
+        'videos.langEn': 'English',
+        'videos.save': 'Enregistrer',
+        'videos.saved': 'Sources vidéo enregistrées ✓',
+        'videos.savedMsg': 'Les vidéos de la page d\'accueil et de l\'examen civique suivront ces réglages selon la langue.',
+        'videos.errInvalid': 'Lien YouTube non reconnu : {field}',
+        'videos.errSave': "Échec de l'enregistrement des sources vidéo",
+        'videos.errSaveMsg': 'Vérifiez que le SQL de configuration vidéo a bien été exécuté dans Supabase, puis réessayez.',
+        'videos.notConfigured': "Configuration vidéo pas encore créée en base : les vidéos actuelles sont affichées, exécutez le SQL fourni puis enregistrez.",
         'form.permN': 'N — Naturalisation',
         'form.permR': 'R — Carte 10 ans',
         'form.permM': 'M — Carte pluriannuelle',
@@ -749,6 +766,23 @@ const I18N = {
         'meeting.errHttp': '⚠️ 链接必须以 http 开头',
         'meeting.errSave': '保存失败',
         'meeting.refreshed': '链接已刷新 ✓',
+        'tab.videos': '视频',
+        'videos.title': '视频来源设置',
+        'videos.subtitle': '按界面语言设置 YouTube 视频（主页和公民考页）',
+        'videos.refresh': '刷新',
+        'videos.hint': '粘贴完整 YouTube 链接或视频 ID 均可。某语言没有对应版本就留空，将使用法语版。',
+        'videos.home': '主页视频',
+        'videos.civique': '公民考页视频',
+        'videos.langFr': '法语',
+        'videos.langZh': '中文',
+        'videos.langEn': '英文',
+        'videos.save': '保存',
+        'videos.saved': '视频来源已保存 ✓',
+        'videos.savedMsg': '主页和公民考页的视频将按界面语言使用这些设置。',
+        'videos.errInvalid': '无法识别的 YouTube 链接：{field}',
+        'videos.errSave': '视频来源保存失败',
+        'videos.errSaveMsg': '请确认视频配置的 SQL 已在 Supabase 执行，然后重试。',
+        'videos.notConfigured': '数据库里还没有视频配置：下面显示的是当前视频，请先执行提供的 SQL，再保存。',
         'form.permN': 'N — 入籍',
         'form.permR': 'R — 十年卡',
         'form.permM': 'M — 多年卡',
@@ -1078,6 +1112,23 @@ const I18N = {
         'meeting.errHttp': '⚠️ The link must start with http',
         'meeting.errSave': 'Error while saving',
         'meeting.refreshed': 'Links refreshed ✓',
+        'tab.videos': 'Videos',
+        'videos.title': 'Video sources',
+        'videos.subtitle': 'YouTube video by interface language (home page and civic exam)',
+        'videos.refresh': 'Refresh',
+        'videos.hint': 'Paste the full YouTube link or the video ID. Leave empty if a language has no version: the French version will be used.',
+        'videos.home': 'Home page',
+        'videos.civique': 'Civic exam',
+        'videos.langFr': 'French',
+        'videos.langZh': 'Chinese',
+        'videos.langEn': 'English',
+        'videos.save': 'Save',
+        'videos.saved': 'Video sources saved ✓',
+        'videos.savedMsg': 'The home page and civic exam videos will follow these settings by language.',
+        'videos.errInvalid': 'Unrecognized YouTube link: {field}',
+        'videos.errSave': 'Failed to save video sources',
+        'videos.errSaveMsg': 'Check that the video configuration SQL has been run in Supabase, then try again.',
+        'videos.notConfigured': 'Video configuration not created in the database yet: current videos are shown, run the provided SQL then save.',
         'days': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
         'daysFull': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
         'form.permN': 'N — Naturalisation',
@@ -2058,6 +2109,7 @@ function bindTabs() {
             closeMenu();
             if (tab === 'calendar') renderCalendar();
             if (tab === 'meeting-links') renderMeetingLinksList();   // 🔥 加这一行
+            if (tab === 'videos') renderVideoSources();
         });
     });
 }
@@ -2217,6 +2269,59 @@ function bindGlobalEvents() {
             renderMeetingLinksList();
             showToast(t('meeting.refreshed'), 'success');
         });
+    }
+    const refreshVideosBtn = document.getElementById('refreshVideosBtn');
+    if (refreshVideosBtn) refreshVideosBtn.addEventListener('click', () => renderVideoSources(true));
+    const saveVideosBtn = document.getElementById('saveVideosBtn');
+    if (saveVideosBtn) saveVideosBtn.addEventListener('click', saveVideoSources);
+}
+
+// ============================================================
+// Sources vidéo (accueil + examen civique, par langue) — app_config
+// ============================================================
+async function renderVideoSources(force) {
+    if (!window.MVVideo) return;
+    const result = await MVVideo.load(!!force);
+    MVVideo.PAGES.forEach(page => {
+        MVVideo.LANGS.forEach(lang => {
+            const input = document.getElementById('video-' + page + '-' + lang);
+            if (!input) return;
+            const stored = result.sources[page][lang];
+            // Base non configurée : pré-remplir avec les vidéos actuelles.
+            input.value = stored || (!result.configured && lang === 'fr'
+                ? 'https://www.youtube.com/watch?v=' + MVVideo.DEFAULTS[page].fr : '');
+        });
+    });
+    if (!result.configured) showToast(t('videos.notConfigured'), 'warning');
+}
+
+async function saveVideoSources() {
+    if (!window.MVVideo) return;
+    const values = { home: {}, civique: {} };
+    for (const page of MVVideo.PAGES) {
+        for (const lang of MVVideo.LANGS) {
+            const input = document.getElementById('video-' + page + '-' + lang);
+            const raw = input ? input.value.trim() : '';
+            if (raw && !MVVideo.parseYouTubeId(raw)) {
+                const label = t(page === 'home' ? 'videos.home' : 'videos.civique') + ' · ' +
+                    t(lang === 'fr' ? 'videos.langFr' : lang === 'zh' ? 'videos.langZh' : 'videos.langEn');
+                MV.alert({fr:'Erreur', zh:'错误', en:'Error'}, t('videos.errInvalid', { field: label }), 'error');
+                if (input) input.focus();
+                return;
+            }
+            values[page][lang] = raw;
+        }
+    }
+    try {
+        await MVVideo.save(values);
+        await renderVideoSources(true);
+        MV.alert({fr:'Enregistré', zh:'已保存', en:'Saved'},
+            {fr: t('videos.savedMsg'), zh: t('videos.savedMsg'), en: t('videos.savedMsg')}, 'success');
+        showToast(t('videos.saved'), 'success');
+    } catch (err) {
+        console.error('❌ 保存视频来源失败:', err);
+        MV.alert({fr:'Erreur', zh:'错误', en:'Error'},
+            t('videos.errSave') + ' : ' + err.message + '\n' + t('videos.errSaveMsg'), 'error');
     }
 }
 

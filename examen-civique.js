@@ -2111,7 +2111,7 @@ window.loadMoreFeedback = loadMoreFeedback;
 window.loadFeedbacks = loadFeedbacks;
 
 // ============================================
-// PROMO VIDEO (copié de index_script.js) : YouTube d'abord, videos/promo2.mp4 local en secours
+// PROMO VIDEO (copié de index_script.js) : YouTube, source selon la langue (admin → Outils → Vidéos)
 // Vidéo YouTube : duVrbm8ZAqo — mêmes réglages que la vidéo promo de l'accueil
 // ============================================
 const promoVideoEl = document.getElementById('promoVideo');
@@ -2126,30 +2126,49 @@ const vpProgress = document.getElementById('vpProgress');
 const vpFill     = document.getElementById('vpFill');
 const videoSection = promoVideoEl ? promoVideoEl.closest('.video-section') : null;
 
-// Un seul objet, deux moteurs : 'yt' (YouTube) ou 'mp4' (<video>)
-const vid = { kind: null, yt: null, el: null, ytState: -1 };
+// Lecteur YouTube uniquement (plus de secours MP4 local)
+const vid = { kind: null, yt: null, ytState: -1 };
 let userPaused = false;
 let dismissed  = false;
+let currentVideoId = promoVideoEl ? (promoVideoEl.dataset.youtubeId || '') : '';
+let desiredVideoId = currentVideoId;
+let videoConfigPromise = null;
 
 const V = {
   ready()    { return vid.kind !== null; },
-  playing()  { return vid.kind === 'yt' ? (vid.ytState === 1 || vid.ytState === 3)
-                    : vid.kind === 'mp4' && !vid.el.paused && !vid.el.ended; },
-  ended()    { return vid.kind === 'yt' ? vid.ytState === 0 : vid.kind === 'mp4' && vid.el.ended; },
-  muted()    { return vid.kind === 'yt' ? vid.yt.isMuted() : vid.kind === 'mp4' ? vid.el.muted : true; },
-  duration() { return vid.kind === 'yt' ? vid.yt.getDuration() : vid.kind === 'mp4' ? vid.el.duration || 0 : 0; },
-  time()     { return vid.kind === 'yt' ? vid.yt.getCurrentTime() : vid.kind === 'mp4' ? vid.el.currentTime : 0; },
-  seek(t)    { if (vid.kind === 'yt') vid.yt.seekTo(t, true); else if (vid.kind === 'mp4') vid.el.currentTime = t; },
-  play() {
-    if (vid.kind === 'yt') vid.yt.playVideo();
-    if (vid.kind === 'mp4') { const p = vid.el.play(); if (p && p.catch) p.catch(updateVideoUI); }
-  },
-  pause()    { if (vid.kind === 'yt') vid.yt.pauseVideo(); if (vid.kind === 'mp4') vid.el.pause(); },
+  playing()  { return vid.kind === 'yt' && (vid.ytState === 1 || vid.ytState === 3); },
+  ended()    { return vid.kind === 'yt' && vid.ytState === 0; },
+  muted()    { return vid.kind === 'yt' ? vid.yt.isMuted() : true; },
+  duration() { return vid.kind === 'yt' ? vid.yt.getDuration() : 0; },
+  time()     { return vid.kind === 'yt' ? vid.yt.getCurrentTime() : 0; },
+  seek(t)    { if (vid.kind === 'yt') vid.yt.seekTo(t, true); },
+  play()     { if (vid.kind === 'yt') vid.yt.playVideo(); },
+  pause()    { if (vid.kind === 'yt') vid.yt.pauseVideo(); },
   setMuted(m) {
     if (vid.kind === 'yt') { m ? vid.yt.mute() : (vid.yt.unMute(), vid.yt.getVolume() === 0 && vid.yt.setVolume(100)); }
-    if (vid.kind === 'mp4') { vid.el.muted = m; if (!m && vid.el.volume === 0) vid.el.volume = 1; }
   }
 };
+
+// Source selon la langue d'interface (réglée dans l'admin, app_config).
+// Sans configuration en base : repli sur la vidéo historique du data-youtube-id.
+function applyVideoSource() {
+  if (!promoVideoEl || !window.MVVideo) return Promise.resolve();
+  if (!videoConfigPromise) videoConfigPromise = MVVideo.load();
+  return videoConfigPromise.then(result => {
+    const id = MVVideo.resolve(result, 'civique', currentLang);
+    desiredVideoId = id;
+    if (!id) { hideVideoSection(); return; }
+    if (videoSection) videoSection.style.display = '';
+    if (id === currentVideoId) return;
+    currentVideoId = id;
+    if (vid.kind === 'yt' && vid.yt) {
+      vid.ytState = -1;
+      if (userPaused || dismissed) vid.yt.cueVideoById(id);
+      else vid.yt.loadVideoById(id);
+      updateVideoUI();
+    }
+  }).catch(() => {});
+}
 
 function setLabel(el, text) {
   el.setAttribute('aria-label', text);
@@ -2188,56 +2207,36 @@ function onStateChange() { V.playing() ? startProgress() : stopProgress(); updat
 
 function hideVideoSection() { if (videoSection) videoSection.style.display = 'none'; }
 
-// ----- Secours : lecteur MP4 local -----
-function useMp4() {
-  if (vid.kind === 'mp4') return;
-  clearTimeout(ytTimeout);
-  if (vid.yt) { try { vid.yt.destroy(); } catch (_) {} }
-  const frame = vpPlayer.querySelector('.vp-frame');
-  frame.innerHTML = '';
-  const v = document.createElement('video');
-  v.muted = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
-  v.poster = 'icons/logo.png';
-  v.src = promoVideoEl.dataset.mp4;
-  v.addEventListener('error', hideVideoSection); // ni YouTube ni MP4 : on masque
-  ['play', 'pause', 'ended', 'volumechange'].forEach(ev => v.addEventListener(ev, onStateChange));
-  frame.appendChild(v);
-  vid.kind = 'mp4'; vid.el = v; vid.yt = null;
-  if (!userPaused) V.play();
-  updateVideoUI();
-}
-
-// ----- Essai 1 : YouTube -----
-let ytTimeout = null;
+// ----- Lecteur YouTube (source selon la langue, réglée dans l'admin) -----
 function useYouTube() {
-  // YouTube bloqué (ex. Chine) : le script ne répond jamais → secours après 6 s
-  ytTimeout = setTimeout(useMp4, 6000);
-
   window.onYouTubeIframeAPIReady = function () {
+    if (!desiredVideoId) { hideVideoSection(); return; }
     vid.yt = new YT.Player(promoVideoEl, {
       host: 'https://www.youtube-nocookie.com',
-      videoId: promoVideoEl.dataset.youtubeId,
+      videoId: desiredVideoId,
       playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, playsinline: 1,
                     rel: 0, iv_load_policy: 3, modestbranding: 1, fs: 0 },
       events: {
-        onReady: () => {
-          clearTimeout(ytTimeout); vid.kind = 'yt'; tickProgress(); updateVideoUI();
-          // YouTube chargé mais la vidéo ne démarre jamais (ex. page ouverte en file://) → MP4
-          ytTimeout = setTimeout(() => { if (vid.ytState === -1 && !userPaused) useMp4(); }, 5000);
-        },
-        onStateChange: e => { vid.ytState = e.data; if (e.data !== -1) clearTimeout(ytTimeout); onStateChange(); },
-        onError: useMp4 // vidéo privée, supprimée, intégration désactivée…
+        onReady: () => { vid.kind = 'yt'; tickProgress(); updateVideoUI(); applyVideoSource(); },
+        onStateChange: e => { vid.ytState = e.data; onStateChange(); },
+        onError: hideVideoSection // vidéo privée, supprimée, intégration désactivée…
       }
     });
   };
   const api = document.createElement('script');
   api.src = 'https://www.youtube.com/iframe_api';
-  api.onerror = useMp4;
+  api.onerror = hideVideoSection;
   document.head.appendChild(api);
 }
 
 if (promoVideoEl) {
-  useYouTube();
+  // Lire la configuration d'abord (max ~2,5 s), sinon vidéo historique,
+  // puis applyVideoSource() basculera dès que la config arrive.
+  Promise.race([
+    applyVideoSource(),
+    new Promise(r => setTimeout(r, 2500))
+  ]).then(useYouTube);
+  document.addEventListener('mv:langchange', function () { applyVideoSource(); });
 
   function togglePlay() {
     if (!V.ready()) return;

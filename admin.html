@@ -166,6 +166,7 @@
 <div class="tab-group-menu">
 <button class="admin-tab" data-tab="meeting-links" data-scope="both"><i class="fas fa-video"></i> <span data-i18n="tab.meetingLinks">Liens Meet</span></button>
 <button class="admin-tab" data-tab="calendar" data-scope="both"><i class="fas fa-calendar-alt"></i> <span data-i18n="tab.calendar">Calendrier</span></button>
+<button class="admin-tab" data-tab="videos" data-scope="both"><i class="fab fa-youtube"></i> <span data-i18n="tab.videos">Vidéos</span></button>
 </div>
 </div>
 </div></nav>
@@ -364,6 +365,36 @@
 <div class="empty-state">
 <i class="fas fa-spinner fa-spin"></i>
 <p data-i18n="loading">Chargement...</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ TAB 8: VIDEO SOURCES ============ -->
+<section class="tab-content" id="tab-videos" data-theme="civique">
+<div class="card">
+<div class="card-header">
+<h2>
+<i class="fab fa-youtube"></i>
+<span data-i18n="videos.title">Sources vidéo</span>
+<span class="subtitle" data-i18n="videos.subtitle">Vidéo YouTube selon la langue d'interface (accueil et examen civique)</span>
+</h2>
+<button class="btn btn-secondary" id="refreshVideosBtn">
+<i class="fas fa-sync-alt"></i> <span data-i18n="videos.refresh">Rafraîchir</span>
+</button>
+</div>
+<p style="padding:0 16px;color:#64748b;font-size:0.88rem;" data-i18n="videos.hint">Collez le lien YouTube complet ou l'identifiant de la vidéo. Laissez vide si une langue n'a pas de version : la version française sera utilisée.</p>
+<div id="videoSourcesForm">
+<h3 style="padding:12px 16px 0;color:var(--civique,#004080);" data-i18n="videos.home">Page d'accueil</h3>
+<div class="meeting-link-row"><div class="meeting-link-name"><i class="fas fa-globe"></i> <span data-i18n="videos.langFr">Français</span></div><div class="meeting-link-input"><input type="text" class="meeting-link-field" id="video-home-fr" placeholder="https://www.youtube.com/watch?v=..."></div></div>
+<div class="meeting-link-row"><div class="meeting-link-name"><i class="fas fa-globe"></i> <span data-i18n="videos.langZh">中文</span></div><div class="meeting-link-input"><input type="text" class="meeting-link-field" id="video-home-zh" placeholder="https://www.youtube.com/watch?v=..."></div></div>
+<div class="meeting-link-row"><div class="meeting-link-name"><i class="fas fa-globe"></i> <span data-i18n="videos.langEn">English</span></div><div class="meeting-link-input"><input type="text" class="meeting-link-field" id="video-home-en" placeholder="https://www.youtube.com/watch?v=..."></div></div>
+<h3 style="padding:12px 16px 0;color:var(--civique,#004080);" data-i18n="videos.civique">Examen civique</h3>
+<div class="meeting-link-row"><div class="meeting-link-name"><i class="fas fa-globe"></i> <span data-i18n="videos.langFr">Français</span></div><div class="meeting-link-input"><input type="text" class="meeting-link-field" id="video-civique-fr" placeholder="https://www.youtube.com/watch?v=..."></div></div>
+<div class="meeting-link-row"><div class="meeting-link-name"><i class="fas fa-globe"></i> <span data-i18n="videos.langZh">中文</span></div><div class="meeting-link-input"><input type="text" class="meeting-link-field" id="video-civique-zh" placeholder="https://www.youtube.com/watch?v=..."></div></div>
+<div class="meeting-link-row"><div class="meeting-link-name"><i class="fas fa-globe"></i> <span data-i18n="videos.langEn">English</span></div><div class="meeting-link-input"><input type="text" class="meeting-link-field" id="video-civique-en" placeholder="https://www.youtube.com/watch?v=..."></div></div>
+<div style="padding:16px;display:flex;justify-content:flex-end;">
+<button class="btn btn-primary" id="saveVideosBtn"><i class="fas fa-save"></i> <span data-i18n="videos.save">Enregistrer</span></button>
 </div>
 </div>
 </div>
@@ -934,6 +965,7 @@
 
 <script src="lang.js"></script>
 <script src="modal.js"></script>
+<script src="video-sources.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
