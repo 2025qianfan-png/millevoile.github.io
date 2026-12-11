@@ -38,7 +38,7 @@ html {
   scroll-behavior: smooth;
 }
 
-html,
+/* NAV-20261211-sticky: overflow-x:hidden must NOT be on html -- iOS Safari breaks position:sticky on .main-nav */
 body {
   overflow-x: hidden;
 }
