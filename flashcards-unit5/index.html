@@ -416,10 +416,6 @@
 
         .flashcard .card-translation .card-en {
             display: block;
-            font-size: 0.62em;
-            color: var(--medium-gray);
-            font-weight: 400;
-            margin-top: 0.35rem;
         }
 
         .flashcard .card-hint {
@@ -879,6 +875,7 @@
         .sentence-actions { display: flex; gap: 0.3rem; }
         .icon-btn { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: none; background: var(--light-gray); color: var(--primary-blue); font-weight: 700; cursor: pointer; }
         .icon-btn:hover, .icon-btn.on { background: var(--primary-yellow); }
+        .action-small.on { background: var(--primary-yellow); color: var(--primary-blue); }
         .sentence-zh { margin: 0.5rem 0 0.1rem 2.9rem; color: var(--primary-blue); font-size: 0.95rem; }
         .sentence-en { margin: 0.15rem 0 0.1rem 2.9rem; color: var(--medium-gray); font-size: 0.9rem; }
         .page-numbers { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; }
@@ -947,7 +944,7 @@
         </div>
     </div>
 
-    <nav class="module-tabs" aria-label="模块切换">
+    <nav class="module-tabs" id="moduleTabs" aria-label="模块切换">
         <a href="../flashcards-unit1/"><strong data-i18n="fc.mod1">模块一</strong><span data-i18n="fc.modName1">价值观</span></a>
         <a href="../flashcards-unit2/"><strong data-i18n="fc.mod2">模块二</strong><span data-i18n="fc.modName2">制度政治</span></a>
         <a href="../flashcards-unit3/"><strong data-i18n="fc.mod3">模块三</strong><span data-i18n="fc.modName3">权利公民</span></a>
@@ -982,11 +979,13 @@
                 <div class="card-type" id="cardType">NOM</div>
                 <div class="card-word" id="cardWord">—</div>
                 <div class="card-translation" id="cardTranslation">—</div>
-                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击：中文 + 英文 + 朗读 · 滑动换词</span></div>
+                <div class="card-hint"><i class="fas fa-volume-up"></i> <span data-i18n="fc.cardHint">点击卡片看翻译 · 中文 / English 按钮切换 · 滑动换词</span></div>
             </div>
 
 <div class="speak-row">
                 <button type="button" class="action-small" id="speakBtn"><i class="fas fa-volume-up"></i> <span data-i18n="fc.speak">发音</span></button>
+                <button type="button" class="action-small trans-btn" id="transZhBtn" aria-pressed="false"><span data-i18n="fc.transZh">中文</span></button>
+                <button type="button" class="action-small trans-btn" id="transEnBtn" aria-pressed="false"><span data-i18n="fc.transEn">English</span></button>
                 <button type="button" class="action-small" id="slowBtn"><i class="fas fa-volume-down"></i> <span data-i18n="fc.slow">慢速</span></button>
                 <label class="auto-speak"><input type="checkbox" id="autoSpeak"> <span data-i18n="fc.autoSpeak">换词时自动朗读</span></label>
             </div>
@@ -1008,9 +1007,10 @@
             <div class="sentence-viewport" id="sentenceContainer"></div>
 
             <div class="sentence-controls">
-                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」</span></span>
+                <span class="hint"><i class="fas fa-info-circle"></i> <span data-i18n="fc.sentHint">点一下词看释义 · 中 / EN 按钮切换翻译 · 再点一下：标记「生词」</span></span>
                 <div class="btn-group">
-                    <button type="button" id="allZhBtn" class="action-small">显示全部翻译</button>
+                    <button type="button" id="allZhBtn" class="action-small">显示全部中文翻译</button>
+                    <button type="button" id="allEnBtn" class="action-small">Show all English translations</button>
                     <button id="prevPageBtn" class="action-small"><i class="fas fa-chevron-left"></i> <span data-i18n="btn.prev">Précédent</span></button>
                     <button id="nextPageBtn" class="action-small"><span data-i18n="btn.next">Suivant</span> <i class="fas fa-chevron-right"></i></button>
                 </div>
@@ -1185,19 +1185,26 @@ function initHamburger() {
             "phrases": "phrases",
             "modeCards": "Cartes de mots",
             "modeSent": "Exercices de phrases",
-            "cardHint": "Cliquer : chinois + anglais + lecture · glisser pour changer de mot",
+            "cardHint": "Cliquer la carte pour la traduction · boutons Chinois / English · glisser pour changer de mot",
             "speak": "Prononciation",
             "slow": "Lent",
             "autoSpeak": "Lecture auto au changement de mot",
             "sliderAria": "Aller à la carte numéro",
             "counterHint": "cliquer pour voir la traduction",
-            "sentHint": "Toucher un mot : chinois + anglais + lecture · retoucher : marquer « mot inconnu »",
-            "showAllZh": "Afficher toutes les traductions",
-            "hideAllZh": "Masquer toutes les traductions",
+            "sentHint": "Toucher un mot pour sa traduction · boutons 中 / EN pour changer de langue · retoucher : marquer « mot inconnu »",
+            "showAllZh": "Afficher toutes les traductions en chinois",
+            "hideAllZh": "Masquer les traductions en chinois",
             "unknownTitle": "Mots inconnus :",
             "unknownNone": "Aucun marqué",
                 "playSentence": "Lire la phrase",
-                "showTrans": "Afficher la traduction de la phrase",
+                "showTransZh": "Afficher la traduction en chinois",
+                "showTransEn": "Afficher la traduction en anglais",
+                "showAllEn": "Afficher toutes les traductions en anglais",
+                "hideAllEn": "Masquer les traductions en anglais",
+                "transZh": "Chinois",
+                "transEn": "Anglais",
+                "noGloss": "(pas de traduction)",
+                "moduleTabsAria": "Changer de module",
             "brand": "mille voiles",
             "themeValeurs": "Valeurs de la République",
             "themeInstitutions": "Institutions françaises",
@@ -1232,19 +1239,26 @@ function initHamburger() {
             "phrases": "句",
             "modeCards": "单词闪卡",
             "modeSent": "句子练习",
-            "cardHint": "点击：中文 + 英文 + 朗读 · 滑动换词",
+            "cardHint": "点击卡片看翻译 · 中文 / English 按钮切换 · 滑动换词",
             "speak": "发音",
             "slow": "慢速",
             "autoSpeak": "换词时自动朗读",
             "sliderAria": "跳到第几个单词",
-            "counterHint": "点一下看中文翻译",
-            "sentHint": "点一下词：中文 + 英文 + 朗读 · 再点一下：标记「生词」",
-            "showAllZh": "显示全部翻译",
-            "hideAllZh": "隐藏全部翻译",
+            "counterHint": "点一下看翻译",
+            "sentHint": "点一下词看释义 · 中 / EN 按钮切换翻译 · 再点一下：标记「生词」",
+            "showAllZh": "显示全部中文翻译",
+            "hideAllZh": "隐藏全部中文翻译",
             "unknownTitle": "生词：",
             "unknownNone": "未标记",
                 "playSentence": "朗读整句",
-                "showTrans": "显示整句翻译",
+                "showTransZh": "显示中文翻译",
+                "showTransEn": "显示英文翻译",
+                "showAllEn": "显示全部英文翻译",
+                "hideAllEn": "隐藏全部英文翻译",
+                "transZh": "中文",
+                "transEn": "英语",
+                "noGloss": "（暂无释义）",
+                "moduleTabsAria": "模块切换",
             "brand": "千帆",
             "themeValeurs": "共和国价值观",
             "themeInstitutions": "法国制度",
@@ -1279,19 +1293,26 @@ function initHamburger() {
             "phrases": "sentences",
             "modeCards": "Word flashcards",
             "modeSent": "Sentence practice",
-            "cardHint": "Tap: Chinese + English + read aloud · swipe to change word",
+            "cardHint": "Tap the card for the translation · Chinese / English buttons · swipe to change word",
             "speak": "Pronounce",
             "slow": "Slow",
             "autoSpeak": "Auto read aloud on word change",
             "sliderAria": "Jump to word number",
             "counterHint": "tap to see the translation",
-            "sentHint": "Tap a word: Chinese + English + read aloud · tap again: mark as “unknown word”",
-            "showAllZh": "Show all translations",
-            "hideAllZh": "Hide all translations",
+            "sentHint": "Tap a word for its meaning · 中 / EN buttons switch language · tap again: mark as “unknown word”",
+            "showAllZh": "Show all Chinese translations",
+            "hideAllZh": "Hide Chinese translations",
             "unknownTitle": "Unknown words:",
             "unknownNone": "None marked",
                 "playSentence": "Read the sentence aloud",
-                "showTrans": "Show the sentence translation",
+                "showTransZh": "Show the Chinese translation",
+                "showTransEn": "Show the English translation",
+                "showAllEn": "Show all English translations",
+                "hideAllEn": "Hide English translations",
+                "transZh": "Chinese",
+                "transEn": "English",
+                "noGloss": "(no translation)",
+                "moduleTabsAria": "Switch module",
             "brand": "mille voiles",
             "themeValeurs": "Values of the Republic",
             "themeInstitutions": "French institutions",
@@ -1340,12 +1361,20 @@ function initHamburger() {
             const m = { 'Nom': 'typeNom', 'Verbe': 'typeVerbe', 'Adjectif': 'typeAdjectif', 'Adverbe': 'typeAdverbe' };
             return m[t] ? fct(m[t]) : t.toUpperCase();
         }
-        function refreshZhBtn() { const b = $('allZhBtn'); if (b) b.textContent = showAllZh ? fct('hideAllZh') : fct('showAllZh'); }
+        function refreshTransBtns() {
+                const zh = $('allZhBtn'), en = $('allEnBtn');
+                if (zh) { zh.textContent = (showAllTrans && transLang === 'zh') ? fct('hideAllZh') : fct('showAllZh'); zh.classList.toggle('on', showAllTrans && transLang === 'zh'); }
+                if (en) { en.textContent = (showAllTrans && transLang === 'en') ? fct('hideAllEn') : fct('showAllEn'); en.classList.toggle('on', showAllTrans && transLang === 'en'); }
+                const cz = $('transZhBtn'), ce = $('transEnBtn');
+                if (cz) { cz.classList.toggle('on', transLang === 'zh'); cz.setAttribute('aria-pressed', String(transLang === 'zh')); }
+                if (ce) { ce.classList.toggle('on', transLang === 'en'); ce.setAttribute('aria-pressed', String(transLang === 'en')); }
+            }
         function applyFCLang() {
             document.title = fct('pageTitle');
             const sl = $('cardSlider'); if (sl) sl.setAttribute('aria-label', fct('sliderAria'));
             if (words[cardIndex]) $('cardType').textContent = typeLabel(words[cardIndex].type);
-            refreshZhBtn();
+            refreshTransBtns();
+                const mt = $('moduleTabs'); if (mt) mt.setAttribute('aria-label', fct('moduleTabsAria'));
             if (!unknown.size) { const u = $('unknownDisplay'); if (u) u.textContent = fct('unknownNone'); }                if (lastWarnKey) { const box = $('speechNotice'); if (box && !box.hidden) box.textContent = fct(lastWarnKey); }
                 const sv = $('sentenceView');
                 if (sv && sv.style.display !== 'none' && typeof renderPage === 'function') renderPage();
@@ -1524,7 +1553,9 @@ function initHamburger() {
 
     let cardIndex = clamp(store.get('card-' + UNIT, 0), words.length - 1);
     let page = clamp(store.get('page-' + UNIT, 0), totalPages - 1);
-    let showAllZh = store.get('showzh', false) === true;
+    let showAllTrans = store.get('showzh', false) === true;
+    let transLang = store.get('translang', null);
+    if (transLang !== 'zh' && transLang !== 'en') transLang = ((window.MVLang && MVLang.get && MVLang.get() === 'en') ? 'en' : 'zh');
     const savedUnknown = store.get('unknown-' + UNIT, []);
     const unknown = new Map(Array.isArray(savedUnknown) ? savedUnknown : []);
 
@@ -1598,8 +1629,8 @@ function initHamburger() {
         $('cardWord').textContent = w.french;
         $('cardWord').classList.toggle('long', w.french.length > 28);
         cardTrans.textContent = '';
-        cardTrans.appendChild(el('span', 'card-zh', w.chinese));
-        if (w.english) cardTrans.appendChild(el('span', 'card-en', w.english));
+        if (transLang === 'en' && w.english) cardTrans.appendChild(el('span', 'card-en', w.english));
+        else cardTrans.appendChild(el('span', 'card-zh', w.chinese));
         cardTrans.classList.remove('visible');
         $('cardSlider').value = cardIndex + 1;
         store.set('card-' + UNIT, cardIndex);
@@ -1617,6 +1648,24 @@ function initHamburger() {
     function flipCard() {
         const show = cardTrans.classList.toggle('visible');
         if (show) speak(words[cardIndex].french);
+    }
+
+    // Traduction séparée : bouton 中文 = chinois seul, bouton English = anglais seul.
+    function setTransLang(lang, revealCard) {
+        transLang = lang;
+        store.set('translang', lang);
+        const wasVisible = cardTrans.classList.contains('visible');
+        updateCard(false);
+        if (wasVisible || revealCard) cardTrans.classList.add('visible');
+        refreshTransBtns();
+        updateUnknownList();
+        const sv = $('sentenceView');
+        if (sv && sv.style.display !== 'none') renderPage();
+    }
+    function toggleCardTrans(lang) {
+        if (transLang === lang && cardTrans.classList.contains('visible')) { cardTrans.classList.remove('visible'); return; }
+        setTransLang(lang, true);
+        speak(words[cardIndex].french);
     }
 
     // ===== 句子练习 =====
@@ -1679,7 +1728,8 @@ function initHamburger() {
                 const chip = el('button', 'word-chip', seg.text);
                 chip.type = 'button';
                 chip.dataset.key = key;
-                chip.appendChild(el('span', 'chip-translate', (seg.zh || '（暂无释义）') + (seg.en ? ' · ' + seg.en : '')));
+                chip.dataset.zh = seg.zh || ''; chip.dataset.en = seg.en || '';
+                chip.appendChild(el('span', 'chip-translate', (transLang === 'en' ? (seg.en || seg.zh) : (seg.zh || seg.en)) || fct('noGloss')));
                 if (unknown.has(key)) chip.classList.add('unknown');
                 chip.addEventListener('click', () => {
                     speak(french);
@@ -1705,19 +1755,36 @@ function initHamburger() {
             play.addEventListener('click', () => speak(sentence));
             const zhBtn = el('button', 'icon-btn zh-btn', '中');
             zhBtn.type = 'button';
-            zhBtn.title = fct('showTrans');
-            actions.append(play, zhBtn);
+            zhBtn.title = fct('showTransZh');
+            zhBtn.setAttribute('aria-label', fct('showTransZh'));
+            const enBtn = el('button', 'icon-btn en-btn', 'EN');
+            enBtn.type = 'button';
+            enBtn.title = fct('showTransEn');
+            enBtn.setAttribute('aria-label', fct('showTransEn'));
+            actions.append(play, zhBtn, enBtn);
             row.appendChild(actions);
 
             const zh = el('div', 'sentence-zh', sentenceZh[sentence] || '');
             const en = el('div', 'sentence-en', sentenceEn[sentence] || '');
-            zh.hidden = !showAllZh;
-            en.hidden = !showAllZh;
-            zhBtn.classList.toggle('on', showAllZh);
+            zh.hidden = !(showAllTrans && transLang === 'zh');
+            en.hidden = !(showAllTrans && transLang === 'en');
+            zhBtn.classList.toggle('on', !zh.hidden);
+            enBtn.classList.toggle('on', !en.hidden);
+            zhBtn.setAttribute('aria-pressed', String(!zh.hidden));
+            enBtn.setAttribute('aria-pressed', String(!en.hidden));
             zhBtn.addEventListener('click', () => {
-                zh.hidden = !zh.hidden;
-                en.hidden = zh.hidden;
-                zhBtn.classList.toggle('on', !zh.hidden);
+                const show = zh.hidden;
+                if (show && transLang !== 'zh') { setTransLang('zh', false); return; }
+                zh.hidden = !show; en.hidden = true;
+                zhBtn.classList.toggle('on', show); enBtn.classList.toggle('on', false);
+                zhBtn.setAttribute('aria-pressed', String(show)); enBtn.setAttribute('aria-pressed', 'false');
+            });
+            enBtn.addEventListener('click', () => {
+                const show = en.hidden;
+                if (show && transLang !== 'en') { setTransLang('en', false); return; }
+                en.hidden = !show; zh.hidden = true;
+                enBtn.classList.toggle('on', show); zhBtn.classList.toggle('on', false);
+                enBtn.setAttribute('aria-pressed', String(show)); zhBtn.setAttribute('aria-pressed', 'false');
             });
             item.append(row, zh, en);
             box.appendChild(item);
@@ -1740,7 +1807,8 @@ function initHamburger() {
         const box = $('unknownDisplay');
         box.textContent = unknown.size ? '' : fct('unknownNone');
         unknown.forEach(([french, zh, en]) => {
-            const b = el('button', 'unknown-word', french + ' · ' + zh + (en ? ' · ' + en : ''));
+            const gloss = transLang === 'en' ? (en || zh) : (zh || en);
+            const b = el('button', 'unknown-word', french + (gloss ? ' · ' + gloss : ''));
             b.type = 'button';
             b.addEventListener('click', () => speak(french));
             box.appendChild(b);
@@ -1794,13 +1862,22 @@ function initHamburger() {
         b.addEventListener('click', () => goPage(i));
         $('pageNumbers').appendChild(b);
     }
-    $('allZhBtn').textContent = showAllZh ? fct('hideAllZh') : fct('showAllZh');
-    $('allZhBtn').addEventListener('click', () => {
-        showAllZh = !showAllZh;
-        store.set('showzh', showAllZh);
-        $('allZhBtn').textContent = showAllZh ? fct('hideAllZh') : fct('showAllZh');
-        renderPage();
-    });
+    function toggleShowAll(lang) {
+        if (showAllTrans && transLang === lang) {
+            showAllTrans = false;
+            store.set('showzh', false);
+            refreshTransBtns();
+            renderPage();
+        } else {
+            showAllTrans = true;
+            store.set('showzh', true);
+            setTransLang(lang, false);
+        }
+    }
+    $('allZhBtn').addEventListener('click', () => toggleShowAll('zh'));
+    $('allEnBtn').addEventListener('click', () => toggleShowAll('en'));
+    $('transZhBtn').addEventListener('click', () => toggleCardTrans('zh'));
+    $('transEnBtn').addEventListener('click', () => toggleCardTrans('en'));
     $('resetUnknownBtn').addEventListener('click', () => { unknown.clear(); updateUnknownList(); renderPage(); });
 
     document.addEventListener('keydown', function(e) {
