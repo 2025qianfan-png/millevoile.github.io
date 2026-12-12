@@ -10,6 +10,7 @@
 <script src="../question_resident.js"></script>
 <script src="../question_nat.js"></script>
 <script src="../question_nat_extra.js"></script>
+<script src="../question_situation_subthemes.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="manifest" href="/manifest.json">
@@ -717,7 +718,19 @@ function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Ma
 function selectQuestions(){
   const by={}; allQ.forEach(q=>{const t=q.theme||q.category||"Autre";(by[t]=by[t]||[]).push(q);});
   let sel=[];
-  for(const [t,n] of Object.entries(themeDistribution)){const arr=by[t]||[];sel.push(...(arr.length<=n?arr:shuffle(arr).slice(0,n)));}
+  for(const [t,n] of Object.entries(themeDistribution)){
+    const arr=by[t]||[];
+    if(t==="Mises en situation"){
+      // Officiel : 12 situations = 6 « Principes et valeurs » + 6 « Droits et devoirs »,
+      // via q.subtheme (question_situation_subthemes.js).
+      const valeurs=(typeof MV_SITUATION_VALEURS!=='undefined')?MV_SITUATION_VALEURS:new Set(["Laïcité","Devise et symboles de la République","Libertés fondamentales","Égalité et non-discrimination"]);
+      const v=arr.filter(q=>valeurs.has(q.subtheme));
+      const d=arr.filter(q=>!valeurs.has(q.subtheme));
+      let picked=[...shuffle(v).slice(0,6),...shuffle(d).slice(0,6)];
+      if(picked.length<12){const s=new Set(picked);picked.push(...shuffle(arr.filter(q=>!s.has(q))).slice(0,12-picked.length));}
+      sel.push(...picked);
+    } else sel.push(...(arr.length<=n?arr:shuffle(arr).slice(0,n)));
+  }
   if(sel.length<40){const s=new Set(sel);sel.push(...shuffle(allQ.filter(q=>!s.has(q))).slice(0,40-sel.length));}
   questions=shuffle(sel.slice(0,40));
 }
