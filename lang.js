@@ -2127,19 +2127,19 @@
             var css = document.createElement('style');
             css.id = 'mv-install-css';
             css.textContent =
-                '#mv-install-wrap{position:fixed;left:14px;z-index:950;display:flex;align-items:center;gap:8px;' +
-                'bottom:calc(14px + env(safe-area-inset-bottom,0px))}' +
-                '#mv-install-btn{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 10px;' +
-                'background:linear-gradient(135deg,#004080,#0a5ab5);color:#fff;border:2px solid #ffd633;' +
-                'border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(0,32,64,.38);' +
-                'font:600 15px/1.2 Montserrat,Open Sans,system-ui,-apple-system,"Segoe UI",sans-serif}' +
+                '#mv-install-wrap{position:fixed;left:10px;z-index:950;display:flex;align-items:center;gap:6px;width:auto;max-width:calc(100vw - 20px);' +
+                'bottom:calc(10px + env(safe-area-inset-bottom,0px))}' +
+                '#mv-install-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;width:auto;max-width:100%;white-space:nowrap;padding:5px 12px 5px 6px;' +
+                'background:linear-gradient(135deg,#004080,#0a5ab5);color:#fff;border:1.5px solid #ffd633;' +
+                'border-radius:999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,32,64,.32);' +
+                'font:600 12.5px/1.15 Montserrat,Open Sans,system-ui,-apple-system,"Segoe UI",sans-serif}' +
                 '#mv-install-btn:active{transform:scale(.97)}' +
-                '#mv-install-btn .mv-ico{display:flex;align-items:center;justify-content:center;width:34px;height:34px;' +
+                '#mv-install-btn .mv-ico{display:flex;align-items:center;justify-content:center;width:26px;height:26px;' +
                 'border-radius:50%;background:#ffd633;color:#004080;flex:0 0 auto}' +
-                '#mv-install-btn .mv-ico svg{width:19px;height:19px}' +
-                '#mv-install-close{width:34px;height:34px;padding:0;background:#fff;color:#004080;' +
-                'border:2px solid #004080;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;' +
-                'box-shadow:0 4px 14px rgba(0,32,64,.25)}' +
+                '#mv-install-btn .mv-ico svg{width:15px;height:15px}' +
+                '#mv-install-close{width:26px;height:26px;flex:0 0 auto;padding:0;background:#fff;color:#004080;' +
+                'border:1.5px solid #004080;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;' +
+                'box-shadow:0 3px 10px rgba(0,32,64,.22)}' +
                 '.mv-install-modal{position:fixed;inset:0;background:rgba(0,20,45,.72);z-index:1001;display:flex;' +
                 'align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}' +
                 '.mv-install-card{position:relative;background:#fff;border-radius:22px;padding:26px 22px 22px;' +
