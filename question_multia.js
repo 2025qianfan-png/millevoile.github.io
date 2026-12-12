@@ -42296,28 +42296,28 @@ const question_multi = [
   "typeQuestion": "question simulée",
   "question": "Le 3114 est le numéro national :",
   "options": [
-    "De prévention du suicide, gratuit et accessible 24 h/24",
+    "Des pharmacies de garde",
     "De la SNCF",
     "Des impôts",
-    "Des pharmacies de garde"
+    "De prévention du suicide, gratuit et accessible 24 h/24"
   ],
   "answer": 3,
-  "explanation": "❌ A. De prévention du suicide, gratuit et accessible 24 h/24\nFR : Faux. La bonne réponse est D : Des pharmacies de garde. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：值班药房。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n❌ B. De la SNCF\nFR : Faux. La bonne réponse est D : Des pharmacies de garde. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：值班药房。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n❌ C. Des impôts\nFR : Faux. La bonne réponse est D : Des pharmacies de garde. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：值班药房。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n✅ D. Des pharmacies de garde\nFR : Correct ! Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：正确！3114 让心理困扰者可随时免费与心理健康专业人员交流。",
+  "explanation": "❌ A. Des pharmacies de garde\nFR : Faux. La bonne réponse est D : De prévention du suicide, gratuit et accessible 24 h/24. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：预防自杀，免费全天候。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n❌ B. De la SNCF\nFR : Faux. La bonne réponse est D : De prévention du suicide, gratuit et accessible 24 h/24. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：预防自杀，免费全天候。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n❌ C. Des impôts\nFR : Faux. La bonne réponse est D : De prévention du suicide, gratuit et accessible 24 h/24. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：预防自杀，免费全天候。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n✅ D. De prévention du suicide, gratuit et accessible 24 h/24\nFR : Correct ! Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：正确！3114 让心理困扰者可随时免费与心理健康专业人员交流。",
   "question_zh": "3114 是全国号码：",
   "question_en": "3114 is the national number for:",
   "options_zh": [
-    "预防自杀，免费全天候",
+    "值班药房",
     "法国铁路",
     "税务",
-    "值班药房"
+    "预防自杀，免费全天候"
   ],
   "options_en": [
-    "Suicide prevention, free and available 24/7",
+    "On-duty pharmacies",
     "SNCF railways",
     "Taxes",
-    "On-duty pharmacies"
+    "Suicide prevention, free and available 24/7"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: On-duty pharmacies. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nB) ❌\nEN: Wrong. The correct answer is D: On-duty pharmacies. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nC) ❌\nEN: Wrong. The correct answer is D: On-duty pharmacies. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nD) ✅\nEN: Correct! 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Suicide prevention, free and available 24/7. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nB) ❌\nEN: Wrong. The correct answer is D: Suicide prevention, free and available 24/7. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nC) ❌\nEN: Wrong. The correct answer is D: Suicide prevention, free and available 24/7. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nD) ✅\nEN: Correct! 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time."
 },
 {
   "id": "ap0090",
