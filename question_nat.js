@@ -7252,8 +7252,7 @@ const question_nat = [
     "No, unless the school agrees"
   ],
   "explanation_en": "A) ❌\nEN: Incorrect. Even if the child has done something very wrong, physical punishment is not allowed. The law makes no exception based on the seriousness of the fault. Educational violence is prohibited in all cases.\n\nB) ❌\nEN: Incorrect. The law prohibits physical violence against children, even at home. The family home is not a lawless zone. Children have the right to an education without violence, wherever they are.\n\nC) ✅\nEN: Correct. Since the law of 10 July 2019 (on the prohibition of ordinary educational violence), France prohibits all physical or psychological violence against children. Article 371-1 of the Civil Code states that parental authority must be exercised without physical or psychological violence. Corporal punishment is therefore prohibited.\n\nD) ❌\nEN: Incorrect. The school cannot authorise parents to physically punish their children. The school itself cannot use physical punishment. The prohibition is absolute, and no agreement can lift it."
-}
-,
+},
 {
   "id": "si0209",
   "type": "naturalisation",
@@ -7873,8 +7872,7 @@ const question_nat = [
     "Threaten his employer in front of colleagues"
   ],
   "explanation_en": "A) ✅\nEN: Correct! The labour court settles salary disputes.\n\nB) ❌\nEN: Wrong. Paying oneself in equipment is forbidden.\n\nC) ❌\nEN: Wrong. Overtime must be paid according to law.\n\nD) ❌\nEN: Wrong. Threats are forbidden and punishable."
-}
-,
+},
 {
   "id": "si0249",
   "type": "naturalisation",
@@ -8494,8 +8492,7 @@ const question_nat = [
     "It is allowed for unsolicited applications"
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The employer is responsible for the recruitment tools it uses.\n\nB) ✅\nEN: Correct! Rejecting by name or supposed origin is discrimination, even automated.\n\nC) ❌\nEN: Wrong. The software's origin changes nothing about responsibility.\n\nD) ❌\nEN: Wrong. All applications are protected against discrimination."
-}
-,
+},
 {
   "id": "si0289",
   "type": "naturalisation",
@@ -9115,8 +9112,7 @@ const question_nat = [
     "All criticism of the school is banned"
   ],
   "explanation_en": "A) ❌\nEN: Wrong. High school pupils are citizens in formation with rights.\n\nB) ✅\nEN: Correct! Pupils' freedom of expression is recognised, without defamatory or hateful content.\n\nC) ❌\nEN: Wrong. The school newspaper is written by pupils.\n\nD) ❌\nEN: Wrong. Criticising the canteen is not banned."
-}
-,
+},
 {
   "id": "dr1037",
   "type": "naturalisation",
@@ -9185,30 +9181,30 @@ const question_nat = [
   "category": "Devise et symboles de la République",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Pendant une manifestation, un participant brûle publiquement le drapeau français devant les caméras. Que dit la loi française au sujet de ce geste ?",
+  "question": "Monsieur Z veut protester contre une décision du gouvernement et il envisage de brûler un drapeau tricolore pendant une manifestation publique, en affirmant que la liberté d'expression le protège toujours. Quelle affirmation est exacte au sujet de ce geste ?",
   "options": [
-    "Est puni par la loi",
-    "Est un droit garanti par la liberté d'expression",
-    "Est interdit seulement devant une mairie",
-    "Est autorisé si le drapeau est acheté par la personne"
+    "Il est toujours protégé, car la liberté d'expression autorise toutes les formes de protestation.",
+    "Il est interdit seulement lorsque le drapeau brûlé appartient à une mairie ou à une préfecture.",
+    "Il devient autorisé dès que la manifestation a été déclarée à la préfecture.",
+    "Il peut être sanctionné pénalement, car l'outrage public au drapeau tricolore est puni par la loi."
   ],
-  "answer": 0,
-  "explanation": "✅ A. Est puni par la loi\nFR : Correct ! L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：正确！在公共示威中侮辱国旗会被法律处罚。\n\n❌ B. Est un droit garanti par la liberté d'expression\nFR : Faux. La bonne réponse est A : Est puni par la loi. L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：错误。正确答案是A：会被法律处罚。在公共示威中侮辱国旗会被法律处罚。\n\n❌ C. Est interdit seulement devant une mairie\nFR : Faux. La bonne réponse est A : Est puni par la loi. L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：错误。正确答案是A：会被法律处罚。在公共示威中侮辱国旗会被法律处罚。\n\n❌ D. Est autorisé si le drapeau est acheté par la personne\nFR : Faux. La bonne réponse est A : Est puni par la loi. L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：错误。正确答案是A：会被法律处罚。在公共示威中侮辱国旗会被法律处罚。",
-  "question_zh": "在一次示威中，一名参与者当着镜头公开焚烧法国国旗。法国法律对这一行为怎么规定？",
-  "question_en": "During a demonstration, a participant publicly burns the French flag in front of the cameras. What does French law say about this act?",
+  "answer": 3,
+  "explanation": "❌ A. Il est toujours protégé, car la liberté d'expression autorise toutes les formes de protestation.\nFR : Faux. La bonne réponse est D : Il peut être sanctionné pénalement, car l'outrage public au drapeau tricolore est puni par la loi.. La liberté d'expression ne protège pas l'outrage public au drapeau tricolore, qui peut être sanctionné pénalement même pendant une manifestation déclarée.\n中：错误。正确答案是D：它可能受到刑事处罚，因为公开侮辱三色旗是法律惩处的行为。。言论自由并不保护公开侮辱三色旗的行为，即使游行已申报，这种行为仍可能受到刑事处罚。\n\n❌ B. Il est interdit seulement lorsque le drapeau brûlé appartient à une mairie ou à une préfecture.\nFR : Faux. La bonne réponse est D : Il peut être sanctionné pénalement, car l'outrage public au drapeau tricolore est puni par la loi.. La liberté d'expression ne protège pas l'outrage public au drapeau tricolore, qui peut être sanctionné pénalement même pendant une manifestation déclarée.\n中：错误。正确答案是D：它可能受到刑事处罚，因为公开侮辱三色旗是法律惩处的行为。。言论自由并不保护公开侮辱三色旗的行为，即使游行已申报，这种行为仍可能受到刑事处罚。\n\n❌ C. Il devient autorisé dès que la manifestation a été déclarée à la préfecture.\nFR : Faux. La bonne réponse est D : Il peut être sanctionné pénalement, car l'outrage public au drapeau tricolore est puni par la loi.. La liberté d'expression ne protège pas l'outrage public au drapeau tricolore, qui peut être sanctionné pénalement même pendant une manifestation déclarée.\n中：错误。正确答案是D：它可能受到刑事处罚，因为公开侮辱三色旗是法律惩处的行为。。言论自由并不保护公开侮辱三色旗的行为，即使游行已申报，这种行为仍可能受到刑事处罚。\n\n✅ D. Il peut être sanctionné pénalement, car l'outrage public au drapeau tricolore est puni par la loi.\nFR : Correct ! La liberté d'expression ne protège pas l'outrage public au drapeau tricolore, qui peut être sanctionné pénalement même pendant une manifestation déclarée.\n中：正确！言论自由并不保护公开侮辱三色旗的行为，即使游行已申报，这种行为仍可能受到刑事处罚。",
+  "question_zh": "Z 先生想抗议政府的一项决定，他打算在一次公开游行中焚烧一面三色旗，并声称言论自由始终保护他。关于这一行为，下列哪种说法是正确的？",
+  "question_en": "Mr Z wants to protest against a government decision and is considering burning a tricolour flag during a public demonstration, claiming that freedom of expression always protects him. Which statement about this act is correct?",
   "options_zh": [
-    "会被法律处罚",
-    "是言论自由保障的权利",
-    "只在市政府前禁止",
-    "如果旗帜是自己买的就可以"
+    "它始终受到保护，因为言论自由允许一切形式的抗议。",
+    "只有当被焚烧的旗帜属于市政府或省政府时，它才被禁止。",
+    "只要游行已向省政府申报，它就变成被允许的。",
+    "它可能受到刑事处罚，因为公开侮辱三色旗是法律惩处的行为。"
   ],
   "options_en": [
-    "Is punishable by law",
-    "Is a right guaranteed by freedom of expression",
-    "Is forbidden only in front of a town hall",
-    "Is allowed if the person bought the flag"
+    "It is always protected, because freedom of expression allows every form of protest.",
+    "It is prohibited only when the flag being burned belongs to a town hall or a prefecture.",
+    "It becomes authorised as soon as the demonstration has been declared to the prefecture.",
+    "It can be punished under criminal law, because publicly outraging the tricolour flag is an offence."
   ],
-  "explanation_en": "A) ✅\nEN: Correct! Insulting the national flag during a public demonstration is punishable by law.\n\nB) ❌\nEN: Wrong. The correct answer is A: Is punishable by law. Insulting the national flag during a public demonstration is punishable by law.\n\nC) ❌\nEN: Wrong. The correct answer is A: Is punishable by law. Insulting the national flag during a public demonstration is punishable by law.\n\nD) ❌\nEN: Wrong. The correct answer is A: Is punishable by law. Insulting the national flag during a public demonstration is punishable by law."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It can be punished under criminal law, because publicly outraging the tricolour flag is an offence.. Freedom of expression does not protect publicly outraging the tricolour flag, which can be punished under criminal law even during a declared demonstration.\n\nB) ❌\nEN: Wrong. The correct answer is D: It can be punished under criminal law, because publicly outraging the tricolour flag is an offence.. Freedom of expression does not protect publicly outraging the tricolour flag, which can be punished under criminal law even during a declared demonstration.\n\nC) ❌\nEN: Wrong. The correct answer is D: It can be punished under criminal law, because publicly outraging the tricolour flag is an offence.. Freedom of expression does not protect publicly outraging the tricolour flag, which can be punished under criminal law even during a declared demonstration.\n\nD) ✅\nEN: Correct! Freedom of expression does not protect publicly outraging the tricolour flag, which can be punished under criminal law even during a declared demonstration."
 },
 {
   "id": "pf0079",
@@ -9459,97 +9455,97 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nB) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nC) ✅\nEN: Correct! The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nD) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties."
 },
 {
- "id": "pf0080",
- "type": "naturalisation",
- "category": "UnionEuropéenne",
- "difficulté": "moyen",
- "typeQuestion": "question simulée",
- "question": "L'Union européenne compte aujourd'hui 27 États membres, mais un pays qui en faisait partie l'a quittée après un référendum. Quel État a quitté l'Union européenne en 2020 ?",
- "options": [
-  "L'Allemagne",
-  "L'Espagne",
-  "L'Italie",
-  "Le Royaume-Uni"
- ],
- "answer": 3,
- "explanation": "❌ A. L'Allemagne\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：错误。正确答案是D：英国。英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。\n\n❌ B. L'Espagne\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：错误。正确答案是D：英国。英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。\n\n❌ C. L'Italie\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：错误。正确答案是D：英国。英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。\n\n✅ D. Le Royaume-Uni\nFR : Correct ! Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：正确！英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。",
- "question_zh": "欧盟如今有27个成员国，但有一个曾经的成员国在公投后退出了。哪个国家在2020年退出了欧盟？",
- "question_en": "The European Union now has 27 member states, but one former member left after a referendum. Which state left the European Union in 2020?",
- "options_zh": [
-  "德国",
-  "西班牙",
-  "意大利",
-  "英国"
- ],
- "options_en": [
-  "Germany",
-  "Spain",
-  "Italy",
-  "The United Kingdom"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members.\n\nB) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members.\n\nC) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members.\n\nD) ✅\nEN: Correct! The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members."
+  "id": "pf0080",
+  "type": "naturalisation",
+  "category": "UnionEuropéenne",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Depuis 2020, les députés d'un pays européen ne siègent plus au Parlement européen, parce que ce pays a quitté l'Union européenne après un référendum. De quel pays s'agit-il ?",
+  "options": [
+    "La Norvège",
+    "La Suisse",
+    "La Pologne",
+    "Le Royaume-Uni"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La Norvège\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne en 2020 après un référendum, alors que la Norvège et la Suisse n'en ont jamais été membres.\n中：错误。正确答案是D：英国。英国在全民公投后于 2020 年退出欧盟，而挪威和瑞士从未是欧盟成员国。\n\n❌ B. La Suisse\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne en 2020 après un référendum, alors que la Norvège et la Suisse n'en ont jamais été membres.\n中：错误。正确答案是D：英国。英国在全民公投后于 2020 年退出欧盟，而挪威和瑞士从未是欧盟成员国。\n\n❌ C. La Pologne\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne en 2020 après un référendum, alors que la Norvège et la Suisse n'en ont jamais été membres.\n中：错误。正确答案是D：英国。英国在全民公投后于 2020 年退出欧盟，而挪威和瑞士从未是欧盟成员国。\n\n✅ D. Le Royaume-Uni\nFR : Correct ! Le Royaume-Uni a quitté l'Union européenne en 2020 après un référendum, alors que la Norvège et la Suisse n'en ont jamais été membres.\n中：正确！英国在全民公投后于 2020 年退出欧盟，而挪威和瑞士从未是欧盟成员国。",
+  "question_zh": "自 2020 年以来，一个欧洲国家的议员不再在欧洲议会任职，因为这个国家在一次全民公投后退出了欧盟。这是哪个国家？",
+  "question_en": "Since 2020, the members of parliament of one European country no longer sit in the European Parliament, because that country left the European Union after a referendum. Which country is it?",
+  "options_zh": [
+    "挪威",
+    "瑞士",
+    "波兰",
+    "英国"
+  ],
+  "options_en": [
+    "Norway",
+    "Switzerland",
+    "Poland",
+    "The United Kingdom"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union in 2020 after a referendum, whereas Norway and Switzerland have never been members.\n\nB) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union in 2020 after a referendum, whereas Norway and Switzerland have never been members.\n\nC) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union in 2020 after a referendum, whereas Norway and Switzerland have never been members.\n\nD) ✅\nEN: Correct! The United Kingdom left the European Union in 2020 after a referendum, whereas Norway and Switzerland have never been members."
 },
 {
- "id": "pf0082",
- "type": "naturalisation",
- "category": "Grandes périodes et personnages historiques",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Pendant la Seconde Guerre mondiale, le général de Gaulle, réfugié à Londres, a lancé un appel à la résistance contre l'occupation allemande. À quelle date cet appel célèbre a-t-il été prononcé ?",
- "options": [
-  "Le 14 juillet 1789",
-  "Le 11 novembre 1918",
-  "Le 18 juin 1940",
-  "Le 8 mai 1945"
- ],
- "answer": 2,
- "explanation": "❌ A. Le 14 juillet 1789\nFR : Faux. La bonne réponse est C : Le 18 juin 1940. L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：错误。正确答案是C：1940年6月18日。戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。\n\n❌ B. Le 11 novembre 1918\nFR : Faux. La bonne réponse est C : Le 18 juin 1940. L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：错误。正确答案是C：1940年6月18日。戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。\n\n✅ C. Le 18 juin 1940\nFR : Correct ! L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：正确！戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。\n\n❌ D. Le 8 mai 1945\nFR : Faux. La bonne réponse est C : Le 18 juin 1940. L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：错误。正确答案是C：1940年6月18日。戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。",
- "question_zh": "第二次世界大战期间，流亡伦敦的戴高乐将军发出了抵抗德国占领的号召。这一著名号召是在哪一天发表的？",
- "question_en": "During the Second World War, General de Gaulle, in exile in London, broadcast an appeal to resist the German occupation. On what date was this famous appeal made?",
- "options_zh": [
-  "1789年7月14日",
-  "1918年11月11日",
-  "1940年6月18日",
-  "1945年5月8日"
- ],
- "options_en": [
-  "14 July 1789",
-  "11 November 1918",
-  "18 June 1940",
-  "8 May 1945"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: 18 June 1940. The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe.\n\nB) ❌\nEN: Wrong. The correct answer is C: 18 June 1940. The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe.\n\nC) ✅\nEN: Correct! The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe.\n\nD) ❌\nEN: Wrong. The correct answer is C: 18 June 1940. The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe."
+  "id": "pf0082",
+  "type": "naturalisation",
+  "category": "Grandes périodes et personnages historiques",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z visite un musée consacré à la Seconde Guerre mondiale et il cherche la date de l'appel lancé depuis Londres par le général de Gaulle pour inviter les Français à continuer le combat. À quelle date cet appel a-t-il été prononcé ?",
+  "options": [
+    "Le 3 septembre 1939, au début de la Seconde Guerre mondiale",
+    "Le 22 juin 1940, lors de la signature de l'armistice avec l'Allemagne",
+    "Le 18 juin 1940, quelques jours avant la signature de l'armistice",
+    "Le 6 juin 1944, lors du débarquement des Alliés en Normandie"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Le 3 septembre 1939, au début de la Seconde Guerre mondiale\nFR : Faux. La bonne réponse est C : Le 18 juin 1940, quelques jours avant la signature de l'armistice. L'appel du général de Gaulle date du 18 juin 1940, à ne pas confondre avec l'armistice du 22 juin 1940 ni avec le débarquement du 6 juin 1944.\n中：错误。正确答案是C：1940 年 6 月 18 日，停战协定签署前几天。戴高乐将军的讲话发表于 1940 年 6 月 18 日，不要与 1940 年 6 月 22 日的停战协定或 1944 年 6 月 6 日的诺曼底登陆混淆。\n\n❌ B. Le 22 juin 1940, lors de la signature de l'armistice avec l'Allemagne\nFR : Faux. La bonne réponse est C : Le 18 juin 1940, quelques jours avant la signature de l'armistice. L'appel du général de Gaulle date du 18 juin 1940, à ne pas confondre avec l'armistice du 22 juin 1940 ni avec le débarquement du 6 juin 1944.\n中：错误。正确答案是C：1940 年 6 月 18 日，停战协定签署前几天。戴高乐将军的讲话发表于 1940 年 6 月 18 日，不要与 1940 年 6 月 22 日的停战协定或 1944 年 6 月 6 日的诺曼底登陆混淆。\n\n✅ C. Le 18 juin 1940, quelques jours avant la signature de l'armistice\nFR : Correct ! L'appel du général de Gaulle date du 18 juin 1940, à ne pas confondre avec l'armistice du 22 juin 1940 ni avec le débarquement du 6 juin 1944.\n中：正确！戴高乐将军的讲话发表于 1940 年 6 月 18 日，不要与 1940 年 6 月 22 日的停战协定或 1944 年 6 月 6 日的诺曼底登陆混淆。\n\n❌ D. Le 6 juin 1944, lors du débarquement des Alliés en Normandie\nFR : Faux. La bonne réponse est C : Le 18 juin 1940, quelques jours avant la signature de l'armistice. L'appel du général de Gaulle date du 18 juin 1940, à ne pas confondre avec l'armistice du 22 juin 1940 ni avec le débarquement du 6 juin 1944.\n中：错误。正确答案是C：1940 年 6 月 18 日，停战协定签署前几天。戴高乐将军的讲话发表于 1940 年 6 月 18 日，不要与 1940 年 6 月 22 日的停战协定或 1944 年 6 月 6 日的诺曼底登陆混淆。",
+  "question_zh": "Z 先生参观一座关于第二次世界大战的博物馆，他想查找戴高乐将军从伦敦发表讲话、号召法国人继续战斗的日期。这次讲话是在哪一天发表的？",
+  "question_en": "Mr Z is visiting a museum devoted to the Second World War and is looking for the date of the appeal broadcast from London by General de Gaulle calling on the French to continue the fight. On what date was this appeal made?",
+  "options_zh": [
+    "1939 年 9 月 3 日，第二次世界大战开始时",
+    "1940 年 6 月 22 日，与德国签署停战协定时",
+    "1940 年 6 月 18 日，停战协定签署前几天",
+    "1944 年 6 月 6 日，盟军在诺曼底登陆时"
+  ],
+  "options_en": [
+    "3 September 1939, at the start of the Second World War",
+    "22 June 1940, when the armistice with Germany was signed",
+    "18 June 1940, a few days before the armistice was signed",
+    "6 June 1944, when the Allies landed in Normandy"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: 18 June 1940, a few days before the armistice was signed. General de Gaulle's appeal was made on 18 June 1940, not to be confused with the armistice of 22 June 1940 or the Normandy landings of 6 June 1944.\n\nB) ❌\nEN: Wrong. The correct answer is C: 18 June 1940, a few days before the armistice was signed. General de Gaulle's appeal was made on 18 June 1940, not to be confused with the armistice of 22 June 1940 or the Normandy landings of 6 June 1944.\n\nC) ✅\nEN: Correct! General de Gaulle's appeal was made on 18 June 1940, not to be confused with the armistice of 22 June 1940 or the Normandy landings of 6 June 1944.\n\nD) ❌\nEN: Wrong. The correct answer is C: 18 June 1940, a few days before the armistice was signed. General de Gaulle's appeal was made on 18 June 1940, not to be confused with the armistice of 22 June 1940 or the Normandy landings of 6 June 1944."
 },
 {
- "id": "pf0083",
- "type": "naturalisation",
- "category": "Grandes périodes et personnages historiques",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Pendant longtemps, en France, seuls les hommes pouvaient voter aux élections, alors que les femmes payaient aussi des impôts et travaillaient. Qu'est-ce qui a changé pour les femmes en 1944 ?",
- "options": [
-  "Elles ont obtenu le droit de travailler",
-  "Elles ont obtenu le droit d'aller à l'école",
-  "Elles ont obtenu le droit de conduire une voiture",
-  "Elles ont obtenu le droit de vote et d'être élues"
- ],
- "answer": 3,
- "explanation": "❌ A. Elles ont obtenu le droit de travailler\nFR : Faux. La bonne réponse est D : Elles ont obtenu le droit de vote et d'être élues. L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：错误。正确答案是D：她们获得了投票权和被选举权。1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。\n\n❌ B. Elles ont obtenu le droit d'aller à l'école\nFR : Faux. La bonne réponse est D : Elles ont obtenu le droit de vote et d'être élues. L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：错误。正确答案是D：她们获得了投票权和被选举权。1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。\n\n❌ C. Elles ont obtenu le droit de conduire une voiture\nFR : Faux. La bonne réponse est D : Elles ont obtenu le droit de vote et d'être élues. L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：错误。正确答案是D：她们获得了投票权和被选举权。1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。\n\n✅ D. Elles ont obtenu le droit de vote et d'être élues\nFR : Correct ! L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：正确！1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。",
- "question_zh": "在法国很长一段时间里只有男人能投票，尽管女人也纳税和工作。1944年女性的处境发生了什么变化？",
- "question_en": "For a long time in France, only men could vote in elections, even though women also paid taxes and worked. What changed for women in 1944?",
- "options_zh": [
-  "她们获得了工作的权利",
-  "她们获得了上学的权利",
-  "她们获得了开车的权利",
-  "她们获得了投票权和被选举权"
- ],
- "options_en": [
-  "They gained the right to work",
-  "They gained the right to go to school",
-  "They gained the right to drive a car",
-  "They gained the right to vote and to stand for election"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: They gained the right to vote and to stand for election. The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945.\n\nB) ❌\nEN: Wrong. The correct answer is D: They gained the right to vote and to stand for election. The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945.\n\nC) ❌\nEN: Wrong. The correct answer is D: They gained the right to vote and to stand for election. The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945.\n\nD) ✅\nEN: Correct! The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945."
+  "id": "pf0083",
+  "type": "naturalisation",
+  "category": "Grandes périodes et personnages historiques",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "En 1945, Madame X se rend pour la première fois dans un bureau de vote pour participer à une élection, et elle pourrait aussi se présenter comme candidate. Ce nouveau droit lui vient d'une décision prise l'année précédente : qu'avaient obtenu les femmes en 1944 ?",
+  "options": [
+    "Le droit d'ouvrir un compte bancaire sans l'autorisation de leur mari",
+    "Le droit d'interrompre volontairement une grossesse",
+    "Le droit de prendre un congé de maternité payé par l'employeur",
+    "Le droit de voter et d'être élues aux élections"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le droit d'ouvrir un compte bancaire sans l'autorisation de leur mari\nFR : Faux. La bonne réponse est D : Le droit de voter et d'être élues aux élections. En 1944, les femmes ont obtenu le droit de vote et d'éligibilité, alors que d'autres droits, comme ouvrir un compte sans l'autorisation du mari ou l'IVG, sont venus plus tard.\n中：错误。正确答案是D：在选举中投票和被选举的权利。1944 年，妇女获得了投票权和被选举权，而无需丈夫许可开设银行账户、自愿终止妊娠等其他权利则是在后来才获得的。\n\n❌ B. Le droit d'interrompre volontairement une grossesse\nFR : Faux. La bonne réponse est D : Le droit de voter et d'être élues aux élections. En 1944, les femmes ont obtenu le droit de vote et d'éligibilité, alors que d'autres droits, comme ouvrir un compte sans l'autorisation du mari ou l'IVG, sont venus plus tard.\n中：错误。正确答案是D：在选举中投票和被选举的权利。1944 年，妇女获得了投票权和被选举权，而无需丈夫许可开设银行账户、自愿终止妊娠等其他权利则是在后来才获得的。\n\n❌ C. Le droit de prendre un congé de maternité payé par l'employeur\nFR : Faux. La bonne réponse est D : Le droit de voter et d'être élues aux élections. En 1944, les femmes ont obtenu le droit de vote et d'éligibilité, alors que d'autres droits, comme ouvrir un compte sans l'autorisation du mari ou l'IVG, sont venus plus tard.\n中：错误。正确答案是D：在选举中投票和被选举的权利。1944 年，妇女获得了投票权和被选举权，而无需丈夫许可开设银行账户、自愿终止妊娠等其他权利则是在后来才获得的。\n\n✅ D. Le droit de voter et d'être élues aux élections\nFR : Correct ! En 1944, les femmes ont obtenu le droit de vote et d'éligibilité, alors que d'autres droits, comme ouvrir un compte sans l'autorisation du mari ou l'IVG, sont venus plus tard.\n中：正确！1944 年，妇女获得了投票权和被选举权，而无需丈夫许可开设银行账户、自愿终止妊娠等其他权利则是在后来才获得的。",
+  "question_zh": "1945 年，X 女士第一次走进投票站参加选举，她也可以作为候选人参选。这项新权利源于前一年作出的一项决定：妇女在 1944 年获得了什么？",
+  "question_en": "In 1945, Mrs X goes to a polling station for the first time to take part in an election, and she could also stand as a candidate. This new right comes from a decision taken the previous year: what had women obtained in 1944?",
+  "options_zh": [
+    "无需丈夫许可即可开设银行账户的权利",
+    "自愿终止妊娠的权利",
+    "享受由雇主支付工资的产假的权利",
+    "在选举中投票和被选举的权利"
+  ],
+  "options_en": [
+    "The right to open a bank account without their husband's permission",
+    "The right to voluntarily terminate a pregnancy",
+    "The right to take maternity leave paid by their employer",
+    "The right to vote and to stand for election"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The right to vote and to stand for election. In 1944, women obtained the right to vote and to stand for election, whereas other rights, such as opening a bank account without a husband's permission or abortion, came later.\n\nB) ❌\nEN: Wrong. The correct answer is D: The right to vote and to stand for election. In 1944, women obtained the right to vote and to stand for election, whereas other rights, such as opening a bank account without a husband's permission or abortion, came later.\n\nC) ❌\nEN: Wrong. The correct answer is D: The right to vote and to stand for election. In 1944, women obtained the right to vote and to stand for election, whereas other rights, such as opening a bank account without a husband's permission or abortion, came later.\n\nD) ✅\nEN: Correct! In 1944, women obtained the right to vote and to stand for election, whereas other rights, such as opening a bank account without a husband's permission or abortion, came later."
 },
 {
   "id": "pf0084",
@@ -9614,35 +9610,35 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nB) ✅\nEN: Correct! Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nC) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nD) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9."
 },
 {
- "id": "pf0087",
- "type": "naturalisation",
- "category": "Laïcité",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "À l'école publique, une charte de la laïcité est affichée pour rappeler les règles qui s'appliquent à tous les élèves. Selon cette charte, qu'est-ce qui est interdit aux élèves ?",
- "options": [
-  "Parler de religion pendant les cours d'histoire",
-  "Porter des vêtements de couleur vive",
-  "Manger à la cantine avec les autres élèves",
-  "Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux"
- ],
- "answer": 3,
- "explanation": "❌ A. Parler de religion pendant les cours d'histoire\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n❌ B. Porter des vêtements de couleur vive\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n❌ C. Manger à la cantine avec les autres élèves\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n✅ D. Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux\nFR : Correct ! La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：正确！《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。",
- "question_zh": "在公立学校，墙上张贴着世俗化宪章，提醒所有学生应遵守的规则。根据这份宪章，学生被禁止什么？",
- "question_en": "In public schools, a charter of secularism is displayed to remind all pupils of the rules that apply to them. According to this charter, what is forbidden to pupils?",
- "options_zh": [
-  "在历史课上谈论宗教",
-  "穿颜色鲜艳的衣服",
-  "在食堂和其他学生一起吃饭",
-  "明显展示自己的宗教归属，或以宗教为由拒绝上课"
- ],
- "options_en": [
-  "Talking about religion in history lessons",
-  "Wearing brightly coloured clothes",
-  "Eating in the canteen with other pupils",
-  "Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nB) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nC) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nD) ✅\nEN: Correct! The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible."
+  "id": "pf0087",
+  "type": "naturalisation",
+  "category": "Laïcité",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "À l'école publique, une charte de la laïcité est affichée pour rappeler les règles qui s'appliquent à tous les élèves. Selon cette charte, qu'est-ce qui est interdit aux élèves ?",
+  "options": [
+    "Parler de religion pendant les cours d'histoire",
+    "Porter des vêtements de couleur vive",
+    "Manger à la cantine avec les autres élèves",
+    "Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Parler de religion pendant les cours d'histoire\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n❌ B. Porter des vêtements de couleur vive\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n❌ C. Manger à la cantine avec les autres élèves\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n✅ D. Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux\nFR : Correct ! La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：正确！《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。",
+  "question_zh": "在公立学校，墙上张贴着世俗化宪章，提醒所有学生应遵守的规则。根据这份宪章，学生被禁止什么？",
+  "question_en": "In public schools, a charter of secularism is displayed to remind all pupils of the rules that apply to them. According to this charter, what is forbidden to pupils?",
+  "options_zh": [
+    "在历史课上谈论宗教",
+    "穿颜色鲜艳的衣服",
+    "在食堂和其他学生一起吃饭",
+    "明显展示自己的宗教归属，或以宗教为由拒绝上课"
+  ],
+  "options_en": [
+    "Talking about religion in history lessons",
+    "Wearing brightly coloured clothes",
+    "Eating in the canteen with other pupils",
+    "Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nB) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nC) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nD) ✅\nEN: Correct! The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible."
 },
 {
   "id": "pf0088",
@@ -9736,8 +9732,7 @@ const question_nat = [
     "Maurice Ravel"
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Maurice Ravel. The 'Boléro' (1928) is Maurice Ravel's most famous work.\n\nB) ❌\nEN: Wrong. The correct answer is D: Maurice Ravel. The 'Boléro' (1928) is Maurice Ravel's most famous work.\n\nC) ❌\nEN: Wrong. The correct answer is D: Maurice Ravel. The 'Boléro' (1928) is Maurice Ravel's most famous work.\n\nD) ✅\nEN: Correct! The 'Boléro' (1928) is Maurice Ravel's most famous work."
-}
-,
+},
 {
   "id": "ir0091",
   "type": "naturalisation",
@@ -9770,345 +9765,345 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: File a social housing application, online or at the town hall / an HLM body, with income below a ceiling; a unique number is then issued. Correct! Social housing (HLM) is allocated to people legally residing in France whose income does not exceed a ceiling (depending on household size and municipality). The application is filed online at demande-logement-social.gouv.fr or at a counter (town hall, HLM body…). Once registered, it receives a unique number (numéro unique) proving how long it has been pending; it must be renewed every year. Source: service-public.fr, 'Applying for social housing (HLM)'.\n\nB) ❌\nEN: Wrong. The correct answer is C: File a social housing application, online or at the town hall / an HLM body, with income below a ceiling; a unique number is then issued. Correct! Social housing (HLM) is allocated to people legally residing in France whose income does not exceed a ceiling (depending on household size and municipality). The application is filed online at demande-logement-social.gouv.fr or at a counter (town hall, HLM body…). Once registered, it receives a unique number (numéro unique) proving how long it has been pending; it must be renewed every year. Source: service-public.fr, 'Applying for social housing (HLM)'.\n\nC) ✅\nEN: Correct! Social housing (HLM) is allocated to people legally residing in France whose income does not exceed a ceiling (depending on household size and municipality). The application is filed online at demande-logement-social.gouv.fr or at a counter (town hall, HLM body…). Once registered, it receives a unique number (numéro unique) proving how long it has been pending; it must be renewed every year. Source: service-public.fr, 'Applying for social housing (HLM)'.\n\nD) ❌\nEN: Wrong. The correct answer is C: File a social housing application, online or at the town hall / an HLM body, with income below a ceiling; a unique number is then issued. Correct! Social housing (HLM) is allocated to people legally residing in France whose income does not exceed a ceiling (depending on household size and municipality). The application is filed online at demande-logement-social.gouv.fr or at a counter (town hall, HLM body…). Once registered, it receives a unique number (numéro unique) proving how long it has been pending; it must be renewed every year. Source: service-public.fr, 'Applying for social housing (HLM)'."
 },
 {
- "id": "ir0094",
- "type": "naturalisation",
- "category": "Autorité parentale et système éducatif",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "En France, tous les enfants doivent recevoir une instruction, à l'école ou dans la famille, pendant plusieurs années. À partir de quel âge cette instruction est-elle obligatoire ?",
- "options": [
-  "À partir de 2 ans",
-  "À partir de 5 ans",
-  "À partir de 6 ans",
-  "À partir de 3 ans"
- ],
- "answer": 3,
- "explanation": "❌ A. À partir de 2 ans\nFR : Faux. La bonne réponse est D : À partir de 3 ans. L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：错误。正确答案是D：从3岁起。所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。\n\n❌ B. À partir de 5 ans\nFR : Faux. La bonne réponse est D : À partir de 3 ans. L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：错误。正确答案是D：从3岁起。所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。\n\n❌ C. À partir de 6 ans\nFR : Faux. La bonne réponse est D : À partir de 3 ans. L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：错误。正确答案是D：从3岁起。所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。\n\n✅ D. À partir de 3 ans\nFR : Correct ! L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：正确！所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。",
- "question_zh": "在法国，所有儿童都必须接受多年教育，可以在学校也可以在家。从几岁开始这种教育是义务性的？",
- "question_en": "In France, all children must receive instruction, at school or at home, for several years. From what age is this instruction compulsory?",
- "options_zh": [
-  "从2岁起",
-  "从5岁起",
-  "从6岁起",
-  "从3岁起"
- ],
- "options_en": [
-  "From age 2",
-  "From age 5",
-  "From age 6",
-  "From age 3"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: From age 3. Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality.\n\nB) ❌\nEN: Wrong. The correct answer is D: From age 3. Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality.\n\nC) ❌\nEN: Wrong. The correct answer is D: From age 3. Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality.\n\nD) ✅\nEN: Correct! Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality."
+  "id": "ir0094",
+  "type": "naturalisation",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Le fils de Madame X vient d'avoir 3 ans et ses parents pensent attendre l'école élémentaire pour commencer son instruction. Que doivent-ils comprendre sur leur obligation ?",
+  "options": [
+    "Ils peuvent attendre ses 6 ans, car l'instruction ne commence qu'à l'école élémentaire.",
+    "Ils peuvent attendre ses 5 ans, car les deux premières années de maternelle sont seulement facultatives.",
+    "Ils doivent lui assurer une instruction dès l'âge de 3 ans, à l'école ou dans la famille.",
+    "Ils n'ont aucune obligation avant ses 16 ans, âge de la fin de la scolarité."
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Ils peuvent attendre ses 6 ans, car l'instruction ne commence qu'à l'école élémentaire.\nFR : Faux. La bonne réponse est C : Ils doivent lui assurer une instruction dès l'âge de 3 ans, à l'école ou dans la famille.. L'instruction est obligatoire dès 3 ans, même si l'école élémentaire ne commence qu'à 6 ans : il ne faut pas confondre les deux âges.\n中：错误。正确答案是C：他们必须从孩子3岁起保证他接受教育，在学校或在家里都可以。。教育从3岁起就是义务的，即使小学6岁才开始，不要把这两个年龄混淆。\n\n❌ B. Ils peuvent attendre ses 5 ans, car les deux premières années de maternelle sont seulement facultatives.\nFR : Faux. La bonne réponse est C : Ils doivent lui assurer une instruction dès l'âge de 3 ans, à l'école ou dans la famille.. L'instruction est obligatoire dès 3 ans, même si l'école élémentaire ne commence qu'à 6 ans : il ne faut pas confondre les deux âges.\n中：错误。正确答案是C：他们必须从孩子3岁起保证他接受教育，在学校或在家里都可以。。教育从3岁起就是义务的，即使小学6岁才开始，不要把这两个年龄混淆。\n\n✅ C. Ils doivent lui assurer une instruction dès l'âge de 3 ans, à l'école ou dans la famille.\nFR : Correct ! L'instruction est obligatoire dès 3 ans, même si l'école élémentaire ne commence qu'à 6 ans : il ne faut pas confondre les deux âges.\n中：正确！教育从3岁起就是义务的，即使小学6岁才开始，不要把这两个年龄混淆。\n\n❌ D. Ils n'ont aucune obligation avant ses 16 ans, âge de la fin de la scolarité.\nFR : Faux. La bonne réponse est C : Ils doivent lui assurer une instruction dès l'âge de 3 ans, à l'école ou dans la famille.. L'instruction est obligatoire dès 3 ans, même si l'école élémentaire ne commence qu'à 6 ans : il ne faut pas confondre les deux âges.\n中：错误。正确答案是C：他们必须从孩子3岁起保证他接受教育，在学校或在家里都可以。。教育从3岁起就是义务的，即使小学6岁才开始，不要把这两个年龄混淆。",
+  "question_zh": "X女士的儿子刚满3岁，父母想等到小学再开始让他接受教育。他们应如何理解自己的义务？",
+  "question_en": "Madame X's son has just turned 3 and his parents think they can wait until primary school to start his education. What must they understand about their obligation?",
+  "options_zh": [
+    "他们可以等到孩子6岁，因为教育从小学才开始。",
+    "他们可以等到孩子5岁，因为幼儿园头两年只是自愿的。",
+    "他们必须从孩子3岁起保证他接受教育，在学校或在家里都可以。",
+    "孩子16岁之前他们没有任何义务，因为那是义务教育结束的年龄。"
+  ],
+  "options_en": [
+    "They can wait until he is 6, because education only begins at primary school.",
+    "They can wait until he is 5, because the first two years of nursery school are only optional.",
+    "They must ensure he receives education from the age of 3, at school or at home.",
+    "They have no obligation before he is 16, the age when compulsory schooling ends."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: They must ensure he receives education from the age of 3, at school or at home.. Education is compulsory from age 3, even though primary school only starts at 6: do not confuse the two ages.\n\nB) ❌\nEN: Wrong. The correct answer is C: They must ensure he receives education from the age of 3, at school or at home.. Education is compulsory from age 3, even though primary school only starts at 6: do not confuse the two ages.\n\nC) ✅\nEN: Correct! Education is compulsory from age 3, even though primary school only starts at 6: do not confuse the two ages.\n\nD) ❌\nEN: Wrong. The correct answer is C: They must ensure he receives education from the age of 3, at school or at home.. Education is compulsory from age 3, even though primary school only starts at 6: do not confuse the two ages."
 },
 {
- "id": "ir0097",
- "type": "naturalisation",
- "category": "S'installer et résider en France",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Monsieur X va louer un appartement et le propriétaire lui propose de se mettre d'accord simplement à l'oral, sans rien signer. À quelle condition un bail de location est-il valable en France ?",
- "options": [
-  "Il peut être seulement oral, si les deux personnes sont d'accord",
-  "Il suffit que le propriétaire le signe seul",
-  "Il n'a pas besoin d'indiquer la durée ni le loyer",
-  "Il doit être écrit et signé par le locataire et par le propriétaire"
- ],
- "answer": 3,
- "explanation": "❌ A. Il peut être seulement oral, si les deux personnes sont d'accord\nFR : Faux. La bonne réponse est D : Il doit être écrit et signé par le locataire et par le propriétaire. Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：错误。正确答案是D：必须是书面形式，并由租客和房东双方签字。住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。\n\n❌ B. Il suffit que le propriétaire le signe seul\nFR : Faux. La bonne réponse est D : Il doit être écrit et signé par le locataire et par le propriétaire. Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：错误。正确答案是D：必须是书面形式，并由租客和房东双方签字。住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。\n\n❌ C. Il n'a pas besoin d'indiquer la durée ni le loyer\nFR : Faux. La bonne réponse est D : Il doit être écrit et signé par le locataire et par le propriétaire. Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：错误。正确答案是D：必须是书面形式，并由租客和房东双方签字。住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。\n\n✅ D. Il doit être écrit et signé par le locataire et par le propriétaire\nFR : Correct ! Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：正确！住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。",
- "question_zh": "X先生要租一套公寓，房东提议口头约定即可，不用签任何东西。在法国，租房合同在什么条件下才有效？",
- "question_en": "Mr X is about to rent a flat and the landlord suggests simply agreeing verbally, without signing anything. On what condition is a rental lease valid in France?",
- "options_zh": [
-  "只要双方同意，口头合同就可以",
-  "只需房东一人签字",
-  "不需要写明期限和租金",
-  "必须是书面形式，并由租客和房东双方签字"
- ],
- "options_en": [
-  "It can be purely verbal if both people agree",
-  "It is enough for the landlord alone to sign it",
-  "It does not need to state the duration or the rent",
-  "It must be written and signed by both the tenant and the landlord"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It must be written and signed by both the tenant and the landlord. A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home.\n\nB) ❌\nEN: Wrong. The correct answer is D: It must be written and signed by both the tenant and the landlord. A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home.\n\nC) ❌\nEN: Wrong. The correct answer is D: It must be written and signed by both the tenant and the landlord. A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home.\n\nD) ✅\nEN: Correct! A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home."
+  "id": "ir0097",
+  "type": "naturalisation",
+  "category": "S'installer et résider en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z a trouvé un logement et il a versé le premier loyer après une simple poignée de main avec le propriétaire. Pourquoi cette situation est-elle fragile pour lui ?",
+  "options": [
+    "Parce qu'un bail oral est valable seulement pour les logements meublés.",
+    "Parce qu'il aurait dû signer le bail devant un notaire pour qu'il soit valable.",
+    "Parce que le premier loyer ne peut jamais être payé avant l'entrée dans les lieux.",
+    "Parce qu'en France, le bail doit être écrit et signé par le locataire et le propriétaire pour fixer leurs droits."
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Parce qu'un bail oral est valable seulement pour les logements meublés.\nFR : Faux. La bonne réponse est D : Parce qu'en France, le bail doit être écrit et signé par le locataire et le propriétaire pour fixer leurs droits.. Un accord oral ne suffit pas : le bail écrit et signé par les deux parties protège le locataire comme le propriétaire, sans qu'un notaire soit obligatoire.\n中：错误。正确答案是D：因为在法国，租约必须以书面形式订立，并由租客和房东双方签署，以明确双方权利。。口头约定不够：由双方签署的书面租约才能保护租客和房东，但并不强制需要公证人。\n\n❌ B. Parce qu'il aurait dû signer le bail devant un notaire pour qu'il soit valable.\nFR : Faux. La bonne réponse est D : Parce qu'en France, le bail doit être écrit et signé par le locataire et le propriétaire pour fixer leurs droits.. Un accord oral ne suffit pas : le bail écrit et signé par les deux parties protège le locataire comme le propriétaire, sans qu'un notaire soit obligatoire.\n中：错误。正确答案是D：因为在法国，租约必须以书面形式订立，并由租客和房东双方签署，以明确双方权利。。口头约定不够：由双方签署的书面租约才能保护租客和房东，但并不强制需要公证人。\n\n❌ C. Parce que le premier loyer ne peut jamais être payé avant l'entrée dans les lieux.\nFR : Faux. La bonne réponse est D : Parce qu'en France, le bail doit être écrit et signé par le locataire et le propriétaire pour fixer leurs droits.. Un accord oral ne suffit pas : le bail écrit et signé par les deux parties protège le locataire comme le propriétaire, sans qu'un notaire soit obligatoire.\n中：错误。正确答案是D：因为在法国，租约必须以书面形式订立，并由租客和房东双方签署，以明确双方权利。。口头约定不够：由双方签署的书面租约才能保护租客和房东，但并不强制需要公证人。\n\n✅ D. Parce qu'en France, le bail doit être écrit et signé par le locataire et le propriétaire pour fixer leurs droits.\nFR : Correct ! Un accord oral ne suffit pas : le bail écrit et signé par les deux parties protège le locataire comme le propriétaire, sans qu'un notaire soit obligatoire.\n中：正确！口头约定不够：由双方签署的书面租约才能保护租客和房东，但并不强制需要公证人。",
+  "question_zh": "Z先生找到了一套住房，只与房东握了握手就付了第一个月房租。为什么这种情况对他来说很不稳妥？",
+  "question_en": "Monsieur Z has found a home and paid the first rent after a simple handshake with the landlord. Why is this situation fragile for him?",
+  "options_zh": [
+    "因为口头租约只对带家具的住房有效。",
+    "因为他本应在公证人面前签署租约，租约才有效。",
+    "因为第一个月房租永远不能在入住前支付。",
+    "因为在法国，租约必须以书面形式订立，并由租客和房东双方签署，以明确双方权利。"
+  ],
+  "options_en": [
+    "Because an oral lease is valid only for furnished homes.",
+    "Because he should have signed the lease before a notary for it to be valid.",
+    "Because the first rent can never be paid before moving in.",
+    "Because in France, the lease must be written and signed by both tenant and landlord to set out their rights."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Because in France, the lease must be written and signed by both tenant and landlord to set out their rights.. An oral agreement is not enough: a written lease signed by both parties protects tenant and landlord alike, without a notary being compulsory.\n\nB) ❌\nEN: Wrong. The correct answer is D: Because in France, the lease must be written and signed by both tenant and landlord to set out their rights.. An oral agreement is not enough: a written lease signed by both parties protects tenant and landlord alike, without a notary being compulsory.\n\nC) ❌\nEN: Wrong. The correct answer is D: Because in France, the lease must be written and signed by both tenant and landlord to set out their rights.. An oral agreement is not enough: a written lease signed by both parties protects tenant and landlord alike, without a notary being compulsory.\n\nD) ✅\nEN: Correct! An oral agreement is not enough: a written lease signed by both parties protects tenant and landlord alike, without a notary being compulsory."
 },
 {
- "id": "ir0098",
- "type": "naturalisation",
- "category": "S'installer et résider en France",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Madame Y et Monsieur Z veulent se marier et souhaitent que leur mariage soit reconnu officiellement par l'État français, avec tous ses effets juridiques. Quel mariage l'État reconnaît-il ?",
- "options": [
-  "Le mariage religieux célébré seul, sans passer par la mairie",
-  "La promesse faite devant les deux familles",
-  "Le mariage civil célébré à la mairie, devant l'officier d'état civil",
-  "La vie commune pendant dix ans, sans aucune cérémonie"
- ],
- "answer": 2,
- "explanation": "❌ A. Le mariage religieux célébré seul, sans passer par la mairie\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie, devant l'officier d'état civil. Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：错误。正确答案是C：在市政府由户籍官员主持的民事婚礼。只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。\n\n❌ B. La promesse faite devant les deux familles\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie, devant l'officier d'état civil. Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：错误。正确答案是C：在市政府由户籍官员主持的民事婚礼。只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。\n\n✅ C. Le mariage civil célébré à la mairie, devant l'officier d'état civil\nFR : Correct ! Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：正确！只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。\n\n❌ D. La vie commune pendant dix ans, sans aucune cérémonie\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie, devant l'officier d'état civil. Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：错误。正确答案是C：在市政府由户籍官员主持的民事婚礼。只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。",
- "question_zh": "Y女士和Z先生想结婚，希望他们的婚姻得到法国政府的正式承认并具有全部法律效力。政府承认哪种婚姻？",
- "question_en": "Mrs Y and Mr Z want to marry and wish their marriage to be officially recognised by the French state, with all its legal effects. Which marriage does the state recognise?",
- "options_zh": [
-  "只举行宗教婚礼，不去市政府",
-  "在双方家人面前许下的承诺",
-  "在市政府由户籍官员主持的民事婚礼",
-  "共同生活十年，不举行任何仪式"
- ],
- "options_en": [
-  "A religious wedding alone, without going to the town hall",
-  "A promise made before both families",
-  "A civil marriage celebrated at the town hall, before the registrar",
-  "Living together for ten years, without any ceremony"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: A civil marriage celebrated at the town hall, before the registrar. Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect.\n\nB) ❌\nEN: Wrong. The correct answer is C: A civil marriage celebrated at the town hall, before the registrar. Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect.\n\nC) ✅\nEN: Correct! Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect.\n\nD) ❌\nEN: Wrong. The correct answer is C: A civil marriage celebrated at the town hall, before the registrar. Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect."
+  "id": "ir0098",
+  "type": "naturalisation",
+  "category": "S'installer et résider en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y et Monsieur X se sont mariés religieusement devant leurs familles et ils pensent être déjà mariés aux yeux de l'État. Qu'est-ce qui manque pour que leur mariage produise ses effets juridiques ?",
+  "options": [
+    "Une fête organisée avec au moins deux témoins de chaque famille.",
+    "La publication d'une annonce dans le journal de leur commune.",
+    "Le mariage civil célébré à la mairie devant l'officier d'état civil.",
+    "Dix années de vie commune sous le même toit."
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Une fête organisée avec au moins deux témoins de chaque famille.\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie devant l'officier d'état civil.. Seul le mariage civil à la mairie est reconnu par l'État ; la cérémonie religieuse, même importante pour la famille, ne suffit pas juridiquement.\n中：错误。正确答案是C：在市政厅由民事登记官员主持的民事婚姻。。只有在市政厅举行的民事婚姻才被国家承认；宗教仪式即使对家庭很重要，在法律上也不够。\n\n❌ B. La publication d'une annonce dans le journal de leur commune.\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie devant l'officier d'état civil.. Seul le mariage civil à la mairie est reconnu par l'État ; la cérémonie religieuse, même importante pour la famille, ne suffit pas juridiquement.\n中：错误。正确答案是C：在市政厅由民事登记官员主持的民事婚姻。。只有在市政厅举行的民事婚姻才被国家承认；宗教仪式即使对家庭很重要，在法律上也不够。\n\n✅ C. Le mariage civil célébré à la mairie devant l'officier d'état civil.\nFR : Correct ! Seul le mariage civil à la mairie est reconnu par l'État ; la cérémonie religieuse, même importante pour la famille, ne suffit pas juridiquement.\n中：正确！只有在市政厅举行的民事婚姻才被国家承认；宗教仪式即使对家庭很重要，在法律上也不够。\n\n❌ D. Dix années de vie commune sous le même toit.\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie devant l'officier d'état civil.. Seul le mariage civil à la mairie est reconnu par l'État ; la cérémonie religieuse, même importante pour la famille, ne suffit pas juridiquement.\n中：错误。正确答案是C：在市政厅由民事登记官员主持的民事婚姻。。只有在市政厅举行的民事婚姻才被国家承认；宗教仪式即使对家庭很重要，在法律上也不够。",
+  "question_zh": "Y女士和X先生已在家人面前举行了宗教婚礼，他们认为在国家眼中已经结婚了。要让婚姻产生法律效力，还缺什么？",
+  "question_en": "Madame Y and Monsieur X have married in a religious ceremony before their families and think they are already married in the eyes of the State. What is missing for their marriage to have legal effects?",
+  "options_zh": [
+    "举办一场庆祝活动，每方家庭至少有两名见证人。",
+    "在他们所在市镇的报纸上刊登一则公告。",
+    "在市政厅由民事登记官员主持的民事婚姻。",
+    "在同一屋檐下共同生活十年。"
+  ],
+  "options_en": [
+    "A celebration held with at least two witnesses from each family.",
+    "Publishing an announcement in their town's newspaper.",
+    "The civil marriage celebrated at the town hall before the registrar.",
+    "Ten years of living together under the same roof."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The civil marriage celebrated at the town hall before the registrar.. Only the civil marriage at the town hall is recognised by the State; the religious ceremony, however important for the family, is not legally enough.\n\nB) ❌\nEN: Wrong. The correct answer is C: The civil marriage celebrated at the town hall before the registrar.. Only the civil marriage at the town hall is recognised by the State; the religious ceremony, however important for the family, is not legally enough.\n\nC) ✅\nEN: Correct! Only the civil marriage at the town hall is recognised by the State; the religious ceremony, however important for the family, is not legally enough.\n\nD) ❌\nEN: Wrong. The correct answer is C: The civil marriage celebrated at the town hall before the registrar.. Only the civil marriage at the town hall is recognised by the State; the religious ceremony, however important for the family, is not legally enough."
 },
 {
- "id": "ir0103",
- "type": "naturalisation",
- "category": "Travail",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Monsieur Y vient de signer un contrat de travail à temps plein et il veut savoir combien d'heures il travaillera normalement chaque semaine. Quelle est la durée légale du temps de travail par semaine en France ?",
- "options": [
-  "30 heures",
-  "35 heures",
-  "39 heures",
-  "42 heures"
- ],
- "answer": 1,
- "explanation": "❌ A. 30 heures\nFR : Faux. La bonne réponse est B : 35 heures. La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：错误。正确答案是B：35小时。法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。\n\n✅ B. 35 heures\nFR : Correct ! La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：正确！法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。\n\n❌ C. 39 heures\nFR : Faux. La bonne réponse est B : 35 heures. La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：错误。正确答案是B：35小时。法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。\n\n❌ D. 42 heures\nFR : Faux. La bonne réponse est B : 35 heures. La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：错误。正确答案是B：35小时。法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。",
- "question_zh": "Y先生刚签了一份全职工作合同，想知道他每周正常工作多少小时。法国每周法定工作时间是多少？",
- "question_en": "Mr Y has just signed a full-time employment contract and wants to know how many hours he will normally work each week. What is the legal working week in France?",
- "options_zh": [
-  "30小时",
-  "35小时",
-  "39小时",
-  "42小时"
- ],
- "options_en": [
-  "30 hours",
-  "35 hours",
-  "39 hours",
-  "42 hours"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: 35 hours. The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off.\n\nB) ✅\nEN: Correct! The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off.\n\nC) ❌\nEN: Wrong. The correct answer is B: 35 hours. The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off.\n\nD) ❌\nEN: Wrong. The correct answer is B: 35 hours. The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off."
+  "id": "ir0103",
+  "type": "naturalisation",
+  "category": "Travail",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X travaille 39 heures par semaine dans son entreprise et il se demande si cela dépasse la durée légale. Quelle affirmation est exacte ?",
+  "options": [
+    "La durée légale est de 39 heures, donc ses heures ne sont jamais des heures supplémentaires.",
+    "La durée légale est de 35 heures, et les heures au-delà peuvent être des heures supplémentaires selon les règles applicables.",
+    "La durée légale est de 42 heures, donc il travaille moins que le minimum obligatoire.",
+    "Il n'existe aucune durée légale du travail hebdomadaire en France."
+  ],
+  "answer": 1,
+  "explanation": "❌ A. La durée légale est de 39 heures, donc ses heures ne sont jamais des heures supplémentaires.\nFR : Faux. La bonne réponse est B : La durée légale est de 35 heures, et les heures au-delà peuvent être des heures supplémentaires selon les règles applicables.. La durée légale est de 35 heures par semaine ; travailler 39 heures est possible, mais les heures en plus relèvent des règles sur les heures supplémentaires.\n中：错误。正确答案是B：法定工作时间是35小时，超出部分可根据适用规则算作加班。。法定每周工作时间是35小时；工作39小时可以，但多出的小时适用加班规则。\n\n✅ B. La durée légale est de 35 heures, et les heures au-delà peuvent être des heures supplémentaires selon les règles applicables.\nFR : Correct ! La durée légale est de 35 heures par semaine ; travailler 39 heures est possible, mais les heures en plus relèvent des règles sur les heures supplémentaires.\n中：正确！法定每周工作时间是35小时；工作39小时可以，但多出的小时适用加班规则。\n\n❌ C. La durée légale est de 42 heures, donc il travaille moins que le minimum obligatoire.\nFR : Faux. La bonne réponse est B : La durée légale est de 35 heures, et les heures au-delà peuvent être des heures supplémentaires selon les règles applicables.. La durée légale est de 35 heures par semaine ; travailler 39 heures est possible, mais les heures en plus relèvent des règles sur les heures supplémentaires.\n中：错误。正确答案是B：法定工作时间是35小时，超出部分可根据适用规则算作加班。。法定每周工作时间是35小时；工作39小时可以，但多出的小时适用加班规则。\n\n❌ D. Il n'existe aucune durée légale du travail hebdomadaire en France.\nFR : Faux. La bonne réponse est B : La durée légale est de 35 heures, et les heures au-delà peuvent être des heures supplémentaires selon les règles applicables.. La durée légale est de 35 heures par semaine ; travailler 39 heures est possible, mais les heures en plus relèvent des règles sur les heures supplémentaires.\n中：错误。正确答案是B：法定工作时间是35小时，超出部分可根据适用规则算作加班。。法定每周工作时间是35小时；工作39小时可以，但多出的小时适用加班规则。",
+  "question_zh": "X先生在公司每周工作39小时，他想知道这是否超过法定工作时间。哪种说法正确？",
+  "question_en": "Monsieur X works 39 hours a week in his company and wonders whether this exceeds the legal working time. Which statement is correct?",
+  "options_zh": [
+    "法定工作时间是39小时，所以他的工时永远不算加班。",
+    "法定工作时间是35小时，超出部分可根据适用规则算作加班。",
+    "法定工作时间是42小时，所以他工作得比强制最低时数还少。",
+    "法国不存在任何法定每周工作时间。"
+  ],
+  "options_en": [
+    "The legal working time is 39 hours, so his hours are never overtime.",
+    "The legal working time is 35 hours, and hours beyond that may be overtime under the applicable rules.",
+    "The legal working time is 42 hours, so he works less than the compulsory minimum.",
+    "There is no legal weekly working time in France."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The legal working time is 35 hours, and hours beyond that may be overtime under the applicable rules.. The legal working time is 35 hours per week; working 39 hours is possible, but the extra hours fall under the overtime rules.\n\nB) ✅\nEN: Correct! The legal working time is 35 hours per week; working 39 hours is possible, but the extra hours fall under the overtime rules.\n\nC) ❌\nEN: Wrong. The correct answer is B: The legal working time is 35 hours, and hours beyond that may be overtime under the applicable rules.. The legal working time is 35 hours per week; working 39 hours is possible, but the extra hours fall under the overtime rules.\n\nD) ❌\nEN: Wrong. The correct answer is B: The legal working time is 35 hours, and hours beyond that may be overtime under the applicable rules.. The legal working time is 35 hours per week; working 39 hours is possible, but the extra hours fall under the overtime rules."
 },
 {
- "id": "ir0107",
- "type": "naturalisation",
- "category": "Accès aux soins",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Après une consultation chez le médecin, l'Assurance maladie ne rembourse pas toujours la totalité des frais, et il reste une part à payer. À quoi sert alors une mutuelle santé ?",
- "options": [
-  "À remplacer la carte Vitale",
-  "À payer les impôts à la place du patient",
-  "À choisir le médecin à la place du patient",
-  "À rembourser tout ou partie des frais de santé restés à la charge du patient"
- ],
- "answer": 3,
- "explanation": "❌ A. À remplacer la carte Vitale\nFR : Faux. La bonne réponse est D : À rembourser tout ou partie des frais de santé restés à la charge du patient. La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：错误。正确答案是D：报销病人自付的全部或部分医疗费用。补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。\n\n❌ B. À payer les impôts à la place du patient\nFR : Faux. La bonne réponse est D : À rembourser tout ou partie des frais de santé restés à la charge du patient. La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：错误。正确答案是D：报销病人自付的全部或部分医疗费用。补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。\n\n❌ C. À choisir le médecin à la place du patient\nFR : Faux. La bonne réponse est D : À rembourser tout ou partie des frais de santé restés à la charge du patient. La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：错误。正确答案是D：报销病人自付的全部或部分医疗费用。补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。\n\n✅ D. À rembourser tout ou partie des frais de santé restés à la charge du patient\nFR : Correct ! La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：正确！补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。",
- "question_zh": "看完医生后，医保并不总是报销全部费用，还有一部分要自己付。这时补充医疗保险有什么用？",
- "question_en": "After a doctor's appointment, the health insurance does not always reimburse the full cost, and part remains to be paid. What is a complementary health insurance (mutuelle) for, then?",
- "options_zh": [
-  "替代医保卡",
-  "替病人缴税",
-  "替病人选医生",
-  "报销病人自付的全部或部分医疗费用"
- ],
- "options_en": [
-  "To replace the Vitale card",
-  "To pay taxes instead of the patient",
-  "To choose the doctor instead of the patient",
-  "To reimburse all or part of the health costs left to the patient"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: To reimburse all or part of the health costs left to the patient. Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover.\n\nB) ❌\nEN: Wrong. The correct answer is D: To reimburse all or part of the health costs left to the patient. Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover.\n\nC) ❌\nEN: Wrong. The correct answer is D: To reimburse all or part of the health costs left to the patient. Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover.\n\nD) ✅\nEN: Correct! Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover."
+  "id": "ir0107",
+  "type": "naturalisation",
+  "category": "Accès aux soins",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X a une carte Vitale et elle pense qu'elle n'a donc jamais besoin d'une mutuelle santé. Pourquoi cette idée peut-elle lui coûter de l'argent ?",
+  "options": [
+    "Parce que la carte Vitale sert uniquement à voter et ne rembourse aucun soin.",
+    "Parce que sans mutuelle, elle devra payer ses impôts deux fois.",
+    "Parce que l'Assurance maladie ne rembourse souvent qu'une partie des frais, et la mutuelle peut rembourser tout ou partie du reste.",
+    "Parce que la mutuelle choisit le médecin à sa place si elle n'en a pas."
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Parce que la carte Vitale sert uniquement à voter et ne rembourse aucun soin.\nFR : Faux. La bonne réponse est C : Parce que l'Assurance maladie ne rembourse souvent qu'une partie des frais, et la mutuelle peut rembourser tout ou partie du reste.. La carte Vitale transmet les informations à l'Assurance maladie, mais le remboursement de base laisse souvent un reste à charge que la mutuelle complète.\n中：错误。正确答案是C：因为医疗保险往往只报销一部分费用，而补充保险可以报销剩余部分的全部或一部分。。医保卡向医疗保险机构传输信息，但基本报销往往留有自付部分，由补充保险来补足。\n\n❌ B. Parce que sans mutuelle, elle devra payer ses impôts deux fois.\nFR : Faux. La bonne réponse est C : Parce que l'Assurance maladie ne rembourse souvent qu'une partie des frais, et la mutuelle peut rembourser tout ou partie du reste.. La carte Vitale transmet les informations à l'Assurance maladie, mais le remboursement de base laisse souvent un reste à charge que la mutuelle complète.\n中：错误。正确答案是C：因为医疗保险往往只报销一部分费用，而补充保险可以报销剩余部分的全部或一部分。。医保卡向医疗保险机构传输信息，但基本报销往往留有自付部分，由补充保险来补足。\n\n✅ C. Parce que l'Assurance maladie ne rembourse souvent qu'une partie des frais, et la mutuelle peut rembourser tout ou partie du reste.\nFR : Correct ! La carte Vitale transmet les informations à l'Assurance maladie, mais le remboursement de base laisse souvent un reste à charge que la mutuelle complète.\n中：正确！医保卡向医疗保险机构传输信息，但基本报销往往留有自付部分，由补充保险来补足。\n\n❌ D. Parce que la mutuelle choisit le médecin à sa place si elle n'en a pas.\nFR : Faux. La bonne réponse est C : Parce que l'Assurance maladie ne rembourse souvent qu'une partie des frais, et la mutuelle peut rembourser tout ou partie du reste.. La carte Vitale transmet les informations à l'Assurance maladie, mais le remboursement de base laisse souvent un reste à charge que la mutuelle complète.\n中：错误。正确答案是C：因为医疗保险往往只报销一部分费用，而补充保险可以报销剩余部分的全部或一部分。。医保卡向医疗保险机构传输信息，但基本报销往往留有自付部分，由补充保险来补足。",
+  "question_zh": "X女士有医保卡（carte Vitale），她认为因此永远不需要补充医疗保险（mutuelle）。为什么这个想法可能让她多花钱？",
+  "question_en": "Madame X has a carte Vitale and thinks she therefore never needs complementary health insurance (mutuelle). Why can this idea cost her money?",
+  "options_zh": [
+    "因为医保卡只用于投票，不报销任何医疗费用。",
+    "因为没有补充保险，她将不得不交两次税。",
+    "因为医疗保险往往只报销一部分费用，而补充保险可以报销剩余部分的全部或一部分。",
+    "因为如果她没有补充保险，补充保险公司会替她选择医生。"
+  ],
+  "options_en": [
+    "Because the carte Vitale is only for voting and reimburses no care.",
+    "Because without a mutuelle, she will have to pay her taxes twice.",
+    "Because health insurance often reimburses only part of the costs, and the mutuelle can reimburse all or part of the remainder.",
+    "Because the mutuelle chooses the doctor in her place if she does not have one."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Because health insurance often reimburses only part of the costs, and the mutuelle can reimburse all or part of the remainder.. The carte Vitale sends information to the health insurance, but the basic reimbursement often leaves a remainder that the mutuelle tops up.\n\nB) ❌\nEN: Wrong. The correct answer is C: Because health insurance often reimburses only part of the costs, and the mutuelle can reimburse all or part of the remainder.. The carte Vitale sends information to the health insurance, but the basic reimbursement often leaves a remainder that the mutuelle tops up.\n\nC) ✅\nEN: Correct! The carte Vitale sends information to the health insurance, but the basic reimbursement often leaves a remainder that the mutuelle tops up.\n\nD) ❌\nEN: Wrong. The correct answer is C: Because health insurance often reimburses only part of the costs, and the mutuelle can reimburse all or part of the remainder.. The carte Vitale sends information to the health insurance, but the basic reimbursement often leaves a remainder that the mutuelle tops up."
 },
 {
- "id": "ir0110",
- "type": "naturalisation",
- "category": "Accès aux soins",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "En France, certains vaccins sont obligatoires pour les enfants, par exemple avant l'entrée à l'école ou à la crèche. Quel est l'objectif de ces vaccinations obligatoires ?",
- "options": [
-  "Faire gagner de l'argent aux pharmacies",
-  "Protéger les enfants et l'ensemble de la population contre des maladies graves",
-  "Remplacer les visites chez le médecin",
-  "Permettre aux enfants de voyager gratuitement"
- ],
- "answer": 1,
- "explanation": "❌ A. Faire gagner de l'argent aux pharmacies\nFR : Faux. La bonne réponse est B : Protéger les enfants et l'ensemble de la population contre des maladies graves. Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：错误。正确答案是B：保护儿童和全体人群免受严重疾病侵害。强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。\n\n✅ B. Protéger les enfants et l'ensemble de la population contre des maladies graves\nFR : Correct ! Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：正确！强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。\n\n❌ C. Remplacer les visites chez le médecin\nFR : Faux. La bonne réponse est B : Protéger les enfants et l'ensemble de la population contre des maladies graves. Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：错误。正确答案是B：保护儿童和全体人群免受严重疾病侵害。强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。\n\n❌ D. Permettre aux enfants de voyager gratuitement\nFR : Faux. La bonne réponse est B : Protéger les enfants et l'ensemble de la population contre des maladies graves. Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：错误。正确答案是B：保护儿童和全体人群免受严重疾病侵害。强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。",
- "question_zh": "在法国，有些疫苗对儿童是强制的，例如入学或入托前。这些强制疫苗的目的是什么？",
- "question_en": "In France, some vaccines are compulsory for children, for example before starting school or nursery. What is the aim of these compulsory vaccinations?",
- "options_zh": [
-  "让药店赚钱",
-  "保护儿童和全体人群免受严重疾病侵害",
-  "替代去看医生",
-  "让孩子免费旅行"
- ],
- "options_en": [
-  "To make money for pharmacies",
-  "To protect children and the whole population against serious diseases",
-  "To replace visits to the doctor",
-  "To let children travel for free"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: To protect children and the whole population against serious diseases. Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio.\n\nB) ✅\nEN: Correct! Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio.\n\nC) ❌\nEN: Wrong. The correct answer is B: To protect children and the whole population against serious diseases. Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio.\n\nD) ❌\nEN: Wrong. The correct answer is B: To protect children and the whole population against serious diseases. Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio."
+  "id": "ir0110",
+  "type": "naturalisation",
+  "category": "Accès aux soins",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Des parents refusent un vaccin obligatoire pour leur enfant en disant qu'il ne protège que leur propre famille. Pourquoi la loi rend-elle certains vaccins obligatoires pour les enfants ?",
+  "options": [
+    "Pour protéger chaque enfant et aussi l'ensemble de la population contre des maladies graves qui peuvent se transmettre.",
+    "Pour permettre aux enfants d'entrer gratuitement dans les transports publics.",
+    "Pour remplacer définitivement les visites de contrôle chez le médecin.",
+    "Pour donner aux pharmacies le droit de choisir les traitements des enfants."
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Pour protéger chaque enfant et aussi l'ensemble de la population contre des maladies graves qui peuvent se transmettre.\nFR : Correct ! La vaccination obligatoire a une dimension collective : elle limite la circulation de maladies graves, au-delà de la seule famille.\n中：正确！强制接种具有集体意义：它限制严重疾病的传播，不只是保护单个家庭。\n\n❌ B. Pour permettre aux enfants d'entrer gratuitement dans les transports publics.\nFR : Faux. La bonne réponse est A : Pour protéger chaque enfant et aussi l'ensemble de la population contre des maladies graves qui peuvent se transmettre.. La vaccination obligatoire a une dimension collective : elle limite la circulation de maladies graves, au-delà de la seule famille.\n中：错误。正确答案是A：为了保护每个孩子，也保护全体人群免受可传播的严重疾病侵害。。强制接种具有集体意义：它限制严重疾病的传播，不只是保护单个家庭。\n\n❌ C. Pour remplacer définitivement les visites de contrôle chez le médecin.\nFR : Faux. La bonne réponse est A : Pour protéger chaque enfant et aussi l'ensemble de la population contre des maladies graves qui peuvent se transmettre.. La vaccination obligatoire a une dimension collective : elle limite la circulation de maladies graves, au-delà de la seule famille.\n中：错误。正确答案是A：为了保护每个孩子，也保护全体人群免受可传播的严重疾病侵害。。强制接种具有集体意义：它限制严重疾病的传播，不只是保护单个家庭。\n\n❌ D. Pour donner aux pharmacies le droit de choisir les traitements des enfants.\nFR : Faux. La bonne réponse est A : Pour protéger chaque enfant et aussi l'ensemble de la population contre des maladies graves qui peuvent se transmettre.. La vaccination obligatoire a une dimension collective : elle limite la circulation de maladies graves, au-delà de la seule famille.\n中：错误。正确答案是A：为了保护每个孩子，也保护全体人群免受可传播的严重疾病侵害。。强制接种具有集体意义：它限制严重疾病的传播，不只是保护单个家庭。",
+  "question_zh": "一些父母拒绝为孩子接种强制疫苗，说疫苗只保护自己家庭。为什么法律规定儿童必须接种某些疫苗？",
+  "question_en": "Some parents refuse a compulsory vaccine for their child, saying it only protects their own family. Why does the law make certain vaccines compulsory for children?",
+  "options_zh": [
+    "为了保护每个孩子，也保护全体人群免受可传播的严重疾病侵害。",
+    "为了让儿童免费乘坐公共交通。",
+    "为了永久取代去医生那里做检查。",
+    "为了赋予药房选择儿童治疗方案的权利。"
+  ],
+  "options_en": [
+    "To protect each child and also the whole population against serious diseases that can spread.",
+    "To allow children to use public transport for free.",
+    "To permanently replace check-up visits to the doctor.",
+    "To give pharmacies the right to choose children's treatments."
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Compulsory vaccination has a collective dimension: it limits the spread of serious diseases, beyond a single family.\n\nB) ❌\nEN: Wrong. The correct answer is A: To protect each child and also the whole population against serious diseases that can spread.. Compulsory vaccination has a collective dimension: it limits the spread of serious diseases, beyond a single family.\n\nC) ❌\nEN: Wrong. The correct answer is A: To protect each child and also the whole population against serious diseases that can spread.. Compulsory vaccination has a collective dimension: it limits the spread of serious diseases, beyond a single family.\n\nD) ❌\nEN: Wrong. The correct answer is A: To protect each child and also the whole population against serious diseases that can spread.. Compulsory vaccination has a collective dimension: it limits the spread of serious diseases, beyond a single family."
 },
 {
- "id": "ir0114",
- "type": "naturalisation",
- "category": "Droits fondamentaux",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Monsieur Y estime avoir été victime d'une discrimination à l'embauche en raison de son origine, et il cherche une autorité indépendante qui peut l'aider gratuitement. À qui peut-il s'adresser ?",
- "options": [
-  "Au commissariat de police uniquement",
-  "À la mairie de son quartier uniquement",
-  "Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations",
-  "Au tribunal de commerce"
- ],
- "answer": 2,
- "explanation": "❌ A. Au commissariat de police uniquement\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations. Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：错误。正确答案是C：权利捍卫者，一个打击歧视的独立机构。权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。\n\n❌ B. À la mairie de son quartier uniquement\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations. Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：错误。正确答案是C：权利捍卫者，一个打击歧视的独立机构。权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。\n\n✅ C. Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations\nFR : Correct ! Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：正确！权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。\n\n❌ D. Au tribunal de commerce\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations. Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：错误。正确答案是C：权利捍卫者，一个打击歧视的独立机构。权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。",
- "question_zh": "Y先生认为自己因出身在招聘中受到歧视，想找一个能免费帮助他的独立机构。他可以向谁求助？",
- "question_en": "Mr Y believes he was discriminated against in hiring because of his origin, and is looking for an independent authority that can help him free of charge. Who can he turn to?",
- "options_zh": [
-  "只能去警察局",
-  "只能去他所在区的市政府",
-  "权利捍卫者，一个打击歧视的独立机构",
-  "商事法庭"
- ],
- "options_en": [
-  "Only to the police station",
-  "Only to his local town hall",
-  "The Defender of Rights, an independent authority that fights discrimination",
-  "The commercial court"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, an independent authority that fights discrimination. The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration.\n\nB) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, an independent authority that fights discrimination. The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration.\n\nC) ✅\nEN: Correct! The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration.\n\nD) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, an independent authority that fights discrimination. The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration."
+  "id": "ir0114",
+  "type": "naturalisation",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z pense qu'un employeur a refusé sa candidature à cause de son origine, mais elle n'a pas les moyens de payer un avocat. Quelle autorité indépendante peut l'aider gratuitement contre cette discrimination ?",
+  "options": [
+    "Le tribunal de commerce, qui juge les litiges entre entreprises.",
+    "La mairie, qui peut obliger l'employeur à l'embaucher.",
+    "Le commissariat, qui décide seul des embauches dans les entreprises.",
+    "Le Défenseur des droits, qui lutte contre les discriminations et peut être saisi gratuitement."
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le tribunal de commerce, qui juge les litiges entre entreprises.\nFR : Faux. La bonne réponse est D : Le Défenseur des droits, qui lutte contre les discriminations et peut être saisi gratuitement.. Le Défenseur des droits est l'autorité indépendante et gratuite contre les discriminations, à ne pas confondre avec la mairie ou le tribunal de commerce.\n中：错误。正确答案是D：权利捍卫者（Défenseur des droits），它打击歧视，可以免费向其求助。。权利捍卫者是打击歧视的独立免费机构，不要与市政厅或商业法庭混淆。\n\n❌ B. La mairie, qui peut obliger l'employeur à l'embaucher.\nFR : Faux. La bonne réponse est D : Le Défenseur des droits, qui lutte contre les discriminations et peut être saisi gratuitement.. Le Défenseur des droits est l'autorité indépendante et gratuite contre les discriminations, à ne pas confondre avec la mairie ou le tribunal de commerce.\n中：错误。正确答案是D：权利捍卫者（Défenseur des droits），它打击歧视，可以免费向其求助。。权利捍卫者是打击歧视的独立免费机构，不要与市政厅或商业法庭混淆。\n\n❌ C. Le commissariat, qui décide seul des embauches dans les entreprises.\nFR : Faux. La bonne réponse est D : Le Défenseur des droits, qui lutte contre les discriminations et peut être saisi gratuitement.. Le Défenseur des droits est l'autorité indépendante et gratuite contre les discriminations, à ne pas confondre avec la mairie ou le tribunal de commerce.\n中：错误。正确答案是D：权利捍卫者（Défenseur des droits），它打击歧视，可以免费向其求助。。权利捍卫者是打击歧视的独立免费机构，不要与市政厅或商业法庭混淆。\n\n✅ D. Le Défenseur des droits, qui lutte contre les discriminations et peut être saisi gratuitement.\nFR : Correct ! Le Défenseur des droits est l'autorité indépendante et gratuite contre les discriminations, à ne pas confondre avec la mairie ou le tribunal de commerce.\n中：正确！权利捍卫者是打击歧视的独立免费机构，不要与市政厅或商业法庭混淆。",
+  "question_zh": "Z女士认为一位雇主因她的出身拒绝了她的求职申请，但她无力支付律师费。哪个独立机构可以免费帮助她对抗这种歧视？",
+  "question_en": "Madame Z thinks an employer refused her application because of her origin, but she cannot afford a lawyer. Which independent authority can help her free of charge against this discrimination?",
+  "options_zh": [
+    "商业法庭，它审理企业之间的纠纷。",
+    "市政厅，它可以强迫雇主雇用她。",
+    "警察局，它独自决定企业的招聘。",
+    "权利捍卫者（Défenseur des droits），它打击歧视，可以免费向其求助。"
+  ],
+  "options_en": [
+    "The commercial court, which judges disputes between businesses.",
+    "The town hall, which can force the employer to hire her.",
+    "The police station, which alone decides hiring in businesses.",
+    "The Defender of Rights (Défenseur des droits), which fights discrimination and can be contacted free of charge."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The Defender of Rights (Défenseur des droits), which fights discrimination and can be contacted free of charge.. The Defender of Rights is the independent, free authority against discrimination, not to be confused with the town hall or the commercial court.\n\nB) ❌\nEN: Wrong. The correct answer is D: The Defender of Rights (Défenseur des droits), which fights discrimination and can be contacted free of charge.. The Defender of Rights is the independent, free authority against discrimination, not to be confused with the town hall or the commercial court.\n\nC) ❌\nEN: Wrong. The correct answer is D: The Defender of Rights (Défenseur des droits), which fights discrimination and can be contacted free of charge.. The Defender of Rights is the independent, free authority against discrimination, not to be confused with the town hall or the commercial court.\n\nD) ✅\nEN: Correct! The Defender of Rights is the independent, free authority against discrimination, not to be confused with the town hall or the commercial court."
 },
 {
- "id": "ir0118",
- "type": "naturalisation",
- "category": "S'installer et résider en France",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Monsieur Z est témoin d'un malaise grave dans la rue : une personne est inconsciente et a besoin d'une aide médicale urgente. Quel numéro d'urgence permet d'appeler le SAMU ?",
- "options": [
-  "Le 17",
-  "Le 15",
-  "Le 18",
-  "Le 3919"
- ],
- "answer": 1,
- "explanation": "❌ A. Le 17\nFR : Faux. La bonne réponse est B : Le 15. Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是B：15。15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。\n\n✅ B. Le 15\nFR : Correct ! Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：正确！15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。\n\n❌ C. Le 18\nFR : Faux. La bonne réponse est B : Le 15. Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是B：15。15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。\n\n❌ D. Le 3919\nFR : Faux. La bonne réponse est B : Le 15. Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是B：15。15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。",
- "question_zh": "Z先生在街上目睹有人严重不适：一个人昏迷了，需要紧急医疗救助。哪个紧急号码可以呼叫急救中心（SAMU）？",
- "question_en": "Mr Z witnesses a serious medical emergency in the street: a person is unconscious and needs urgent medical help. Which emergency number reaches the SAMU ambulance service?",
- "options_zh": [
-  "17",
-  "15",
-  "18",
-  "3919"
- ],
- "options_en": [
-  "17",
-  "15",
-  "18",
-  "3919"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: 15. 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe.\n\nB) ✅\nEN: Correct! 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe.\n\nC) ❌\nEN: Wrong. The correct answer is B: 15. 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe.\n\nD) ❌\nEN: Wrong. The correct answer is B: 15. 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe."
+  "id": "ir0118",
+  "type": "naturalisation",
+  "category": "S'installer et résider en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Dans le métro, un voyageur s'effondre, inconscient, et Madame X veut appeler les secours médicaux d'urgence. Quel numéro doit-elle composer pour joindre le SAMU ?",
+  "options": [
+    "Le 17, numéro de la police et de la gendarmerie.",
+    "Le 18, numéro des pompiers.",
+    "Le 15, numéro du SAMU pour les urgences médicales.",
+    "Le 3919, numéro d'écoute pour les violences faites aux femmes."
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Le 17, numéro de la police et de la gendarmerie.\nFR : Faux. La bonne réponse est C : Le 15, numéro du SAMU pour les urgences médicales.. Le 15 est le SAMU pour l'urgence médicale ; le 17 concerne la police et le 18 les pompiers.\n中：错误。正确答案是C：15，医疗急救中心SAMU的号码。。15是医疗急救SAMU；17是警察，18是消防员。\n\n❌ B. Le 18, numéro des pompiers.\nFR : Faux. La bonne réponse est C : Le 15, numéro du SAMU pour les urgences médicales.. Le 15 est le SAMU pour l'urgence médicale ; le 17 concerne la police et le 18 les pompiers.\n中：错误。正确答案是C：15，医疗急救中心SAMU的号码。。15是医疗急救SAMU；17是警察，18是消防员。\n\n✅ C. Le 15, numéro du SAMU pour les urgences médicales.\nFR : Correct ! Le 15 est le SAMU pour l'urgence médicale ; le 17 concerne la police et le 18 les pompiers.\n中：正确！15是医疗急救SAMU；17是警察，18是消防员。\n\n❌ D. Le 3919, numéro d'écoute pour les violences faites aux femmes.\nFR : Faux. La bonne réponse est C : Le 15, numéro du SAMU pour les urgences médicales.. Le 15 est le SAMU pour l'urgence médicale ; le 17 concerne la police et le 18 les pompiers.\n中：错误。正确答案是C：15，医疗急救中心SAMU的号码。。15是医疗急救SAMU；17是警察，18是消防员。",
+  "question_zh": "在地铁里，一名乘客昏倒失去意识，X女士想呼叫紧急医疗救援。她应拨打哪个号码联系急救中心（SAMU）？",
+  "question_en": "In the metro, a passenger collapses unconscious and Madame X wants to call emergency medical help. Which number should she dial to reach the SAMU?",
+  "options_zh": [
+    "17，警察和宪兵的号码。",
+    "18，消防员的号码。",
+    "15，医疗急救中心SAMU的号码。",
+    "3919，针对妇女暴力行为的倾听热线。"
+  ],
+  "options_en": [
+    "17, the number for the police and gendarmerie.",
+    "18, the number for the fire brigade.",
+    "15, the SAMU number for medical emergencies.",
+    "3919, the helpline for violence against women."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: 15, the SAMU number for medical emergencies.. 15 is the SAMU for medical emergencies; 17 is for the police and 18 for the fire brigade.\n\nB) ❌\nEN: Wrong. The correct answer is C: 15, the SAMU number for medical emergencies.. 15 is the SAMU for medical emergencies; 17 is for the police and 18 for the fire brigade.\n\nC) ✅\nEN: Correct! 15 is the SAMU for medical emergencies; 17 is for the police and 18 for the fire brigade.\n\nD) ❌\nEN: Wrong. The correct answer is C: 15, the SAMU number for medical emergencies.. 15 is the SAMU for medical emergencies; 17 is for the police and 18 for the fire brigade."
 },
 {
- "id": "ir0119",
- "type": "naturalisation",
- "category": "S'installer et résider en France",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Un incendie se déclare dans l'immeuble de Madame X et la fumée envahit l'escalier ; il faut appeler les secours très vite. Quel numéro d'urgence permet d'appeler les pompiers ?",
- "options": [
-  "Le 15",
-  "Le 17",
-  "Le 3919",
-  "Le 18"
- ],
- "answer": 3,
- "explanation": "❌ A. Le 15\nFR : Faux. La bonne réponse est D : Le 18. Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是D：18。18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。\n\n❌ B. Le 17\nFR : Faux. La bonne réponse est D : Le 18. Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是D：18。18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。\n\n❌ C. Le 3919\nFR : Faux. La bonne réponse est D : Le 18. Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是D：18。18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。\n\n✅ D. Le 18\nFR : Correct ! Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：正确！18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。",
- "question_zh": "X女士住的大楼起火了，烟雾弥漫楼梯间；必须尽快呼叫救援。哪个紧急号码可以呼叫消防员？",
- "question_en": "A fire breaks out in Mrs X's building and smoke fills the staircase; help must be called very quickly. Which emergency number reaches the fire brigade?",
- "options_zh": [
-  "15",
-  "17",
-  "3919",
-  "18"
- ],
- "options_en": [
-  "15",
-  "17",
-  "3919",
-  "18"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: 18. 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe.\n\nB) ❌\nEN: Wrong. The correct answer is D: 18. 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe.\n\nC) ❌\nEN: Wrong. The correct answer is D: 18. 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe.\n\nD) ✅\nEN: Correct! 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe."
+  "id": "ir0119",
+  "type": "naturalisation",
+  "category": "S'installer et résider en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y voit des flammes sortir de la fenêtre de son voisin et elle veut prévenir immédiatement les pompiers. Quel numéro d'urgence doit-elle appeler ?",
+  "options": [
+    "Le 15, pour une urgence médicale.",
+    "Le 17, pour joindre la police ou la gendarmerie.",
+    "Le 3919, pour les violences faites aux femmes.",
+    "Le 18, pour appeler les pompiers en cas d'incendie."
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le 15, pour une urgence médicale.\nFR : Faux. La bonne réponse est D : Le 18, pour appeler les pompiers en cas d'incendie.. Pour un incendie, c'est le 18 des pompiers ; le 15 est médical et le 17 concerne la police.\n中：错误。正确答案是D：18，用于火灾时呼叫消防员。。火灾拨打消防员的18；15是医疗急救，17是警察。\n\n❌ B. Le 17, pour joindre la police ou la gendarmerie.\nFR : Faux. La bonne réponse est D : Le 18, pour appeler les pompiers en cas d'incendie.. Pour un incendie, c'est le 18 des pompiers ; le 15 est médical et le 17 concerne la police.\n中：错误。正确答案是D：18，用于火灾时呼叫消防员。。火灾拨打消防员的18；15是医疗急救，17是警察。\n\n❌ C. Le 3919, pour les violences faites aux femmes.\nFR : Faux. La bonne réponse est D : Le 18, pour appeler les pompiers en cas d'incendie.. Pour un incendie, c'est le 18 des pompiers ; le 15 est médical et le 17 concerne la police.\n中：错误。正确答案是D：18，用于火灾时呼叫消防员。。火灾拨打消防员的18；15是医疗急救，17是警察。\n\n✅ D. Le 18, pour appeler les pompiers en cas d'incendie.\nFR : Correct ! Pour un incendie, c'est le 18 des pompiers ; le 15 est médical et le 17 concerne la police.\n中：正确！火灾拨打消防员的18；15是医疗急救，17是警察。",
+  "question_zh": "Y女士看到邻居窗户冒出火焰，她想立即通知消防员。她应拨打哪个紧急号码？",
+  "question_en": "Madame Y sees flames coming out of her neighbour's window and wants to alert the fire brigade immediately. Which emergency number should she call?",
+  "options_zh": [
+    "15，用于医疗紧急情况。",
+    "17，用于联系警察或宪兵。",
+    "3919，用于针对妇女的暴力行为。",
+    "18，用于火灾时呼叫消防员。"
+  ],
+  "options_en": [
+    "15, for a medical emergency.",
+    "17, to reach the police or gendarmerie.",
+    "3919, for violence against women.",
+    "18, to call the fire brigade in case of fire."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: 18, to call the fire brigade in case of fire.. For a fire, it is 18 for the fire brigade; 15 is medical and 17 is for the police.\n\nB) ❌\nEN: Wrong. The correct answer is D: 18, to call the fire brigade in case of fire.. For a fire, it is 18 for the fire brigade; 15 is medical and 17 is for the police.\n\nC) ❌\nEN: Wrong. The correct answer is D: 18, to call the fire brigade in case of fire.. For a fire, it is 18 for the fire brigade; 15 is medical and 17 is for the police.\n\nD) ✅\nEN: Correct! For a fire, it is 18 for the fire brigade; 15 is medical and 17 is for the police."
 },
 {
- "id": "so0090",
- "type": "naturalisation",
- "category": "Accès aux soins",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Madame Y, âgée de 17 ans, souhaite une contraception mais elle craint que ses parents soient informés de sa démarche. À qui la contraception est-elle accessible en France ?",
- "options": [
-  "À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification",
-  "Uniquement aux femmes mariées",
-  "Uniquement aux personnes de plus de 25 ans",
-  "Uniquement avec l'accord écrit des parents"
- ],
- "answer": 0,
- "explanation": "✅ A. À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification\nFR : Correct ! La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：正确！避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。\n\n❌ B. Uniquement aux femmes mariées\nFR : Faux. La bonne réponse est A : À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification. La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：错误。正确答案是A：所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密。避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。\n\n❌ C. Uniquement aux personnes de plus de 25 ans\nFR : Faux. La bonne réponse est A : À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification. La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：错误。正确答案是A：所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密。避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。\n\n❌ D. Uniquement avec l'accord écrit des parents\nFR : Faux. La bonne réponse est A : À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification. La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：错误。正确答案是A：所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密。避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。",
- "question_zh": "17岁的Y女士想要避孕，但担心父母会知道。在法国，避孕对哪些人开放？",
- "question_en": "Mrs Y, aged 17, wants contraception but fears her parents will be told. Who can access contraception in France?",
- "options_zh": [
-  "所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密",
-  "只对已婚女性",
-  "只对25岁以上的人",
-  "必须有父母书面同意"
- ],
- "options_en": [
-  "Anyone who wishes, including minors, free of charge and confidentially in family planning centres",
-  "Only married women",
-  "Only people over 25",
-  "Only with parents' written agreement"
- ],
- "explanation_en": "A) ✅\nEN: Correct! Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres.\n\nB) ❌\nEN: Wrong. The correct answer is A: Anyone who wishes, including minors, free of charge and confidentially in family planning centres. Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres.\n\nC) ❌\nEN: Wrong. The correct answer is A: Anyone who wishes, including minors, free of charge and confidentially in family planning centres. Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres.\n\nD) ❌\nEN: Wrong. The correct answer is A: Anyone who wishes, including minors, free of charge and confidentially in family planning centres. Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres."
+  "id": "so0090",
+  "type": "naturalisation",
+  "category": "Accès aux soins",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Une jeune fille de 16 ans veut une contraception, mais elle renonce parce qu'elle croit devoir présenter l'accord écrit de ses parents. Que prévoit la loi en France ?",
+  "options": [
+    "La contraception est accessible à toutes, y compris aux mineures, gratuitement et de façon confidentielle dans les centres de planification.",
+    "La contraception est réservée aux femmes mariées de plus de 18 ans.",
+    "La contraception exige toujours l'accord écrit des deux parents pour une mineure.",
+    "La contraception n'est gratuite qu'après l'âge de 25 ans."
+  ],
+  "answer": 0,
+  "explanation": "✅ A. La contraception est accessible à toutes, y compris aux mineures, gratuitement et de façon confidentielle dans les centres de planification.\nFR : Correct ! Une mineure peut obtenir une contraception gratuitement et confidentiellement, sans l'accord de ses parents, notamment en centre de planification.\n中：正确！未成年女性可以在计划生育中心等处免费、保密地获得避孕，无需父母同意。\n\n❌ B. La contraception est réservée aux femmes mariées de plus de 18 ans.\nFR : Faux. La bonne réponse est A : La contraception est accessible à toutes, y compris aux mineures, gratuitement et de façon confidentielle dans les centres de planification.. Une mineure peut obtenir une contraception gratuitement et confidentiellement, sans l'accord de ses parents, notamment en centre de planification.\n中：错误。正确答案是A：所有人都可以获得避孕，包括未成年女性，在计划生育中心免费且保密。。未成年女性可以在计划生育中心等处免费、保密地获得避孕，无需父母同意。\n\n❌ C. La contraception exige toujours l'accord écrit des deux parents pour une mineure.\nFR : Faux. La bonne réponse est A : La contraception est accessible à toutes, y compris aux mineures, gratuitement et de façon confidentielle dans les centres de planification.. Une mineure peut obtenir une contraception gratuitement et confidentiellement, sans l'accord de ses parents, notamment en centre de planification.\n中：错误。正确答案是A：所有人都可以获得避孕，包括未成年女性，在计划生育中心免费且保密。。未成年女性可以在计划生育中心等处免费、保密地获得避孕，无需父母同意。\n\n❌ D. La contraception n'est gratuite qu'après l'âge de 25 ans.\nFR : Faux. La bonne réponse est A : La contraception est accessible à toutes, y compris aux mineures, gratuitement et de façon confidentielle dans les centres de planification.. Une mineure peut obtenir une contraception gratuitement et confidentiellement, sans l'accord de ses parents, notamment en centre de planification.\n中：错误。正确答案是A：所有人都可以获得避孕，包括未成年女性，在计划生育中心免费且保密。。未成年女性可以在计划生育中心等处免费、保密地获得避孕，无需父母同意。",
+  "question_zh": "一名16岁女孩想要避孕，但她以为必须出示父母的书面同意而放弃了。法国法律如何规定？",
+  "question_en": "A 16-year-old girl wants contraception but gives up because she thinks she must present her parents' written agreement. What does the law provide in France?",
+  "options_zh": [
+    "所有人都可以获得避孕，包括未成年女性，在计划生育中心免费且保密。",
+    "避孕只限于18岁以上的已婚女性。",
+    "未成年女性避孕始终需要父母双方的书面同意。",
+    "避孕只有在25岁后才免费。"
+  ],
+  "options_en": [
+    "Contraception is accessible to everyone, including minors, free of charge and confidentially in family planning centres.",
+    "Contraception is reserved for married women over 18.",
+    "Contraception always requires both parents' written agreement for a minor.",
+    "Contraception is free only after the age of 25."
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! A minor can obtain contraception free of charge and confidentially, without her parents' agreement, notably in a family planning centre.\n\nB) ❌\nEN: Wrong. The correct answer is A: Contraception is accessible to everyone, including minors, free of charge and confidentially in family planning centres.. A minor can obtain contraception free of charge and confidentially, without her parents' agreement, notably in a family planning centre.\n\nC) ❌\nEN: Wrong. The correct answer is A: Contraception is accessible to everyone, including minors, free of charge and confidentially in family planning centres.. A minor can obtain contraception free of charge and confidentially, without her parents' agreement, notably in a family planning centre.\n\nD) ❌\nEN: Wrong. The correct answer is A: Contraception is accessible to everyone, including minors, free of charge and confidentially in family planning centres.. A minor can obtain contraception free of charge and confidentially, without her parents' agreement, notably in a family planning centre."
 },
 {
- "id": "so0093",
- "type": "naturalisation",
- "category": "Accès aux soins",
- "difficulté": "difficile",
- "typeQuestion": "question simulée",
- "question": "Madame Z a payé une consultation chez le médecin et elle veut être remboursée d'une partie de ses frais de santé. Auprès de quel organisme doit-elle demander ce remboursement ?",
- "options": [
-  "Auprès de la mairie de sa commune",
-  "Auprès de son employeur",
-  "Auprès de la préfecture",
-  "Auprès de sa caisse d'Assurance maladie"
- ],
- "answer": 3,
- "explanation": "❌ A. Auprès de la mairie de sa commune\nFR : Faux. La bonne réponse est D : Auprès de sa caisse d'Assurance maladie. C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：错误。正确答案是D：她的医疗保险机构。医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。\n\n❌ B. Auprès de son employeur\nFR : Faux. La bonne réponse est D : Auprès de sa caisse d'Assurance maladie. C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：错误。正确答案是D：她的医疗保险机构。医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。\n\n❌ C. Auprès de la préfecture\nFR : Faux. La bonne réponse est D : Auprès de sa caisse d'Assurance maladie. C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：错误。正确答案是D：她的医疗保险机构。医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。\n\n✅ D. Auprès de sa caisse d'Assurance maladie\nFR : Correct ! C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：正确！医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。",
- "question_zh": "Z女士付了看医生的费用，想报销一部分医疗费。她应该向哪个机构申请报销？",
- "question_en": "Mrs Z has paid for a doctor's appointment and wants part of her health costs reimbursed. Which organisation should she ask for this reimbursement?",
- "options_zh": [
-  "她所在市镇的市政府",
-  "她的雇主",
-  "省政府",
-  "她的医疗保险机构"
- ],
- "options_en": [
-  "Her local town hall",
-  "Her employer",
-  "The prefecture",
-  "Her health insurance fund"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Her health insurance fund. The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor.\n\nB) ❌\nEN: Wrong. The correct answer is D: Her health insurance fund. The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor.\n\nC) ❌\nEN: Wrong. The correct answer is D: Her health insurance fund. The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor.\n\nD) ✅\nEN: Correct! The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor."
+  "id": "so0093",
+  "type": "naturalisation",
+  "category": "Accès aux soins",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après avoir payé ses médicaments à la pharmacie, Madame Z envoie sa demande de remboursement à la mairie de sa commune. Pourquoi ne sera-t-elle pas remboursée par ce moyen ?",
+  "options": [
+    "Parce que les médicaments ne sont jamais remboursés en France.",
+    "Parce qu'elle aurait dû demander le remboursement à son employeur.",
+    "Parce que le remboursement des soins relève de sa caisse d'Assurance maladie, et non de la mairie.",
+    "Parce qu'elle aurait dû s'adresser à la préfecture de son département."
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Parce que les médicaments ne sont jamais remboursés en France.\nFR : Faux. La bonne réponse est C : Parce que le remboursement des soins relève de sa caisse d'Assurance maladie, et non de la mairie.. C'est la caisse d'Assurance maladie qui rembourse les soins ; la mairie, la préfecture et l'employeur n'ont pas ce rôle.\n中：错误。正确答案是C：因为医疗费用报销由她的医疗保险基金负责，而不是市政厅。。报销医疗费用的是医疗保险基金；市政厅、省政府和雇主都没有这个职责。\n\n❌ B. Parce qu'elle aurait dû demander le remboursement à son employeur.\nFR : Faux. La bonne réponse est C : Parce que le remboursement des soins relève de sa caisse d'Assurance maladie, et non de la mairie.. C'est la caisse d'Assurance maladie qui rembourse les soins ; la mairie, la préfecture et l'employeur n'ont pas ce rôle.\n中：错误。正确答案是C：因为医疗费用报销由她的医疗保险基金负责，而不是市政厅。。报销医疗费用的是医疗保险基金；市政厅、省政府和雇主都没有这个职责。\n\n✅ C. Parce que le remboursement des soins relève de sa caisse d'Assurance maladie, et non de la mairie.\nFR : Correct ! C'est la caisse d'Assurance maladie qui rembourse les soins ; la mairie, la préfecture et l'employeur n'ont pas ce rôle.\n中：正确！报销医疗费用的是医疗保险基金；市政厅、省政府和雇主都没有这个职责。\n\n❌ D. Parce qu'elle aurait dû s'adresser à la préfecture de son département.\nFR : Faux. La bonne réponse est C : Parce que le remboursement des soins relève de sa caisse d'Assurance maladie, et non de la mairie.. C'est la caisse d'Assurance maladie qui rembourse les soins ; la mairie, la préfecture et l'employeur n'ont pas ce rôle.\n中：错误。正确答案是C：因为医疗费用报销由她的医疗保险基金负责，而不是市政厅。。报销医疗费用的是医疗保险基金；市政厅、省政府和雇主都没有这个职责。",
+  "question_zh": "在药房付了药费后，Z女士把报销申请寄给了所在市镇的市政厅。为什么她通过这种方式得不到报销？",
+  "question_en": "After paying for her medicines at the pharmacy, Madame Z sends her reimbursement request to her town hall. Why will she not be reimbursed this way?",
+  "options_zh": [
+    "因为在法国药品从来不报销。",
+    "因为她本应向雇主申请报销。",
+    "因为医疗费用报销由她的医疗保险基金负责，而不是市政厅。",
+    "因为她本应联系所在省的省政府。"
+  ],
+  "options_en": [
+    "Because medicines are never reimbursed in France.",
+    "Because she should have asked her employer for the reimbursement.",
+    "Because reimbursement of care is handled by her health insurance fund, not the town hall.",
+    "Because she should have contacted the prefecture of her department."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Because reimbursement of care is handled by her health insurance fund, not the town hall.. It is the health insurance fund that reimburses care; the town hall, the prefecture and the employer do not have this role.\n\nB) ❌\nEN: Wrong. The correct answer is C: Because reimbursement of care is handled by her health insurance fund, not the town hall.. It is the health insurance fund that reimburses care; the town hall, the prefecture and the employer do not have this role.\n\nC) ✅\nEN: Correct! It is the health insurance fund that reimburses care; the town hall, the prefecture and the employer do not have this role.\n\nD) ❌\nEN: Wrong. The correct answer is C: Because reimbursement of care is handled by her health insurance fund, not the town hall.. It is the health insurance fund that reimburses care; the town hall, the prefecture and the employer do not have this role."
 },
 {
   "id": "ir0092",
@@ -10173,35 +10168,35 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: To describe the state of the dwelling on entry and exit, to compare and justify any deposit deductions. The inventory, drawn up jointly on entry and exit, is the reference for damage and for returning the deposit.\n\nB) ❌\nEN: Wrong. The correct answer is C: To describe the state of the dwelling on entry and exit, to compare and justify any deposit deductions. The inventory, drawn up jointly on entry and exit, is the reference for damage and for returning the deposit.\n\nC) ✅\nEN: Correct! The inventory, drawn up jointly on entry and exit, is the reference for damage and for returning the deposit.\n\nD) ❌\nEN: Wrong. The correct answer is C: To describe the state of the dwelling on entry and exit, to compare and justify any deposit deductions. The inventory, drawn up jointly on entry and exit, is the reference for damage and for returning the deposit."
 },
 {
- "id": "ir0102",
- "type": "naturalisation",
- "category": "Travail",
- "difficulté": "moyen",
- "typeQuestion": "question simulée",
- "question": "Madame X cherche un emploi et elle entend souvent parler du SMIC dans les offres d'emploi et à la télévision. Qu'est-ce que le SMIC exactement ?",
- "options": [
-  "Une aide financière pour les étudiants",
-  "Le salaire moyen des fonctionnaires",
-  "Une taxe payée par les employeurs",
-  "Le salaire minimum légal qu'un employeur doit payer à un salarié"
- ],
- "answer": 3,
- "explanation": "❌ A. Une aide financière pour les étudiants\nFR : Faux. La bonne réponse est D : Le salaire minimum légal qu'un employeur doit payer à un salarié. Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：错误。正确答案是D：雇主必须付给雇员的法定最低工资。SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。\n\n❌ B. Le salaire moyen des fonctionnaires\nFR : Faux. La bonne réponse est D : Le salaire minimum légal qu'un employeur doit payer à un salarié. Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：错误。正确答案是D：雇主必须付给雇员的法定最低工资。SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。\n\n❌ C. Une taxe payée par les employeurs\nFR : Faux. La bonne réponse est D : Le salaire minimum légal qu'un employeur doit payer à un salarié. Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：错误。正确答案是D：雇主必须付给雇员的法定最低工资。SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。\n\n✅ D. Le salaire minimum légal qu'un employeur doit payer à un salarié\nFR : Correct ! Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：正确！SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。",
- "question_zh": "X女士在找工作，经常在招聘信息和电视上听到SMIC这个词。SMIC到底是什么？",
- "question_en": "Mrs X is looking for a job and often hears about the SMIC in job advertisements and on television. What exactly is the SMIC?",
- "options_zh": [
-  "给学生的经济补助",
-  "公务员的平均工资",
-  "雇主缴纳的一种税",
-  "雇主必须付给雇员的法定最低工资"
- ],
- "options_en": [
-  "Financial aid for students",
-  "The average salary of civil servants",
-  "A tax paid by employers",
-  "The legal minimum wage an employer must pay an employee"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The legal minimum wage an employer must pay an employee. The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law.\n\nB) ❌\nEN: Wrong. The correct answer is D: The legal minimum wage an employer must pay an employee. The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law.\n\nC) ❌\nEN: Wrong. The correct answer is D: The legal minimum wage an employer must pay an employee. The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law.\n\nD) ✅\nEN: Correct! The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law."
+  "id": "ir0102",
+  "type": "naturalisation",
+  "category": "Travail",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un employeur propose à Madame X un salaire horaire inférieur au SMIC en expliquant que son entreprise débute. Cette proposition est-elle légale ?",
+  "options": [
+    "Oui, une jeune entreprise peut payer moins pendant sa première année.",
+    "Oui, si Madame X accepte de signer un accord sur ce salaire.",
+    "Oui, car le SMIC est seulement un salaire moyen conseillé aux employeurs.",
+    "Non, car le SMIC est le salaire minimum légal et l'employeur ne peut pas payer un salarié en dessous."
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Oui, une jeune entreprise peut payer moins pendant sa première année.\nFR : Faux. La bonne réponse est D : Non, car le SMIC est le salaire minimum légal et l'employeur ne peut pas payer un salarié en dessous.. Le SMIC n'est ni une moyenne ni un conseil : c'est un plancher légal, même si le salarié ou l'entreprise débute.\n中：错误。正确答案是D：不合法，因为SMIC是法定最低工资，雇主不能支付低于它的工资。。SMIC既不是平均工资也不是建议：它是法定下限，即使员工或企业刚起步也不能低于它。\n\n❌ B. Oui, si Madame X accepte de signer un accord sur ce salaire.\nFR : Faux. La bonne réponse est D : Non, car le SMIC est le salaire minimum légal et l'employeur ne peut pas payer un salarié en dessous.. Le SMIC n'est ni une moyenne ni un conseil : c'est un plancher légal, même si le salarié ou l'entreprise débute.\n中：错误。正确答案是D：不合法，因为SMIC是法定最低工资，雇主不能支付低于它的工资。。SMIC既不是平均工资也不是建议：它是法定下限，即使员工或企业刚起步也不能低于它。\n\n❌ C. Oui, car le SMIC est seulement un salaire moyen conseillé aux employeurs.\nFR : Faux. La bonne réponse est D : Non, car le SMIC est le salaire minimum légal et l'employeur ne peut pas payer un salarié en dessous.. Le SMIC n'est ni une moyenne ni un conseil : c'est un plancher légal, même si le salarié ou l'entreprise débute.\n中：错误。正确答案是D：不合法，因为SMIC是法定最低工资，雇主不能支付低于它的工资。。SMIC既不是平均工资也不是建议：它是法定下限，即使员工或企业刚起步也不能低于它。\n\n✅ D. Non, car le SMIC est le salaire minimum légal et l'employeur ne peut pas payer un salarié en dessous.\nFR : Correct ! Le SMIC n'est ni une moyenne ni un conseil : c'est un plancher légal, même si le salarié ou l'entreprise débute.\n中：正确！SMIC既不是平均工资也不是建议：它是法定下限，即使员工或企业刚起步也不能低于它。",
+  "question_zh": "一位雇主以企业刚起步为由，向X女士提出低于最低工资（SMIC）的时薪。这个提议合法吗？",
+  "question_en": "An employer offers Madame X an hourly wage below the SMIC, explaining that his business is just starting. Is this offer legal?",
+  "options_zh": [
+    "合法，新企业第一年可以付得更低。",
+    "合法，只要X女士同意签署关于该工资的协议。",
+    "合法，因为SMIC只是建议雇主参考的平均工资。",
+    "不合法，因为SMIC是法定最低工资，雇主不能支付低于它的工资。"
+  ],
+  "options_en": [
+    "Yes, a new business may pay less during its first year.",
+    "Yes, if Madame X agrees to sign an agreement on this wage.",
+    "Yes, because the SMIC is only an average wage recommended to employers.",
+    "No, because the SMIC is the legal minimum wage and an employer cannot pay an employee below it."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: No, because the SMIC is the legal minimum wage and an employer cannot pay an employee below it.. The SMIC is neither an average nor a recommendation: it is a legal floor, even if the employee or the business is just starting.\n\nB) ❌\nEN: Wrong. The correct answer is D: No, because the SMIC is the legal minimum wage and an employer cannot pay an employee below it.. The SMIC is neither an average nor a recommendation: it is a legal floor, even if the employee or the business is just starting.\n\nC) ❌\nEN: Wrong. The correct answer is D: No, because the SMIC is the legal minimum wage and an employer cannot pay an employee below it.. The SMIC is neither an average nor a recommendation: it is a legal floor, even if the employee or the business is just starting.\n\nD) ✅\nEN: Correct! The SMIC is neither an average nor a recommendation: it is a legal floor, even if the employee or the business is just starting."
 },
 {
   "id": "ir0108",
@@ -10235,35 +10230,35 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Tax is deducted each month from salary or pension, at a rate calculated by the tax authorities. Since 2019 income tax is withheld monthly at source; an annual return remains compulsory.\n\nB) ❌\nEN: Wrong. The correct answer is C: Tax is deducted each month from salary or pension, at a rate calculated by the tax authorities. Since 2019 income tax is withheld monthly at source; an annual return remains compulsory.\n\nC) ✅\nEN: Correct! Since 2019 income tax is withheld monthly at source; an annual return remains compulsory.\n\nD) ❌\nEN: Wrong. The correct answer is C: Tax is deducted each month from salary or pension, at a rate calculated by the tax authorities. Since 2019 income tax is withheld monthly at source; an annual return remains compulsory."
 },
 {
- "id": "ir0112",
- "type": "naturalisation",
- "category": "S'installer et résider en France",
- "difficulté": "moyen",
- "typeQuestion": "question simulée",
- "question": "Madame X vient d'accoucher à l'hôpital et elle doit déclarer la naissance de son enfant pour qu'il ait un état civil. Où et dans quel délai cette déclaration doit-elle être faite ?",
- "options": [
-  "À la préfecture, dans un délai d'un mois",
-  "À la caisse d'allocations familiales, avant les 3 ans de l'enfant",
-  "À l'hôpital uniquement, sans autre démarche",
-  "À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement"
- ],
- "answer": 3,
- "explanation": "❌ A. À la préfecture, dans un délai d'un mois\nFR : Faux. La bonne réponse est D : À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement. La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：错误。正确答案是D：在出生地的市政府，分娩后五天内。出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。\n\n❌ B. À la caisse d'allocations familiales, avant les 3 ans de l'enfant\nFR : Faux. La bonne réponse est D : À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement. La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：错误。正确答案是D：在出生地的市政府，分娩后五天内。出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。\n\n❌ C. À l'hôpital uniquement, sans autre démarche\nFR : Faux. La bonne réponse est D : À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement. La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：错误。正确答案是D：在出生地的市政府，分娩后五天内。出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。\n\n✅ D. À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement\nFR : Correct ! La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：正确！出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。",
- "question_zh": "X女士刚在医院生下孩子，她必须申报孩子的出生，以便孩子有户籍。这个申报应该在哪里、在多长期限内完成？",
- "question_en": "Mrs X has just given birth in hospital and must declare her child's birth so that the child has civil status. Where and within what time must this declaration be made?",
- "options_zh": [
-  "在省政府，一个月内",
-  "在家庭补助机构，孩子3岁前",
-  "只在医院，不需要其他手续",
-  "在出生地的市政府，分娩后五天内"
- ],
- "options_en": [
-  "At the prefecture, within one month",
-  "At the family allowances fund, before the child turns 3",
-  "At the hospital only, with no other step",
-  "At the town hall of the place of birth, within five days of the birth"
- ],
- "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: At the town hall of the place of birth, within five days of the birth. A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate.\n\nB) ❌\nEN: Wrong. The correct answer is D: At the town hall of the place of birth, within five days of the birth. A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate.\n\nC) ❌\nEN: Wrong. The correct answer is D: At the town hall of the place of birth, within five days of the birth. A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate.\n\nD) ✅\nEN: Correct! A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate."
+  "id": "ir0112",
+  "type": "naturalisation",
+  "category": "S'installer et résider en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le bébé de Madame Y est né à l'hôpital un lundi et elle compte attendre un mois pour déclarer sa naissance. Que risque-t-elle de ne pas respecter ?",
+  "options": [
+    "L'obligation de déclarer la naissance à la préfecture avant la sortie de l'hôpital.",
+    "L'obligation de déclarer la naissance à la caisse d'allocations familiales dans les 24 heures.",
+    "L'obligation de déclarer la naissance à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement.",
+    "L'obligation de déclarer la naissance au commissariat avant les 3 ans de l'enfant."
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'obligation de déclarer la naissance à la préfecture avant la sortie de l'hôpital.\nFR : Faux. La bonne réponse est C : L'obligation de déclarer la naissance à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement.. La déclaration se fait à la mairie du lieu de naissance, dans les cinq jours, et non à la préfecture ni un mois plus tard.\n中：错误。正确答案是C：在分娩后五天内向出生地市政厅申报出生的义务。。出生申报在出生地市政厅办理，期限为五天内，而不是去省政府或等一个月。\n\n❌ B. L'obligation de déclarer la naissance à la caisse d'allocations familiales dans les 24 heures.\nFR : Faux. La bonne réponse est C : L'obligation de déclarer la naissance à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement.. La déclaration se fait à la mairie du lieu de naissance, dans les cinq jours, et non à la préfecture ni un mois plus tard.\n中：错误。正确答案是C：在分娩后五天内向出生地市政厅申报出生的义务。。出生申报在出生地市政厅办理，期限为五天内，而不是去省政府或等一个月。\n\n✅ C. L'obligation de déclarer la naissance à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement.\nFR : Correct ! La déclaration se fait à la mairie du lieu de naissance, dans les cinq jours, et non à la préfecture ni un mois plus tard.\n中：正确！出生申报在出生地市政厅办理，期限为五天内，而不是去省政府或等一个月。\n\n❌ D. L'obligation de déclarer la naissance au commissariat avant les 3 ans de l'enfant.\nFR : Faux. La bonne réponse est C : L'obligation de déclarer la naissance à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement.. La déclaration se fait à la mairie du lieu de naissance, dans les cinq jours, et non à la préfecture ni un mois plus tard.\n中：错误。正确答案是C：在分娩后五天内向出生地市政厅申报出生的义务。。出生申报在出生地市政厅办理，期限为五天内，而不是去省政府或等一个月。",
+  "question_zh": "Y女士的宝宝周一在医院出生，她打算等一个月再申报出生。她可能违反什么规定？",
+  "question_en": "Madame Y's baby was born in hospital on a Monday and she plans to wait a month to register the birth. What does she risk failing to respect?",
+  "options_zh": [
+    "在出院前向省政府申报出生的义务。",
+    "在24小时内向家庭补助基金申报出生的义务。",
+    "在分娩后五天内向出生地市政厅申报出生的义务。",
+    "在孩子3岁前向警察局申报出生的义务。"
+  ],
+  "options_en": [
+    "The obligation to register the birth at the prefecture before leaving hospital.",
+    "The obligation to register the birth at the family allowances fund within 24 hours.",
+    "The obligation to register the birth at the town hall of the place of birth within five days of the delivery.",
+    "The obligation to register the birth at the police station before the child turns 3."
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The obligation to register the birth at the town hall of the place of birth within five days of the delivery.. The registration is made at the town hall of the place of birth, within five days, not at the prefecture or a month later.\n\nB) ❌\nEN: Wrong. The correct answer is C: The obligation to register the birth at the town hall of the place of birth within five days of the delivery.. The registration is made at the town hall of the place of birth, within five days, not at the prefecture or a month later.\n\nC) ✅\nEN: Correct! The registration is made at the town hall of the place of birth, within five days, not at the prefecture or a month later.\n\nD) ❌\nEN: Wrong. The correct answer is C: The obligation to register the birth at the town hall of the place of birth within five days of the delivery.. The registration is made at the town hall of the place of birth, within five days, not at the prefecture or a month later."
 },
 {
   "id": "ap0090",
@@ -10357,8 +10352,7 @@ const question_nat = [
     "The family's bank"
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nB) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nC) ✅\nEN: Correct! The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nD) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources."
-}
-,
+},
 {
   "id": "in0138",
   "type": "naturalisation",
@@ -10427,30 +10421,30 @@ const question_nat = [
   "category": "Institutions",
   "difficulté": "difficile",
   "typeQuestion": "question simulée",
-  "question": "Un ministre est soupçonné d'avoir commis un délit sans rapport avec sa fonction, par exemple une fraude personnelle. Que dit la loi ?",
+  "question": "Un ministre est poursuivi pour une fraude fiscale personnelle commise avant son entrée au gouvernement, sans aucun lien avec ses fonctions. Peut-il invoquer sa fonction de ministre pour échapper au procès ?",
   "options": [
-    "Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale",
-    "Un ministre ne peut jamais être jugé",
-    "Seul le président peut décider de sa peine",
-    "Il suffit qu'il présente des excuses publiques"
+    "Oui, un ministre bénéficie d'une immunité totale pendant tout son mandat",
+    "Oui, sauf si le président de la République autorise le procès",
+    "Non, la justice peut le juger comme tout citoyen pour des faits sans rapport avec sa fonction",
+    "Non, mais sa simple démission efface automatiquement les poursuites"
   ],
-  "answer": 0,
-  "explanation": "✅ A. Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale\nFR : Correct ! Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：正确！部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。\n\n❌ B. Un ministre ne peut jamais être jugé\nFR : Faux. La bonne réponse est A : Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale. Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：错误。正确答案是A：他可以像普通公民一样被司法审判，因为他没有完全豁免权。部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。\n\n❌ C. Seul le président peut décider de sa peine\nFR : Faux. La bonne réponse est A : Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale. Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：错误。正确答案是A：他可以像普通公民一样被司法审判，因为他没有完全豁免权。部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。\n\n❌ D. Il suffit qu'il présente des excuses publiques\nFR : Faux. La bonne réponse est A : Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale. Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：错误。正确答案是A：他可以像普通公民一样被司法审判，因为他没有完全豁免权。部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。",
-  "question_zh": "一名部长被怀疑犯了与职务无关的罪行，比如个人欺诈。法律怎么规定？",
-  "question_en": "A minister is suspected of an offence unrelated to his office, for example personal fraud. What does the law say?",
+  "answer": 2,
+  "explanation": "❌ A. Oui, un ministre bénéficie d'une immunité totale pendant tout son mandat\nFR : Faux. La bonne réponse est C : Non, la justice peut le juger comme tout citoyen pour des faits sans rapport avec sa fonction. Un ministre n'a pas d'immunité totale : pour des faits personnels sans rapport avec sa fonction, il peut être jugé comme tout citoyen.\n中：错误。正确答案是C：不能，对于与职务无关的行为，司法机关可以像审判任何公民一样审判他。部长没有完全豁免权：对于与职务无关的个人行为，他可以像任何公民一样受审。\n\n❌ B. Oui, sauf si le président de la République autorise le procès\nFR : Faux. La bonne réponse est C : Non, la justice peut le juger comme tout citoyen pour des faits sans rapport avec sa fonction. Un ministre n'a pas d'immunité totale : pour des faits personnels sans rapport avec sa fonction, il peut être jugé comme tout citoyen.\n中：错误。正确答案是C：不能，对于与职务无关的行为，司法机关可以像审判任何公民一样审判他。部长没有完全豁免权：对于与职务无关的个人行为，他可以像任何公民一样受审。\n\n✅ C. Non, la justice peut le juger comme tout citoyen pour des faits sans rapport avec sa fonction\nFR : Correct ! Un ministre n'a pas d'immunité totale : pour des faits personnels sans rapport avec sa fonction, il peut être jugé comme tout citoyen.\n中：正确！部长没有完全豁免权：对于与职务无关的个人行为，他可以像任何公民一样受审。\n\n❌ D. Non, mais sa simple démission efface automatiquement les poursuites\nFR : Faux. La bonne réponse est C : Non, la justice peut le juger comme tout citoyen pour des faits sans rapport avec sa fonction. Un ministre n'a pas d'immunité totale : pour des faits personnels sans rapport avec sa fonction, il peut être jugé comme tout citoyen.\n中：错误。正确答案是C：不能，对于与职务无关的行为，司法机关可以像审判任何公民一样审判他。部长没有完全豁免权：对于与职务无关的个人行为，他可以像任何公民一样受审。",
+  "question_zh": "一位部长因进入政府之前犯下的、与职务毫无关系的个人税务欺诈被起诉。他能以部长职务为由逃避审判吗？",
+  "question_en": "A minister is prosecuted for personal tax fraud committed before he joined the government, with no link to his duties. Can he invoke his position as minister to escape trial?",
   "options_zh": [
-    "他可以像普通公民一样被司法审判，因为他没有完全豁免权",
-    "部长永远不能被审判",
-    "只有总统能决定他的刑罚",
-    "他公开道歉就够了"
+    "能，部长在整个任期内享有完全豁免权",
+    "能，除非共和国总统批准审判",
+    "不能，对于与职务无关的行为，司法机关可以像审判任何公民一样审判他",
+    "不能，但他只要辞职就能自动消除起诉"
   ],
   "options_en": [
-    "He can be tried by the courts like any citizen, as he has no total immunity",
-    "A minister can never be tried",
-    "Only the President can decide his sentence",
-    "A public apology is enough"
+    "Yes, a minister has total immunity throughout his term",
+    "Yes, unless the President of the Republic authorises the trial",
+    "No, the courts can try him like any citizen for acts unrelated to his duties",
+    "No, but simply resigning automatically cancels the prosecution"
   ],
-  "explanation_en": "A) ✅\nEN: Correct! Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law.\n\nB) ❌\nEN: Wrong. The correct answer is A: He can be tried by the courts like any citizen, as he has no total immunity. Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law.\n\nC) ❌\nEN: Wrong. The correct answer is A: He can be tried by the courts like any citizen, as he has no total immunity. Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law.\n\nD) ❌\nEN: Wrong. The correct answer is A: He can be tried by the courts like any citizen, as he has no total immunity. Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: No, the courts can try him like any citizen for acts unrelated to his duties. A minister does not have total immunity: for personal acts unrelated to his duties, he can be tried like any citizen.\n\nB) ❌\nEN: Wrong. The correct answer is C: No, the courts can try him like any citizen for acts unrelated to his duties. A minister does not have total immunity: for personal acts unrelated to his duties, he can be tried like any citizen.\n\nC) ✅\nEN: Correct! A minister does not have total immunity: for personal acts unrelated to his duties, he can be tried like any citizen.\n\nD) ❌\nEN: Wrong. The correct answer is C: No, the courts can try him like any citizen for acts unrelated to his duties. A minister does not have total immunity: for personal acts unrelated to his duties, he can be tried like any citizen."
 },
 {
   "id": "in0146",
@@ -10458,30 +10452,30 @@ const question_nat = [
   "category": "Institutions",
   "difficulté": "difficile",
   "typeQuestion": "question simulée",
-  "question": "Un candidat hésite entre plusieurs chiffres pour les régions françaises. Quelle proposition est exacte ?",
+  "question": "Sur une carte de France, Madame Y compte 13 régions en métropole, puis elle ajoute la Guadeloupe, la Guyane, la Martinique, Mayotte et La Réunion. Combien de régions la France compte-t-elle au total ?",
   "options": [
-    "Il y a 13 régions en tout, outre-mer compris",
-    "Il y a 101 régions, comme les départements",
-    "Il y a 27 régions, comme les pays de l'Union européenne",
-    "Il y a 18 régions : 13 en métropole et 5 outre-mer"
+    "13 régions au total, outre-mer compris",
+    "22 régions, comme avant la réforme de 2016",
+    "5 régions, uniquement outre-mer",
+    "18 régions : 13 en métropole et 5 outre-mer"
   ],
   "answer": 3,
-  "explanation": "❌ A. Il y a 13 régions en tout, outre-mer compris\nFR : Faux. La bonne réponse est D : Il y a 18 régions : 13 en métropole et 5 outre-mer. 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：错误。正确答案是D：共 18 个大区：本土 13 个，海外 5 个。18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。\n\n❌ B. Il y a 101 régions, comme les départements\nFR : Faux. La bonne réponse est D : Il y a 18 régions : 13 en métropole et 5 outre-mer. 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：错误。正确答案是D：共 18 个大区：本土 13 个，海外 5 个。18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。\n\n❌ C. Il y a 27 régions, comme les pays de l'Union européenne\nFR : Faux. La bonne réponse est D : Il y a 18 régions : 13 en métropole et 5 outre-mer. 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：错误。正确答案是D：共 18 个大区：本土 13 个，海外 5 个。18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。\n\n✅ D. Il y a 18 régions : 13 en métropole et 5 outre-mer\nFR : Correct ! 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：正确！18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。",
-  "question_zh": "一位考生在法国大区数量上犹豫。哪个说法正确？",
-  "question_en": "A candidate hesitates between several figures for French regions. Which statement is correct?",
+  "explanation": "❌ A. 13 régions au total, outre-mer compris\nFR : Faux. La bonne réponse est D : 18 régions : 13 en métropole et 5 outre-mer. La France compte 18 régions au total : 13 en métropole et 5 outre-mer, et non 13 en tout.\n中：错误。正确答案是D：18个大区：本土13个，海外5个。法国共有18个大区：本土13个、海外5个，而不是总共13个。\n\n❌ B. 22 régions, comme avant la réforme de 2016\nFR : Faux. La bonne réponse est D : 18 régions : 13 en métropole et 5 outre-mer. La France compte 18 régions au total : 13 en métropole et 5 outre-mer, et non 13 en tout.\n中：错误。正确答案是D：18个大区：本土13个，海外5个。法国共有18个大区：本土13个、海外5个，而不是总共13个。\n\n❌ C. 5 régions, uniquement outre-mer\nFR : Faux. La bonne réponse est D : 18 régions : 13 en métropole et 5 outre-mer. La France compte 18 régions au total : 13 en métropole et 5 outre-mer, et non 13 en tout.\n中：错误。正确答案是D：18个大区：本土13个，海外5个。法国共有18个大区：本土13个、海外5个，而不是总共13个。\n\n✅ D. 18 régions : 13 en métropole et 5 outre-mer\nFR : Correct ! La France compte 18 régions au total : 13 en métropole et 5 outre-mer, et non 13 en tout.\n中：正确！法国共有18个大区：本土13个、海外5个，而不是总共13个。",
+  "question_zh": "Y女士在法国地图上数出本土有13个大区，然后加上瓜德罗普、法属圭亚那、马提尼克、马约特和留尼汪。法国总共有多少个大区？",
+  "question_en": "On a map of France, Mrs Y counts 13 regions in mainland France, then adds Guadeloupe, French Guiana, Martinique, Mayotte and Réunion. How many regions does France have in total?",
   "options_zh": [
-    "总共 13 个大区，包括海外",
-    "101 个大区，和省一样多",
-    "27 个大区，和欧盟国家一样多",
-    "共 18 个大区：本土 13 个，海外 5 个"
+    "总共13个大区，包括海外",
+    "22个大区，和2016年改革之前一样",
+    "5个大区，仅在海外",
+    "18个大区：本土13个，海外5个"
   ],
   "options_en": [
-    "There are 13 regions in total, including overseas",
-    "There are 101 regions, like départements",
-    "There are 27 regions, like EU countries",
-    "There are 18 regions: 13 in mainland France and 5 overseas"
+    "13 regions in total, including overseas",
+    "22 regions, as before the 2016 reform",
+    "5 regions, overseas only",
+    "18 regions: 13 in mainland France and 5 overseas"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: There are 18 regions: 13 in mainland France and 5 overseas. 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes.\n\nB) ❌\nEN: Wrong. The correct answer is D: There are 18 regions: 13 in mainland France and 5 overseas. 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes.\n\nC) ❌\nEN: Wrong. The correct answer is D: There are 18 regions: 13 in mainland France and 5 overseas. 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes.\n\nD) ✅\nEN: Correct! 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: 18 regions: 13 in mainland France and 5 overseas. France has 18 regions in total: 13 in mainland France and 5 overseas, not 13 altogether.\n\nB) ❌\nEN: Wrong. The correct answer is D: 18 regions: 13 in mainland France and 5 overseas. France has 18 regions in total: 13 in mainland France and 5 overseas, not 13 altogether.\n\nC) ❌\nEN: Wrong. The correct answer is D: 18 regions: 13 in mainland France and 5 overseas. France has 18 regions in total: 13 in mainland France and 5 overseas, not 13 altogether.\n\nD) ✅\nEN: Correct! France has 18 regions in total: 13 in mainland France and 5 overseas, not 13 altogether."
 },
 {
   "id": "de0131",
@@ -10644,30 +10638,30 @@ const question_nat = [
   "category": "Union européenne",
   "difficulté": "difficile",
   "typeQuestion": "question simulée",
-  "question": "Madame Y voyage en Europe et se demande quels pays utilisent les règles de l'Union européenne. Lequel de ces États n'est pas membre de l'Union européenne ?",
+  "question": "Monsieur X traverse l'Europe en train et remarque qu'un pays situé au cœur du continent, très lié à l'Union européenne par des accords, n'en est pourtant pas membre. Lequel de ces États n'est pas membre de l'Union européenne ?",
   "options": [
-    "L'Irlande",
-    "Le Portugal",
-    "La Suisse",
-    "La Pologne"
+    "L'Espagne",
+    "L'Italie",
+    "La Grèce",
+    "La Suisse"
   ],
-  "answer": 2,
-  "explanation": "❌ A. L'Irlande\nFR : Faux. La bonne réponse est C : La Suisse. La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：错误。正确答案是C：瑞士。瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。\n\n❌ B. Le Portugal\nFR : Faux. La bonne réponse est C : La Suisse. La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：错误。正确答案是C：瑞士。瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。\n\n✅ C. La Suisse\nFR : Correct ! La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：正确！瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。\n\n❌ D. La Pologne\nFR : Faux. La bonne réponse est C : La Suisse. La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：错误。正确答案是C：瑞士。瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。",
-  "question_zh": "Y 女士在欧洲旅行，想知道哪些国家适用欧盟规则。以下哪个国家不是欧盟成员国？",
-  "question_en": "Madame Y is travelling in Europe and wonders which countries follow European Union rules. Which of these states is not a member of the European Union?",
+  "answer": 3,
+  "explanation": "❌ A. L'Espagne\nFR : Faux. La bonne réponse est D : La Suisse. La Suisse est liée à l'Union européenne par des accords mais n'en est pas membre, contrairement à l'Espagne, l'Italie et la Grèce.\n中：错误。正确答案是D：瑞士。瑞士通过协定与欧盟相连，但不是欧盟成员国，不同于西班牙、意大利和希腊。\n\n❌ B. L'Italie\nFR : Faux. La bonne réponse est D : La Suisse. La Suisse est liée à l'Union européenne par des accords mais n'en est pas membre, contrairement à l'Espagne, l'Italie et la Grèce.\n中：错误。正确答案是D：瑞士。瑞士通过协定与欧盟相连，但不是欧盟成员国，不同于西班牙、意大利和希腊。\n\n❌ C. La Grèce\nFR : Faux. La bonne réponse est D : La Suisse. La Suisse est liée à l'Union européenne par des accords mais n'en est pas membre, contrairement à l'Espagne, l'Italie et la Grèce.\n中：错误。正确答案是D：瑞士。瑞士通过协定与欧盟相连，但不是欧盟成员国，不同于西班牙、意大利和希腊。\n\n✅ D. La Suisse\nFR : Correct ! La Suisse est liée à l'Union européenne par des accords mais n'en est pas membre, contrairement à l'Espagne, l'Italie et la Grèce.\n中：正确！瑞士通过协定与欧盟相连，但不是欧盟成员国，不同于西班牙、意大利和希腊。",
+  "question_zh": "X先生乘火车穿越欧洲，注意到一个位于欧洲大陆中心、通过协定与欧盟联系密切的国家，却不是欧盟成员国。下列哪个国家不是欧盟成员国？",
+  "question_en": "Mr X travels across Europe by train and notices that a country in the heart of the continent, closely linked to the European Union by agreements, is nevertheless not a member of it. Which of these states is not a member of the European Union?",
   "options_zh": [
-    "爱尔兰",
-    "葡萄牙",
-    "瑞士",
-    "波兰"
+    "西班牙",
+    "意大利",
+    "希腊",
+    "瑞士"
   ],
   "options_en": [
-    "Ireland",
-    "Portugal",
-    "Switzerland",
-    "Poland"
+    "Spain",
+    "Italy",
+    "Greece",
+    "Switzerland"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Switzerland. Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro.\n\nB) ❌\nEN: Wrong. The correct answer is C: Switzerland. Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro.\n\nC) ✅\nEN: Correct! Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro.\n\nD) ❌\nEN: Wrong. The correct answer is C: Switzerland. Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Switzerland. Switzerland is linked to the European Union by agreements but is not a member of it, unlike Spain, Italy and Greece.\n\nB) ❌\nEN: Wrong. The correct answer is D: Switzerland. Switzerland is linked to the European Union by agreements but is not a member of it, unlike Spain, Italy and Greece.\n\nC) ❌\nEN: Wrong. The correct answer is D: Switzerland. Switzerland is linked to the European Union by agreements but is not a member of it, unlike Spain, Italy and Greece.\n\nD) ✅\nEN: Correct! Switzerland is linked to the European Union by agreements but is not a member of it, unlike Spain, Italy and Greece."
 },
 {
   "id": "in0132",
@@ -10675,30 +10669,30 @@ const question_nat = [
   "category": "Institutions",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Un ministre estime qu'une loi votée par le Parlement gêne son action et veut ne pas l'appliquer. Dans un État de droit, que doit-il faire ?",
+  "question": "Un ministre prépare une circulaire qui contredit une loi votée par le Parlement, puis il renonce à cette circulaire en attendant que le Parlement modifie éventuellement la loi. Parmi les situations suivantes, laquelle respecte le principe de l'État de droit ?",
   "options": [
-    "Il peut ignorer la loi car il fait partie du gouvernement",
-    "Il peut suspendre la loi par une simple décision personnelle",
-    "Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois",
-    "Il doit demander l'autorisation du préfet pour ne pas l'appliquer"
+    "Un maire refuse d'appliquer une loi nationale parce que ses administrés la critiquent",
+    "Un ministre suspend une loi par une décision personnelle en cas d'urgence",
+    "Un ministre renonce à une mesure contraire à la loi, car même le gouvernement doit respecter les lois",
+    "Un préfet autorise un ministre à ignorer temporairement une loi gênante"
   ],
   "answer": 2,
-  "explanation": "❌ A. Il peut ignorer la loi car il fait partie du gouvernement\nFR : Faux. La bonne réponse est C : Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois. Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：错误。正确答案是C：他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上。关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。\n\n❌ B. Il peut suspendre la loi par une simple décision personnelle\nFR : Faux. La bonne réponse est C : Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois. Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：错误。正确答案是C：他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上。关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。\n\n✅ C. Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois\nFR : Correct ! Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：正确！关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。\n\n❌ D. Il doit demander l'autorisation du préfet pour ne pas l'appliquer\nFR : Faux. La bonne réponse est C : Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois. Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：错误。正确答案是C：他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上。关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。",
-  "question_zh": "一位部长认为议会通过的法律妨碍他的工作，想不执行。在法治国家（État de droit）里，他应该怎么做？",
-  "question_en": "A minister thinks a law passed by Parliament hinders his work and wants not to apply it. In a state governed by the rule of law, what must he do?",
+  "explanation": "❌ A. Un maire refuse d'appliquer une loi nationale parce que ses administrés la critiquent\nFR : Faux. La bonne réponse est C : Un ministre renonce à une mesure contraire à la loi, car même le gouvernement doit respecter les lois. Dans un État de droit, personne, pas même un ministre, n'est au-dessus des lois : seule une nouvelle loi peut changer la loi existante.\n中：错误。正确答案是C：一位部长放弃一项与法律相抵触的措施，因为即使政府也必须遵守法律。在法治国家，没有人能凌驾于法律之上，部长也不例外；只有新法律才能改变现行法律。\n\n❌ B. Un ministre suspend une loi par une décision personnelle en cas d'urgence\nFR : Faux. La bonne réponse est C : Un ministre renonce à une mesure contraire à la loi, car même le gouvernement doit respecter les lois. Dans un État de droit, personne, pas même un ministre, n'est au-dessus des lois : seule une nouvelle loi peut changer la loi existante.\n中：错误。正确答案是C：一位部长放弃一项与法律相抵触的措施，因为即使政府也必须遵守法律。在法治国家，没有人能凌驾于法律之上，部长也不例外；只有新法律才能改变现行法律。\n\n✅ C. Un ministre renonce à une mesure contraire à la loi, car même le gouvernement doit respecter les lois\nFR : Correct ! Dans un État de droit, personne, pas même un ministre, n'est au-dessus des lois : seule une nouvelle loi peut changer la loi existante.\n中：正确！在法治国家，没有人能凌驾于法律之上，部长也不例外；只有新法律才能改变现行法律。\n\n❌ D. Un préfet autorise un ministre à ignorer temporairement une loi gênante\nFR : Faux. La bonne réponse est C : Un ministre renonce à une mesure contraire à la loi, car même le gouvernement doit respecter les lois. Dans un État de droit, personne, pas même un ministre, n'est au-dessus des lois : seule une nouvelle loi peut changer la loi existante.\n中：错误。正确答案是C：一位部长放弃一项与法律相抵触的措施，因为即使政府也必须遵守法律。在法治国家，没有人能凌驾于法律之上，部长也不例外；只有新法律才能改变现行法律。",
+  "question_zh": "一位部长准备了一份与议会通过的法律相抵触的通函，随后放弃了这份通函，等待议会可能修改法律。下列哪种情况符合法治国家的原则？",
+  "question_en": "A minister prepares a circular that contradicts a law passed by Parliament, then abandons the circular while waiting for Parliament possibly to change the law. Which of the following situations respects the principle of the rule of law?",
   "options_zh": [
-    "他可以无视法律，因为他是政府成员",
-    "他可以用个人决定暂停这部法律",
-    "他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上",
-    "他应向省长申请不执行"
+    "一位市长因为居民批评一项全国性法律，就拒绝执行它",
+    "一位部长在紧急情况下以个人决定暂停一项法律",
+    "一位部长放弃一项与法律相抵触的措施，因为即使政府也必须遵守法律",
+    "一位省长允许部长暂时无视一项碍事的法律"
   ],
   "options_en": [
-    "He may ignore the law because he is in the government",
-    "He may suspend the law by a personal decision",
-    "He must obey the law like everyone else, because in a rule-of-law state nobody is above the law",
-    "He must ask the prefect for permission not to apply it"
+    "A mayor refuses to apply a national law because local residents criticise it",
+    "A minister suspends a law by a personal decision in an emergency",
+    "A minister abandons a measure that contradicts the law, because even the government must respect the laws",
+    "A prefect authorises a minister to temporarily ignore an inconvenient law"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: He must obey the law like everyone else, because in a rule-of-law state nobody is above the law. Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act.\n\nB) ❌\nEN: Wrong. The correct answer is C: He must obey the law like everyone else, because in a rule-of-law state nobody is above the law. Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act.\n\nC) ✅\nEN: Correct! Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act.\n\nD) ❌\nEN: Wrong. The correct answer is C: He must obey the law like everyone else, because in a rule-of-law state nobody is above the law. Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: A minister abandons a measure that contradicts the law, because even the government must respect the laws. Under the rule of law, no one, not even a minister, is above the law: only a new law can change an existing law.\n\nB) ❌\nEN: Wrong. The correct answer is C: A minister abandons a measure that contradicts the law, because even the government must respect the laws. Under the rule of law, no one, not even a minister, is above the law: only a new law can change an existing law.\n\nC) ✅\nEN: Correct! Under the rule of law, no one, not even a minister, is above the law: only a new law can change an existing law.\n\nD) ❌\nEN: Wrong. The correct answer is C: A minister abandons a measure that contradicts the law, because even the government must respect the laws. Under the rule of law, no one, not even a minister, is above the law: only a new law can change an existing law."
 },
 {
   "id": "in0135",
@@ -10706,30 +10700,30 @@ const question_nat = [
   "category": "Institutions",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Madame X visite l'Hôtel de Matignon à Paris et demande qui y travaille. Que peut-on lui répondre ?",
+  "question": "Chaque semaine, les ministres se réunissent autour du Premier ministre pour préparer le travail du gouvernement, dans un hôtel particulier parisien qui n'est ni l'Élysée ni un palais du Parlement. Dans quel lieu se tient cette réunion ?",
   "options": [
-    "C'est la résidence du président de la République",
-    "C'est le siège du Sénat",
-    "C'est la mairie de Paris",
-    "C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement"
+    "Au palais de l'Élysée, résidence du président de la République",
+    "Au Palais-Bourbon, siège de l'Assemblée nationale",
+    "À l'Hôtel de Matignon, lieu de travail du Premier ministre",
+    "Au palais du Luxembourg, siège du Sénat"
   ],
-  "answer": 3,
-  "explanation": "❌ A. C'est la résidence du président de la République\nFR : Faux. La bonne réponse est D : C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement. Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是D：那是总理的办公地，总理领导政府的工作。Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。\n\n❌ B. C'est le siège du Sénat\nFR : Faux. La bonne réponse est D : C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement. Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是D：那是总理的办公地，总理领导政府的工作。Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。\n\n❌ C. C'est la mairie de Paris\nFR : Faux. La bonne réponse est D : C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement. Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是D：那是总理的办公地，总理领导政府的工作。Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。\n\n✅ D. C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement\nFR : Correct ! Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：正确！Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。",
-  "question_zh": "X 女士参观巴黎的马提翁府（Hôtel de Matignon），问谁在那里工作。应该怎么回答她？",
-  "question_en": "Madame X visits the Hôtel de Matignon in Paris and asks who works there. What is the correct answer?",
+  "answer": 2,
+  "explanation": "❌ A. Au palais de l'Élysée, résidence du président de la République\nFR : Faux. La bonne réponse est C : À l'Hôtel de Matignon, lieu de travail du Premier ministre. L'Hôtel de Matignon est le lieu de travail du Premier ministre, à ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是C：在马提尼翁府，总理的工作地点。马提尼翁府是总理的工作地点，不要与总统住所爱丽舍宫混淆。\n\n❌ B. Au Palais-Bourbon, siège de l'Assemblée nationale\nFR : Faux. La bonne réponse est C : À l'Hôtel de Matignon, lieu de travail du Premier ministre. L'Hôtel de Matignon est le lieu de travail du Premier ministre, à ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是C：在马提尼翁府，总理的工作地点。马提尼翁府是总理的工作地点，不要与总统住所爱丽舍宫混淆。\n\n✅ C. À l'Hôtel de Matignon, lieu de travail du Premier ministre\nFR : Correct ! L'Hôtel de Matignon est le lieu de travail du Premier ministre, à ne pas confondre avec l'Élysée, résidence du président de la République.\n中：正确！马提尼翁府是总理的工作地点，不要与总统住所爱丽舍宫混淆。\n\n❌ D. Au palais du Luxembourg, siège du Sénat\nFR : Faux. La bonne réponse est C : À l'Hôtel de Matignon, lieu de travail du Premier ministre. L'Hôtel de Matignon est le lieu de travail du Premier ministre, à ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是C：在马提尼翁府，总理的工作地点。马提尼翁府是总理的工作地点，不要与总统住所爱丽舍宫混淆。",
+  "question_zh": "每周，部长们围绕总理开会准备政府工作，地点是巴黎一座既不是爱丽舍宫、也不是议会宫殿的宅邸。这次会议在哪里举行？",
+  "question_en": "Every week, the ministers meet around the Prime Minister to prepare the government's work, in a Paris mansion that is neither the Élysée nor a palace of Parliament. Where is this meeting held?",
   "options_zh": [
-    "那是共和国总统的住所",
-    "那是参议院所在地",
-    "那是巴黎市政府",
-    "那是总理的办公地，总理领导政府的工作"
+    "在爱丽舍宫，共和国总统的住所",
+    "在波旁宫，国民议会的所在地",
+    "在马提尼翁府，总理的工作地点",
+    "在卢森堡宫，参议院的所在地"
   ],
   "options_en": [
-    "It is the residence of the President of the Republic",
-    "It is the seat of the Senate",
-    "It is Paris city hall",
-    "It is the workplace of the Prime Minister, who directs the Government's action"
+    "At the Élysée Palace, residence of the President of the Republic",
+    "At the Palais-Bourbon, seat of the National Assembly",
+    "At the Hôtel de Matignon, the Prime Minister's workplace",
+    "At the Luxembourg Palace, seat of the Senate"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It is the workplace of the Prime Minister, who directs the Government's action. Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence.\n\nB) ❌\nEN: Wrong. The correct answer is D: It is the workplace of the Prime Minister, who directs the Government's action. Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence.\n\nC) ❌\nEN: Wrong. The correct answer is D: It is the workplace of the Prime Minister, who directs the Government's action. Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence.\n\nD) ✅\nEN: Correct! Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: At the Hôtel de Matignon, the Prime Minister's workplace. The Hôtel de Matignon is the Prime Minister's workplace, not to be confused with the Élysée, the President's residence.\n\nB) ❌\nEN: Wrong. The correct answer is C: At the Hôtel de Matignon, the Prime Minister's workplace. The Hôtel de Matignon is the Prime Minister's workplace, not to be confused with the Élysée, the President's residence.\n\nC) ✅\nEN: Correct! The Hôtel de Matignon is the Prime Minister's workplace, not to be confused with the Élysée, the President's residence.\n\nD) ❌\nEN: Wrong. The correct answer is C: At the Hôtel de Matignon, the Prime Minister's workplace. The Hôtel de Matignon is the Prime Minister's workplace, not to be confused with the Élysée, the President's residence."
 },
 {
   "id": "in0140",
@@ -10737,30 +10731,30 @@ const question_nat = [
   "category": "Institutions",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Un étudiant demande quel est le rôle du Gouvernement dans les institutions françaises. Quelle réponse est correcte ?",
+  "question": "Un étudiant révise le rôle de chaque institution avant son examen et cherche ce qui ne relève pas du gouvernement. Laquelle de ces missions n'appartient pas au Gouvernement ?",
   "options": [
-    "Voter les lois à la place du Parlement",
-    "Juger les personnes accusées d'un crime",
-    "Élire le président de la République",
-    "Conduire la politique de la Nation et appliquer les lois votées par le Parlement"
+    "Conduire la politique de la Nation",
+    "Appliquer les lois votées par le Parlement",
+    "Proposer des projets de loi au Parlement",
+    "Voter définitivement les lois à la place du Parlement"
   ],
   "answer": 3,
-  "explanation": "❌ A. Voter les lois à la place du Parlement\nFR : Faux. La bonne réponse est D : Conduire la politique de la Nation et appliquer les lois votées par le Parlement. Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：错误。正确答案是D：领导国家政策并执行议会通过的法律。政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。\n\n❌ B. Juger les personnes accusées d'un crime\nFR : Faux. La bonne réponse est D : Conduire la politique de la Nation et appliquer les lois votées par le Parlement. Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：错误。正确答案是D：领导国家政策并执行议会通过的法律。政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。\n\n❌ C. Élire le président de la République\nFR : Faux. La bonne réponse est D : Conduire la politique de la Nation et appliquer les lois votées par le Parlement. Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：错误。正确答案是D：领导国家政策并执行议会通过的法律。政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。\n\n✅ D. Conduire la politique de la Nation et appliquer les lois votées par le Parlement\nFR : Correct ! Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：正确！政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。",
-  "question_zh": "一名学生问政府在法国制度中的作用是什么。哪个回答正确？",
-  "question_en": "A student asks what the Government's role is in French institutions. Which answer is correct?",
+  "explanation": "❌ A. Conduire la politique de la Nation\nFR : Faux. La bonne réponse est D : Voter définitivement les lois à la place du Parlement. Le Gouvernement conduit la politique de la Nation et applique les lois, mais c'est le Parlement qui vote les lois.\n中：错误。正确答案是D：代替议会最终表决通过法律。政府领导国家政策并执行法律，但表决通过法律的是议会。\n\n❌ B. Appliquer les lois votées par le Parlement\nFR : Faux. La bonne réponse est D : Voter définitivement les lois à la place du Parlement. Le Gouvernement conduit la politique de la Nation et applique les lois, mais c'est le Parlement qui vote les lois.\n中：错误。正确答案是D：代替议会最终表决通过法律。政府领导国家政策并执行法律，但表决通过法律的是议会。\n\n❌ C. Proposer des projets de loi au Parlement\nFR : Faux. La bonne réponse est D : Voter définitivement les lois à la place du Parlement. Le Gouvernement conduit la politique de la Nation et applique les lois, mais c'est le Parlement qui vote les lois.\n中：错误。正确答案是D：代替议会最终表决通过法律。政府领导国家政策并执行法律，但表决通过法律的是议会。\n\n✅ D. Voter définitivement les lois à la place du Parlement\nFR : Correct ! Le Gouvernement conduit la politique de la Nation et applique les lois, mais c'est le Parlement qui vote les lois.\n中：正确！政府领导国家政策并执行法律，但表决通过法律的是议会。",
+  "question_zh": "一名学生在考试前复习每个机构的职责，想找出不属于政府的事项。下列哪项任务不属于政府？",
+  "question_en": "A student is revising the role of each institution before his exam and looking for what is not the government's job. Which of these tasks does not belong to the Government?",
   "options_zh": [
-    "代替议会通过法律",
-    "审判被控犯罪的人",
-    "选举共和国总统",
-    "领导国家政策并执行议会通过的法律"
+    "领导国家政策",
+    "执行议会通过的法律",
+    "向议会提出法律草案",
+    "代替议会最终表决通过法律"
   ],
   "options_en": [
-    "Voting laws instead of Parliament",
-    "Judging people accused of a crime",
-    "Electing the President of the Republic",
-    "Conducting the Nation's policy and applying the laws voted by Parliament"
+    "Conducting the policy of the Nation",
+    "Applying the laws passed by Parliament",
+    "Proposing bills to Parliament",
+    "Definitively passing laws in place of Parliament"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Conducting the Nation's policy and applying the laws voted by Parliament. The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge.\n\nB) ❌\nEN: Wrong. The correct answer is D: Conducting the Nation's policy and applying the laws voted by Parliament. The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge.\n\nC) ❌\nEN: Wrong. The correct answer is D: Conducting the Nation's policy and applying the laws voted by Parliament. The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge.\n\nD) ✅\nEN: Correct! The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Definitively passing laws in place of Parliament. The Government conducts the policy of the Nation and applies the laws, but it is Parliament that passes laws.\n\nB) ❌\nEN: Wrong. The correct answer is D: Definitively passing laws in place of Parliament. The Government conducts the policy of the Nation and applies the laws, but it is Parliament that passes laws.\n\nC) ❌\nEN: Wrong. The correct answer is D: Definitively passing laws in place of Parliament. The Government conducts the policy of the Nation and applies the laws, but it is Parliament that passes laws.\n\nD) ✅\nEN: Correct! The Government conducts the policy of the Nation and applies the laws, but it is Parliament that passes laws."
 },
 {
   "id": "in0143",
@@ -10768,30 +10762,30 @@ const question_nat = [
   "category": "Institutions",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Après les élections municipales, le conseil municipal se réunit pour la première fois. Que se passe-t-il lors de cette réunion, et pour combien de temps ?",
+  "question": "Madame X vient d'être élue conseillère municipale et souhaite devenir maire de sa commune, mais les habitants ne votent pas directement pour choisir le maire. Qui désigne le maire, et pour quelle durée de mandat ?",
   "options": [
-    "Les habitants élisent directement le maire pour 5 ans",
-    "Le préfet nomme le maire pour 6 ans",
-    "Le maire sortant reste automatiquement en place",
-    "Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans"
+    "Les habitants, lors d'un second tour organisé pour 5 ans",
+    "Le préfet, qui nomme le maire pour 6 ans",
+    "Le conseil municipal, qui élit le maire parmi ses membres pour 6 ans",
+    "Le président de la République, qui nomme le maire pour 5 ans"
   ],
-  "answer": 3,
-  "explanation": "❌ A. Les habitants élisent directement le maire pour 5 ans\nFR : Faux. La bonne réponse est D : Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans. Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：错误。正确答案是D：市议会从其成员中选出市长，任期 6 年。居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。\n\n❌ B. Le préfet nomme le maire pour 6 ans\nFR : Faux. La bonne réponse est D : Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans. Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：错误。正确答案是D：市议会从其成员中选出市长，任期 6 年。居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。\n\n❌ C. Le maire sortant reste automatiquement en place\nFR : Faux. La bonne réponse est D : Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans. Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：错误。正确答案是D：市议会从其成员中选出市长，任期 6 年。居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。\n\n✅ D. Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans\nFR : Correct ! Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：正确！居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。",
-  "question_zh": "市政选举后，市议会（conseil municipal）第一次开会。这次会议发生什么，任期多久？",
-  "question_en": "After municipal elections, the municipal council meets for the first time. What happens at this meeting, and for how long?",
+  "answer": 2,
+  "explanation": "❌ A. Les habitants, lors d'un second tour organisé pour 5 ans\nFR : Faux. La bonne réponse est C : Le conseil municipal, qui élit le maire parmi ses membres pour 6 ans. Les habitants élisent le conseil municipal, et c'est ce conseil qui élit le maire parmi ses membres pour un mandat de 6 ans.\n中：错误。正确答案是C：由市议会在其成员中选出，任期6年。居民选举市议会，再由市议会在其成员中选出市长，任期6年。\n\n❌ B. Le préfet, qui nomme le maire pour 6 ans\nFR : Faux. La bonne réponse est C : Le conseil municipal, qui élit le maire parmi ses membres pour 6 ans. Les habitants élisent le conseil municipal, et c'est ce conseil qui élit le maire parmi ses membres pour un mandat de 6 ans.\n中：错误。正确答案是C：由市议会在其成员中选出，任期6年。居民选举市议会，再由市议会在其成员中选出市长，任期6年。\n\n✅ C. Le conseil municipal, qui élit le maire parmi ses membres pour 6 ans\nFR : Correct ! Les habitants élisent le conseil municipal, et c'est ce conseil qui élit le maire parmi ses membres pour un mandat de 6 ans.\n中：正确！居民选举市议会，再由市议会在其成员中选出市长，任期6年。\n\n❌ D. Le président de la République, qui nomme le maire pour 5 ans\nFR : Faux. La bonne réponse est C : Le conseil municipal, qui élit le maire parmi ses membres pour 6 ans. Les habitants élisent le conseil municipal, et c'est ce conseil qui élit le maire parmi ses membres pour un mandat de 6 ans.\n中：错误。正确答案是C：由市议会在其成员中选出，任期6年。居民选举市议会，再由市议会在其成员中选出市长，任期6年。",
+  "question_zh": "X女士刚当选市议员，希望成为本市镇市长，但居民并不直接投票选市长。由谁选出市长，任期多长？",
+  "question_en": "Mrs X has just been elected a municipal councillor and wants to become mayor of her municipality, but residents do not vote directly to choose the mayor. Who designates the mayor, and for how long a term?",
   "options_zh": [
-    "居民直接选出市长，任期 5 年",
-    "省长任命市长，任期 6 年",
-    "现任市长自动留任",
-    "市议会从其成员中选出市长，任期 6 年"
+    "由居民在第二轮投票中选出，任期5年",
+    "由省长任命，任期6年",
+    "由市议会在其成员中选出，任期6年",
+    "由共和国总统任命，任期5年"
   ],
   "options_en": [
-    "Inhabitants elect the mayor directly for 5 years",
-    "The prefect appoints the mayor for 6 years",
-    "The outgoing mayor automatically stays in office",
-    "The municipal council elects the mayor from among its members, for a 6-year term"
+    "The residents, in a second round held for a 5-year term",
+    "The prefect, who appoints the mayor for 6 years",
+    "The municipal council, which elects the mayor from among its members for 6 years",
+    "The President of the Republic, who appoints the mayor for 5 years"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The municipal council elects the mayor from among its members, for a 6-year term. Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune.\n\nB) ❌\nEN: Wrong. The correct answer is D: The municipal council elects the mayor from among its members, for a 6-year term. Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune.\n\nC) ❌\nEN: Wrong. The correct answer is D: The municipal council elects the mayor from among its members, for a 6-year term. Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune.\n\nD) ✅\nEN: Correct! Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The municipal council, which elects the mayor from among its members for 6 years. Residents elect the municipal council, and that council elects the mayor from among its members for a 6-year term.\n\nB) ❌\nEN: Wrong. The correct answer is C: The municipal council, which elects the mayor from among its members for 6 years. Residents elect the municipal council, and that council elects the mayor from among its members for a 6-year term.\n\nC) ✅\nEN: Correct! Residents elect the municipal council, and that council elects the mayor from among its members for a 6-year term.\n\nD) ❌\nEN: Wrong. The correct answer is C: The municipal council, which elects the mayor from among its members for 6 years. Residents elect the municipal council, and that council elects the mayor from among its members for a 6-year term."
 },
 {
   "id": "in0147",
@@ -10799,30 +10793,30 @@ const question_nat = [
   "category": "Institutions",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Madame Z estime qu'une administration a violé ses droits et ne répond pas à ses courriers. À quelle institution indépendante peut-elle s'adresser gratuitement ?",
+  "question": "Une administration refuse un service à Madame Z sans explication et ne répond plus à ses réclamations, alors qu'elle estime ses droits violés. À quelle autorité indépendante peut-elle adresser gratuitement une réclamation ?",
   "options": [
+    "Au Conseil constitutionnel, qui contrôle les lois",
+    "Au tribunal administratif, qui juge les litiges avec l'administration",
     "Au Défenseur des droits, qui défend les droits des usagers face aux administrations",
-    "Au président du Sénat",
-    "À la Banque de France",
-    "Au maire de la commune voisine"
+    "À la Cour de cassation, qui juge en dernier ressort les affaires civiles et pénales"
   ],
-  "answer": 0,
-  "explanation": "✅ A. Au Défenseur des droits, qui défend les droits des usagers face aux administrations\nFR : Correct ! Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：正确！权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。\n\n❌ B. Au président du Sénat\nFR : Faux. La bonne réponse est A : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：错误。正确答案是A：权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利。权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。\n\n❌ C. À la Banque de France\nFR : Faux. La bonne réponse est A : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：错误。正确答案是A：权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利。权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。\n\n❌ D. Au maire de la commune voisine\nFR : Faux. La bonne réponse est A : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：错误。正确答案是A：权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利。权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。",
-  "question_zh": "Z 女士认为某行政机关侵犯了她的权利且不回信。她可以免费向哪个独立机构求助？",
-  "question_en": "Madame Z believes an administration has violated her rights and does not answer her letters. Which independent institution can she contact free of charge?",
+  "answer": 2,
+  "explanation": "❌ A. Au Conseil constitutionnel, qui contrôle les lois\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante que chacun peut saisir gratuitement quand une administration ne respecte pas ses droits.\n中：错误。正确答案是C：向权利捍卫者，他维护公众面对行政部门时的权利。权利捍卫者是一个独立机构，当行政部门不尊重个人权利时，任何人都可以免费向他申诉。\n\n❌ B. Au tribunal administratif, qui juge les litiges avec l'administration\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante que chacun peut saisir gratuitement quand une administration ne respecte pas ses droits.\n中：错误。正确答案是C：向权利捍卫者，他维护公众面对行政部门时的权利。权利捍卫者是一个独立机构，当行政部门不尊重个人权利时，任何人都可以免费向他申诉。\n\n✅ C. Au Défenseur des droits, qui défend les droits des usagers face aux administrations\nFR : Correct ! Le Défenseur des droits est une autorité indépendante que chacun peut saisir gratuitement quand une administration ne respecte pas ses droits.\n中：正确！权利捍卫者是一个独立机构，当行政部门不尊重个人权利时，任何人都可以免费向他申诉。\n\n❌ D. À la Cour de cassation, qui juge en dernier ressort les affaires civiles et pénales\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante que chacun peut saisir gratuitement quand une administration ne respecte pas ses droits.\n中：错误。正确答案是C：向权利捍卫者，他维护公众面对行政部门时的权利。权利捍卫者是一个独立机构，当行政部门不尊重个人权利时，任何人都可以免费向他申诉。",
+  "question_zh": "一个行政部门无故拒绝为Z女士提供服务，也不再回复她的申诉，而她认为自己的权利受到了侵犯。她可以向哪个独立机构免费提出申诉？",
+  "question_en": "An administration refuses Mrs Z a service without explanation and no longer replies to her complaints, while she believes her rights have been violated. Which independent authority can she complain to free of charge?",
   "options_zh": [
-    "权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利",
-    "参议院议长",
-    "法兰西银行",
-    "邻近市镇的市长"
+    "向宪法委员会，它审查法律",
+    "向行政法院，它审理与行政部门的纠纷",
+    "向权利捍卫者，他维护公众面对行政部门时的权利",
+    "向最高法院，它终审民事和刑事案件"
   ],
   "options_en": [
-    "The Defender of Rights, who protects users' rights against administrations",
-    "The president of the Senate",
-    "The Banque de France",
-    "The mayor of the neighbouring commune"
+    "The Constitutional Council, which reviews laws",
+    "The administrative court, which judges disputes with the administration",
+    "The Defender of Rights, who defends users' rights against administrations",
+    "The Court of Cassation, which gives final judgments in civil and criminal cases"
   ],
-  "explanation_en": "A) ✅\nEN: Correct! The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights).\n\nB) ❌\nEN: Wrong. The correct answer is A: The Defender of Rights, who protects users' rights against administrations. The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights).\n\nC) ❌\nEN: Wrong. The correct answer is A: The Defender of Rights, who protects users' rights against administrations. The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights).\n\nD) ❌\nEN: Wrong. The correct answer is A: The Defender of Rights, who protects users' rights against administrations. The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights)."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, who defends users' rights against administrations. The Defender of Rights is an independent authority that anyone can refer a case to free of charge when an administration does not respect their rights.\n\nB) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, who defends users' rights against administrations. The Defender of Rights is an independent authority that anyone can refer a case to free of charge when an administration does not respect their rights.\n\nC) ✅\nEN: Correct! The Defender of Rights is an independent authority that anyone can refer a case to free of charge when an administration does not respect their rights.\n\nD) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, who defends users' rights against administrations. The Defender of Rights is an independent authority that anyone can refer a case to free of charge when an administration does not respect their rights."
 },
 {
   "id": "de0134",
@@ -10830,30 +10824,30 @@ const question_nat = [
   "category": "Démocratie et droit de vote",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Un jeune homme de 17 ans, de nationalité française, veut voter aux prochaines élections. Quelle condition lui manque-t-il encore ?",
+  "question": "Léa, de nationalité française, a 17 ans et fêtera son anniversaire un mois après les prochaines élections, auxquelles elle voudrait déjà participer. Pourquoi ne peut-elle pas encore voter à ces élections ?",
   "options": [
-    "Il doit d'abord avoir un emploi",
-    "Il doit d'abord faire son service militaire",
-    "Il doit avoir 18 ans et être inscrit sur les listes électorales",
-    "Il doit habiter à Paris"
+    "Parce qu'elle n'a pas encore 18 ans, âge minimum pour voter",
+    "Parce qu'elle n'a pas encore d'emploi",
+    "Parce qu'elle n'a pas encore le permis de conduire",
+    "Parce qu'elle n'habite pas dans une grande ville"
   ],
-  "answer": 2,
-  "explanation": "❌ A. Il doit d'abord avoir un emploi\nFR : Faux. La bonne réponse est C : Il doit avoir 18 ans et être inscrit sur les listes électorales. Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：错误。正确答案是C：他必须满 18 岁并登记在选民名单上。投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。\n\n❌ B. Il doit d'abord faire son service militaire\nFR : Faux. La bonne réponse est C : Il doit avoir 18 ans et être inscrit sur les listes électorales. Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：错误。正确答案是C：他必须满 18 岁并登记在选民名单上。投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。\n\n✅ C. Il doit avoir 18 ans et être inscrit sur les listes électorales\nFR : Correct ! Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：正确！投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。\n\n❌ D. Il doit habiter à Paris\nFR : Faux. La bonne réponse est C : Il doit avoir 18 ans et être inscrit sur les listes électorales. Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：错误。正确答案是C：他必须满 18 岁并登记在选民名单上。投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。",
-  "question_zh": "一位 17 岁的法国籍青年想在下次选举中投票。他还缺哪个条件？",
-  "question_en": "A 17-year-old French citizen wants to vote in the next elections. Which condition does he not yet meet?",
+  "answer": 0,
+  "explanation": "✅ A. Parce qu'elle n'a pas encore 18 ans, âge minimum pour voter\nFR : Correct ! Il faut avoir 18 ans, être de nationalité française et être inscrit sur les listes électorales pour voter.\n中：正确！投票必须年满18岁、具有法国国籍并登记在选民名单上。\n\n❌ B. Parce qu'elle n'a pas encore d'emploi\nFR : Faux. La bonne réponse est A : Parce qu'elle n'a pas encore 18 ans, âge minimum pour voter. Il faut avoir 18 ans, être de nationalité française et être inscrit sur les listes électorales pour voter.\n中：错误。正确答案是A：因为她还没满18岁，这是投票的最低年龄。投票必须年满18岁、具有法国国籍并登记在选民名单上。\n\n❌ C. Parce qu'elle n'a pas encore le permis de conduire\nFR : Faux. La bonne réponse est A : Parce qu'elle n'a pas encore 18 ans, âge minimum pour voter. Il faut avoir 18 ans, être de nationalité française et être inscrit sur les listes électorales pour voter.\n中：错误。正确答案是A：因为她还没满18岁，这是投票的最低年龄。投票必须年满18岁、具有法国国籍并登记在选民名单上。\n\n❌ D. Parce qu'elle n'habite pas dans une grande ville\nFR : Faux. La bonne réponse est A : Parce qu'elle n'a pas encore 18 ans, âge minimum pour voter. Il faut avoir 18 ans, être de nationalité française et être inscrit sur les listes électorales pour voter.\n中：错误。正确答案是A：因为她还没满18岁，这是投票的最低年龄。投票必须年满18岁、具有法国国籍并登记在选民名单上。",
+  "question_zh": "莉娅是法国公民，今年17岁，她的生日在下次选举一个月之后，而她想参加这次选举。为什么她还不能在这次选举中投票？",
+  "question_en": "Léa, a French citizen, is 17 and will celebrate her birthday one month after the next elections, in which she would already like to take part. Why can she not yet vote in these elections?",
   "options_zh": [
-    "他必须先有工作",
-    "他必须先服兵役",
-    "他必须满 18 岁并登记在选民名单上",
-    "他必须住在巴黎"
+    "因为她还没满18岁，这是投票的最低年龄",
+    "因为她还没有工作",
+    "因为她还没有驾驶执照",
+    "因为她不住在大城市"
   ],
   "options_en": [
-    "He must first have a job",
-    "He must first do military service",
-    "He must be 18 and registered on the electoral roll",
-    "He must live in Paris"
+    "Because she is not yet 18, the minimum age to vote",
+    "Because she does not yet have a job",
+    "Because she does not yet have a driving licence",
+    "Because she does not live in a big city"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: He must be 18 and registered on the electoral roll. To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll.\n\nB) ❌\nEN: Wrong. The correct answer is C: He must be 18 and registered on the electoral roll. To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll.\n\nC) ✅\nEN: Correct! To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll.\n\nD) ❌\nEN: Wrong. The correct answer is C: He must be 18 and registered on the electoral roll. To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll."
+  "explanation_en": "A) ✅\nEN: Correct! You must be 18, hold French nationality and be registered on the electoral roll to vote.\n\nB) ❌\nEN: Wrong. The correct answer is A: Because she is not yet 18, the minimum age to vote. You must be 18, hold French nationality and be registered on the electoral roll to vote.\n\nC) ❌\nEN: Wrong. The correct answer is A: Because she is not yet 18, the minimum age to vote. You must be 18, hold French nationality and be registered on the electoral roll to vote.\n\nD) ❌\nEN: Wrong. The correct answer is A: Because she is not yet 18, the minimum age to vote. You must be 18, hold French nationality and be registered on the electoral roll to vote."
 },
 {
   "id": "de0139",
@@ -10861,30 +10855,30 @@ const question_nat = [
   "category": "Démocratie et droit de vote",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Un maire explique à ses administrés qu'il va participer à l'élection des sénateurs. Pourquoi les maires votent-ils pour les sénateurs ?",
+  "question": "Une conseillère municipale reçoit une convocation pour voter aux élections sénatoriales, alors que ses voisins, simples citoyens, n'en reçoivent pas. Pourquoi les élus locaux votent-ils pour les sénateurs ?",
   "options": [
-    "Parce que les maires nomment directement les sénateurs",
-    "Parce que le vote des citoyens est interdit pour le Sénat",
-    "Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux",
-    "Parce que les sénateurs sont les adjoints des maires"
+    "Parce que les maires nomment directement les sénateurs de leur département",
+    "Parce que les conseillers municipaux remplacent les citoyens à toutes les élections",
+    "Parce que les sénateurs sont les adjoints des maires au niveau national",
+    "Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux"
   ],
-  "answer": 2,
-  "explanation": "❌ A. Parce que les maires nomment directement les sénateurs\nFR : Faux. La bonne réponse est C : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：错误。正确答案是C：因为参议员由包括地方民选代表在内的大选举人间接选出。参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。\n\n❌ B. Parce que le vote des citoyens est interdit pour le Sénat\nFR : Faux. La bonne réponse est C : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：错误。正确答案是C：因为参议员由包括地方民选代表在内的大选举人间接选出。参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。\n\n✅ C. Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux\nFR : Correct ! Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：正确！参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。\n\n❌ D. Parce que les sénateurs sont les adjoints des maires\nFR : Faux. La bonne réponse est C : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：错误。正确答案是C：因为参议员由包括地方民选代表在内的大选举人间接选出。参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。",
-  "question_zh": "一位市长向居民解释他将参加参议员选举。为什么市长要为参议员投票？",
-  "question_en": "A mayor explains to residents that he will take part in electing senators. Why do mayors vote for senators?",
+  "answer": 3,
+  "explanation": "❌ A. Parce que les maires nomment directement les sénateurs de leur département\nFR : Faux. La bonne réponse est D : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Les sénateurs sont élus au suffrage indirect par de grands électeurs, principalement des élus locaux, et non directement par tous les citoyens.\n中：错误。正确答案是D：因为参议员由包括地方民选官员在内的大选民间接选出。参议员由主要为地方民选官员的大选民间接选出，而不是由全体公民直接选出。\n\n❌ B. Parce que les conseillers municipaux remplacent les citoyens à toutes les élections\nFR : Faux. La bonne réponse est D : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Les sénateurs sont élus au suffrage indirect par de grands électeurs, principalement des élus locaux, et non directement par tous les citoyens.\n中：错误。正确答案是D：因为参议员由包括地方民选官员在内的大选民间接选出。参议员由主要为地方民选官员的大选民间接选出，而不是由全体公民直接选出。\n\n❌ C. Parce que les sénateurs sont les adjoints des maires au niveau national\nFR : Faux. La bonne réponse est D : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Les sénateurs sont élus au suffrage indirect par de grands électeurs, principalement des élus locaux, et non directement par tous les citoyens.\n中：错误。正确答案是D：因为参议员由包括地方民选官员在内的大选民间接选出。参议员由主要为地方民选官员的大选民间接选出，而不是由全体公民直接选出。\n\n✅ D. Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux\nFR : Correct ! Les sénateurs sont élus au suffrage indirect par de grands électeurs, principalement des élus locaux, et non directement par tous les citoyens.\n中：正确！参议员由主要为地方民选官员的大选民间接选出，而不是由全体公民直接选出。",
+  "question_zh": "一位市议员收到参加参议院选举投票的通知，而她的邻居们作为普通公民却没有收到。为什么地方民选官员要为参议员投票？",
+  "question_en": "A municipal councillor receives a summons to vote in the senatorial elections, while her neighbours, ordinary citizens, do not. Why do local elected officials vote for senators?",
   "options_zh": [
-    "因为市长直接任命参议员",
-    "因为公民被禁止为参议院投票",
-    "因为参议员由包括地方民选代表在内的大选举人间接选出",
-    "因为参议员是市长的副手"
+    "因为市长直接任命本省的参议员",
+    "因为市议员在所有选举中代替公民投票",
+    "因为参议员是市长在全国层面的副手",
+    "因为参议员由包括地方民选官员在内的大选民间接选出"
   ],
   "options_en": [
-    "Because mayors appoint senators directly",
-    "Because citizens are forbidden to vote for the Senate",
-    "Because senators are elected by indirect suffrage by an electoral college including local elected officials",
-    "Because senators are mayors' deputies"
+    "Because mayors directly appoint the senators of their department",
+    "Because municipal councillors replace citizens in all elections",
+    "Because senators are the mayors' deputies at national level",
+    "Because senators are elected by indirect suffrage by grand electors, including local elected officials"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Because senators are elected by indirect suffrage by an electoral college including local elected officials. The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…).\n\nB) ❌\nEN: Wrong. The correct answer is C: Because senators are elected by indirect suffrage by an electoral college including local elected officials. The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…).\n\nC) ✅\nEN: Correct! The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…).\n\nD) ❌\nEN: Wrong. The correct answer is C: Because senators are elected by indirect suffrage by an electoral college including local elected officials. The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…)."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Because senators are elected by indirect suffrage by grand electors, including local elected officials. Senators are elected by indirect suffrage by grand electors, mainly local elected officials, not directly by all citizens.\n\nB) ❌\nEN: Wrong. The correct answer is D: Because senators are elected by indirect suffrage by grand electors, including local elected officials. Senators are elected by indirect suffrage by grand electors, mainly local elected officials, not directly by all citizens.\n\nC) ❌\nEN: Wrong. The correct answer is D: Because senators are elected by indirect suffrage by grand electors, including local elected officials. Senators are elected by indirect suffrage by grand electors, mainly local elected officials, not directly by all citizens.\n\nD) ✅\nEN: Correct! Senators are elected by indirect suffrage by grand electors, mainly local elected officials, not directly by all citizens."
 },
 {
   "id": "ue0061",
@@ -10892,30 +10886,30 @@ const question_nat = [
   "category": "Union européenne",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Madame Z retrouve de vieilles pièces en francs chez sa grand-mère et demande quand l'euro est devenu la monnaie utilisée chaque jour en France. Que lui répondre ?",
+  "question": "Monsieur Z retrouve une pièce d'un euro datée de 2002 et se demande si c'est un hasard, car son grand-père payait encore en francs quand il était enfant. Quand les billets et pièces en euros sont-ils entrés en circulation en France ?",
   "options": [
-    "En 1957, avec le traité de Rome",
-    "En 2020, après le Brexit",
+    "En 1992, avec la signature du traité de Maastricht",
+    "En 1999, dès la création de l'euro pour les banques et les marchés",
     "Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros",
-    "L'euro n'est pas encore utilisé en France"
+    "En 2007, avec la signature du traité de Lisbonne"
   ],
   "answer": 2,
-  "explanation": "❌ A. En 1957, avec le traité de Rome\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：错误。正确答案是C：2002 年 1 月 1 日，欧元纸币和硬币开始流通时。欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。\n\n❌ B. En 2020, après le Brexit\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：错误。正确答案是C：2002 年 1 月 1 日，欧元纸币和硬币开始流通时。欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。\n\n✅ C. Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros\nFR : Correct ! L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：正确！欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。\n\n❌ D. L'euro n'est pas encore utilisé en France\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：错误。正确答案是C：2002 年 1 月 1 日，欧元纸币和硬币开始流通时。欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。",
-  "question_zh": "Z 女士在祖母家找到旧法郎硬币，问欧元何时成为法国日常使用的货币。应该怎么回答？",
-  "question_en": "Madame Z finds old franc coins at her grandmother's and asks when the euro became the currency used every day in France. What is the answer?",
+  "explanation": "❌ A. En 1992, avec la signature du traité de Maastricht\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro existait dès 1999 pour les banques, mais les billets et pièces utilisés chaque jour sont arrivés le 1er janvier 2002.\n中：错误。正确答案是C：2002年1月1日，随着欧元纸币和硬币的到来。欧元自1999年起已供银行使用，但日常使用的纸币和硬币是在2002年1月1日到来的。\n\n❌ B. En 1999, dès la création de l'euro pour les banques et les marchés\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro existait dès 1999 pour les banques, mais les billets et pièces utilisés chaque jour sont arrivés le 1er janvier 2002.\n中：错误。正确答案是C：2002年1月1日，随着欧元纸币和硬币的到来。欧元自1999年起已供银行使用，但日常使用的纸币和硬币是在2002年1月1日到来的。\n\n✅ C. Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros\nFR : Correct ! L'euro existait dès 1999 pour les banques, mais les billets et pièces utilisés chaque jour sont arrivés le 1er janvier 2002.\n中：正确！欧元自1999年起已供银行使用，但日常使用的纸币和硬币是在2002年1月1日到来的。\n\n❌ D. En 2007, avec la signature du traité de Lisbonne\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro existait dès 1999 pour les banques, mais les billets et pièces utilisés chaque jour sont arrivés le 1er janvier 2002.\n中：错误。正确答案是C：2002年1月1日，随着欧元纸币和硬币的到来。欧元自1999年起已供银行使用，但日常使用的纸币和硬币是在2002年1月1日到来的。",
+  "question_zh": "Z先生找到一枚2002年的1欧元硬币，想知道这是否只是巧合，因为他小时候祖父还在用法郎付款。欧元纸币和硬币是什么时候在法国开始流通的？",
+  "question_en": "Mr Z finds a one-euro coin dated 2002 and wonders if that is a coincidence, because his grandfather still paid in francs when he was a child. When did euro banknotes and coins enter circulation in France?",
   "options_zh": [
-    "1957 年，《罗马条约》时",
-    "2020 年，英国脱欧后",
-    "2002 年 1 月 1 日，欧元纸币和硬币开始流通时",
-    "欧元在法国还没有使用"
+    "1992年，随着《马斯特里赫特条约》的签署",
+    "1999年，欧元为银行和市场创立之时",
+    "2002年1月1日，随着欧元纸币和硬币的到来",
+    "2007年，随着《里斯本条约》的签署"
   ],
   "options_en": [
-    "In 1957, with the Treaty of Rome",
-    "In 2020, after Brexit",
-    "On 1 January 2002, when euro banknotes and coins arrived",
-    "The euro is not yet used in France"
+    "In 1992, with the signing of the Maastricht Treaty",
+    "In 1999, as soon as the euro was created for banks and markets",
+    "On 1 January 2002, with the arrival of euro banknotes and coins",
+    "In 2007, with the signing of the Lisbon Treaty"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, when euro banknotes and coins arrived. The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc.\n\nB) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, when euro banknotes and coins arrived. The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc.\n\nC) ✅\nEN: Correct! The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc.\n\nD) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, when euro banknotes and coins arrived. The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, with the arrival of euro banknotes and coins. The euro existed from 1999 for banks, but the banknotes and coins used every day arrived on 1 January 2002.\n\nB) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, with the arrival of euro banknotes and coins. The euro existed from 1999 for banks, but the banknotes and coins used every day arrived on 1 January 2002.\n\nC) ✅\nEN: Correct! The euro existed from 1999 for banks, but the banknotes and coins used every day arrived on 1 January 2002.\n\nD) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, with the arrival of euro banknotes and coins. The euro existed from 1999 for banks, but the banknotes and coins used every day arrived on 1 January 2002."
 },
 {
   "id": "ue0064",
@@ -10923,30 +10917,30 @@ const question_nat = [
   "category": "Union européenne",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Sur un document officiel européen, Madame Y lit une devise qui parle de l'unité des peuples européens malgré leurs différences. Quelle est la devise de l'Union européenne ?",
+  "question": "Sur une affiche de classe, des élèves de langues et de cultures différentes construisent un projet commun, avec une phrase qui résume l'esprit de l'Union européenne. Quelle est cette devise de l'Union européenne ?",
   "options": [
     "Liberté, Égalité, Fraternité",
-    "Dieu et mon droit",
+    "Tous pour un, un pour tous",
     "Unie dans la diversité",
-    "L'union fait la force"
+    "La paix avant tout"
   ],
   "answer": 2,
-  "explanation": "❌ A. Liberté, Égalité, Fraternité\nFR : Faux. La bonne réponse est C : Unie dans la diversité. Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：错误。正确答案是C：多元一体（Unie dans la diversité）。欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。\n\n❌ B. Dieu et mon droit\nFR : Faux. La bonne réponse est C : Unie dans la diversité. Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：错误。正确答案是C：多元一体（Unie dans la diversité）。欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。\n\n✅ C. Unie dans la diversité\nFR : Correct ! Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：正确！欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。\n\n❌ D. L'union fait la force\nFR : Faux. La bonne réponse est C : Unie dans la diversité. Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：错误。正确答案是C：多元一体（Unie dans la diversité）。欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。",
-  "question_zh": "在一份欧洲官方文件上，Y 女士读到一句讲欧洲各民族虽有差异但团结的格言。欧盟的格言是什么？",
-  "question_en": "On an official European document, Madame Y reads a motto about the unity of European peoples despite their differences. What is the motto of the European Union?",
+  "explanation": "❌ A. Liberté, Égalité, Fraternité\nFR : Faux. La bonne réponse est C : Unie dans la diversité. La devise de l'Union européenne est « Unie dans la diversité », à ne pas confondre avec « Liberté, Égalité, Fraternité », devise de la République française.\n中：错误。正确答案是C：多元一体。欧盟的格言是“多元一体”，不要与法兰西共和国的格言“自由、平等、博爱”混淆。\n\n❌ B. Tous pour un, un pour tous\nFR : Faux. La bonne réponse est C : Unie dans la diversité. La devise de l'Union européenne est « Unie dans la diversité », à ne pas confondre avec « Liberté, Égalité, Fraternité », devise de la République française.\n中：错误。正确答案是C：多元一体。欧盟的格言是“多元一体”，不要与法兰西共和国的格言“自由、平等、博爱”混淆。\n\n✅ C. Unie dans la diversité\nFR : Correct ! La devise de l'Union européenne est « Unie dans la diversité », à ne pas confondre avec « Liberté, Égalité, Fraternité », devise de la République française.\n中：正确！欧盟的格言是“多元一体”，不要与法兰西共和国的格言“自由、平等、博爱”混淆。\n\n❌ D. La paix avant tout\nFR : Faux. La bonne réponse est C : Unie dans la diversité. La devise de l'Union européenne est « Unie dans la diversité », à ne pas confondre avec « Liberté, Égalité, Fraternité », devise de la République française.\n中：错误。正确答案是C：多元一体。欧盟的格言是“多元一体”，不要与法兰西共和国的格言“自由、平等、博爱”混淆。",
+  "question_zh": "在一张教室海报上，不同语言和文化的学生共同完成一个项目，旁边有一句话概括了欧盟的精神。欧盟的这句格言是什么？",
+  "question_en": "On a classroom poster, pupils of different languages and cultures build a common project, with a phrase that sums up the spirit of the European Union. What is this motto of the European Union?",
   "options_zh": [
     "自由、平等、博爱",
-    "天主和我的权利",
-    "多元一体（Unie dans la diversité）",
-    "团结就是力量"
+    "人人为我，我为人人",
+    "多元一体",
+    "和平至上"
   ],
   "options_en": [
     "Liberty, Equality, Fraternity",
-    "God and my right",
+    "All for one, one for all",
     "United in diversity",
-    "Unity makes strength"
+    "Peace above all"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: United in diversity. EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic.\n\nB) ❌\nEN: Wrong. The correct answer is C: United in diversity. EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic.\n\nC) ✅\nEN: Correct! EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic.\n\nD) ❌\nEN: Wrong. The correct answer is C: United in diversity. EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic."
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: United in diversity. The motto of the European Union is 'United in diversity', not to be confused with 'Liberty, Equality, Fraternity', the motto of the French Republic.\n\nB) ❌\nEN: Wrong. The correct answer is C: United in diversity. The motto of the European Union is 'United in diversity', not to be confused with 'Liberty, Equality, Fraternity', the motto of the French Republic.\n\nC) ✅\nEN: Correct! The motto of the European Union is 'United in diversity', not to be confused with 'Liberty, Equality, Fraternity', the motto of the French Republic.\n\nD) ❌\nEN: Wrong. The correct answer is C: United in diversity. The motto of the European Union is 'United in diversity', not to be confused with 'Liberty, Equality, Fraternity', the motto of the French Republic."
 },
 {
   "id": "ue0067",
@@ -10954,32 +10948,31 @@ const question_nat = [
   "category": "Union européenne",
   "difficulté": "moyen",
   "typeQuestion": "question simulée",
-  "question": "Des députés européens élus par les citoyens se réunissent en session plénière pour voter les textes européens. Dans quelle ville se trouve le siège officiel du Parlement européen ?",
+  "question": "Les députés européens travaillent souvent à Bruxelles, mais leurs sessions plénières officielles se tiennent dans une ville française. Quelle ville est le siège officiel du Parlement européen ?",
   "options": [
-    "À Bruxelles, en Belgique",
-    "À Luxembourg",
-    "À Strasbourg, en France",
-    "À Paris, en France"
+    "Bruxelles, en Belgique, où se trouvent la Commission et le Conseil",
+    "Luxembourg, où se trouve la Cour de justice",
+    "Strasbourg, en France, siège officiel du Parlement européen",
+    "Francfort, en Allemagne, où se trouve la Banque centrale européenne"
   ],
   "answer": 2,
-  "explanation": "❌ A. À Bruxelles, en Belgique\nFR : Faux. La bonne réponse est C : À Strasbourg, en France. Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：错误。正确答案是C：法国斯特拉斯堡。欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。\n\n❌ B. À Luxembourg\nFR : Faux. La bonne réponse est C : À Strasbourg, en France. Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：错误。正确答案是C：法国斯特拉斯堡。欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。\n\n✅ C. À Strasbourg, en France\nFR : Correct ! Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：正确！欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。\n\n❌ D. À Paris, en France\nFR : Faux. La bonne réponse est C : À Strasbourg, en France. Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：错误。正确答案是C：法国斯特拉斯堡。欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。",
-  "question_zh": "由公民选出的欧洲议员召开全体会议表决欧洲法案。欧洲议会的正式所在地在哪个城市？",
-  "question_en": "Members of the European Parliament elected by citizens meet in plenary session to vote on European texts. In which city is the official seat of the European Parliament?",
+  "explanation": "❌ A. Bruxelles, en Belgique, où se trouvent la Commission et le Conseil\nFR : Faux. La bonne réponse est C : Strasbourg, en France, siège officiel du Parlement européen. Le siège officiel du Parlement européen est Strasbourg, même si beaucoup de réunions ont lieu à Bruxelles, siège de la Commission.\n中：错误。正确答案是C：法国的斯特拉斯堡，欧洲议会的官方所在地。欧洲议会的官方所在地是斯特拉斯堡，尽管许多会议在欧盟委员会所在地布鲁塞尔举行。\n\n❌ B. Luxembourg, où se trouve la Cour de justice\nFR : Faux. La bonne réponse est C : Strasbourg, en France, siège officiel du Parlement européen. Le siège officiel du Parlement européen est Strasbourg, même si beaucoup de réunions ont lieu à Bruxelles, siège de la Commission.\n中：错误。正确答案是C：法国的斯特拉斯堡，欧洲议会的官方所在地。欧洲议会的官方所在地是斯特拉斯堡，尽管许多会议在欧盟委员会所在地布鲁塞尔举行。\n\n✅ C. Strasbourg, en France, siège officiel du Parlement européen\nFR : Correct ! Le siège officiel du Parlement européen est Strasbourg, même si beaucoup de réunions ont lieu à Bruxelles, siège de la Commission.\n中：正确！欧洲议会的官方所在地是斯特拉斯堡，尽管许多会议在欧盟委员会所在地布鲁塞尔举行。\n\n❌ D. Francfort, en Allemagne, où se trouve la Banque centrale européenne\nFR : Faux. La bonne réponse est C : Strasbourg, en France, siège officiel du Parlement européen. Le siège officiel du Parlement européen est Strasbourg, même si beaucoup de réunions ont lieu à Bruxelles, siège de la Commission.\n中：错误。正确答案是C：法国的斯特拉斯堡，欧洲议会的官方所在地。欧洲议会的官方所在地是斯特拉斯堡，尽管许多会议在欧盟委员会所在地布鲁塞尔举行。",
+  "question_zh": "欧洲议会议员经常在布鲁塞尔工作，但他们的正式全体会议在一个法国城市举行。哪个城市是欧洲议会的官方所在地？",
+  "question_en": "Members of the European Parliament often work in Brussels, but their official plenary sessions are held in a French city. Which city is the official seat of the European Parliament?",
   "options_zh": [
-    "比利时布鲁塞尔",
-    "卢森堡",
-    "法国斯特拉斯堡",
-    "法国巴黎"
+    "比利时的布鲁塞尔，欧盟委员会和理事会所在地",
+    "卢森堡，欧洲法院所在地",
+    "法国的斯特拉斯堡，欧洲议会的官方所在地",
+    "德国的法兰克福，欧洲中央银行所在地"
   ],
   "options_en": [
-    "In Brussels, Belgium",
-    "In Luxembourg",
-    "In Strasbourg, France",
-    "In Paris, France"
+    "Brussels, in Belgium, where the Commission and the Council are located",
+    "Luxembourg, where the Court of Justice is located",
+    "Strasbourg, in France, official seat of the European Parliament",
+    "Frankfurt, in Germany, where the European Central Bank is located"
   ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nB) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nC) ✅\nEN: Correct! Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nD) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels."
-}
-,
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Strasbourg, in France, official seat of the European Parliament. The official seat of the European Parliament is Strasbourg, even though many meetings take place in Brussels, seat of the Commission.\n\nB) ❌\nEN: Wrong. The correct answer is C: Strasbourg, in France, official seat of the European Parliament. The official seat of the European Parliament is Strasbourg, even though many meetings take place in Brussels, seat of the Commission.\n\nC) ✅\nEN: Correct! The official seat of the European Parliament is Strasbourg, even though many meetings take place in Brussels, seat of the Commission.\n\nD) ❌\nEN: Wrong. The correct answer is C: Strasbourg, in France, official seat of the European Parliament. The official seat of the European Parliament is Strasbourg, even though many meetings take place in Brussels, seat of the Commission."
+},
 {
   "id": "si0329",
   "type": "naturalisation",
