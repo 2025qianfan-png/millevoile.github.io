@@ -2088,7 +2088,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScroll();
     initResizeHandler();
     registerServiceWorker();
-    checkPWAInstallable();
+    // Installation PWA : bouton unique géré par lang.js (MV Install).
     window.addEventListener('online', updateOnlineStatus);
     window.addEventListener('offline', updateOnlineStatus);
     updateOnlineStatus();
@@ -2155,6 +2155,7 @@ const vid = { kind: null, yt: null, ytState: -1 };
 let userPaused = false;
 let dismissed  = false;
 let currentVideoId = promoVideoEl ? (promoVideoEl.dataset.youtubeId || '') : '';
+const fallbackVideoId = currentVideoId;
 let desiredVideoId = currentVideoId;
 let videoConfigPromise = null;
 
@@ -2179,9 +2180,9 @@ function applyVideoSource() {
   if (!promoVideoEl || !window.MVVideo) return Promise.resolve();
   if (!videoConfigPromise) videoConfigPromise = MVVideo.load();
   return videoConfigPromise.then(result => {
-    const id = MVVideo.resolve(result, 'civique', currentLang);
+    const id = MVVideo.resolve(result, 'civique', currentLang) || fallbackVideoId;
     desiredVideoId = id;
-    if (!id) { hideVideoSection(); return; }
+    if (!id) return; // ne jamais masquer la section vidéo
     if (videoSection) videoSection.style.display = '';
     if (id === currentVideoId) return;
     currentVideoId = id;
@@ -2229,12 +2230,22 @@ function startProgress() { if (!progressTimer) progressTimer = setInterval(tickP
 function stopProgress()  { clearInterval(progressTimer); progressTimer = null; tickProgress(); }
 function onStateChange() { V.playing() ? startProgress() : stopProgress(); updateVideoUI(); }
 
-function hideVideoSection() { if (videoSection) videoSection.style.display = 'none'; }
+let videoFallbackTried = false;
+function hideVideoSection() {
+  // Ne jamais faire disparaître la section : garder l'affichage et,
+  // si la vidéo configurée échoue, revenir une fois à la vidéo historique.
+  if (videoSection) videoSection.style.display = '';
+  if (!videoFallbackTried && fallbackVideoId && currentVideoId !== fallbackVideoId) {
+    videoFallbackTried = true;
+    currentVideoId = fallbackVideoId; desiredVideoId = fallbackVideoId;
+    if (vid.kind === 'yt' && vid.yt) { try { vid.yt.loadVideoById(fallbackVideoId); } catch (e) {} }
+  }
+}
 
 // ----- Lecteur YouTube (source selon la langue, réglée dans l'admin) -----
 function useYouTube() {
   window.onYouTubeIframeAPIReady = function () {
-    if (!desiredVideoId) { hideVideoSection(); return; }
+    if (!desiredVideoId) desiredVideoId = fallbackVideoId;
     vid.yt = new YT.Player(promoVideoEl, {
       host: 'https://www.youtube-nocookie.com',
       videoId: desiredVideoId,

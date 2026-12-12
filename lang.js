@@ -1953,6 +1953,17 @@
 (function () {
     'use strict';
     try {
+        // Déduplication : retirer l'ancien bouton d'installation propre à
+        // certaines pages, seul le bouton central ci-dessous doit rester.
+        var removeLegacyInstall = function () {
+            ['pwa-install-button', 'pwa-install-guide'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            });
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', removeLegacyInstall);
+        } else { removeLegacyInstall(); }
         var path = (window.location.pathname || '').toLowerCase();
         if (/test-|sign-contract/.test(path)) return;
         var standalone = (window.navigator && window.navigator.standalone) ||

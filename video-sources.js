@@ -77,7 +77,8 @@
     var src = (result && result.sources && result.sources[page]) || {};
     var id = parseYouTubeId(src[lang]) || parseYouTubeId(src.fr);
     if (id) return id;
-    if (result && result.configured) return '';
+    // Configuration absente, partielle ou entièrement vide : toujours
+    // repli sur la vidéo historique, la section ne disparaît jamais.
     return DEFAULTS[page] ? DEFAULTS[page].fr : '';
   }
 
