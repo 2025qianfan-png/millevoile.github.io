@@ -48238,6 +48238,1061 @@ const question_multi = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nB) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nC) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nD) ✅\nEN: Correct! The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation."
 }
+,
+{
+  "id": "si0453",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X apprend que le fils d'un élu local a reçu la même amende qu'elle pour un excès de vitesse identique sur la même route. Que montre cette situation au regard du principe d'égalité ?",
+  "options": [
+    "Les proches des élus doivent toujours payer une amende plus élevée",
+    "Madame X aurait dû être dispensée d'amende parce qu'elle n'est pas élue",
+    "L'égalité signifie que personne ne doit jamais payer d'amende",
+    "La loi s'applique de la même façon à tous, sans privilège lié à la famille"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Les proches des élus doivent toujours payer une amende plus élevée\nFR : Faux. La bonne réponse est D : La loi s'applique de la même façon à tous, sans privilège lié à la famille. L'égalité devant la loi exclut les privilèges : la même infraction entraîne la même sanction, quelle que soit la famille de la personne.\n中：错误。正确答案是D：法律对所有人同样适用，不因家庭关系享有特权。法律面前人人平等，不存在特权：同样的违法行为，无论当事人家庭背景如何，处罚相同。\n\n❌ B. Madame X aurait dû être dispensée d'amende parce qu'elle n'est pas élue\nFR : Faux. La bonne réponse est D : La loi s'applique de la même façon à tous, sans privilège lié à la famille. L'égalité devant la loi exclut les privilèges : la même infraction entraîne la même sanction, quelle que soit la famille de la personne.\n中：错误。正确答案是D：法律对所有人同样适用，不因家庭关系享有特权。法律面前人人平等，不存在特权：同样的违法行为，无论当事人家庭背景如何，处罚相同。\n\n❌ C. L'égalité signifie que personne ne doit jamais payer d'amende\nFR : Faux. La bonne réponse est D : La loi s'applique de la même façon à tous, sans privilège lié à la famille. L'égalité devant la loi exclut les privilèges : la même infraction entraîne la même sanction, quelle que soit la famille de la personne.\n中：错误。正确答案是D：法律对所有人同样适用，不因家庭关系享有特权。法律面前人人平等，不存在特权：同样的违法行为，无论当事人家庭背景如何，处罚相同。\n\n✅ D. La loi s'applique de la même façon à tous, sans privilège lié à la famille\nFR : Correct ! L'égalité devant la loi exclut les privilèges : la même infraction entraîne la même sanction, quelle que soit la famille de la personne.\n中：正确！法律面前人人平等，不存在特权：同样的违法行为，无论当事人家庭背景如何，处罚相同。",
+  "question_zh": "X女士得知一位地方民选官员的儿子因在同一条路上同样的超速行为，收到了和她相同的罚款。这一情况体现了平等原则的什么？",
+  "question_en": "Mrs X learns that the son of a local elected official received the same fine as she did for identical speeding on the same road. What does this show about the principle of equality?",
+  "options_zh": [
+    "民选官员的亲属应总是缴纳更高的罚款",
+    "X女士因为不是民选官员，本应免除罚款",
+    "平等意味着任何人都不应缴纳罚款",
+    "法律对所有人同样适用，不因家庭关系享有特权"
+  ],
+  "options_en": [
+    "Relatives of elected officials must always pay a higher fine",
+    "Mrs X should have been exempt from the fine because she is not an elected official",
+    "Equality means that nobody should ever pay a fine",
+    "The law applies in the same way to everyone, with no family privilege"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The law applies in the same way to everyone, with no family privilege. Equality before the law excludes privilege: the same offence leads to the same penalty, whatever the person's family.\n\nB) ❌\nEN: Wrong. The correct answer is D: The law applies in the same way to everyone, with no family privilege. Equality before the law excludes privilege: the same offence leads to the same penalty, whatever the person's family.\n\nC) ❌\nEN: Wrong. The correct answer is D: The law applies in the same way to everyone, with no family privilege. Equality before the law excludes privilege: the same offence leads to the same penalty, whatever the person's family.\n\nD) ✅\nEN: Correct! Equality before the law excludes privilege: the same offence leads to the same penalty, whatever the person's family."
+},
+{
+  "id": "si0454",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Dans un bus bondé, Monsieur Z, jeune et en bonne santé, se lève pour laisser sa place assise à une dame âgée qui tient difficilement debout. À quelle valeur de la devise cette attitude correspond-elle le mieux ?",
+  "options": [
+    "À la liberté d'expression",
+    "À la neutralité religieuse des services publics",
+    "À la fraternité, qui invite à la solidarité envers les autres",
+    "À l'égalité des salaires entre les femmes et les hommes"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. À la liberté d'expression\nFR : Faux. La bonne réponse est C : À la fraternité, qui invite à la solidarité envers les autres. La fraternité se traduit par la solidarité et l'attention aux autres dans la vie quotidienne, comme céder sa place à une personne fragile.\n中：错误。正确答案是C：博爱，即鼓励对他人团结互助。博爱体现在日常生活中的团结互助和关照他人，例如给行动不便的人让座。\n\n❌ B. À la neutralité religieuse des services publics\nFR : Faux. La bonne réponse est C : À la fraternité, qui invite à la solidarité envers les autres. La fraternité se traduit par la solidarité et l'attention aux autres dans la vie quotidienne, comme céder sa place à une personne fragile.\n中：错误。正确答案是C：博爱，即鼓励对他人团结互助。博爱体现在日常生活中的团结互助和关照他人，例如给行动不便的人让座。\n\n✅ C. À la fraternité, qui invite à la solidarité envers les autres\nFR : Correct ! La fraternité se traduit par la solidarité et l'attention aux autres dans la vie quotidienne, comme céder sa place à une personne fragile.\n中：正确！博爱体现在日常生活中的团结互助和关照他人，例如给行动不便的人让座。\n\n❌ D. À l'égalité des salaires entre les femmes et les hommes\nFR : Faux. La bonne réponse est C : À la fraternité, qui invite à la solidarité envers les autres. La fraternité se traduit par la solidarité et l'attention aux autres dans la vie quotidienne, comme céder sa place à une personne fragile.\n中：错误。正确答案是C：博爱，即鼓励对他人团结互助。博爱体现在日常生活中的团结互助和关照他人，例如给行动不便的人让座。",
+  "question_zh": "在一辆拥挤的公交车上，年轻健康的Z先生站起来，把座位让给一位站立困难的老太太。这一行为最符合格言中的哪种价值？",
+  "question_en": "On a crowded bus, Mr Z, young and healthy, stands up to give his seat to an elderly lady who has difficulty standing. Which value of the motto does this attitude best reflect?",
+  "options_zh": [
+    "言论自由",
+    "公共服务的宗教中立",
+    "博爱，即鼓励对他人团结互助",
+    "男女同工同酬"
+  ],
+  "options_en": [
+    "Freedom of expression",
+    "Religious neutrality of public services",
+    "Fraternity, which encourages solidarity towards others",
+    "Equal pay between women and men"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Fraternity, which encourages solidarity towards others. Fraternity means solidarity and consideration for others in daily life, such as giving up one's seat to a frail person.\n\nB) ❌\nEN: Wrong. The correct answer is C: Fraternity, which encourages solidarity towards others. Fraternity means solidarity and consideration for others in daily life, such as giving up one's seat to a frail person.\n\nC) ✅\nEN: Correct! Fraternity means solidarity and consideration for others in daily life, such as giving up one's seat to a frail person.\n\nD) ❌\nEN: Wrong. The correct answer is C: Fraternity, which encourages solidarity towards others. Fraternity means solidarity and consideration for others in daily life, such as giving up one's seat to a frail person."
+},
+{
+  "id": "si0455",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, qui habite à Lyon depuis plusieurs années, souhaite s'installer à Nantes pour un nouvel emploi et y louer un appartement. Doit-elle demander une autorisation à l'État pour changer de ville en France ?",
+  "options": [
+    "Oui, chaque déménagement doit être autorisé par le préfet",
+    "Oui, seulement si elle quitte la région où elle est née",
+    "Non, mais elle doit obtenir l'accord de son ancien employeur",
+    "Non, chacun peut librement choisir son lieu de résidence en France"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Oui, chaque déménagement doit être autorisé par le préfet\nFR : Faux. La bonne réponse est D : Non, chacun peut librement choisir son lieu de résidence en France. La liberté d'action comprend le libre choix du lieu de résidence sur le territoire français, sans autorisation de l'État.\n中：错误。正确答案是D：不需要，每个人都可以自由选择在法国的居住地。行动自由包括在法国境内自由选择居住地，无需国家批准。\n\n❌ B. Oui, seulement si elle quitte la région où elle est née\nFR : Faux. La bonne réponse est D : Non, chacun peut librement choisir son lieu de résidence en France. La liberté d'action comprend le libre choix du lieu de résidence sur le territoire français, sans autorisation de l'État.\n中：错误。正确答案是D：不需要，每个人都可以自由选择在法国的居住地。行动自由包括在法国境内自由选择居住地，无需国家批准。\n\n❌ C. Non, mais elle doit obtenir l'accord de son ancien employeur\nFR : Faux. La bonne réponse est D : Non, chacun peut librement choisir son lieu de résidence en France. La liberté d'action comprend le libre choix du lieu de résidence sur le territoire français, sans autorisation de l'État.\n中：错误。正确答案是D：不需要，每个人都可以自由选择在法国的居住地。行动自由包括在法国境内自由选择居住地，无需国家批准。\n\n✅ D. Non, chacun peut librement choisir son lieu de résidence en France\nFR : Correct ! La liberté d'action comprend le libre choix du lieu de résidence sur le territoire français, sans autorisation de l'État.\n中：正确！行动自由包括在法国境内自由选择居住地，无需国家批准。",
+  "question_zh": "Y女士在里昂住了多年，希望搬到南特从事新工作并在那里租房。她在法国更换居住城市需要向国家申请许可吗？",
+  "question_en": "Mrs Y, who has lived in Lyon for several years, wants to move to Nantes for a new job and rent a flat there. Must she ask the State for permission to change city in France?",
+  "options_zh": [
+    "需要，每次搬家都必须经省长批准",
+    "需要，但仅限于离开出生地区时",
+    "不需要，但必须得到前雇主的同意",
+    "不需要，每个人都可以自由选择在法国的居住地"
+  ],
+  "options_en": [
+    "Yes, every move must be authorised by the prefect",
+    "Yes, only if she leaves the region where she was born",
+    "No, but she must obtain her former employer's agreement",
+    "No, everyone is free to choose where to live in France"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: No, everyone is free to choose where to live in France. Freedom of action includes freely choosing where to live in France, without State authorisation.\n\nB) ❌\nEN: Wrong. The correct answer is D: No, everyone is free to choose where to live in France. Freedom of action includes freely choosing where to live in France, without State authorisation.\n\nC) ❌\nEN: Wrong. The correct answer is D: No, everyone is free to choose where to live in France. Freedom of action includes freely choosing where to live in France, without State authorisation.\n\nD) ✅\nEN: Correct! Freedom of action includes freely choosing where to live in France, without State authorisation."
+},
+{
+  "id": "si0458",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X veut devenir sapeuse-pompière volontaire dans sa commune, mais un voisin lui dit que ce métier dangereux est réservé aux hommes. Que dit le principe d'égalité entre les femmes et les hommes ?",
+  "options": [
+    "Le voisin a raison : les métiers dangereux sont interdits aux femmes",
+    "Madame X peut le faire seulement si son mari donne son accord",
+    "Madame X peut exercer ce métier si elle remplit les conditions demandées, comme un homme",
+    "Madame X peut le faire, mais sans participer aux interventions"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Le voisin a raison : les métiers dangereux sont interdits aux femmes\nFR : Faux. La bonne réponse est C : Madame X peut exercer ce métier si elle remplit les conditions demandées, comme un homme. Aucun métier n'est réservé aux hommes ou aux femmes : l'accès dépend des compétences et des conditions requises, pas du sexe.\n中：错误。正确答案是C：只要满足所要求的条件，X女士可以像男性一样从事这一职业。没有任何职业专属于男性或女性：能否从事取决于能力和所需条件，而非性别。\n\n❌ B. Madame X peut le faire seulement si son mari donne son accord\nFR : Faux. La bonne réponse est C : Madame X peut exercer ce métier si elle remplit les conditions demandées, comme un homme. Aucun métier n'est réservé aux hommes ou aux femmes : l'accès dépend des compétences et des conditions requises, pas du sexe.\n中：错误。正确答案是C：只要满足所要求的条件，X女士可以像男性一样从事这一职业。没有任何职业专属于男性或女性：能否从事取决于能力和所需条件，而非性别。\n\n✅ C. Madame X peut exercer ce métier si elle remplit les conditions demandées, comme un homme\nFR : Correct ! Aucun métier n'est réservé aux hommes ou aux femmes : l'accès dépend des compétences et des conditions requises, pas du sexe.\n中：正确！没有任何职业专属于男性或女性：能否从事取决于能力和所需条件，而非性别。\n\n❌ D. Madame X peut le faire, mais sans participer aux interventions\nFR : Faux. La bonne réponse est C : Madame X peut exercer ce métier si elle remplit les conditions demandées, comme un homme. Aucun métier n'est réservé aux hommes ou aux femmes : l'accès dépend des compétences et des conditions requises, pas du sexe.\n中：错误。正确答案是C：只要满足所要求的条件，X女士可以像男性一样从事这一职业。没有任何职业专属于男性或女性：能否从事取决于能力和所需条件，而非性别。",
+  "question_zh": "X女士想成为本市镇的志愿消防员，但一位邻居说这个危险职业只属于男性。男女平等原则对此有何规定？",
+  "question_en": "Mrs X wants to become a volunteer firefighter in her commune, but a neighbour tells her that this dangerous job is reserved for men. What does the principle of equality between women and men say?",
+  "options_zh": [
+    "邻居是对的：危险职业禁止女性从事",
+    "只有丈夫同意，X女士才能从事",
+    "只要满足所要求的条件，X女士可以像男性一样从事这一职业",
+    "X女士可以从事，但不能参加出警行动"
+  ],
+  "options_en": [
+    "The neighbour is right: dangerous jobs are forbidden to women",
+    "Mrs X may do it only if her husband agrees",
+    "Mrs X may do this job if she meets the required conditions, just like a man",
+    "Mrs X may do it, but without taking part in call-outs"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Mrs X may do this job if she meets the required conditions, just like a man. No job is reserved for men or women: access depends on skills and required conditions, not on sex.\n\nB) ❌\nEN: Wrong. The correct answer is C: Mrs X may do this job if she meets the required conditions, just like a man. No job is reserved for men or women: access depends on skills and required conditions, not on sex.\n\nC) ✅\nEN: Correct! No job is reserved for men or women: access depends on skills and required conditions, not on sex.\n\nD) ❌\nEN: Wrong. The correct answer is C: Mrs X may do this job if she meets the required conditions, just like a man. No job is reserved for men or women: access depends on skills and required conditions, not on sex."
+},
+{
+  "id": "si0460",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y est membre depuis trois ans d'une association de quartier, mais elle ne partage plus ses orientations et souhaite la quitter définitivement. Que lui permet la liberté d'association dans cette situation ?",
+  "options": [
+    "Elle doit rester membre jusqu'à la fin de sa vie",
+    "Elle peut quitter l'association librement, sans avoir à se justifier",
+    "Elle peut partir seulement si le président de l'association est d'accord",
+    "Elle peut partir, mais elle perd alors ses droits de citoyenne"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Elle doit rester membre jusqu'à la fin de sa vie\nFR : Faux. La bonne réponse est B : Elle peut quitter l'association librement, sans avoir à se justifier. La liberté d'association comprend le droit de créer ou de rejoindre une association, mais aussi celui de la quitter librement.\n中：错误。正确答案是B：她可以自由退出协会，无需说明理由。结社自由包括创建或加入协会的权利，也包括自由退出的权利。\n\n✅ B. Elle peut quitter l'association librement, sans avoir à se justifier\nFR : Correct ! La liberté d'association comprend le droit de créer ou de rejoindre une association, mais aussi celui de la quitter librement.\n中：正确！结社自由包括创建或加入协会的权利，也包括自由退出的权利。\n\n❌ C. Elle peut partir seulement si le président de l'association est d'accord\nFR : Faux. La bonne réponse est B : Elle peut quitter l'association librement, sans avoir à se justifier. La liberté d'association comprend le droit de créer ou de rejoindre une association, mais aussi celui de la quitter librement.\n中：错误。正确答案是B：她可以自由退出协会，无需说明理由。结社自由包括创建或加入协会的权利，也包括自由退出的权利。\n\n❌ D. Elle peut partir, mais elle perd alors ses droits de citoyenne\nFR : Faux. La bonne réponse est B : Elle peut quitter l'association librement, sans avoir à se justifier. La liberté d'association comprend le droit de créer ou de rejoindre une association, mais aussi celui de la quitter librement.\n中：错误。正确答案是B：她可以自由退出协会，无需说明理由。结社自由包括创建或加入协会的权利，也包括自由退出的权利。",
+  "question_zh": "Y女士三年来一直是一个社区协会的成员，但她不再认同协会的方向，希望彻底退出。结社自由在这种情况下允许她怎么做？",
+  "question_en": "Mrs Y has been a member of a neighbourhood association for three years, but she no longer shares its direction and wants to leave it for good. What does freedom of association allow her to do in this situation?",
+  "options_zh": [
+    "她必须终身保持会员身份",
+    "她可以自由退出协会，无需说明理由",
+    "只有协会主席同意她才能退出",
+    "她可以退出，但会因此失去公民权利"
+  ],
+  "options_en": [
+    "She must remain a member for the rest of her life",
+    "She may leave the association freely, without having to justify herself",
+    "She may leave only if the association's president agrees",
+    "She may leave, but she then loses her citizen rights"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: She may leave the association freely, without having to justify herself. Freedom of association includes the right to create or join an association, and also to leave it freely.\n\nB) ✅\nEN: Correct! Freedom of association includes the right to create or join an association, and also to leave it freely.\n\nC) ❌\nEN: Wrong. The correct answer is B: She may leave the association freely, without having to justify herself. Freedom of association includes the right to create or join an association, and also to leave it freely.\n\nD) ❌\nEN: Wrong. The correct answer is B: She may leave the association freely, without having to justify herself. Freedom of association includes the right to create or join an association, and also to leave it freely."
+},
+{
+  "id": "si0463",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Pour le 14 juillet, la mairie de Madame X organise un feu d'artifice et invite tous les habitants de la commune, français et étrangers, à y assister gratuitement. Que montre cette invitation au sujet de la fête nationale ?",
+  "options": [
+    "Elle rassemble tous les habitants autour d'une fête commune de la République",
+    "Elle est réservée aux seuls citoyens français",
+    "Elle oblige les étrangers à devenir français",
+    "Elle remplace les élections municipales"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Elle rassemble tous les habitants autour d'une fête commune de la République\nFR : Correct ! La fête nationale du 14 juillet est une fête commune qui rassemble les habitants, quelle que soit leur nationalité.\n中：正确！7月14日国庆节是共同的节日，无论国籍如何，都让居民相聚庆祝。\n\n❌ B. Elle est réservée aux seuls citoyens français\nFR : Faux. La bonne réponse est A : Elle rassemble tous les habitants autour d'une fête commune de la République. La fête nationale du 14 juillet est une fête commune qui rassemble les habitants, quelle que soit leur nationalité.\n中：错误。正确答案是A：它让所有居民共同庆祝共和国的节日。7月14日国庆节是共同的节日，无论国籍如何，都让居民相聚庆祝。\n\n❌ C. Elle oblige les étrangers à devenir français\nFR : Faux. La bonne réponse est A : Elle rassemble tous les habitants autour d'une fête commune de la République. La fête nationale du 14 juillet est une fête commune qui rassemble les habitants, quelle que soit leur nationalité.\n中：错误。正确答案是A：它让所有居民共同庆祝共和国的节日。7月14日国庆节是共同的节日，无论国籍如何，都让居民相聚庆祝。\n\n❌ D. Elle remplace les élections municipales\nFR : Faux. La bonne réponse est A : Elle rassemble tous les habitants autour d'une fête commune de la République. La fête nationale du 14 juillet est une fête commune qui rassemble les habitants, quelle que soit leur nationalité.\n中：错误。正确答案是A：它让所有居民共同庆祝共和国的节日。7月14日国庆节是共同的节日，无论国籍如何，都让居民相聚庆祝。",
+  "question_zh": "7月14日，X女士所在市政府组织烟花表演，邀请市镇所有居民，包括法国人和外国人，免费观看。这一邀请说明国庆节有什么特点？",
+  "question_en": "For 14 July, Mrs X's town hall organises fireworks and invites all residents of the commune, French and foreign, to attend free of charge. What does this invitation show about the national day?",
+  "options_zh": [
+    "它让所有居民共同庆祝共和国的节日",
+    "它只属于法国公民",
+    "它迫使外国人成为法国人",
+    "它取代市镇选举"
+  ],
+  "options_en": [
+    "It brings all residents together around a shared celebration of the Republic",
+    "It is reserved for French citizens only",
+    "It obliges foreigners to become French",
+    "It replaces municipal elections"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The national day on 14 July is a shared celebration bringing residents together, whatever their nationality.\n\nB) ❌\nEN: Wrong. The correct answer is A: It brings all residents together around a shared celebration of the Republic. The national day on 14 July is a shared celebration bringing residents together, whatever their nationality.\n\nC) ❌\nEN: Wrong. The correct answer is A: It brings all residents together around a shared celebration of the Republic. The national day on 14 July is a shared celebration bringing residents together, whatever their nationality.\n\nD) ❌\nEN: Wrong. The correct answer is A: It brings all residents together around a shared celebration of the Republic. The national day on 14 July is a shared celebration bringing residents together, whatever their nationality."
+},
+{
+  "id": "si0466",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "À la poste, Monsieur X achète des timbres sur lesquels figure le visage d'une femme coiffée d'un bonnet phrygien, et l'employé lui explique qu'il s'agit de Marianne. Que représente Marianne sur ces timbres ?",
+  "options": [
+    "Une ancienne reine de France",
+    "La ville de Paris uniquement",
+    "La République française et ses valeurs",
+    "Une chanteuse célèbre de la Révolution"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Une ancienne reine de France\nFR : Faux. La bonne réponse est C : La République française et ses valeurs. Marianne est la figure symbolique de la République française ; on la voit notamment sur les timbres, les pièces et dans les mairies.\n中：错误。正确答案是C：法兰西共和国及其价值观。玛丽安娜是法兰西共和国的象征形象，常见于邮票、硬币和市政府中。\n\n❌ B. La ville de Paris uniquement\nFR : Faux. La bonne réponse est C : La République française et ses valeurs. Marianne est la figure symbolique de la République française ; on la voit notamment sur les timbres, les pièces et dans les mairies.\n中：错误。正确答案是C：法兰西共和国及其价值观。玛丽安娜是法兰西共和国的象征形象，常见于邮票、硬币和市政府中。\n\n✅ C. La République française et ses valeurs\nFR : Correct ! Marianne est la figure symbolique de la République française ; on la voit notamment sur les timbres, les pièces et dans les mairies.\n中：正确！玛丽安娜是法兰西共和国的象征形象，常见于邮票、硬币和市政府中。\n\n❌ D. Une chanteuse célèbre de la Révolution\nFR : Faux. La bonne réponse est C : La République française et ses valeurs. Marianne est la figure symbolique de la République française ; on la voit notamment sur les timbres, les pièces et dans les mairies.\n中：错误。正确答案是C：法兰西共和国及其价值观。玛丽安娜是法兰西共和国的象征形象，常见于邮票、硬币和市政府中。",
+  "question_zh": "在邮局，X先生购买了印有一位戴弗里吉亚帽女性面孔的邮票，工作人员向他解释这是玛丽安娜。邮票上的玛丽安娜代表什么？",
+  "question_en": "At the post office, Mr X buys stamps showing the face of a woman wearing a Phrygian cap, and the clerk explains that this is Marianne. What does Marianne represent on these stamps?",
+  "options_zh": [
+    "一位法国前王后",
+    "仅代表巴黎市",
+    "法兰西共和国及其价值观",
+    "一位大革命时期的著名歌唱家"
+  ],
+  "options_en": [
+    "A former queen of France",
+    "The city of Paris only",
+    "The French Republic and its values",
+    "A famous singer from the Revolution"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The French Republic and its values. Marianne is the symbolic figure of the French Republic; she appears notably on stamps, coins and in town halls.\n\nB) ❌\nEN: Wrong. The correct answer is C: The French Republic and its values. Marianne is the symbolic figure of the French Republic; she appears notably on stamps, coins and in town halls.\n\nC) ✅\nEN: Correct! Marianne is the symbolic figure of the French Republic; she appears notably on stamps, coins and in town halls.\n\nD) ❌\nEN: Wrong. The correct answer is C: The French Republic and its values. Marianne is the symbolic figure of the French Republic; she appears notably on stamps, coins and in town halls."
+},
+{
+  "id": "si0469",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "À l'approche de l'hiver, Monsieur Z participe bénévolement, avec des voisins de toutes origines, à une collecte de vêtements chauds pour les personnes sans abri de sa ville. Quelle valeur cette action illustre-t-elle le mieux ?",
+  "options": [
+    "La neutralité des agents publics",
+    "La liberté de circulation dans l'Union européenne",
+    "La fraternité et la solidarité envers les personnes en difficulté",
+    "L'égalité des salaires dans l'entreprise"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La neutralité des agents publics\nFR : Faux. La bonne réponse est C : La fraternité et la solidarité envers les personnes en difficulté. Aider bénévolement les personnes en difficulté, sans distinction d'origine, est une manifestation concrète de la fraternité.\n中：错误。正确答案是C：对困境中人们的博爱与团结互助。不分出身志愿帮助困境中的人，是博爱的具体体现。\n\n❌ B. La liberté de circulation dans l'Union européenne\nFR : Faux. La bonne réponse est C : La fraternité et la solidarité envers les personnes en difficulté. Aider bénévolement les personnes en difficulté, sans distinction d'origine, est une manifestation concrète de la fraternité.\n中：错误。正确答案是C：对困境中人们的博爱与团结互助。不分出身志愿帮助困境中的人，是博爱的具体体现。\n\n✅ C. La fraternité et la solidarité envers les personnes en difficulté\nFR : Correct ! Aider bénévolement les personnes en difficulté, sans distinction d'origine, est une manifestation concrète de la fraternité.\n中：正确！不分出身志愿帮助困境中的人，是博爱的具体体现。\n\n❌ D. L'égalité des salaires dans l'entreprise\nFR : Faux. La bonne réponse est C : La fraternité et la solidarité envers les personnes en difficulté. Aider bénévolement les personnes en difficulté, sans distinction d'origine, est une manifestation concrète de la fraternité.\n中：错误。正确答案是C：对困境中人们的博爱与团结互助。不分出身志愿帮助困境中的人，是博爱的具体体现。",
+  "question_zh": "临近冬天，Z先生与来自不同背景的邻居一起志愿参加为本市无家可归者收集保暖衣物的活动。这一行动最能体现哪种价值？",
+  "question_en": "As winter approaches, Mr Z volunteers, with neighbours of all origins, in a collection of warm clothes for homeless people in his town. Which value does this action best illustrate?",
+  "options_zh": [
+    "公务员的中立",
+    "欧盟境内的行动自由",
+    "对困境中人们的博爱与团结互助",
+    "企业中的工资平等"
+  ],
+  "options_en": [
+    "Neutrality of public agents",
+    "Freedom of movement within the European Union",
+    "Fraternity and solidarity towards people in difficulty",
+    "Equal pay within a company"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Fraternity and solidarity towards people in difficulty. Volunteering to help people in difficulty, regardless of origin, is a concrete expression of fraternity.\n\nB) ❌\nEN: Wrong. The correct answer is C: Fraternity and solidarity towards people in difficulty. Volunteering to help people in difficulty, regardless of origin, is a concrete expression of fraternity.\n\nC) ✅\nEN: Correct! Volunteering to help people in difficulty, regardless of origin, is a concrete expression of fraternity.\n\nD) ❌\nEN: Wrong. The correct answer is C: Fraternity and solidarity towards people in difficulty. Volunteering to help people in difficulty, regardless of origin, is a concrete expression of fraternity."
+},
+{
+  "id": "si0472",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y exerce le métier d'infirmier dans un hôpital, et un patient se moque de lui en affirmant que soigner les malades est un travail de femmes. Que dit le principe d'égalité entre les femmes et les hommes ?",
+  "options": [
+    "Les métiers sont ouverts aux femmes comme aux hommes, selon les compétences",
+    "Le patient a raison : certains métiers restent réservés aux femmes",
+    "Monsieur Y doit changer de métier si un patient le demande",
+    "Monsieur Y peut rester infirmier seulement dans un hôpital privé"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Les métiers sont ouverts aux femmes comme aux hommes, selon les compétences\nFR : Correct ! Aucun métier n'est réservé à un sexe : femmes et hommes peuvent exercer les mêmes professions selon leurs compétences.\n中：正确！没有任何职业专属于某一性别：女性和男性可以根据能力从事相同的职业。\n\n❌ B. Le patient a raison : certains métiers restent réservés aux femmes\nFR : Faux. La bonne réponse est A : Les métiers sont ouverts aux femmes comme aux hommes, selon les compétences. Aucun métier n'est réservé à un sexe : femmes et hommes peuvent exercer les mêmes professions selon leurs compétences.\n中：错误。正确答案是A：职业向女性和男性同样开放，取决于能力。没有任何职业专属于某一性别：女性和男性可以根据能力从事相同的职业。\n\n❌ C. Monsieur Y doit changer de métier si un patient le demande\nFR : Faux. La bonne réponse est A : Les métiers sont ouverts aux femmes comme aux hommes, selon les compétences. Aucun métier n'est réservé à un sexe : femmes et hommes peuvent exercer les mêmes professions selon leurs compétences.\n中：错误。正确答案是A：职业向女性和男性同样开放，取决于能力。没有任何职业专属于某一性别：女性和男性可以根据能力从事相同的职业。\n\n❌ D. Monsieur Y peut rester infirmier seulement dans un hôpital privé\nFR : Faux. La bonne réponse est A : Les métiers sont ouverts aux femmes comme aux hommes, selon les compétences. Aucun métier n'est réservé à un sexe : femmes et hommes peuvent exercer les mêmes professions selon leurs compétences.\n中：错误。正确答案是A：职业向女性和男性同样开放，取决于能力。没有任何职业专属于某一性别：女性和男性可以根据能力从事相同的职业。",
+  "question_zh": "Y先生在医院担任护士，一位病人嘲笑他，称照顾病人是女性的工作。男女平等原则对此有何规定？",
+  "question_en": "Mr Y works as a nurse in a hospital, and a patient mocks him, claiming that caring for the sick is women's work. What does the principle of equality between women and men say?",
+  "options_zh": [
+    "职业向女性和男性同样开放，取决于能力",
+    "病人是对的：某些职业仍专属于女性",
+    "如果病人要求，Y先生必须换工作",
+    "Y先生只能在私立医院当护士"
+  ],
+  "options_en": [
+    "Jobs are open to women and men alike, according to skills",
+    "The patient is right: some jobs remain reserved for women",
+    "Mr Y must change jobs if a patient asks him to",
+    "Mr Y may remain a nurse only in a private hospital"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! No job is reserved for one sex: women and men may practise the same professions according to their skills.\n\nB) ❌\nEN: Wrong. The correct answer is A: Jobs are open to women and men alike, according to skills. No job is reserved for one sex: women and men may practise the same professions according to their skills.\n\nC) ❌\nEN: Wrong. The correct answer is A: Jobs are open to women and men alike, according to skills. No job is reserved for one sex: women and men may practise the same professions according to their skills.\n\nD) ❌\nEN: Wrong. The correct answer is A: Jobs are open to women and men alike, according to skills. No job is reserved for one sex: women and men may practise the same professions according to their skills."
+},
+{
+  "id": "si0475",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Une association de quartier propose gratuitement des cours de français à Madame Y, récemment arrivée en France, pour l'aider dans ses démarches et la vie quotidienne. À quoi ces cours servent-ils principalement ?",
+  "options": [
+    "À l'obliger à abandonner sa langue d'origine dans sa famille",
+    "À lui donner automatiquement la nationalité française",
+    "À remplacer l'école obligatoire pour ses enfants",
+    "À favoriser son intégration, le français étant la langue commune de la République"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. À l'obliger à abandonner sa langue d'origine dans sa famille\nFR : Faux. La bonne réponse est D : À favoriser son intégration, le français étant la langue commune de la République. Apprendre le français, langue de la République, facilite l'intégration et l'accès aux services, sans interdire la langue d'origine en famille.\n中：错误。正确答案是D：促进她融入社会，法语是共和国的共同语言。学习作为共和国语言的法语有助于融入社会和使用公共服务，并不禁止在家庭中使用母语。\n\n❌ B. À lui donner automatiquement la nationalité française\nFR : Faux. La bonne réponse est D : À favoriser son intégration, le français étant la langue commune de la République. Apprendre le français, langue de la République, facilite l'intégration et l'accès aux services, sans interdire la langue d'origine en famille.\n中：错误。正确答案是D：促进她融入社会，法语是共和国的共同语言。学习作为共和国语言的法语有助于融入社会和使用公共服务，并不禁止在家庭中使用母语。\n\n❌ C. À remplacer l'école obligatoire pour ses enfants\nFR : Faux. La bonne réponse est D : À favoriser son intégration, le français étant la langue commune de la République. Apprendre le français, langue de la République, facilite l'intégration et l'accès aux services, sans interdire la langue d'origine en famille.\n中：错误。正确答案是D：促进她融入社会，法语是共和国的共同语言。学习作为共和国语言的法语有助于融入社会和使用公共服务，并不禁止在家庭中使用母语。\n\n✅ D. À favoriser son intégration, le français étant la langue commune de la République\nFR : Correct ! Apprendre le français, langue de la République, facilite l'intégration et l'accès aux services, sans interdire la langue d'origine en famille.\n中：正确！学习作为共和国语言的法语有助于融入社会和使用公共服务，并不禁止在家庭中使用母语。",
+  "question_zh": "一个社区协会为刚到法国的Y女士提供免费法语课程，帮助她办理手续和日常生活。这些课程主要有什么作用？",
+  "question_en": "A neighbourhood association offers free French lessons to Mrs Y, who has recently arrived in France, to help her with procedures and daily life. What is the main purpose of these lessons?",
+  "options_zh": [
+    "迫使她在家庭中放弃母语",
+    "自动给予她法国国籍",
+    "替代她孩子义务教育",
+    "促进她融入社会，法语是共和国的共同语言"
+  ],
+  "options_en": [
+    "To force her to give up her language of origin within her family",
+    "To give her French nationality automatically",
+    "To replace compulsory schooling for her children",
+    "To help her integrate, French being the common language of the Republic"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: To help her integrate, French being the common language of the Republic. Learning French, the language of the Republic, helps integration and access to services, without banning the language of origin at home.\n\nB) ❌\nEN: Wrong. The correct answer is D: To help her integrate, French being the common language of the Republic. Learning French, the language of the Republic, helps integration and access to services, without banning the language of origin at home.\n\nC) ❌\nEN: Wrong. The correct answer is D: To help her integrate, French being the common language of the Republic. Learning French, the language of the Republic, helps integration and access to services, without banning the language of origin at home.\n\nD) ✅\nEN: Correct! Learning French, the language of the Republic, helps integration and access to services, without banning the language of origin at home."
+},
+{
+  "id": "si0481",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X se voit proposer un emploi à temps plein payé nettement en dessous du salaire minimum légal, et l'employeur lui dit que c'est normal pour un premier emploi en France. Que dit la loi sur cette proposition ?",
+  "options": [
+    "C'est légal si Monsieur X accepte par écrit",
+    "C'est légal seulement pendant la première année",
+    "Le salaire ne peut pas être inférieur au salaire minimum légal (SMIC) pour un temps plein",
+    "C'est légal si l'entreprise est petite"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. C'est légal si Monsieur X accepte par écrit\nFR : Faux. La bonne réponse est C : Le salaire ne peut pas être inférieur au salaire minimum légal (SMIC) pour un temps plein. Le SMIC fixe un salaire minimum légal : un employeur ne peut pas payer un salarié à temps plein en dessous de ce seuil.\n中：错误。正确答案是C：全职工作工资不能低于法定最低工资（SMIC）。SMIC规定了法定最低工资：雇主不能支付全职员工低于这一标准的工资。\n\n❌ B. C'est légal seulement pendant la première année\nFR : Faux. La bonne réponse est C : Le salaire ne peut pas être inférieur au salaire minimum légal (SMIC) pour un temps plein. Le SMIC fixe un salaire minimum légal : un employeur ne peut pas payer un salarié à temps plein en dessous de ce seuil.\n中：错误。正确答案是C：全职工作工资不能低于法定最低工资（SMIC）。SMIC规定了法定最低工资：雇主不能支付全职员工低于这一标准的工资。\n\n✅ C. Le salaire ne peut pas être inférieur au salaire minimum légal (SMIC) pour un temps plein\nFR : Correct ! Le SMIC fixe un salaire minimum légal : un employeur ne peut pas payer un salarié à temps plein en dessous de ce seuil.\n中：正确！SMIC规定了法定最低工资：雇主不能支付全职员工低于这一标准的工资。\n\n❌ D. C'est légal si l'entreprise est petite\nFR : Faux. La bonne réponse est C : Le salaire ne peut pas être inférieur au salaire minimum légal (SMIC) pour un temps plein. Le SMIC fixe un salaire minimum légal : un employeur ne peut pas payer un salarié à temps plein en dessous de ce seuil.\n中：错误。正确答案是C：全职工作工资不能低于法定最低工资（SMIC）。SMIC规定了法定最低工资：雇主不能支付全职员工低于这一标准的工资。",
+  "question_zh": "X先生得到一份全职工作邀约，工资明显低于法定最低工资，雇主说这在法国第一份工作中是正常的。法律对这一提议有何规定？",
+  "question_en": "Mr X is offered a full-time job paid well below the legal minimum wage, and the employer tells him this is normal for a first job in France. What does the law say about this offer?",
+  "options_zh": [
+    "如果X先生书面接受，这是合法的",
+    "仅在第一年合法",
+    "全职工作工资不能低于法定最低工资（SMIC）",
+    "如果企业规模小，这是合法的"
+  ],
+  "options_en": [
+    "It is legal if Mr X accepts in writing",
+    "It is legal only during the first year",
+    "Pay cannot be below the legal minimum wage (SMIC) for full-time work",
+    "It is legal if the company is small"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Pay cannot be below the legal minimum wage (SMIC) for full-time work. The SMIC sets a legal minimum wage: an employer cannot pay a full-time employee below this threshold.\n\nB) ❌\nEN: Wrong. The correct answer is C: Pay cannot be below the legal minimum wage (SMIC) for full-time work. The SMIC sets a legal minimum wage: an employer cannot pay a full-time employee below this threshold.\n\nC) ✅\nEN: Correct! The SMIC sets a legal minimum wage: an employer cannot pay a full-time employee below this threshold.\n\nD) ❌\nEN: Wrong. The correct answer is C: Pay cannot be below the legal minimum wage (SMIC) for full-time work. The SMIC sets a legal minimum wage: an employer cannot pay a full-time employee below this threshold."
+},
+{
+  "id": "si0482",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Le titre de séjour de Madame Z expire dans deux mois et elle souhaite continuer à vivre et travailler légalement en France sans interruption de ses droits. Que doit-elle faire avant l'expiration de son titre ?",
+  "options": [
+    "Attendre qu'il expire, puis demander un nouveau titre plusieurs mois plus tard",
+    "Quitter définitivement la France dès l'expiration",
+    "Demander à son employeur de prolonger lui-même son titre",
+    "Demander le renouvellement de son titre de séjour à la préfecture dans les délais"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Attendre qu'il expire, puis demander un nouveau titre plusieurs mois plus tard\nFR : Faux. La bonne réponse est D : Demander le renouvellement de son titre de séjour à la préfecture dans les délais. Un étranger qui veut continuer à résider légalement en France doit demander le renouvellement de son titre de séjour avant son expiration.\n中：错误。正确答案是D：在期限内向省政府申请续办居留证。希望继续在法国合法居住的外国人必须在居留证到期前申请续办。\n\n❌ B. Quitter définitivement la France dès l'expiration\nFR : Faux. La bonne réponse est D : Demander le renouvellement de son titre de séjour à la préfecture dans les délais. Un étranger qui veut continuer à résider légalement en France doit demander le renouvellement de son titre de séjour avant son expiration.\n中：错误。正确答案是D：在期限内向省政府申请续办居留证。希望继续在法国合法居住的外国人必须在居留证到期前申请续办。\n\n❌ C. Demander à son employeur de prolonger lui-même son titre\nFR : Faux. La bonne réponse est D : Demander le renouvellement de son titre de séjour à la préfecture dans les délais. Un étranger qui veut continuer à résider légalement en France doit demander le renouvellement de son titre de séjour avant son expiration.\n中：错误。正确答案是D：在期限内向省政府申请续办居留证。希望继续在法国合法居住的外国人必须在居留证到期前申请续办。\n\n✅ D. Demander le renouvellement de son titre de séjour à la préfecture dans les délais\nFR : Correct ! Un étranger qui veut continuer à résider légalement en France doit demander le renouvellement de son titre de séjour avant son expiration.\n中：正确！希望继续在法国合法居住的外国人必须在居留证到期前申请续办。",
+  "question_zh": "Z女士的居留证两个月后到期，她希望继续在法国合法生活和工作，且权利不中断。她必须在居留证到期前做什么？",
+  "question_en": "Mrs Z's residence permit expires in two months and she wants to continue living and working legally in France without interruption of her rights. What must she do before her permit expires?",
+  "options_zh": [
+    "等到期后几个月再申请新居留证",
+    "到期后立即永久离开法国",
+    "让雇主自行延长她的居留证",
+    "在期限内向省政府申请续办居留证"
+  ],
+  "options_en": [
+    "Wait until it expires, then apply for a new permit several months later",
+    "Leave France permanently as soon as it expires",
+    "Ask her employer to extend her permit himself",
+    "Apply to the prefecture to renew her residence permit within the time limit"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Apply to the prefecture to renew her residence permit within the time limit. A foreigner who wants to continue residing legally in France must apply to renew their residence permit before it expires.\n\nB) ❌\nEN: Wrong. The correct answer is D: Apply to the prefecture to renew her residence permit within the time limit. A foreigner who wants to continue residing legally in France must apply to renew their residence permit before it expires.\n\nC) ❌\nEN: Wrong. The correct answer is D: Apply to the prefecture to renew her residence permit within the time limit. A foreigner who wants to continue residing legally in France must apply to renew their residence permit before it expires.\n\nD) ✅\nEN: Correct! A foreigner who wants to continue residing legally in France must apply to renew their residence permit before it expires."
+},
+{
+  "id": "si0483",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X vient d'accoucher à l'hôpital et son compagnon se demande quelles démarches officielles ils doivent accomplir pour que leur enfant soit reconnu par l'administration. Quelle démarche est obligatoire après la naissance ?",
+  "options": [
+    "Déclarer la naissance à la mairie du lieu de naissance dans le délai légal",
+    "Inscrire l'enfant sur les listes électorales de la commune",
+    "Demander immédiatement une carte d'identité pour le bébé à la préfecture",
+    "Choisir une religion pour l'enfant et la déclarer à la mairie"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Déclarer la naissance à la mairie du lieu de naissance dans le délai légal\nFR : Correct ! La naissance doit être déclarée à l'état civil de la mairie du lieu de naissance, dans le délai prévu par la loi.\n中：正确！出生必须在法定期限内向出生地市政府户籍部门申报。\n\n❌ B. Inscrire l'enfant sur les listes électorales de la commune\nFR : Faux. La bonne réponse est A : Déclarer la naissance à la mairie du lieu de naissance dans le délai légal. La naissance doit être déclarée à l'état civil de la mairie du lieu de naissance, dans le délai prévu par la loi.\n中：错误。正确答案是A：在法定期限内向出生地市政府申报出生。出生必须在法定期限内向出生地市政府户籍部门申报。\n\n❌ C. Demander immédiatement une carte d'identité pour le bébé à la préfecture\nFR : Faux. La bonne réponse est A : Déclarer la naissance à la mairie du lieu de naissance dans le délai légal. La naissance doit être déclarée à l'état civil de la mairie du lieu de naissance, dans le délai prévu par la loi.\n中：错误。正确答案是A：在法定期限内向出生地市政府申报出生。出生必须在法定期限内向出生地市政府户籍部门申报。\n\n❌ D. Choisir une religion pour l'enfant et la déclarer à la mairie\nFR : Faux. La bonne réponse est A : Déclarer la naissance à la mairie du lieu de naissance dans le délai légal. La naissance doit être déclarée à l'état civil de la mairie du lieu de naissance, dans le délai prévu par la loi.\n中：错误。正确答案是A：在法定期限内向出生地市政府申报出生。出生必须在法定期限内向出生地市政府户籍部门申报。",
+  "question_zh": "X女士刚在医院分娩，伴侣想知道他们必须办理哪些官方手续，孩子才能被行政部门承认。出生后哪项手续是强制性的？",
+  "question_en": "Mrs X has just given birth in hospital and her partner wonders what official steps they must take for their child to be recognised by the administration. Which step is compulsory after the birth?",
+  "options_zh": [
+    "在法定期限内向出生地市政府申报出生",
+    "把孩子登记到市镇选民名单上",
+    "立即向省政府为婴儿申请身份证",
+    "为孩子选择宗教并向市政府申报"
+  ],
+  "options_en": [
+    "Declare the birth at the town hall of the place of birth within the legal time limit",
+    "Register the child on the commune's electoral lists",
+    "Immediately apply to the prefecture for an identity card for the baby",
+    "Choose a religion for the child and declare it at the town hall"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! A birth must be declared to the civil registry of the town hall of the place of birth, within the time limit set by law.\n\nB) ❌\nEN: Wrong. The correct answer is A: Declare the birth at the town hall of the place of birth within the legal time limit. A birth must be declared to the civil registry of the town hall of the place of birth, within the time limit set by law.\n\nC) ❌\nEN: Wrong. The correct answer is A: Declare the birth at the town hall of the place of birth within the legal time limit. A birth must be declared to the civil registry of the town hall of the place of birth, within the time limit set by law.\n\nD) ❌\nEN: Wrong. The correct answer is A: Declare the birth at the town hall of the place of birth within the legal time limit. A birth must be declared to the civil registry of the town hall of the place of birth, within the time limit set by law."
+},
+{
+  "id": "si0488",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X travaille depuis un an dans une entreprise et son employeur refuse de lui accorder le moindre jour de congé payé pendant toute l'année en cours. Que dit le droit du travail sur cette situation ?",
+  "options": [
+    "C'est légal si l'entreprise a beaucoup de travail",
+    "Chaque salarié a droit à des congés payés annuels que l'employeur doit lui permettre de prendre",
+    "Les congés payés sont réservés aux salariés français",
+    "Madame X aura droit à des congés seulement après cinq ans"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. C'est légal si l'entreprise a beaucoup de travail\nFR : Faux. La bonne réponse est B : Chaque salarié a droit à des congés payés annuels que l'employeur doit lui permettre de prendre. Les congés payés annuels sont un droit de chaque salarié, quelle que soit sa nationalité ; l'employeur doit organiser leur prise.\n中：错误。正确答案是B：每位员工都有权享受年度带薪假期，雇主必须允许其休假。年度带薪假期是每位员工的权利，无论国籍如何；雇主必须安排休假。\n\n✅ B. Chaque salarié a droit à des congés payés annuels que l'employeur doit lui permettre de prendre\nFR : Correct ! Les congés payés annuels sont un droit de chaque salarié, quelle que soit sa nationalité ; l'employeur doit organiser leur prise.\n中：正确！年度带薪假期是每位员工的权利，无论国籍如何；雇主必须安排休假。\n\n❌ C. Les congés payés sont réservés aux salariés français\nFR : Faux. La bonne réponse est B : Chaque salarié a droit à des congés payés annuels que l'employeur doit lui permettre de prendre. Les congés payés annuels sont un droit de chaque salarié, quelle que soit sa nationalité ; l'employeur doit organiser leur prise.\n中：错误。正确答案是B：每位员工都有权享受年度带薪假期，雇主必须允许其休假。年度带薪假期是每位员工的权利，无论国籍如何；雇主必须安排休假。\n\n❌ D. Madame X aura droit à des congés seulement après cinq ans\nFR : Faux. La bonne réponse est B : Chaque salarié a droit à des congés payés annuels que l'employeur doit lui permettre de prendre. Les congés payés annuels sont un droit de chaque salarié, quelle que soit sa nationalité ; l'employeur doit organiser leur prise.\n中：错误。正确答案是B：每位员工都有权享受年度带薪假期，雇主必须允许其休假。年度带薪假期是每位员工的权利，无论国籍如何；雇主必须安排休假。",
+  "question_zh": "X女士在一家企业工作了一年，雇主拒绝在今年给她任何带薪假期。劳动法对这种情况有何规定？",
+  "question_en": "Mrs X has worked in a company for a year and her employer refuses to grant her a single day of paid leave during the whole current year. What does labour law say about this situation?",
+  "options_zh": [
+    "如果企业工作繁忙，这是合法的",
+    "每位员工都有权享受年度带薪假期，雇主必须允许其休假",
+    "带薪假期只属于法国员工",
+    "X女士工作五年后才有权休假"
+  ],
+  "options_en": [
+    "It is legal if the company has a lot of work",
+    "Every employee is entitled to annual paid leave which the employer must allow them to take",
+    "Paid leave is reserved for French employees",
+    "Mrs X will be entitled to leave only after five years"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Every employee is entitled to annual paid leave which the employer must allow them to take. Annual paid leave is a right of every employee, whatever their nationality; the employer must organise taking it.\n\nB) ✅\nEN: Correct! Annual paid leave is a right of every employee, whatever their nationality; the employer must organise taking it.\n\nC) ❌\nEN: Wrong. The correct answer is B: Every employee is entitled to annual paid leave which the employer must allow them to take. Annual paid leave is a right of every employee, whatever their nationality; the employer must organise taking it.\n\nD) ❌\nEN: Wrong. The correct answer is B: Every employee is entitled to annual paid leave which the employer must allow them to take. Annual paid leave is a right of every employee, whatever their nationality; the employer must organise taking it."
+},
+{
+  "id": "si0493",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z conduit ses enfants à l'école en voiture et il se demande s'il doit vraiment les attacher avec une ceinture ou un siège adapté pour un trajet de quelques minutes seulement. Que dit la loi sur cette obligation ?",
+  "options": [
+    "La ceinture n'est obligatoire que sur les longs trajets",
+    "Les enfants peuvent voyager sans ceinture à l'arrière du véhicule",
+    "La ceinture est obligatoire seulement si un policier est présent",
+    "Les enfants doivent être attachés avec un dispositif adapté, même pour un trajet court"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La ceinture n'est obligatoire que sur les longs trajets\nFR : Faux. La bonne réponse est D : Les enfants doivent être attachés avec un dispositif adapté, même pour un trajet court. La sécurité routière impose d'attacher les enfants avec un dispositif adapté à leur âge et à leur taille, quelle que soit la durée du trajet.\n中：错误。正确答案是D：即使路程短，儿童也必须使用合适的安全装置固定。道路安全要求根据儿童年龄和身高使用合适装置固定，无论路程长短。\n\n❌ B. Les enfants peuvent voyager sans ceinture à l'arrière du véhicule\nFR : Faux. La bonne réponse est D : Les enfants doivent être attachés avec un dispositif adapté, même pour un trajet court. La sécurité routière impose d'attacher les enfants avec un dispositif adapté à leur âge et à leur taille, quelle que soit la durée du trajet.\n中：错误。正确答案是D：即使路程短，儿童也必须使用合适的安全装置固定。道路安全要求根据儿童年龄和身高使用合适装置固定，无论路程长短。\n\n❌ C. La ceinture est obligatoire seulement si un policier est présent\nFR : Faux. La bonne réponse est D : Les enfants doivent être attachés avec un dispositif adapté, même pour un trajet court. La sécurité routière impose d'attacher les enfants avec un dispositif adapté à leur âge et à leur taille, quelle que soit la durée du trajet.\n中：错误。正确答案是D：即使路程短，儿童也必须使用合适的安全装置固定。道路安全要求根据儿童年龄和身高使用合适装置固定，无论路程长短。\n\n✅ D. Les enfants doivent être attachés avec un dispositif adapté, même pour un trajet court\nFR : Correct ! La sécurité routière impose d'attacher les enfants avec un dispositif adapté à leur âge et à leur taille, quelle que soit la durée du trajet.\n中：正确！道路安全要求根据儿童年龄和身高使用合适装置固定，无论路程长短。",
+  "question_zh": "Z先生开车送孩子上学，他想知道仅仅几分钟的路程是否真的必须给孩子系安全带或使用合适的儿童座椅。法律对这一义务有何规定？",
+  "question_en": "Mr Z drives his children to school by car and wonders whether he really must fasten them with a seat belt or a suitable child seat for a journey of only a few minutes. What does the law say about this obligation?",
+  "options_zh": [
+    "安全带只在长途旅行时强制",
+    "儿童可以在车辆后座不系安全带乘车",
+    "只有警察在场时安全带才强制",
+    "即使路程短，儿童也必须使用合适的安全装置固定"
+  ],
+  "options_en": [
+    "Seat belts are compulsory only on long journeys",
+    "Children may travel without a seat belt in the back of the vehicle",
+    "Seat belts are compulsory only if a police officer is present",
+    "Children must be fastened with a suitable device, even for a short journey"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Children must be fastened with a suitable device, even for a short journey. Road safety requires children to be fastened with a device suited to their age and size, whatever the length of the journey.\n\nB) ❌\nEN: Wrong. The correct answer is D: Children must be fastened with a suitable device, even for a short journey. Road safety requires children to be fastened with a device suited to their age and size, whatever the length of the journey.\n\nC) ❌\nEN: Wrong. The correct answer is D: Children must be fastened with a suitable device, even for a short journey. Road safety requires children to be fastened with a device suited to their age and size, whatever the length of the journey.\n\nD) ✅\nEN: Correct! Road safety requires children to be fastened with a device suited to their age and size, whatever the length of the journey."
+},
+{
+  "id": "si0495",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, titulaire d'un titre de séjour, déménage dans une autre commune française et se demande si elle doit signaler sa nouvelle adresse à l'administration qui lui a délivré son titre. Que doit-elle faire après son déménagement ?",
+  "options": [
+    "Rien, l'adresse sur le titre de séjour n'a aucune importance",
+    "Demander un nouveau passeport à son pays d'origine",
+    "Prévenir uniquement ses voisins et son employeur",
+    "Déclarer son changement d'adresse à la préfecture dans le délai prévu"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Rien, l'adresse sur le titre de séjour n'a aucune importance\nFR : Faux. La bonne réponse est D : Déclarer son changement d'adresse à la préfecture dans le délai prévu. Le titulaire d'un titre de séjour doit déclarer son changement d'adresse à la préfecture, afin que son titre reste à jour.\n中：错误。正确答案是D：在规定期限内向省政府申报地址变更。居留证持有人必须向省政府申报地址变更，以保持居留证信息最新。\n\n❌ B. Demander un nouveau passeport à son pays d'origine\nFR : Faux. La bonne réponse est D : Déclarer son changement d'adresse à la préfecture dans le délai prévu. Le titulaire d'un titre de séjour doit déclarer son changement d'adresse à la préfecture, afin que son titre reste à jour.\n中：错误。正确答案是D：在规定期限内向省政府申报地址变更。居留证持有人必须向省政府申报地址变更，以保持居留证信息最新。\n\n❌ C. Prévenir uniquement ses voisins et son employeur\nFR : Faux. La bonne réponse est D : Déclarer son changement d'adresse à la préfecture dans le délai prévu. Le titulaire d'un titre de séjour doit déclarer son changement d'adresse à la préfecture, afin que son titre reste à jour.\n中：错误。正确答案是D：在规定期限内向省政府申报地址变更。居留证持有人必须向省政府申报地址变更，以保持居留证信息最新。\n\n✅ D. Déclarer son changement d'adresse à la préfecture dans le délai prévu\nFR : Correct ! Le titulaire d'un titre de séjour doit déclarer son changement d'adresse à la préfecture, afin que son titre reste à jour.\n中：正确！居留证持有人必须向省政府申报地址变更，以保持居留证信息最新。",
+  "question_zh": "持有居留证的Y女士搬到法国另一个市镇，她想知道是否必须向发证行政部门报告新地址。搬家后她应怎么做？",
+  "question_en": "Mrs Y, holder of a residence permit, moves to another French commune and wonders whether she must report her new address to the administration that issued her permit. What must she do after moving?",
+  "options_zh": [
+    "什么都不用做，居留证上的地址不重要",
+    "向原籍国申请新护照",
+    "只通知邻居和雇主",
+    "在规定期限内向省政府申报地址变更"
+  ],
+  "options_en": [
+    "Nothing, the address on the residence permit does not matter",
+    "Apply for a new passport from her country of origin",
+    "Inform only her neighbours and her employer",
+    "Declare her change of address to the prefecture within the prescribed time limit"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Declare her change of address to the prefecture within the prescribed time limit. The holder of a residence permit must declare their change of address to the prefecture, so that their permit stays up to date.\n\nB) ❌\nEN: Wrong. The correct answer is D: Declare her change of address to the prefecture within the prescribed time limit. The holder of a residence permit must declare their change of address to the prefecture, so that their permit stays up to date.\n\nC) ❌\nEN: Wrong. The correct answer is D: Declare her change of address to the prefecture within the prescribed time limit. The holder of a residence permit must declare their change of address to the prefecture, so that their permit stays up to date.\n\nD) ✅\nEN: Correct! The holder of a residence permit must declare their change of address to the prefecture, so that their permit stays up to date."
+},
+{
+  "id": "si0498",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "En conduisant, Monsieur Y tient son téléphone à la main pour lire un message tout en regardant la route par moments, car il estime que cela ne dure que quelques secondes. Que dit le code de la route sur ce comportement ?",
+  "options": [
+    "C'est autorisé si le message est urgent",
+    "C'est autorisé en ville mais interdit sur l'autoroute",
+    "Tenir un téléphone en main en conduisant est interdit car cela met en danger le conducteur et les autres",
+    "C'est autorisé seulement pour les conducteurs expérimentés"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. C'est autorisé si le message est urgent\nFR : Faux. La bonne réponse est C : Tenir un téléphone en main en conduisant est interdit car cela met en danger le conducteur et les autres. Le code de la route interdit de tenir un téléphone en main en conduisant : l'inattention au volant est une cause majeure d'accidents.\n中：错误。正确答案是C：驾驶时手持手机是禁止的，因为这危及驾驶员和他人。道路法规禁止驾驶时手持手机：驾驶分心是事故的主要原因之一。\n\n❌ B. C'est autorisé en ville mais interdit sur l'autoroute\nFR : Faux. La bonne réponse est C : Tenir un téléphone en main en conduisant est interdit car cela met en danger le conducteur et les autres. Le code de la route interdit de tenir un téléphone en main en conduisant : l'inattention au volant est une cause majeure d'accidents.\n中：错误。正确答案是C：驾驶时手持手机是禁止的，因为这危及驾驶员和他人。道路法规禁止驾驶时手持手机：驾驶分心是事故的主要原因之一。\n\n✅ C. Tenir un téléphone en main en conduisant est interdit car cela met en danger le conducteur et les autres\nFR : Correct ! Le code de la route interdit de tenir un téléphone en main en conduisant : l'inattention au volant est une cause majeure d'accidents.\n中：正确！道路法规禁止驾驶时手持手机：驾驶分心是事故的主要原因之一。\n\n❌ D. C'est autorisé seulement pour les conducteurs expérimentés\nFR : Faux. La bonne réponse est C : Tenir un téléphone en main en conduisant est interdit car cela met en danger le conducteur et les autres. Le code de la route interdit de tenir un téléphone en main en conduisant : l'inattention au volant est une cause majeure d'accidents.\n中：错误。正确答案是C：驾驶时手持手机是禁止的，因为这危及驾驶员和他人。道路法规禁止驾驶时手持手机：驾驶分心是事故的主要原因之一。",
+  "question_zh": "驾驶时，Y先生手持手机看消息，偶尔看路，他认为这只持续几秒钟。道路法规对这一行为有何规定？",
+  "question_en": "While driving, Mr Y holds his phone in his hand to read a message while glancing at the road from time to time, because he thinks it lasts only a few seconds. What does the highway code say about this behaviour?",
+  "options_zh": [
+    "如果消息紧急，这是允许的",
+    "在城市允许，但在高速公路禁止",
+    "驾驶时手持手机是禁止的，因为这危及驾驶员和他人",
+    "只有经验丰富的驾驶员才允许"
+  ],
+  "options_en": [
+    "It is allowed if the message is urgent",
+    "It is allowed in town but forbidden on the motorway",
+    "Holding a phone in your hand while driving is forbidden because it endangers the driver and others",
+    "It is allowed only for experienced drivers"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Holding a phone in your hand while driving is forbidden because it endangers the driver and others. The highway code forbids holding a phone in your hand while driving: inattention at the wheel is a major cause of accidents.\n\nB) ❌\nEN: Wrong. The correct answer is C: Holding a phone in your hand while driving is forbidden because it endangers the driver and others. The highway code forbids holding a phone in your hand while driving: inattention at the wheel is a major cause of accidents.\n\nC) ✅\nEN: Correct! The highway code forbids holding a phone in your hand while driving: inattention at the wheel is a major cause of accidents.\n\nD) ❌\nEN: Wrong. The correct answer is C: Holding a phone in your hand while driving is forbidden because it endangers the driver and others. The highway code forbids holding a phone in your hand while driving: inattention at the wheel is a major cause of accidents."
+},
+{
+  "id": "si0503",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Aux urgences d'un hôpital public, Monsieur Z arrive avec une douleur à la poitrine et passe avant Madame X, arrivée plus tôt pour une entorse légère. Que dit le principe d'égalité dans cette situation ?",
+  "options": [
+    "Le tri se fait selon la gravité de l'état de santé, ce qui est compatible avec l'égalité",
+    "C'est injuste : le premier arrivé doit toujours être soigné en premier",
+    "Monsieur Z passe avant parce que les hommes sont prioritaires aux urgences",
+    "Madame X doit payer un supplément pour être soignée avant Monsieur Z"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Le tri se fait selon la gravité de l'état de santé, ce qui est compatible avec l'égalité\nFR : Correct ! Aux urgences, la priorité dépend de la gravité médicale, pas de l'ordre d'arrivée ni de l'identité du patient. Traiter différemment des situations différentes, c'est aussi l'égalité.\n中：正确！急诊优先顺序取决于病情严重程度，而不是到达顺序或患者身份。对不同情况作不同处理，也是平等。\n\n❌ B. C'est injuste : le premier arrivé doit toujours être soigné en premier\nFR : Faux. La bonne réponse est A : Le tri se fait selon la gravité de l'état de santé, ce qui est compatible avec l'égalité. Aux urgences, la priorité dépend de la gravité médicale, pas de l'ordre d'arrivée ni de l'identité du patient. Traiter différemment des situations différentes, c'est aussi l'égalité.\n中：错误。正确答案是A：按病情严重程度分诊，这与平等原则相容。急诊优先顺序取决于病情严重程度，而不是到达顺序或患者身份。对不同情况作不同处理，也是平等。\n\n❌ C. Monsieur Z passe avant parce que les hommes sont prioritaires aux urgences\nFR : Faux. La bonne réponse est A : Le tri se fait selon la gravité de l'état de santé, ce qui est compatible avec l'égalité. Aux urgences, la priorité dépend de la gravité médicale, pas de l'ordre d'arrivée ni de l'identité du patient. Traiter différemment des situations différentes, c'est aussi l'égalité.\n中：错误。正确答案是A：按病情严重程度分诊，这与平等原则相容。急诊优先顺序取决于病情严重程度，而不是到达顺序或患者身份。对不同情况作不同处理，也是平等。\n\n❌ D. Madame X doit payer un supplément pour être soignée avant Monsieur Z\nFR : Faux. La bonne réponse est A : Le tri se fait selon la gravité de l'état de santé, ce qui est compatible avec l'égalité. Aux urgences, la priorité dépend de la gravité médicale, pas de l'ordre d'arrivée ni de l'identité du patient. Traiter différemment des situations différentes, c'est aussi l'égalité.\n中：错误。正确答案是A：按病情严重程度分诊，这与平等原则相容。急诊优先顺序取决于病情严重程度，而不是到达顺序或患者身份。对不同情况作不同处理，也是平等。",
+  "question_zh": "在公立医院急诊，Z先生胸痛，先于更早到达、只是轻微扭伤的X女士就诊。这种情况下平等原则怎么说？",
+  "question_en": "At a public hospital emergency department, Mr Z arrives with chest pain and is seen before Ms X, who arrived earlier with a mild sprain. What does the principle of equality say here?",
+  "options_zh": [
+    "按病情严重程度分诊，这与平等原则相容",
+    "不公平：先到的人必须总是先就诊",
+    "Z先生先就诊是因为男性在急诊优先",
+    "X女士应付额外费用才能在Z先生之前就诊"
+  ],
+  "options_en": [
+    "Triage is based on the seriousness of the health condition, which is compatible with equality",
+    "It is unfair: the first to arrive must always be treated first",
+    "Mr Z goes first because men have priority in emergencies",
+    "Ms X must pay extra to be treated before Mr Z"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! In emergencies, priority depends on medical seriousness, not arrival order or identity. Treating different situations differently is also equality.\n\nB) ❌\nEN: Wrong. The correct answer is A: Triage is based on the seriousness of the health condition, which is compatible with equality. In emergencies, priority depends on medical seriousness, not arrival order or identity. Treating different situations differently is also equality.\n\nC) ❌\nEN: Wrong. The correct answer is A: Triage is based on the seriousness of the health condition, which is compatible with equality. In emergencies, priority depends on medical seriousness, not arrival order or identity. Treating different situations differently is also equality.\n\nD) ❌\nEN: Wrong. The correct answer is A: Triage is based on the seriousness of the health condition, which is compatible with equality. In emergencies, priority depends on medical seriousness, not arrival order or identity. Treating different situations differently is also equality."
+},
+{
+  "id": "si0504",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "À la cantine de l'école publique, la famille de Madame X paie un repas moins cher que celle de Monsieur Z, car ses revenus sont plus faibles, selon le quotient familial. Quel principe cette tarification illustre-t-elle ?",
+  "options": [
+    "Une discrimination interdite entre les familles de l'école",
+    "Le droit des familles riches de choisir le menu des autres enfants",
+    "La fraternité et l'égalité d'accès au service public selon les ressources",
+    "L'obligation pour Madame X de travailler bénévolement à la cantine"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Une discrimination interdite entre les familles de l'école\nFR : Faux. La bonne réponse est C : La fraternité et l'égalité d'accès au service public selon les ressources. La tarification selon les revenus permet à tous les enfants d'accéder à la cantine : c'est la solidarité, donc la fraternité, au service de l'égalité.\n中：错误。正确答案是C：博爱以及按资源平等享有公共服务。按收入定价让所有孩子都能去食堂：这是团结互助，即博爱，服务于平等。\n\n❌ B. Le droit des familles riches de choisir le menu des autres enfants\nFR : Faux. La bonne réponse est C : La fraternité et l'égalité d'accès au service public selon les ressources. La tarification selon les revenus permet à tous les enfants d'accéder à la cantine : c'est la solidarité, donc la fraternité, au service de l'égalité.\n中：错误。正确答案是C：博爱以及按资源平等享有公共服务。按收入定价让所有孩子都能去食堂：这是团结互助，即博爱，服务于平等。\n\n✅ C. La fraternité et l'égalité d'accès au service public selon les ressources\nFR : Correct ! La tarification selon les revenus permet à tous les enfants d'accéder à la cantine : c'est la solidarité, donc la fraternité, au service de l'égalité.\n中：正确！按收入定价让所有孩子都能去食堂：这是团结互助，即博爱，服务于平等。\n\n❌ D. L'obligation pour Madame X de travailler bénévolement à la cantine\nFR : Faux. La bonne réponse est C : La fraternité et l'égalité d'accès au service public selon les ressources. La tarification selon les revenus permet à tous les enfants d'accéder à la cantine : c'est la solidarité, donc la fraternité, au service de l'égalité.\n中：错误。正确答案是C：博爱以及按资源平等享有公共服务。按收入定价让所有孩子都能去食堂：这是团结互助，即博爱，服务于平等。",
+  "question_zh": "在公立学校食堂，X女士家庭因收入较低，按家庭商数支付的餐费比Z先生家庭便宜。这种定价体现了什么原则？",
+  "question_en": "At the public school canteen, Ms X's family pays less for meals than Mr Z's family because its income is lower, based on the family quotient. Which principle does this pricing illustrate?",
+  "options_zh": [
+    "学校家庭之间被禁止的歧视",
+    "富裕家庭有权为其他孩子选择菜单",
+    "博爱以及按资源平等享有公共服务",
+    "X女士有义务在食堂做志愿者"
+  ],
+  "options_en": [
+    "Prohibited discrimination between families at the school",
+    "The right of wealthy families to choose other children's menus",
+    "Fraternity and equal access to public services according to resources",
+    "Ms X's obligation to volunteer in the canteen"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Fraternity and equal access to public services according to resources. Income-based pricing lets all children access the canteen: this is solidarity, i.e. fraternity, serving equality.\n\nB) ❌\nEN: Wrong. The correct answer is C: Fraternity and equal access to public services according to resources. Income-based pricing lets all children access the canteen: this is solidarity, i.e. fraternity, serving equality.\n\nC) ✅\nEN: Correct! Income-based pricing lets all children access the canteen: this is solidarity, i.e. fraternity, serving equality.\n\nD) ❌\nEN: Wrong. The correct answer is C: Fraternity and equal access to public services according to resources. Income-based pricing lets all children access the canteen: this is solidarity, i.e. fraternity, serving equality."
+},
+{
+  "id": "si0505",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "À la mairie, Monsieur Z attend son tour au guichet depuis une heure quand le fils du maire arrive et demande à passer immédiatement devant tout le monde. Que doit faire l'agent d'accueil dans cette situation ?",
+  "options": [
+    "Le laisser passer, car il est le fils du maire de la commune",
+    "Lui proposer de revenir le lendemain avec un rendez-vous spécial",
+    "Fermer le guichet pour éviter tout conflit avec les usagers",
+    "Lui demander d'attendre son tour comme les autres usagers du service"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le laisser passer, car il est le fils du maire de la commune\nFR : Faux. La bonne réponse est D : Lui demander d'attendre son tour comme les autres usagers du service. Le service public traite les usagers de manière égale : aucun passe-droit lié à la famille ou à la fonction d'un élu.\n中：错误。正确答案是D：请他像其他办事群众一样排队等候。公共服务平等对待所有办事群众：不能因与当选官员的亲属或职务关系而享有特权。\n\n❌ B. Lui proposer de revenir le lendemain avec un rendez-vous spécial\nFR : Faux. La bonne réponse est D : Lui demander d'attendre son tour comme les autres usagers du service. Le service public traite les usagers de manière égale : aucun passe-droit lié à la famille ou à la fonction d'un élu.\n中：错误。正确答案是D：请他像其他办事群众一样排队等候。公共服务平等对待所有办事群众：不能因与当选官员的亲属或职务关系而享有特权。\n\n❌ C. Fermer le guichet pour éviter tout conflit avec les usagers\nFR : Faux. La bonne réponse est D : Lui demander d'attendre son tour comme les autres usagers du service. Le service public traite les usagers de manière égale : aucun passe-droit lié à la famille ou à la fonction d'un élu.\n中：错误。正确答案是D：请他像其他办事群众一样排队等候。公共服务平等对待所有办事群众：不能因与当选官员的亲属或职务关系而享有特权。\n\n✅ D. Lui demander d'attendre son tour comme les autres usagers du service\nFR : Correct ! Le service public traite les usagers de manière égale : aucun passe-droit lié à la famille ou à la fonction d'un élu.\n中：正确！公共服务平等对待所有办事群众：不能因与当选官员的亲属或职务关系而享有特权。",
+  "question_zh": "在市政厅，Z先生已在窗口排队等了一小时，这时市长的儿子来了，要求立刻插队到所有人前面。接待人员应该怎么做？",
+  "question_en": "At the town hall, Mr Z has been waiting at the counter for an hour when the mayor's son arrives and asks to go immediately ahead of everyone. What should the reception officer do?",
+  "options_zh": [
+    "让他先办，因为他是本市市长的儿子",
+    "建议他明天凭特殊预约再来",
+    "关闭窗口以避免与群众冲突",
+    "请他像其他办事群众一样排队等候"
+  ],
+  "options_en": [
+    "Let him go first because he is the mayor's son",
+    "Suggest he come back tomorrow with a special appointment",
+    "Close the counter to avoid any conflict with users",
+    "Ask him to wait his turn like other users of the service"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Ask him to wait his turn like other users of the service. Public services treat users equally: no favouritism based on family ties or an elected official's position.\n\nB) ❌\nEN: Wrong. The correct answer is D: Ask him to wait his turn like other users of the service. Public services treat users equally: no favouritism based on family ties or an elected official's position.\n\nC) ❌\nEN: Wrong. The correct answer is D: Ask him to wait his turn like other users of the service. Public services treat users equally: no favouritism based on family ties or an elected official's position.\n\nD) ✅\nEN: Correct! Public services treat users equally: no favouritism based on family ties or an elected official's position."
+},
+{
+  "id": "si0506",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X vient de déménager et souhaite déclarer un nouveau médecin traitant, une femme, plutôt que le médecin que son mari a choisi pour lui-même. Que dit la loi sur ce choix personnel ?",
+  "options": [
+    "Elle doit obtenir l'autorisation de la mairie de sa commune",
+    "Elle ne peut changer de médecin traitant qu'une fois par an",
+    "Elle est libre de choisir son médecin traitant, indépendamment de son mari",
+    "Elle doit prendre le même médecin traitant que son mari"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Elle doit obtenir l'autorisation de la mairie de sa commune\nFR : Faux. La bonne réponse est C : Elle est libre de choisir son médecin traitant, indépendamment de son mari. Le libre choix du médecin est un droit du patient. Chacun déclare son propre médecin traitant, sans autorisation du conjoint.\n中：错误。正确答案是C：她可以自由选择自己的家庭医生，不受丈夫影响。自由选择医生是患者的权利。每个人申报自己的家庭医生，无需配偶许可。\n\n❌ B. Elle ne peut changer de médecin traitant qu'une fois par an\nFR : Faux. La bonne réponse est C : Elle est libre de choisir son médecin traitant, indépendamment de son mari. Le libre choix du médecin est un droit du patient. Chacun déclare son propre médecin traitant, sans autorisation du conjoint.\n中：错误。正确答案是C：她可以自由选择自己的家庭医生，不受丈夫影响。自由选择医生是患者的权利。每个人申报自己的家庭医生，无需配偶许可。\n\n✅ C. Elle est libre de choisir son médecin traitant, indépendamment de son mari\nFR : Correct ! Le libre choix du médecin est un droit du patient. Chacun déclare son propre médecin traitant, sans autorisation du conjoint.\n中：正确！自由选择医生是患者的权利。每个人申报自己的家庭医生，无需配偶许可。\n\n❌ D. Elle doit prendre le même médecin traitant que son mari\nFR : Faux. La bonne réponse est C : Elle est libre de choisir son médecin traitant, indépendamment de son mari. Le libre choix du médecin est un droit du patient. Chacun déclare son propre médecin traitant, sans autorisation du conjoint.\n中：错误。正确答案是C：她可以自由选择自己的家庭医生，不受丈夫影响。自由选择医生是患者的权利。每个人申报自己的家庭医生，无需配偶许可。",
+  "question_zh": "X女士刚搬家，想申报一位新的家庭医生（一位女医生），而不是丈夫为自己选的那位。法律对这一人选择怎么说？",
+  "question_en": "Ms X has just moved and wants to declare a new regular doctor, a woman, rather than the doctor her husband chose for himself. What does the law say about this personal choice?",
+  "options_zh": [
+    "她必须获得所在市镇市政厅的许可",
+    "她每年只能更换一次家庭医生",
+    "她可以自由选择自己的家庭医生，不受丈夫影响",
+    "她必须和丈夫选同一位家庭医生"
+  ],
+  "options_en": [
+    "She must obtain permission from her town hall",
+    "She may change her regular doctor only once a year",
+    "She is free to choose her own regular doctor, independently of her husband",
+    "She must take the same regular doctor as her husband"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: She is free to choose her own regular doctor, independently of her husband. Free choice of doctor is a patient's right. Each person declares their own regular doctor, without a spouse's permission.\n\nB) ❌\nEN: Wrong. The correct answer is C: She is free to choose her own regular doctor, independently of her husband. Free choice of doctor is a patient's right. Each person declares their own regular doctor, without a spouse's permission.\n\nC) ✅\nEN: Correct! Free choice of doctor is a patient's right. Each person declares their own regular doctor, without a spouse's permission.\n\nD) ❌\nEN: Wrong. The correct answer is C: She is free to choose her own regular doctor, independently of her husband. Free choice of doctor is a patient's right. Each person declares their own regular doctor, without a spouse's permission."
+},
+{
+  "id": "si0507",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, comptable depuis dix ans, veut quitter son emploi pour se former au métier de boulanger et ouvrir ensuite sa propre boulangerie dans son quartier. Que dit la loi sur ce projet de reconversion ?",
+  "options": [
+    "Il ne peut exercer qu'un seul métier pendant toute sa vie professionnelle",
+    "Il doit d'abord obtenir l'accord de la préfecture de son département",
+    "Il doit demander l'autorisation de son employeur pour changer de métier",
+    "Il est libre de changer de métier et de créer son entreprise, dans le respect des règles"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il ne peut exercer qu'un seul métier pendant toute sa vie professionnelle\nFR : Faux. La bonne réponse est D : Il est libre de changer de métier et de créer son entreprise, dans le respect des règles. La liberté professionnelle permet de changer de métier et d'entreprendre. Il faut respecter les règles du nouveau métier, mais aucune autorisation de l'ancien employeur n'est requise.\n中：错误。正确答案是D：他可以自由转行并创办企业，但须遵守相关规则。职业自由允许转行和创业。须遵守新职业的规则，但无需原雇主许可。\n\n❌ B. Il doit d'abord obtenir l'accord de la préfecture de son département\nFR : Faux. La bonne réponse est D : Il est libre de changer de métier et de créer son entreprise, dans le respect des règles. La liberté professionnelle permet de changer de métier et d'entreprendre. Il faut respecter les règles du nouveau métier, mais aucune autorisation de l'ancien employeur n'est requise.\n中：错误。正确答案是D：他可以自由转行并创办企业，但须遵守相关规则。职业自由允许转行和创业。须遵守新职业的规则，但无需原雇主许可。\n\n❌ C. Il doit demander l'autorisation de son employeur pour changer de métier\nFR : Faux. La bonne réponse est D : Il est libre de changer de métier et de créer son entreprise, dans le respect des règles. La liberté professionnelle permet de changer de métier et d'entreprendre. Il faut respecter les règles du nouveau métier, mais aucune autorisation de l'ancien employeur n'est requise.\n中：错误。正确答案是D：他可以自由转行并创办企业，但须遵守相关规则。职业自由允许转行和创业。须遵守新职业的规则，但无需原雇主许可。\n\n✅ D. Il est libre de changer de métier et de créer son entreprise, dans le respect des règles\nFR : Correct ! La liberté professionnelle permet de changer de métier et d'entreprendre. Il faut respecter les règles du nouveau métier, mais aucune autorisation de l'ancien employeur n'est requise.\n中：正确！职业自由允许转行和创业。须遵守新职业的规则，但无需原雇主许可。",
+  "question_zh": "Z先生做了十年会计，想辞职培训成为面包师，然后在自己街区开面包店。法律对这一转行计划怎么说？",
+  "question_en": "Mr Z, an accountant for ten years, wants to leave his job to train as a baker and then open his own bakery in his neighbourhood. What does the law say about this career change?",
+  "options_zh": [
+    "他一生只能从事一种职业",
+    "他必须先获得所在省省政府的同意",
+    "他必须请求雇主许可才能转行",
+    "他可以自由转行并创办企业，但须遵守相关规则"
+  ],
+  "options_en": [
+    "He may practise only one occupation in his whole working life",
+    "He must first obtain agreement from his department's prefecture",
+    "He must ask his employer's permission to change occupation",
+    "He is free to change occupation and start his business, while respecting the rules"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He is free to change occupation and start his business, while respecting the rules. Occupational freedom allows changing jobs and starting a business. The new trade's rules must be respected, but no permission from the former employer is needed.\n\nB) ❌\nEN: Wrong. The correct answer is D: He is free to change occupation and start his business, while respecting the rules. Occupational freedom allows changing jobs and starting a business. The new trade's rules must be respected, but no permission from the former employer is needed.\n\nC) ❌\nEN: Wrong. The correct answer is D: He is free to change occupation and start his business, while respecting the rules. Occupational freedom allows changing jobs and starting a business. The new trade's rules must be respected, but no permission from the former employer is needed.\n\nD) ✅\nEN: Correct! Occupational freedom allows changing jobs and starting a business. The new trade's rules must be respected, but no permission from the former employer is needed."
+},
+{
+  "id": "si0508",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X voit une affiche de l'Établissement français du sang invitant les habitants de sa commune à donner leur sang lors d'une collecte organisée à la salle des fêtes. Comment ce don est-il organisé en France ?",
+  "options": [
+    "Il est réservé aux citoyens français de naissance uniquement",
+    "Il est volontaire, anonyme et gratuit, au service des malades",
+    "Il est obligatoire une fois par an pour tous les adultes en bonne santé",
+    "Il est payé au donneur selon la quantité de sang prélevée"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Il est réservé aux citoyens français de naissance uniquement\nFR : Faux. La bonne réponse est B : Il est volontaire, anonyme et gratuit, au service des malades. Le don du sang repose sur le volontariat, l'anonymat et la gratuité : une manifestation concrète de la fraternité et de la solidarité.\n中：错误。正确答案是B：自愿、匿名、无偿，为病人服务。献血基于自愿、匿名和无偿：这是博爱与团结的具体体现。\n\n✅ B. Il est volontaire, anonyme et gratuit, au service des malades\nFR : Correct ! Le don du sang repose sur le volontariat, l'anonymat et la gratuité : une manifestation concrète de la fraternité et de la solidarité.\n中：正确！献血基于自愿、匿名和无偿：这是博爱与团结的具体体现。\n\n❌ C. Il est obligatoire une fois par an pour tous les adultes en bonne santé\nFR : Faux. La bonne réponse est B : Il est volontaire, anonyme et gratuit, au service des malades. Le don du sang repose sur le volontariat, l'anonymat et la gratuité : une manifestation concrète de la fraternité et de la solidarité.\n中：错误。正确答案是B：自愿、匿名、无偿，为病人服务。献血基于自愿、匿名和无偿：这是博爱与团结的具体体现。\n\n❌ D. Il est payé au donneur selon la quantité de sang prélevée\nFR : Faux. La bonne réponse est B : Il est volontaire, anonyme et gratuit, au service des malades. Le don du sang repose sur le volontariat, l'anonymat et la gratuité : une manifestation concrète de la fraternité et de la solidarité.\n中：错误。正确答案是B：自愿、匿名、无偿，为病人服务。献血基于自愿、匿名和无偿：这是博爱与团结的具体体现。",
+  "question_zh": "X女士看到法国血液机构的海报，邀请本市居民在节庆大厅组织的献血活动中献血。法国的献血是如何组织的？",
+  "question_en": "Ms X sees a poster from the French Blood Establishment inviting residents of her town to donate blood at a collection in the village hall. How is blood donation organised in France?",
+  "options_zh": [
+    "仅限出生即为法国公民的人",
+    "自愿、匿名、无偿，为病人服务",
+    "所有健康成年人每年必须献一次",
+    "按采血量向献血者付费"
+  ],
+  "options_en": [
+    "It is reserved only for people who are French citizens by birth",
+    "It is voluntary, anonymous and unpaid, for the benefit of patients",
+    "It is compulsory once a year for all healthy adults",
+    "Donors are paid according to the amount of blood taken"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: It is voluntary, anonymous and unpaid, for the benefit of patients. Blood donation is based on volunteering, anonymity and no payment: a concrete expression of fraternity and solidarity.\n\nB) ✅\nEN: Correct! Blood donation is based on volunteering, anonymity and no payment: a concrete expression of fraternity and solidarity.\n\nC) ❌\nEN: Wrong. The correct answer is B: It is voluntary, anonymous and unpaid, for the benefit of patients. Blood donation is based on volunteering, anonymity and no payment: a concrete expression of fraternity and solidarity.\n\nD) ❌\nEN: Wrong. The correct answer is B: It is voluntary, anonymous and unpaid, for the benefit of patients. Blood donation is based on volunteering, anonymity and no payment: a concrete expression of fraternity and solidarity."
+},
+{
+  "id": "si0509",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Le jour d'une élection, l'employeur de Monsieur Z lui demande de photographier son bulletin de vote dans l'isoloir pour prouver qu'il a voté pour le candidat soutenu par l'entreprise. Que doit faire Monsieur Z ?",
+  "options": [
+    "Voter deux fois pour satisfaire à la fois son employeur et lui-même",
+    "Photographier son bulletin, car l'employeur a le droit de vérifier son vote",
+    "Refuser : le vote est secret et personne ne peut exiger de connaître son choix",
+    "Demander au président du bureau de vote de signer son bulletin"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Voter deux fois pour satisfaire à la fois son employeur et lui-même\nFR : Faux. La bonne réponse est C : Refuser : le vote est secret et personne ne peut exiger de connaître son choix. Le vote est secret : l'isoloir protège la liberté de choix du citoyen. Aucun employeur ne peut exiger la preuve du vote.\n中：错误。正确答案是C：拒绝：投票是秘密的，任何人不得要求知道他的选择。投票是秘密的：投票间保护公民的选择自由。任何雇主不得要求提供投票证明。\n\n❌ B. Photographier son bulletin, car l'employeur a le droit de vérifier son vote\nFR : Faux. La bonne réponse est C : Refuser : le vote est secret et personne ne peut exiger de connaître son choix. Le vote est secret : l'isoloir protège la liberté de choix du citoyen. Aucun employeur ne peut exiger la preuve du vote.\n中：错误。正确答案是C：拒绝：投票是秘密的，任何人不得要求知道他的选择。投票是秘密的：投票间保护公民的选择自由。任何雇主不得要求提供投票证明。\n\n✅ C. Refuser : le vote est secret et personne ne peut exiger de connaître son choix\nFR : Correct ! Le vote est secret : l'isoloir protège la liberté de choix du citoyen. Aucun employeur ne peut exiger la preuve du vote.\n中：正确！投票是秘密的：投票间保护公民的选择自由。任何雇主不得要求提供投票证明。\n\n❌ D. Demander au président du bureau de vote de signer son bulletin\nFR : Faux. La bonne réponse est C : Refuser : le vote est secret et personne ne peut exiger de connaître son choix. Le vote est secret : l'isoloir protège la liberté de choix du citoyen. Aucun employeur ne peut exiger la preuve du vote.\n中：错误。正确答案是C：拒绝：投票是秘密的，任何人不得要求知道他的选择。投票是秘密的：投票间保护公民的选择自由。任何雇主不得要求提供投票证明。",
+  "question_zh": "选举日，Z先生的雇主要求他在投票间拍摄自己的选票，以证明他投给了企业支持的候选人。Z先生应该怎么做？",
+  "question_en": "On election day, Mr Z's employer asks him to photograph his ballot paper in the voting booth to prove he voted for the candidate supported by the company. What should Mr Z do?",
+  "options_zh": [
+    "投两次票，同时满足雇主和自己",
+    "拍摄选票，因为雇主有权核查他的投票",
+    "拒绝：投票是秘密的，任何人不得要求知道他的选择",
+    "请投票站主席在选票上签字"
+  ],
+  "options_en": [
+    "Vote twice to satisfy both his employer and himself",
+    "Photograph his ballot, because the employer has the right to check his vote",
+    "Refuse: voting is secret and no one may demand to know his choice",
+    "Ask the polling station president to sign his ballot"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Refuse: voting is secret and no one may demand to know his choice. Voting is secret: the booth protects the citizen's freedom of choice. No employer may demand proof of how someone voted.\n\nB) ❌\nEN: Wrong. The correct answer is C: Refuse: voting is secret and no one may demand to know his choice. Voting is secret: the booth protects the citizen's freedom of choice. No employer may demand proof of how someone voted.\n\nC) ✅\nEN: Correct! Voting is secret: the booth protects the citizen's freedom of choice. No employer may demand proof of how someone voted.\n\nD) ❌\nEN: Wrong. The correct answer is C: Refuse: voting is secret and no one may demand to know his choice. Voting is secret: the booth protects the citizen's freedom of choice. No employer may demand proof of how someone voted."
+},
+{
+  "id": "si0510",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Dans l'école publique de Madame X, des enseignants volontaires organisent chaque soir une aide aux devoirs gratuite pour les élèves qui ont des difficultés, quelle que soit l'origine de leur famille. Quel principe cette aide illustre-t-elle ?",
+  "options": [
+    "Le droit de réserver l'aide aux élèves de nationalité française",
+    "L'obligation pour les parents de payer les enseignants volontaires",
+    "La liberté de l'école de refuser les élèves en difficulté",
+    "L'égalité des chances : aider chaque élève à réussir à l'école"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le droit de réserver l'aide aux élèves de nationalité française\nFR : Faux. La bonne réponse est D : L'égalité des chances : aider chaque élève à réussir à l'école. L'école publique vise l'égalité des chances : un soutien gratuit et ouvert à tous aide chaque élève à progresser.\n中：错误。正确答案是D：机会平等：帮助每个学生在学校成功。公立学校追求机会平等：免费且向所有人开放的辅导帮助每个学生进步。\n\n❌ B. L'obligation pour les parents de payer les enseignants volontaires\nFR : Faux. La bonne réponse est D : L'égalité des chances : aider chaque élève à réussir à l'école. L'école publique vise l'égalité des chances : un soutien gratuit et ouvert à tous aide chaque élève à progresser.\n中：错误。正确答案是D：机会平等：帮助每个学生在学校成功。公立学校追求机会平等：免费且向所有人开放的辅导帮助每个学生进步。\n\n❌ C. La liberté de l'école de refuser les élèves en difficulté\nFR : Faux. La bonne réponse est D : L'égalité des chances : aider chaque élève à réussir à l'école. L'école publique vise l'égalité des chances : un soutien gratuit et ouvert à tous aide chaque élève à progresser.\n中：错误。正确答案是D：机会平等：帮助每个学生在学校成功。公立学校追求机会平等：免费且向所有人开放的辅导帮助每个学生进步。\n\n✅ D. L'égalité des chances : aider chaque élève à réussir à l'école\nFR : Correct ! L'école publique vise l'égalité des chances : un soutien gratuit et ouvert à tous aide chaque élève à progresser.\n中：正确！公立学校追求机会平等：免费且向所有人开放的辅导帮助每个学生进步。",
+  "question_zh": "在X女士的公立学校，志愿教师每晚为有困难的学生组织免费作业辅导，不论其家庭出身。这种帮助体现了什么原则？",
+  "question_en": "At Ms X's public school, volunteer teachers run free homework help every evening for pupils who are struggling, whatever their family background. Which principle does this help illustrate?",
+  "options_zh": [
+    "有权把帮助保留给法国国籍学生",
+    "家长有义务向志愿教师付费",
+    "学校有权拒绝有困难的学生",
+    "机会平等：帮助每个学生在学校成功"
+  ],
+  "options_en": [
+    "The right to reserve help for pupils of French nationality",
+    "Parents' obligation to pay the volunteer teachers",
+    "The school's freedom to refuse pupils who are struggling",
+    "Equal opportunities: helping every pupil succeed at school"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Equal opportunities: helping every pupil succeed at school. Public schools aim for equal opportunities: free support open to all helps every pupil progress.\n\nB) ❌\nEN: Wrong. The correct answer is D: Equal opportunities: helping every pupil succeed at school. Public schools aim for equal opportunities: free support open to all helps every pupil progress.\n\nC) ❌\nEN: Wrong. The correct answer is D: Equal opportunities: helping every pupil succeed at school. Public schools aim for equal opportunities: free support open to all helps every pupil progress.\n\nD) ✅\nEN: Correct! Public schools aim for equal opportunities: free support open to all helps every pupil progress."
+},
+{
+  "id": "si0511",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Pendant une forte canicule, la mairie de Monsieur Z appelle chaque jour les personnes âgées isolées inscrites sur un registre communal pour vérifier qu'elles vont bien et boire suffisamment. Quel principe cette action illustre-t-elle ?",
+  "options": [
+    "La laïcité, car la mairie doit rester neutre en matière de religion",
+    "La liberté d'expression des personnes âgées de la commune",
+    "La fraternité et la solidarité envers les personnes vulnérables",
+    "L'égalité entre les femmes et les hommes dans la commune"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La laïcité, car la mairie doit rester neutre en matière de religion\nFR : Faux. La bonne réponse est C : La fraternité et la solidarité envers les personnes vulnérables. Veiller sur les personnes âgées isolées pendant la canicule, c'est la solidarité concrète : la fraternité en action.\n中：错误。正确答案是C：对弱势群体的博爱与团结。在酷暑中关心独居老人，是具体的团结互助：博爱的实际行动。\n\n❌ B. La liberté d'expression des personnes âgées de la commune\nFR : Faux. La bonne réponse est C : La fraternité et la solidarité envers les personnes vulnérables. Veiller sur les personnes âgées isolées pendant la canicule, c'est la solidarité concrète : la fraternité en action.\n中：错误。正确答案是C：对弱势群体的博爱与团结。在酷暑中关心独居老人，是具体的团结互助：博爱的实际行动。\n\n✅ C. La fraternité et la solidarité envers les personnes vulnérables\nFR : Correct ! Veiller sur les personnes âgées isolées pendant la canicule, c'est la solidarité concrète : la fraternité en action.\n中：正确！在酷暑中关心独居老人，是具体的团结互助：博爱的实际行动。\n\n❌ D. L'égalité entre les femmes et les hommes dans la commune\nFR : Faux. La bonne réponse est C : La fraternité et la solidarité envers les personnes vulnérables. Veiller sur les personnes âgées isolées pendant la canicule, c'est la solidarité concrète : la fraternité en action.\n中：错误。正确答案是C：对弱势群体的博爱与团结。在酷暑中关心独居老人，是具体的团结互助：博爱的实际行动。",
+  "question_zh": "酷暑期间，Z先生所在市镇的市政厅每天给登记在市镇名册上的独居老人打电话，确认他们安好并喝足够的水。这一行动体现了什么原则？",
+  "question_en": "During a severe heatwave, Mr Z's town hall calls isolated elderly people registered on a municipal list every day to check they are well and drinking enough. Which principle does this action illustrate?",
+  "options_zh": [
+    "世俗原则，因为市政厅在宗教上须保持中立",
+    "本市老年人的言论自由",
+    "对弱势群体的博爱与团结",
+    "本市男女平等"
+  ],
+  "options_en": [
+    "Secularism, because the town hall must remain neutral on religion",
+    "Freedom of expression of the town's elderly people",
+    "Fraternity and solidarity towards vulnerable people",
+    "Equality between women and men in the town"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Fraternity and solidarity towards vulnerable people. Looking after isolated elderly people during a heatwave is concrete solidarity: fraternity in action.\n\nB) ❌\nEN: Wrong. The correct answer is C: Fraternity and solidarity towards vulnerable people. Looking after isolated elderly people during a heatwave is concrete solidarity: fraternity in action.\n\nC) ✅\nEN: Correct! Looking after isolated elderly people during a heatwave is concrete solidarity: fraternity in action.\n\nD) ❌\nEN: Wrong. The correct answer is C: Fraternity and solidarity towards vulnerable people. Looking after isolated elderly people during a heatwave is concrete solidarity: fraternity in action."
+},
+{
+  "id": "si0512",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X passe un concours de la fonction publique où les copies écrites sont anonymes et où le classement dépend uniquement des notes obtenues aux épreuves. Quel principe cette organisation garantit-elle ?",
+  "options": [
+    "L'égalité d'accès aux emplois publics selon les capacités et le mérite",
+    "Le droit des élus de choisir librement les fonctionnaires de leur commune",
+    "La priorité donnée aux candidats qui connaissent déjà un fonctionnaire",
+    "L'obligation de réserver les postes aux candidats d'une même région"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'égalité d'accès aux emplois publics selon les capacités et le mérite\nFR : Correct ! L'accès aux emplois publics se fait par concours, selon les capacités : c'est l'égalité, sans favoritisme.\n中：正确！公共职位通过考试按能力获得：这是平等，不搞裙带关系。\n\n❌ B. Le droit des élus de choisir librement les fonctionnaires de leur commune\nFR : Faux. La bonne réponse est A : L'égalité d'accès aux emplois publics selon les capacités et le mérite. L'accès aux emplois publics se fait par concours, selon les capacités : c'est l'égalité, sans favoritisme.\n中：错误。正确答案是A：按能力和成绩平等获得公共职位。公共职位通过考试按能力获得：这是平等，不搞裙带关系。\n\n❌ C. La priorité donnée aux candidats qui connaissent déjà un fonctionnaire\nFR : Faux. La bonne réponse est A : L'égalité d'accès aux emplois publics selon les capacités et le mérite. L'accès aux emplois publics se fait par concours, selon les capacités : c'est l'égalité, sans favoritisme.\n中：错误。正确答案是A：按能力和成绩平等获得公共职位。公共职位通过考试按能力获得：这是平等，不搞裙带关系。\n\n❌ D. L'obligation de réserver les postes aux candidats d'une même région\nFR : Faux. La bonne réponse est A : L'égalité d'accès aux emplois publics selon les capacités et le mérite. L'accès aux emplois publics se fait par concours, selon les capacités : c'est l'égalité, sans favoritisme.\n中：错误。正确答案是A：按能力和成绩平等获得公共职位。公共职位通过考试按能力获得：这是平等，不搞裙带关系。",
+  "question_zh": "X女士参加公务员考试，笔试试卷匿名，排名仅取决于考试成绩。这种组织方式保障了什么原则？",
+  "question_en": "Ms X sits a civil service competitive exam where written papers are anonymous and ranking depends only on the marks obtained. Which principle does this organisation guarantee?",
+  "options_zh": [
+    "按能力和成绩平等获得公共职位",
+    "当选官员有权自由挑选本市公务员",
+    "优先录取已经认识公务员的考生",
+    "必须把职位保留给同一地区的考生"
+  ],
+  "options_en": [
+    "Equal access to public jobs according to ability and merit",
+    "Elected officials' right to freely choose their town's civil servants",
+    "Priority for candidates who already know a civil servant",
+    "The obligation to reserve posts for candidates from the same region"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Access to public jobs is by competitive exam, according to ability: this is equality, without favouritism.\n\nB) ❌\nEN: Wrong. The correct answer is A: Equal access to public jobs according to ability and merit. Access to public jobs is by competitive exam, according to ability: this is equality, without favouritism.\n\nC) ❌\nEN: Wrong. The correct answer is A: Equal access to public jobs according to ability and merit. Access to public jobs is by competitive exam, according to ability: this is equality, without favouritism.\n\nD) ❌\nEN: Wrong. The correct answer is A: Equal access to public jobs according to ability and merit. Access to public jobs is by competitive exam, according to ability: this is equality, without favouritism."
+},
+{
+  "id": "si0528",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, locataire d'un appartement, veut repeindre le salon en bleu clair sans modifier les murs, mais son propriétaire exige son autorisation écrite et menace de la faire expulser. Que dit la loi ?",
+  "options": [
+    "Madame X doit repeindre dans la couleur choisie par le propriétaire",
+    "La locataire peut faire des aménagements qui ne transforment pas le logement, comme repeindre",
+    "Madame X doit obtenir l'autorisation écrite du propriétaire pour repeindre",
+    "Le propriétaire peut l'expulser immédiatement pour un changement de couleur"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Madame X doit repeindre dans la couleur choisie par le propriétaire\nFR : Faux. La bonne réponse est B : La locataire peut faire des aménagements qui ne transforment pas le logement, comme repeindre. Le locataire peut aménager le logement sans le transformer : repeindre est permis. Les gros travaux de transformation, eux, demandent l'accord écrit du propriétaire.\n中：错误。正确答案是B：租客可以做不改变住房结构的布置，如刷墙。租客可以在不改变结构的情况下布置住房：刷墙是允许的。大的改造工程则需要房东书面同意。\n\n✅ B. La locataire peut faire des aménagements qui ne transforment pas le logement, comme repeindre\nFR : Correct ! Le locataire peut aménager le logement sans le transformer : repeindre est permis. Les gros travaux de transformation, eux, demandent l'accord écrit du propriétaire.\n中：正确！租客可以在不改变结构的情况下布置住房：刷墙是允许的。大的改造工程则需要房东书面同意。\n\n❌ C. Madame X doit obtenir l'autorisation écrite du propriétaire pour repeindre\nFR : Faux. La bonne réponse est B : La locataire peut faire des aménagements qui ne transforment pas le logement, comme repeindre. Le locataire peut aménager le logement sans le transformer : repeindre est permis. Les gros travaux de transformation, eux, demandent l'accord écrit du propriétaire.\n中：错误。正确答案是B：租客可以做不改变住房结构的布置，如刷墙。租客可以在不改变结构的情况下布置住房：刷墙是允许的。大的改造工程则需要房东书面同意。\n\n❌ D. Le propriétaire peut l'expulser immédiatement pour un changement de couleur\nFR : Faux. La bonne réponse est B : La locataire peut faire des aménagements qui ne transforment pas le logement, comme repeindre. Le locataire peut aménager le logement sans le transformer : repeindre est permis. Les gros travaux de transformation, eux, demandent l'accord écrit du propriétaire.\n中：错误。正确答案是B：租客可以做不改变住房结构的布置，如刷墙。租客可以在不改变结构的情况下布置住房：刷墙是允许的。大的改造工程则需要房东书面同意。",
+  "question_zh": "X女士租了一套公寓，想把客厅刷成浅蓝色而不改动墙体，但房东要求书面许可并威胁驱逐她。法律怎么说？",
+  "question_en": "Ms X, who rents a flat, wants to repaint the living room light blue without altering the walls, but her landlord demands written permission and threatens to evict her. What does the law say?",
+  "options_zh": [
+    "X女士必须刷成房东选择的颜色",
+    "租客可以做不改变住房结构的布置，如刷墙",
+    "X女士刷墙必须获得房东书面许可",
+    "房东可以因改颜色立即驱逐她"
+  ],
+  "options_en": [
+    "Ms X must repaint in the colour chosen by the landlord",
+    "The tenant may make improvements that do not transform the dwelling, such as repainting",
+    "Ms X must obtain the landlord's written permission to repaint",
+    "The landlord may evict her immediately for a change of colour"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The tenant may make improvements that do not transform the dwelling, such as repainting. The tenant may decorate the dwelling without transforming it: repainting is allowed. Major transformation work requires the landlord's written agreement.\n\nB) ✅\nEN: Correct! The tenant may decorate the dwelling without transforming it: repainting is allowed. Major transformation work requires the landlord's written agreement.\n\nC) ❌\nEN: Wrong. The correct answer is B: The tenant may make improvements that do not transform the dwelling, such as repainting. The tenant may decorate the dwelling without transforming it: repainting is allowed. Major transformation work requires the landlord's written agreement.\n\nD) ❌\nEN: Wrong. The correct answer is B: The tenant may make improvements that do not transform the dwelling, such as repainting. The tenant may decorate the dwelling without transforming it: repainting is allowed. Major transformation work requires the landlord's written agreement."
+},
+{
+  "id": "si0529",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Pour louer un appartement à Monsieur Z, une agence immobilière lui demande son casier judiciaire, un relevé de son compte bancaire et une photographie d'identité supplémentaire. Que dit la loi sur ces documents ?",
+  "options": [
+    "L'agence peut les demander uniquement aux candidats étrangers",
+    "L'agence peut demander tous les documents qu'elle souhaite au candidat",
+    "Ces documents font partie de la liste des pièces interdites pour un dossier de location",
+    "Monsieur Z doit fournir ces documents s'il veut vraiment l'appartement"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'agence peut les demander uniquement aux candidats étrangers\nFR : Faux. La bonne réponse est C : Ces documents font partie de la liste des pièces interdites pour un dossier de location. La liste des justificatifs exigibles d'un candidat locataire est limitée par la loi : casier judiciaire et relevés bancaires, par exemple, sont interdits.\n中：错误。正确答案是C：这些文件属于租房档案禁止索要的文件清单。法律限制可向租房申请人索要的证明清单：例如无犯罪记录和银行流水是禁止索要的。\n\n❌ B. L'agence peut demander tous les documents qu'elle souhaite au candidat\nFR : Faux. La bonne réponse est C : Ces documents font partie de la liste des pièces interdites pour un dossier de location. La liste des justificatifs exigibles d'un candidat locataire est limitée par la loi : casier judiciaire et relevés bancaires, par exemple, sont interdits.\n中：错误。正确答案是C：这些文件属于租房档案禁止索要的文件清单。法律限制可向租房申请人索要的证明清单：例如无犯罪记录和银行流水是禁止索要的。\n\n✅ C. Ces documents font partie de la liste des pièces interdites pour un dossier de location\nFR : Correct ! La liste des justificatifs exigibles d'un candidat locataire est limitée par la loi : casier judiciaire et relevés bancaires, par exemple, sont interdits.\n中：正确！法律限制可向租房申请人索要的证明清单：例如无犯罪记录和银行流水是禁止索要的。\n\n❌ D. Monsieur Z doit fournir ces documents s'il veut vraiment l'appartement\nFR : Faux. La bonne réponse est C : Ces documents font partie de la liste des pièces interdites pour un dossier de location. La liste des justificatifs exigibles d'un candidat locataire est limitée par la loi : casier judiciaire et relevés bancaires, par exemple, sont interdits.\n中：错误。正确答案是C：这些文件属于租房档案禁止索要的文件清单。法律限制可向租房申请人索要的证明清单：例如无犯罪记录和银行流水是禁止索要的。",
+  "question_zh": "为把一套公寓租给Z先生，一家房产中介向他索要无犯罪记录、银行账户流水和一张额外证件照。法律对这些文件怎么说？",
+  "question_en": "To rent a flat to Mr Z, an estate agency asks him for his criminal record, a bank statement and an extra identity photograph. What does the law say about these documents?",
+  "options_zh": [
+    "中介只能向外国申请人索要这些文件",
+    "中介可以向申请人索要它想要的任何文件",
+    "这些文件属于租房档案禁止索要的文件清单",
+    "Z先生如果真的想要这套公寓就必须提供这些文件"
+  ],
+  "options_en": [
+    "The agency may ask for them only from foreign applicants",
+    "The agency may ask the applicant for any documents it wishes",
+    "These documents are on the list of documents prohibited for a rental file",
+    "Mr Z must provide these documents if he really wants the flat"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: These documents are on the list of documents prohibited for a rental file. The list of documents that may be required from a prospective tenant is limited by law: criminal records and bank statements, for example, are prohibited.\n\nB) ❌\nEN: Wrong. The correct answer is C: These documents are on the list of documents prohibited for a rental file. The list of documents that may be required from a prospective tenant is limited by law: criminal records and bank statements, for example, are prohibited.\n\nC) ✅\nEN: Correct! The list of documents that may be required from a prospective tenant is limited by law: criminal records and bank statements, for example, are prohibited.\n\nD) ❌\nEN: Wrong. The correct answer is C: These documents are on the list of documents prohibited for a rental file. The list of documents that may be required from a prospective tenant is limited by law: criminal records and bank statements, for example, are prohibited."
+},
+{
+  "id": "si0530",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Madame X veut obtenir la copie intégrale de l'acte de naissance de sa voisine, née il y a trente ans, pour préparer une fête surprise dans son immeuble. Que lui répondra le service d'état civil de la mairie ?",
+  "options": [
+    "Il lui remettra la copie intégrale sans aucune vérification d'identité",
+    "Il lui demandera de payer une amende pour cette demande interdite",
+    "Il lui remettra l'acte uniquement si la voisine est absente de la commune",
+    "Il refusera : la copie intégrale est réservée à la personne concernée et à ses proches parents"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il lui remettra la copie intégrale sans aucune vérification d'identité\nFR : Faux. La bonne réponse est D : Il refusera : la copie intégrale est réservée à la personne concernée et à ses proches parents. La copie intégrale d'un acte de naissance de moins de 75 ans est réservée à l'intéressé, à sa famille proche et à certains professionnels : c'est la protection de la vie privée.\n中：错误。正确答案是D：会拒绝：完整副本只保留给当事人及其近亲属。75年以内的完整出生证明副本只保留给当事人、近亲属和某些专业人员：这是保护隐私。\n\n❌ B. Il lui demandera de payer une amende pour cette demande interdite\nFR : Faux. La bonne réponse est D : Il refusera : la copie intégrale est réservée à la personne concernée et à ses proches parents. La copie intégrale d'un acte de naissance de moins de 75 ans est réservée à l'intéressé, à sa famille proche et à certains professionnels : c'est la protection de la vie privée.\n中：错误。正确答案是D：会拒绝：完整副本只保留给当事人及其近亲属。75年以内的完整出生证明副本只保留给当事人、近亲属和某些专业人员：这是保护隐私。\n\n❌ C. Il lui remettra l'acte uniquement si la voisine est absente de la commune\nFR : Faux. La bonne réponse est D : Il refusera : la copie intégrale est réservée à la personne concernée et à ses proches parents. La copie intégrale d'un acte de naissance de moins de 75 ans est réservée à l'intéressé, à sa famille proche et à certains professionnels : c'est la protection de la vie privée.\n中：错误。正确答案是D：会拒绝：完整副本只保留给当事人及其近亲属。75年以内的完整出生证明副本只保留给当事人、近亲属和某些专业人员：这是保护隐私。\n\n✅ D. Il refusera : la copie intégrale est réservée à la personne concernée et à ses proches parents\nFR : Correct ! La copie intégrale d'un acte de naissance de moins de 75 ans est réservée à l'intéressé, à sa famille proche et à certains professionnels : c'est la protection de la vie privée.\n中：正确！75年以内的完整出生证明副本只保留给当事人、近亲属和某些专业人员：这是保护隐私。",
+  "question_zh": "X女士想取得邻居的完整出生证明副本，邻居三十年前出生，她想为大楼准备惊喜派对。市政厅户籍部门会如何答复她？",
+  "question_en": "Ms X wants to obtain the full copy of her neighbour's birth certificate, the neighbour having been born thirty years ago, to prepare a surprise party in her building. What will the town hall registry office reply?",
+  "options_zh": [
+    "不核查身份就把完整副本交给她",
+    "会要求她为这一被禁止的申请缴纳罚款",
+    "只有邻居不在本市时才把证明交给她",
+    "会拒绝：完整副本只保留给当事人及其近亲属"
+  ],
+  "options_en": [
+    "It will give her the full copy without any identity check",
+    "It will ask her to pay a fine for this prohibited request",
+    "It will give her the certificate only if the neighbour is away from the town",
+    "It will refuse: the full copy is reserved for the person concerned and close relatives"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It will refuse: the full copy is reserved for the person concerned and close relatives. The full copy of a birth certificate less than 75 years old is reserved for the person concerned, close family and certain professionals: this protects privacy.\n\nB) ❌\nEN: Wrong. The correct answer is D: It will refuse: the full copy is reserved for the person concerned and close relatives. The full copy of a birth certificate less than 75 years old is reserved for the person concerned, close family and certain professionals: this protects privacy.\n\nC) ❌\nEN: Wrong. The correct answer is D: It will refuse: the full copy is reserved for the person concerned and close relatives. The full copy of a birth certificate less than 75 years old is reserved for the person concerned, close family and certain professionals: this protects privacy.\n\nD) ✅\nEN: Correct! The full copy of a birth certificate less than 75 years old is reserved for the person concerned, close family and certain professionals: this protects privacy."
+},
+{
+  "id": "si0531",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z est en arrêt de travail pour maladie depuis lundi matin et son médecin lui a remis les volets de l'arrêt de travail à transmettre à son employeur et à sa caisse d'assurance maladie. Dans quel délai doit-il les envoyer ?",
+  "options": [
+    "Dans un délai d'un mois après sa guérison complète",
+    "Uniquement le jour de sa reprise du travail dans l'entreprise",
+    "Dans un délai de 48 heures à compter du début de l'arrêt",
+    "Il n'a rien à envoyer, car le médecin s'occupe de toutes les démarches"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Dans un délai d'un mois après sa guérison complète\nFR : Faux. La bonne réponse est C : Dans un délai de 48 heures à compter du début de l'arrêt. Le salarié doit transmettre son arrêt de travail à son employeur et à sa caisse dans les 48 heures pour justifier son absence et ouvrir ses droits.\n中：错误。正确答案是C：自停工开始起48小时内。员工必须在48小时内把停工证明交给雇主和医疗保险机构，以证明缺勤并开启权利。\n\n❌ B. Uniquement le jour de sa reprise du travail dans l'entreprise\nFR : Faux. La bonne réponse est C : Dans un délai de 48 heures à compter du début de l'arrêt. Le salarié doit transmettre son arrêt de travail à son employeur et à sa caisse dans les 48 heures pour justifier son absence et ouvrir ses droits.\n中：错误。正确答案是C：自停工开始起48小时内。员工必须在48小时内把停工证明交给雇主和医疗保险机构，以证明缺勤并开启权利。\n\n✅ C. Dans un délai de 48 heures à compter du début de l'arrêt\nFR : Correct ! Le salarié doit transmettre son arrêt de travail à son employeur et à sa caisse dans les 48 heures pour justifier son absence et ouvrir ses droits.\n中：正确！员工必须在48小时内把停工证明交给雇主和医疗保险机构，以证明缺勤并开启权利。\n\n❌ D. Il n'a rien à envoyer, car le médecin s'occupe de toutes les démarches\nFR : Faux. La bonne réponse est C : Dans un délai de 48 heures à compter du début de l'arrêt. Le salarié doit transmettre son arrêt de travail à son employeur et à sa caisse dans les 48 heures pour justifier son absence et ouvrir ses droits.\n中：错误。正确答案是C：自停工开始起48小时内。员工必须在48小时内把停工证明交给雇主和医疗保险机构，以证明缺勤并开启权利。",
+  "question_zh": "Z先生自周一上午起因病停工，医生给了他停工证明的各联，要转交雇主和医疗保险机构。他必须在什么期限内寄出？",
+  "question_en": "Mr Z has been on sick leave since Monday morning and his doctor gave him the sections of the sick note to send to his employer and health insurance fund. Within what time must he send them?",
+  "options_zh": [
+    "完全康复后一个月内",
+    "只在他回企业复工当天",
+    "自停工开始起48小时内",
+    "他什么都不用寄，因为医生会处理全部手续"
+  ],
+  "options_en": [
+    "Within one month after his full recovery",
+    "Only on the day he returns to work at the company",
+    "Within 48 hours from the start of the leave",
+    "He has nothing to send, because the doctor handles all the procedures"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Within 48 hours from the start of the leave. The employee must send the sick note to the employer and health fund within 48 hours to justify the absence and open entitlement.\n\nB) ❌\nEN: Wrong. The correct answer is C: Within 48 hours from the start of the leave. The employee must send the sick note to the employer and health fund within 48 hours to justify the absence and open entitlement.\n\nC) ✅\nEN: Correct! The employee must send the sick note to the employer and health fund within 48 hours to justify the absence and open entitlement.\n\nD) ❌\nEN: Wrong. The correct answer is C: Within 48 hours from the start of the leave. The employee must send the sick note to the employer and health fund within 48 hours to justify the absence and open entitlement."
+},
+{
+  "id": "si0532",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "À la fin de son contrat de travail, Madame X demande à son employeur les documents de fin de contrat, mais celui-ci refuse en disant qu'elle n'en aura pas besoin pour la suite. Que dit la loi ?",
+  "options": [
+    "L'employeur doit remettre notamment le certificat de travail et l'attestation France Travail",
+    "Ces documents sont réservés aux salariés licenciés pour faute grave",
+    "L'employeur peut refuser si Madame X a trouvé un autre emploi",
+    "Madame X doit payer ces documents à son ancien employeur"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'employeur doit remettre notamment le certificat de travail et l'attestation France Travail\nFR : Correct ! À la fin du contrat, l'employeur remet obligatoirement le certificat de travail, le solde de tout compte et l'attestation France Travail, utiles pour les droits au chômage.\n中：正确！合同结束时，雇主必须交付工作证明、全部结算单和法国就业局证明，这些对失业权利有用。\n\n❌ B. Ces documents sont réservés aux salariés licenciés pour faute grave\nFR : Faux. La bonne réponse est A : L'employeur doit remettre notamment le certificat de travail et l'attestation France Travail. À la fin du contrat, l'employeur remet obligatoirement le certificat de travail, le solde de tout compte et l'attestation France Travail, utiles pour les droits au chômage.\n中：错误。正确答案是A：雇主必须交付工作证明和法国就业局证明等文件。合同结束时，雇主必须交付工作证明、全部结算单和法国就业局证明，这些对失业权利有用。\n\n❌ C. L'employeur peut refuser si Madame X a trouvé un autre emploi\nFR : Faux. La bonne réponse est A : L'employeur doit remettre notamment le certificat de travail et l'attestation France Travail. À la fin du contrat, l'employeur remet obligatoirement le certificat de travail, le solde de tout compte et l'attestation France Travail, utiles pour les droits au chômage.\n中：错误。正确答案是A：雇主必须交付工作证明和法国就业局证明等文件。合同结束时，雇主必须交付工作证明、全部结算单和法国就业局证明，这些对失业权利有用。\n\n❌ D. Madame X doit payer ces documents à son ancien employeur\nFR : Faux. La bonne réponse est A : L'employeur doit remettre notamment le certificat de travail et l'attestation France Travail. À la fin du contrat, l'employeur remet obligatoirement le certificat de travail, le solde de tout compte et l'attestation France Travail, utiles pour les droits au chômage.\n中：错误。正确答案是A：雇主必须交付工作证明和法国就业局证明等文件。合同结束时，雇主必须交付工作证明、全部结算单和法国就业局证明，这些对失业权利有用。",
+  "question_zh": "劳动合同结束时，X女士向雇主索要离职文件，但雇主拒绝，说她以后用不着。法律怎么说？",
+  "question_en": "At the end of her employment contract, Ms X asks her employer for the end-of-contract documents, but he refuses, saying she will not need them. What does the law say?",
+  "options_zh": [
+    "雇主必须交付工作证明和法国就业局证明等文件",
+    "这些文件只保留给因严重过错被解雇的员工",
+    "如果X女士已找到另一份工作，雇主可以拒绝",
+    "X女士必须向原雇主购买这些文件"
+  ],
+  "options_en": [
+    "The employer must provide, in particular, the work certificate and the France Travail certificate",
+    "These documents are reserved for employees dismissed for serious misconduct",
+    "The employer may refuse if Ms X has found another job",
+    "Ms X must pay her former employer for these documents"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! At the end of the contract, the employer must provide the work certificate, final settlement and France Travail certificate, which are needed for unemployment rights.\n\nB) ❌\nEN: Wrong. The correct answer is A: The employer must provide, in particular, the work certificate and the France Travail certificate. At the end of the contract, the employer must provide the work certificate, final settlement and France Travail certificate, which are needed for unemployment rights.\n\nC) ❌\nEN: Wrong. The correct answer is A: The employer must provide, in particular, the work certificate and the France Travail certificate. At the end of the contract, the employer must provide the work certificate, final settlement and France Travail certificate, which are needed for unemployment rights.\n\nD) ❌\nEN: Wrong. The correct answer is A: The employer must provide, in particular, the work certificate and the France Travail certificate. At the end of the contract, the employer must provide the work certificate, final settlement and France Travail certificate, which are needed for unemployment rights."
+},
+{
+  "id": "si0533",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z travaille dans un magasin et son employeur veut le faire travailler sept jours sur sept pendant tout le mois de décembre, sans aucun jour de repos hebdomadaire. Que dit la loi sur cette organisation du travail ?",
+  "options": [
+    "C'est légal uniquement dans les magasins des grandes villes",
+    "Monsieur Z doit accepter, car décembre est un mois de fêtes",
+    "C'est légal si Monsieur Z reçoit une prime de fin d'année",
+    "C'est interdit : chaque salarié a droit à un repos hebdomadaire"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. C'est légal uniquement dans les magasins des grandes villes\nFR : Faux. La bonne réponse est D : C'est interdit : chaque salarié a droit à un repos hebdomadaire. Le repos hebdomadaire est un droit du salarié : on ne peut pas travailler sept jours sur sept sans jour de repos, même en période de fêtes.\n中：错误。正确答案是D：这是禁止的：每个员工都有每周休息的权利。每周休息是员工的权利：即使在节日期间，也不能一周七天工作而无休息日。\n\n❌ B. Monsieur Z doit accepter, car décembre est un mois de fêtes\nFR : Faux. La bonne réponse est D : C'est interdit : chaque salarié a droit à un repos hebdomadaire. Le repos hebdomadaire est un droit du salarié : on ne peut pas travailler sept jours sur sept sans jour de repos, même en période de fêtes.\n中：错误。正确答案是D：这是禁止的：每个员工都有每周休息的权利。每周休息是员工的权利：即使在节日期间，也不能一周七天工作而无休息日。\n\n❌ C. C'est légal si Monsieur Z reçoit une prime de fin d'année\nFR : Faux. La bonne réponse est D : C'est interdit : chaque salarié a droit à un repos hebdomadaire. Le repos hebdomadaire est un droit du salarié : on ne peut pas travailler sept jours sur sept sans jour de repos, même en période de fêtes.\n中：错误。正确答案是D：这是禁止的：每个员工都有每周休息的权利。每周休息是员工的权利：即使在节日期间，也不能一周七天工作而无休息日。\n\n✅ D. C'est interdit : chaque salarié a droit à un repos hebdomadaire\nFR : Correct ! Le repos hebdomadaire est un droit du salarié : on ne peut pas travailler sept jours sur sept sans jour de repos, même en période de fêtes.\n中：正确！每周休息是员工的权利：即使在节日期间，也不能一周七天工作而无休息日。",
+  "question_zh": "Z先生在一家商店工作，雇主想让他在整个12月每周工作七天，没有任何每周休息日。法律对这种工作安排怎么说？",
+  "question_en": "Mr Z works in a shop and his employer wants him to work seven days a week throughout December, with no weekly rest day. What does the law say about this work organisation?",
+  "options_zh": [
+    "这只在大城市的商店合法",
+    "Z先生必须接受，因为12月是节日月份",
+    "如果Z先生收到年终奖，这是合法的",
+    "这是禁止的：每个员工都有每周休息的权利"
+  ],
+  "options_en": [
+    "It is legal only in shops in large cities",
+    "Mr Z must accept, because December is a festive month",
+    "It is legal if Mr Z receives an end-of-year bonus",
+    "It is prohibited: every employee is entitled to weekly rest"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It is prohibited: every employee is entitled to weekly rest. Weekly rest is an employee's right: no one may work seven days a week without a rest day, even during the festive period.\n\nB) ❌\nEN: Wrong. The correct answer is D: It is prohibited: every employee is entitled to weekly rest. Weekly rest is an employee's right: no one may work seven days a week without a rest day, even during the festive period.\n\nC) ❌\nEN: Wrong. The correct answer is D: It is prohibited: every employee is entitled to weekly rest. Weekly rest is an employee's right: no one may work seven days a week without a rest day, even during the festive period.\n\nD) ✅\nEN: Correct! Weekly rest is an employee's right: no one may work seven days a week without a rest day, even during the festive period."
+},
+{
+  "id": "si0534",
+  "type": "carte multi",
+  "category": "Mises en situation",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Un dimanche soir, Madame X sort des urgences avec une ordonnance pour un médicament indispensable à prendre le soir même, mais toutes les pharmacies de son quartier sont fermées. Que peut-elle faire ?",
+  "options": [
+    "Attendre le lundi matin, car aucune pharmacie n'est ouverte le dimanche",
+    "Demander le médicament à un voisin qui suit le même traitement",
+    "Chercher la pharmacie de garde, qui assure le service en dehors des horaires habituels",
+    "Retourner aux urgences pour demander au médecin de changer l'ordonnance"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Attendre le lundi matin, car aucune pharmacie n'est ouverte le dimanche\nFR : Faux. La bonne réponse est C : Chercher la pharmacie de garde, qui assure le service en dehors des horaires habituels. La pharmacie de garde assure la continuité de l'accès aux médicaments la nuit, le dimanche et les jours fériés.\n中：错误。正确答案是C：寻找值班药房，它在常规时间外提供服务。值班药房保障夜间、周日和节假日持续获得药物。\n\n❌ B. Demander le médicament à un voisin qui suit le même traitement\nFR : Faux. La bonne réponse est C : Chercher la pharmacie de garde, qui assure le service en dehors des horaires habituels. La pharmacie de garde assure la continuité de l'accès aux médicaments la nuit, le dimanche et les jours fériés.\n中：错误。正确答案是C：寻找值班药房，它在常规时间外提供服务。值班药房保障夜间、周日和节假日持续获得药物。\n\n✅ C. Chercher la pharmacie de garde, qui assure le service en dehors des horaires habituels\nFR : Correct ! La pharmacie de garde assure la continuité de l'accès aux médicaments la nuit, le dimanche et les jours fériés.\n中：正确！值班药房保障夜间、周日和节假日持续获得药物。\n\n❌ D. Retourner aux urgences pour demander au médecin de changer l'ordonnance\nFR : Faux. La bonne réponse est C : Chercher la pharmacie de garde, qui assure le service en dehors des horaires habituels. La pharmacie de garde assure la continuité de l'accès aux médicaments la nuit, le dimanche et les jours fériés.\n中：错误。正确答案是C：寻找值班药房，它在常规时间外提供服务。值班药房保障夜间、周日和节假日持续获得药物。",
+  "question_zh": "一个周日晚上，X女士从急诊出来，拿着当晚必须服用的必需药物处方，但她街区的所有药房都关门了。她可以怎么做？",
+  "question_en": "On a Sunday evening, Ms X leaves the emergency department with a prescription for essential medicine to take that same evening, but all pharmacies in her neighbourhood are closed. What can she do?",
+  "options_zh": [
+    "等到周一早上，因为周日没有药房开门",
+    "向服用同种药物的邻居要药",
+    "寻找值班药房，它在常规时间外提供服务",
+    "回急诊请医生更改处方"
+  ],
+  "options_en": [
+    "Wait until Monday morning, because no pharmacy is open on Sunday",
+    "Ask a neighbour taking the same treatment for the medicine",
+    "Find the on-duty pharmacy, which provides service outside normal hours",
+    "Go back to emergencies to ask the doctor to change the prescription"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Find the on-duty pharmacy, which provides service outside normal hours. The on-duty pharmacy ensures continued access to medicines at night, on Sundays and on public holidays.\n\nB) ❌\nEN: Wrong. The correct answer is C: Find the on-duty pharmacy, which provides service outside normal hours. The on-duty pharmacy ensures continued access to medicines at night, on Sundays and on public holidays.\n\nC) ✅\nEN: Correct! The on-duty pharmacy ensures continued access to medicines at night, on Sundays and on public holidays.\n\nD) ❌\nEN: Wrong. The correct answer is C: Find the on-duty pharmacy, which provides service outside normal hours. The on-duty pharmacy ensures continued access to medicines at night, on Sundays and on public holidays."
+}
 ]
 
 // ------------------------------------------------------------------
