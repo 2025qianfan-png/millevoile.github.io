@@ -655,7 +655,10 @@ if (promoVideoEl) {
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      setFloating(!entry.isIntersecting && entry.boundingClientRect.top < 0 && !dismissed);
+      // Règle : dès que l'emplacement d'origine n'est plus à l'écran
+      // (défilement vers le bas OU vers le haut), la vidéo suit en
+      // fenêtre flottante ; dès qu'il redevient visible, elle y retourne.
+      setFloating(!entry.isIntersecting && !dismissed);
     }, { threshold: 0 }).observe(vpSlot);
   }
 

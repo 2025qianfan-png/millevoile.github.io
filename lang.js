@@ -2005,7 +2005,7 @@
     'use strict';
     try {
         var path = (window.location.pathname || '').toLowerCase();
-        if (path !== '/' && path !== '/index.html') return;
+        if (path !== '/' && path !== '/index.html' && path !== '') return;
         var standalone = (window.navigator && window.navigator.standalone) ||
             (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
                                    window.matchMedia('(display-mode: fullscreen)').matches));
@@ -2018,10 +2018,9 @@
             (window.matchMedia && window.matchMedia('(pointer: coarse)').matches &&
              window.matchMedia('(max-width: 820px)').matches);
         if (!isMobile) return;
-        try {
-            var dismissed = Number(localStorage.getItem('mvInstallDismissed') || 0);
-            if (dismissed && Date.now() - dismissed < 7 * 24 * 3600 * 1000) return;
-        } catch (e) {}
+        /* Pas de masquage persistant : sur la page d'accueil mobile,
+           le bouton doit toujours être visible (sauf app déjà installée).
+           Le × ne le cache que pour la visite en cours. */
 
         var TXT = {
             fr: { androidLabel: "Android · Installer l'application",
@@ -2128,7 +2127,7 @@
             var css = document.createElement('style');
             css.id = 'mv-install-css';
             css.textContent =
-                '#mv-install-wrap{position:fixed;right:14px;z-index:900;display:flex;align-items:center;gap:8px;' +
+                '#mv-install-wrap{position:fixed;left:14px;z-index:950;display:flex;align-items:center;gap:8px;' +
                 'bottom:calc(14px + env(safe-area-inset-bottom,0px))}' +
                 '#mv-install-btn{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 10px;' +
                 'background:linear-gradient(135deg,#004080,#0a5ab5);color:#fff;border:2px solid #ffd633;' +
@@ -2195,8 +2194,7 @@
             close.textContent = '×';
             close.setAttribute('aria-label', 'Fermer / 关闭 / Close');
             close.addEventListener('click', function () {
-                hide();
-                try { localStorage.setItem('mvInstallDismissed', String(Date.now())); } catch (e) {}
+                hide(); /* visite en cours uniquement, aucun masquage durable */
             });
             wrap.appendChild(btn);
             wrap.appendChild(close);
