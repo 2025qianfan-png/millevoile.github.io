@@ -10358,6 +10358,627 @@ const question_nat = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nB) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nC) ✅\nEN: Correct! The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nD) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources."
 }
+,
+{
+  "id": "in0138",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Contrairement aux députés, les sénateurs ne sont pas élus directement par tous les citoyens. Pour combien de temps sont-ils élus, et par qui ?",
+  "options": [
+    "Pour 5 ans, par tous les citoyens",
+    "Pour 7 ans, par le président de la République",
+    "À vie, par le Sénat lui-même",
+    "Pour 6 ans, par de grands électeurs (élus locaux et parlementaires)"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Pour 5 ans, par tous les citoyens\nFR : Faux. La bonne réponse est D : Pour 6 ans, par de grands électeurs (élus locaux et parlementaires). Sénateurs : mandat de 6 ans, suffrage universel indirect (grands électeurs), renouvelés par moitié tous les 3 ans. Députés : 5 ans, suffrage direct.\n中：错误。正确答案是D：6 年，由大选举人（地方民选代表和议员）选出。参议员任期 6 年，间接普选（grands électeurs 大选举人），每 3 年改选一半。议员任期 5 年，直接选举。\n\n❌ B. Pour 7 ans, par le président de la République\nFR : Faux. La bonne réponse est D : Pour 6 ans, par de grands électeurs (élus locaux et parlementaires). Sénateurs : mandat de 6 ans, suffrage universel indirect (grands électeurs), renouvelés par moitié tous les 3 ans. Députés : 5 ans, suffrage direct.\n中：错误。正确答案是D：6 年，由大选举人（地方民选代表和议员）选出。参议员任期 6 年，间接普选（grands électeurs 大选举人），每 3 年改选一半。议员任期 5 年，直接选举。\n\n❌ C. À vie, par le Sénat lui-même\nFR : Faux. La bonne réponse est D : Pour 6 ans, par de grands électeurs (élus locaux et parlementaires). Sénateurs : mandat de 6 ans, suffrage universel indirect (grands électeurs), renouvelés par moitié tous les 3 ans. Députés : 5 ans, suffrage direct.\n中：错误。正确答案是D：6 年，由大选举人（地方民选代表和议员）选出。参议员任期 6 年，间接普选（grands électeurs 大选举人），每 3 年改选一半。议员任期 5 年，直接选举。\n\n✅ D. Pour 6 ans, par de grands électeurs (élus locaux et parlementaires)\nFR : Correct ! Sénateurs : mandat de 6 ans, suffrage universel indirect (grands électeurs), renouvelés par moitié tous les 3 ans. Députés : 5 ans, suffrage direct.\n中：正确！参议员任期 6 年，间接普选（grands électeurs 大选举人），每 3 年改选一半。议员任期 5 年，直接选举。",
+  "question_zh": "与议员不同，参议员不是由全体公民直接选出的。他们的任期是多久、由谁选出？",
+  "question_en": "Unlike deputies, senators are not elected directly by all citizens. For how long are they elected, and by whom?",
+  "options_zh": [
+    "5 年，由全体公民选出",
+    "7 年，由共和国总统任命",
+    "终身，由参议院自己决定",
+    "6 年，由大选举人（地方民选代表和议员）选出"
+  ],
+  "options_en": [
+    "For 5 years, by all citizens",
+    "For 7 years, by the President of the Republic",
+    "For life, by the Senate itself",
+    "For 6 years, by an electoral college of local elected officials and parliamentarians"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: For 6 years, by an electoral college of local elected officials and parliamentarians. Senators: 6-year term, indirect suffrage (electoral college), half renewed every 3 years. Deputies: 5 years, direct suffrage.\n\nB) ❌\nEN: Wrong. The correct answer is D: For 6 years, by an electoral college of local elected officials and parliamentarians. Senators: 6-year term, indirect suffrage (electoral college), half renewed every 3 years. Deputies: 5 years, direct suffrage.\n\nC) ❌\nEN: Wrong. The correct answer is D: For 6 years, by an electoral college of local elected officials and parliamentarians. Senators: 6-year term, indirect suffrage (electoral college), half renewed every 3 years. Deputies: 5 years, direct suffrage.\n\nD) ✅\nEN: Correct! Senators: 6-year term, indirect suffrage (electoral college), half renewed every 3 years. Deputies: 5 years, direct suffrage."
+},
+{
+  "id": "in0139",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "La Déclaration des droits de l'homme et du citoyen de 1789 dit que la loi est l'expression de la volonté générale. Qu'est-ce que cela signifie concrètement ?",
+  "options": [
+    "La loi exprime la volonté du président seul",
+    "Chaque citoyen peut écrire sa propre loi",
+    "La loi est votée par les représentants élus du peuple, au nom de tous les citoyens",
+    "La loi est décidée par les juges"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La loi exprime la volonté du président seul\nFR : Faux. La bonne réponse est C : La loi est votée par les représentants élus du peuple, au nom de tous les citoyens. Volonté générale = volonté de l'ensemble des citoyens, exprimée par leurs représentants élus au Parlement. C'est le fondement de la démocratie représentative.\n中：错误。正确答案是C：法律由人民选出的代表以全体公民的名义通过。volonté générale（公意）= 全体公民的意志，由他们选出的议会代表表达。这是代议制民主的基础。\n\n❌ B. Chaque citoyen peut écrire sa propre loi\nFR : Faux. La bonne réponse est C : La loi est votée par les représentants élus du peuple, au nom de tous les citoyens. Volonté générale = volonté de l'ensemble des citoyens, exprimée par leurs représentants élus au Parlement. C'est le fondement de la démocratie représentative.\n中：错误。正确答案是C：法律由人民选出的代表以全体公民的名义通过。volonté générale（公意）= 全体公民的意志，由他们选出的议会代表表达。这是代议制民主的基础。\n\n✅ C. La loi est votée par les représentants élus du peuple, au nom de tous les citoyens\nFR : Correct ! Volonté générale = volonté de l'ensemble des citoyens, exprimée par leurs représentants élus au Parlement. C'est le fondement de la démocratie représentative.\n中：正确！volonté générale（公意）= 全体公民的意志，由他们选出的议会代表表达。这是代议制民主的基础。\n\n❌ D. La loi est décidée par les juges\nFR : Faux. La bonne réponse est C : La loi est votée par les représentants élus du peuple, au nom de tous les citoyens. Volonté générale = volonté de l'ensemble des citoyens, exprimée par leurs représentants élus au Parlement. C'est le fondement de la démocratie représentative.\n中：错误。正确答案是C：法律由人民选出的代表以全体公民的名义通过。volonté générale（公意）= 全体公民的意志，由他们选出的议会代表表达。这是代议制民主的基础。",
+  "question_zh": "1789 年《人权和公民权宣言》说法律是公意（volonté générale）的表达。这具体是什么意思？",
+  "question_en": "The 1789 Declaration of the Rights of Man and of the Citizen says the law is the expression of the general will. What does that mean in practice?",
+  "options_zh": [
+    "法律表达总统一个人的意志",
+    "每个公民可以写自己的法律",
+    "法律由人民选出的代表以全体公民的名义通过",
+    "法律由法官决定"
+  ],
+  "options_en": [
+    "The law expresses the President's will alone",
+    "Each citizen may write their own law",
+    "The law is voted by the people's elected representatives, in the name of all citizens",
+    "The law is decided by judges"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The law is voted by the people's elected representatives, in the name of all citizens. General will = the will of all citizens, expressed by their elected representatives in Parliament. It is the basis of representative democracy.\n\nB) ❌\nEN: Wrong. The correct answer is C: The law is voted by the people's elected representatives, in the name of all citizens. General will = the will of all citizens, expressed by their elected representatives in Parliament. It is the basis of representative democracy.\n\nC) ✅\nEN: Correct! General will = the will of all citizens, expressed by their elected representatives in Parliament. It is the basis of representative democracy.\n\nD) ❌\nEN: Wrong. The correct answer is C: The law is voted by the people's elected representatives, in the name of all citizens. General will = the will of all citizens, expressed by their elected representatives in Parliament. It is the basis of representative democracy."
+},
+{
+  "id": "in0141",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un ministre est soupçonné d'avoir commis un délit sans rapport avec sa fonction, par exemple une fraude personnelle. Que dit la loi ?",
+  "options": [
+    "Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale",
+    "Un ministre ne peut jamais être jugé",
+    "Seul le président peut décider de sa peine",
+    "Il suffit qu'il présente des excuses publiques"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale\nFR : Correct ! Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：正确！部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。\n\n❌ B. Un ministre ne peut jamais être jugé\nFR : Faux. La bonne réponse est A : Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale. Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：错误。正确答案是A：他可以像普通公民一样被司法审判，因为他没有完全豁免权。部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。\n\n❌ C. Seul le président peut décider de sa peine\nFR : Faux. La bonne réponse est A : Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale. Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：错误。正确答案是A：他可以像普通公民一样被司法审判，因为他没有完全豁免权。部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。\n\n❌ D. Il suffit qu'il présente des excuses publiques\nFR : Faux. La bonne réponse est A : Il peut être jugé par la justice comme tout citoyen, car il n'a pas d'immunité totale. Les ministres sont responsables devant la justice : pour les actes liés à leur fonction, c'est la Cour de justice de la République ; sinon, les tribunaux ordinaires. Personne n'est au-dessus des lois.\n中：错误。正确答案是A：他可以像普通公民一样被司法审判，因为他没有完全豁免权。部长要对司法负责：与职务有关的行为由共和国司法法院审理，其他由普通法院审理。没有人凌驾于法律之上。",
+  "question_zh": "一名部长被怀疑犯了与职务无关的罪行，比如个人欺诈。法律怎么规定？",
+  "question_en": "A minister is suspected of an offence unrelated to his office, for example personal fraud. What does the law say?",
+  "options_zh": [
+    "他可以像普通公民一样被司法审判，因为他没有完全豁免权",
+    "部长永远不能被审判",
+    "只有总统能决定他的刑罚",
+    "他公开道歉就够了"
+  ],
+  "options_en": [
+    "He can be tried by the courts like any citizen, as he has no total immunity",
+    "A minister can never be tried",
+    "Only the President can decide his sentence",
+    "A public apology is enough"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law.\n\nB) ❌\nEN: Wrong. The correct answer is A: He can be tried by the courts like any citizen, as he has no total immunity. Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law.\n\nC) ❌\nEN: Wrong. The correct answer is A: He can be tried by the courts like any citizen, as he has no total immunity. Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law.\n\nD) ❌\nEN: Wrong. The correct answer is A: He can be tried by the courts like any citizen, as he has no total immunity. Ministers are answerable to the courts: for acts linked to their office, the Court of Justice of the Republic; otherwise ordinary courts. Nobody is above the law."
+},
+{
+  "id": "in0146",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un candidat hésite entre plusieurs chiffres pour les régions françaises. Quelle proposition est exacte ?",
+  "options": [
+    "Il y a 13 régions en tout, outre-mer compris",
+    "Il y a 101 régions, comme les départements",
+    "Il y a 27 régions, comme les pays de l'Union européenne",
+    "Il y a 18 régions : 13 en métropole et 5 outre-mer"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il y a 13 régions en tout, outre-mer compris\nFR : Faux. La bonne réponse est D : Il y a 18 régions : 13 en métropole et 5 outre-mer. 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：错误。正确答案是D：共 18 个大区：本土 13 个，海外 5 个。18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。\n\n❌ B. Il y a 101 régions, comme les départements\nFR : Faux. La bonne réponse est D : Il y a 18 régions : 13 en métropole et 5 outre-mer. 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：错误。正确答案是D：共 18 个大区：本土 13 个，海外 5 个。18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。\n\n❌ C. Il y a 27 régions, comme les pays de l'Union européenne\nFR : Faux. La bonne réponse est D : Il y a 18 régions : 13 en métropole et 5 outre-mer. 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：错误。正确答案是D：共 18 个大区：本土 13 个，海外 5 个。18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。\n\n✅ D. Il y a 18 régions : 13 en métropole et 5 outre-mer\nFR : Correct ! 18 régions (13 métropole + 5 outre-mer). Pièges : 101 = départements, 27 = États de l'UE, environ 35 000 = communes.\n中：正确！18 个大区（本土 13 + 海外 5）。陷阱：101 是省的数量，27 是欧盟国家数，约 35000 是市镇数。",
+  "question_zh": "一位考生在法国大区数量上犹豫。哪个说法正确？",
+  "question_en": "A candidate hesitates between several figures for French regions. Which statement is correct?",
+  "options_zh": [
+    "总共 13 个大区，包括海外",
+    "101 个大区，和省一样多",
+    "27 个大区，和欧盟国家一样多",
+    "共 18 个大区：本土 13 个，海外 5 个"
+  ],
+  "options_en": [
+    "There are 13 regions in total, including overseas",
+    "There are 101 regions, like départements",
+    "There are 27 regions, like EU countries",
+    "There are 18 regions: 13 in mainland France and 5 overseas"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: There are 18 regions: 13 in mainland France and 5 overseas. 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes.\n\nB) ❌\nEN: Wrong. The correct answer is D: There are 18 regions: 13 in mainland France and 5 overseas. 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes.\n\nC) ❌\nEN: Wrong. The correct answer is D: There are 18 regions: 13 in mainland France and 5 overseas. 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes.\n\nD) ✅\nEN: Correct! 18 regions (13 mainland + 5 overseas). Traps: 101 = départements, 27 = EU states, about 35,000 = communes."
+},
+{
+  "id": "de0131",
+  "type": "naturalisation",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "On apprend qu'un président de la République en fonction aurait commis un crime grave. Quelle proposition est correcte ?",
+  "options": [
+    "Il ne peut jamais être inquiété, même après son mandat",
+    "La police peut l'arrêter immédiatement comme tout citoyen",
+    "Il bénéficie d'une immunité pendant son mandat, mais le Parlement peut le destituer en Haute Cour en cas de manquement grave",
+    "Seul le maire de Paris peut le juger"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Il ne peut jamais être inquiété, même après son mandat\nFR : Faux. La bonne réponse est C : Il bénéficie d'une immunité pendant son mandat, mais le Parlement peut le destituer en Haute Cour en cas de manquement grave. Immunité pendant le mandat (les poursuites sont suspendues), mais destitution possible par le Parlement en Haute Cour. Après le mandat, la justice ordinaire reprend.\n中：错误。正确答案是C：他在任期间享有豁免权，但如有严重失职，议会可以组成高等法院（Haute Cour）罢免他。任期内享有豁免（追诉暂停），但议会可组成高等法院罢免。任期结束后恢复普通司法程序。\n\n❌ B. La police peut l'arrêter immédiatement comme tout citoyen\nFR : Faux. La bonne réponse est C : Il bénéficie d'une immunité pendant son mandat, mais le Parlement peut le destituer en Haute Cour en cas de manquement grave. Immunité pendant le mandat (les poursuites sont suspendues), mais destitution possible par le Parlement en Haute Cour. Après le mandat, la justice ordinaire reprend.\n中：错误。正确答案是C：他在任期间享有豁免权，但如有严重失职，议会可以组成高等法院（Haute Cour）罢免他。任期内享有豁免（追诉暂停），但议会可组成高等法院罢免。任期结束后恢复普通司法程序。\n\n✅ C. Il bénéficie d'une immunité pendant son mandat, mais le Parlement peut le destituer en Haute Cour en cas de manquement grave\nFR : Correct ! Immunité pendant le mandat (les poursuites sont suspendues), mais destitution possible par le Parlement en Haute Cour. Après le mandat, la justice ordinaire reprend.\n中：正确！任期内享有豁免（追诉暂停），但议会可组成高等法院罢免。任期结束后恢复普通司法程序。\n\n❌ D. Seul le maire de Paris peut le juger\nFR : Faux. La bonne réponse est C : Il bénéficie d'une immunité pendant son mandat, mais le Parlement peut le destituer en Haute Cour en cas de manquement grave. Immunité pendant le mandat (les poursuites sont suspendues), mais destitution possible par le Parlement en Haute Cour. Après le mandat, la justice ordinaire reprend.\n中：错误。正确答案是C：他在任期间享有豁免权，但如有严重失职，议会可以组成高等法院（Haute Cour）罢免他。任期内享有豁免（追诉暂停），但议会可组成高等法院罢免。任期结束后恢复普通司法程序。",
+  "question_zh": "据悉一位在任共和国总统可能犯了重罪。哪个说法正确？",
+  "question_en": "It is reported that a sitting President of the Republic may have committed a serious crime. Which statement is correct?",
+  "options_zh": [
+    "他永远不会被追究，即使任期结束后",
+    "警察可以像对普通公民一样立即逮捕他",
+    "他在任期间享有豁免权，但如有严重失职，议会可以组成高等法院（Haute Cour）罢免他",
+    "只有巴黎市长能审判他"
+  ],
+  "options_en": [
+    "He can never be prosecuted, even after his term",
+    "The police can arrest him immediately like any citizen",
+    "He has immunity during his term, but Parliament can remove him in the High Court for a serious breach of duty",
+    "Only the mayor of Paris can judge him"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: He has immunity during his term, but Parliament can remove him in the High Court for a serious breach of duty. Immunity during the term (prosecutions are suspended), but removal is possible by Parliament sitting as High Court. After the term, ordinary justice resumes.\n\nB) ❌\nEN: Wrong. The correct answer is C: He has immunity during his term, but Parliament can remove him in the High Court for a serious breach of duty. Immunity during the term (prosecutions are suspended), but removal is possible by Parliament sitting as High Court. After the term, ordinary justice resumes.\n\nC) ✅\nEN: Correct! Immunity during the term (prosecutions are suspended), but removal is possible by Parliament sitting as High Court. After the term, ordinary justice resumes.\n\nD) ❌\nEN: Wrong. The correct answer is C: He has immunity during his term, but Parliament can remove him in the High Court for a serious breach of duty. Immunity during the term (prosecutions are suspended), but removal is possible by Parliament sitting as High Court. After the term, ordinary justice resumes."
+},
+{
+  "id": "de0135",
+  "type": "naturalisation",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, citoyen espagnol vivant en France depuis dix ans, demande à quelles élections il peut voter. Quelle réponse est correcte ?",
+  "options": [
+    "Il peut voter à toutes les élections, y compris présidentielle",
+    "Il ne peut voter à aucune élection en France",
+    "Il peut voter seulement aux élections législatives",
+    "Il peut voter aux élections municipales et européennes, mais pas aux élections nationales françaises"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il peut voter à toutes les élections, y compris présidentielle\nFR : Faux. La bonne réponse est D : Il peut voter aux élections municipales et européennes, mais pas aux élections nationales françaises. Les citoyens de l'UE résidant en France votent aux municipales et aux européennes. Présidentielle, législatives et référendums nationaux sont réservés aux citoyens français.\n中：错误。正确答案是D：他可以参加市政选举和欧洲选举，但不能参加法国全国性选举。居住在法国的欧盟公民可参加市政和欧洲选举。总统、立法和全国公投只限法国公民。\n\n❌ B. Il ne peut voter à aucune élection en France\nFR : Faux. La bonne réponse est D : Il peut voter aux élections municipales et européennes, mais pas aux élections nationales françaises. Les citoyens de l'UE résidant en France votent aux municipales et aux européennes. Présidentielle, législatives et référendums nationaux sont réservés aux citoyens français.\n中：错误。正确答案是D：他可以参加市政选举和欧洲选举，但不能参加法国全国性选举。居住在法国的欧盟公民可参加市政和欧洲选举。总统、立法和全国公投只限法国公民。\n\n❌ C. Il peut voter seulement aux élections législatives\nFR : Faux. La bonne réponse est D : Il peut voter aux élections municipales et européennes, mais pas aux élections nationales françaises. Les citoyens de l'UE résidant en France votent aux municipales et aux européennes. Présidentielle, législatives et référendums nationaux sont réservés aux citoyens français.\n中：错误。正确答案是D：他可以参加市政选举和欧洲选举，但不能参加法国全国性选举。居住在法国的欧盟公民可参加市政和欧洲选举。总统、立法和全国公投只限法国公民。\n\n✅ D. Il peut voter aux élections municipales et européennes, mais pas aux élections nationales françaises\nFR : Correct ! Les citoyens de l'UE résidant en France votent aux municipales et aux européennes. Présidentielle, législatives et référendums nationaux sont réservés aux citoyens français.\n中：正确！居住在法国的欧盟公民可参加市政和欧洲选举。总统、立法和全国公投只限法国公民。",
+  "question_zh": "Z 先生是西班牙公民，在法国生活了十年，问他能参加哪些选举。哪个回答正确？",
+  "question_en": "Monsieur Z, a Spanish citizen living in France for ten years, asks which elections he can vote in. Which answer is correct?",
+  "options_zh": [
+    "他可以参加所有选举，包括总统选举",
+    "他在法国不能参加任何选举",
+    "他只能参加立法选举",
+    "他可以参加市政选举和欧洲选举，但不能参加法国全国性选举"
+  ],
+  "options_en": [
+    "He can vote in all elections, including presidential",
+    "He cannot vote in any election in France",
+    "He can vote only in legislative elections",
+    "He can vote in municipal and European elections, but not in French national elections"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He can vote in municipal and European elections, but not in French national elections. EU citizens living in France vote in municipal and European elections. Presidential, legislative and national referendums are for French citizens only.\n\nB) ❌\nEN: Wrong. The correct answer is D: He can vote in municipal and European elections, but not in French national elections. EU citizens living in France vote in municipal and European elections. Presidential, legislative and national referendums are for French citizens only.\n\nC) ❌\nEN: Wrong. The correct answer is D: He can vote in municipal and European elections, but not in French national elections. EU citizens living in France vote in municipal and European elections. Presidential, legislative and national referendums are for French citizens only.\n\nD) ✅\nEN: Correct! EU citizens living in France vote in municipal and European elections. Presidential, legislative and national referendums are for French citizens only."
+},
+{
+  "id": "de0136",
+  "type": "naturalisation",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Le président de la République et l'Assemblée nationale sont en conflit grave et durable. Quel pouvoir la Constitution donne-t-elle au président dans ce cas ?",
+  "options": [
+    "Il peut dissoudre l'Assemblée nationale et provoquer de nouvelles élections législatives",
+    "Il peut supprimer le Sénat",
+    "Il peut gouverner sans lois pendant un an",
+    "Il peut annuler toutes les élections passées"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Il peut dissoudre l'Assemblée nationale et provoquer de nouvelles élections législatives\nFR : Correct ! La dissolution (article 12) permet au président de renvoyer les députés devant les électeurs. Le Sénat, lui, ne peut pas être dissous.\n中：正确！解散权（宪法第 12 条）允许总统让议员重新面对选民。参议院则不能被解散。\n\n❌ B. Il peut supprimer le Sénat\nFR : Faux. La bonne réponse est A : Il peut dissoudre l'Assemblée nationale et provoquer de nouvelles élections législatives. La dissolution (article 12) permet au président de renvoyer les députés devant les électeurs. Le Sénat, lui, ne peut pas être dissous.\n中：错误。正确答案是A：他可以解散国民议会，引发新的立法选举。解散权（宪法第 12 条）允许总统让议员重新面对选民。参议院则不能被解散。\n\n❌ C. Il peut gouverner sans lois pendant un an\nFR : Faux. La bonne réponse est A : Il peut dissoudre l'Assemblée nationale et provoquer de nouvelles élections législatives. La dissolution (article 12) permet au président de renvoyer les députés devant les électeurs. Le Sénat, lui, ne peut pas être dissous.\n中：错误。正确答案是A：他可以解散国民议会，引发新的立法选举。解散权（宪法第 12 条）允许总统让议员重新面对选民。参议院则不能被解散。\n\n❌ D. Il peut annuler toutes les élections passées\nFR : Faux. La bonne réponse est A : Il peut dissoudre l'Assemblée nationale et provoquer de nouvelles élections législatives. La dissolution (article 12) permet au président de renvoyer les députés devant les électeurs. Le Sénat, lui, ne peut pas être dissous.\n中：错误。正确答案是A：他可以解散国民议会，引发新的立法选举。解散权（宪法第 12 条）允许总统让议员重新面对选民。参议院则不能被解散。",
+  "question_zh": "共和国总统与国民议会发生严重而持久的冲突。宪法在这种情况下赋予总统什么权力？",
+  "question_en": "The President of the Republic and the National Assembly are in serious, lasting conflict. What power does the Constitution give the President in this case?",
+  "options_zh": [
+    "他可以解散国民议会，引发新的立法选举",
+    "他可以取消参议院",
+    "他可以在没有法律的情况下执政一年",
+    "他可以取消过去所有选举"
+  ],
+  "options_en": [
+    "He can dissolve the National Assembly and trigger new legislative elections",
+    "He can abolish the Senate",
+    "He can govern without laws for a year",
+    "He can cancel all past elections"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Dissolution (article 12) lets the President send deputies back to the voters. The Senate cannot be dissolved.\n\nB) ❌\nEN: Wrong. The correct answer is A: He can dissolve the National Assembly and trigger new legislative elections. Dissolution (article 12) lets the President send deputies back to the voters. The Senate cannot be dissolved.\n\nC) ❌\nEN: Wrong. The correct answer is A: He can dissolve the National Assembly and trigger new legislative elections. Dissolution (article 12) lets the President send deputies back to the voters. The Senate cannot be dissolved.\n\nD) ❌\nEN: Wrong. The correct answer is A: He can dissolve the National Assembly and trigger new legislative elections. Dissolution (article 12) lets the President send deputies back to the voters. The Senate cannot be dissolved."
+},
+{
+  "id": "de0137",
+  "type": "naturalisation",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Une majorité de députés est très mécontente du Gouvernement et veut le faire tomber. Par quel moyen l'Assemblée nationale peut-elle y parvenir ?",
+  "options": [
+    "En demandant au préfet de renvoyer les ministres",
+    "En organisant un référendum local",
+    "En votant une motion de censure, qui oblige le Gouvernement à démissionner",
+    "Elle ne peut rien faire avant la fin du mandat"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. En demandant au préfet de renvoyer les ministres\nFR : Faux. La bonne réponse est C : En votant une motion de censure, qui oblige le Gouvernement à démissionner. La motion de censure est le contrôle du Parlement sur le Gouvernement : votée à la majorité absolue des députés, elle entraîne la démission du Gouvernement.\n中：错误。正确答案是C：通过不信任动议（motion de censure），迫使政府辞职。不信任动议是议会对政府的制衡：经议员绝对多数通过，政府必须辞职。\n\n❌ B. En organisant un référendum local\nFR : Faux. La bonne réponse est C : En votant une motion de censure, qui oblige le Gouvernement à démissionner. La motion de censure est le contrôle du Parlement sur le Gouvernement : votée à la majorité absolue des députés, elle entraîne la démission du Gouvernement.\n中：错误。正确答案是C：通过不信任动议（motion de censure），迫使政府辞职。不信任动议是议会对政府的制衡：经议员绝对多数通过，政府必须辞职。\n\n✅ C. En votant une motion de censure, qui oblige le Gouvernement à démissionner\nFR : Correct ! La motion de censure est le contrôle du Parlement sur le Gouvernement : votée à la majorité absolue des députés, elle entraîne la démission du Gouvernement.\n中：正确！不信任动议是议会对政府的制衡：经议员绝对多数通过，政府必须辞职。\n\n❌ D. Elle ne peut rien faire avant la fin du mandat\nFR : Faux. La bonne réponse est C : En votant une motion de censure, qui oblige le Gouvernement à démissionner. La motion de censure est le contrôle du Parlement sur le Gouvernement : votée à la majorité absolue des députés, elle entraîne la démission du Gouvernement.\n中：错误。正确答案是C：通过不信任动议（motion de censure），迫使政府辞职。不信任动议是议会对政府的制衡：经议员绝对多数通过，政府必须辞职。",
+  "question_zh": "多数议员对政府非常不满，想让它下台。国民议会可以通过什么方式做到？",
+  "question_en": "A majority of deputies is very unhappy with the Government and wants to bring it down. How can the National Assembly achieve this?",
+  "options_zh": [
+    "请省长解雇部长们",
+    "组织地方公投",
+    "通过不信任动议（motion de censure），迫使政府辞职",
+    "任期结束前什么都做不了"
+  ],
+  "options_en": [
+    "By asking the prefect to dismiss the ministers",
+    "By organising a local referendum",
+    "By voting a motion of no confidence, which forces the Government to resign",
+    "It can do nothing before the end of the term"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: By voting a motion of no confidence, which forces the Government to resign. A motion of no confidence is Parliament's check on the Government: passed by an absolute majority of deputies, it forces the Government to resign.\n\nB) ❌\nEN: Wrong. The correct answer is C: By voting a motion of no confidence, which forces the Government to resign. A motion of no confidence is Parliament's check on the Government: passed by an absolute majority of deputies, it forces the Government to resign.\n\nC) ✅\nEN: Correct! A motion of no confidence is Parliament's check on the Government: passed by an absolute majority of deputies, it forces the Government to resign.\n\nD) ❌\nEN: Wrong. The correct answer is C: By voting a motion of no confidence, which forces the Government to resign. A motion of no confidence is Parliament's check on the Government: passed by an absolute majority of deputies, it forces the Government to resign."
+},
+{
+  "id": "ue0070",
+  "type": "naturalisation",
+  "category": "Union européenne",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Au début de la construction européenne, six pays ont lancé le projet commun dans les années 1950. Lequel de ces pays n'est pas un pays fondateur ?",
+  "options": [
+    "La France",
+    "L'Allemagne",
+    "L'Italie",
+    "L'Espagne"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La France\nFR : Faux. La bonne réponse est D : L'Espagne. Les six fondateurs : France, Allemagne, Italie, Belgique, Pays-Bas, Luxembourg. L'Espagne n'a rejoint la Communauté qu'en 1986.\n中：错误。正确答案是D：西班牙。六个创始国：法国、德国、意大利、比利时、荷兰、卢森堡。西班牙 1986 年才加入。\n\n❌ B. L'Allemagne\nFR : Faux. La bonne réponse est D : L'Espagne. Les six fondateurs : France, Allemagne, Italie, Belgique, Pays-Bas, Luxembourg. L'Espagne n'a rejoint la Communauté qu'en 1986.\n中：错误。正确答案是D：西班牙。六个创始国：法国、德国、意大利、比利时、荷兰、卢森堡。西班牙 1986 年才加入。\n\n❌ C. L'Italie\nFR : Faux. La bonne réponse est D : L'Espagne. Les six fondateurs : France, Allemagne, Italie, Belgique, Pays-Bas, Luxembourg. L'Espagne n'a rejoint la Communauté qu'en 1986.\n中：错误。正确答案是D：西班牙。六个创始国：法国、德国、意大利、比利时、荷兰、卢森堡。西班牙 1986 年才加入。\n\n✅ D. L'Espagne\nFR : Correct ! Les six fondateurs : France, Allemagne, Italie, Belgique, Pays-Bas, Luxembourg. L'Espagne n'a rejoint la Communauté qu'en 1986.\n中：正确！六个创始国：法国、德国、意大利、比利时、荷兰、卢森堡。西班牙 1986 年才加入。",
+  "question_zh": "欧洲一体化之初，六个国家在 20 世纪 50 年代启动了共同项目。以下哪个国家不是创始国？",
+  "question_en": "At the start of European integration, six countries launched the common project in the 1950s. Which of these countries is not a founding country?",
+  "options_zh": [
+    "法国",
+    "德国",
+    "意大利",
+    "西班牙"
+  ],
+  "options_en": [
+    "France",
+    "Germany",
+    "Italy",
+    "Spain"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Spain. The six founders: France, Germany, Italy, Belgium, Netherlands, Luxembourg. Spain only joined in 1986.\n\nB) ❌\nEN: Wrong. The correct answer is D: Spain. The six founders: France, Germany, Italy, Belgium, Netherlands, Luxembourg. Spain only joined in 1986.\n\nC) ❌\nEN: Wrong. The correct answer is D: Spain. The six founders: France, Germany, Italy, Belgium, Netherlands, Luxembourg. Spain only joined in 1986.\n\nD) ✅\nEN: Correct! The six founders: France, Germany, Italy, Belgium, Netherlands, Luxembourg. Spain only joined in 1986."
+},
+{
+  "id": "ue0071",
+  "type": "naturalisation",
+  "category": "Union européenne",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y voyage en Europe et se demande quels pays utilisent les règles de l'Union européenne. Lequel de ces États n'est pas membre de l'Union européenne ?",
+  "options": [
+    "L'Irlande",
+    "Le Portugal",
+    "La Suisse",
+    "La Pologne"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'Irlande\nFR : Faux. La bonne réponse est C : La Suisse. La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：错误。正确答案是C：瑞士。瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。\n\n❌ B. Le Portugal\nFR : Faux. La bonne réponse est C : La Suisse. La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：错误。正确答案是C：瑞士。瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。\n\n✅ C. La Suisse\nFR : Correct ! La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：正确！瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。\n\n❌ D. La Pologne\nFR : Faux. La bonne réponse est C : La Suisse. La Suisse n'est pas membre de l'UE (elle a des accords bilatéraux avec elle). Irlande, Portugal et Pologne sont membres ; l'Irlande et le Portugal utilisent aussi l'euro.\n中：错误。正确答案是C：瑞士。瑞士不是欧盟成员国（与欧盟签有双边协议）。爱尔兰、葡萄牙、波兰都是成员国；爱尔兰和葡萄牙还使用欧元。",
+  "question_zh": "Y 女士在欧洲旅行，想知道哪些国家适用欧盟规则。以下哪个国家不是欧盟成员国？",
+  "question_en": "Madame Y is travelling in Europe and wonders which countries follow European Union rules. Which of these states is not a member of the European Union?",
+  "options_zh": [
+    "爱尔兰",
+    "葡萄牙",
+    "瑞士",
+    "波兰"
+  ],
+  "options_en": [
+    "Ireland",
+    "Portugal",
+    "Switzerland",
+    "Poland"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Switzerland. Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro.\n\nB) ❌\nEN: Wrong. The correct answer is C: Switzerland. Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro.\n\nC) ✅\nEN: Correct! Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro.\n\nD) ❌\nEN: Wrong. The correct answer is C: Switzerland. Switzerland is not an EU member (it has bilateral agreements with it). Ireland, Portugal and Poland are members; Ireland and Portugal also use the euro."
+},
+{
+  "id": "in0132",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un ministre estime qu'une loi votée par le Parlement gêne son action et veut ne pas l'appliquer. Dans un État de droit, que doit-il faire ?",
+  "options": [
+    "Il peut ignorer la loi car il fait partie du gouvernement",
+    "Il peut suspendre la loi par une simple décision personnelle",
+    "Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois",
+    "Il doit demander l'autorisation du préfet pour ne pas l'appliquer"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Il peut ignorer la loi car il fait partie du gouvernement\nFR : Faux. La bonne réponse est C : Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois. Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：错误。正确答案是C：他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上。关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。\n\n❌ B. Il peut suspendre la loi par une simple décision personnelle\nFR : Faux. La bonne réponse est C : Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois. Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：错误。正确答案是C：他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上。关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。\n\n✅ C. Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois\nFR : Correct ! Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：正确！关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。\n\n❌ D. Il doit demander l'autorisation du préfet pour ne pas l'appliquer\nFR : Faux. La bonne réponse est C : Il doit respecter la loi comme tout le monde, car dans un État de droit nul n'est au-dessus des lois. Mot-clé : État de droit = même l'État et ses dirigeants doivent respecter la loi ; un juge peut sanctionner un acte illégal de l'administration.\n中：错误。正确答案是C：他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上。关键词：État de droit（法治国家）= 国家和领导人也必须守法；行政机关违法，法官可以纠正。",
+  "question_zh": "一位部长认为议会通过的法律妨碍他的工作，想不执行。在法治国家（État de droit）里，他应该怎么做？",
+  "question_en": "A minister thinks a law passed by Parliament hinders his work and wants not to apply it. In a state governed by the rule of law, what must he do?",
+  "options_zh": [
+    "他可以无视法律，因为他是政府成员",
+    "他可以用个人决定暂停这部法律",
+    "他必须像所有人一样遵守法律，因为法治国家里没有人凌驾于法律之上",
+    "他应向省长申请不执行"
+  ],
+  "options_en": [
+    "He may ignore the law because he is in the government",
+    "He may suspend the law by a personal decision",
+    "He must obey the law like everyone else, because in a rule-of-law state nobody is above the law",
+    "He must ask the prefect for permission not to apply it"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: He must obey the law like everyone else, because in a rule-of-law state nobody is above the law. Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act.\n\nB) ❌\nEN: Wrong. The correct answer is C: He must obey the law like everyone else, because in a rule-of-law state nobody is above the law. Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act.\n\nC) ✅\nEN: Correct! Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act.\n\nD) ❌\nEN: Wrong. The correct answer is C: He must obey the law like everyone else, because in a rule-of-law state nobody is above the law. Keyword: État de droit (rule of law) = even the State and its leaders must obey the law; a judge can strike down an unlawful act."
+},
+{
+  "id": "in0135",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X visite l'Hôtel de Matignon à Paris et demande qui y travaille. Que peut-on lui répondre ?",
+  "options": [
+    "C'est la résidence du président de la République",
+    "C'est le siège du Sénat",
+    "C'est la mairie de Paris",
+    "C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. C'est la résidence du président de la République\nFR : Faux. La bonne réponse est D : C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement. Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是D：那是总理的办公地，总理领导政府的工作。Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。\n\n❌ B. C'est le siège du Sénat\nFR : Faux. La bonne réponse est D : C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement. Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是D：那是总理的办公地，总理领导政府的工作。Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。\n\n❌ C. C'est la mairie de Paris\nFR : Faux. La bonne réponse est D : C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement. Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：错误。正确答案是D：那是总理的办公地，总理领导政府的工作。Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。\n\n✅ D. C'est le lieu de travail du Premier ministre, qui dirige l'action du Gouvernement\nFR : Correct ! Matignon = Premier ministre, chef du Gouvernement. À ne pas confondre avec l'Élysée, résidence du président de la République.\n中：正确！Matignon（马提翁府）= 总理、政府首脑。不要和爱丽舍宫混淆，那是总统住所。",
+  "question_zh": "X 女士参观巴黎的马提翁府（Hôtel de Matignon），问谁在那里工作。应该怎么回答她？",
+  "question_en": "Madame X visits the Hôtel de Matignon in Paris and asks who works there. What is the correct answer?",
+  "options_zh": [
+    "那是共和国总统的住所",
+    "那是参议院所在地",
+    "那是巴黎市政府",
+    "那是总理的办公地，总理领导政府的工作"
+  ],
+  "options_en": [
+    "It is the residence of the President of the Republic",
+    "It is the seat of the Senate",
+    "It is Paris city hall",
+    "It is the workplace of the Prime Minister, who directs the Government's action"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It is the workplace of the Prime Minister, who directs the Government's action. Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence.\n\nB) ❌\nEN: Wrong. The correct answer is D: It is the workplace of the Prime Minister, who directs the Government's action. Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence.\n\nC) ❌\nEN: Wrong. The correct answer is D: It is the workplace of the Prime Minister, who directs the Government's action. Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence.\n\nD) ✅\nEN: Correct! Matignon = the Prime Minister, head of Government. Not to be confused with the Élysée, the President's residence."
+},
+{
+  "id": "in0140",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un étudiant demande quel est le rôle du Gouvernement dans les institutions françaises. Quelle réponse est correcte ?",
+  "options": [
+    "Voter les lois à la place du Parlement",
+    "Juger les personnes accusées d'un crime",
+    "Élire le président de la République",
+    "Conduire la politique de la Nation et appliquer les lois votées par le Parlement"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Voter les lois à la place du Parlement\nFR : Faux. La bonne réponse est D : Conduire la politique de la Nation et appliquer les lois votées par le Parlement. Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：错误。正确答案是D：领导国家政策并执行议会通过的法律。政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。\n\n❌ B. Juger les personnes accusées d'un crime\nFR : Faux. La bonne réponse est D : Conduire la politique de la Nation et appliquer les lois votées par le Parlement. Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：错误。正确答案是D：领导国家政策并执行议会通过的法律。政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。\n\n❌ C. Élire le président de la République\nFR : Faux. La bonne réponse est D : Conduire la politique de la Nation et appliquer les lois votées par le Parlement. Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：错误。正确答案是D：领导国家政策并执行议会通过的法律。政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。\n\n✅ D. Conduire la politique de la Nation et appliquer les lois votées par le Parlement\nFR : Correct ! Le Gouvernement, dirigé par le Premier ministre, détermine et conduit la politique de la Nation (article 20) ; le Parlement vote les lois, les juges jugent.\n中：正确！政府由总理领导，制定并执行国家政策（宪法第 20 条）；议会通过法律，法官负责审判。",
+  "question_zh": "一名学生问政府在法国制度中的作用是什么。哪个回答正确？",
+  "question_en": "A student asks what the Government's role is in French institutions. Which answer is correct?",
+  "options_zh": [
+    "代替议会通过法律",
+    "审判被控犯罪的人",
+    "选举共和国总统",
+    "领导国家政策并执行议会通过的法律"
+  ],
+  "options_en": [
+    "Voting laws instead of Parliament",
+    "Judging people accused of a crime",
+    "Electing the President of the Republic",
+    "Conducting the Nation's policy and applying the laws voted by Parliament"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Conducting the Nation's policy and applying the laws voted by Parliament. The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge.\n\nB) ❌\nEN: Wrong. The correct answer is D: Conducting the Nation's policy and applying the laws voted by Parliament. The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge.\n\nC) ❌\nEN: Wrong. The correct answer is D: Conducting the Nation's policy and applying the laws voted by Parliament. The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge.\n\nD) ✅\nEN: Correct! The Government, led by the Prime Minister, determines and conducts the Nation's policy (article 20); Parliament votes laws, judges judge."
+},
+{
+  "id": "in0143",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Après les élections municipales, le conseil municipal se réunit pour la première fois. Que se passe-t-il lors de cette réunion, et pour combien de temps ?",
+  "options": [
+    "Les habitants élisent directement le maire pour 5 ans",
+    "Le préfet nomme le maire pour 6 ans",
+    "Le maire sortant reste automatiquement en place",
+    "Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Les habitants élisent directement le maire pour 5 ans\nFR : Faux. La bonne réponse est D : Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans. Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：错误。正确答案是D：市议会从其成员中选出市长，任期 6 年。居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。\n\n❌ B. Le préfet nomme le maire pour 6 ans\nFR : Faux. La bonne réponse est D : Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans. Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：错误。正确答案是D：市议会从其成员中选出市长，任期 6 年。居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。\n\n❌ C. Le maire sortant reste automatiquement en place\nFR : Faux. La bonne réponse est D : Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans. Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：错误。正确答案是D：市议会从其成员中选出市长，任期 6 年。居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。\n\n✅ D. Le conseil municipal élit le maire parmi ses membres, pour un mandat de 6 ans\nFR : Correct ! Les habitants élisent le conseil municipal ; celui-ci élit le maire. Mandat municipal : 6 ans. Le maire dirige la commune.\n中：正确！居民选出市议会，市议会再选出市长。市政任期 6 年。市长领导市镇（commune）。",
+  "question_zh": "市政选举后，市议会（conseil municipal）第一次开会。这次会议发生什么，任期多久？",
+  "question_en": "After municipal elections, the municipal council meets for the first time. What happens at this meeting, and for how long?",
+  "options_zh": [
+    "居民直接选出市长，任期 5 年",
+    "省长任命市长，任期 6 年",
+    "现任市长自动留任",
+    "市议会从其成员中选出市长，任期 6 年"
+  ],
+  "options_en": [
+    "Inhabitants elect the mayor directly for 5 years",
+    "The prefect appoints the mayor for 6 years",
+    "The outgoing mayor automatically stays in office",
+    "The municipal council elects the mayor from among its members, for a 6-year term"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The municipal council elects the mayor from among its members, for a 6-year term. Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune.\n\nB) ❌\nEN: Wrong. The correct answer is D: The municipal council elects the mayor from among its members, for a 6-year term. Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune.\n\nC) ❌\nEN: Wrong. The correct answer is D: The municipal council elects the mayor from among its members, for a 6-year term. Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune.\n\nD) ✅\nEN: Correct! Inhabitants elect the municipal council; it elects the mayor. Municipal term: 6 years. The mayor runs the commune."
+},
+{
+  "id": "in0147",
+  "type": "naturalisation",
+  "category": "Institutions",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z estime qu'une administration a violé ses droits et ne répond pas à ses courriers. À quelle institution indépendante peut-elle s'adresser gratuitement ?",
+  "options": [
+    "Au Défenseur des droits, qui défend les droits des usagers face aux administrations",
+    "Au président du Sénat",
+    "À la Banque de France",
+    "Au maire de la commune voisine"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Au Défenseur des droits, qui défend les droits des usagers face aux administrations\nFR : Correct ! Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：正确！权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。\n\n❌ B. Au président du Sénat\nFR : Faux. La bonne réponse est A : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：错误。正确答案是A：权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利。权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。\n\n❌ C. À la Banque de France\nFR : Faux. La bonne réponse est A : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：错误。正确答案是A：权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利。权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。\n\n❌ D. Au maire de la commune voisine\nFR : Faux. La bonne réponse est A : Au Défenseur des droits, qui défend les droits des usagers face aux administrations. Le Défenseur des droits est une autorité indépendante : il aide gratuitement les personnes dont les droits ne sont pas respectés (administration, discrimination, droits de l'enfant).\n中：错误。正确答案是A：权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利。权利捍卫者是独立机构：免费帮助权利未被尊重的人（行政问题、歧视、儿童权利）。",
+  "question_zh": "Z 女士认为某行政机关侵犯了她的权利且不回信。她可以免费向哪个独立机构求助？",
+  "question_en": "Madame Z believes an administration has violated her rights and does not answer her letters. Which independent institution can she contact free of charge?",
+  "options_zh": [
+    "权利捍卫者（Défenseur des droits），维护使用者面对行政机关的权利",
+    "参议院议长",
+    "法兰西银行",
+    "邻近市镇的市长"
+  ],
+  "options_en": [
+    "The Defender of Rights, who protects users' rights against administrations",
+    "The president of the Senate",
+    "The Banque de France",
+    "The mayor of the neighbouring commune"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights).\n\nB) ❌\nEN: Wrong. The correct answer is A: The Defender of Rights, who protects users' rights against administrations. The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights).\n\nC) ❌\nEN: Wrong. The correct answer is A: The Defender of Rights, who protects users' rights against administrations. The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights).\n\nD) ❌\nEN: Wrong. The correct answer is A: The Defender of Rights, who protects users' rights against administrations. The Defender of Rights is an independent authority: it helps free of charge people whose rights are not respected (administration, discrimination, children's rights)."
+},
+{
+  "id": "de0134",
+  "type": "naturalisation",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un jeune homme de 17 ans, de nationalité française, veut voter aux prochaines élections. Quelle condition lui manque-t-il encore ?",
+  "options": [
+    "Il doit d'abord avoir un emploi",
+    "Il doit d'abord faire son service militaire",
+    "Il doit avoir 18 ans et être inscrit sur les listes électorales",
+    "Il doit habiter à Paris"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Il doit d'abord avoir un emploi\nFR : Faux. La bonne réponse est C : Il doit avoir 18 ans et être inscrit sur les listes électorales. Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：错误。正确答案是C：他必须满 18 岁并登记在选民名单上。投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。\n\n❌ B. Il doit d'abord faire son service militaire\nFR : Faux. La bonne réponse est C : Il doit avoir 18 ans et être inscrit sur les listes électorales. Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：错误。正确答案是C：他必须满 18 岁并登记在选民名单上。投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。\n\n✅ C. Il doit avoir 18 ans et être inscrit sur les listes électorales\nFR : Correct ! Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：正确！投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。\n\n❌ D. Il doit habiter à Paris\nFR : Faux. La bonne réponse est C : Il doit avoir 18 ans et être inscrit sur les listes électorales. Pour voter : avoir 18 ans, être de nationalité française, jouir de ses droits civiques et être inscrit sur les listes électorales.\n中：错误。正确答案是C：他必须满 18 岁并登记在选民名单上。投票条件：年满 18 岁、法国国籍、享有公民权利、登记在选民名单上。",
+  "question_zh": "一位 17 岁的法国籍青年想在下次选举中投票。他还缺哪个条件？",
+  "question_en": "A 17-year-old French citizen wants to vote in the next elections. Which condition does he not yet meet?",
+  "options_zh": [
+    "他必须先有工作",
+    "他必须先服兵役",
+    "他必须满 18 岁并登记在选民名单上",
+    "他必须住在巴黎"
+  ],
+  "options_en": [
+    "He must first have a job",
+    "He must first do military service",
+    "He must be 18 and registered on the electoral roll",
+    "He must live in Paris"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: He must be 18 and registered on the electoral roll. To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll.\n\nB) ❌\nEN: Wrong. The correct answer is C: He must be 18 and registered on the electoral roll. To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll.\n\nC) ✅\nEN: Correct! To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll.\n\nD) ❌\nEN: Wrong. The correct answer is C: He must be 18 and registered on the electoral roll. To vote: be 18, hold French nationality, enjoy civil rights and be on the electoral roll."
+},
+{
+  "id": "de0139",
+  "type": "naturalisation",
+  "category": "Démocratie et droit de vote",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un maire explique à ses administrés qu'il va participer à l'élection des sénateurs. Pourquoi les maires votent-ils pour les sénateurs ?",
+  "options": [
+    "Parce que les maires nomment directement les sénateurs",
+    "Parce que le vote des citoyens est interdit pour le Sénat",
+    "Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux",
+    "Parce que les sénateurs sont les adjoints des maires"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Parce que les maires nomment directement les sénateurs\nFR : Faux. La bonne réponse est C : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：错误。正确答案是C：因为参议员由包括地方民选代表在内的大选举人间接选出。参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。\n\n❌ B. Parce que le vote des citoyens est interdit pour le Sénat\nFR : Faux. La bonne réponse est C : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：错误。正确答案是C：因为参议员由包括地方民选代表在内的大选举人间接选出。参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。\n\n✅ C. Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux\nFR : Correct ! Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：正确！参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。\n\n❌ D. Parce que les sénateurs sont les adjoints des maires\nFR : Faux. La bonne réponse est C : Parce que les sénateurs sont élus au suffrage indirect par de grands électeurs, dont les élus locaux. Le Sénat représente les collectivités territoriales : ses membres sont élus par les grands électeurs (maires, conseillers, députés…).\n中：错误。正确答案是C：因为参议员由包括地方民选代表在内的大选举人间接选出。参议院代表地方行政区：其成员由大选举人（市长、议员等）选出。",
+  "question_zh": "一位市长向居民解释他将参加参议员选举。为什么市长要为参议员投票？",
+  "question_en": "A mayor explains to residents that he will take part in electing senators. Why do mayors vote for senators?",
+  "options_zh": [
+    "因为市长直接任命参议员",
+    "因为公民被禁止为参议院投票",
+    "因为参议员由包括地方民选代表在内的大选举人间接选出",
+    "因为参议员是市长的副手"
+  ],
+  "options_en": [
+    "Because mayors appoint senators directly",
+    "Because citizens are forbidden to vote for the Senate",
+    "Because senators are elected by indirect suffrage by an electoral college including local elected officials",
+    "Because senators are mayors' deputies"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Because senators are elected by indirect suffrage by an electoral college including local elected officials. The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…).\n\nB) ❌\nEN: Wrong. The correct answer is C: Because senators are elected by indirect suffrage by an electoral college including local elected officials. The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…).\n\nC) ✅\nEN: Correct! The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…).\n\nD) ❌\nEN: Wrong. The correct answer is C: Because senators are elected by indirect suffrage by an electoral college including local elected officials. The Senate represents local authorities: its members are elected by an electoral college (mayors, councillors, deputies…)."
+},
+{
+  "id": "ue0061",
+  "type": "naturalisation",
+  "category": "Union européenne",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z retrouve de vieilles pièces en francs chez sa grand-mère et demande quand l'euro est devenu la monnaie utilisée chaque jour en France. Que lui répondre ?",
+  "options": [
+    "En 1957, avec le traité de Rome",
+    "En 2020, après le Brexit",
+    "Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros",
+    "L'euro n'est pas encore utilisé en France"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. En 1957, avec le traité de Rome\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：错误。正确答案是C：2002 年 1 月 1 日，欧元纸币和硬币开始流通时。欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。\n\n❌ B. En 2020, après le Brexit\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：错误。正确答案是C：2002 年 1 月 1 日，欧元纸币和硬币开始流通时。欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。\n\n✅ C. Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros\nFR : Correct ! L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：正确！欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。\n\n❌ D. L'euro n'est pas encore utilisé en France\nFR : Faux. La bonne réponse est C : Le 1er janvier 2002, avec l'arrivée des billets et pièces en euros. L'euro a été créé en 1999 pour les banques et les marchés ; les billets et pièces sont arrivés dans les poches le 1er janvier 2002, remplaçant le franc.\n中：错误。正确答案是C：2002 年 1 月 1 日，欧元纸币和硬币开始流通时。欧元 1999 年为银行和市场创立；2002 年 1 月 1 日纸币硬币进入日常生活，取代法郎。",
+  "question_zh": "Z 女士在祖母家找到旧法郎硬币，问欧元何时成为法国日常使用的货币。应该怎么回答？",
+  "question_en": "Madame Z finds old franc coins at her grandmother's and asks when the euro became the currency used every day in France. What is the answer?",
+  "options_zh": [
+    "1957 年，《罗马条约》时",
+    "2020 年，英国脱欧后",
+    "2002 年 1 月 1 日，欧元纸币和硬币开始流通时",
+    "欧元在法国还没有使用"
+  ],
+  "options_en": [
+    "In 1957, with the Treaty of Rome",
+    "In 2020, after Brexit",
+    "On 1 January 2002, when euro banknotes and coins arrived",
+    "The euro is not yet used in France"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, when euro banknotes and coins arrived. The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc.\n\nB) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, when euro banknotes and coins arrived. The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc.\n\nC) ✅\nEN: Correct! The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc.\n\nD) ❌\nEN: Wrong. The correct answer is C: On 1 January 2002, when euro banknotes and coins arrived. The euro was created in 1999 for banks and markets; notes and coins reached people's pockets on 1 January 2002, replacing the franc."
+},
+{
+  "id": "ue0064",
+  "type": "naturalisation",
+  "category": "Union européenne",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Sur un document officiel européen, Madame Y lit une devise qui parle de l'unité des peuples européens malgré leurs différences. Quelle est la devise de l'Union européenne ?",
+  "options": [
+    "Liberté, Égalité, Fraternité",
+    "Dieu et mon droit",
+    "Unie dans la diversité",
+    "L'union fait la force"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Liberté, Égalité, Fraternité\nFR : Faux. La bonne réponse est C : Unie dans la diversité. Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：错误。正确答案是C：多元一体（Unie dans la diversité）。欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。\n\n❌ B. Dieu et mon droit\nFR : Faux. La bonne réponse est C : Unie dans la diversité. Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：错误。正确答案是C：多元一体（Unie dans la diversité）。欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。\n\n✅ C. Unie dans la diversité\nFR : Correct ! Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：正确！欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。\n\n❌ D. L'union fait la force\nFR : Faux. La bonne réponse est C : Unie dans la diversité. Devise de l'UE : « Unie dans la diversité ». Piège : « Liberté, Égalité, Fraternité » est la devise de la République française.\n中：错误。正确答案是C：多元一体（Unie dans la diversité）。欧盟格言是「多元一体」。陷阱：「自由、平等、博爱」是法兰西共和国的格言。",
+  "question_zh": "在一份欧洲官方文件上，Y 女士读到一句讲欧洲各民族虽有差异但团结的格言。欧盟的格言是什么？",
+  "question_en": "On an official European document, Madame Y reads a motto about the unity of European peoples despite their differences. What is the motto of the European Union?",
+  "options_zh": [
+    "自由、平等、博爱",
+    "天主和我的权利",
+    "多元一体（Unie dans la diversité）",
+    "团结就是力量"
+  ],
+  "options_en": [
+    "Liberty, Equality, Fraternity",
+    "God and my right",
+    "United in diversity",
+    "Unity makes strength"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: United in diversity. EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic.\n\nB) ❌\nEN: Wrong. The correct answer is C: United in diversity. EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic.\n\nC) ✅\nEN: Correct! EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic.\n\nD) ❌\nEN: Wrong. The correct answer is C: United in diversity. EU motto: 'United in diversity'. Trap: 'Liberty, Equality, Fraternity' is the motto of the French Republic."
+},
+{
+  "id": "ue0067",
+  "type": "naturalisation",
+  "category": "Union européenne",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Des députés européens élus par les citoyens se réunissent en session plénière pour voter les textes européens. Dans quelle ville se trouve le siège officiel du Parlement européen ?",
+  "options": [
+    "À Bruxelles, en Belgique",
+    "À Luxembourg",
+    "À Strasbourg, en France",
+    "À Paris, en France"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. À Bruxelles, en Belgique\nFR : Faux. La bonne réponse est C : À Strasbourg, en France. Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：错误。正确答案是C：法国斯特拉斯堡。欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。\n\n❌ B. À Luxembourg\nFR : Faux. La bonne réponse est C : À Strasbourg, en France. Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：错误。正确答案是C：法国斯特拉斯堡。欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。\n\n✅ C. À Strasbourg, en France\nFR : Correct ! Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：正确！欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。\n\n❌ D. À Paris, en France\nFR : Faux. La bonne réponse est C : À Strasbourg, en France. Siège officiel du Parlement européen : Strasbourg. Piège classique : la Commission européenne, elle, siège à Bruxelles.\n中：错误。正确答案是C：法国斯特拉斯堡。欧洲议会正式所在地是斯特拉斯堡。经典陷阱：欧盟委员会在布鲁塞尔。",
+  "question_zh": "由公民选出的欧洲议员召开全体会议表决欧洲法案。欧洲议会的正式所在地在哪个城市？",
+  "question_en": "Members of the European Parliament elected by citizens meet in plenary session to vote on European texts. In which city is the official seat of the European Parliament?",
+  "options_zh": [
+    "比利时布鲁塞尔",
+    "卢森堡",
+    "法国斯特拉斯堡",
+    "法国巴黎"
+  ],
+  "options_en": [
+    "In Brussels, Belgium",
+    "In Luxembourg",
+    "In Strasbourg, France",
+    "In Paris, France"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nB) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nC) ✅\nEN: Correct! Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nD) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels."
+}
 ]
 
 // ------------------------------------------------------------------
