@@ -1426,6 +1426,8 @@ function normalizeQuestionText(value) {
         .trim()
         .toLowerCase();
 }
+// 三池增量模型(多年卡=multia;十年卡=+resident;入籍=+nat)按 id 去重,同场不重复抽同一题
+function dedupeBankById(bank){const seen=new Set();return bank.filter(q=>{if(!q||!q.id)return true;if(seen.has(q.id))return false;seen.add(q.id);return true;});}
 function loadedQuestionBank() {
     // Les banques sont déclarées avec `const question_* = [...]` : elles
     // vivent dans l'environnement lexical global, PAS sur window.
@@ -1436,7 +1438,7 @@ function loadedQuestionBank() {
     try { if (typeof question_multi !== 'undefined' && Array.isArray(question_multi)) bank.push(...question_multi); } catch (e) {}
     try { if (typeof question_resident !== 'undefined' && Array.isArray(question_resident)) bank.push(...question_resident); } catch (e) {}
     try { if (typeof question_nat !== 'undefined' && Array.isArray(question_nat)) bank.push(...question_nat); } catch (e) {}
-    return bank;
+    return dedupeBankById(bank);
 }
 function questionBankSourceLoaded(src) {
     try {
