@@ -12155,6 +12155,627 @@ const question_resident = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: To punish the offender, protect society, prevent new offences and promote reintegration. A sentence serves to punish the offender, protect society, prevent reoffending and promote the convicted person's rehabilitation and reintegration.\n\nB) ❌\nEN: Wrong. The correct answer is C: To punish the offender, protect society, prevent new offences and promote reintegration. A sentence serves to punish the offender, protect society, prevent reoffending and promote the convicted person's rehabilitation and reintegration.\n\nC) ✅\nEN: Correct! A sentence serves to punish the offender, protect society, prevent reoffending and promote the convicted person's rehabilitation and reintegration.\n\nD) ❌\nEN: Wrong. The correct answer is C: To punish the offender, protect society, prevent new offences and promote reintegration. A sentence serves to punish the offender, protect society, prevent reoffending and promote the convicted person's rehabilitation and reintegration."
 }
+,
+{
+  "id": "si0372",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans la rue, un homme se jette soudain sur Madame X pour lui arracher son sac en la frappant. Madame X le repousse fermement, il tombe, et elle s'enfuit sans continuer à le frapper. Comment la loi qualifie-t-elle la réaction de Madame X ?",
+  "options": [
+    "Un délit de violences volontaires",
+    "Une vengeance autorisée par la loi",
+    "La légitime défense, car l'agression était actuelle et sa réponse proportionnée",
+    "Un crime, car l'agresseur est tombé"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Un délit de violences volontaires\nFR : Faux. La bonne réponse est C : La légitime défense, car l'agression était actuelle et sa réponse proportionnée. La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：错误。正确答案是C：正当防卫（légitime défense），因为侵害正在发生且她的回应适度。正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。\n\n❌ B. Une vengeance autorisée par la loi\nFR : Faux. La bonne réponse est C : La légitime défense, car l'agression était actuelle et sa réponse proportionnée. La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：错误。正确答案是C：正当防卫（légitime défense），因为侵害正在发生且她的回应适度。正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。\n\n✅ C. La légitime défense, car l'agression était actuelle et sa réponse proportionnée\nFR : Correct ! La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：正确！正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。\n\n❌ D. Un crime, car l'agresseur est tombé\nFR : Faux. La bonne réponse est C : La légitime défense, car l'agression était actuelle et sa réponse proportionnée. La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：错误。正确答案是C：正当防卫（légitime défense），因为侵害正在发生且她的回应适度。正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。",
+  "question_zh": "街上，一名男子突然扑向X女士，殴打她并抢她的包。X女士用力将他推开，他摔倒后，她逃走，没有继续打他。法律如何定性X女士的反应？",
+  "question_en": "In the street, a man suddenly throws himself at Mrs X to snatch her bag while hitting her. Mrs X pushes him away firmly, he falls, and she runs away without continuing to hit him. How does the law describe Mrs X's reaction?",
+  "options_zh": [
+    "故意伤害轻罪（délit）",
+    "法律允许的报复",
+    "正当防卫（légitime défense），因为侵害正在发生且她的回应适度",
+    "重罪，因为袭击者摔倒了"
+  ],
+  "options_en": [
+    "A délit (misdemeanour) of intentional violence",
+    "Revenge authorised by law",
+    "Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate",
+    "A crime (felony), because the attacker fell"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate. Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable.\n\nB) ❌\nEN: Wrong. The correct answer is C: Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate. Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable.\n\nC) ✅\nEN: Correct! Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable.\n\nD) ❌\nEN: Wrong. The correct answer is C: Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate. Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable."
+},
+{
+  "id": "si0373",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "En pleine nuit, Monsieur Z entend une fenêtre se briser : un inconnu entre par effraction dans sa maison où dorment ses enfants. Monsieur Z le frappe avec un bâton pour le repousser et l'empêcher d'avancer. Que dit la loi sur cette défense du domicile la nuit ?",
+  "options": [
+    "Elle est toujours interdite, même la nuit",
+    "Monsieur Z devait attendre la police sans rien faire",
+    "Monsieur Z devient automatiquement coupable de violences",
+    "La loi présume la légitime défense contre une effraction de nuit dans un lieu habité"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Elle est toujours interdite, même la nuit\nFR : Faux. La bonne réponse est D : La loi présume la légitime défense contre une effraction de nuit dans un lieu habité. Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：错误。正确答案是D：法律推定对夜间破门闯入有人居住场所的防卫为正当防卫。刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。\n\n❌ B. Monsieur Z devait attendre la police sans rien faire\nFR : Faux. La bonne réponse est D : La loi présume la légitime défense contre une effraction de nuit dans un lieu habité. Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：错误。正确答案是D：法律推定对夜间破门闯入有人居住场所的防卫为正当防卫。刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。\n\n❌ C. Monsieur Z devient automatiquement coupable de violences\nFR : Faux. La bonne réponse est D : La loi présume la légitime défense contre une effraction de nuit dans un lieu habité. Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：错误。正确答案是D：法律推定对夜间破门闯入有人居住场所的防卫为正当防卫。刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。\n\n✅ D. La loi présume la légitime défense contre une effraction de nuit dans un lieu habité\nFR : Correct ! Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：正确！刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。",
+  "question_zh": "深夜，Z先生听到窗户破碎声：一名陌生人破窗闯入他孩子们熟睡的家中。Z先生用棍子打他，将他击退并阻止他前进。法律对这种夜间保卫住宅的行为怎么说？",
+  "question_en": "In the middle of the night, Mr Z hears a window break: a stranger breaks into his house where his children are sleeping. Mr Z hits him with a stick to push him back and stop him advancing. What does the law say about this defence of the home at night?",
+  "options_zh": [
+    "永远禁止，即使在夜间",
+    "Z先生应什么都不做，等警察来",
+    "Z先生自动成为暴力罪犯",
+    "法律推定对夜间破门闯入有人居住场所的防卫为正当防卫"
+  ],
+  "options_en": [
+    "It is always forbidden, even at night",
+    "Mr Z had to wait for the police without doing anything",
+    "Mr Z automatically becomes guilty of violence",
+    "The law presumes self-defence against a night-time break-in into an inhabited place"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The law presumes self-defence against a night-time break-in into an inhabited place. The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger.\n\nB) ❌\nEN: Wrong. The correct answer is D: The law presumes self-defence against a night-time break-in into an inhabited place. The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger.\n\nC) ❌\nEN: Wrong. The correct answer is D: The law presumes self-defence against a night-time break-in into an inhabited place. The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger.\n\nD) ✅\nEN: Correct! The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger."
+},
+{
+  "id": "si0374",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un voleur arrache le téléphone de Monsieur Y puis s'enfuit en courant, sans plus menacer personne. Monsieur Y le rattrape deux rues plus loin et le frappe longuement pour le punir. Cette réaction est-elle encore de la légitime défense ?",
+  "options": [
+    "Oui, car le voleur avait commencé",
+    "Non, car l'agression était terminée : frapper pour punir n'est plus se défendre",
+    "Oui, tant que le téléphone n'est pas récupéré",
+    "Oui, si les coups durent moins de cinq minutes"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Oui, car le voleur avait commencé\nFR : Faux. La bonne réponse est B : Non, car l'agression était terminée : frapper pour punir n'est plus se défendre. La légitime défense exige une agression actuelle : une fois l'agresseur en fuite et le danger passé, les coups donnés par vengeance ou pour punir sont des violences punissables.\n中：错误。正确答案是B：不算，因为侵害已经结束：为惩罚而打人不再是防卫。正当防卫要求侵害正在发生：袭击者已逃走、危险已过去后，出于报复或惩罚的殴打是可罚的暴力行为。\n\n✅ B. Non, car l'agression était terminée : frapper pour punir n'est plus se défendre\nFR : Correct ! La légitime défense exige une agression actuelle : une fois l'agresseur en fuite et le danger passé, les coups donnés par vengeance ou pour punir sont des violences punissables.\n中：正确！正当防卫要求侵害正在发生：袭击者已逃走、危险已过去后，出于报复或惩罚的殴打是可罚的暴力行为。\n\n❌ C. Oui, tant que le téléphone n'est pas récupéré\nFR : Faux. La bonne réponse est B : Non, car l'agression était terminée : frapper pour punir n'est plus se défendre. La légitime défense exige une agression actuelle : une fois l'agresseur en fuite et le danger passé, les coups donnés par vengeance ou pour punir sont des violences punissables.\n中：错误。正确答案是B：不算，因为侵害已经结束：为惩罚而打人不再是防卫。正当防卫要求侵害正在发生：袭击者已逃走、危险已过去后，出于报复或惩罚的殴打是可罚的暴力行为。\n\n❌ D. Oui, si les coups durent moins de cinq minutes\nFR : Faux. La bonne réponse est B : Non, car l'agression était terminée : frapper pour punir n'est plus se défendre. La légitime défense exige une agression actuelle : une fois l'agresseur en fuite et le danger passé, les coups donnés par vengeance ou pour punir sont des violences punissables.\n中：错误。正确答案是B：不算，因为侵害已经结束：为惩罚而打人不再是防卫。正当防卫要求侵害正在发生：袭击者已逃走、危险已过去后，出于报复或惩罚的殴打是可罚的暴力行为。",
+  "question_zh": "一名小偷抢走Y先生的手机后逃跑，不再威胁任何人。Y先生在两条街外追上他，长时间殴打他以示惩罚。这种反应还算正当防卫吗？",
+  "question_en": "A thief snatches Mr Y's phone and runs away, no longer threatening anyone. Mr Y catches him two streets away and beats him for a long time to punish him. Is this reaction still self-defence?",
+  "options_zh": [
+    "算，因为是小偷先动手的",
+    "不算，因为侵害已经结束：为惩罚而打人不再是防卫",
+    "算，只要手机还没拿回来",
+    "算，如果殴打不超过五分钟"
+  ],
+  "options_en": [
+    "Yes, because the thief started it",
+    "No, because the attack was over: hitting to punish is no longer defending oneself",
+    "Yes, as long as the phone is not recovered",
+    "Yes, if the beating lasts less than five minutes"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: No, because the attack was over: hitting to punish is no longer defending oneself. Self-defence requires a current attack: once the attacker has fled and the danger has passed, blows given in revenge or to punish are punishable violence.\n\nB) ✅\nEN: Correct! Self-defence requires a current attack: once the attacker has fled and the danger has passed, blows given in revenge or to punish are punishable violence.\n\nC) ❌\nEN: Wrong. The correct answer is B: No, because the attack was over: hitting to punish is no longer defending oneself. Self-defence requires a current attack: once the attacker has fled and the danger has passed, blows given in revenge or to punish are punishable violence.\n\nD) ❌\nEN: Wrong. The correct answer is B: No, because the attack was over: hitting to punish is no longer defending oneself. Self-defence requires a current attack: once the attacker has fled and the danger has passed, blows given in revenge or to punish are punishable violence."
+},
+{
+  "id": "si0375",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Pendant une dispute, un voisin donne une gifle à Madame Z, sans arme et sans danger grave. Madame Z sort alors un couteau et le blesse grièvement à plusieurs reprises. Pourquoi sa réaction risque-t-elle de ne pas être reconnue comme légitime défense ?",
+  "options": [
+    "Parce qu'une femme ne peut jamais se défendre",
+    "Parce qu'il faut toujours appeler un avocat avant de se défendre",
+    "Parce que la réponse est disproportionnée par rapport à une gifle",
+    "Parce que la légitime défense n'existe qu'à Paris"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Parce qu'une femme ne peut jamais se défendre\nFR : Faux. La bonne réponse est C : Parce que la réponse est disproportionnée par rapport à une gifle. La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：错误。正确答案是C：因为回应与一巴掌相比明显过当（disproportionnée）。防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。\n\n❌ B. Parce qu'il faut toujours appeler un avocat avant de se défendre\nFR : Faux. La bonne réponse est C : Parce que la réponse est disproportionnée par rapport à une gifle. La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：错误。正确答案是C：因为回应与一巴掌相比明显过当（disproportionnée）。防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。\n\n✅ C. Parce que la réponse est disproportionnée par rapport à une gifle\nFR : Correct ! La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：正确！防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。\n\n❌ D. Parce que la légitime défense n'existe qu'à Paris\nFR : Faux. La bonne réponse est C : Parce que la réponse est disproportionnée par rapport à une gifle. La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：错误。正确答案是C：因为回应与一巴掌相比明显过当（disproportionnée）。防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。",
+  "question_zh": "争吵中，一名邻居打了Z女士一巴掌，没有武器，也没有严重危险。Z女士随即掏出刀，多次将他重伤。为什么她的反应可能不被认定为正当防卫？",
+  "question_en": "During an argument, a neighbour slaps Mrs Z, without a weapon and without serious danger. Mrs Z then takes out a knife and seriously wounds him several times. Why might her reaction not be recognised as self-defence?",
+  "options_zh": [
+    "因为女性永远不能自卫",
+    "因为防卫前必须先打电话给律师",
+    "因为回应与一巴掌相比明显过当（disproportionnée）",
+    "因为正当防卫只在巴黎存在"
+  ],
+  "options_en": [
+    "Because a woman can never defend herself",
+    "Because you must always call a lawyer before defending yourself",
+    "Because the response is disproportionate compared with a slap",
+    "Because self-defence only exists in Paris"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Because the response is disproportionate compared with a slap. The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished.\n\nB) ❌\nEN: Wrong. The correct answer is C: Because the response is disproportionate compared with a slap. The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished.\n\nC) ✅\nEN: Correct! The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished.\n\nD) ❌\nEN: Wrong. The correct answer is C: Because the response is disproportionate compared with a slap. The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished."
+},
+{
+  "id": "od0128",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X voit dans le métro un homme frapper violemment une femme inconnue qui crie à l'aide. Monsieur X s'interpose, retient l'agresseur sans le blesser gravement et appelle la police. La loi reconnaît-elle aussi la défense d'une autre personne ?",
+  "options": [
+    "Non, on ne peut défendre que soi-même",
+    "Oui, seulement si la victime est de sa famille",
+    "Non, il devait filmer sans intervenir",
+    "Oui, la légitime défense peut aussi protéger une autre personne agressée"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Non, on ne peut défendre que soi-même\nFR : Faux. La bonne réponse est D : Oui, la légitime défense peut aussi protéger une autre personne agressée. On peut agir en légitime défense pour soi-même ou pour autrui, à condition que l'agression soit actuelle et injuste et la réponse nécessaire et proportionnée.\n中：错误。正确答案是D：承认，正当防卫也可以保护其他受侵害的人。可以为自己或为他人进行正当防卫，条件是侵害正在发生且不正当，回应必要且适度。\n\n❌ B. Oui, seulement si la victime est de sa famille\nFR : Faux. La bonne réponse est D : Oui, la légitime défense peut aussi protéger une autre personne agressée. On peut agir en légitime défense pour soi-même ou pour autrui, à condition que l'agression soit actuelle et injuste et la réponse nécessaire et proportionnée.\n中：错误。正确答案是D：承认，正当防卫也可以保护其他受侵害的人。可以为自己或为他人进行正当防卫，条件是侵害正在发生且不正当，回应必要且适度。\n\n❌ C. Non, il devait filmer sans intervenir\nFR : Faux. La bonne réponse est D : Oui, la légitime défense peut aussi protéger une autre personne agressée. On peut agir en légitime défense pour soi-même ou pour autrui, à condition que l'agression soit actuelle et injuste et la réponse nécessaire et proportionnée.\n中：错误。正确答案是D：承认，正当防卫也可以保护其他受侵害的人。可以为自己或为他人进行正当防卫，条件是侵害正在发生且不正当，回应必要且适度。\n\n✅ D. Oui, la légitime défense peut aussi protéger une autre personne agressée\nFR : Correct ! On peut agir en légitime défense pour soi-même ou pour autrui, à condition que l'agression soit actuelle et injuste et la réponse nécessaire et proportionnée.\n中：正确！可以为自己或为他人进行正当防卫，条件是侵害正在发生且不正当，回应必要且适度。",
+  "question_zh": "X先生在地铁里看到一名男子猛烈殴打一名呼救的陌生女子。X先生上前制止，控制住袭击者但未造成重伤，并报警。法律也承认保护他人的防卫吗？",
+  "question_en": "Mr X sees in the metro a man violently hitting an unknown woman who is crying for help. Mr X steps in, restrains the attacker without seriously injuring him and calls the police. Does the law also recognise defending another person?",
+  "options_zh": [
+    "不承认，只能保护自己",
+    "承认，但只限保护家人",
+    "不承认，他应只拍摄不介入",
+    "承认，正当防卫也可以保护其他受侵害的人"
+  ],
+  "options_en": [
+    "No, you can only defend yourself",
+    "Yes, only if the victim is a family member",
+    "No, he should have filmed without intervening",
+    "Yes, self-defence can also protect another person being attacked"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Yes, self-defence can also protect another person being attacked. You may act in self-defence for yourself or for someone else, provided the attack is current and unjust and the response necessary and proportionate.\n\nB) ❌\nEN: Wrong. The correct answer is D: Yes, self-defence can also protect another person being attacked. You may act in self-defence for yourself or for someone else, provided the attack is current and unjust and the response necessary and proportionate.\n\nC) ❌\nEN: Wrong. The correct answer is D: Yes, self-defence can also protect another person being attacked. You may act in self-defence for yourself or for someone else, provided the attack is current and unjust and the response necessary and proportionate.\n\nD) ✅\nEN: Correct! You may act in self-defence for yourself or for someone else, provided the attack is current and unjust and the response necessary and proportionate."
+},
+{
+  "id": "dr1047",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Au procès de Monsieur Z, accusé de vol, son avocat rappelle qu'il n'a pas à prouver son innocence. Dans un procès pénal, à qui revient en principe la charge de prouver la culpabilité ?",
+  "options": [
+    "À l'accusation, c'est-à-dire au procureur, qui doit apporter les preuves",
+    "À l'accusé, qui doit prouver qu'il est innocent",
+    "À la victime seule, sans l'aide du procureur",
+    "Au juge, qui doit inventer les preuves"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. À l'accusation, c'est-à-dire au procureur, qui doit apporter les preuves\nFR : Correct ! C'est la présomption d'innocence : la charge de la preuve pèse sur l'accusation, et l'accusé n'a pas à démontrer son innocence.\n中：正确！这就是无罪推定：举证责任在控方，被告不必证明自己无罪。\n\n❌ B. À l'accusé, qui doit prouver qu'il est innocent\nFR : Faux. La bonne réponse est A : À l'accusation, c'est-à-dire au procureur, qui doit apporter les preuves. C'est la présomption d'innocence : la charge de la preuve pèse sur l'accusation, et l'accusé n'a pas à démontrer son innocence.\n中：错误。正确答案是A：控方，即检察官（procureur），须提出证据。这就是无罪推定：举证责任在控方，被告不必证明自己无罪。\n\n❌ C. À la victime seule, sans l'aide du procureur\nFR : Faux. La bonne réponse est A : À l'accusation, c'est-à-dire au procureur, qui doit apporter les preuves. C'est la présomption d'innocence : la charge de la preuve pèse sur l'accusation, et l'accusé n'a pas à démontrer son innocence.\n中：错误。正确答案是A：控方，即检察官（procureur），须提出证据。这就是无罪推定：举证责任在控方，被告不必证明自己无罪。\n\n❌ D. Au juge, qui doit inventer les preuves\nFR : Faux. La bonne réponse est A : À l'accusation, c'est-à-dire au procureur, qui doit apporter les preuves. C'est la présomption d'innocence : la charge de la preuve pèse sur l'accusation, et l'accusé n'a pas à démontrer son innocence.\n中：错误。正确答案是A：控方，即检察官（procureur），须提出证据。这就是无罪推定：举证责任在控方，被告不必证明自己无罪。",
+  "question_zh": "在被控盗窃的Z先生的审判中，他的律师提醒说他不必证明自己无罪。在刑事审判中，原则上由谁承担证明有罪的责任？",
+  "question_en": "At the trial of Mr Z, accused of theft, his lawyer recalls that he does not have to prove his innocence. In a criminal trial, who in principle bears the burden of proving guilt?",
+  "options_zh": [
+    "控方，即检察官（procureur），须提出证据",
+    "被告，他须证明自己无罪",
+    "只有受害者，没有检察官帮助",
+    "法官，他须编造证据"
+  ],
+  "options_en": [
+    "The prosecution, that is the public prosecutor (procureur), who must bring the evidence",
+    "The accused, who must prove he is innocent",
+    "The victim alone, without the prosecutor's help",
+    "The judge, who must invent the evidence"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! This is the presumption of innocence: the burden of proof lies on the prosecution, and the accused does not have to prove his innocence.\n\nB) ❌\nEN: Wrong. The correct answer is A: The prosecution, that is the public prosecutor (procureur), who must bring the evidence. This is the presumption of innocence: the burden of proof lies on the prosecution, and the accused does not have to prove his innocence.\n\nC) ❌\nEN: Wrong. The correct answer is A: The prosecution, that is the public prosecutor (procureur), who must bring the evidence. This is the presumption of innocence: the burden of proof lies on the prosecution, and the accused does not have to prove his innocence.\n\nD) ❌\nEN: Wrong. The correct answer is A: The prosecution, that is the public prosecutor (procureur), who must bring the evidence. This is the presumption of innocence: the burden of proof lies on the prosecution, and the accused does not have to prove his innocence."
+},
+{
+  "id": "dr1048",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après un procès, les juges trouvent les preuves contre Madame X trop faibles et gardent un doute sérieux sur sa culpabilité. Quelle décision la présomption d'innocence impose-t-elle dans ce cas ?",
+  "options": [
+    "Condamner Madame X à une petite peine par précaution",
+    "Recommencer le procès jusqu'à obtenir une preuve",
+    "Acquitter ou relaxer Madame X, car le doute profite à l'accusé",
+    "Demander à Madame X de payer une amende pour le doute"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Condamner Madame X à une petite peine par précaution\nFR : Faux. La bonne réponse est C : Acquitter ou relaxer Madame X, car le doute profite à l'accusé. Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：错误。正确答案是C：宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）。审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。\n\n❌ B. Recommencer le procès jusqu'à obtenir une preuve\nFR : Faux. La bonne réponse est C : Acquitter ou relaxer Madame X, car le doute profite à l'accusé. Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：错误。正确答案是C：宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）。审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。\n\n✅ C. Acquitter ou relaxer Madame X, car le doute profite à l'accusé\nFR : Correct ! Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：正确！审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。\n\n❌ D. Demander à Madame X de payer une amende pour le doute\nFR : Faux. La bonne réponse est C : Acquitter ou relaxer Madame X, car le doute profite à l'accusé. Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：错误。正确答案是C：宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）。审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。",
+  "question_zh": "审判后，法官认为针对X女士的证据太弱，对她是否有罪仍有严重怀疑。在这种情况下，无罪推定要求作出什么决定？",
+  "question_en": "After a trial, the judges find the evidence against Mrs X too weak and keep a serious doubt about her guilt. What decision does the presumption of innocence require in this case?",
+  "options_zh": [
+    "为保险起见判X女士轻刑",
+    "重审直到找到证据",
+    "宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）",
+    "要求X女士为疑点缴纳罚款"
+  ],
+  "options_en": [
+    "Sentence Mrs X to a small penalty as a precaution",
+    "Restart the trial until evidence is found",
+    "Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé)",
+    "Ask Mrs X to pay a fine for the doubt"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé). If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution.\n\nB) ❌\nEN: Wrong. The correct answer is C: Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé). If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution.\n\nC) ✅\nEN: Correct! If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution.\n\nD) ❌\nEN: Wrong. The correct answer is C: Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé). If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution."
+},
+{
+  "id": "si0376",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y est mis en examen par un juge d'instruction pour une affaire de fraude, mais aucun procès n'a encore eu lieu. Que signifie exactement cette mise en examen pour Monsieur Y ?",
+  "options": [
+    "Il est déjà reconnu coupable",
+    "Il est condamné à payer une amende",
+    "Il perd automatiquement son droit de vote",
+    "Il est soupçonné et l'enquête continue, mais il reste présumé innocent"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il est déjà reconnu coupable\nFR : Faux. La bonne réponse est D : Il est soupçonné et l'enquête continue, mais il reste présumé innocent. Être mis en examen signifie qu'il existe des indices graves contre la personne, mais pas qu'elle est coupable : la présomption d'innocence s'applique jusqu'au jugement définitif.\n中：错误。正确答案是D：他受到怀疑、调查继续，但仍被推定无罪。被列为被审查人意味着存在针对其的严重线索，但并不意味着有罪：无罪推定适用至最终判决。\n\n❌ B. Il est condamné à payer une amende\nFR : Faux. La bonne réponse est D : Il est soupçonné et l'enquête continue, mais il reste présumé innocent. Être mis en examen signifie qu'il existe des indices graves contre la personne, mais pas qu'elle est coupable : la présomption d'innocence s'applique jusqu'au jugement définitif.\n中：错误。正确答案是D：他受到怀疑、调查继续，但仍被推定无罪。被列为被审查人意味着存在针对其的严重线索，但并不意味着有罪：无罪推定适用至最终判决。\n\n❌ C. Il perd automatiquement son droit de vote\nFR : Faux. La bonne réponse est D : Il est soupçonné et l'enquête continue, mais il reste présumé innocent. Être mis en examen signifie qu'il existe des indices graves contre la personne, mais pas qu'elle est coupable : la présomption d'innocence s'applique jusqu'au jugement définitif.\n中：错误。正确答案是D：他受到怀疑、调查继续，但仍被推定无罪。被列为被审查人意味着存在针对其的严重线索，但并不意味着有罪：无罪推定适用至最终判决。\n\n✅ D. Il est soupçonné et l'enquête continue, mais il reste présumé innocent\nFR : Correct ! Être mis en examen signifie qu'il existe des indices graves contre la personne, mais pas qu'elle est coupable : la présomption d'innocence s'applique jusqu'au jugement définitif.\n中：正确！被列为被审查人意味着存在针对其的严重线索，但并不意味着有罪：无罪推定适用至最终判决。",
+  "question_zh": "Y先生因一桩诈骗案被预审法官（juge d'instruction）列为被审查人（mis en examen），但尚未审判。这对Y先生确切意味着什么？",
+  "question_en": "Mr Y is placed under formal investigation (mis en examen) by an investigating judge in a fraud case, but no trial has taken place yet. What exactly does this mean for Mr Y?",
+  "options_zh": [
+    "他已被认定有罪",
+    "他被判缴纳罚款",
+    "他自动失去投票权",
+    "他受到怀疑、调查继续，但仍被推定无罪"
+  ],
+  "options_en": [
+    "He is already found guilty",
+    "He is sentenced to pay a fine",
+    "He automatically loses his right to vote",
+    "He is suspected and the investigation continues, but he remains presumed innocent"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He is suspected and the investigation continues, but he remains presumed innocent. Being placed under formal investigation means there is serious evidence against the person, but not that she is guilty: the presumption of innocence applies until the final judgment.\n\nB) ❌\nEN: Wrong. The correct answer is D: He is suspected and the investigation continues, but he remains presumed innocent. Being placed under formal investigation means there is serious evidence against the person, but not that she is guilty: the presumption of innocence applies until the final judgment.\n\nC) ❌\nEN: Wrong. The correct answer is D: He is suspected and the investigation continues, but he remains presumed innocent. Being placed under formal investigation means there is serious evidence against the person, but not that she is guilty: the presumption of innocence applies until the final judgment.\n\nD) ✅\nEN: Correct! Being placed under formal investigation means there is serious evidence against the person, but not that she is guilty: the presumption of innocence applies until the final judgment."
+},
+{
+  "id": "od0129",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X a déposé plainte pour des menaces, mais le procureur décide un classement sans suite, c'est-à-dire de ne pas poursuivre. Madame X n'est pas d'accord avec cette décision. Que peut-elle encore faire ?",
+  "options": [
+    "Rien, toute décision du procureur est définitive",
+    "Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction",
+    "Punir elle-même l'auteur des menaces",
+    "Demander au maire d'annuler la décision"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Rien, toute décision du procureur est définitive\nFR : Faux. La bonne réponse est B : Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction. Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：错误。正确答案是B：向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉。不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。\n\n✅ B. Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction\nFR : Correct ! Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：正确！不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。\n\n❌ C. Punir elle-même l'auteur des menaces\nFR : Faux. La bonne réponse est B : Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction. Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：错误。正确答案是B：向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉。不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。\n\n❌ D. Demander au maire d'annuler la décision\nFR : Faux. La bonne réponse est B : Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction. Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：错误。正确答案是B：向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉。不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。",
+  "question_zh": "X女士就威胁行为报了案，但检察官决定不予起诉（classement sans suite）。X女士不同意这一决定。她还能做什么？",
+  "question_en": "Mrs X filed a complaint about threats, but the prosecutor decides to drop the case (classement sans suite), that is, not to prosecute. Mrs X disagrees with this decision. What can she still do?",
+  "options_zh": [
+    "什么都不能，检察官的决定都是最终的",
+    "向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉",
+    "亲自惩罚威胁者",
+    "请市长撤销该决定"
+  ],
+  "options_en": [
+    "Nothing, every prosecutor's decision is final",
+    "Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge",
+    "Punish the author of the threats herself",
+    "Ask the mayor to cancel the decision"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge. After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge.\n\nB) ✅\nEN: Correct! After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge.\n\nC) ❌\nEN: Wrong. The correct answer is B: Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge. After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge.\n\nD) ❌\nEN: Wrong. The correct answer is B: Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge. After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge."
+},
+{
+  "id": "si0377",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Après avoir déposé plainte au commissariat pour un vol, Monsieur Z repart les mains vides et s'inquiète de ne garder aucune preuve de sa démarche. Quel document la police doit-elle lui remettre ?",
+  "options": [
+    "Un passeport provisoire",
+    "Une amende à payer immédiatement",
+    "Un récépissé de plainte, et une copie du procès-verbal s'il la demande",
+    "Un certificat de bonne conduite"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Un passeport provisoire\nFR : Faux. La bonne réponse est C : Un récépissé de plainte, et une copie du procès-verbal s'il la demande. Lors du dépôt de plainte, la police ou la gendarmerie remet un récépissé et, sur demande, une copie du procès-verbal de plainte.\n中：错误。正确答案是C：报案回执（récépissé de plainte），如他要求还可给笔录副本。报案时，警方或宪兵会给出回执，并应要求提供报案笔录副本。\n\n❌ B. Une amende à payer immédiatement\nFR : Faux. La bonne réponse est C : Un récépissé de plainte, et une copie du procès-verbal s'il la demande. Lors du dépôt de plainte, la police ou la gendarmerie remet un récépissé et, sur demande, une copie du procès-verbal de plainte.\n中：错误。正确答案是C：报案回执（récépissé de plainte），如他要求还可给笔录副本。报案时，警方或宪兵会给出回执，并应要求提供报案笔录副本。\n\n✅ C. Un récépissé de plainte, et une copie du procès-verbal s'il la demande\nFR : Correct ! Lors du dépôt de plainte, la police ou la gendarmerie remet un récépissé et, sur demande, une copie du procès-verbal de plainte.\n中：正确！报案时，警方或宪兵会给出回执，并应要求提供报案笔录副本。\n\n❌ D. Un certificat de bonne conduite\nFR : Faux. La bonne réponse est C : Un récépissé de plainte, et une copie du procès-verbal s'il la demande. Lors du dépôt de plainte, la police ou la gendarmerie remet un récépissé et, sur demande, une copie du procès-verbal de plainte.\n中：错误。正确答案是C：报案回执（récépissé de plainte），如他要求还可给笔录副本。报案时，警方或宪兵会给出回执，并应要求提供报案笔录副本。",
+  "question_zh": "在警察局就盗窃报案后，Z先生空手离开，担心自己没有任何报案凭证。警方应交给他什么文件？",
+  "question_en": "After filing a complaint at the police station for a theft, Mr Z leaves empty-handed and worries about keeping no proof of his step. What document must the police give him?",
+  "options_zh": [
+    "临时护照",
+    "须立即缴纳的罚款单",
+    "报案回执（récépissé de plainte），如他要求还可给笔录副本",
+    "良好行为证明"
+  ],
+  "options_en": [
+    "A temporary passport",
+    "A fine to pay immediately",
+    "A complaint receipt (récépissé de plainte), and a copy of the report if he asks for it",
+    "A certificate of good conduct"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: A complaint receipt (récépissé de plainte), and a copy of the report if he asks for it. When a complaint is filed, the police or gendarmerie give a receipt and, on request, a copy of the complaint report.\n\nB) ❌\nEN: Wrong. The correct answer is C: A complaint receipt (récépissé de plainte), and a copy of the report if he asks for it. When a complaint is filed, the police or gendarmerie give a receipt and, on request, a copy of the complaint report.\n\nC) ✅\nEN: Correct! When a complaint is filed, the police or gendarmerie give a receipt and, on request, a copy of the complaint report.\n\nD) ❌\nEN: Wrong. The correct answer is C: A complaint receipt (récépissé de plainte), and a copy of the report if he asks for it. When a complaint is filed, the police or gendarmerie give a receipt and, on request, a copy of the complaint report."
+},
+{
+  "id": "dr1049",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, discriminée par un service public, hésite à saisir le Défenseur des droits car elle n'a pas d'argent pour un avocat. Comment peut-elle saisir cette institution indépendante ?",
+  "options": [
+    "Seulement avec un avocat payé d'avance",
+    "Seulement après un procès perdu",
+    "Seulement si le maire est d'accord",
+    "Directement et gratuitement, sans avocat obligatoire"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Seulement avec un avocat payé d'avance\nFR : Faux. La bonne réponse est D : Directement et gratuitement, sans avocat obligatoire. Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：错误。正确答案是D：直接免费申诉，无需强制请律师。可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。\n\n❌ B. Seulement après un procès perdu\nFR : Faux. La bonne réponse est D : Directement et gratuitement, sans avocat obligatoire. Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：错误。正确答案是D：直接免费申诉，无需强制请律师。可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。\n\n❌ C. Seulement si le maire est d'accord\nFR : Faux. La bonne réponse est D : Directement et gratuitement, sans avocat obligatoire. Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：错误。正确答案是D：直接免费申诉，无需强制请律师。可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。\n\n✅ D. Directement et gratuitement, sans avocat obligatoire\nFR : Correct ! Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：正确！可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。",
+  "question_zh": "Y女士受到公共服务机构歧视，因没钱请律师而犹豫是否向权利捍卫者（Défenseur des droits）申诉。她如何向这一独立机构申诉？",
+  "question_en": "Mrs Y, discriminated against by a public service, hesitates to refer the matter to the Defender of Rights (Défenseur des droits) because she has no money for a lawyer. How can she refer the matter to this independent institution?",
+  "options_zh": [
+    "只能先付费请律师",
+    "只能在败诉之后",
+    "只能经市长同意",
+    "直接免费申诉，无需强制请律师"
+  ],
+  "options_en": [
+    "Only with a lawyer paid in advance",
+    "Only after losing a trial",
+    "Only if the mayor agrees",
+    "Directly and free of charge, with no compulsory lawyer"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Directly and free of charge, with no compulsory lawyer. The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer.\n\nB) ❌\nEN: Wrong. The correct answer is D: Directly and free of charge, with no compulsory lawyer. The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer.\n\nC) ❌\nEN: Wrong. The correct answer is D: Directly and free of charge, with no compulsory lawyer. The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer.\n\nD) ✅\nEN: Correct! The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer."
+},
+{
+  "id": "si0378",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X, aux revenus modestes mais pas très faibles, obtient l'aide juridictionnelle partielle pour son procès. Concrètement, que signifie cette aide partielle pour Monsieur X ?",
+  "options": [
+    "L'État paie une partie des frais d'avocat et Monsieur X paie le reste",
+    "L'État paie tous les frais, sans exception",
+    "Monsieur X reçoit un salaire de l'État pendant le procès",
+    "Son avocat travaille gratuitement sans être payé par personne"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'État paie une partie des frais d'avocat et Monsieur X paie le reste\nFR : Correct ! Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：正确！根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。\n\n❌ B. L'État paie tous les frais, sans exception\nFR : Faux. La bonne réponse est A : L'État paie une partie des frais d'avocat et Monsieur X paie le reste. Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：错误。正确答案是A：国家支付部分律师费，X先生支付剩余部分。根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。\n\n❌ C. Monsieur X reçoit un salaire de l'État pendant le procès\nFR : Faux. La bonne réponse est A : L'État paie une partie des frais d'avocat et Monsieur X paie le reste. Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：错误。正确答案是A：国家支付部分律师费，X先生支付剩余部分。根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。\n\n❌ D. Son avocat travaille gratuitement sans être payé par personne\nFR : Faux. La bonne réponse est A : L'État paie une partie des frais d'avocat et Monsieur X paie le reste. Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：错误。正确答案是A：国家支付部分律师费，X先生支付剩余部分。根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。",
+  "question_zh": "收入不高但也不算很低的X先生为诉讼获得了部分司法援助（aide juridictionnelle partielle）。具体来说，这种部分援助对X先生意味着什么？",
+  "question_en": "Mr X, on a modest but not very low income, obtains partial legal aid (aide juridictionnelle partielle) for his trial. In concrete terms, what does this partial aid mean for Mr X?",
+  "options_zh": [
+    "国家支付部分律师费，X先生支付剩余部分",
+    "国家支付全部费用，无一例外",
+    "诉讼期间国家给X先生发工资",
+    "他的律师免费工作，无人付费"
+  ],
+  "options_en": [
+    "The State pays part of the lawyer's fees and Mr X pays the rest",
+    "The State pays all the costs, without exception",
+    "Mr X receives a salary from the State during the trial",
+    "His lawyer works for free, paid by nobody"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder.\n\nB) ❌\nEN: Wrong. The correct answer is A: The State pays part of the lawyer's fees and Mr X pays the rest. Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder.\n\nC) ❌\nEN: Wrong. The correct answer is A: The State pays part of the lawyer's fees and Mr X pays the rest. Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder.\n\nD) ❌\nEN: Wrong. The correct answer is A: The State pays part of the lawyer's fees and Mr X pays the rest. Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder."
+},
+{
+  "id": "od0130",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Après une agression, Madame Z est accompagnée par une association d'aide aux victimes qui l'écoute et la prépare à l'audience. Quel est le rôle exact de cette association ?",
+  "options": [
+    "Juger l'agresseur à la place du tribunal",
+    "Obliger la victime à retirer sa plainte",
+    "Soutenir et informer la victime, sans remplacer son avocat ni le juge",
+    "Payer automatiquement tous les dommages"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Juger l'agresseur à la place du tribunal\nFR : Faux. La bonne réponse est C : Soutenir et informer la victime, sans remplacer son avocat ni le juge. Les associations d'aide aux victimes écoutent, informent et accompagnent gratuitement les victimes, mais elles ne jugent pas et ne remplacent pas l'avocat.\n中：错误。正确答案是C：支持和告知受害者，但不代替她的律师或法官。受害者援助协会免费倾听、告知和陪伴受害者，但不审判，也不代替律师。\n\n❌ B. Obliger la victime à retirer sa plainte\nFR : Faux. La bonne réponse est C : Soutenir et informer la victime, sans remplacer son avocat ni le juge. Les associations d'aide aux victimes écoutent, informent et accompagnent gratuitement les victimes, mais elles ne jugent pas et ne remplacent pas l'avocat.\n中：错误。正确答案是C：支持和告知受害者，但不代替她的律师或法官。受害者援助协会免费倾听、告知和陪伴受害者，但不审判，也不代替律师。\n\n✅ C. Soutenir et informer la victime, sans remplacer son avocat ni le juge\nFR : Correct ! Les associations d'aide aux victimes écoutent, informent et accompagnent gratuitement les victimes, mais elles ne jugent pas et ne remplacent pas l'avocat.\n中：正确！受害者援助协会免费倾听、告知和陪伴受害者，但不审判，也不代替律师。\n\n❌ D. Payer automatiquement tous les dommages\nFR : Faux. La bonne réponse est C : Soutenir et informer la victime, sans remplacer son avocat ni le juge. Les associations d'aide aux victimes écoutent, informent et accompagnent gratuitement les victimes, mais elles ne jugent pas et ne remplacent pas l'avocat.\n中：错误。正确答案是C：支持和告知受害者，但不代替她的律师或法官。受害者援助协会免费倾听、告知和陪伴受害者，但不审判，也不代替律师。",
+  "question_zh": "遇袭后，Z女士得到一家受害者援助协会的陪伴，协会倾听她并帮她为庭审做准备。这家协会的确切作用是什么？",
+  "question_en": "After an attack, Mrs Z is supported by a victim support association which listens to her and prepares her for the hearing. What exactly is this association's role?",
+  "options_zh": [
+    "代替法庭审判袭击者",
+    "强迫受害者撤回报案",
+    "支持和告知受害者，但不代替她的律师或法官",
+    "自动赔偿全部损失"
+  ],
+  "options_en": [
+    "To judge the attacker instead of the court",
+    "To force the victim to withdraw her complaint",
+    "To support and inform the victim, without replacing her lawyer or the judge",
+    "To automatically pay all the damages"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: To support and inform the victim, without replacing her lawyer or the judge. Victim support associations listen to, inform and support victims free of charge, but they do not judge and do not replace the lawyer.\n\nB) ❌\nEN: Wrong. The correct answer is C: To support and inform the victim, without replacing her lawyer or the judge. Victim support associations listen to, inform and support victims free of charge, but they do not judge and do not replace the lawyer.\n\nC) ✅\nEN: Correct! Victim support associations listen to, inform and support victims free of charge, but they do not judge and do not replace the lawyer.\n\nD) ❌\nEN: Wrong. The correct answer is C: To support and inform the victim, without replacing her lawyer or the judge. Victim support associations listen to, inform and support victims free of charge, but they do not judge and do not replace the lawyer."
+},
+{
+  "id": "si0379",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X est agressée pendant un week-end dans une autre ville que celle où elle habite. Elle se demande si elle doit attendre de rentrer chez elle pour porter plainte. Que peut-on lui répondre ?",
+  "options": [
+    "Elle doit porter plainte uniquement dans sa ville de domicile",
+    "Elle doit attendre le retour de l'agresseur",
+    "Elle ne peut porter plainte que par courrier au président",
+    "Elle peut porter plainte dans n'importe quel commissariat ou gendarmerie, même loin de chez elle"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Elle doit porter plainte uniquement dans sa ville de domicile\nFR : Faux. La bonne réponse est D : Elle peut porter plainte dans n'importe quel commissariat ou gendarmerie, même loin de chez elle. Une plainte peut être déposée dans n'importe quel commissariat de police ou brigade de gendarmerie, quel que soit le lieu de l'infraction ou du domicile.\n中：错误。正确答案是D：她可以在任何警察局或宪兵队报案，即使远离住所。报案可在任何警察局或宪兵队进行，无论犯罪地点或住所何在。\n\n❌ B. Elle doit attendre le retour de l'agresseur\nFR : Faux. La bonne réponse est D : Elle peut porter plainte dans n'importe quel commissariat ou gendarmerie, même loin de chez elle. Une plainte peut être déposée dans n'importe quel commissariat de police ou brigade de gendarmerie, quel que soit le lieu de l'infraction ou du domicile.\n中：错误。正确答案是D：她可以在任何警察局或宪兵队报案，即使远离住所。报案可在任何警察局或宪兵队进行，无论犯罪地点或住所何在。\n\n❌ C. Elle ne peut porter plainte que par courrier au président\nFR : Faux. La bonne réponse est D : Elle peut porter plainte dans n'importe quel commissariat ou gendarmerie, même loin de chez elle. Une plainte peut être déposée dans n'importe quel commissariat de police ou brigade de gendarmerie, quel que soit le lieu de l'infraction ou du domicile.\n中：错误。正确答案是D：她可以在任何警察局或宪兵队报案，即使远离住所。报案可在任何警察局或宪兵队进行，无论犯罪地点或住所何在。\n\n✅ D. Elle peut porter plainte dans n'importe quel commissariat ou gendarmerie, même loin de chez elle\nFR : Correct ! Une plainte peut être déposée dans n'importe quel commissariat de police ou brigade de gendarmerie, quel que soit le lieu de l'infraction ou du domicile.\n中：正确！报案可在任何警察局或宪兵队进行，无论犯罪地点或住所何在。",
+  "question_zh": "X女士周末在另一座城市遇袭。她想知道是否必须等回家后才能报案。可以如何回答她？",
+  "question_en": "Mrs X is attacked during a weekend in a different town from where she lives. She wonders whether she must wait until she gets home to file a complaint. What can she be told?",
+  "options_zh": [
+    "她只能在居住城市报案",
+    "她必须等袭击者回来",
+    "她只能写信给总统报案",
+    "她可以在任何警察局或宪兵队报案，即使远离住所"
+  ],
+  "options_en": [
+    "She must file her complaint only in her home town",
+    "She must wait for the attacker to return",
+    "She can only complain by letter to the president",
+    "She can file a complaint at any police station or gendarmerie, even far from home"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: She can file a complaint at any police station or gendarmerie, even far from home. A complaint can be filed at any police station or gendarmerie brigade, wherever the offence took place or wherever you live.\n\nB) ❌\nEN: Wrong. The correct answer is D: She can file a complaint at any police station or gendarmerie, even far from home. A complaint can be filed at any police station or gendarmerie brigade, wherever the offence took place or wherever you live.\n\nC) ❌\nEN: Wrong. The correct answer is D: She can file a complaint at any police station or gendarmerie, even far from home. A complaint can be filed at any police station or gendarmerie brigade, wherever the offence took place or wherever you live.\n\nD) ✅\nEN: Correct! A complaint can be filed at any police station or gendarmerie brigade, wherever the offence took place or wherever you live."
+},
+{
+  "id": "dr1050",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y a un conflit avec son voisin et cherche un lieu gratuit, près de chez lui, pour être informé sur ses droits et tenter une médiation avant un procès. Vers quelle structure la mairie peut-elle l'orienter ?",
+  "options": [
+    "Le tribunal de commerce",
+    "La maison de justice et du droit",
+    "La cour d'assises",
+    "Le commissariat central de Paris uniquement"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Le tribunal de commerce\nFR : Faux. La bonne réponse est B : La maison de justice et du droit. Les maisons de justice et du droit accueillent gratuitement le public pour l'informer sur ses droits et proposer des médiations, sans aller d'abord au tribunal.\n中：错误。正确答案是B：司法与权利之家（maison de justice et du droit）。司法与权利之家免费接待公众，告知权利并提供调解，无需先上法庭。\n\n✅ B. La maison de justice et du droit\nFR : Correct ! Les maisons de justice et du droit accueillent gratuitement le public pour l'informer sur ses droits et proposer des médiations, sans aller d'abord au tribunal.\n中：正确！司法与权利之家免费接待公众，告知权利并提供调解，无需先上法庭。\n\n❌ C. La cour d'assises\nFR : Faux. La bonne réponse est B : La maison de justice et du droit. Les maisons de justice et du droit accueillent gratuitement le public pour l'informer sur ses droits et proposer des médiations, sans aller d'abord au tribunal.\n中：错误。正确答案是B：司法与权利之家（maison de justice et du droit）。司法与权利之家免费接待公众，告知权利并提供调解，无需先上法庭。\n\n❌ D. Le commissariat central de Paris uniquement\nFR : Faux. La bonne réponse est B : La maison de justice et du droit. Les maisons de justice et du droit accueillent gratuitement le public pour l'informer sur ses droits et proposer des médiations, sans aller d'abord au tribunal.\n中：错误。正确答案是B：司法与权利之家（maison de justice et du droit）。司法与权利之家免费接待公众，告知权利并提供调解，无需先上法庭。",
+  "question_zh": "Y先生与邻居有纠纷，想找一个离家近的免费场所了解自己的权利，并在诉讼前尝试调解。市政府可将他引导到哪个机构？",
+  "question_en": "Mr Y has a conflict with his neighbour and is looking for a free place, near his home, to be informed about his rights and try mediation before a trial. To which structure can the town hall direct him?",
+  "options_zh": [
+    "商事法院",
+    "司法与权利之家（maison de justice et du droit）",
+    "重罪法庭",
+    "只能去巴黎中央警察局"
+  ],
+  "options_en": [
+    "The commercial court",
+    "The house of justice and law (maison de justice et du droit)",
+    "The assize court",
+    "Only the central Paris police station"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The house of justice and law (maison de justice et du droit). Houses of justice and law welcome the public free of charge to inform them about their rights and offer mediation, without going to court first.\n\nB) ✅\nEN: Correct! Houses of justice and law welcome the public free of charge to inform them about their rights and offer mediation, without going to court first.\n\nC) ❌\nEN: Wrong. The correct answer is B: The house of justice and law (maison de justice et du droit). Houses of justice and law welcome the public free of charge to inform them about their rights and offer mediation, without going to court first.\n\nD) ❌\nEN: Wrong. The correct answer is B: The house of justice and law (maison de justice et du droit). Houses of justice and law welcome the public free of charge to inform them about their rights and offer mediation, without going to court first."
+},
+{
+  "id": "od0131",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Z habite un petit village à la campagne et veut déposer plainte après un cambriolage. Dans les zones rurales, quelle force est en général chargée de recevoir sa plainte et d'enquêter ?",
+  "options": [
+    "La police municipale de Paris",
+    "L'armée de terre",
+    "La gendarmerie nationale",
+    "Les pompiers"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La police municipale de Paris\nFR : Faux. La bonne réponse est C : La gendarmerie nationale. La police nationale intervient surtout en ville, tandis que la gendarmerie nationale couvre les zones rurales et périurbaines, où elle reçoit les plaintes.\n中：错误。正确答案是C：国家宪兵（gendarmerie nationale）。国家警察主要在城市行动，而国家宪兵负责农村和城郊地区，在那里受理报案。\n\n❌ B. L'armée de terre\nFR : Faux. La bonne réponse est C : La gendarmerie nationale. La police nationale intervient surtout en ville, tandis que la gendarmerie nationale couvre les zones rurales et périurbaines, où elle reçoit les plaintes.\n中：错误。正确答案是C：国家宪兵（gendarmerie nationale）。国家警察主要在城市行动，而国家宪兵负责农村和城郊地区，在那里受理报案。\n\n✅ C. La gendarmerie nationale\nFR : Correct ! La police nationale intervient surtout en ville, tandis que la gendarmerie nationale couvre les zones rurales et périurbaines, où elle reçoit les plaintes.\n中：正确！国家警察主要在城市行动，而国家宪兵负责农村和城郊地区，在那里受理报案。\n\n❌ D. Les pompiers\nFR : Faux. La bonne réponse est C : La gendarmerie nationale. La police nationale intervient surtout en ville, tandis que la gendarmerie nationale couvre les zones rurales et périurbaines, où elle reçoit les plaintes.\n中：错误。正确答案是C：国家宪兵（gendarmerie nationale）。国家警察主要在城市行动，而国家宪兵负责农村和城郊地区，在那里受理报案。",
+  "question_zh": "Z女士住在乡下小村庄，家中被盗后想报案。在农村地区，通常由哪支力量负责受理报案和调查？",
+  "question_en": "Mrs Z lives in a small village in the countryside and wants to file a complaint after a burglary. In rural areas, which force is generally responsible for receiving her complaint and investigating?",
+  "options_zh": [
+    "巴黎市政警察",
+    "陆军",
+    "国家宪兵（gendarmerie nationale）",
+    "消防员"
+  ],
+  "options_en": [
+    "The Paris municipal police",
+    "The army",
+    "The national gendarmerie (gendarmerie nationale)",
+    "The firefighters"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The national gendarmerie (gendarmerie nationale). The national police operate mainly in towns, while the national gendarmerie covers rural and peri-urban areas, where it receives complaints.\n\nB) ❌\nEN: Wrong. The correct answer is C: The national gendarmerie (gendarmerie nationale). The national police operate mainly in towns, while the national gendarmerie covers rural and peri-urban areas, where it receives complaints.\n\nC) ✅\nEN: Correct! The national police operate mainly in towns, while the national gendarmerie covers rural and peri-urban areas, where it receives complaints.\n\nD) ❌\nEN: Wrong. The correct answer is C: The national gendarmerie (gendarmerie nationale). The national police operate mainly in towns, while the national gendarmerie covers rural and peri-urban areas, where it receives complaints."
+},
+{
+  "id": "dr1051",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X veut créer son entreprise de plomberie, mais on lui explique qu'il doit respecter des règles de sécurité et de qualification. Que signifie la liberté d'entreprendre dans ce cas ?",
+  "options": [
+    "Il peut exercer sans aucune règle",
+    "Seul l'État peut créer des entreprises",
+    "Il doit d'abord être élu maire",
+    "Il peut créer son activité librement, dans le respect des lois qui encadrent le métier"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il peut exercer sans aucune règle\nFR : Faux. La bonne réponse est D : Il peut créer son activité librement, dans le respect des lois qui encadrent le métier. La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：错误。正确答案是D：他可以自由创办业务，但须遵守规范该行业的法律。创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。\n\n❌ B. Seul l'État peut créer des entreprises\nFR : Faux. La bonne réponse est D : Il peut créer son activité librement, dans le respect des lois qui encadrent le métier. La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：错误。正确答案是D：他可以自由创办业务，但须遵守规范该行业的法律。创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。\n\n❌ C. Il doit d'abord être élu maire\nFR : Faux. La bonne réponse est D : Il peut créer son activité librement, dans le respect des lois qui encadrent le métier. La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：错误。正确答案是D：他可以自由创办业务，但须遵守规范该行业的法律。创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。\n\n✅ D. Il peut créer son activité librement, dans le respect des lois qui encadrent le métier\nFR : Correct ! La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：正确！创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。",
+  "question_zh": "X先生想创办自己的水暖公司，但有人告诉他必须遵守安全和资质规定。在这种情况下，创业自由（liberté d'entreprendre）意味着什么？",
+  "question_en": "Mr X wants to set up his plumbing business, but he is told he must comply with safety and qualification rules. What does freedom of enterprise (liberté d'entreprendre) mean in this case?",
+  "options_zh": [
+    "他可以不受任何规则地经营",
+    "只有国家才能创办企业",
+    "他必须先当选市长",
+    "他可以自由创办业务，但须遵守规范该行业的法律"
+  ],
+  "options_en": [
+    "He can operate without any rules",
+    "Only the State can create businesses",
+    "He must first be elected mayor",
+    "He can freely create his business, while respecting the laws governing the trade"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He can freely create his business, while respecting the laws governing the trade. Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules.\n\nB) ❌\nEN: Wrong. The correct answer is D: He can freely create his business, while respecting the laws governing the trade. Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules.\n\nC) ❌\nEN: Wrong. The correct answer is D: He can freely create his business, while respecting the laws governing the trade. Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules.\n\nD) ✅\nEN: Correct! Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules."
+},
+{
+  "id": "dr1052",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Pour construire une nouvelle ligne de tramway, la ville veut prendre une partie du terrain de Madame Y, qui refuse de le vendre. À quelle condition l'État peut-il quand même prendre ce bien privé ?",
+  "options": [
+    "Uniquement pour une utilité publique constatée et avec une juste indemnité",
+    "Jamais, la propriété privée est absolue sans exception",
+    "À tout moment, sans payer Madame Y",
+    "Seulement si le voisin est d'accord"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Uniquement pour une utilité publique constatée et avec une juste indemnité\nFR : Correct ! Le droit de propriété est protégé depuis 1789, mais l'expropriation est possible pour cause d'utilité publique, avec une juste et préalable indemnité.\n中：正确！财产权自1789年起受保护，但为公共利益可征收，并须事先给予公正补偿。\n\n❌ B. Jamais, la propriété privée est absolue sans exception\nFR : Faux. La bonne réponse est A : Uniquement pour une utilité publique constatée et avec une juste indemnité. Le droit de propriété est protégé depuis 1789, mais l'expropriation est possible pour cause d'utilité publique, avec une juste et préalable indemnité.\n中：错误。正确答案是A：仅为经确认的公共利益（utilité publique），并给予公正补偿。财产权自1789年起受保护，但为公共利益可征收，并须事先给予公正补偿。\n\n❌ C. À tout moment, sans payer Madame Y\nFR : Faux. La bonne réponse est A : Uniquement pour une utilité publique constatée et avec une juste indemnité. Le droit de propriété est protégé depuis 1789, mais l'expropriation est possible pour cause d'utilité publique, avec une juste et préalable indemnité.\n中：错误。正确答案是A：仅为经确认的公共利益（utilité publique），并给予公正补偿。财产权自1789年起受保护，但为公共利益可征收，并须事先给予公正补偿。\n\n❌ D. Seulement si le voisin est d'accord\nFR : Faux. La bonne réponse est A : Uniquement pour une utilité publique constatée et avec une juste indemnité. Le droit de propriété est protégé depuis 1789, mais l'expropriation est possible pour cause d'utilité publique, avec une juste et préalable indemnité.\n中：错误。正确答案是A：仅为经确认的公共利益（utilité publique），并给予公正补偿。财产权自1789年起受保护，但为公共利益可征收，并须事先给予公正补偿。",
+  "question_zh": "为修建新的有轨电车线路，市政府想征用Y女士的部分土地，她拒绝出售。在什么条件下国家仍可取得这块私有财产？",
+  "question_en": "To build a new tram line, the town wants to take part of Mrs Y's land, which she refuses to sell. On what condition can the State still take this private property?",
+  "options_zh": [
+    "仅为经确认的公共利益（utilité publique），并给予公正补偿",
+    "永远不能，私有财产绝对不可侵犯，无一例外",
+    "随时可以，不用付钱给Y女士",
+    "只要邻居同意即可"
+  ],
+  "options_en": [
+    "Only for a proven public interest (utilité publique) and with fair compensation",
+    "Never, private property is absolute without exception",
+    "At any time, without paying Mrs Y",
+    "Only if the neighbour agrees"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Property rights have been protected since 1789, but expropriation is possible for public interest, with fair compensation paid beforehand.\n\nB) ❌\nEN: Wrong. The correct answer is A: Only for a proven public interest (utilité publique) and with fair compensation. Property rights have been protected since 1789, but expropriation is possible for public interest, with fair compensation paid beforehand.\n\nC) ❌\nEN: Wrong. The correct answer is A: Only for a proven public interest (utilité publique) and with fair compensation. Property rights have been protected since 1789, but expropriation is possible for public interest, with fair compensation paid beforehand.\n\nD) ❌\nEN: Wrong. The correct answer is A: Only for a proven public interest (utilité publique) and with fair compensation. Property rights have been protected since 1789, but expropriation is possible for public interest, with fair compensation paid beforehand."
+},
+{
+  "id": "si0380",
+  "type": "carte resident",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, sans avocat et sans argent, est poursuivi devant le tribunal correctionnel et risque une peine de prison. Il demande qui peut le défendre gratuitement. Quelle solution la loi prévoit-elle dans sa situation ?",
+  "options": [
+    "Personne, il doit se défendre seul",
+    "Le procureur le défendra à la place de l'accusation",
+    "Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus",
+    "Le maire deviendra son avocat"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Personne, il doit se défendre seul\nFR : Faux. La bonne réponse est C : Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus. Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：错误。正确答案是C：可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助。被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。\n\n❌ B. Le procureur le défendra à la place de l'accusation\nFR : Faux. La bonne réponse est C : Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus. Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：错误。正确答案是C：可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助。被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。\n\n✅ C. Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus\nFR : Correct ! Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：正确！被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。\n\n❌ D. Le maire deviendra son avocat\nFR : Faux. La bonne réponse est C : Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus. Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：错误。正确答案是C：可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助。被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。",
+  "question_zh": "没有律师也没有钱的Z先生在轻罪法庭被起诉，面临监禁刑。他问谁可以免费为他辩护。法律对他的情况规定了什么解决办法？",
+  "question_en": "Mr Z, without a lawyer and without money, is prosecuted before the correctional court and faces a prison sentence. He asks who can defend him free of charge. What solution does the law provide in his situation?",
+  "options_zh": [
+    "没人，他必须自辩",
+    "检察官将代替控方为他辩护",
+    "可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助",
+    "市长将成为他的律师"
+  ],
+  "options_en": [
+    "Nobody, he must defend himself alone",
+    "The prosecutor will defend him instead of prosecuting",
+    "A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income",
+    "The mayor will become his lawyer"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income. A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources.\n\nB) ❌\nEN: Wrong. The correct answer is C: A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income. A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources.\n\nC) ✅\nEN: Correct! A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources.\n\nD) ❌\nEN: Wrong. The correct answer is C: A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income. A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources."
+},
+{
+  "id": "od0132",
+  "type": "carte resident",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Dans une affaire complexe de crime, un juge d'instruction est chargé de l'enquête avant le procès. Comment ce juge doit-il mener son enquête ?",
+  "options": [
+    "Uniquement à charge, pour prouver la culpabilité",
+    "Uniquement à décharge, pour innocenter le suspect",
+    "Sans entendre ni la victime ni le suspect",
+    "À charge et à décharge, en cherchant la vérité dans les deux sens"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Uniquement à charge, pour prouver la culpabilité\nFR : Faux. La bonne réponse est D : À charge et à décharge, en cherchant la vérité dans les deux sens. Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：错误。正确答案是D：既查有罪也查无罪证据（à charge et à décharge），双向查明真相。预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。\n\n❌ B. Uniquement à décharge, pour innocenter le suspect\nFR : Faux. La bonne réponse est D : À charge et à décharge, en cherchant la vérité dans les deux sens. Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：错误。正确答案是D：既查有罪也查无罪证据（à charge et à décharge），双向查明真相。预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。\n\n❌ C. Sans entendre ni la victime ni le suspect\nFR : Faux. La bonne réponse est D : À charge et à décharge, en cherchant la vérité dans les deux sens. Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：错误。正确答案是D：既查有罪也查无罪证据（à charge et à décharge），双向查明真相。预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。\n\n✅ D. À charge et à décharge, en cherchant la vérité dans les deux sens\nFR : Correct ! Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：正确！预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。",
+  "question_zh": "在一桩复杂的重罪案件中，一名预审法官（juge d'instruction）负责审判前的调查。这位法官应如何开展调查？",
+  "question_en": "In a complex crime case, an investigating judge (juge d'instruction) is in charge of the investigation before the trial. How must this judge conduct his investigation?",
+  "options_zh": [
+    "只查有罪证据（à charge），以证明有罪",
+    "只查无罪证据（à décharge），以证明嫌疑人清白",
+    "既不听受害者也不听嫌疑人",
+    "既查有罪也查无罪证据（à charge et à décharge），双向查明真相"
+  ],
+  "options_en": [
+    "Only for the prosecution (à charge), to prove guilt",
+    "Only for the defence (à décharge), to clear the suspect",
+    "Without hearing either the victim or the suspect",
+    "Both for and against (à charge et à décharge), seeking the truth in both directions"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nB) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nC) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nD) ✅\nEN: Correct! The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation."
+}
 ];
 
 // ------------------------------------------------------------------

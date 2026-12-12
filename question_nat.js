@@ -12835,6 +12835,317 @@ const question_nat = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: To have the case retried, on facts and law, by a higher court. An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment.\n\nB) ❌\nEN: Wrong. The correct answer is D: To have the case retried, on facts and law, by a higher court. An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment.\n\nC) ❌\nEN: Wrong. The correct answer is D: To have the case retried, on facts and law, by a higher court. An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment.\n\nD) ✅\nEN: Correct! An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment."
 }
+,
+{
+  "id": "si0373",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "En pleine nuit, Monsieur Z entend une fenêtre se briser : un inconnu entre par effraction dans sa maison où dorment ses enfants. Monsieur Z le frappe avec un bâton pour le repousser et l'empêcher d'avancer. Que dit la loi sur cette défense du domicile la nuit ?",
+  "options": [
+    "Elle est toujours interdite, même la nuit",
+    "Monsieur Z devait attendre la police sans rien faire",
+    "Monsieur Z devient automatiquement coupable de violences",
+    "La loi présume la légitime défense contre une effraction de nuit dans un lieu habité"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Elle est toujours interdite, même la nuit\nFR : Faux. La bonne réponse est D : La loi présume la légitime défense contre une effraction de nuit dans un lieu habité. Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：错误。正确答案是D：法律推定对夜间破门闯入有人居住场所的防卫为正当防卫。刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。\n\n❌ B. Monsieur Z devait attendre la police sans rien faire\nFR : Faux. La bonne réponse est D : La loi présume la légitime défense contre une effraction de nuit dans un lieu habité. Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：错误。正确答案是D：法律推定对夜间破门闯入有人居住场所的防卫为正当防卫。刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。\n\n❌ C. Monsieur Z devient automatiquement coupable de violences\nFR : Faux. La bonne réponse est D : La loi présume la légitime défense contre une effraction de nuit dans un lieu habité. Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：错误。正确答案是D：法律推定对夜间破门闯入有人居住场所的防卫为正当防卫。刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。\n\n✅ D. La loi présume la légitime défense contre une effraction de nuit dans un lieu habité\nFR : Correct ! Le code pénal présume en état de légitime défense la personne qui repousse, de nuit, une entrée par effraction dans un lieu habité ; la réponse doit rester proportionnée au danger.\n中：正确！刑法推定：夜间击退破门闯入有人居住场所者的人处于正当防卫状态；回应仍须与危险相称。",
+  "question_zh": "深夜，Z先生听到窗户破碎声：一名陌生人破窗闯入他孩子们熟睡的家中。Z先生用棍子打他，将他击退并阻止他前进。法律对这种夜间保卫住宅的行为怎么说？",
+  "question_en": "In the middle of the night, Mr Z hears a window break: a stranger breaks into his house where his children are sleeping. Mr Z hits him with a stick to push him back and stop him advancing. What does the law say about this defence of the home at night?",
+  "options_zh": [
+    "永远禁止，即使在夜间",
+    "Z先生应什么都不做，等警察来",
+    "Z先生自动成为暴力罪犯",
+    "法律推定对夜间破门闯入有人居住场所的防卫为正当防卫"
+  ],
+  "options_en": [
+    "It is always forbidden, even at night",
+    "Mr Z had to wait for the police without doing anything",
+    "Mr Z automatically becomes guilty of violence",
+    "The law presumes self-defence against a night-time break-in into an inhabited place"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The law presumes self-defence against a night-time break-in into an inhabited place. The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger.\n\nB) ❌\nEN: Wrong. The correct answer is D: The law presumes self-defence against a night-time break-in into an inhabited place. The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger.\n\nC) ❌\nEN: Wrong. The correct answer is D: The law presumes self-defence against a night-time break-in into an inhabited place. The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger.\n\nD) ✅\nEN: Correct! The penal code presumes self-defence for a person who repels, at night, a break-in into an inhabited place; the response must still be proportionate to the danger."
+},
+{
+  "id": "si0375",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Pendant une dispute, un voisin donne une gifle à Madame Z, sans arme et sans danger grave. Madame Z sort alors un couteau et le blesse grièvement à plusieurs reprises. Pourquoi sa réaction risque-t-elle de ne pas être reconnue comme légitime défense ?",
+  "options": [
+    "Parce qu'une femme ne peut jamais se défendre",
+    "Parce qu'il faut toujours appeler un avocat avant de se défendre",
+    "Parce que la réponse est disproportionnée par rapport à une gifle",
+    "Parce que la légitime défense n'existe qu'à Paris"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Parce qu'une femme ne peut jamais se défendre\nFR : Faux. La bonne réponse est C : Parce que la réponse est disproportionnée par rapport à une gifle. La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：错误。正确答案是C：因为回应与一巴掌相比明显过当（disproportionnée）。防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。\n\n❌ B. Parce qu'il faut toujours appeler un avocat avant de se défendre\nFR : Faux. La bonne réponse est C : Parce que la réponse est disproportionnée par rapport à une gifle. La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：错误。正确答案是C：因为回应与一巴掌相比明显过当（disproportionnée）。防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。\n\n✅ C. Parce que la réponse est disproportionnée par rapport à une gifle\nFR : Correct ! La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：正确！防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。\n\n❌ D. Parce que la légitime défense n'existe qu'à Paris\nFR : Faux. La bonne réponse est C : Parce que la réponse est disproportionnée par rapport à une gifle. La défense doit être proportionnée à la gravité de l'agression : répondre à une gifle par des coups de couteau graves est une défense excessive, qui peut être punie.\n中：错误。正确答案是C：因为回应与一巴掌相比明显过当（disproportionnée）。防卫须与侵害的严重程度相称：以严重的刀伤回应一巴掌是防卫过当，可受处罚。",
+  "question_zh": "争吵中，一名邻居打了Z女士一巴掌，没有武器，也没有严重危险。Z女士随即掏出刀，多次将他重伤。为什么她的反应可能不被认定为正当防卫？",
+  "question_en": "During an argument, a neighbour slaps Mrs Z, without a weapon and without serious danger. Mrs Z then takes out a knife and seriously wounds him several times. Why might her reaction not be recognised as self-defence?",
+  "options_zh": [
+    "因为女性永远不能自卫",
+    "因为防卫前必须先打电话给律师",
+    "因为回应与一巴掌相比明显过当（disproportionnée）",
+    "因为正当防卫只在巴黎存在"
+  ],
+  "options_en": [
+    "Because a woman can never defend herself",
+    "Because you must always call a lawyer before defending yourself",
+    "Because the response is disproportionate compared with a slap",
+    "Because self-defence only exists in Paris"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Because the response is disproportionate compared with a slap. The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished.\n\nB) ❌\nEN: Wrong. The correct answer is C: Because the response is disproportionate compared with a slap. The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished.\n\nC) ✅\nEN: Correct! The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished.\n\nD) ❌\nEN: Wrong. The correct answer is C: Because the response is disproportionate compared with a slap. The defence must be proportionate to the seriousness of the attack: answering a slap with serious knife wounds is excessive defence, which can be punished."
+},
+{
+  "id": "dr1048",
+  "type": "naturalisation",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après un procès, les juges trouvent les preuves contre Madame X trop faibles et gardent un doute sérieux sur sa culpabilité. Quelle décision la présomption d'innocence impose-t-elle dans ce cas ?",
+  "options": [
+    "Condamner Madame X à une petite peine par précaution",
+    "Recommencer le procès jusqu'à obtenir une preuve",
+    "Acquitter ou relaxer Madame X, car le doute profite à l'accusé",
+    "Demander à Madame X de payer une amende pour le doute"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Condamner Madame X à une petite peine par précaution\nFR : Faux. La bonne réponse est C : Acquitter ou relaxer Madame X, car le doute profite à l'accusé. Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：错误。正确答案是C：宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）。审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。\n\n❌ B. Recommencer le procès jusqu'à obtenir une preuve\nFR : Faux. La bonne réponse est C : Acquitter ou relaxer Madame X, car le doute profite à l'accusé. Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：错误。正确答案是C：宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）。审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。\n\n✅ C. Acquitter ou relaxer Madame X, car le doute profite à l'accusé\nFR : Correct ! Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：正确！审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。\n\n❌ D. Demander à Madame X de payer une amende pour le doute\nFR : Faux. La bonne réponse est C : Acquitter ou relaxer Madame X, car le doute profite à l'accusé. Si un doute subsiste après l'examen des preuves, il profite à la personne poursuivie : elle doit être acquittée ou relaxée, et non condamnée par précaution.\n中：错误。正确答案是C：宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）。审查证据后若仍有疑点，疑点利益归被追诉人：应宣判无罪，而不是为保险起见定罪。",
+  "question_zh": "审判后，法官认为针对X女士的证据太弱，对她是否有罪仍有严重怀疑。在这种情况下，无罪推定要求作出什么决定？",
+  "question_en": "After a trial, the judges find the evidence against Mrs X too weak and keep a serious doubt about her guilt. What decision does the presumption of innocence require in this case?",
+  "options_zh": [
+    "为保险起见判X女士轻刑",
+    "重审直到找到证据",
+    "宣判X女士无罪，因为疑点利益归被告（le doute profite à l'accusé）",
+    "要求X女士为疑点缴纳罚款"
+  ],
+  "options_en": [
+    "Sentence Mrs X to a small penalty as a precaution",
+    "Restart the trial until evidence is found",
+    "Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé)",
+    "Ask Mrs X to pay a fine for the doubt"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé). If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution.\n\nB) ❌\nEN: Wrong. The correct answer is C: Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé). If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution.\n\nC) ✅\nEN: Correct! If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution.\n\nD) ❌\nEN: Wrong. The correct answer is C: Acquit Mrs X, because doubt benefits the accused (le doute profite à l'accusé). If doubt remains after examining the evidence, it benefits the person prosecuted: she must be acquitted, not convicted as a precaution."
+},
+{
+  "id": "od0129",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X a déposé plainte pour des menaces, mais le procureur décide un classement sans suite, c'est-à-dire de ne pas poursuivre. Madame X n'est pas d'accord avec cette décision. Que peut-elle encore faire ?",
+  "options": [
+    "Rien, toute décision du procureur est définitive",
+    "Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction",
+    "Punir elle-même l'auteur des menaces",
+    "Demander au maire d'annuler la décision"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Rien, toute décision du procureur est définitive\nFR : Faux. La bonne réponse est B : Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction. Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：错误。正确答案是B：向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉。不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。\n\n✅ B. Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction\nFR : Correct ! Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：正确！不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。\n\n❌ C. Punir elle-même l'auteur des menaces\nFR : Faux. La bonne réponse est B : Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction. Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：错误。正确答案是B：向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉。不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。\n\n❌ D. Demander au maire d'annuler la décision\nFR : Faux. La bonne réponse est B : Contester devant le procureur général ou se constituer partie civile devant le juge d'instruction. Après un classement sans suite, la victime peut former un recours devant le procureur général ou déposer une plainte avec constitution de partie civile devant le juge d'instruction.\n中：错误。正确答案是B：向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉。不予起诉后，受害者可向检察长提出申诉，或向预审法官提起附带民事当事人之诉。",
+  "question_zh": "X女士就威胁行为报了案，但检察官决定不予起诉（classement sans suite）。X女士不同意这一决定。她还能做什么？",
+  "question_en": "Mrs X filed a complaint about threats, but the prosecutor decides to drop the case (classement sans suite), that is, not to prosecute. Mrs X disagrees with this decision. What can she still do?",
+  "options_zh": [
+    "什么都不能，检察官的决定都是最终的",
+    "向检察长（procureur général）提出异议，或向预审法官提起民事当事人（partie civile）之诉",
+    "亲自惩罚威胁者",
+    "请市长撤销该决定"
+  ],
+  "options_en": [
+    "Nothing, every prosecutor's decision is final",
+    "Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge",
+    "Punish the author of the threats herself",
+    "Ask the mayor to cancel the decision"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge. After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge.\n\nB) ✅\nEN: Correct! After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge.\n\nC) ❌\nEN: Wrong. The correct answer is B: Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge. After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge.\n\nD) ❌\nEN: Wrong. The correct answer is B: Challenge it before the public prosecutor general (procureur général) or become a civil party (partie civile) before the investigating judge. After a case is dropped, the victim can appeal to the public prosecutor general or file a complaint as a civil party before the investigating judge."
+},
+{
+  "id": "si0378",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X, aux revenus modestes mais pas très faibles, obtient l'aide juridictionnelle partielle pour son procès. Concrètement, que signifie cette aide partielle pour Monsieur X ?",
+  "options": [
+    "L'État paie une partie des frais d'avocat et Monsieur X paie le reste",
+    "L'État paie tous les frais, sans exception",
+    "Monsieur X reçoit un salaire de l'État pendant le procès",
+    "Son avocat travaille gratuitement sans être payé par personne"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'État paie une partie des frais d'avocat et Monsieur X paie le reste\nFR : Correct ! Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：正确！根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。\n\n❌ B. L'État paie tous les frais, sans exception\nFR : Faux. La bonne réponse est A : L'État paie une partie des frais d'avocat et Monsieur X paie le reste. Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：错误。正确答案是A：国家支付部分律师费，X先生支付剩余部分。根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。\n\n❌ C. Monsieur X reçoit un salaire de l'État pendant le procès\nFR : Faux. La bonne réponse est A : L'État paie une partie des frais d'avocat et Monsieur X paie le reste. Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：错误。正确答案是A：国家支付部分律师费，X先生支付剩余部分。根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。\n\n❌ D. Son avocat travaille gratuitement sans être payé par personne\nFR : Faux. La bonne réponse est A : L'État paie une partie des frais d'avocat et Monsieur X paie le reste. Selon les revenus, l'aide juridictionnelle peut être totale ou partielle : en cas d'aide partielle, l'État prend en charge une partie des frais et le bénéficiaire paie le complément.\n中：错误。正确答案是A：国家支付部分律师费，X先生支付剩余部分。根据收入，司法援助可为全部或部分：部分援助时，国家承担部分费用，受益人支付差额。",
+  "question_zh": "收入不高但也不算很低的X先生为诉讼获得了部分司法援助（aide juridictionnelle partielle）。具体来说，这种部分援助对X先生意味着什么？",
+  "question_en": "Mr X, on a modest but not very low income, obtains partial legal aid (aide juridictionnelle partielle) for his trial. In concrete terms, what does this partial aid mean for Mr X?",
+  "options_zh": [
+    "国家支付部分律师费，X先生支付剩余部分",
+    "国家支付全部费用，无一例外",
+    "诉讼期间国家给X先生发工资",
+    "他的律师免费工作，无人付费"
+  ],
+  "options_en": [
+    "The State pays part of the lawyer's fees and Mr X pays the rest",
+    "The State pays all the costs, without exception",
+    "Mr X receives a salary from the State during the trial",
+    "His lawyer works for free, paid by nobody"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder.\n\nB) ❌\nEN: Wrong. The correct answer is A: The State pays part of the lawyer's fees and Mr X pays the rest. Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder.\n\nC) ❌\nEN: Wrong. The correct answer is A: The State pays part of the lawyer's fees and Mr X pays the rest. Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder.\n\nD) ❌\nEN: Wrong. The correct answer is A: The State pays part of the lawyer's fees and Mr X pays the rest. Depending on income, legal aid can be full or partial: with partial aid, the State covers part of the costs and the beneficiary pays the remainder."
+},
+{
+  "id": "dr1051",
+  "type": "naturalisation",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur X veut créer son entreprise de plomberie, mais on lui explique qu'il doit respecter des règles de sécurité et de qualification. Que signifie la liberté d'entreprendre dans ce cas ?",
+  "options": [
+    "Il peut exercer sans aucune règle",
+    "Seul l'État peut créer des entreprises",
+    "Il doit d'abord être élu maire",
+    "Il peut créer son activité librement, dans le respect des lois qui encadrent le métier"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il peut exercer sans aucune règle\nFR : Faux. La bonne réponse est D : Il peut créer son activité librement, dans le respect des lois qui encadrent le métier. La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：错误。正确答案是D：他可以自由创办业务，但须遵守规范该行业的法律。创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。\n\n❌ B. Seul l'État peut créer des entreprises\nFR : Faux. La bonne réponse est D : Il peut créer son activité librement, dans le respect des lois qui encadrent le métier. La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：错误。正确答案是D：他可以自由创办业务，但须遵守规范该行业的法律。创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。\n\n❌ C. Il doit d'abord être élu maire\nFR : Faux. La bonne réponse est D : Il peut créer son activité librement, dans le respect des lois qui encadrent le métier. La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：错误。正确答案是D：他可以自由创办业务，但须遵守规范该行业的法律。创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。\n\n✅ D. Il peut créer son activité librement, dans le respect des lois qui encadrent le métier\nFR : Correct ! La liberté d'entreprendre permet de créer et gérer une activité, mais elle s'exerce dans le cadre des lois, par exemple de sécurité ou de qualification professionnelle.\n中：正确！创业自由允许创办和经营业务，但须在法律框架内行使，例如安全或职业资质方面的法律。",
+  "question_zh": "X先生想创办自己的水暖公司，但有人告诉他必须遵守安全和资质规定。在这种情况下，创业自由（liberté d'entreprendre）意味着什么？",
+  "question_en": "Mr X wants to set up his plumbing business, but he is told he must comply with safety and qualification rules. What does freedom of enterprise (liberté d'entreprendre) mean in this case?",
+  "options_zh": [
+    "他可以不受任何规则地经营",
+    "只有国家才能创办企业",
+    "他必须先当选市长",
+    "他可以自由创办业务，但须遵守规范该行业的法律"
+  ],
+  "options_en": [
+    "He can operate without any rules",
+    "Only the State can create businesses",
+    "He must first be elected mayor",
+    "He can freely create his business, while respecting the laws governing the trade"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He can freely create his business, while respecting the laws governing the trade. Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules.\n\nB) ❌\nEN: Wrong. The correct answer is D: He can freely create his business, while respecting the laws governing the trade. Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules.\n\nC) ❌\nEN: Wrong. The correct answer is D: He can freely create his business, while respecting the laws governing the trade. Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules.\n\nD) ✅\nEN: Correct! Freedom of enterprise allows you to create and run a business, but it is exercised within the law, for example safety or professional qualification rules."
+},
+{
+  "id": "si0380",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, sans avocat et sans argent, est poursuivi devant le tribunal correctionnel et risque une peine de prison. Il demande qui peut le défendre gratuitement. Quelle solution la loi prévoit-elle dans sa situation ?",
+  "options": [
+    "Personne, il doit se défendre seul",
+    "Le procureur le défendra à la place de l'accusation",
+    "Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus",
+    "Le maire deviendra son avocat"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Personne, il doit se défendre seul\nFR : Faux. La bonne réponse est C : Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus. Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：错误。正确答案是C：可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助。被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。\n\n❌ B. Le procureur le défendra à la place de l'accusation\nFR : Faux. La bonne réponse est C : Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus. Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：错误。正确答案是C：可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助。被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。\n\n✅ C. Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus\nFR : Correct ! Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：正确！被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。\n\n❌ D. Le maire deviendra son avocat\nFR : Faux. La bonne réponse est C : Un avocat commis d'office peut être désigné, avec l'aide juridictionnelle selon ses revenus. Une personne poursuivie sans avocat peut demander un avocat commis d'office ; l'aide juridictionnelle peut prendre en charge les frais selon les ressources.\n中：错误。正确答案是C：可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助。被起诉而无律师者可申请指定律师；司法援助可根据收入承担费用。",
+  "question_zh": "没有律师也没有钱的Z先生在轻罪法庭被起诉，面临监禁刑。他问谁可以免费为他辩护。法律对他的情况规定了什么解决办法？",
+  "question_en": "Mr Z, without a lawyer and without money, is prosecuted before the correctional court and faces a prison sentence. He asks who can defend him free of charge. What solution does the law provide in his situation?",
+  "options_zh": [
+    "没人，他必须自辩",
+    "检察官将代替控方为他辩护",
+    "可指定一名指定律师（avocat commis d'office），并根据收入给予司法援助",
+    "市长将成为他的律师"
+  ],
+  "options_en": [
+    "Nobody, he must defend himself alone",
+    "The prosecutor will defend him instead of prosecuting",
+    "A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income",
+    "The mayor will become his lawyer"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income. A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources.\n\nB) ❌\nEN: Wrong. The correct answer is C: A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income. A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources.\n\nC) ✅\nEN: Correct! A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources.\n\nD) ❌\nEN: Wrong. The correct answer is C: A court-appointed lawyer (avocat commis d'office) can be designated, with legal aid depending on his income. A person prosecuted without a lawyer can request a court-appointed lawyer; legal aid can cover the costs depending on resources."
+},
+{
+  "id": "od0132",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Dans une affaire complexe de crime, un juge d'instruction est chargé de l'enquête avant le procès. Comment ce juge doit-il mener son enquête ?",
+  "options": [
+    "Uniquement à charge, pour prouver la culpabilité",
+    "Uniquement à décharge, pour innocenter le suspect",
+    "Sans entendre ni la victime ni le suspect",
+    "À charge et à décharge, en cherchant la vérité dans les deux sens"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Uniquement à charge, pour prouver la culpabilité\nFR : Faux. La bonne réponse est D : À charge et à décharge, en cherchant la vérité dans les deux sens. Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：错误。正确答案是D：既查有罪也查无罪证据（à charge et à décharge），双向查明真相。预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。\n\n❌ B. Uniquement à décharge, pour innocenter le suspect\nFR : Faux. La bonne réponse est D : À charge et à décharge, en cherchant la vérité dans les deux sens. Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：错误。正确答案是D：既查有罪也查无罪证据（à charge et à décharge），双向查明真相。预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。\n\n❌ C. Sans entendre ni la victime ni le suspect\nFR : Faux. La bonne réponse est D : À charge et à décharge, en cherchant la vérité dans les deux sens. Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：错误。正确答案是D：既查有罪也查无罪证据（à charge et à décharge），双向查明真相。预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。\n\n✅ D. À charge et à décharge, en cherchant la vérité dans les deux sens\nFR : Correct ! Le juge d'instruction enquête à charge et à décharge : il cherche aussi bien les preuves de culpabilité que celles qui peuvent innocenter la personne mise en examen.\n中：正确！预审法官既查有罪证据也查无罪证据：既寻找有罪证据，也寻找可证明被审查人清白的证据。",
+  "question_zh": "在一桩复杂的重罪案件中，一名预审法官（juge d'instruction）负责审判前的调查。这位法官应如何开展调查？",
+  "question_en": "In a complex crime case, an investigating judge (juge d'instruction) is in charge of the investigation before the trial. How must this judge conduct his investigation?",
+  "options_zh": [
+    "只查有罪证据（à charge），以证明有罪",
+    "只查无罪证据（à décharge），以证明嫌疑人清白",
+    "既不听受害者也不听嫌疑人",
+    "既查有罪也查无罪证据（à charge et à décharge），双向查明真相"
+  ],
+  "options_en": [
+    "Only for the prosecution (à charge), to prove guilt",
+    "Only for the defence (à décharge), to clear the suspect",
+    "Without hearing either the victim or the suspect",
+    "Both for and against (à charge et à décharge), seeking the truth in both directions"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nB) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nC) ❌\nEN: Wrong. The correct answer is D: Both for and against (à charge et à décharge), seeking the truth in both directions. The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation.\n\nD) ✅\nEN: Correct! The investigating judge investigates both for and against: he looks for evidence of guilt as well as evidence that may clear the person under investigation."
+},
+{
+  "id": "si0372",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans la rue, un homme se jette soudain sur Madame X pour lui arracher son sac en la frappant. Madame X le repousse fermement, il tombe, et elle s'enfuit sans continuer à le frapper. Comment la loi qualifie-t-elle la réaction de Madame X ?",
+  "options": [
+    "Un délit de violences volontaires",
+    "Une vengeance autorisée par la loi",
+    "La légitime défense, car l'agression était actuelle et sa réponse proportionnée",
+    "Un crime, car l'agresseur est tombé"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Un délit de violences volontaires\nFR : Faux. La bonne réponse est C : La légitime défense, car l'agression était actuelle et sa réponse proportionnée. La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：错误。正确答案是C：正当防卫（légitime défense），因为侵害正在发生且她的回应适度。正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。\n\n❌ B. Une vengeance autorisée par la loi\nFR : Faux. La bonne réponse est C : La légitime défense, car l'agression était actuelle et sa réponse proportionnée. La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：错误。正确答案是C：正当防卫（légitime défense），因为侵害正在发生且她的回应适度。正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。\n\n✅ C. La légitime défense, car l'agression était actuelle et sa réponse proportionnée\nFR : Correct ! La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：正确！正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。\n\n❌ D. Un crime, car l'agresseur est tombé\nFR : Faux. La bonne réponse est C : La légitime défense, car l'agression était actuelle et sa réponse proportionnée. La légitime défense suppose une agression actuelle et injuste et une réponse nécessaire et proportionnée : dans ce cas, la personne qui se défend n'est pas pénalement responsable.\n中：错误。正确答案是C：正当防卫（légitime défense），因为侵害正在发生且她的回应适度。正当防卫须有正在发生的不正当侵害，且回应必要、适度：此时防卫者不负刑事责任。",
+  "question_zh": "街上，一名男子突然扑向X女士，殴打她并抢她的包。X女士用力将他推开，他摔倒后，她逃走，没有继续打他。法律如何定性X女士的反应？",
+  "question_en": "In the street, a man suddenly throws himself at Mrs X to snatch her bag while hitting her. Mrs X pushes him away firmly, he falls, and she runs away without continuing to hit him. How does the law describe Mrs X's reaction?",
+  "options_zh": [
+    "故意伤害轻罪（délit）",
+    "法律允许的报复",
+    "正当防卫（légitime défense），因为侵害正在发生且她的回应适度",
+    "重罪，因为袭击者摔倒了"
+  ],
+  "options_en": [
+    "A délit (misdemeanour) of intentional violence",
+    "Revenge authorised by law",
+    "Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate",
+    "A crime (felony), because the attacker fell"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate. Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable.\n\nB) ❌\nEN: Wrong. The correct answer is C: Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate. Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable.\n\nC) ✅\nEN: Correct! Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable.\n\nD) ❌\nEN: Wrong. The correct answer is C: Self-defence (légitime défense), because the attack was happening at that moment and her response was proportionate. Self-defence requires a current, unjust attack and a necessary, proportionate response: in that case, the person defending herself is not criminally liable."
+},
+{
+  "id": "dr1049",
+  "type": "naturalisation",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, discriminée par un service public, hésite à saisir le Défenseur des droits car elle n'a pas d'argent pour un avocat. Comment peut-elle saisir cette institution indépendante ?",
+  "options": [
+    "Seulement avec un avocat payé d'avance",
+    "Seulement après un procès perdu",
+    "Seulement si le maire est d'accord",
+    "Directement et gratuitement, sans avocat obligatoire"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Seulement avec un avocat payé d'avance\nFR : Faux. La bonne réponse est D : Directement et gratuitement, sans avocat obligatoire. Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：错误。正确答案是D：直接免费申诉，无需强制请律师。可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。\n\n❌ B. Seulement après un procès perdu\nFR : Faux. La bonne réponse est D : Directement et gratuitement, sans avocat obligatoire. Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：错误。正确答案是D：直接免费申诉，无需强制请律师。可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。\n\n❌ C. Seulement si le maire est d'accord\nFR : Faux. La bonne réponse est D : Directement et gratuitement, sans avocat obligatoire. Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：错误。正确答案是D：直接免费申诉，无需强制请律师。可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。\n\n✅ D. Directement et gratuitement, sans avocat obligatoire\nFR : Correct ! Le Défenseur des droits peut être saisi directement et gratuitement, par courrier ou en ligne, sans passer obligatoirement par un avocat.\n中：正确！可直接免费向权利捍卫者申诉，通过信件或在线，无需强制经律师。",
+  "question_zh": "Y女士受到公共服务机构歧视，因没钱请律师而犹豫是否向权利捍卫者（Défenseur des droits）申诉。她如何向这一独立机构申诉？",
+  "question_en": "Mrs Y, discriminated against by a public service, hesitates to refer the matter to the Defender of Rights (Défenseur des droits) because she has no money for a lawyer. How can she refer the matter to this independent institution?",
+  "options_zh": [
+    "只能先付费请律师",
+    "只能在败诉之后",
+    "只能经市长同意",
+    "直接免费申诉，无需强制请律师"
+  ],
+  "options_en": [
+    "Only with a lawyer paid in advance",
+    "Only after losing a trial",
+    "Only if the mayor agrees",
+    "Directly and free of charge, with no compulsory lawyer"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Directly and free of charge, with no compulsory lawyer. The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer.\n\nB) ❌\nEN: Wrong. The correct answer is D: Directly and free of charge, with no compulsory lawyer. The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer.\n\nC) ❌\nEN: Wrong. The correct answer is D: Directly and free of charge, with no compulsory lawyer. The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer.\n\nD) ✅\nEN: Correct! The Defender of Rights can be contacted directly and free of charge, by post or online, without having to go through a lawyer."
+}
 ]
 
 // ------------------------------------------------------------------
