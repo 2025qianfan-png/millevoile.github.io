@@ -1225,13 +1225,19 @@
         [['theme-color', '#004080'],
          ['apple-mobile-web-app-capable', 'yes'],
          ['apple-mobile-web-app-status-bar-style', 'black-translucent'],
-         ['mobile-web-app-capable', 'yes']].forEach(function (pair) {
+         ['mobile-web-app-capable', 'yes'],
+         ['apple-mobile-web-app-title', 'Mille Voiles']].forEach(function (pair) {
             if (!document.querySelector('meta[name="' + pair[0] + '"]')) {
                 var m = document.createElement('meta');
                 m.name = pair[0]; m.content = pair[1];
                 head.appendChild(m);
             }
         });
+        if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+            var ati = document.createElement('link');
+            ati.rel = 'apple-touch-icon'; ati.href = '/icons/icon-192x192.png';
+            head.appendChild(ati);
+        }
         var st = document.createElement('style');
         st.id = 'mv-safe-area';
         st.textContent = css;
@@ -1931,4 +1937,181 @@
         }
     }, 15000);
     window.MVSession = { logout: function () { doLogout(true); }, idleLimitMs: IDLE_LIMIT };
+})();
+
+
+/* ============================================================================
+   MV Install — bouton « Installer l'application » (PWA)
+   - Android / Chrome : capture beforeinstallprompt, un tap installe.
+   - iOS Safari : pas d'API d'installation, on affiche les étapes
+     (Partager → Sur l'écran d'accueil) dans la modale du site (MV.alert),
+     jamais d'alert() natif.
+   - Masqué si déjà installé (standalone), sur ordinateur, et sur les
+     pages de test / signature (ne pas couvrir la barre d'actions).
+   - Libellé trilingue suivant siteLang, mis à jour sur mv:langchange.
+   ========================================================================== */
+(function () {
+    'use strict';
+    try {
+        var path = (window.location.pathname || '').toLowerCase();
+        if (/test-|sign-contract/.test(path)) return;
+        var standalone = (window.navigator && window.navigator.standalone) ||
+            (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
+                                   window.matchMedia('(display-mode: fullscreen)').matches));
+        if (standalone) return;
+        var ua = navigator.userAgent || '';
+        var isIOS = /iphone|ipad|ipod/i.test(ua) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isMobile = isIOS || /android/i.test(ua) ||
+            (window.matchMedia && window.matchMedia('(pointer: coarse)').matches &&
+             window.matchMedia('(max-width: 820px)').matches);
+        if (!isMobile) return;
+        try {
+            var dismissed = Number(localStorage.getItem('mvInstallDismissed') || 0);
+            if (dismissed && Date.now() - dismissed < 7 * 24 * 3600 * 1000) return;
+        } catch (e) {}
+
+        var TXT = {
+            fr: { label: "Installer l'application",
+                  title: "Installer l'application",
+                  ios: "Pour ajouter Mille Voiles à votre écran d'accueil :\n\n1. Touchez le bouton Partager (le carré avec une flèche vers le haut), en bas de Safari.\n2. Faites défiler et touchez « Sur l'écran d'accueil ».\n3. Touchez « Ajouter » : l'icône apparaîtra sur votre écran d'accueil.",
+                  android: "Pour ajouter Mille Voiles à votre écran d'accueil :\n\n1. Touchez le menu ⋮ en haut à droite du navigateur.\n2. Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».\n3. Confirmez : l'icône apparaîtra sur votre écran d'accueil." },
+            zh: { label: '安装到桌面',
+                  title: '安装到桌面',
+                  ios: '把千帆协会添加到手机桌面：\n\n1. 点 Safari 底部的「分享」按钮（方框加向上箭头）。\n2. 向下滑动，点「添加到主屏幕」。\n3. 点「添加」，桌面上就会出现图标。',
+                  android: '把千帆协会添加到手机桌面：\n\n1. 点浏览器右上角的 ⋮ 菜单。\n2. 点「安装应用」或「添加到主屏幕」。\n3. 确认后，桌面上就会出现图标。' },
+            en: { label: 'Install app',
+                  title: 'Install app',
+                  ios: "To add Mille Voiles to your home screen:\n\n1. Tap the Share button (square with an upward arrow) at the bottom of Safari.\n2. Scroll down and tap “Add to Home Screen”.\n3. Tap “Add”: the icon will appear on your home screen.",
+                  android: "To add Mille Voiles to your home screen:\n\n1. Tap the ⋮ menu at the top right of your browser.\n2. Tap “Install app” or “Add to Home screen”.\n3. Confirm: the icon will appear on your home screen." }
+        };
+        function lang() {
+            try {
+                var v = localStorage.getItem('siteLang');
+                if (v === 'zh' || v === 'en') return v;
+            } catch (e) {}
+            return 'fr';
+        }
+
+        var deferredPrompt = null;
+        var wrap = null, btn = null, labelSpan = null;
+
+        function showInstructions() {
+            var t = TXT[lang()];
+            var msg = isIOS ? t.ios : t.android;
+            if (window.MV && typeof window.MV.alert === 'function') {
+                window.MV.alert(
+                    { fr: TXT.fr.title, zh: TXT.zh.title, en: TXT.en.title },
+                    { fr: isIOS ? TXT.fr.ios : TXT.fr.android,
+                      zh: isIOS ? TXT.zh.ios : TXT.zh.android,
+                      en: isIOS ? TXT.en.ios : TXT.en.android },
+                    'info');
+                return;
+            }
+            /* Repli autonome (pages sans modal.js, ex. accueil) : même style. */
+            var ov = document.createElement('div');
+            ov.setAttribute('style', 'position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;' +
+                'display:flex;align-items:center;justify-content:center;padding:16px');
+            var card = document.createElement('div');
+            card.setAttribute('style', 'background:#fff;border-radius:12px;padding:28px 24px;max-width:500px;' +
+                'width:100%;max-height:90dvh;overflow-y:auto;text-align:center;border-top:8px solid #004080;' +
+                'box-shadow:0 25px 80px rgba(0,0,0,.4);font-family:Montserrat,Open Sans,system-ui,sans-serif');
+            var h = document.createElement('h3');
+            h.textContent = t.title;
+            h.setAttribute('style', 'margin:0 0 12px;color:#1f2a37;font-size:1.4rem');
+            var p = document.createElement('p');
+            p.textContent = msg;
+            p.setAttribute('style', 'color:#444;white-space:pre-line;text-align:left;line-height:1.6;margin:0');
+            var ok = document.createElement('button');
+            ok.type = 'button';
+            ok.textContent = lang() === 'zh' ? '知道了' : (lang() === 'en' ? 'Got it' : "J'ai compris");
+            ok.setAttribute('style', 'margin-top:22px;width:100%;min-height:48px;border:0;border-radius:8px;' +
+                'background:#004080;color:#fff;font-weight:600;font-size:1rem;cursor:pointer');
+            ok.addEventListener('click', function () { ov.remove(); });
+            ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+            card.appendChild(h); card.appendChild(p); card.appendChild(ok);
+            ov.appendChild(card);
+            document.body.appendChild(ov);
+        }
+        function hide() { if (wrap) wrap.style.display = 'none'; }
+
+        function build() {
+            if (wrap || !document.body) return;
+            var css = document.createElement('style');
+            css.id = 'mv-install-css';
+            css.textContent =
+                '#mv-install-wrap{position:fixed;right:14px;z-index:900;display:flex;align-items:stretch;gap:0;' +
+                'bottom:calc(14px + env(safe-area-inset-bottom,0px));' +
+                'filter:drop-shadow(0 4px 14px rgba(0,32,64,.35))}' +
+                '#mv-install-btn{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;' +
+                'background:#004080;color:#fff;border:2px solid #ffd633;border-radius:999px;cursor:pointer;' +
+                'font:600 15px/1.2 Montserrat,Open Sans,system-ui,-apple-system,"Segoe UI",sans-serif}' +
+                '#mv-install-btn:active{background:#0066cc}' +
+                '#mv-install-btn svg{width:20px;height:20px;flex:0 0 auto}' +
+                '#mv-install-close{width:32px;min-height:48px;margin-left:6px;padding:0;background:#fff;color:#004080;' +
+                'border:2px solid #004080;border-radius:999px;cursor:pointer;font-size:16px;line-height:1}';
+            document.head.appendChild(css);
+            wrap = document.createElement('div');
+            wrap.id = 'mv-install-wrap';
+            btn = document.createElement('button');
+            btn.id = 'mv-install-btn';
+            btn.type = 'button';
+            btn.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/>' +
+                '<path d="M4 19.5h16"/></svg>';
+            labelSpan = document.createElement('span');
+            labelSpan.textContent = TXT[lang()].label;
+            btn.appendChild(labelSpan);
+            btn.setAttribute('aria-label', TXT[lang()].label);
+            btn.addEventListener('click', function () {
+                if (deferredPrompt) {
+                    var p = deferredPrompt;
+                    deferredPrompt = null;
+                    p.prompt();
+                    if (p.userChoice && p.userChoice.then) {
+                        p.userChoice.then(function (choice) {
+                            if (choice && choice.outcome === 'accepted') hide();
+                        }).catch(function () {});
+                    }
+                } else {
+                    showInstructions();
+                }
+            });
+            var close = document.createElement('button');
+            close.id = 'mv-install-close';
+            close.type = 'button';
+            close.textContent = '×';
+            close.setAttribute('aria-label', 'Fermer / 关闭 / Close');
+            close.addEventListener('click', function () {
+                hide();
+                try { localStorage.setItem('mvInstallDismissed', String(Date.now())); } catch (e) {}
+            });
+            wrap.appendChild(btn);
+            wrap.appendChild(close);
+            document.body.appendChild(wrap);
+        }
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            deferredPrompt = e;
+            build();
+        });
+        window.addEventListener('appinstalled', function () {
+            deferredPrompt = null;
+            hide();
+        });
+        document.addEventListener('mv:langchange', function () {
+            if (labelSpan) {
+                labelSpan.textContent = TXT[lang()].label;
+                btn.setAttribute('aria-label', TXT[lang()].label);
+            }
+        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', build);
+        } else {
+            build();
+        }
+    } catch (e) { /* ignore */ }
 })();
