@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#004080">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mille Voiles">
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
 <title data-i18n="tr.pageTitle">Test - Travail, Santé, Éducation et Résidence en France</title>
 <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -574,24 +581,22 @@ document.addEventListener('mv:langchange', function(){
 
 
 // 按学员类型组装题库（startTest 与 proceedWithRestart 共用）
-// 三池增量模型(多年卡=multia;十年卡=+resident;入籍=+nat)按 id 去重,同场不重复抽同一题
-function dedupeBankById(bank){const seen=new Set();return bank.filter(q=>{if(!q||!q.id)return true;if(seen.has(q.id))return false;seen.add(q.id);return true;});}
 function buildQuestionBank() {
     let bank = [...question_multi];
     if (studentInfo.type === 'm') {
-        return dedupeBankById(bank);
+        return bank;
     }
     if (typeof question_resident !== 'undefined' && question_resident.length > 0) {
         bank = bank.concat(question_resident);
     }
     if (studentInfo.type === 'r') {
-        return dedupeBankById(bank);
+        return bank;
     }
     // 'n' 以及其他（'t'）：再加入入籍题库
     if (typeof question_nat !== 'undefined' && question_nat.length > 0) {
         bank = bank.concat(question_nat);
     }
-    return dedupeBankById(bank);
+    return bank;
 }
 
 function startTest() {

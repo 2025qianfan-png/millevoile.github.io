@@ -10,6 +10,13 @@
 <script src="../question_nat.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#004080">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mille Voiles">
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
 <title data-i18n="te.docTitle">Test Étudiant Civique - Association Mille Voiles</title>
 <link rel="icon" href="../icons/icon-192x192.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -679,14 +686,12 @@ function startTestIfAllowed(type){
     return showAlert({fr:'Accès refusé',zh:'访问被拒绝',en:'Access denied'},m?{fr:`Votre compte est réservé au test '${m[0]}' uniquement.`,zh:`您的账户仅限用于“${m[1]}”测试。`,en:`Your account is only for the '${m[2]}' test.`}:{fr:"Type d'étudiant non reconnu.",zh:'学生类型不被识别。',en:'Unrecognized student type.'},'error');}
   startTest(type);
 }
-// 三池增量模型(多年卡=multia;十年卡=+resident;入籍=+nat)按 id 去重,同场不重复抽同一题
-function dedupeBankById(bank){const seen=new Set();return bank.filter(q=>{if(!q||!q.id)return true;if(seen.has(q.id))return false;seen.add(q.id);return true;});}
 function buildBank(type){
   if(typeof question_multi==='undefined'||!question_multi.length) throw new Error(teT("La banque de questions 'question_multia.js' n'a pas été chargée correctement ou est vide", "题库 'question_multia.js' 未正确加载或为空", "Question bank 'question_multia.js' failed to load or is empty"));
   let q=[...question_multi];
   if(type!=='multi_year'&&typeof question_resident!=='undefined') q=q.concat(question_resident);
   if(type==='nationality'&&typeof question_nat!=='undefined') q=q.concat(question_nat);
-  return dedupeBankById(q);
+  return q;
 }
 function startTest(type){
   selType=type; studentInfo.testType=type;
