@@ -12214,6 +12214,627 @@ const question_nat = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Claude Debussy. Debussy composed 'La Mer' and 'Clair de lune': Impressionist music.\n\nB) ❌\nEN: Wrong. The correct answer is C: Claude Debussy. Debussy composed 'La Mer' and 'Clair de lune': Impressionist music.\n\nC) ✅\nEN: Correct! Debussy composed 'La Mer' and 'Clair de lune': Impressionist music.\n\nD) ❌\nEN: Wrong. The correct answer is C: Claude Debussy. Debussy composed 'La Mer' and 'Clair de lune': Impressionist music."
 }
+,
+{
+  "id": "si0355",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X organise, avec un réseau structuré de complices, l'importation en France de plusieurs centaines de kilos de cocaïne destinés à la revente. Devant quelle juridiction Madame X sera-t-elle jugée pour ce trafic en bande organisée ?",
+  "options": [
+    "Le tribunal correctionnel, comme un simple délit",
+    "Le tribunal de police",
+    "La cour d'assises, car il s'agit d'un crime",
+    "Aucune, car le trafic est jugé à l'étranger"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Le tribunal correctionnel, comme un simple délit\nFR : Faux. La bonne réponse est C : La cour d'assises, car il s'agit d'un crime. L'importation de stupéfiants en bande organisée est un crime jugé par la cour d'assises, alors que la détention ou la vente simple relèvent en général du délit.\n中：错误。正确答案是C：重罪法庭，因为这是重罪（crime）。有组织团伙进口毒品是重罪，由重罪法庭审判；而单纯持有或贩卖一般属于轻罪。\n\n❌ B. Le tribunal de police\nFR : Faux. La bonne réponse est C : La cour d'assises, car il s'agit d'un crime. L'importation de stupéfiants en bande organisée est un crime jugé par la cour d'assises, alors que la détention ou la vente simple relèvent en général du délit.\n中：错误。正确答案是C：重罪法庭，因为这是重罪（crime）。有组织团伙进口毒品是重罪，由重罪法庭审判；而单纯持有或贩卖一般属于轻罪。\n\n✅ C. La cour d'assises, car il s'agit d'un crime\nFR : Correct ! L'importation de stupéfiants en bande organisée est un crime jugé par la cour d'assises, alors que la détention ou la vente simple relèvent en général du délit.\n中：正确！有组织团伙进口毒品是重罪，由重罪法庭审判；而单纯持有或贩卖一般属于轻罪。\n\n❌ D. Aucune, car le trafic est jugé à l'étranger\nFR : Faux. La bonne réponse est C : La cour d'assises, car il s'agit d'un crime. L'importation de stupéfiants en bande organisée est un crime jugé par la cour d'assises, alors que la détention ou la vente simple relèvent en général du délit.\n中：错误。正确答案是C：重罪法庭，因为这是重罪（crime）。有组织团伙进口毒品是重罪，由重罪法庭审判；而单纯持有或贩卖一般属于轻罪。",
+  "question_zh": "X女士与一个组织严密的同伙网络一起，组织将数百公斤可卡因进口到法国用于转卖。X女士将因这种有组织团伙贩毒由哪个法院审判？",
+  "question_en": "Mrs X organises, with a structured network of accomplices, the importation into France of several hundred kilos of cocaine intended for resale. Before which court will Mrs X be tried for this trafficking by an organised gang?",
+  "options_zh": [
+    "轻罪法庭，作为普通轻罪",
+    "治安法院（tribunal de police）",
+    "重罪法庭，因为这是重罪（crime）",
+    "哪个都不，因为贩毒在国外审判"
+  ],
+  "options_en": [
+    "The correctional court, as a simple délit",
+    "The police court (tribunal de police)",
+    "The assize court, because it is a crime (felony)",
+    "None, because trafficking is tried abroad"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The assize court, because it is a crime (felony). Importing drugs as part of an organised gang is a crime (felony) tried by the assize court, whereas simple possession or selling generally counts as a délit.\n\nB) ❌\nEN: Wrong. The correct answer is C: The assize court, because it is a crime (felony). Importing drugs as part of an organised gang is a crime (felony) tried by the assize court, whereas simple possession or selling generally counts as a délit.\n\nC) ✅\nEN: Correct! Importing drugs as part of an organised gang is a crime (felony) tried by the assize court, whereas simple possession or selling generally counts as a délit.\n\nD) ❌\nEN: Wrong. The correct answer is C: The assize court, because it is a crime (felony). Importing drugs as part of an organised gang is a crime (felony) tried by the assize court, whereas simple possession or selling generally counts as a délit."
+},
+{
+  "id": "si0357",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X tire plusieurs coups de feu sur Monsieur Z avec l'intention de le tuer, mais Monsieur Z survit grâce à une opération d'urgence. Dans quelle catégorie d'infraction entre cette tentative de meurtre ?",
+  "options": [
+    "Un crime, jugé par la cour d'assises",
+    "Un délit, car la victime a survécu",
+    "Une contravention aggravée",
+    "Un délit de violences volontaires seulement"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Un crime, jugé par la cour d'assises\nFR : Correct ! La tentative de meurtre reste un crime jugé par la cour d'assises : le fait que la victime survive ne transforme pas l'acte en délit.\n中：正确！谋杀未遂仍是重罪，由重罪法庭审判：受害者活下来并不会把行为变成轻罪。\n\n❌ B. Un délit, car la victime a survécu\nFR : Faux. La bonne réponse est A : Un crime, jugé par la cour d'assises. La tentative de meurtre reste un crime jugé par la cour d'assises : le fait que la victime survive ne transforme pas l'acte en délit.\n中：错误。正确答案是A：重罪，由重罪法庭审判。谋杀未遂仍是重罪，由重罪法庭审判：受害者活下来并不会把行为变成轻罪。\n\n❌ C. Une contravention aggravée\nFR : Faux. La bonne réponse est A : Un crime, jugé par la cour d'assises. La tentative de meurtre reste un crime jugé par la cour d'assises : le fait que la victime survive ne transforme pas l'acte en délit.\n中：错误。正确答案是A：重罪，由重罪法庭审判。谋杀未遂仍是重罪，由重罪法庭审判：受害者活下来并不会把行为变成轻罪。\n\n❌ D. Un délit de violences volontaires seulement\nFR : Faux. La bonne réponse est A : Un crime, jugé par la cour d'assises. La tentative de meurtre reste un crime jugé par la cour d'assises : le fait que la victime survive ne transforme pas l'acte en délit.\n中：错误。正确答案是A：重罪，由重罪法庭审判。谋杀未遂仍是重罪，由重罪法庭审判：受害者活下来并不会把行为变成轻罪。",
+  "question_zh": "X女士开枪数次射击Z先生，意图杀死他，但Z先生经紧急手术活了下来。这种谋杀未遂属于哪一类犯罪？",
+  "question_en": "Mrs X fires several shots at Mr Z intending to kill him, but Mr Z survives thanks to emergency surgery. Which category of offence is this attempted murder?",
+  "options_zh": [
+    "重罪，由重罪法庭审判",
+    "轻罪，因为受害者活了下来",
+    "加重的违警罪",
+    "只是故意伤害轻罪"
+  ],
+  "options_en": [
+    "A crime (felony), tried by the assize court",
+    "A délit (misdemeanour), because the victim survived",
+    "An aggravated contravention",
+    "Only a délit of intentional violence"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Attempted murder remains a crime (felony) tried by the assize court: the victim surviving does not turn the act into a délit.\n\nB) ❌\nEN: Wrong. The correct answer is A: A crime (felony), tried by the assize court. Attempted murder remains a crime (felony) tried by the assize court: the victim surviving does not turn the act into a délit.\n\nC) ❌\nEN: Wrong. The correct answer is A: A crime (felony), tried by the assize court. Attempted murder remains a crime (felony) tried by the assize court: the victim surviving does not turn the act into a délit.\n\nD) ❌\nEN: Wrong. The correct answer is A: A crime (felony), tried by the assize court. Attempted murder remains a crime (felony) tried by the assize court: the victim surviving does not turn the act into a délit."
+},
+{
+  "id": "si0359",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X, qui n'a jamais passé son permis de conduire, conduit chaque jour sa voiture pour aller travailler et elle est finalement arrêtée par la police. Dans quelle catégorie d'infraction entre cette conduite sans permis ?",
+  "options": [
+    "Une simple contravention, comme un stationnement interdit",
+    "Un crime jugé par la cour d'assises",
+    "Une infraction seulement administrative",
+    "Un délit jugé par le tribunal correctionnel"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Une simple contravention, comme un stationnement interdit\nFR : Faux. La bonne réponse est D : Un délit jugé par le tribunal correctionnel. Conduire sans permis est un délit, et non une simple contravention : il est jugé par le tribunal correctionnel et peut entraîner emprisonnement et amende.\n中：错误。正确答案是D：由轻罪法庭审判的轻罪（délit）。无证驾驶是轻罪，而不是普通违警罪：由轻罪法庭审判，可判监禁和罚款。\n\n❌ B. Un crime jugé par la cour d'assises\nFR : Faux. La bonne réponse est D : Un délit jugé par le tribunal correctionnel. Conduire sans permis est un délit, et non une simple contravention : il est jugé par le tribunal correctionnel et peut entraîner emprisonnement et amende.\n中：错误。正确答案是D：由轻罪法庭审判的轻罪（délit）。无证驾驶是轻罪，而不是普通违警罪：由轻罪法庭审判，可判监禁和罚款。\n\n❌ C. Une infraction seulement administrative\nFR : Faux. La bonne réponse est D : Un délit jugé par le tribunal correctionnel. Conduire sans permis est un délit, et non une simple contravention : il est jugé par le tribunal correctionnel et peut entraîner emprisonnement et amende.\n中：错误。正确答案是D：由轻罪法庭审判的轻罪（délit）。无证驾驶是轻罪，而不是普通违警罪：由轻罪法庭审判，可判监禁和罚款。\n\n✅ D. Un délit jugé par le tribunal correctionnel\nFR : Correct ! Conduire sans permis est un délit, et non une simple contravention : il est jugé par le tribunal correctionnel et peut entraîner emprisonnement et amende.\n中：正确！无证驾驶是轻罪，而不是普通违警罪：由轻罪法庭审判，可判监禁和罚款。",
+  "question_zh": "X女士从未考过驾照，却每天开车去上班，最终被警察拦下。这种无证驾驶属于哪一类犯罪？",
+  "question_en": "Mrs X, who has never taken her driving test, drives her car to work every day and is finally stopped by the police. Which category of offence is this driving without a licence?",
+  "options_zh": [
+    "普通违警罪，如违章停车",
+    "由重罪法庭审判的重罪",
+    "只是行政违法",
+    "由轻罪法庭审判的轻罪（délit）"
+  ],
+  "options_en": [
+    "A simple contravention, like illegal parking",
+    "A crime tried by the assize court",
+    "A purely administrative offence",
+    "A délit tried by the correctional court"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: A délit tried by the correctional court. Driving without a licence is a délit (misdemeanour), not a simple contravention: it is tried by the correctional court and can lead to imprisonment and a fine.\n\nB) ❌\nEN: Wrong. The correct answer is D: A délit tried by the correctional court. Driving without a licence is a délit (misdemeanour), not a simple contravention: it is tried by the correctional court and can lead to imprisonment and a fine.\n\nC) ❌\nEN: Wrong. The correct answer is D: A délit tried by the correctional court. Driving without a licence is a délit (misdemeanour), not a simple contravention: it is tried by the correctional court and can lead to imprisonment and a fine.\n\nD) ✅\nEN: Correct! Driving without a licence is a délit (misdemeanour), not a simple contravention: it is tried by the correctional court and can lead to imprisonment and a fine."
+},
+{
+  "id": "si0360",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, en regardant son téléphone au volant, renverse un piéton qui décède, alors que Monsieur Z ne voulait blesser personne. Dans quelle catégorie d'infraction entre cet homicide involontaire ?",
+  "options": [
+    "Un crime, car il y a un mort",
+    "Un délit jugé par le tribunal correctionnel",
+    "Une contravention, car il n'y a pas d'intention",
+    "Un assassinat"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Un crime, car il y a un mort\nFR : Faux. La bonne réponse est B : Un délit jugé par le tribunal correctionnel. L'homicide involontaire, commis sans intention de tuer, est un délit jugé par le tribunal correctionnel, même si la victime est décédée ; le meurtre suppose l'intention de tuer.\n中：错误。正确答案是B：由轻罪法庭审判的轻罪（délit）。过失杀人（无杀人故意）是轻罪，由轻罪法庭审判，即使受害者死亡；谋杀（meurtre）须有杀人故意。\n\n✅ B. Un délit jugé par le tribunal correctionnel\nFR : Correct ! L'homicide involontaire, commis sans intention de tuer, est un délit jugé par le tribunal correctionnel, même si la victime est décédée ; le meurtre suppose l'intention de tuer.\n中：正确！过失杀人（无杀人故意）是轻罪，由轻罪法庭审判，即使受害者死亡；谋杀（meurtre）须有杀人故意。\n\n❌ C. Une contravention, car il n'y a pas d'intention\nFR : Faux. La bonne réponse est B : Un délit jugé par le tribunal correctionnel. L'homicide involontaire, commis sans intention de tuer, est un délit jugé par le tribunal correctionnel, même si la victime est décédée ; le meurtre suppose l'intention de tuer.\n中：错误。正确答案是B：由轻罪法庭审判的轻罪（délit）。过失杀人（无杀人故意）是轻罪，由轻罪法庭审判，即使受害者死亡；谋杀（meurtre）须有杀人故意。\n\n❌ D. Un assassinat\nFR : Faux. La bonne réponse est B : Un délit jugé par le tribunal correctionnel. L'homicide involontaire, commis sans intention de tuer, est un délit jugé par le tribunal correctionnel, même si la victime est décédée ; le meurtre suppose l'intention de tuer.\n中：错误。正确答案是B：由轻罪法庭审判的轻罪（délit）。过失杀人（无杀人故意）是轻罪，由轻罪法庭审判，即使受害者死亡；谋杀（meurtre）须有杀人故意。",
+  "question_zh": "Z先生开车时看手机，撞倒一名行人致其死亡，而Z先生并不想伤害任何人。这种过失杀人属于哪一类犯罪？",
+  "question_en": "Mr Z, looking at his phone while driving, runs over a pedestrian who dies, although Mr Z did not want to hurt anyone. Which category of offence is this involuntary homicide?",
+  "options_zh": [
+    "重罪，因为有人死亡",
+    "由轻罪法庭审判的轻罪（délit）",
+    "违警罪，因为没有故意",
+    "谋杀（assassinat）"
+  ],
+  "options_en": [
+    "A crime, because someone died",
+    "A délit tried by the correctional court",
+    "A contravention, because there was no intention",
+    "Murder with premeditation (assassinat)"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: A délit tried by the correctional court. Involuntary homicide, committed without intent to kill, is a délit tried by the correctional court, even though the victim died; murder requires intent to kill.\n\nB) ✅\nEN: Correct! Involuntary homicide, committed without intent to kill, is a délit tried by the correctional court, even though the victim died; murder requires intent to kill.\n\nC) ❌\nEN: Wrong. The correct answer is B: A délit tried by the correctional court. Involuntary homicide, committed without intent to kill, is a délit tried by the correctional court, even though the victim died; murder requires intent to kill.\n\nD) ❌\nEN: Wrong. The correct answer is B: A délit tried by the correctional court. Involuntary homicide, committed without intent to kill, is a délit tried by the correctional court, even though the victim died; murder requires intent to kill."
+},
+{
+  "id": "si0361",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Dans le métro, Monsieur Z impose à Madame X des attouchements sexuels par surprise, sans pénétration. Devant quelle juridiction cette agression sexuelle sans pénétration sera-t-elle jugée ?",
+  "options": [
+    "La cour d'assises, comme un viol",
+    "Le tribunal de police",
+    "Le tribunal correctionnel, car c'est un délit",
+    "Aucune juridiction, car il n'y a pas eu pénétration"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La cour d'assises, comme un viol\nFR : Faux. La bonne réponse est C : Le tribunal correctionnel, car c'est un délit. Une agression sexuelle sans pénétration est un délit jugé par le tribunal correctionnel ; seul le viol, avec pénétration, est un crime jugé par la cour d'assises.\n中：错误。正确答案是C：轻罪法庭，因为这是轻罪（délit）。无插入的性侵犯是轻罪，由轻罪法庭审判；只有有插入的强奸才是重罪，由重罪法庭审判。\n\n❌ B. Le tribunal de police\nFR : Faux. La bonne réponse est C : Le tribunal correctionnel, car c'est un délit. Une agression sexuelle sans pénétration est un délit jugé par le tribunal correctionnel ; seul le viol, avec pénétration, est un crime jugé par la cour d'assises.\n中：错误。正确答案是C：轻罪法庭，因为这是轻罪（délit）。无插入的性侵犯是轻罪，由轻罪法庭审判；只有有插入的强奸才是重罪，由重罪法庭审判。\n\n✅ C. Le tribunal correctionnel, car c'est un délit\nFR : Correct ! Une agression sexuelle sans pénétration est un délit jugé par le tribunal correctionnel ; seul le viol, avec pénétration, est un crime jugé par la cour d'assises.\n中：正确！无插入的性侵犯是轻罪，由轻罪法庭审判；只有有插入的强奸才是重罪，由重罪法庭审判。\n\n❌ D. Aucune juridiction, car il n'y a pas eu pénétration\nFR : Faux. La bonne réponse est C : Le tribunal correctionnel, car c'est un délit. Une agression sexuelle sans pénétration est un délit jugé par le tribunal correctionnel ; seul le viol, avec pénétration, est un crime jugé par la cour d'assises.\n中：错误。正确答案是C：轻罪法庭，因为这是轻罪（délit）。无插入的性侵犯是轻罪，由轻罪法庭审判；只有有插入的强奸才是重罪，由重罪法庭审判。",
+  "question_zh": "在地铁里，Z先生出其不意地对X女士进行性摸触，没有插入。这种无插入的性侵犯将由哪个法院审判？",
+  "question_en": "On the metro, Mr Z forces sexual touching on Mrs X by surprise, without penetration. Before which court will this sexual assault without penetration be tried?",
+  "options_zh": [
+    "重罪法庭，和强奸一样",
+    "治安法院（tribunal de police）",
+    "轻罪法庭，因为这是轻罪（délit）",
+    "哪个法院都不，因为没有插入"
+  ],
+  "options_en": [
+    "The assize court, like rape",
+    "The police court (tribunal de police)",
+    "The correctional court, because it is a délit",
+    "No court, because there was no penetration"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The correctional court, because it is a délit. Sexual assault without penetration is a délit tried by the correctional court; only rape, with penetration, is a crime tried by the assize court.\n\nB) ❌\nEN: Wrong. The correct answer is C: The correctional court, because it is a délit. Sexual assault without penetration is a délit tried by the correctional court; only rape, with penetration, is a crime tried by the assize court.\n\nC) ✅\nEN: Correct! Sexual assault without penetration is a délit tried by the correctional court; only rape, with penetration, is a crime tried by the assize court.\n\nD) ❌\nEN: Wrong. The correct answer is C: The correctional court, because it is a délit. Sexual assault without penetration is a délit tried by the correctional court; only rape, with penetration, is a crime tried by the assize court."
+},
+{
+  "id": "si0362",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X dessine un petit tag à la bombe de peinture sur le mur d'un immeuble, sans causer de dommage important, et elle conteste l'amende reçue. Devant quelle juridiction cette dégradation légère sera-t-elle jugée ?",
+  "options": [
+    "La cour d'assises",
+    "Le tribunal correctionnel",
+    "Le tribunal de commerce",
+    "Le tribunal de police, car c'est une contravention"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La cour d'assises\nFR : Faux. La bonne réponse est D : Le tribunal de police, car c'est une contravention. La dégradation légère du bien d'autrui est une contravention jugée par le tribunal de police ; une destruction importante serait un délit jugé par le tribunal correctionnel.\n中：错误。正确答案是D：治安法院，因为这是违警罪。轻微破坏他人财物是违警罪，由治安法院审判；重大毁坏则属于轻罪，由轻罪法庭审判。\n\n❌ B. Le tribunal correctionnel\nFR : Faux. La bonne réponse est D : Le tribunal de police, car c'est une contravention. La dégradation légère du bien d'autrui est une contravention jugée par le tribunal de police ; une destruction importante serait un délit jugé par le tribunal correctionnel.\n中：错误。正确答案是D：治安法院，因为这是违警罪。轻微破坏他人财物是违警罪，由治安法院审判；重大毁坏则属于轻罪，由轻罪法庭审判。\n\n❌ C. Le tribunal de commerce\nFR : Faux. La bonne réponse est D : Le tribunal de police, car c'est une contravention. La dégradation légère du bien d'autrui est une contravention jugée par le tribunal de police ; une destruction importante serait un délit jugé par le tribunal correctionnel.\n中：错误。正确答案是D：治安法院，因为这是违警罪。轻微破坏他人财物是违警罪，由治安法院审判；重大毁坏则属于轻罪，由轻罪法庭审判。\n\n✅ D. Le tribunal de police, car c'est une contravention\nFR : Correct ! La dégradation légère du bien d'autrui est une contravention jugée par le tribunal de police ; une destruction importante serait un délit jugé par le tribunal correctionnel.\n中：正确！轻微破坏他人财物是违警罪，由治安法院审判；重大毁坏则属于轻罪，由轻罪法庭审判。",
+  "question_zh": "X女士用喷漆在一个楼房墙上画了一个小涂鸦，没有造成重大损坏，她对收到的罚款提出异议。这种轻微破坏将由哪个法院审判？",
+  "question_en": "Mrs X spray-paints a small tag on the wall of a building, without causing significant damage, and she contests the fine she received. Before which court will this minor damage be tried?",
+  "options_zh": [
+    "重罪法庭（cour d'assises）",
+    "轻罪法庭（tribunal correctionnel）",
+    "商事法院（tribunal de commerce）",
+    "治安法院，因为这是违警罪"
+  ],
+  "options_en": [
+    "The assize court (cour d'assises)",
+    "The correctional court (tribunal correctionnel)",
+    "The commercial court (tribunal de commerce)",
+    "The police court, because it is a contravention"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The police court, because it is a contravention. Minor damage to someone else's property is a contravention tried by the police court; major destruction would be a délit tried by the correctional court.\n\nB) ❌\nEN: Wrong. The correct answer is D: The police court, because it is a contravention. Minor damage to someone else's property is a contravention tried by the police court; major destruction would be a délit tried by the correctional court.\n\nC) ❌\nEN: Wrong. The correct answer is D: The police court, because it is a contravention. Minor damage to someone else's property is a contravention tried by the police court; major destruction would be a délit tried by the correctional court.\n\nD) ✅\nEN: Correct! Minor damage to someone else's property is a contravention tried by the police court; major destruction would be a délit tried by the correctional court."
+},
+{
+  "id": "od0121",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X assiste à un procès pour crime devant la cour d'assises et se demande qui va décider de la culpabilité de l'accusé. Comment cette cour est-elle composée en première instance ?",
+  "options": [
+    "De 3 magistrats professionnels et de 6 jurés citoyens",
+    "Uniquement de juges professionnels",
+    "Uniquement de 6 jurés citoyens, sans magistrat",
+    "Du procureur et de 6 jurés citoyens"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. De 3 magistrats professionnels et de 6 jurés citoyens\nFR : Correct ! En première instance, la cour d'assises réunit 3 magistrats professionnels (un président et deux assesseurs) et un jury de 6 citoyens ; ils délibèrent ensemble sur la culpabilité et sur la peine.\n中：正确！一审重罪法庭由3名职业法官（一名庭长和两名陪审法官）与6名公民陪审员组成；他们共同评议是否有罪及量刑。\n\n❌ B. Uniquement de juges professionnels\nFR : Faux. La bonne réponse est A : De 3 magistrats professionnels et de 6 jurés citoyens. En première instance, la cour d'assises réunit 3 magistrats professionnels (un président et deux assesseurs) et un jury de 6 citoyens ; ils délibèrent ensemble sur la culpabilité et sur la peine.\n中：错误。正确答案是A：由3名职业法官和6名公民陪审员组成。一审重罪法庭由3名职业法官（一名庭长和两名陪审法官）与6名公民陪审员组成；他们共同评议是否有罪及量刑。\n\n❌ C. Uniquement de 6 jurés citoyens, sans magistrat\nFR : Faux. La bonne réponse est A : De 3 magistrats professionnels et de 6 jurés citoyens. En première instance, la cour d'assises réunit 3 magistrats professionnels (un président et deux assesseurs) et un jury de 6 citoyens ; ils délibèrent ensemble sur la culpabilité et sur la peine.\n中：错误。正确答案是A：由3名职业法官和6名公民陪审员组成。一审重罪法庭由3名职业法官（一名庭长和两名陪审法官）与6名公民陪审员组成；他们共同评议是否有罪及量刑。\n\n❌ D. Du procureur et de 6 jurés citoyens\nFR : Faux. La bonne réponse est A : De 3 magistrats professionnels et de 6 jurés citoyens. En première instance, la cour d'assises réunit 3 magistrats professionnels (un président et deux assesseurs) et un jury de 6 citoyens ; ils délibèrent ensemble sur la culpabilité et sur la peine.\n中：错误。正确答案是A：由3名职业法官和6名公民陪审员组成。一审重罪法庭由3名职业法官（一名庭长和两名陪审法官）与6名公民陪审员组成；他们共同评议是否有罪及量刑。",
+  "question_zh": "X女士旁听重罪法庭审理一桩重罪案，想知道由谁决定被告是否有罪。一审时该法庭由哪些人组成？",
+  "question_en": "Madame X attends a trial for a serious crime before the cour d'assises and wonders who will decide the accused's guilt. How is this court composed at first instance?",
+  "options_zh": [
+    "由3名职业法官和6名公民陪审员组成",
+    "只由职业法官组成",
+    "只由6名公民陪审员组成，没有法官",
+    "由检察官和6名公民陪审员组成"
+  ],
+  "options_en": [
+    "Of 3 professional magistrates and 6 citizen jurors",
+    "Only of professional judges",
+    "Only of 6 citizen jurors, with no magistrate",
+    "Of the prosecutor and 6 citizen jurors"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! At first instance, the cour d'assises brings together 3 professional magistrates (a president and two assessors) and a jury of 6 citizens; they deliberate together on guilt and sentence.\n\nB) ❌\nEN: Wrong. The correct answer is A: Of 3 professional magistrates and 6 citizen jurors. At first instance, the cour d'assises brings together 3 professional magistrates (a president and two assessors) and a jury of 6 citizens; they deliberate together on guilt and sentence.\n\nC) ❌\nEN: Wrong. The correct answer is A: Of 3 professional magistrates and 6 citizen jurors. At first instance, the cour d'assises brings together 3 professional magistrates (a president and two assessors) and a jury of 6 citizens; they deliberate together on guilt and sentence.\n\nD) ❌\nEN: Wrong. The correct answer is A: Of 3 professional magistrates and 6 citizen jurors. At first instance, the cour d'assises brings together 3 professional magistrates (a president and two assessors) and a jury of 6 citizens; they deliberate together on guilt and sentence."
+},
+{
+  "id": "dr1043",
+  "type": "naturalisation",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Le fils de Madame X, âgé de 11 ans, a volé un vélo et ses parents craignent qu'il soit condamné à une peine de prison comme un adulte. Quelle est la règle applicable aux enfants de moins de 13 ans ?",
+  "options": [
+    "Ils encourent la moitié de la peine des adultes",
+    "Ils peuvent être emprisonnés avec l'accord des parents",
+    "Ils sont présumés irresponsables pénalement et ne peuvent pas recevoir de peine",
+    "Ils sont jugés par la cour d'assises comme les adultes"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Ils encourent la moitié de la peine des adultes\nFR : Faux. La bonne réponse est C : Ils sont présumés irresponsables pénalement et ne peuvent pas recevoir de peine. Avant 13 ans, l'enfant bénéficie d'une présomption irréfragable d'irresponsabilité pénale : aucune peine ne peut être prononcée, seules des mesures éducatives sont possibles.\n中：错误。正确答案是C：他们被推定不负刑事责任，不能被判处刑罚。13岁以下儿童享有不可推翻的不负刑事责任推定：不能判处任何刑罚，只能采取教育措施。\n\n❌ B. Ils peuvent être emprisonnés avec l'accord des parents\nFR : Faux. La bonne réponse est C : Ils sont présumés irresponsables pénalement et ne peuvent pas recevoir de peine. Avant 13 ans, l'enfant bénéficie d'une présomption irréfragable d'irresponsabilité pénale : aucune peine ne peut être prononcée, seules des mesures éducatives sont possibles.\n中：错误。正确答案是C：他们被推定不负刑事责任，不能被判处刑罚。13岁以下儿童享有不可推翻的不负刑事责任推定：不能判处任何刑罚，只能采取教育措施。\n\n✅ C. Ils sont présumés irresponsables pénalement et ne peuvent pas recevoir de peine\nFR : Correct ! Avant 13 ans, l'enfant bénéficie d'une présomption irréfragable d'irresponsabilité pénale : aucune peine ne peut être prononcée, seules des mesures éducatives sont possibles.\n中：正确！13岁以下儿童享有不可推翻的不负刑事责任推定：不能判处任何刑罚，只能采取教育措施。\n\n❌ D. Ils sont jugés par la cour d'assises comme les adultes\nFR : Faux. La bonne réponse est C : Ils sont présumés irresponsables pénalement et ne peuvent pas recevoir de peine. Avant 13 ans, l'enfant bénéficie d'une présomption irréfragable d'irresponsabilité pénale : aucune peine ne peut être prononcée, seules des mesures éducatives sont possibles.\n中：错误。正确答案是C：他们被推定不负刑事责任，不能被判处刑罚。13岁以下儿童享有不可推翻的不负刑事责任推定：不能判处任何刑罚，只能采取教育措施。",
+  "question_zh": "X女士11岁的儿子偷了一辆自行车，父母担心他会像成年人一样被判监禁。对13岁以下儿童适用什么规则？",
+  "question_en": "Madame X's 11-year-old son stole a bicycle and his parents fear he will be sentenced to prison like an adult. What rule applies to children under 13?",
+  "options_zh": [
+    "他们面临成年人一半的刑罚",
+    "经父母同意可以被监禁",
+    "他们被推定不负刑事责任，不能被判处刑罚",
+    "他们像成年人一样由重罪法庭审判"
+  ],
+  "options_en": [
+    "They face half the adult sentence",
+    "They can be imprisoned with their parents' consent",
+    "They are presumed not criminally responsible and cannot receive a sentence",
+    "They are tried by the cour d'assises like adults"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: They are presumed not criminally responsible and cannot receive a sentence. Under 13, a child benefits from an irrebuttable presumption of no criminal responsibility: no sentence can be imposed, only educational measures are possible.\n\nB) ❌\nEN: Wrong. The correct answer is C: They are presumed not criminally responsible and cannot receive a sentence. Under 13, a child benefits from an irrebuttable presumption of no criminal responsibility: no sentence can be imposed, only educational measures are possible.\n\nC) ✅\nEN: Correct! Under 13, a child benefits from an irrebuttable presumption of no criminal responsibility: no sentence can be imposed, only educational measures are possible.\n\nD) ❌\nEN: Wrong. The correct answer is C: They are presumed not criminally responsible and cannot receive a sentence. Under 13, a child benefits from an irrebuttable presumption of no criminal responsibility: no sentence can be imposed, only educational measures are possible."
+},
+{
+  "id": "od0123",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z, déjà condamné définitivement pour un vol, commet un nouveau vol peu de temps après sa condamnation. Quelle conséquence la récidive peut-elle avoir sur sa peine ?",
+  "options": [
+    "Elle interdit au juge de prononcer une amende",
+    "Elle annule automatiquement sa première condamnation",
+    "Elle peut doubler le maximum de la peine encourue",
+    "Elle l'oblige à être jugé par un jury populaire"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Elle interdit au juge de prononcer une amende\nFR : Faux. La bonne réponse est C : Elle peut doubler le maximum de la peine encourue. En cas de récidive légale (nouvelle infraction identique ou assimilée après une condamnation définitive, dans les délais prévus), le maximum de la peine encourue est doublé.\n中：错误。正确答案是C：可使面临的最高刑罚加倍。构成法定累犯时（最终定罪后在法定期限内再犯相同或同类罪行），面临的最高刑罚加倍。\n\n❌ B. Elle annule automatiquement sa première condamnation\nFR : Faux. La bonne réponse est C : Elle peut doubler le maximum de la peine encourue. En cas de récidive légale (nouvelle infraction identique ou assimilée après une condamnation définitive, dans les délais prévus), le maximum de la peine encourue est doublé.\n中：错误。正确答案是C：可使面临的最高刑罚加倍。构成法定累犯时（最终定罪后在法定期限内再犯相同或同类罪行），面临的最高刑罚加倍。\n\n✅ C. Elle peut doubler le maximum de la peine encourue\nFR : Correct ! En cas de récidive légale (nouvelle infraction identique ou assimilée après une condamnation définitive, dans les délais prévus), le maximum de la peine encourue est doublé.\n中：正确！构成法定累犯时（最终定罪后在法定期限内再犯相同或同类罪行），面临的最高刑罚加倍。\n\n❌ D. Elle l'oblige à être jugé par un jury populaire\nFR : Faux. La bonne réponse est C : Elle peut doubler le maximum de la peine encourue. En cas de récidive légale (nouvelle infraction identique ou assimilée après une condamnation définitive, dans les délais prévus), le maximum de la peine encourue est doublé.\n中：错误。正确答案是C：可使面临的最高刑罚加倍。构成法定累犯时（最终定罪后在法定期限内再犯相同或同类罪行），面临的最高刑罚加倍。",
+  "question_zh": "Z先生曾因盗窃被最终定罪，不久后又犯下新的盗窃。累犯会对他的刑罚产生什么后果？",
+  "question_en": "Monsieur Z, already finally convicted of theft, commits a new theft shortly after his conviction. What effect can repeat offending have on his sentence?",
+  "options_zh": [
+    "禁止法官判处罚金",
+    "自动撤销他的第一次定罪",
+    "可使面临的最高刑罚加倍",
+    "迫使他由公民陪审团审判"
+  ],
+  "options_en": [
+    "It prevents the judge from imposing a fine",
+    "It automatically cancels his first conviction",
+    "It can double the maximum sentence faced",
+    "It requires him to be tried by a citizens' jury"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: It can double the maximum sentence faced. In the case of legal repeat offending (a new identical or similar offence after a final conviction, within the time limits provided), the maximum sentence faced is doubled.\n\nB) ❌\nEN: Wrong. The correct answer is C: It can double the maximum sentence faced. In the case of legal repeat offending (a new identical or similar offence after a final conviction, within the time limits provided), the maximum sentence faced is doubled.\n\nC) ✅\nEN: Correct! In the case of legal repeat offending (a new identical or similar offence after a final conviction, within the time limits provided), the maximum sentence faced is doubled.\n\nD) ❌\nEN: Wrong. The correct answer is C: It can double the maximum sentence faced. In the case of legal repeat offending (a new identical or similar offence after a final conviction, within the time limits provided), the maximum sentence faced is doubled."
+},
+{
+  "id": "si0367",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z bénéficiait d'une peine de prison avec sursis, mais il commet un nouveau délit pendant le délai d'épreuve et il est à nouveau condamné. Que peut décider le juge au sujet du sursis ?",
+  "options": [
+    "Le juge doit obligatoirement l'acquitter",
+    "Le sursis devient automatiquement définitif",
+    "La première condamnation est effacée du casier judiciaire",
+    "Le juge peut révoquer le sursis, et la première peine de prison pourra alors être exécutée en plus de la nouvelle"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le juge doit obligatoirement l'acquitter\nFR : Faux. La bonne réponse est D : Le juge peut révoquer le sursis, et la première peine de prison pourra alors être exécutée en plus de la nouvelle. Si une nouvelle condamnation à une peine de prison sans sursis intervient pendant le délai d'épreuve, le tribunal peut révoquer le sursis en tout ou en partie : la peine suspendue devient alors exécutoire.\n中：错误。正确答案是D：法官可以撤销缓刑，原监禁刑可与新刑罚一起执行。如果考验期内又被判处无缓刑的监禁，法院可全部或部分撤销缓刑：原暂缓的刑罚随即须执行。\n\n❌ B. Le sursis devient automatiquement définitif\nFR : Faux. La bonne réponse est D : Le juge peut révoquer le sursis, et la première peine de prison pourra alors être exécutée en plus de la nouvelle. Si une nouvelle condamnation à une peine de prison sans sursis intervient pendant le délai d'épreuve, le tribunal peut révoquer le sursis en tout ou en partie : la peine suspendue devient alors exécutoire.\n中：错误。正确答案是D：法官可以撤销缓刑，原监禁刑可与新刑罚一起执行。如果考验期内又被判处无缓刑的监禁，法院可全部或部分撤销缓刑：原暂缓的刑罚随即须执行。\n\n❌ C. La première condamnation est effacée du casier judiciaire\nFR : Faux. La bonne réponse est D : Le juge peut révoquer le sursis, et la première peine de prison pourra alors être exécutée en plus de la nouvelle. Si une nouvelle condamnation à une peine de prison sans sursis intervient pendant le délai d'épreuve, le tribunal peut révoquer le sursis en tout ou en partie : la peine suspendue devient alors exécutoire.\n中：错误。正确答案是D：法官可以撤销缓刑，原监禁刑可与新刑罚一起执行。如果考验期内又被判处无缓刑的监禁，法院可全部或部分撤销缓刑：原暂缓的刑罚随即须执行。\n\n✅ D. Le juge peut révoquer le sursis, et la première peine de prison pourra alors être exécutée en plus de la nouvelle\nFR : Correct ! Si une nouvelle condamnation à une peine de prison sans sursis intervient pendant le délai d'épreuve, le tribunal peut révoquer le sursis en tout ou en partie : la peine suspendue devient alors exécutoire.\n中：正确！如果考验期内又被判处无缓刑的监禁，法院可全部或部分撤销缓刑：原暂缓的刑罚随即须执行。",
+  "question_zh": "Z先生原被判缓刑，但在考验期内又犯轻罪并再次被定罪。法官对缓刑可以作出什么决定？",
+  "question_en": "Monsieur Z had a suspended prison sentence, but he commits a new offence during the probationary period and is convicted again. What can the judge decide about the suspension?",
+  "options_zh": [
+    "法官必须宣判他无罪",
+    "缓刑自动变为最终确定",
+    "第一次定罪从犯罪记录中删除",
+    "法官可以撤销缓刑，原监禁刑可与新刑罚一起执行"
+  ],
+  "options_en": [
+    "The judge must acquit him",
+    "The suspension automatically becomes final",
+    "The first conviction is erased from his criminal record",
+    "The judge can revoke the suspension, and the first prison sentence may then be served in addition to the new one"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The judge can revoke the suspension, and the first prison sentence may then be served in addition to the new one. If a new unsuspended prison sentence is imposed during the probationary period, the court may revoke the suspension in whole or in part: the suspended sentence then becomes enforceable.\n\nB) ❌\nEN: Wrong. The correct answer is D: The judge can revoke the suspension, and the first prison sentence may then be served in addition to the new one. If a new unsuspended prison sentence is imposed during the probationary period, the court may revoke the suspension in whole or in part: the suspended sentence then becomes enforceable.\n\nC) ❌\nEN: Wrong. The correct answer is D: The judge can revoke the suspension, and the first prison sentence may then be served in addition to the new one. If a new unsuspended prison sentence is imposed during the probationary period, the court may revoke the suspension in whole or in part: the suspended sentence then becomes enforceable.\n\nD) ✅\nEN: Correct! If a new unsuspended prison sentence is imposed during the probationary period, the court may revoke the suspension in whole or in part: the suspended sentence then becomes enforceable."
+},
+{
+  "id": "dr1044",
+  "type": "naturalisation",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z a déposé plainte après un vol, mais l'enquête ne permet pas d'identifier l'auteur et les preuves sont insuffisantes. Que peut décider le procureur de la République ?",
+  "options": [
+    "Il doit obligatoirement faire condamner un suspect",
+    "Il peut prononcer lui-même une peine de prison",
+    "Il peut interdire à Monsieur Z de porter plainte à nouveau",
+    "Il peut classer l'affaire sans suite, sans que cela soit un jugement d'acquittement"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il doit obligatoirement faire condamner un suspect\nFR : Faux. La bonne réponse est D : Il peut classer l'affaire sans suite, sans que cela soit un jugement d'acquittement. Le procureur apprécie l'opportunité des poursuites : il peut classer sans suite, par exemple si l'auteur est inconnu ou les preuves insuffisantes ; ce n'est ni un acquittement ni une condamnation.\n中：错误。正确答案是D：他可以将案件不起诉结案，这并不等于无罪判决。检察官评估是否起诉：例如作案者不明或证据不足时，可不起诉结案；这既不是无罪判决，也不是定罪。\n\n❌ B. Il peut prononcer lui-même une peine de prison\nFR : Faux. La bonne réponse est D : Il peut classer l'affaire sans suite, sans que cela soit un jugement d'acquittement. Le procureur apprécie l'opportunité des poursuites : il peut classer sans suite, par exemple si l'auteur est inconnu ou les preuves insuffisantes ; ce n'est ni un acquittement ni une condamnation.\n中：错误。正确答案是D：他可以将案件不起诉结案，这并不等于无罪判决。检察官评估是否起诉：例如作案者不明或证据不足时，可不起诉结案；这既不是无罪判决，也不是定罪。\n\n❌ C. Il peut interdire à Monsieur Z de porter plainte à nouveau\nFR : Faux. La bonne réponse est D : Il peut classer l'affaire sans suite, sans que cela soit un jugement d'acquittement. Le procureur apprécie l'opportunité des poursuites : il peut classer sans suite, par exemple si l'auteur est inconnu ou les preuves insuffisantes ; ce n'est ni un acquittement ni une condamnation.\n中：错误。正确答案是D：他可以将案件不起诉结案，这并不等于无罪判决。检察官评估是否起诉：例如作案者不明或证据不足时，可不起诉结案；这既不是无罪判决，也不是定罪。\n\n✅ D. Il peut classer l'affaire sans suite, sans que cela soit un jugement d'acquittement\nFR : Correct ! Le procureur apprécie l'opportunité des poursuites : il peut classer sans suite, par exemple si l'auteur est inconnu ou les preuves insuffisantes ; ce n'est ni un acquittement ni une condamnation.\n中：正确！检察官评估是否起诉：例如作案者不明或证据不足时，可不起诉结案；这既不是无罪判决，也不是定罪。",
+  "question_zh": "Z先生在被盗后报案，但调查无法确认作案者，证据也不足。共和国检察官可以作出什么决定？",
+  "question_en": "Monsieur Z filed a complaint after a theft, but the investigation cannot identify the perpetrator and the evidence is insufficient. What can the public prosecutor decide?",
+  "options_zh": [
+    "他必须使一名嫌疑人被定罪",
+    "他可以亲自判处监禁",
+    "他可以禁止Z先生再次报案",
+    "他可以将案件不起诉结案，这并不等于无罪判决"
+  ],
+  "options_en": [
+    "He must have a suspect convicted",
+    "He can himself impose a prison sentence",
+    "He can forbid Monsieur Z from filing a complaint again",
+    "He can close the case with no further action, which is not an acquittal judgment"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He can close the case with no further action, which is not an acquittal judgment. The prosecutor assesses whether prosecution is appropriate: he can close the case with no further action, for example if the perpetrator is unknown or evidence is insufficient; this is neither an acquittal nor a conviction.\n\nB) ❌\nEN: Wrong. The correct answer is D: He can close the case with no further action, which is not an acquittal judgment. The prosecutor assesses whether prosecution is appropriate: he can close the case with no further action, for example if the perpetrator is unknown or evidence is insufficient; this is neither an acquittal nor a conviction.\n\nC) ❌\nEN: Wrong. The correct answer is D: He can close the case with no further action, which is not an acquittal judgment. The prosecutor assesses whether prosecution is appropriate: he can close the case with no further action, for example if the perpetrator is unknown or evidence is insufficient; this is neither an acquittal nor a conviction.\n\nD) ✅\nEN: Correct! The prosecutor assesses whether prosecution is appropriate: he can close the case with no further action, for example if the perpetrator is unknown or evidence is insufficient; this is neither an acquittal nor a conviction."
+},
+{
+  "id": "od0127",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X doit exécuter une peine de prison, mais le juge de l'application des peines envisage un bracelet électronique à son domicile. Quel est l'objectif de cette mesure ?",
+  "options": [
+    "La dispenser de toute peine et de tout contrôle",
+    "La punir publiquement devant ses voisins",
+    "Lui permettre d'exécuter sa peine à domicile sous surveillance, avec des horaires de sortie contrôlés, plutôt qu'en prison",
+    "L'obliger à travailler gratuitement pour la police"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La dispenser de toute peine et de tout contrôle\nFR : Faux. La bonne réponse est C : Lui permettre d'exécuter sa peine à domicile sous surveillance, avec des horaires de sortie contrôlés, plutôt qu'en prison. La détention à domicile sous surveillance électronique est un aménagement de peine : la personne reste à domicile aux horaires fixés et ses sorties sont contrôlées, ce qui évite l'incarcération tout en maintenant un contrôle.\n中：错误。正确答案是C：让她在受监督下在家服刑、外出时间受控，而不是在监狱服刑。居家电子监控拘留是刑罚执行方式的调整：当事人在规定时间留在家中，外出受控，从而避免入狱同时保持监管。\n\n❌ B. La punir publiquement devant ses voisins\nFR : Faux. La bonne réponse est C : Lui permettre d'exécuter sa peine à domicile sous surveillance, avec des horaires de sortie contrôlés, plutôt qu'en prison. La détention à domicile sous surveillance électronique est un aménagement de peine : la personne reste à domicile aux horaires fixés et ses sorties sont contrôlées, ce qui évite l'incarcération tout en maintenant un contrôle.\n中：错误。正确答案是C：让她在受监督下在家服刑、外出时间受控，而不是在监狱服刑。居家电子监控拘留是刑罚执行方式的调整：当事人在规定时间留在家中，外出受控，从而避免入狱同时保持监管。\n\n✅ C. Lui permettre d'exécuter sa peine à domicile sous surveillance, avec des horaires de sortie contrôlés, plutôt qu'en prison\nFR : Correct ! La détention à domicile sous surveillance électronique est un aménagement de peine : la personne reste à domicile aux horaires fixés et ses sorties sont contrôlées, ce qui évite l'incarcération tout en maintenant un contrôle.\n中：正确！居家电子监控拘留是刑罚执行方式的调整：当事人在规定时间留在家中，外出受控，从而避免入狱同时保持监管。\n\n❌ D. L'obliger à travailler gratuitement pour la police\nFR : Faux. La bonne réponse est C : Lui permettre d'exécuter sa peine à domicile sous surveillance, avec des horaires de sortie contrôlés, plutôt qu'en prison. La détention à domicile sous surveillance électronique est un aménagement de peine : la personne reste à domicile aux horaires fixés et ses sorties sont contrôlées, ce qui évite l'incarcération tout en maintenant un contrôle.\n中：错误。正确答案是C：让她在受监督下在家服刑、外出时间受控，而不是在监狱服刑。居家电子监控拘留是刑罚执行方式的调整：当事人在规定时间留在家中，外出受控，从而避免入狱同时保持监管。",
+  "question_zh": "X女士须服监禁刑，但刑罚执行法官考虑让她在家佩戴电子手环。这项措施的目的是什么？",
+  "question_en": "Madame X must serve a prison sentence, but the sentence-enforcement judge is considering an electronic bracelet at her home. What is the aim of this measure?",
+  "options_zh": [
+    "免除她的一切刑罚和监管",
+    "在邻居面前公开惩罚她",
+    "让她在受监督下在家服刑、外出时间受控，而不是在监狱服刑",
+    "迫使她为警察免费工作"
+  ],
+  "options_en": [
+    "To exempt her from any sentence and any supervision",
+    "To punish her publicly in front of her neighbours",
+    "To allow her to serve her sentence at home under surveillance, with controlled times out, rather than in prison",
+    "To force her to work free of charge for the police"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: To allow her to serve her sentence at home under surveillance, with controlled times out, rather than in prison. Home detention under electronic surveillance is a sentence adjustment: the person stays at home at set times and outings are controlled, avoiding imprisonment while maintaining supervision.\n\nB) ❌\nEN: Wrong. The correct answer is C: To allow her to serve her sentence at home under surveillance, with controlled times out, rather than in prison. Home detention under electronic surveillance is a sentence adjustment: the person stays at home at set times and outings are controlled, avoiding imprisonment while maintaining supervision.\n\nC) ✅\nEN: Correct! Home detention under electronic surveillance is a sentence adjustment: the person stays at home at set times and outings are controlled, avoiding imprisonment while maintaining supervision.\n\nD) ❌\nEN: Wrong. The correct answer is C: To allow her to serve her sentence at home under surveillance, with controlled times out, rather than in prison. Home detention under electronic surveillance is a sentence adjustment: the person stays at home at set times and outings are controlled, avoiding imprisonment while maintaining supervision."
+},
+{
+  "id": "si0348",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z est contrôlé au volant avec 0,9 gramme d'alcool par litre de sang, alors que le seuil du délit est fixé à 0,8 gramme. Devant quelle juridiction Monsieur Z sera-t-il jugé ?",
+  "options": [
+    "Le tribunal de police",
+    "La cour d'assises",
+    "Le tribunal correctionnel",
+    "Le conseil de prud'hommes"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Le tribunal de police\nFR : Faux. La bonne réponse est C : Le tribunal correctionnel. À partir de 0,8 g/l, la conduite sous l'emprise de l'alcool est un délit, jugé par le tribunal correctionnel ; entre 0,5 et 0,8 g/l, c'est seulement une contravention.\n中：错误。正确答案是C：轻罪法庭（tribunal correctionnel）。血液酒精达到0.8克/升起，酒驾构成轻罪（délit），由轻罪法庭审判；0.5至0.8克/升之间只是违警罪（contravention）。\n\n❌ B. La cour d'assises\nFR : Faux. La bonne réponse est C : Le tribunal correctionnel. À partir de 0,8 g/l, la conduite sous l'emprise de l'alcool est un délit, jugé par le tribunal correctionnel ; entre 0,5 et 0,8 g/l, c'est seulement une contravention.\n中：错误。正确答案是C：轻罪法庭（tribunal correctionnel）。血液酒精达到0.8克/升起，酒驾构成轻罪（délit），由轻罪法庭审判；0.5至0.8克/升之间只是违警罪（contravention）。\n\n✅ C. Le tribunal correctionnel\nFR : Correct ! À partir de 0,8 g/l, la conduite sous l'emprise de l'alcool est un délit, jugé par le tribunal correctionnel ; entre 0,5 et 0,8 g/l, c'est seulement une contravention.\n中：正确！血液酒精达到0.8克/升起，酒驾构成轻罪（délit），由轻罪法庭审判；0.5至0.8克/升之间只是违警罪（contravention）。\n\n❌ D. Le conseil de prud'hommes\nFR : Faux. La bonne réponse est C : Le tribunal correctionnel. À partir de 0,8 g/l, la conduite sous l'emprise de l'alcool est un délit, jugé par le tribunal correctionnel ; entre 0,5 et 0,8 g/l, c'est seulement une contravention.\n中：错误。正确答案是C：轻罪法庭（tribunal correctionnel）。血液酒精达到0.8克/升起，酒驾构成轻罪（délit），由轻罪法庭审判；0.5至0.8克/升之间只是违警罪（contravention）。",
+  "question_zh": "Z先生驾车被查，血液酒精含量为每升0.9克，而构成轻罪（délit）的门槛是0.8克。Z先生将由哪个法院审判？",
+  "question_en": "Mr Z is stopped driving with 0.9 grams of alcohol per litre of blood, while the threshold for a délit (misdemeanour) is 0.8 grams. Before which court will Mr Z be tried?",
+  "options_zh": [
+    "治安法院（tribunal de police）",
+    "重罪法庭（cour d'assises）",
+    "轻罪法庭（tribunal correctionnel）",
+    "劳动法院（conseil de prud'hommes）"
+  ],
+  "options_en": [
+    "The police court (tribunal de police)",
+    "The assize court (cour d'assises)",
+    "The correctional court (tribunal correctionnel)",
+    "The labour court (conseil de prud'hommes)"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The correctional court (tribunal correctionnel). From 0.8 g/l, drink-driving is a délit (misdemeanour) tried by the correctional court; between 0.5 and 0.8 g/l it is only a contravention (petty offence).\n\nB) ❌\nEN: Wrong. The correct answer is C: The correctional court (tribunal correctionnel). From 0.8 g/l, drink-driving is a délit (misdemeanour) tried by the correctional court; between 0.5 and 0.8 g/l it is only a contravention (petty offence).\n\nC) ✅\nEN: Correct! From 0.8 g/l, drink-driving is a délit (misdemeanour) tried by the correctional court; between 0.5 and 0.8 g/l it is only a contravention (petty offence).\n\nD) ❌\nEN: Wrong. The correct answer is C: The correctional court (tribunal correctionnel). From 0.8 g/l, drink-driving is a délit (misdemeanour) tried by the correctional court; between 0.5 and 0.8 g/l it is only a contravention (petty offence)."
+},
+{
+  "id": "si0352",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z met volontairement le feu, en pleine nuit, à un immeuble où dorment plusieurs familles, et les pompiers évacuent les habitants de justesse. Comment s'appelle la peine de prison encourue pour cet incendie volontaire dangereux pour les personnes ?",
+  "options": [
+    "L'emprisonnement correctionnel",
+    "L'amende forfaitaire",
+    "La réclusion criminelle",
+    "La garde à vue"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'emprisonnement correctionnel\nFR : Faux. La bonne réponse est C : La réclusion criminelle. Détruire un bien par un incendie dangereux pour les personnes est un crime : la peine privative de liberté s'appelle alors réclusion criminelle, et non emprisonnement.\n中：错误。正确答案是C：重罪监禁（réclusion criminelle）。以危及人身的火灾毁坏财产是重罪：此时剥夺自由的刑罚叫重罪监禁（réclusion criminelle），而不是轻罪监禁（emprisonnement）。\n\n❌ B. L'amende forfaitaire\nFR : Faux. La bonne réponse est C : La réclusion criminelle. Détruire un bien par un incendie dangereux pour les personnes est un crime : la peine privative de liberté s'appelle alors réclusion criminelle, et non emprisonnement.\n中：错误。正确答案是C：重罪监禁（réclusion criminelle）。以危及人身的火灾毁坏财产是重罪：此时剥夺自由的刑罚叫重罪监禁（réclusion criminelle），而不是轻罪监禁（emprisonnement）。\n\n✅ C. La réclusion criminelle\nFR : Correct ! Détruire un bien par un incendie dangereux pour les personnes est un crime : la peine privative de liberté s'appelle alors réclusion criminelle, et non emprisonnement.\n中：正确！以危及人身的火灾毁坏财产是重罪：此时剥夺自由的刑罚叫重罪监禁（réclusion criminelle），而不是轻罪监禁（emprisonnement）。\n\n❌ D. La garde à vue\nFR : Faux. La bonne réponse est C : La réclusion criminelle. Détruire un bien par un incendie dangereux pour les personnes est un crime : la peine privative de liberté s'appelle alors réclusion criminelle, et non emprisonnement.\n中：错误。正确答案是C：重罪监禁（réclusion criminelle）。以危及人身的火灾毁坏财产是重罪：此时剥夺自由的刑罚叫重罪监禁（réclusion criminelle），而不是轻罪监禁（emprisonnement）。",
+  "question_zh": "Z先生深夜故意纵火点燃一栋有多户家庭熟睡的楼房，消防员险些来不及疏散居民。这种危及人身安全的故意纵火，所面临的监禁刑叫什么？",
+  "question_en": "Mr Z deliberately sets fire, in the middle of the night, to a building where several families are sleeping, and firefighters evacuate the residents just in time. What is the prison sentence called for this arson endangering people?",
+  "options_zh": [
+    "轻罪监禁（emprisonnement）",
+    "定额罚款（amende forfaitaire）",
+    "重罪监禁（réclusion criminelle）",
+    "拘留审查（garde à vue）"
+  ],
+  "options_en": [
+    "Correctional imprisonment (emprisonnement)",
+    "A fixed fine (amende forfaitaire)",
+    "Criminal imprisonment (réclusion criminelle)",
+    "Police custody (garde à vue)"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Criminal imprisonment (réclusion criminelle). Destroying property by a fire dangerous to people is a crime (felony): the custodial sentence is then called réclusion criminelle, not emprisonnement.\n\nB) ❌\nEN: Wrong. The correct answer is C: Criminal imprisonment (réclusion criminelle). Destroying property by a fire dangerous to people is a crime (felony): the custodial sentence is then called réclusion criminelle, not emprisonnement.\n\nC) ✅\nEN: Correct! Destroying property by a fire dangerous to people is a crime (felony): the custodial sentence is then called réclusion criminelle, not emprisonnement.\n\nD) ❌\nEN: Wrong. The correct answer is C: Criminal imprisonment (réclusion criminelle). Destroying property by a fire dangerous to people is a crime (felony): the custodial sentence is then called réclusion criminelle, not emprisonnement."
+},
+{
+  "id": "si0358",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z crée un faux site de vente en ligne, encaisse 5 000 euros de commandes et ne livre jamais les produits promis. Quelle peine de prison le tribunal correctionnel peut-il prononcer contre Monsieur Z pour cette escroquerie ?",
+  "options": [
+    "Aucune, une simple amende est possible",
+    "La réclusion criminelle à perpétuité",
+    "Un emprisonnement, car l'escroquerie est un délit",
+    "La peine de mort"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Aucune, une simple amende est possible\nFR : Faux. La bonne réponse est C : Un emprisonnement, car l'escroquerie est un délit. L'escroquerie est un délit jugé par le tribunal correctionnel : elle peut entraîner un emprisonnement et une amende, mais pas de réclusion criminelle, réservée aux crimes.\n中：错误。正确答案是C：轻罪监禁（emprisonnement），因为诈骗是轻罪。诈骗是轻罪，由轻罪法庭审判：可判轻罪监禁和罚款，但不能判专属于重罪的重罪监禁。\n\n❌ B. La réclusion criminelle à perpétuité\nFR : Faux. La bonne réponse est C : Un emprisonnement, car l'escroquerie est un délit. L'escroquerie est un délit jugé par le tribunal correctionnel : elle peut entraîner un emprisonnement et une amende, mais pas de réclusion criminelle, réservée aux crimes.\n中：错误。正确答案是C：轻罪监禁（emprisonnement），因为诈骗是轻罪。诈骗是轻罪，由轻罪法庭审判：可判轻罪监禁和罚款，但不能判专属于重罪的重罪监禁。\n\n✅ C. Un emprisonnement, car l'escroquerie est un délit\nFR : Correct ! L'escroquerie est un délit jugé par le tribunal correctionnel : elle peut entraîner un emprisonnement et une amende, mais pas de réclusion criminelle, réservée aux crimes.\n中：正确！诈骗是轻罪，由轻罪法庭审判：可判轻罪监禁和罚款，但不能判专属于重罪的重罪监禁。\n\n❌ D. La peine de mort\nFR : Faux. La bonne réponse est C : Un emprisonnement, car l'escroquerie est un délit. L'escroquerie est un délit jugé par le tribunal correctionnel : elle peut entraîner un emprisonnement et une amende, mais pas de réclusion criminelle, réservée aux crimes.\n中：错误。正确答案是C：轻罪监禁（emprisonnement），因为诈骗是轻罪。诈骗是轻罪，由轻罪法庭审判：可判轻罪监禁和罚款，但不能判专属于重罪的重罪监禁。",
+  "question_zh": "Z先生创建了一个虚假的网店，收取了5000欧元订单款，却从不交付承诺的商品。轻罪法庭可因这种诈骗对Z先生判处什么监禁刑？",
+  "question_en": "Mr Z creates a fake online shop, takes 5,000 euros in orders and never delivers the promised products. What prison sentence can the correctional court impose on Mr Z for this fraud?",
+  "options_zh": [
+    "不能判监禁，只能罚款",
+    "无期重罪监禁",
+    "轻罪监禁（emprisonnement），因为诈骗是轻罪",
+    "死刑"
+  ],
+  "options_en": [
+    "None, only a fine is possible",
+    "Life criminal imprisonment",
+    "Imprisonment (emprisonnement), because fraud is a délit",
+    "The death penalty"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Imprisonment (emprisonnement), because fraud is a délit. Fraud is a délit (misdemeanour) tried by the correctional court: it can lead to emprisonnement and a fine, but not to réclusion criminelle, which is reserved for crimes.\n\nB) ❌\nEN: Wrong. The correct answer is C: Imprisonment (emprisonnement), because fraud is a délit. Fraud is a délit (misdemeanour) tried by the correctional court: it can lead to emprisonnement and a fine, but not to réclusion criminelle, which is reserved for crimes.\n\nC) ✅\nEN: Correct! Fraud is a délit (misdemeanour) tried by the correctional court: it can lead to emprisonnement and a fine, but not to réclusion criminelle, which is reserved for crimes.\n\nD) ❌\nEN: Wrong. The correct answer is C: Imprisonment (emprisonnement), because fraud is a délit. Fraud is a délit (misdemeanour) tried by the correctional court: it can lead to emprisonnement and a fine, but not to réclusion criminelle, which is reserved for crimes."
+},
+{
+  "id": "od0118",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z est condamné par le tribunal correctionnel à trois ans de prison pour une série d'escroqueries. Comment s'appelle légalement cette peine de prison prononcée pour un délit ?",
+  "options": [
+    "La réclusion criminelle",
+    "La détention provisoire",
+    "L'emprisonnement",
+    "La garde à vue"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La réclusion criminelle\nFR : Faux. La bonne réponse est C : L'emprisonnement. La peine privative de liberté pour un délit s'appelle emprisonnement ; la réclusion criminelle est réservée aux crimes, et la détention provisoire précède le jugement.\n中：错误。正确答案是C：轻罪监禁（emprisonnement）。轻罪的剥夺自由刑叫轻罪监禁（emprisonnement）；重罪监禁专属于重罪，审前羁押则在判决之前。\n\n❌ B. La détention provisoire\nFR : Faux. La bonne réponse est C : L'emprisonnement. La peine privative de liberté pour un délit s'appelle emprisonnement ; la réclusion criminelle est réservée aux crimes, et la détention provisoire précède le jugement.\n中：错误。正确答案是C：轻罪监禁（emprisonnement）。轻罪的剥夺自由刑叫轻罪监禁（emprisonnement）；重罪监禁专属于重罪，审前羁押则在判决之前。\n\n✅ C. L'emprisonnement\nFR : Correct ! La peine privative de liberté pour un délit s'appelle emprisonnement ; la réclusion criminelle est réservée aux crimes, et la détention provisoire précède le jugement.\n中：正确！轻罪的剥夺自由刑叫轻罪监禁（emprisonnement）；重罪监禁专属于重罪，审前羁押则在判决之前。\n\n❌ D. La garde à vue\nFR : Faux. La bonne réponse est C : L'emprisonnement. La peine privative de liberté pour un délit s'appelle emprisonnement ; la réclusion criminelle est réservée aux crimes, et la détention provisoire précède le jugement.\n中：错误。正确答案是C：轻罪监禁（emprisonnement）。轻罪的剥夺自由刑叫轻罪监禁（emprisonnement）；重罪监禁专属于重罪，审前羁押则在判决之前。",
+  "question_zh": "Z先生因一系列诈骗被轻罪法庭判处三年监禁。依法，这种因轻罪判处的监禁刑叫什么？",
+  "question_en": "Mr Z is sentenced by the correctional court to three years in prison for a series of frauds. What is this prison sentence imposed for a délit legally called?",
+  "options_zh": [
+    "重罪监禁（réclusion criminelle）",
+    "审前羁押（détention provisoire）",
+    "轻罪监禁（emprisonnement）",
+    "拘留审查（garde à vue）"
+  ],
+  "options_en": [
+    "Criminal imprisonment (réclusion criminelle)",
+    "Pre-trial detention (détention provisoire)",
+    "Imprisonment (emprisonnement)",
+    "Police custody (garde à vue)"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Imprisonment (emprisonnement). The custodial sentence for a délit is called emprisonnement; réclusion criminelle is reserved for crimes, and pre-trial detention comes before judgment.\n\nB) ❌\nEN: Wrong. The correct answer is C: Imprisonment (emprisonnement). The custodial sentence for a délit is called emprisonnement; réclusion criminelle is reserved for crimes, and pre-trial detention comes before judgment.\n\nC) ✅\nEN: Correct! The custodial sentence for a délit is called emprisonnement; réclusion criminelle is reserved for crimes, and pre-trial detention comes before judgment.\n\nD) ❌\nEN: Wrong. The correct answer is C: Imprisonment (emprisonnement). The custodial sentence for a délit is called emprisonnement; réclusion criminelle is reserved for crimes, and pre-trial detention comes before judgment."
+},
+{
+  "id": "si0364",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z est placé en détention provisoire pendant l'enquête, et son voisin affirme qu'il est donc déjà reconnu coupable. Pourquoi cette affirmation est-elle fausse ?",
+  "options": [
+    "Parce que la détention provisoire ne concerne que les contraventions",
+    "Parce que seul le maire peut déclarer une personne coupable",
+    "Parce que la détention provisoire est une peine définitive",
+    "Parce que c'est une mesure d'attente avant le jugement, qui ne prouve pas la culpabilité"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Parce que la détention provisoire ne concerne que les contraventions\nFR : Faux. La bonne réponse est D : Parce que c'est une mesure d'attente avant le jugement, qui ne prouve pas la culpabilité. La détention provisoire est une mesure exceptionnelle décidée avant le procès, par exemple pour éviter une fuite ou des pressions sur les témoins ; la personne reste présumée innocente jusqu'au jugement.\n中：错误。正确答案是D：因为这是审判前的等待措施，并不证明有罪。临时羁押是审判前采取的例外措施，例如为防止逃跑或向证人施压；当事人在判决前仍被推定无罪。\n\n❌ B. Parce que seul le maire peut déclarer une personne coupable\nFR : Faux. La bonne réponse est D : Parce que c'est une mesure d'attente avant le jugement, qui ne prouve pas la culpabilité. La détention provisoire est une mesure exceptionnelle décidée avant le procès, par exemple pour éviter une fuite ou des pressions sur les témoins ; la personne reste présumée innocente jusqu'au jugement.\n中：错误。正确答案是D：因为这是审判前的等待措施，并不证明有罪。临时羁押是审判前采取的例外措施，例如为防止逃跑或向证人施压；当事人在判决前仍被推定无罪。\n\n❌ C. Parce que la détention provisoire est une peine définitive\nFR : Faux. La bonne réponse est D : Parce que c'est une mesure d'attente avant le jugement, qui ne prouve pas la culpabilité. La détention provisoire est une mesure exceptionnelle décidée avant le procès, par exemple pour éviter une fuite ou des pressions sur les témoins ; la personne reste présumée innocente jusqu'au jugement.\n中：错误。正确答案是D：因为这是审判前的等待措施，并不证明有罪。临时羁押是审判前采取的例外措施，例如为防止逃跑或向证人施压；当事人在判决前仍被推定无罪。\n\n✅ D. Parce que c'est une mesure d'attente avant le jugement, qui ne prouve pas la culpabilité\nFR : Correct ! La détention provisoire est une mesure exceptionnelle décidée avant le procès, par exemple pour éviter une fuite ou des pressions sur les témoins ; la personne reste présumée innocente jusqu'au jugement.\n中：正确！临时羁押是审判前采取的例外措施，例如为防止逃跑或向证人施压；当事人在判决前仍被推定无罪。",
+  "question_zh": "Z先生在调查期间被临时羁押，邻居说这说明他已被认定有罪。为什么这种说法是错的？",
+  "question_en": "Monsieur Z is placed in pre-trial detention during the investigation, and his neighbour claims he has therefore already been found guilty. Why is this claim false?",
+  "options_zh": [
+    "因为临时羁押只涉及轻微违章",
+    "因为只有市长能宣布某人有罪",
+    "因为临时羁押是最终刑罚",
+    "因为这是审判前的等待措施，并不证明有罪"
+  ],
+  "options_en": [
+    "Because pre-trial detention only concerns minor offences",
+    "Because only the mayor can declare someone guilty",
+    "Because pre-trial detention is a final sentence",
+    "Because it is a measure pending trial, which does not prove guilt"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Because it is a measure pending trial, which does not prove guilt. Pre-trial detention is an exceptional measure decided before the trial, for example to prevent flight or pressure on witnesses; the person remains presumed innocent until judgment.\n\nB) ❌\nEN: Wrong. The correct answer is D: Because it is a measure pending trial, which does not prove guilt. Pre-trial detention is an exceptional measure decided before the trial, for example to prevent flight or pressure on witnesses; the person remains presumed innocent until judgment.\n\nC) ❌\nEN: Wrong. The correct answer is D: Because it is a measure pending trial, which does not prove guilt. Pre-trial detention is an exceptional measure decided before the trial, for example to prevent flight or pressure on witnesses; the person remains presumed innocent until judgment.\n\nD) ✅\nEN: Correct! Pre-trial detention is an exceptional measure decided before the trial, for example to prevent flight or pressure on witnesses; the person remains presumed innocent until judgment."
+},
+{
+  "id": "si0366",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X est condamnée à 6 mois de prison avec sursis pour un délit et elle se demande si elle doit aller en prison immédiatement. Que signifie cette peine ?",
+  "options": [
+    "Elle doit effectuer la moitié de la peine en prison",
+    "L'exécution de la peine est suspendue : elle n'ira pas en prison si elle ne commet pas de nouvelle infraction pendant le délai fixé",
+    "La peine est remplacée par un simple avertissement sans aucune condition",
+    "Elle doit payer la peine en argent au tribunal"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Elle doit effectuer la moitié de la peine en prison\nFR : Faux. La bonne réponse est B : L'exécution de la peine est suspendue : elle n'ira pas en prison si elle ne commet pas de nouvelle infraction pendant le délai fixé. Avec le sursis simple, l'exécution de la peine de prison est suspendue ; si la personne n'est pas à nouveau condamnée pendant le délai d'épreuve, la condamnation est considérée comme non avenue.\n中：错误。正确答案是B：刑罚执行被暂缓：如果在规定期限内不再犯罪，她就不用入狱。缓刑（sursis simple）暂缓执行监禁刑；如果当事人在考验期内未再被定罪，该定罪视为未发生。\n\n✅ B. L'exécution de la peine est suspendue : elle n'ira pas en prison si elle ne commet pas de nouvelle infraction pendant le délai fixé\nFR : Correct ! Avec le sursis simple, l'exécution de la peine de prison est suspendue ; si la personne n'est pas à nouveau condamnée pendant le délai d'épreuve, la condamnation est considérée comme non avenue.\n中：正确！缓刑（sursis simple）暂缓执行监禁刑；如果当事人在考验期内未再被定罪，该定罪视为未发生。\n\n❌ C. La peine est remplacée par un simple avertissement sans aucune condition\nFR : Faux. La bonne réponse est B : L'exécution de la peine est suspendue : elle n'ira pas en prison si elle ne commet pas de nouvelle infraction pendant le délai fixé. Avec le sursis simple, l'exécution de la peine de prison est suspendue ; si la personne n'est pas à nouveau condamnée pendant le délai d'épreuve, la condamnation est considérée comme non avenue.\n中：错误。正确答案是B：刑罚执行被暂缓：如果在规定期限内不再犯罪，她就不用入狱。缓刑（sursis simple）暂缓执行监禁刑；如果当事人在考验期内未再被定罪，该定罪视为未发生。\n\n❌ D. Elle doit payer la peine en argent au tribunal\nFR : Faux. La bonne réponse est B : L'exécution de la peine est suspendue : elle n'ira pas en prison si elle ne commet pas de nouvelle infraction pendant le délai fixé. Avec le sursis simple, l'exécution de la peine de prison est suspendue ; si la personne n'est pas à nouveau condamnée pendant le délai d'épreuve, la condamnation est considérée comme non avenue.\n中：错误。正确答案是B：刑罚执行被暂缓：如果在规定期限内不再犯罪，她就不用入狱。缓刑（sursis simple）暂缓执行监禁刑；如果当事人在考验期内未再被定罪，该定罪视为未发生。",
+  "question_zh": "X女士因一项轻罪被判6个月监禁、缓刑，她想知道是否要立即入狱。这项刑罚意味着什么？",
+  "question_en": "Madame X is sentenced to 6 months in prison with a suspended sentence for an offence and wonders whether she must go to prison immediately. What does this sentence mean?",
+  "options_zh": [
+    "她必须在监狱服一半刑期",
+    "刑罚执行被暂缓：如果在规定期限内不再犯罪，她就不用入狱",
+    "刑罚被无条件改为简单警告",
+    "她必须向法院以金钱支付刑罚"
+  ],
+  "options_en": [
+    "She must serve half the sentence in prison",
+    "Execution of the sentence is suspended: she will not go to prison if she commits no new offence during the set period",
+    "The sentence is replaced by a simple warning with no conditions",
+    "She must pay the sentence in money to the court"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Execution of the sentence is suspended: she will not go to prison if she commits no new offence during the set period. With a simple suspended sentence, execution of the prison sentence is suspended; if the person is not convicted again during the probationary period, the conviction is deemed not to have occurred.\n\nB) ✅\nEN: Correct! With a simple suspended sentence, execution of the prison sentence is suspended; if the person is not convicted again during the probationary period, the conviction is deemed not to have occurred.\n\nC) ❌\nEN: Wrong. The correct answer is B: Execution of the sentence is suspended: she will not go to prison if she commits no new offence during the set period. With a simple suspended sentence, execution of the prison sentence is suspended; if the person is not convicted again during the probationary period, the conviction is deemed not to have occurred.\n\nD) ❌\nEN: Wrong. The correct answer is B: Execution of the sentence is suspended: she will not go to prison if she commits no new offence during the set period. With a simple suspended sentence, execution of the prison sentence is suspended; if the person is not convicted again during the probationary period, the conviction is deemed not to have occurred."
+},
+{
+  "id": "od0125",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame X assiste à un procès et entend le procureur demander une peine contre l'accusé, alors qu'il n'est ni l'avocat de la victime ni celui de l'accusé. Au nom de qui le procureur intervient-il ?",
+  "options": [
+    "Au nom de la victime, dont il est l'avocat personnel",
+    "Au nom du maire de la commune",
+    "Au nom de la société, comme représentant du ministère public chargé de requérir l'application de la loi",
+    "Au nom de l'accusé, pour le défendre"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Au nom de la victime, dont il est l'avocat personnel\nFR : Faux. La bonne réponse est C : Au nom de la société, comme représentant du ministère public chargé de requérir l'application de la loi. Le procureur de la République représente le ministère public : il défend les intérêts de la société et requiert l'application de la loi pénale, sans être l'avocat d'une partie.\n中：错误。正确答案是C：以社会的名义，作为检察机关代表，要求适用法律。共和国检察官代表检察机关：他维护社会利益并要求适用刑法，而不是任何一方的律师。\n\n❌ B. Au nom du maire de la commune\nFR : Faux. La bonne réponse est C : Au nom de la société, comme représentant du ministère public chargé de requérir l'application de la loi. Le procureur de la République représente le ministère public : il défend les intérêts de la société et requiert l'application de la loi pénale, sans être l'avocat d'une partie.\n中：错误。正确答案是C：以社会的名义，作为检察机关代表，要求适用法律。共和国检察官代表检察机关：他维护社会利益并要求适用刑法，而不是任何一方的律师。\n\n✅ C. Au nom de la société, comme représentant du ministère public chargé de requérir l'application de la loi\nFR : Correct ! Le procureur de la République représente le ministère public : il défend les intérêts de la société et requiert l'application de la loi pénale, sans être l'avocat d'une partie.\n中：正确！共和国检察官代表检察机关：他维护社会利益并要求适用刑法，而不是任何一方的律师。\n\n❌ D. Au nom de l'accusé, pour le défendre\nFR : Faux. La bonne réponse est C : Au nom de la société, comme représentant du ministère public chargé de requérir l'application de la loi. Le procureur de la République représente le ministère public : il défend les intérêts de la société et requiert l'application de la loi pénale, sans être l'avocat d'une partie.\n中：错误。正确答案是C：以社会的名义，作为检察机关代表，要求适用法律。共和国检察官代表检察机关：他维护社会利益并要求适用刑法，而不是任何一方的律师。",
+  "question_zh": "X女士旁听审判，听到检察官要求判处被告刑罚，而他既不是受害人的律师，也不是被告的律师。检察官以谁的名义出庭？",
+  "question_en": "Madame X attends a trial and hears the prosecutor ask for a sentence against the accused, although he is neither the victim's lawyer nor the accused's. On whose behalf does the prosecutor act?",
+  "options_zh": [
+    "以受害人的名义，他是受害人的私人律师",
+    "以市长的名义",
+    "以社会的名义，作为检察机关代表，要求适用法律",
+    "以被告的名义，为他辩护"
+  ],
+  "options_en": [
+    "On behalf of the victim, whose personal lawyer he is",
+    "On behalf of the mayor of the municipality",
+    "On behalf of society, as representative of the public prosecution service responsible for requesting application of the law",
+    "On behalf of the accused, to defend him"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: On behalf of society, as representative of the public prosecution service responsible for requesting application of the law. The public prosecutor represents the prosecution service: he defends society's interests and requests application of criminal law, without being any party's lawyer.\n\nB) ❌\nEN: Wrong. The correct answer is C: On behalf of society, as representative of the public prosecution service responsible for requesting application of the law. The public prosecutor represents the prosecution service: he defends society's interests and requests application of criminal law, without being any party's lawyer.\n\nC) ✅\nEN: Correct! The public prosecutor represents the prosecution service: he defends society's interests and requests application of criminal law, without being any party's lawyer.\n\nD) ❌\nEN: Wrong. The correct answer is C: On behalf of society, as representative of the public prosecution service responsible for requesting application of the law. The public prosecutor represents the prosecution service: he defends society's interests and requests application of criminal law, without being any party's lawyer."
+},
+{
+  "id": "od0126",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Z est condamné par le tribunal correctionnel, mais il conteste les faits retenus contre lui et la peine prononcée. Que permet l'appel devant la cour d'appel ?",
+  "options": [
+    "De faire annuler automatiquement toutes les condamnations passées",
+    "D'obtenir un nouveau vote des habitants de sa commune",
+    "De transformer la peine en simple avertissement sans procès",
+    "De faire rejuger l'affaire, en fait et en droit, par une juridiction supérieure"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. De faire annuler automatiquement toutes les condamnations passées\nFR : Faux. La bonne réponse est D : De faire rejuger l'affaire, en fait et en droit, par une juridiction supérieure. L'appel saisit la cour d'appel, qui réexamine l'affaire en fait et en droit et peut confirmer, infirmer ou modifier la décision ; il doit être formé dans un délai court après le jugement.\n中：错误。正确答案是D：让上级法院就事实和法律重新审理案件。上诉将案件提交上诉法院，该院就事实和法律重新审查，可维持、撤销或修改原判；上诉须在判决后较短期限内提出。\n\n❌ B. D'obtenir un nouveau vote des habitants de sa commune\nFR : Faux. La bonne réponse est D : De faire rejuger l'affaire, en fait et en droit, par une juridiction supérieure. L'appel saisit la cour d'appel, qui réexamine l'affaire en fait et en droit et peut confirmer, infirmer ou modifier la décision ; il doit être formé dans un délai court après le jugement.\n中：错误。正确答案是D：让上级法院就事实和法律重新审理案件。上诉将案件提交上诉法院，该院就事实和法律重新审查，可维持、撤销或修改原判；上诉须在判决后较短期限内提出。\n\n❌ C. De transformer la peine en simple avertissement sans procès\nFR : Faux. La bonne réponse est D : De faire rejuger l'affaire, en fait et en droit, par une juridiction supérieure. L'appel saisit la cour d'appel, qui réexamine l'affaire en fait et en droit et peut confirmer, infirmer ou modifier la décision ; il doit être formé dans un délai court après le jugement.\n中：错误。正确答案是D：让上级法院就事实和法律重新审理案件。上诉将案件提交上诉法院，该院就事实和法律重新审查，可维持、撤销或修改原判；上诉须在判决后较短期限内提出。\n\n✅ D. De faire rejuger l'affaire, en fait et en droit, par une juridiction supérieure\nFR : Correct ! L'appel saisit la cour d'appel, qui réexamine l'affaire en fait et en droit et peut confirmer, infirmer ou modifier la décision ; il doit être formé dans un délai court après le jugement.\n中：正确！上诉将案件提交上诉法院，该院就事实和法律重新审查，可维持、撤销或修改原判；上诉须在判决后较短期限内提出。",
+  "question_zh": "Z先生被轻罪法庭定罪，但他对认定的事实和判处的刑罚有异议。向上诉法院上诉有什么作用？",
+  "question_en": "Monsieur Z is convicted by the correctional court, but he disputes the facts held against him and the sentence imposed. What does an appeal to the court of appeal allow?",
+  "options_zh": [
+    "自动撤销所有过去的定罪",
+    "让本市居民重新投票",
+    "无需审判把刑罚改为简单警告",
+    "让上级法院就事实和法律重新审理案件"
+  ],
+  "options_en": [
+    "To automatically cancel all past convictions",
+    "To obtain a new vote by the residents of his municipality",
+    "To turn the sentence into a simple warning without a trial",
+    "To have the case retried, on facts and law, by a higher court"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: To have the case retried, on facts and law, by a higher court. An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment.\n\nB) ❌\nEN: Wrong. The correct answer is D: To have the case retried, on facts and law, by a higher court. An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment.\n\nC) ❌\nEN: Wrong. The correct answer is D: To have the case retried, on facts and law, by a higher court. An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment.\n\nD) ✅\nEN: Correct! An appeal brings the case before the court of appeal, which re-examines it on facts and law and can confirm, overturn or modify the decision; it must be lodged within a short time after judgment."
+}
 ]
 
 // ------------------------------------------------------------------
