@@ -1507,9 +1507,11 @@ function ensureBankTranslations() {
             };
             document.head.appendChild(sc);
         });
-        bankLoadPromise = Promise.all(
-            ['question_multia.js', 'question_resident.js', 'question_nat.js']
-                .map(src => loadBankScript(src, false)))
+        bankLoadPromise = Promise.all([
+            loadBankScript('question_multia.js', false)
+                .then(() => loadBankScript('question_multia_extra.js', false)),
+            loadBankScript('question_resident.js', false),
+            loadBankScript('question_nat.js', false)])
             .then(() => {
                 const bank = loadedQuestionBank();
                 if (!bank.length) throw new Error('question bank globals unavailable');
