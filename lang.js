@@ -1223,35 +1223,60 @@
         var bars = '.main-header,.main-nav,.dashboard-header,.test-header,' +
             '.admin-tabs,.tabs-container,.module-tabs,.game-topbar,.lang-topbar,' +
             '.oral-header,.oral-tabs,header.header,body>header';
+        /* NAV-sticky (2026-12-12, retour utilisateur : seule la nav de
+           l'accueil et de l'examen civique suivait le défilement) :
+           cause racine = `html,body{overflow-x:hidden}` dans les CSS de
+           francais/chinois/ia/cours-civique/ecoute/ecriture/lecture/
+           grammaire — sur iOS Safari, overflow-x:hidden sur <html> casse
+           position:sticky. index_style.css et examen-civique.css ne le
+           mettent que sur body, d'où les 2 seules pages qui suivaient.
+           Correctifs : CSS corrigés (body seul) + filet central ici :
+           html en overflow-x:clip (ne crée pas de conteneur de défilement,
+           sticky préservé) et nav/onglets forcés en sticky top:0.
+           .admin-tabs : position forcée mais top laissé à la page
+           (student.html : top:var(--header-h) sous son header sticky). */
         var css =
-            'html{background:#fff!important}' +
+            'html{background:#fff!important;overflow-x:clip!important}' +
+            '.main-nav,.module-tabs,.oral-tabs,.tabs-container,.test-header{' +
+            'position:sticky!important;top:0!important}' +
+            '.admin-tabs{position:sticky!important}' +
             '.mv-sa-first{margin-top:0!important;' +
             'padding-top:calc(var(--mv-pt,0px) + env(safe-area-inset-top,0px))!important}' +
             '.mv-sa-stuck{padding-top:calc(var(--mv-pt,0px) + env(safe-area-inset-top,0px))!important}';
+        var scrollBound = false, stickyEls = [];
         function markBars() {
             try {
                 var els = document.querySelectorAll(bars);
-                var first = null, stickies = [];
+                var first = document.querySelector('.mv-sa-first'), stickies = [];
                 for (var i = 0; i < els.length; i++) {
                     var el = els[i];
-                    if (el.closest && el.closest('.mv-sa-first')) continue;
-                    var pt = 0;
-                    try { pt = parseFloat(window.getComputedStyle(el).paddingTop) || 0; } catch (e2) {}
-                    el.style.setProperty('--mv-pt', pt + 'px');
-                    if (!first) { first = el; el.classList.add('mv-sa-first'); }
-                    else {
+                    if (el.closest && el.closest('.mv-sa-first') && el !== first) continue;
+                    if (!el.style.getPropertyValue('--mv-pt')) {
+                        var pt = 0;
+                        try { pt = parseFloat(window.getComputedStyle(el).paddingTop) || 0; } catch (e2) {}
+                        el.style.setProperty('--mv-pt', pt + 'px');
+                    }
+                    /* 1re barre = 1re barre VISIBLE (les test-header et
+                       admin-tabs démarrent en display:none : leur donner
+                       l'inset laissait la vraie barre du haut sans rien) */
+                    var disp = '';
+                    try { disp = window.getComputedStyle(el).display; } catch (e5) {}
+                    if (!first && disp !== 'none') { first = el; el.classList.add('mv-sa-first'); }
+                    else if (el !== first) {
                         var pos = '';
                         try { pos = window.getComputedStyle(el).position; } catch (e3) {}
                         if (pos === 'sticky' || pos === 'fixed') stickies.push(el);
                     }
                 }
-                if (standalone && stickies.length) {
+                stickyEls = stickies;
+                if (standalone && !scrollBound) {
+                    scrollBound = true;
                     var ticking = false;
                     var onScroll = function () {
                         if (ticking) return; ticking = true;
                         window.requestAnimationFrame(function () {
                             ticking = false;
-                            stickies.forEach(function (el) {
+                            stickyEls.forEach(function (el) {
                                 var stuck = window.scrollY > 4 &&
                                     el.getBoundingClientRect().top <= 1;
                                 el.classList.toggle('mv-sa-stuck', !!stuck);
@@ -1266,6 +1291,10 @@
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', markBars);
         } else { markBars(); }
+        /* barres affichées après coup (test-header, onglets admin…) */
+        window.addEventListener('load', markBars);
+        setTimeout(markBars, 800);
+        setTimeout(markBars, 2500);
         /* 4. metas PWA si absentes (installation plein écran homogène) */
         var head = document.head || document.documentElement;
         if (!document.querySelector('link[rel="manifest"]')) {

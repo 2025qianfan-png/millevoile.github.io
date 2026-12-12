@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#004080">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mille Voiles">
+  <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
     <title>📊 Tableau de bord · Mille Voiles</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
@@ -1426,8 +1433,6 @@ function normalizeQuestionText(value) {
         .trim()
         .toLowerCase();
 }
-// 三池增量模型(多年卡=multia;十年卡=+resident;入籍=+nat)按 id 去重,同场不重复抽同一题
-function dedupeBankById(bank){const seen=new Set();return bank.filter(q=>{if(!q||!q.id)return true;if(seen.has(q.id))return false;seen.add(q.id);return true;});}
 function loadedQuestionBank() {
     // Les banques sont déclarées avec `const question_* = [...]` : elles
     // vivent dans l'environnement lexical global, PAS sur window.
@@ -1438,7 +1443,7 @@ function loadedQuestionBank() {
     try { if (typeof question_multi !== 'undefined' && Array.isArray(question_multi)) bank.push(...question_multi); } catch (e) {}
     try { if (typeof question_resident !== 'undefined' && Array.isArray(question_resident)) bank.push(...question_resident); } catch (e) {}
     try { if (typeof question_nat !== 'undefined' && Array.isArray(question_nat)) bank.push(...question_nat); } catch (e) {}
-    return dedupeBankById(bank);
+    return bank;
 }
 function questionBankSourceLoaded(src) {
     try {
