@@ -5679,97 +5679,97 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nB) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nC) ✅\nEN: Correct! The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nD) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties."
 },
 {
-  "id": "pf0080",
-  "type": "carte resident",
-  "category": "Patrimoine français",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Le chimiste français Henri Kagan a reçu le prix Nobel de chimie en 2026 pour l'ensemble de ses recherches. Pour quels travaux exactement a-t-il été récompensé ?",
-  "options": [
-    "La radioactivité",
-    "Les vaccins",
-    "La photosynthèse",
-    "La synthèse organique asymétrique et les molécules chirales"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. La radioactivité\nFR : Faux. La bonne réponse est D : La synthèse organique asymétrique et les molécules chirales. Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：错误。正确答案是D：不对称有机合成与手性分子。Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。\n\n❌ B. Les vaccins\nFR : Faux. La bonne réponse est D : La synthèse organique asymétrique et les molécules chirales. Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：错误。正确答案是D：不对称有机合成与手性分子。Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。\n\n❌ C. La photosynthèse\nFR : Faux. La bonne réponse est D : La synthèse organique asymétrique et les molécules chirales. Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：错误。正确答案是D：不对称有机合成与手性分子。Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。\n\n✅ D. La synthèse organique asymétrique et les molécules chirales\nFR : Correct ! Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：正确！Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。",
-  "question_zh": "法国化学家亨利·卡甘（Henri Kagan）因其全部研究成果获得2026年诺贝尔化学奖。他具体是因哪些工作获奖的？",
-  "question_en": "The French chemist Henri Kagan received the Nobel Prize in Chemistry in 2026 for his body of research. For exactly what work was he rewarded?",
-  "options_zh": [
-    "放射性",
-    "疫苗",
-    "光合作用",
-    "不对称有机合成与手性分子"
-  ],
-  "options_en": [
-    "Radioactivity",
-    "Vaccines",
-    "Photosynthesis",
-    "Asymmetric organic synthesis and chiral molecules"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Asymmetric organic synthesis and chiral molecules. Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis.\n\nB) ❌\nEN: Wrong. The correct answer is D: Asymmetric organic synthesis and chiral molecules. Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis.\n\nC) ❌\nEN: Wrong. The correct answer is D: Asymmetric organic synthesis and chiral molecules. Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis.\n\nD) ✅\nEN: Correct! Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis."
+ "id": "pf0080",
+ "type": "carte resident",
+ "category": "UnionEuropéenne",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "L'Union européenne compte aujourd'hui 27 États membres, mais un pays qui en faisait partie l'a quittée après un référendum. Quel État a quitté l'Union européenne en 2020 ?",
+ "options": [
+  "L'Allemagne",
+  "L'Espagne",
+  "L'Italie",
+  "Le Royaume-Uni"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. L'Allemagne\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：错误。正确答案是D：英国。英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。\n\n❌ B. L'Espagne\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：错误。正确答案是D：英国。英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。\n\n❌ C. L'Italie\nFR : Faux. La bonne réponse est D : Le Royaume-Uni. Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：错误。正确答案是D：英国。英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。\n\n✅ D. Le Royaume-Uni\nFR : Correct ! Le Royaume-Uni a quitté l'Union européenne le 31 janvier 2020, après le référendum de 2016 sur le Brexit. L'Allemagne, l'Espagne et l'Italie sont toujours membres.\n中：正确！英国在2016年脱欧公投后，于2020年1月31日退出欧盟。德国、西班牙和意大利仍是成员国。",
+ "question_zh": "欧盟如今有27个成员国，但有一个曾经的成员国在公投后退出了。哪个国家在2020年退出了欧盟？",
+ "question_en": "The European Union now has 27 member states, but one former member left after a referendum. Which state left the European Union in 2020?",
+ "options_zh": [
+  "德国",
+  "西班牙",
+  "意大利",
+  "英国"
+ ],
+ "options_en": [
+  "Germany",
+  "Spain",
+  "Italy",
+  "The United Kingdom"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members.\n\nB) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members.\n\nC) ❌\nEN: Wrong. The correct answer is D: The United Kingdom. The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members.\n\nD) ✅\nEN: Correct! The United Kingdom left the European Union on 31 January 2020, after the 2016 Brexit referendum. Germany, Spain and Italy are still members."
 },
 {
-  "id": "pf0082",
-  "type": "carte resident",
-  "category": "Patrimoine français",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Le physicien français Michel Devoret a reçu le prix Nobel de physique en 2025. Dans quel domaine de recherche travaille-t-il ?",
-  "options": [
-    "L'astronomie des exoplanètes",
-    "La géologie",
-    "La physique quantique et les circuits supraconducteurs",
-    "La biologie marine"
-  ],
-  "answer": 2,
-  "explanation": "❌ A. L'astronomie des exoplanètes\nFR : Faux. La bonne réponse est C : La physique quantique et les circuits supraconducteurs. Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：错误。正确答案是C：量子物理与超导电路。Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。\n\n❌ B. La géologie\nFR : Faux. La bonne réponse est C : La physique quantique et les circuits supraconducteurs. Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：错误。正确答案是C：量子物理与超导电路。Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。\n\n✅ C. La physique quantique et les circuits supraconducteurs\nFR : Correct ! Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：正确！Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。\n\n❌ D. La biologie marine\nFR : Faux. La bonne réponse est C : La physique quantique et les circuits supraconducteurs. Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：错误。正确答案是C：量子物理与超导电路。Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。",
-  "question_zh": "法国物理学家米歇尔·德沃雷（Michel Devoret）获得2025年诺贝尔物理学奖。他的研究领域是什么？",
-  "question_en": "The French physicist Michel Devoret received the Nobel Prize in Physics in 2025. In what field of research does he work?",
-  "options_zh": [
-    "系外行星天文学",
-    "地质学",
-    "量子物理与超导电路",
-    "海洋生物学"
-  ],
-  "options_en": [
-    "Exoplanet astronomy",
-    "Geology",
-    "Quantum physics and superconducting circuits",
-    "Marine biology"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Quantum physics and superconducting circuits. Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit.\n\nB) ❌\nEN: Wrong. The correct answer is C: Quantum physics and superconducting circuits. Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit.\n\nC) ✅\nEN: Correct! Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit.\n\nD) ❌\nEN: Wrong. The correct answer is C: Quantum physics and superconducting circuits. Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit."
+ "id": "pf0082",
+ "type": "carte resident",
+ "category": "Grandes périodes et personnages historiques",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Pendant la Seconde Guerre mondiale, le général de Gaulle, réfugié à Londres, a lancé un appel à la résistance contre l'occupation allemande. À quelle date cet appel célèbre a-t-il été prononcé ?",
+ "options": [
+  "Le 14 juillet 1789",
+  "Le 11 novembre 1918",
+  "Le 18 juin 1940",
+  "Le 8 mai 1945"
+ ],
+ "answer": 2,
+ "explanation": "❌ A. Le 14 juillet 1789\nFR : Faux. La bonne réponse est C : Le 18 juin 1940. L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：错误。正确答案是C：1940年6月18日。戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。\n\n❌ B. Le 11 novembre 1918\nFR : Faux. La bonne réponse est C : Le 18 juin 1940. L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：错误。正确答案是C：1940年6月18日。戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。\n\n✅ C. Le 18 juin 1940\nFR : Correct ! L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：正确！戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。\n\n❌ D. Le 8 mai 1945\nFR : Faux. La bonne réponse est C : Le 18 juin 1940. L'appel du 18 juin 1940, lancé depuis Londres par le général de Gaulle, marque le début de la Résistance française. Le 8 mai 1945 est la fin de la guerre en Europe.\n中：错误。正确答案是C：1940年6月18日。戴高乐将军1940年6月18日在伦敦发出的号召标志着法国抵抗运动的开始。1945年5月8日是欧洲战争结束的日子。",
+ "question_zh": "第二次世界大战期间，流亡伦敦的戴高乐将军发出了抵抗德国占领的号召。这一著名号召是在哪一天发表的？",
+ "question_en": "During the Second World War, General de Gaulle, in exile in London, broadcast an appeal to resist the German occupation. On what date was this famous appeal made?",
+ "options_zh": [
+  "1789年7月14日",
+  "1918年11月11日",
+  "1940年6月18日",
+  "1945年5月8日"
+ ],
+ "options_en": [
+  "14 July 1789",
+  "11 November 1918",
+  "18 June 1940",
+  "8 May 1945"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: 18 June 1940. The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe.\n\nB) ❌\nEN: Wrong. The correct answer is C: 18 June 1940. The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe.\n\nC) ✅\nEN: Correct! The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe.\n\nD) ❌\nEN: Wrong. The correct answer is C: 18 June 1940. The appeal of 18 June 1940, broadcast from London by General de Gaulle, marked the start of the French Resistance. 8 May 1945 was the end of the war in Europe."
 },
 {
-  "id": "pf0083",
-  "type": "carte resident",
-  "category": "Patrimoine français",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Anne L'Huillier, née à Paris, a reçu le prix Nobel de physique en 2023 avec deux autres chercheurs. Pour quelle découverte sur la lumière a-t-elle été récompensée ?",
-  "options": [
-    "La découverte de la pénicilline",
-    "L'invention du laser médical",
-    "La théorie des trous noirs",
-    "Des impulsions de lumière ultracourtes, mesurées en attosecondes"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. La découverte de la pénicilline\nFR : Faux. La bonne réponse est D : Des impulsions de lumière ultracourtes, mesurées en attosecondes. Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：错误。正确答案是D：以阿秒计量的超短光脉冲。Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。\n\n❌ B. L'invention du laser médical\nFR : Faux. La bonne réponse est D : Des impulsions de lumière ultracourtes, mesurées en attosecondes. Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：错误。正确答案是D：以阿秒计量的超短光脉冲。Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。\n\n❌ C. La théorie des trous noirs\nFR : Faux. La bonne réponse est D : Des impulsions de lumière ultracourtes, mesurées en attosecondes. Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：错误。正确答案是D：以阿秒计量的超短光脉冲。Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。\n\n✅ D. Des impulsions de lumière ultracourtes, mesurées en attosecondes\nFR : Correct ! Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：正确！Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。",
-  "question_zh": "出生于巴黎的安妮·吕利耶（Anne L'Huillier）与另外两位研究者共同获得2023年诺贝尔物理学奖。她是因关于光的哪项发现获奖的？",
-  "question_en": "Anne L'Huillier, born in Paris, received the Nobel Prize in Physics in 2023 with two other researchers. For what discovery about light was she rewarded?",
-  "options_zh": [
-    "发现青霉素",
-    "发明医用激光",
-    "黑洞理论",
-    "以阿秒计量的超短光脉冲"
-  ],
-  "options_en": [
-    "Discovering penicillin",
-    "Inventing the medical laser",
-    "Black hole theory",
-    "Ultrashort pulses of light, measured in attoseconds"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Ultrashort pulses of light, measured in attoseconds. Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses.\n\nB) ❌\nEN: Wrong. The correct answer is D: Ultrashort pulses of light, measured in attoseconds. Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses.\n\nC) ❌\nEN: Wrong. The correct answer is D: Ultrashort pulses of light, measured in attoseconds. Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses.\n\nD) ✅\nEN: Correct! Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses."
+ "id": "pf0083",
+ "type": "carte resident",
+ "category": "Grandes périodes et personnages historiques",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Pendant longtemps, en France, seuls les hommes pouvaient voter aux élections, alors que les femmes payaient aussi des impôts et travaillaient. Qu'est-ce qui a changé pour les femmes en 1944 ?",
+ "options": [
+  "Elles ont obtenu le droit de travailler",
+  "Elles ont obtenu le droit d'aller à l'école",
+  "Elles ont obtenu le droit de conduire une voiture",
+  "Elles ont obtenu le droit de vote et d'être élues"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Elles ont obtenu le droit de travailler\nFR : Faux. La bonne réponse est D : Elles ont obtenu le droit de vote et d'être élues. L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：错误。正确答案是D：她们获得了投票权和被选举权。1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。\n\n❌ B. Elles ont obtenu le droit d'aller à l'école\nFR : Faux. La bonne réponse est D : Elles ont obtenu le droit de vote et d'être élues. L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：错误。正确答案是D：她们获得了投票权和被选举权。1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。\n\n❌ C. Elles ont obtenu le droit de conduire une voiture\nFR : Faux. La bonne réponse est D : Elles ont obtenu le droit de vote et d'être élues. L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：错误。正确答案是D：她们获得了投票权和被选举权。1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。\n\n✅ D. Elles ont obtenu le droit de vote et d'être élues\nFR : Correct ! L'ordonnance du 21 avril 1944 donne aux femmes le droit de vote et d'éligibilité ; elles votent pour la première fois en 1945.\n中：正确！1944年4月21日的法令赋予女性投票权和被选举权；她们在1945年首次投票。",
+ "question_zh": "在法国很长一段时间里只有男人能投票，尽管女人也纳税和工作。1944年女性的处境发生了什么变化？",
+ "question_en": "For a long time in France, only men could vote in elections, even though women also paid taxes and worked. What changed for women in 1944?",
+ "options_zh": [
+  "她们获得了工作的权利",
+  "她们获得了上学的权利",
+  "她们获得了开车的权利",
+  "她们获得了投票权和被选举权"
+ ],
+ "options_en": [
+  "They gained the right to work",
+  "They gained the right to go to school",
+  "They gained the right to drive a car",
+  "They gained the right to vote and to stand for election"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: They gained the right to vote and to stand for election. The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945.\n\nB) ❌\nEN: Wrong. The correct answer is D: They gained the right to vote and to stand for election. The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945.\n\nC) ❌\nEN: Wrong. The correct answer is D: They gained the right to vote and to stand for election. The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945.\n\nD) ✅\nEN: Correct! The ordinance of 21 April 1944 gave women the right to vote and to stand for election; they voted for the first time in 1945."
 },
 {
   "id": "pf0084",
@@ -5834,35 +5834,35 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nB) ✅\nEN: Correct! Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nC) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nD) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9."
 },
 {
-  "id": "pf0087",
-  "type": "carte resident",
-  "category": "Patrimoine français",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Le physicien français Gérard Mourou a reçu le prix Nobel de physique en 2018 pour ses travaux sur les lasers. Quelle technique a-t-il mise au point avec son équipe ?",
-  "options": [
-    "La découverte des rayons X",
-    "L'invention du téléphone",
-    "La théorie de l'évolution",
-    "Une technique d'amplification des impulsions laser ultracourtes"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. La découverte des rayons X\nFR : Faux. La bonne réponse est D : Une technique d'amplification des impulsions laser ultracourtes. Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：错误。正确答案是D：超短激光脉冲放大技术。Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。\n\n❌ B. L'invention du téléphone\nFR : Faux. La bonne réponse est D : Une technique d'amplification des impulsions laser ultracourtes. Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：错误。正确答案是D：超短激光脉冲放大技术。Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。\n\n❌ C. La théorie de l'évolution\nFR : Faux. La bonne réponse est D : Une technique d'amplification des impulsions laser ultracourtes. Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：错误。正确答案是D：超短激光脉冲放大技术。Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。\n\n✅ D. Une technique d'amplification des impulsions laser ultracourtes\nFR : Correct ! Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：正确！Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。",
-  "question_zh": "法国物理学家热拉尔·穆鲁（Gérard Mourou）因激光方面的研究获得2018年诺贝尔物理学奖。他和团队发明了什么技术？",
-  "question_en": "The French physicist Gérard Mourou received the Nobel Prize in Physics in 2018 for his work on lasers. What technique did he develop with his team?",
-  "options_zh": [
-    "发现X射线",
-    "发明电话",
-    "进化论",
-    "超短激光脉冲放大技术"
-  ],
-  "options_en": [
-    "Discovering X-rays",
-    "Inventing the telephone",
-    "The theory of evolution",
-    "A technique for amplifying ultrashort laser pulses"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: A technique for amplifying ultrashort laser pulses. Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses.\n\nB) ❌\nEN: Wrong. The correct answer is D: A technique for amplifying ultrashort laser pulses. Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses.\n\nC) ❌\nEN: Wrong. The correct answer is D: A technique for amplifying ultrashort laser pulses. Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses.\n\nD) ✅\nEN: Correct! Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses."
+ "id": "pf0087",
+ "type": "carte resident",
+ "category": "Laïcité",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "À l'école publique, une charte de la laïcité est affichée pour rappeler les règles qui s'appliquent à tous les élèves. Selon cette charte, qu'est-ce qui est interdit aux élèves ?",
+ "options": [
+  "Parler de religion pendant les cours d'histoire",
+  "Porter des vêtements de couleur vive",
+  "Manger à la cantine avec les autres élèves",
+  "Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Parler de religion pendant les cours d'histoire\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n❌ B. Porter des vêtements de couleur vive\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n❌ C. Manger à la cantine avec les autres élèves\nFR : Faux. La bonne réponse est D : Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux. La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：错误。正确答案是D：明显展示自己的宗教归属，或以宗教为由拒绝上课。《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。\n\n✅ D. Manifester ostensiblement leur appartenance religieuse ou refuser un enseignement pour un motif religieux\nFR : Correct ! La Charte de la laïcité à l'école interdit les signes religieux ostensibles et le refus d'un enseignement pour un motif religieux ; parler du fait religieux en cours reste possible, de façon neutre.\n中：正确！《学校世俗化宪章》禁止明显展示宗教标志和以宗教为由拒绝上课；在课堂上以中立方式谈论宗教现象仍然可以。",
+ "question_zh": "在公立学校，墙上张贴着世俗化宪章，提醒所有学生应遵守的规则。根据这份宪章，学生被禁止什么？",
+ "question_en": "In public schools, a charter of secularism is displayed to remind all pupils of the rules that apply to them. According to this charter, what is forbidden to pupils?",
+ "options_zh": [
+  "在历史课上谈论宗教",
+  "穿颜色鲜艳的衣服",
+  "在食堂和其他学生一起吃饭",
+  "明显展示自己的宗教归属，或以宗教为由拒绝上课"
+ ],
+ "options_en": [
+  "Talking about religion in history lessons",
+  "Wearing brightly coloured clothes",
+  "Eating in the canteen with other pupils",
+  "Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nB) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nC) ❌\nEN: Wrong. The correct answer is D: Ostentatiously showing their religious affiliation or refusing a lesson for religious reasons. The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible.\n\nD) ✅\nEN: Correct! The Charter of Secularism at school bans ostentatious religious signs and refusing a lesson for religious reasons; discussing religion in class in a neutral way remains possible."
 },
 {
   "id": "pf0088",
@@ -6052,35 +6052,35 @@ const question_resident = [
   "explanation_en": "A) ✅\nEN: Correct! For unfurnished rentals the deposit is capped at one month's rent excluding charges (two months if furnished).\n\nB) ❌\nEN: Wrong. The correct answer is A: One month's rent excluding charges. For unfurnished rentals the deposit is capped at one month's rent excluding charges (two months if furnished).\n\nC) ❌\nEN: Wrong. The correct answer is A: One month's rent excluding charges. For unfurnished rentals the deposit is capped at one month's rent excluding charges (two months if furnished).\n\nD) ❌\nEN: Wrong. The correct answer is A: One month's rent excluding charges. For unfurnished rentals the deposit is capped at one month's rent excluding charges (two months if furnished)."
 },
 {
-  "id": "ir0094",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Madame Z quitte son logement et l'état des lieux de sortie est conforme à celui qui avait été fait à son entrée. Dans quel délai le propriétaire doit-il lui restituer son dépôt de garantie ?",
-  "options": [
-    "Six mois",
-    "Un an",
-    "Le jour même obligatoirement",
-    "Un mois"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Six mois\nFR : Faux. La bonne réponse est D : Un mois. Le délai est d'un mois si l'état des lieux de sortie est conforme à celui d'entrée, et de deux mois dans le cas contraire ; les retenues doivent être justifiées.\n中：错误。正确答案是D：一个月。退房验房与入住一致时一个月内退还，否则两个月；扣款须有依据。\n\n❌ B. Un an\nFR : Faux. La bonne réponse est D : Un mois. Le délai est d'un mois si l'état des lieux de sortie est conforme à celui d'entrée, et de deux mois dans le cas contraire ; les retenues doivent être justifiées.\n中：错误。正确答案是D：一个月。退房验房与入住一致时一个月内退还，否则两个月；扣款须有依据。\n\n❌ C. Le jour même obligatoirement\nFR : Faux. La bonne réponse est D : Un mois. Le délai est d'un mois si l'état des lieux de sortie est conforme à celui d'entrée, et de deux mois dans le cas contraire ; les retenues doivent être justifiées.\n中：错误。正确答案是D：一个月。退房验房与入住一致时一个月内退还，否则两个月；扣款须有依据。\n\n✅ D. Un mois\nFR : Correct ! Le délai est d'un mois si l'état des lieux de sortie est conforme à celui d'entrée, et de deux mois dans le cas contraire ; les retenues doivent être justifiées.\n中：正确！退房验房与入住一致时一个月内退还，否则两个月；扣款须有依据。",
-  "question_zh": "Z女士搬离住房，退房时的房屋状况记录与入住时一致。房东必须在多长期限内退还她的押金？",
-  "question_en": "Ms Z is leaving her home and the outgoing inventory is consistent with the one made when she moved in. Within what time limit must the landlord return her security deposit?",
-  "options_zh": [
-    "六个月",
-    "一年",
-    "必须当天",
-    "一个月"
-  ],
-  "options_en": [
-    "Six months",
-    "One year",
-    "The same day, compulsorily",
-    "One month"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: One month. The deadline is one month if the exit inventory matches the entry one, two months otherwise; deductions must be justified.\n\nB) ❌\nEN: Wrong. The correct answer is D: One month. The deadline is one month if the exit inventory matches the entry one, two months otherwise; deductions must be justified.\n\nC) ❌\nEN: Wrong. The correct answer is D: One month. The deadline is one month if the exit inventory matches the entry one, two months otherwise; deductions must be justified.\n\nD) ✅\nEN: Correct! The deadline is one month if the exit inventory matches the entry one, two months otherwise; deductions must be justified."
+ "id": "ir0094",
+ "type": "carte resident",
+ "category": "Autorité parentale et système éducatif",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "En France, tous les enfants doivent recevoir une instruction, à l'école ou dans la famille, pendant plusieurs années. À partir de quel âge cette instruction est-elle obligatoire ?",
+ "options": [
+  "À partir de 2 ans",
+  "À partir de 5 ans",
+  "À partir de 6 ans",
+  "À partir de 3 ans"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. À partir de 2 ans\nFR : Faux. La bonne réponse est D : À partir de 3 ans. L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：错误。正确答案是D：从3岁起。所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。\n\n❌ B. À partir de 5 ans\nFR : Faux. La bonne réponse est D : À partir de 3 ans. L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：错误。正确答案是D：从3岁起。所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。\n\n❌ C. À partir de 6 ans\nFR : Faux. La bonne réponse est D : À partir de 3 ans. L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：错误。正确答案是D：从3岁起。所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。\n\n✅ D. À partir de 3 ans\nFR : Correct ! L'instruction est obligatoire de 3 à 16 ans pour tous les enfants résidant en France, quelle que soit leur nationalité.\n中：正确！所有居住在法国的儿童，无论国籍如何，3岁到16岁都必须接受义务教育。",
+ "question_zh": "在法国，所有儿童都必须接受多年教育，可以在学校也可以在家。从几岁开始这种教育是义务性的？",
+ "question_en": "In France, all children must receive instruction, at school or at home, for several years. From what age is this instruction compulsory?",
+ "options_zh": [
+  "从2岁起",
+  "从5岁起",
+  "从6岁起",
+  "从3岁起"
+ ],
+ "options_en": [
+  "From age 2",
+  "From age 5",
+  "From age 6",
+  "From age 3"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: From age 3. Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality.\n\nB) ❌\nEN: Wrong. The correct answer is D: From age 3. Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality.\n\nC) ❌\nEN: Wrong. The correct answer is D: From age 3. Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality.\n\nD) ✅\nEN: Correct! Instruction is compulsory from age 3 to 16 for all children living in France, whatever their nationality."
 },
 {
   "id": "ir0095",
@@ -6145,66 +6145,66 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Must be provided free of charge by the landlord if the tenant asks. The landlord must provide a receipt free of charge on request once rent and charges are paid.\n\nB) ✅\nEN: Correct! The landlord must provide a receipt free of charge on request once rent and charges are paid.\n\nC) ❌\nEN: Wrong. The correct answer is B: Must be provided free of charge by the landlord if the tenant asks. The landlord must provide a receipt free of charge on request once rent and charges are paid.\n\nD) ❌\nEN: Wrong. The correct answer is B: Must be provided free of charge by the landlord if the tenant asks. The landlord must provide a receipt free of charge on request once rent and charges are paid."
 },
 {
-  "id": "ir0097",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Depuis le 1er janvier 2025, les logements les plus mal isolés, classés G au diagnostic de performance énergétique (DPE), sont concernés par une nouvelle interdiction. Que ne peut-on plus faire avec un tel logement ?",
-  "options": [
-    "Peut être loué sans condition",
-    "Doit être vendu obligatoirement",
-    "Est réservé aux étudiants",
-    "Ne peut plus être mis en location, car il est considéré comme une passoire thermique"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Peut être loué sans condition\nFR : Faux. La bonne réponse est D : Ne peut plus être mis en location, car il est considéré comme une passoire thermique. La loi Climat interdit progressivement la location des passoires thermiques : classe G depuis 2025, F en 2028, E en 2034.\n中：错误。正确答案是D：不得再出租，因为属于高耗能住房。气候法逐步禁止出租高耗能住房：G 级自 2025 年、F 级 2028 年、E 级 2034 年起。\n\n❌ B. Doit être vendu obligatoirement\nFR : Faux. La bonne réponse est D : Ne peut plus être mis en location, car il est considéré comme une passoire thermique. La loi Climat interdit progressivement la location des passoires thermiques : classe G depuis 2025, F en 2028, E en 2034.\n中：错误。正确答案是D：不得再出租，因为属于高耗能住房。气候法逐步禁止出租高耗能住房：G 级自 2025 年、F 级 2028 年、E 级 2034 年起。\n\n❌ C. Est réservé aux étudiants\nFR : Faux. La bonne réponse est D : Ne peut plus être mis en location, car il est considéré comme une passoire thermique. La loi Climat interdit progressivement la location des passoires thermiques : classe G depuis 2025, F en 2028, E en 2034.\n中：错误。正确答案是D：不得再出租，因为属于高耗能住房。气候法逐步禁止出租高耗能住房：G 级自 2025 年、F 级 2028 年、E 级 2034 年起。\n\n✅ D. Ne peut plus être mis en location, car il est considéré comme une passoire thermique\nFR : Correct ! La loi Climat interdit progressivement la location des passoires thermiques : classe G depuis 2025, F en 2028, E en 2034.\n中：正确！气候法逐步禁止出租高耗能住房：G 级自 2025 年、F 级 2028 年、E 级 2034 年起。",
-  "question_zh": "自2025年1月1日起，保温最差、能效诊断（DPE）评为G级的住房受到一项新禁令约束。这类住房不能再用来做什么？",
-  "question_en": "Since 1 January 2025, the worst-insulated homes, rated G in the energy performance diagnosis (DPE), have been subject to a new ban. What can such a home no longer be used for?",
-  "options_zh": [
-    "可无条件出租",
-    "必须出售",
-    "只租给学生",
-    "不得再出租，因为属于高耗能住房"
-  ],
-  "options_en": [
-    "Can be rented without conditions",
-    "Must be sold",
-    "Is reserved for students",
-    "Can no longer be rented out, as it is an energy sieve"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Can no longer be rented out, as it is an energy sieve. The Climate Act progressively bans renting energy sieves: class G since 2025, F in 2028, E in 2034.\n\nB) ❌\nEN: Wrong. The correct answer is D: Can no longer be rented out, as it is an energy sieve. The Climate Act progressively bans renting energy sieves: class G since 2025, F in 2028, E in 2034.\n\nC) ❌\nEN: Wrong. The correct answer is D: Can no longer be rented out, as it is an energy sieve. The Climate Act progressively bans renting energy sieves: class G since 2025, F in 2028, E in 2034.\n\nD) ✅\nEN: Correct! The Climate Act progressively bans renting energy sieves: class G since 2025, F in 2028, E in 2034."
+ "id": "ir0097",
+ "type": "carte resident",
+ "category": "S'installer et résider en France",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Monsieur X va louer un appartement et le propriétaire lui propose de se mettre d'accord simplement à l'oral, sans rien signer. À quelle condition un bail de location est-il valable en France ?",
+ "options": [
+  "Il peut être seulement oral, si les deux personnes sont d'accord",
+  "Il suffit que le propriétaire le signe seul",
+  "Il n'a pas besoin d'indiquer la durée ni le loyer",
+  "Il doit être écrit et signé par le locataire et par le propriétaire"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Il peut être seulement oral, si les deux personnes sont d'accord\nFR : Faux. La bonne réponse est D : Il doit être écrit et signé par le locataire et par le propriétaire. Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：错误。正确答案是D：必须是书面形式，并由租客和房东双方签字。住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。\n\n❌ B. Il suffit que le propriétaire le signe seul\nFR : Faux. La bonne réponse est D : Il doit être écrit et signé par le locataire et par le propriétaire. Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：错误。正确答案是D：必须是书面形式，并由租客和房东双方签字。住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。\n\n❌ C. Il n'a pas besoin d'indiquer la durée ni le loyer\nFR : Faux. La bonne réponse est D : Il doit être écrit et signé par le locataire et par le propriétaire. Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：错误。正确答案是D：必须是书面形式，并由租客和房东双方签字。住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。\n\n✅ D. Il doit être écrit et signé par le locataire et par le propriétaire\nFR : Correct ! Le bail d'habitation doit être écrit, signé par le locataire et le propriétaire, et mentionner notamment la durée, le loyer et la description du logement.\n中：正确！住房租赁合同必须是书面的，由租客和房东签字，并写明期限、租金和住房情况等内容。",
+ "question_zh": "X先生要租一套公寓，房东提议口头约定即可，不用签任何东西。在法国，租房合同在什么条件下才有效？",
+ "question_en": "Mr X is about to rent a flat and the landlord suggests simply agreeing verbally, without signing anything. On what condition is a rental lease valid in France?",
+ "options_zh": [
+  "只要双方同意，口头合同就可以",
+  "只需房东一人签字",
+  "不需要写明期限和租金",
+  "必须是书面形式，并由租客和房东双方签字"
+ ],
+ "options_en": [
+  "It can be purely verbal if both people agree",
+  "It is enough for the landlord alone to sign it",
+  "It does not need to state the duration or the rent",
+  "It must be written and signed by both the tenant and the landlord"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It must be written and signed by both the tenant and the landlord. A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home.\n\nB) ❌\nEN: Wrong. The correct answer is D: It must be written and signed by both the tenant and the landlord. A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home.\n\nC) ❌\nEN: Wrong. The correct answer is D: It must be written and signed by both the tenant and the landlord. A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home.\n\nD) ✅\nEN: Correct! A housing lease must be written, signed by the tenant and the landlord, and state in particular the duration, the rent and a description of the home."
 },
 {
-  "id": "ir0098",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Un propriétaire a souscrit une assurance contre les loyers impayés pour se protéger si son locataire ne paie pas. Peut-il en plus exiger un garant, c'est-à-dire une caution, à son locataire ?",
-  "options": [
-    "Oui, toujours",
-    "Oui, si le loyer dépasse 1 000 euros",
-    "Non, en principe les deux garanties ne se cumulent pas, sauf pour un étudiant ou un apprenti",
-    "Non, sauf si le locataire est étranger"
-  ],
-  "answer": 2,
-  "explanation": "❌ A. Oui, toujours\nFR : Faux. La bonne réponse est C : Non, en principe les deux garanties ne se cumulent pas, sauf pour un étudiant ou un apprenti. Le cumul assurance loyers impayés et caution est interdit, sauf lorsque le locataire est étudiant ou apprenti.\n中：错误。正确答案是C：原则上两种担保不能叠加，学生或学徒除外。房租欠付保险与担保人原则上不得叠加，租客为学生或学徒时除外。\n\n❌ B. Oui, si le loyer dépasse 1 000 euros\nFR : Faux. La bonne réponse est C : Non, en principe les deux garanties ne se cumulent pas, sauf pour un étudiant ou un apprenti. Le cumul assurance loyers impayés et caution est interdit, sauf lorsque le locataire est étudiant ou apprenti.\n中：错误。正确答案是C：原则上两种担保不能叠加，学生或学徒除外。房租欠付保险与担保人原则上不得叠加，租客为学生或学徒时除外。\n\n✅ C. Non, en principe les deux garanties ne se cumulent pas, sauf pour un étudiant ou un apprenti\nFR : Correct ! Le cumul assurance loyers impayés et caution est interdit, sauf lorsque le locataire est étudiant ou apprenti.\n中：正确！房租欠付保险与担保人原则上不得叠加，租客为学生或学徒时除外。\n\n❌ D. Non, sauf si le locataire est étranger\nFR : Faux. La bonne réponse est C : Non, en principe les deux garanties ne se cumulent pas, sauf pour un étudiant ou un apprenti. Le cumul assurance loyers impayés et caution est interdit, sauf lorsque le locataire est étudiant ou apprenti.\n中：错误。正确答案是C：原则上两种担保不能叠加，学生或学徒除外。房租欠付保险与担保人原则上不得叠加，租客为学生或学徒时除外。",
-  "question_zh": "一位房东买了房租欠付保险，以防租客不付房租。他还能另外要求租客提供担保人（caution）吗？",
-  "question_en": "A landlord has taken out insurance against unpaid rent to protect himself if his tenant does not pay. Can he also require a guarantor (caution) from his tenant?",
-  "options_zh": [
-    "可以，总是可以",
-    "房租超过 1000 欧元时可以",
-    "原则上两种担保不能叠加，学生或学徒除外",
-    "不可以，除非租客是外国人"
-  ],
-  "options_en": [
-    "Yes, always",
-    "Yes, if the rent exceeds 1,000 euros",
-    "No, in principle the two guarantees cannot be combined, except for a student or apprentice",
-    "No, unless the tenant is a foreigner"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: No, in principle the two guarantees cannot be combined, except for a student or apprentice. Combining rent-default insurance and a guarantor is prohibited, except when the tenant is a student or apprentice.\n\nB) ❌\nEN: Wrong. The correct answer is C: No, in principle the two guarantees cannot be combined, except for a student or apprentice. Combining rent-default insurance and a guarantor is prohibited, except when the tenant is a student or apprentice.\n\nC) ✅\nEN: Correct! Combining rent-default insurance and a guarantor is prohibited, except when the tenant is a student or apprentice.\n\nD) ❌\nEN: Wrong. The correct answer is C: No, in principle the two guarantees cannot be combined, except for a student or apprentice. Combining rent-default insurance and a guarantor is prohibited, except when the tenant is a student or apprentice."
+ "id": "ir0098",
+ "type": "carte resident",
+ "category": "S'installer et résider en France",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Madame Y et Monsieur Z veulent se marier et souhaitent que leur mariage soit reconnu officiellement par l'État français, avec tous ses effets juridiques. Quel mariage l'État reconnaît-il ?",
+ "options": [
+  "Le mariage religieux célébré seul, sans passer par la mairie",
+  "La promesse faite devant les deux familles",
+  "Le mariage civil célébré à la mairie, devant l'officier d'état civil",
+  "La vie commune pendant dix ans, sans aucune cérémonie"
+ ],
+ "answer": 2,
+ "explanation": "❌ A. Le mariage religieux célébré seul, sans passer par la mairie\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie, devant l'officier d'état civil. Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：错误。正确答案是C：在市政府由户籍官员主持的民事婚礼。只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。\n\n❌ B. La promesse faite devant les deux familles\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie, devant l'officier d'état civil. Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：错误。正确答案是C：在市政府由户籍官员主持的民事婚礼。只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。\n\n✅ C. Le mariage civil célébré à la mairie, devant l'officier d'état civil\nFR : Correct ! Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：正确！只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。\n\n❌ D. La vie commune pendant dix ans, sans aucune cérémonie\nFR : Faux. La bonne réponse est C : Le mariage civil célébré à la mairie, devant l'officier d'état civil. Seul le mariage civil, célébré à la mairie, est reconnu par l'État ; un mariage religieux peut avoir lieu ensuite, mais il n'a pas d'effet juridique à lui seul.\n中：错误。正确答案是C：在市政府由户籍官员主持的民事婚礼。只有在市政府举行的民事婚礼才被政府承认；宗教婚礼可以在之后举行，但单独举行没有法律效力。",
+ "question_zh": "Y女士和Z先生想结婚，希望他们的婚姻得到法国政府的正式承认并具有全部法律效力。政府承认哪种婚姻？",
+ "question_en": "Mrs Y and Mr Z want to marry and wish their marriage to be officially recognised by the French state, with all its legal effects. Which marriage does the state recognise?",
+ "options_zh": [
+  "只举行宗教婚礼，不去市政府",
+  "在双方家人面前许下的承诺",
+  "在市政府由户籍官员主持的民事婚礼",
+  "共同生活十年，不举行任何仪式"
+ ],
+ "options_en": [
+  "A religious wedding alone, without going to the town hall",
+  "A promise made before both families",
+  "A civil marriage celebrated at the town hall, before the registrar",
+  "Living together for ten years, without any ceremony"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: A civil marriage celebrated at the town hall, before the registrar. Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect.\n\nB) ❌\nEN: Wrong. The correct answer is C: A civil marriage celebrated at the town hall, before the registrar. Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect.\n\nC) ✅\nEN: Correct! Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect.\n\nD) ❌\nEN: Wrong. The correct answer is C: A civil marriage celebrated at the town hall, before the registrar. Only a civil marriage, celebrated at the town hall, is recognised by the state; a religious wedding may follow, but on its own it has no legal effect."
 },
 {
   "id": "ir0099",
@@ -6238,35 +6238,35 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Apply to the Banque de France, which will designate a bank required to open an account with basic services. The right to an account lets you apply to the Banque de France after a refusal; the designated bank must provide basic banking services free of charge.\n\nB) ❌\nEN: Wrong. The correct answer is D: Apply to the Banque de France, which will designate a bank required to open an account with basic services. The right to an account lets you apply to the Banque de France after a refusal; the designated bank must provide basic banking services free of charge.\n\nC) ❌\nEN: Wrong. The correct answer is D: Apply to the Banque de France, which will designate a bank required to open an account with basic services. The right to an account lets you apply to the Banque de France after a refusal; the designated bank must provide basic banking services free of charge.\n\nD) ✅\nEN: Correct! The right to an account lets you apply to the Banque de France after a refusal; the designated bank must provide basic banking services free of charge."
 },
 {
-  "id": "ir0100",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Monsieur Z a accumulé des dettes personnelles et il ne peut plus les rembourser, malgré ses efforts. À qui peut-il s'adresser pour demander une procédure de surendettement ?",
-  "options": [
-    "À la commission de surendettement de la Banque de France",
-    "À la mairie de son domicile",
-    "À son employeur",
-    "Au commissariat de police"
-  ],
-  "answer": 0,
-  "explanation": "✅ A. À la commission de surendettement de la Banque de France\nFR : Correct ! La commission de surendettement, gérée par la Banque de France, peut proposer un plan de remboursement adapté, voire un effacement de dettes.\n中：正确！由法兰西银行管理的过度负债委员会可提出适合的还款计划，甚至免除债务。\n\n❌ B. À la mairie de son domicile\nFR : Faux. La bonne réponse est A : À la commission de surendettement de la Banque de France. La commission de surendettement, gérée par la Banque de France, peut proposer un plan de remboursement adapté, voire un effacement de dettes.\n中：错误。正确答案是A：法兰西银行的过度负债委员会。由法兰西银行管理的过度负债委员会可提出适合的还款计划，甚至免除债务。\n\n❌ C. À son employeur\nFR : Faux. La bonne réponse est A : À la commission de surendettement de la Banque de France. La commission de surendettement, gérée par la Banque de France, peut proposer un plan de remboursement adapté, voire un effacement de dettes.\n中：错误。正确答案是A：法兰西银行的过度负债委员会。由法兰西银行管理的过度负债委员会可提出适合的还款计划，甚至免除债务。\n\n❌ D. Au commissariat de police\nFR : Faux. La bonne réponse est A : À la commission de surendettement de la Banque de France. La commission de surendettement, gérée par la Banque de France, peut proposer un plan de remboursement adapté, voire un effacement de dettes.\n中：错误。正确答案是A：法兰西银行的过度负债委员会。由法兰西银行管理的过度负债委员会可提出适合的还款计划，甚至免除债务。",
-  "question_zh": "Z先生累积了个人债务，尽管努力也无法偿还。他可以向谁申请过度负债（surendettement）程序？",
-  "question_en": "Mr Z has accumulated personal debts and can no longer repay them, despite his efforts. Who can he turn to in order to request an over-indebtedness (surendettement) procedure?",
-  "options_zh": [
-    "法兰西银行的过度负债委员会",
-    "住所所在地市政府",
-    "雇主",
-    "警察局"
-  ],
-  "options_en": [
-    "The Banque de France over-indebtedness commission",
-    "Their town hall",
-    "Their employer",
-    "The police station"
-  ],
-  "explanation_en": "A) ✅\nEN: Correct! The over-indebtedness commission, run by the Banque de France, can propose an adapted repayment plan or even debt cancellation.\n\nB) ❌\nEN: Wrong. The correct answer is A: The Banque de France over-indebtedness commission. The over-indebtedness commission, run by the Banque de France, can propose an adapted repayment plan or even debt cancellation.\n\nC) ❌\nEN: Wrong. The correct answer is A: The Banque de France over-indebtedness commission. The over-indebtedness commission, run by the Banque de France, can propose an adapted repayment plan or even debt cancellation.\n\nD) ❌\nEN: Wrong. The correct answer is A: The Banque de France over-indebtedness commission. The over-indebtedness commission, run by the Banque de France, can propose an adapted repayment plan or even debt cancellation."
+ "id": "ir0100",
+ "type": "carte resident",
+ "category": "Travail",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Un employeur propose à Monsieur X de le payer en espèces, sans contrat et sans le déclarer aux organismes sociaux. Que dit la loi au sujet de ce travail non déclaré ?",
+ "options": [
+  "Il est interdit et peut être sanctionné, pour l'employeur comme pour le salarié",
+  "Il est autorisé si le salaire est faible",
+  "Il est autorisé pendant les trois premiers mois",
+  "Il est autorisé si le salarié est d'accord"
+ ],
+ "answer": 0,
+ "explanation": "✅ A. Il est interdit et peut être sanctionné, pour l'employeur comme pour le salarié\nFR : Correct ! Le travail non déclaré est illégal : le salarié n'est pas protégé (pas de retraite, pas d'assurance chômage, pas de couverture en cas d'accident) et l'employeur risque de lourdes sanctions.\n中：正确！未申报的工作是违法的：雇员得不到保护（没有退休金、失业保险和工伤保障），雇主也会面临严厉处罚。\n\n❌ B. Il est autorisé si le salaire est faible\nFR : Faux. La bonne réponse est A : Il est interdit et peut être sanctionné, pour l'employeur comme pour le salarié. Le travail non déclaré est illégal : le salarié n'est pas protégé (pas de retraite, pas d'assurance chômage, pas de couverture en cas d'accident) et l'employeur risque de lourdes sanctions.\n中：错误。正确答案是A：这是被禁止的，雇主和雇员都可能受处罚。未申报的工作是违法的：雇员得不到保护（没有退休金、失业保险和工伤保障），雇主也会面临严厉处罚。\n\n❌ C. Il est autorisé pendant les trois premiers mois\nFR : Faux. La bonne réponse est A : Il est interdit et peut être sanctionné, pour l'employeur comme pour le salarié. Le travail non déclaré est illégal : le salarié n'est pas protégé (pas de retraite, pas d'assurance chômage, pas de couverture en cas d'accident) et l'employeur risque de lourdes sanctions.\n中：错误。正确答案是A：这是被禁止的，雇主和雇员都可能受处罚。未申报的工作是违法的：雇员得不到保护（没有退休金、失业保险和工伤保障），雇主也会面临严厉处罚。\n\n❌ D. Il est autorisé si le salarié est d'accord\nFR : Faux. La bonne réponse est A : Il est interdit et peut être sanctionné, pour l'employeur comme pour le salarié. Le travail non déclaré est illégal : le salarié n'est pas protégé (pas de retraite, pas d'assurance chômage, pas de couverture en cas d'accident) et l'employeur risque de lourdes sanctions.\n中：错误。正确答案是A：这是被禁止的，雇主和雇员都可能受处罚。未申报的工作是违法的：雇员得不到保护（没有退休金、失业保险和工伤保障），雇主也会面临严厉处罚。",
+ "question_zh": "一位雇主提议付X先生现金，不签合同，也不向社保机构申报。法律对这种未申报的工作怎么规定？",
+ "question_en": "An employer offers to pay Mr X in cash, without a contract and without declaring him to the social bodies. What does the law say about this undeclared work?",
+ "options_zh": [
+  "这是被禁止的，雇主和雇员都可能受处罚",
+  "如果工资低就可以",
+  "头三个月可以",
+  "如果雇员同意就可以"
+ ],
+ "options_en": [
+  "It is forbidden and can be punished, for both employer and employee",
+  "It is allowed if the pay is low",
+  "It is allowed during the first three months",
+  "It is allowed if the employee agrees"
+ ],
+ "explanation_en": "A) ✅\nEN: Correct! Undeclared work is illegal: the employee is unprotected (no pension, no unemployment insurance, no cover in case of accident) and the employer faces heavy penalties.\n\nB) ❌\nEN: Wrong. The correct answer is A: It is forbidden and can be punished, for both employer and employee. Undeclared work is illegal: the employee is unprotected (no pension, no unemployment insurance, no cover in case of accident) and the employer faces heavy penalties.\n\nC) ❌\nEN: Wrong. The correct answer is A: It is forbidden and can be punished, for both employer and employee. Undeclared work is illegal: the employee is unprotected (no pension, no unemployment insurance, no cover in case of accident) and the employer faces heavy penalties.\n\nD) ❌\nEN: Wrong. The correct answer is A: It is forbidden and can be punished, for both employer and employee. Undeclared work is illegal: the employee is unprotected (no pension, no unemployment insurance, no cover in case of accident) and the employer faces heavy penalties."
 },
 {
   "id": "ir0101",
@@ -6300,128 +6300,128 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: 14 days. The withdrawal period is 14 days for distance purchases, with no need to justify (with exceptions, e.g. personalised products).\n\nB) ❌\nEN: Wrong. The correct answer is C: 14 days. The withdrawal period is 14 days for distance purchases, with no need to justify (with exceptions, e.g. personalised products).\n\nC) ✅\nEN: Correct! The withdrawal period is 14 days for distance purchases, with no need to justify (with exceptions, e.g. personalised products).\n\nD) ❌\nEN: Wrong. The correct answer is C: 14 days. The withdrawal period is 14 days for distance purchases, with no need to justify (with exceptions, e.g. personalised products)."
 },
 {
-  "id": "ir0102",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Monsieur Y a acheté un appareil neuf il y a 18 mois, et cet appareil vient de tomber en panne sans qu'il l'ait mal utilisé. Que prévoit la garantie légale de conformité dans ce cas ?",
-  "options": [
-    "Rien, la garantie dure 6 mois",
-    "L'acheteur doit payer la moitié de la réparation",
-    "Seul le fabricant étranger est responsable",
-    "Le vendeur doit réparer ou remplacer le produit, la garantie durant 2 ans"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Rien, la garantie dure 6 mois\nFR : Faux. La bonne réponse est D : Le vendeur doit réparer ou remplacer le produit, la garantie durant 2 ans. La garantie légale de conformité dure 2 ans à compter de la délivrance du bien ; le vendeur doit le réparer, le remplacer ou le rembourser.\n中：错误。正确答案是D：保证期 2 年，卖家须维修或更换。法定合格保证自交付起 2 年；卖家须维修、更换或退款。\n\n❌ B. L'acheteur doit payer la moitié de la réparation\nFR : Faux. La bonne réponse est D : Le vendeur doit réparer ou remplacer le produit, la garantie durant 2 ans. La garantie légale de conformité dure 2 ans à compter de la délivrance du bien ; le vendeur doit le réparer, le remplacer ou le rembourser.\n中：错误。正确答案是D：保证期 2 年，卖家须维修或更换。法定合格保证自交付起 2 年；卖家须维修、更换或退款。\n\n❌ C. Seul le fabricant étranger est responsable\nFR : Faux. La bonne réponse est D : Le vendeur doit réparer ou remplacer le produit, la garantie durant 2 ans. La garantie légale de conformité dure 2 ans à compter de la délivrance du bien ; le vendeur doit le réparer, le remplacer ou le rembourser.\n中：错误。正确答案是D：保证期 2 年，卖家须维修或更换。法定合格保证自交付起 2 年；卖家须维修、更换或退款。\n\n✅ D. Le vendeur doit réparer ou remplacer le produit, la garantie durant 2 ans\nFR : Correct ! La garantie légale de conformité dure 2 ans à compter de la délivrance du bien ; le vendeur doit le réparer, le remplacer ou le rembourser.\n中：正确！法定合格保证自交付起 2 年；卖家须维修、更换或退款。",
-  "question_zh": "Y先生18个月前买了一台新电器，现在这台电器坏了，而他并没有不当使用。在这种情况下，法定合格担保（garantie légale de conformité）有什么规定？",
-  "question_en": "Mr Y bought a new appliance 18 months ago, and it has just broken down without him misusing it. What does the legal guarantee of conformity provide in this case?",
-  "options_zh": [
-    "没有保障，保证期 6 个月",
-    "买家须承担一半维修费",
-    "只有外国制造商负责",
-    "保证期 2 年，卖家须维修或更换"
-  ],
-  "options_en": [
-    "Nothing, the guarantee lasts 6 months",
-    "The buyer must pay half the repair",
-    "Only the foreign manufacturer is liable",
-    "The seller must repair or replace the product, the guarantee lasting 2 years"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The seller must repair or replace the product, the guarantee lasting 2 years. The legal guarantee of conformity lasts 2 years from delivery; the seller must repair, replace or refund.\n\nB) ❌\nEN: Wrong. The correct answer is D: The seller must repair or replace the product, the guarantee lasting 2 years. The legal guarantee of conformity lasts 2 years from delivery; the seller must repair, replace or refund.\n\nC) ❌\nEN: Wrong. The correct answer is D: The seller must repair or replace the product, the guarantee lasting 2 years. The legal guarantee of conformity lasts 2 years from delivery; the seller must repair, replace or refund.\n\nD) ✅\nEN: Correct! The legal guarantee of conformity lasts 2 years from delivery; the seller must repair, replace or refund."
+ "id": "ir0102",
+ "type": "carte resident",
+ "category": "Travail",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Madame X cherche un emploi et elle entend souvent parler du SMIC dans les offres d'emploi et à la télévision. Qu'est-ce que le SMIC exactement ?",
+ "options": [
+  "Une aide financière pour les étudiants",
+  "Le salaire moyen des fonctionnaires",
+  "Une taxe payée par les employeurs",
+  "Le salaire minimum légal qu'un employeur doit payer à un salarié"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Une aide financière pour les étudiants\nFR : Faux. La bonne réponse est D : Le salaire minimum légal qu'un employeur doit payer à un salarié. Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：错误。正确答案是D：雇主必须付给雇员的法定最低工资。SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。\n\n❌ B. Le salaire moyen des fonctionnaires\nFR : Faux. La bonne réponse est D : Le salaire minimum légal qu'un employeur doit payer à un salarié. Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：错误。正确答案是D：雇主必须付给雇员的法定最低工资。SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。\n\n❌ C. Une taxe payée par les employeurs\nFR : Faux. La bonne réponse est D : Le salaire minimum légal qu'un employeur doit payer à un salarié. Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：错误。正确答案是D：雇主必须付给雇员的法定最低工资。SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。\n\n✅ D. Le salaire minimum légal qu'un employeur doit payer à un salarié\nFR : Correct ! Le SMIC (salaire minimum interprofessionnel de croissance) est le salaire horaire minimum légal ; aucun salarié adulte ne peut être payé en dessous, sauf exceptions prévues par la loi.\n中：正确！SMIC（跨行业最低增长工资）是法定最低小时工资；除法律规定的例外情况外，成年雇员的工资不得低于这一标准。",
+ "question_zh": "X女士在找工作，经常在招聘信息和电视上听到SMIC这个词。SMIC到底是什么？",
+ "question_en": "Mrs X is looking for a job and often hears about the SMIC in job advertisements and on television. What exactly is the SMIC?",
+ "options_zh": [
+  "给学生的经济补助",
+  "公务员的平均工资",
+  "雇主缴纳的一种税",
+  "雇主必须付给雇员的法定最低工资"
+ ],
+ "options_en": [
+  "Financial aid for students",
+  "The average salary of civil servants",
+  "A tax paid by employers",
+  "The legal minimum wage an employer must pay an employee"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The legal minimum wage an employer must pay an employee. The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law.\n\nB) ❌\nEN: Wrong. The correct answer is D: The legal minimum wage an employer must pay an employee. The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law.\n\nC) ❌\nEN: Wrong. The correct answer is D: The legal minimum wage an employer must pay an employee. The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law.\n\nD) ✅\nEN: Correct! The SMIC is the legal minimum hourly wage; no adult employee may be paid below it, except in cases provided for by law."
 },
 {
-  "id": "ir0103",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Émettre un chèque sans provision, c'est-à-dire un chèque alors qu'il n'y a pas assez d'argent sur le compte, est un acte grave en France. Quelles conséquences cela peut-il entraîner pour la personne ?",
-  "options": [
-    "Une simple lettre d'excuses",
-    "Une interdiction bancaire, avec inscription au fichier de la Banque de France, pouvant durer jusqu'à 5 ans",
-    "La perte du droit de vote",
-    "Une interdiction de voyager"
-  ],
-  "answer": 1,
-  "explanation": "❌ A. Une simple lettre d'excuses\nFR : Faux. La bonne réponse est B : Une interdiction bancaire, avec inscription au fichier de la Banque de France, pouvant durer jusqu'à 5 ans. L'interdiction bancaire dure au maximum 5 ans ; elle prend fin plus tôt si le chèque est régularisé.\n中：错误。正确答案是B：银行禁令并记入法兰西银行档案，最长 5 年。银行禁令最长 5 年；补足款项可提前解除。\n\n✅ B. Une interdiction bancaire, avec inscription au fichier de la Banque de France, pouvant durer jusqu'à 5 ans\nFR : Correct ! L'interdiction bancaire dure au maximum 5 ans ; elle prend fin plus tôt si le chèque est régularisé.\n中：正确！银行禁令最长 5 年；补足款项可提前解除。\n\n❌ C. La perte du droit de vote\nFR : Faux. La bonne réponse est B : Une interdiction bancaire, avec inscription au fichier de la Banque de France, pouvant durer jusqu'à 5 ans. L'interdiction bancaire dure au maximum 5 ans ; elle prend fin plus tôt si le chèque est régularisé.\n中：错误。正确答案是B：银行禁令并记入法兰西银行档案，最长 5 年。银行禁令最长 5 年；补足款项可提前解除。\n\n❌ D. Une interdiction de voyager\nFR : Faux. La bonne réponse est B : Une interdiction bancaire, avec inscription au fichier de la Banque de France, pouvant durer jusqu'à 5 ans. L'interdiction bancaire dure au maximum 5 ans ; elle prend fin plus tôt si le chèque est régularisé.\n中：错误。正确答案是B：银行禁令并记入法兰西银行档案，最长 5 年。银行禁令最长 5 年；补足款项可提前解除。",
-  "question_zh": "开空头支票，即账户里钱不够时开支票，在法国是严重行为。这会给当事人带来什么后果？",
-  "question_en": "Writing a cheque without funds, that is, a cheque when there is not enough money in the account, is a serious act in France. What consequences can this have for the person?",
-  "options_zh": [
-    "只需一封道歉信",
-    "银行禁令并记入法兰西银行档案，最长 5 年",
-    "失去投票权",
-    "禁止旅行"
-  ],
-  "options_en": [
-    "A simple letter of apology",
-    "A banking ban, recorded in the Banque de France file, lasting up to 5 years",
-    "Loss of voting rights",
-    "A travel ban"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: A banking ban, recorded in the Banque de France file, lasting up to 5 years. The banking ban lasts up to 5 years; it ends earlier if the cheque is regularised.\n\nB) ✅\nEN: Correct! The banking ban lasts up to 5 years; it ends earlier if the cheque is regularised.\n\nC) ❌\nEN: Wrong. The correct answer is B: A banking ban, recorded in the Banque de France file, lasting up to 5 years. The banking ban lasts up to 5 years; it ends earlier if the cheque is regularised.\n\nD) ❌\nEN: Wrong. The correct answer is B: A banking ban, recorded in the Banque de France file, lasting up to 5 years. The banking ban lasts up to 5 years; it ends earlier if the cheque is regularised."
+ "id": "ir0103",
+ "type": "carte resident",
+ "category": "Travail",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Monsieur Y vient de signer un contrat de travail à temps plein et il veut savoir combien d'heures il travaillera normalement chaque semaine. Quelle est la durée légale du temps de travail par semaine en France ?",
+ "options": [
+  "30 heures",
+  "35 heures",
+  "39 heures",
+  "42 heures"
+ ],
+ "answer": 1,
+ "explanation": "❌ A. 30 heures\nFR : Faux. La bonne réponse est B : 35 heures. La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：错误。正确答案是B：35小时。法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。\n\n✅ B. 35 heures\nFR : Correct ! La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：正确！法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。\n\n❌ C. 39 heures\nFR : Faux. La bonne réponse est B : 35 heures. La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：错误。正确答案是B：35小时。法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。\n\n❌ D. 42 heures\nFR : Faux. La bonne réponse est B : 35 heures. La durée légale du travail est de 35 heures par semaine ; au-delà, ce sont en principe des heures supplémentaires, payées plus cher ou récupérées.\n中：错误。正确答案是B：35小时。法定工作时间是每周35小时；超过的部分原则上算加班，要付加班费或补休。",
+ "question_zh": "Y先生刚签了一份全职工作合同，想知道他每周正常工作多少小时。法国每周法定工作时间是多少？",
+ "question_en": "Mr Y has just signed a full-time employment contract and wants to know how many hours he will normally work each week. What is the legal working week in France?",
+ "options_zh": [
+  "30小时",
+  "35小时",
+  "39小时",
+  "42小时"
+ ],
+ "options_en": [
+  "30 hours",
+  "35 hours",
+  "39 hours",
+  "42 hours"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: 35 hours. The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off.\n\nB) ✅\nEN: Correct! The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off.\n\nC) ❌\nEN: Wrong. The correct answer is B: 35 hours. The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off.\n\nD) ❌\nEN: Wrong. The correct answer is B: 35 hours. The legal working week is 35 hours; beyond that, hours are in principle overtime, paid at a higher rate or taken as time off."
 },
 {
-  "id": "ir0104",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Madame Z a un litige avec un commerçant au sujet d'un produit défectueux, et elle veut éviter d'aller tout de suite devant un tribunal. Que peut-elle faire gratuitement avant d'aller en justice ?",
-  "options": [
-    "Faire saisir le magasin par la police",
-    "Refuser de payer toutes ses factures",
-    "Recourir à un médiateur de la consommation",
-    "Demander l'aide du maire"
-  ],
-  "answer": 2,
-  "explanation": "❌ A. Faire saisir le magasin par la police\nFR : Faux. La bonne réponse est C : Recourir à un médiateur de la consommation. Tout professionnel doit proposer un médiateur de la consommation, gratuit pour le consommateur, pour tenter de régler le litige à l'amiable.\n中：错误。正确答案是C：求助于消费调解员。所有商家须提供消费调解员，对消费者免费，以尝试友好解决纠纷。\n\n❌ B. Refuser de payer toutes ses factures\nFR : Faux. La bonne réponse est C : Recourir à un médiateur de la consommation. Tout professionnel doit proposer un médiateur de la consommation, gratuit pour le consommateur, pour tenter de régler le litige à l'amiable.\n中：错误。正确答案是C：求助于消费调解员。所有商家须提供消费调解员，对消费者免费，以尝试友好解决纠纷。\n\n✅ C. Recourir à un médiateur de la consommation\nFR : Correct ! Tout professionnel doit proposer un médiateur de la consommation, gratuit pour le consommateur, pour tenter de régler le litige à l'amiable.\n中：正确！所有商家须提供消费调解员，对消费者免费，以尝试友好解决纠纷。\n\n❌ D. Demander l'aide du maire\nFR : Faux. La bonne réponse est C : Recourir à un médiateur de la consommation. Tout professionnel doit proposer un médiateur de la consommation, gratuit pour le consommateur, pour tenter de régler le litige à l'amiable.\n中：错误。正确答案是C：求助于消费调解员。所有商家须提供消费调解员，对消费者免费，以尝试友好解决纠纷。",
-  "question_zh": "Z女士与一位商家就一件有缺陷的商品发生纠纷，她想避免直接上法庭。在诉诸司法之前，她可以免费做什么？",
-  "question_en": "Ms Z has a dispute with a trader about a faulty product, and she wants to avoid going straight to court. What can she do free of charge before taking legal action?",
-  "options_zh": [
-    "让警察查封商店",
-    "拒绝支付所有账单",
-    "求助于消费调解员",
-    "请市长帮忙"
-  ],
-  "options_en": [
-    "Have the shop seized by the police",
-    "Refuse to pay all their bills",
-    "Use a consumer mediator",
-    "Ask the mayor for help"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Use a consumer mediator. Every trader must offer a consumer mediator, free for the consumer, to try to settle the dispute amicably.\n\nB) ❌\nEN: Wrong. The correct answer is C: Use a consumer mediator. Every trader must offer a consumer mediator, free for the consumer, to try to settle the dispute amicably.\n\nC) ✅\nEN: Correct! Every trader must offer a consumer mediator, free for the consumer, to try to settle the dispute amicably.\n\nD) ❌\nEN: Wrong. The correct answer is C: Use a consumer mediator. Every trader must offer a consumer mediator, free for the consumer, to try to settle the dispute amicably."
+ "id": "ir0104",
+ "type": "carte resident",
+ "category": "Travail",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Madame Z a perdu son emploi et une amie lui conseille de s'inscrire à France Travail pour être aidée dans ses recherches. Qui France Travail aide-t-il principalement ?",
+ "options": [
+  "Uniquement les employeurs qui recrutent",
+  "Les personnes à la retraite",
+  "Les personnes qui cherchent un emploi, en les accompagnant et en versant les allocations chômage",
+  "Uniquement les étudiants étrangers"
+ ],
+ "answer": 2,
+ "explanation": "❌ A. Uniquement les employeurs qui recrutent\nFR : Faux. La bonne réponse est C : Les personnes qui cherchent un emploi, en les accompagnant et en versant les allocations chômage. France Travail (anciennement Pôle emploi) accompagne les demandeurs d'emploi dans leur recherche et verse les allocations chômage à ceux qui y ont droit.\n中：错误。正确答案是C：找工作的人，为他们提供陪伴服务并发放失业金。France Travail（原名Pôle emploi）陪伴求职者找工作，并向符合条件的人发放失业金。\n\n❌ B. Les personnes à la retraite\nFR : Faux. La bonne réponse est C : Les personnes qui cherchent un emploi, en les accompagnant et en versant les allocations chômage. France Travail (anciennement Pôle emploi) accompagne les demandeurs d'emploi dans leur recherche et verse les allocations chômage à ceux qui y ont droit.\n中：错误。正确答案是C：找工作的人，为他们提供陪伴服务并发放失业金。France Travail（原名Pôle emploi）陪伴求职者找工作，并向符合条件的人发放失业金。\n\n✅ C. Les personnes qui cherchent un emploi, en les accompagnant et en versant les allocations chômage\nFR : Correct ! France Travail (anciennement Pôle emploi) accompagne les demandeurs d'emploi dans leur recherche et verse les allocations chômage à ceux qui y ont droit.\n中：正确！France Travail（原名Pôle emploi）陪伴求职者找工作，并向符合条件的人发放失业金。\n\n❌ D. Uniquement les étudiants étrangers\nFR : Faux. La bonne réponse est C : Les personnes qui cherchent un emploi, en les accompagnant et en versant les allocations chômage. France Travail (anciennement Pôle emploi) accompagne les demandeurs d'emploi dans leur recherche et verse les allocations chômage à ceux qui y ont droit.\n中：错误。正确答案是C：找工作的人，为他们提供陪伴服务并发放失业金。France Travail（原名Pôle emploi）陪伴求职者找工作，并向符合条件的人发放失业金。",
+ "question_zh": "Z女士失业了，朋友建议她去France Travail登记，获得求职帮助。France Travail主要帮助哪些人？",
+ "question_en": "Mrs Z has lost her job and a friend advises her to register with France Travail for help with her search. Who does France Travail mainly help?",
+ "options_zh": [
+  "只帮助招聘的雇主",
+  "退休人员",
+  "找工作的人，为他们提供陪伴服务并发放失业金",
+  "只帮助外国学生"
+ ],
+ "options_en": [
+  "Only employers who are recruiting",
+  "Retired people",
+  "People looking for work, supporting them and paying unemployment benefits",
+  "Only foreign students"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: People looking for work, supporting them and paying unemployment benefits. France Travail (formerly Pôle emploi) supports jobseekers in their search and pays unemployment benefits to those entitled to them.\n\nB) ❌\nEN: Wrong. The correct answer is C: People looking for work, supporting them and paying unemployment benefits. France Travail (formerly Pôle emploi) supports jobseekers in their search and pays unemployment benefits to those entitled to them.\n\nC) ✅\nEN: Correct! France Travail (formerly Pôle emploi) supports jobseekers in their search and pays unemployment benefits to those entitled to them.\n\nD) ❌\nEN: Wrong. The correct answer is C: People looking for work, supporting them and paying unemployment benefits. France Travail (formerly Pôle emploi) supports jobseekers in their search and pays unemployment benefits to those entitled to them."
 },
 {
-  "id": "ir0105",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "simple",
-  "typeQuestion": "question simulée",
-  "question": "Dans un magasin en France, chaque produit vendu aux consommateurs doit afficher son prix de façon claire. Comment ces prix doivent-ils être indiqués ?",
-  "options": [
-    "Hors taxes uniquement",
-    "Sans le prix, sur demande",
-    "En dollars",
-    "Toutes taxes comprises (TTC)"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Hors taxes uniquement\nFR : Faux. La bonne réponse est D : Toutes taxes comprises (TTC). L'information sur les prix doit indiquer le montant total toutes taxes comprises que le consommateur doit payer.\n中：错误。正确答案是D：含所有税费（TTC）。价格信息须标明消费者应付的含税总额。\n\n❌ B. Sans le prix, sur demande\nFR : Faux. La bonne réponse est D : Toutes taxes comprises (TTC). L'information sur les prix doit indiquer le montant total toutes taxes comprises que le consommateur doit payer.\n中：错误。正确答案是D：含所有税费（TTC）。价格信息须标明消费者应付的含税总额。\n\n❌ C. En dollars\nFR : Faux. La bonne réponse est D : Toutes taxes comprises (TTC). L'information sur les prix doit indiquer le montant total toutes taxes comprises que le consommateur doit payer.\n中：错误。正确答案是D：含所有税费（TTC）。价格信息须标明消费者应付的含税总额。\n\n✅ D. Toutes taxes comprises (TTC)\nFR : Correct ! L'information sur les prix doit indiquer le montant total toutes taxes comprises que le consommateur doit payer.\n中：正确！价格信息须标明消费者应付的含税总额。",
-  "question_zh": "在法国的商店里，每件卖给消费者的商品都必须清楚标价。这些价格必须如何标注？",
-  "question_en": "In a shop in France, every product sold to consumers must clearly display its price. How must these prices be shown?",
-  "options_zh": [
-    "仅不含税",
-    "不标价，询问才告知",
-    "以美元标价",
-    "含所有税费（TTC）"
-  ],
-  "options_en": [
-    "Excluding tax only",
-    "Without a price, on request",
-    "In dollars",
-    "Including all taxes (TTC)"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Including all taxes (TTC). Price information must show the total amount including all taxes that the consumer must pay.\n\nB) ❌\nEN: Wrong. The correct answer is D: Including all taxes (TTC). Price information must show the total amount including all taxes that the consumer must pay.\n\nC) ❌\nEN: Wrong. The correct answer is D: Including all taxes (TTC). Price information must show the total amount including all taxes that the consumer must pay.\n\nD) ✅\nEN: Correct! Price information must show the total amount including all taxes that the consumer must pay."
+ "id": "ir0105",
+ "type": "carte resident",
+ "category": "Accès aux soins",
+ "difficulté": "simple",
+ "typeQuestion": "question simulée",
+ "question": "Quand on s'installe en France, on choisit en général un médecin traitant et on le déclare à l'Assurance maladie. Quel est le rôle principal de ce médecin traitant ?",
+ "options": [
+  "Il décide seul des remboursements de l'Assurance maladie",
+  "Il remplace tous les médecins spécialistes",
+  "Il travaille uniquement à l'hôpital",
+  "Il suit le patient, coordonne ses soins et l'oriente vers les spécialistes si besoin"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Il décide seul des remboursements de l'Assurance maladie\nFR : Faux. La bonne réponse est D : Il suit le patient, coordonne ses soins et l'oriente vers les spécialistes si besoin. Le médecin traitant assure le suivi médical, coordonne le parcours de soins et oriente vers les spécialistes ; le consulter d'abord permet en principe un meilleur remboursement.\n中：错误。正确答案是D：他跟踪病人、协调治疗，必要时转诊到专科医生。主治医生负责医疗跟踪、协调治疗流程并转诊专科；先看主治医生原则上能获得更好的报销。\n\n❌ B. Il remplace tous les médecins spécialistes\nFR : Faux. La bonne réponse est D : Il suit le patient, coordonne ses soins et l'oriente vers les spécialistes si besoin. Le médecin traitant assure le suivi médical, coordonne le parcours de soins et oriente vers les spécialistes ; le consulter d'abord permet en principe un meilleur remboursement.\n中：错误。正确答案是D：他跟踪病人、协调治疗，必要时转诊到专科医生。主治医生负责医疗跟踪、协调治疗流程并转诊专科；先看主治医生原则上能获得更好的报销。\n\n❌ C. Il travaille uniquement à l'hôpital\nFR : Faux. La bonne réponse est D : Il suit le patient, coordonne ses soins et l'oriente vers les spécialistes si besoin. Le médecin traitant assure le suivi médical, coordonne le parcours de soins et oriente vers les spécialistes ; le consulter d'abord permet en principe un meilleur remboursement.\n中：错误。正确答案是D：他跟踪病人、协调治疗，必要时转诊到专科医生。主治医生负责医疗跟踪、协调治疗流程并转诊专科；先看主治医生原则上能获得更好的报销。\n\n✅ D. Il suit le patient, coordonne ses soins et l'oriente vers les spécialistes si besoin\nFR : Correct ! Le médecin traitant assure le suivi médical, coordonne le parcours de soins et oriente vers les spécialistes ; le consulter d'abord permet en principe un meilleur remboursement.\n中：正确！主治医生负责医疗跟踪、协调治疗流程并转诊专科；先看主治医生原则上能获得更好的报销。",
+ "question_zh": "在法国定居后，人们通常会选一位主治医生并向医保机构申报。这位主治医生的主要作用是什么？",
+ "question_en": "When settling in France, people generally choose a regular doctor (médecin traitant) and declare them to the health insurance. What is this doctor's main role?",
+ "options_zh": [
+  "他独自决定医保的报销",
+  "他替代所有专科医生",
+  "他只在医院工作",
+  "他跟踪病人、协调治疗，必要时转诊到专科医生"
+ ],
+ "options_en": [
+  "He alone decides health-insurance reimbursements",
+  "He replaces all specialist doctors",
+  "He works only in hospitals",
+  "He follows the patient, coordinates their care and refers them to specialists if needed"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He follows the patient, coordinates their care and refers them to specialists if needed. The regular doctor provides medical follow-up, coordinates the care pathway and refers to specialists; seeing them first generally means better reimbursement.\n\nB) ❌\nEN: Wrong. The correct answer is D: He follows the patient, coordinates their care and refers them to specialists if needed. The regular doctor provides medical follow-up, coordinates the care pathway and refers to specialists; seeing them first generally means better reimbursement.\n\nC) ❌\nEN: Wrong. The correct answer is D: He follows the patient, coordinates their care and refers them to specialists if needed. The regular doctor provides medical follow-up, coordinates the care pathway and refers to specialists; seeing them first generally means better reimbursement.\n\nD) ✅\nEN: Correct! The regular doctor provides medical follow-up, coordinates the care pathway and refers to specialists; seeing them first generally means better reimbursement."
 },
 {
   "id": "ir0106",
@@ -6455,35 +6455,35 @@ const question_resident = [
   "explanation_en": "A) ✅\nEN: Correct! The standard VAT rate is 20%; reduced rates (10%, 5.5%, 2.1%) apply to certain goods and services.\n\nB) ❌\nEN: Wrong. The correct answer is A: 20%. The standard VAT rate is 20%; reduced rates (10%, 5.5%, 2.1%) apply to certain goods and services.\n\nC) ❌\nEN: Wrong. The correct answer is A: 20%. The standard VAT rate is 20%; reduced rates (10%, 5.5%, 2.1%) apply to certain goods and services.\n\nD) ❌\nEN: Wrong. The correct answer is A: 20%. The standard VAT rate is 20%; reduced rates (10%, 5.5%, 2.1%) apply to certain goods and services."
 },
 {
-  "id": "ir0107",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Chaque contribuable en France possède un numéro fiscal, aussi appelé identifiant fiscal, qui figure sur ses avis d'impôt. Quelle est la caractéristique de ce numéro ?",
-  "options": [
-    "Change chaque année",
-    "Est le même que le numéro de Sécurité sociale",
-    "Est attribué par la mairie",
-    "Est un numéro unique de 13 chiffres, conservé toute la vie"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Change chaque année\nFR : Faux. La bonne réponse est D : Est un numéro unique de 13 chiffres, conservé toute la vie. Le numéro fiscal, composé de 13 chiffres, identifie le contribuable auprès de l'administration fiscale et figure sur l'avis d'imposition.\n中：错误。正确答案是D：是唯一的 13 位数字，终身不变。税号由 13 位数字组成，在税务机关标识纳税人，印在纳税通知上。\n\n❌ B. Est le même que le numéro de Sécurité sociale\nFR : Faux. La bonne réponse est D : Est un numéro unique de 13 chiffres, conservé toute la vie. Le numéro fiscal, composé de 13 chiffres, identifie le contribuable auprès de l'administration fiscale et figure sur l'avis d'imposition.\n中：错误。正确答案是D：是唯一的 13 位数字，终身不变。税号由 13 位数字组成，在税务机关标识纳税人，印在纳税通知上。\n\n❌ C. Est attribué par la mairie\nFR : Faux. La bonne réponse est D : Est un numéro unique de 13 chiffres, conservé toute la vie. Le numéro fiscal, composé de 13 chiffres, identifie le contribuable auprès de l'administration fiscale et figure sur l'avis d'imposition.\n中：错误。正确答案是D：是唯一的 13 位数字，终身不变。税号由 13 位数字组成，在税务机关标识纳税人，印在纳税通知上。\n\n✅ D. Est un numéro unique de 13 chiffres, conservé toute la vie\nFR : Correct ! Le numéro fiscal, composé de 13 chiffres, identifie le contribuable auprès de l'administration fiscale et figure sur l'avis d'imposition.\n中：正确！税号由 13 位数字组成，在税务机关标识纳税人，印在纳税通知上。",
-  "question_zh": "法国每位纳税人都有一个税务号码，也叫税务识别号，出现在税单上。这个号码有什么特点？",
-  "question_en": "Every taxpayer in France has a tax number, also called a tax identifier, which appears on their tax notices. What is the characteristic of this number?",
-  "options_zh": [
-    "每年更换",
-    "与社保号相同",
-    "由市政府分配",
-    "是唯一的 13 位数字，终身不变"
-  ],
-  "options_en": [
-    "Changes every year",
-    "Is the same as the Social Security number",
-    "Is issued by the town hall",
-    "Is a unique 13-digit number, kept for life"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Is a unique 13-digit number, kept for life. The 13-digit tax number identifies the taxpayer to the tax authorities and appears on the tax notice.\n\nB) ❌\nEN: Wrong. The correct answer is D: Is a unique 13-digit number, kept for life. The 13-digit tax number identifies the taxpayer to the tax authorities and appears on the tax notice.\n\nC) ❌\nEN: Wrong. The correct answer is D: Is a unique 13-digit number, kept for life. The 13-digit tax number identifies the taxpayer to the tax authorities and appears on the tax notice.\n\nD) ✅\nEN: Correct! The 13-digit tax number identifies the taxpayer to the tax authorities and appears on the tax notice."
+ "id": "ir0107",
+ "type": "carte resident",
+ "category": "Accès aux soins",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Après une consultation chez le médecin, l'Assurance maladie ne rembourse pas toujours la totalité des frais, et il reste une part à payer. À quoi sert alors une mutuelle santé ?",
+ "options": [
+  "À remplacer la carte Vitale",
+  "À payer les impôts à la place du patient",
+  "À choisir le médecin à la place du patient",
+  "À rembourser tout ou partie des frais de santé restés à la charge du patient"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. À remplacer la carte Vitale\nFR : Faux. La bonne réponse est D : À rembourser tout ou partie des frais de santé restés à la charge du patient. La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：错误。正确答案是D：报销病人自付的全部或部分医疗费用。补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。\n\n❌ B. À payer les impôts à la place du patient\nFR : Faux. La bonne réponse est D : À rembourser tout ou partie des frais de santé restés à la charge du patient. La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：错误。正确答案是D：报销病人自付的全部或部分医疗费用。补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。\n\n❌ C. À choisir le médecin à la place du patient\nFR : Faux. La bonne réponse est D : À rembourser tout ou partie des frais de santé restés à la charge du patient. La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：错误。正确答案是D：报销病人自付的全部或部分医疗费用。补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。\n\n✅ D. À rembourser tout ou partie des frais de santé restés à la charge du patient\nFR : Correct ! La mutuelle complète les remboursements de l'Assurance maladie, par exemple pour les médicaments, les lunettes ou les soins dentaires ; les personnes aux faibles revenus peuvent bénéficier d'une mutuelle gratuite ou aidée.\n中：正确！补充医疗保险在医保报销之外再补一部分，例如药品、眼镜或牙科费用；低收入者可以享受免费或受补助的补充保险。",
+ "question_zh": "看完医生后，医保并不总是报销全部费用，还有一部分要自己付。这时补充医疗保险有什么用？",
+ "question_en": "After a doctor's appointment, the health insurance does not always reimburse the full cost, and part remains to be paid. What is a complementary health insurance (mutuelle) for, then?",
+ "options_zh": [
+  "替代医保卡",
+  "替病人缴税",
+  "替病人选医生",
+  "报销病人自付的全部或部分医疗费用"
+ ],
+ "options_en": [
+  "To replace the Vitale card",
+  "To pay taxes instead of the patient",
+  "To choose the doctor instead of the patient",
+  "To reimburse all or part of the health costs left to the patient"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: To reimburse all or part of the health costs left to the patient. Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover.\n\nB) ❌\nEN: Wrong. The correct answer is D: To reimburse all or part of the health costs left to the patient. Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover.\n\nC) ❌\nEN: Wrong. The correct answer is D: To reimburse all or part of the health costs left to the patient. Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover.\n\nD) ✅\nEN: Correct! Complementary insurance tops up health-insurance reimbursements, for example for medicines, glasses or dental care; people on low incomes can get free or subsidised cover."
 },
 {
   "id": "ir0108",
@@ -6548,35 +6548,35 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The owner of the dwelling. Property tax is owed by the owner; the tenant pays rent and charges, some of which are recoverable.\n\nB) ❌\nEN: Wrong. The correct answer is D: The owner of the dwelling. Property tax is owed by the owner; the tenant pays rent and charges, some of which are recoverable.\n\nC) ❌\nEN: Wrong. The correct answer is D: The owner of the dwelling. Property tax is owed by the owner; the tenant pays rent and charges, some of which are recoverable.\n\nD) ✅\nEN: Correct! Property tax is owed by the owner; the tenant pays rent and charges, some of which are recoverable."
 },
 {
-  "id": "ir0110",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "La taxe d'habitation a été progressivement supprimée pour la plupart des Français, mais elle existe encore dans certains cas. Quels logements concerne-t-elle principalement aujourd'hui ?",
-  "options": [
-    "Toutes les résidences principales",
-    "Les résidences secondaires",
-    "Les logements sociaux uniquement",
-    "Les bureaux des entreprises"
-  ],
-  "answer": 1,
-  "explanation": "❌ A. Toutes les résidences principales\nFR : Faux. La bonne réponse est B : Les résidences secondaires. La taxe d'habitation sur la résidence principale a été supprimée pour tous ; elle subsiste pour les résidences secondaires.\n中：错误。正确答案是B：第二住所。主要住所的居住税已对所有人取消；第二住所仍须缴纳。\n\n✅ B. Les résidences secondaires\nFR : Correct ! La taxe d'habitation sur la résidence principale a été supprimée pour tous ; elle subsiste pour les résidences secondaires.\n中：正确！主要住所的居住税已对所有人取消；第二住所仍须缴纳。\n\n❌ C. Les logements sociaux uniquement\nFR : Faux. La bonne réponse est B : Les résidences secondaires. La taxe d'habitation sur la résidence principale a été supprimée pour tous ; elle subsiste pour les résidences secondaires.\n中：错误。正确答案是B：第二住所。主要住所的居住税已对所有人取消；第二住所仍须缴纳。\n\n❌ D. Les bureaux des entreprises\nFR : Faux. La bonne réponse est B : Les résidences secondaires. La taxe d'habitation sur la résidence principale a été supprimée pour tous ; elle subsiste pour les résidences secondaires.\n中：错误。正确答案是B：第二住所。主要住所的居住税已对所有人取消；第二住所仍须缴纳。",
-  "question_zh": "住房税（taxe d'habitation）已逐步对大多数法国人取消，但在某些情况下仍然存在。如今它主要涉及哪些住房？",
-  "question_en": "The housing tax (taxe d'habitation) has gradually been abolished for most French people, but it still exists in some cases. Which homes does it mainly concern today?",
-  "options_zh": [
-    "所有主要住所",
-    "第二住所",
-    "仅社会住房",
-    "企业办公室"
-  ],
-  "options_en": [
-    "All main residences",
-    "Second homes",
-    "Social housing only",
-    "Company offices"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Second homes. Taxe d'habitation on main residences has been abolished for everyone; it remains for second homes.\n\nB) ✅\nEN: Correct! Taxe d'habitation on main residences has been abolished for everyone; it remains for second homes.\n\nC) ❌\nEN: Wrong. The correct answer is B: Second homes. Taxe d'habitation on main residences has been abolished for everyone; it remains for second homes.\n\nD) ❌\nEN: Wrong. The correct answer is B: Second homes. Taxe d'habitation on main residences has been abolished for everyone; it remains for second homes."
+ "id": "ir0110",
+ "type": "carte resident",
+ "category": "Accès aux soins",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "En France, certains vaccins sont obligatoires pour les enfants, par exemple avant l'entrée à l'école ou à la crèche. Quel est l'objectif de ces vaccinations obligatoires ?",
+ "options": [
+  "Faire gagner de l'argent aux pharmacies",
+  "Protéger les enfants et l'ensemble de la population contre des maladies graves",
+  "Remplacer les visites chez le médecin",
+  "Permettre aux enfants de voyager gratuitement"
+ ],
+ "answer": 1,
+ "explanation": "❌ A. Faire gagner de l'argent aux pharmacies\nFR : Faux. La bonne réponse est B : Protéger les enfants et l'ensemble de la population contre des maladies graves. Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：错误。正确答案是B：保护儿童和全体人群免受严重疾病侵害。强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。\n\n✅ B. Protéger les enfants et l'ensemble de la population contre des maladies graves\nFR : Correct ! Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：正确！强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。\n\n❌ C. Remplacer les visites chez le médecin\nFR : Faux. La bonne réponse est B : Protéger les enfants et l'ensemble de la population contre des maladies graves. Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：错误。正确答案是B：保护儿童和全体人群免受严重疾病侵害。强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。\n\n❌ D. Permettre aux enfants de voyager gratuitement\nFR : Faux. La bonne réponse est B : Protéger les enfants et l'ensemble de la population contre des maladies graves. Les vaccinations obligatoires protègent chaque enfant et, collectivement, toute la population contre des maladies graves comme la rougeole ou la poliomyélite.\n中：错误。正确答案是B：保护儿童和全体人群免受严重疾病侵害。强制疫苗保护每个孩子，也集体保护全体人群，免受麻疹、脊髓灰质炎等严重疾病侵害。",
+ "question_zh": "在法国，有些疫苗对儿童是强制的，例如入学或入托前。这些强制疫苗的目的是什么？",
+ "question_en": "In France, some vaccines are compulsory for children, for example before starting school or nursery. What is the aim of these compulsory vaccinations?",
+ "options_zh": [
+  "让药店赚钱",
+  "保护儿童和全体人群免受严重疾病侵害",
+  "替代去看医生",
+  "让孩子免费旅行"
+ ],
+ "options_en": [
+  "To make money for pharmacies",
+  "To protect children and the whole population against serious diseases",
+  "To replace visits to the doctor",
+  "To let children travel for free"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: To protect children and the whole population against serious diseases. Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio.\n\nB) ✅\nEN: Correct! Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio.\n\nC) ❌\nEN: Wrong. The correct answer is B: To protect children and the whole population against serious diseases. Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio.\n\nD) ❌\nEN: Wrong. The correct answer is B: To protect children and the whole population against serious diseases. Compulsory vaccinations protect each child and, collectively, the whole population against serious diseases such as measles or polio."
 },
 {
   "id": "ir0111",
@@ -6610,128 +6610,128 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Doing many residence permit procedures online, such as renewal. ANEF lets you file residence permit applications online and track them, without going to the prefecture at each step.\n\nB) ❌\nEN: Wrong. The correct answer is C: Doing many residence permit procedures online, such as renewal. ANEF lets you file residence permit applications online and track them, without going to the prefecture at each step.\n\nC) ✅\nEN: Correct! ANEF lets you file residence permit applications online and track them, without going to the prefecture at each step.\n\nD) ❌\nEN: Wrong. The correct answer is C: Doing many residence permit procedures online, such as renewal. ANEF lets you file residence permit applications online and track them, without going to the prefecture at each step."
 },
 {
-  "id": "ir0112",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Pour faire ses démarches en ligne, un habitant de France peut utiliser FranceConnect au lieu de créer un compte différent sur chaque site. Qu'est-ce que FranceConnect lui permet de faire exactement ?",
-  "options": [
-    "De payer ses factures d'électricité",
-    "De téléphoner gratuitement à l'étranger",
-    "De réserver un logement social",
-    "De se connecter à de nombreux services publics en ligne avec un seul compte existant (impôts, Assurance maladie…)"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. De payer ses factures d'électricité\nFR : Faux. La bonne réponse est D : De se connecter à de nombreux services publics en ligne avec un seul compte existant (impôts, Assurance maladie…). FranceConnect est le dispositif d'identification unique pour accéder aux services publics en ligne en réutilisant un compte déjà créé.\n中：错误。正确答案是D：用一个已有账号登录许多在线公共服务（税务、医保等）。FranceConnect 是用已有账号访问在线公共服务的统一身份识别方式。\n\n❌ B. De téléphoner gratuitement à l'étranger\nFR : Faux. La bonne réponse est D : De se connecter à de nombreux services publics en ligne avec un seul compte existant (impôts, Assurance maladie…). FranceConnect est le dispositif d'identification unique pour accéder aux services publics en ligne en réutilisant un compte déjà créé.\n中：错误。正确答案是D：用一个已有账号登录许多在线公共服务（税务、医保等）。FranceConnect 是用已有账号访问在线公共服务的统一身份识别方式。\n\n❌ C. De réserver un logement social\nFR : Faux. La bonne réponse est D : De se connecter à de nombreux services publics en ligne avec un seul compte existant (impôts, Assurance maladie…). FranceConnect est le dispositif d'identification unique pour accéder aux services publics en ligne en réutilisant un compte déjà créé.\n中：错误。正确答案是D：用一个已有账号登录许多在线公共服务（税务、医保等）。FranceConnect 是用已有账号访问在线公共服务的统一身份识别方式。\n\n✅ D. De se connecter à de nombreux services publics en ligne avec un seul compte existant (impôts, Assurance maladie…)\nFR : Correct ! FranceConnect est le dispositif d'identification unique pour accéder aux services publics en ligne en réutilisant un compte déjà créé.\n中：正确！FranceConnect 是用已有账号访问在线公共服务的统一身份识别方式。",
-  "question_zh": "在网上办手续时，法国居民可以使用FranceConnect，而不必在每个网站都建一个不同的账户。FranceConnect具体能让他做什么？",
-  "question_en": "To complete procedures online, a resident of France can use FranceConnect instead of creating a different account on each website. What exactly does FranceConnect allow them to do?",
-  "options_zh": [
-    "支付电费账单",
-    "免费打国际电话",
-    "预订社会住房",
-    "用一个已有账号登录许多在线公共服务（税务、医保等）"
-  ],
-  "options_en": [
-    "Pay electricity bills",
-    "Call abroad free of charge",
-    "Book social housing",
-    "Log in to many online public services with a single existing account (tax, health insurance…)"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Log in to many online public services with a single existing account (tax, health insurance…). FranceConnect is the single sign-on system for online public services reusing an existing account.\n\nB) ❌\nEN: Wrong. The correct answer is D: Log in to many online public services with a single existing account (tax, health insurance…). FranceConnect is the single sign-on system for online public services reusing an existing account.\n\nC) ❌\nEN: Wrong. The correct answer is D: Log in to many online public services with a single existing account (tax, health insurance…). FranceConnect is the single sign-on system for online public services reusing an existing account.\n\nD) ✅\nEN: Correct! FranceConnect is the single sign-on system for online public services reusing an existing account."
+ "id": "ir0112",
+ "type": "carte resident",
+ "category": "S'installer et résider en France",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Madame X vient d'accoucher à l'hôpital et elle doit déclarer la naissance de son enfant pour qu'il ait un état civil. Où et dans quel délai cette déclaration doit-elle être faite ?",
+ "options": [
+  "À la préfecture, dans un délai d'un mois",
+  "À la caisse d'allocations familiales, avant les 3 ans de l'enfant",
+  "À l'hôpital uniquement, sans autre démarche",
+  "À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. À la préfecture, dans un délai d'un mois\nFR : Faux. La bonne réponse est D : À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement. La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：错误。正确答案是D：在出生地的市政府，分娩后五天内。出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。\n\n❌ B. À la caisse d'allocations familiales, avant les 3 ans de l'enfant\nFR : Faux. La bonne réponse est D : À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement. La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：错误。正确答案是D：在出生地的市政府，分娩后五天内。出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。\n\n❌ C. À l'hôpital uniquement, sans autre démarche\nFR : Faux. La bonne réponse est D : À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement. La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：错误。正确答案是D：在出生地的市政府，分娩后五天内。出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。\n\n✅ D. À la mairie du lieu de naissance, dans les cinq jours qui suivent l'accouchement\nFR : Correct ! La naissance doit être déclarée à la mairie du lieu de naissance dans les cinq jours suivant l'accouchement ; l'officier d'état civil établit alors l'acte de naissance.\n中：正确！出生必须在分娩后五天内向出生地的市政府申报；户籍官员随即制作出生证明。",
+ "question_zh": "X女士刚在医院生下孩子，她必须申报孩子的出生，以便孩子有户籍。这个申报应该在哪里、在多长期限内完成？",
+ "question_en": "Mrs X has just given birth in hospital and must declare her child's birth so that the child has civil status. Where and within what time must this declaration be made?",
+ "options_zh": [
+  "在省政府，一个月内",
+  "在家庭补助机构，孩子3岁前",
+  "只在医院，不需要其他手续",
+  "在出生地的市政府，分娩后五天内"
+ ],
+ "options_en": [
+  "At the prefecture, within one month",
+  "At the family allowances fund, before the child turns 3",
+  "At the hospital only, with no other step",
+  "At the town hall of the place of birth, within five days of the birth"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: At the town hall of the place of birth, within five days of the birth. A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate.\n\nB) ❌\nEN: Wrong. The correct answer is D: At the town hall of the place of birth, within five days of the birth. A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate.\n\nC) ❌\nEN: Wrong. The correct answer is D: At the town hall of the place of birth, within five days of the birth. A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate.\n\nD) ✅\nEN: Correct! A birth must be declared at the town hall of the place of birth within five days of delivery; the registrar then draws up the birth certificate."
 },
 {
-  "id": "ir0113",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Après un déménagement, il faut prévenir plusieurs administrations de sa nouvelle adresse, ce qui peut prendre beaucoup de temps. Que permet le service en ligne de changement d'adresse de service-public.fr ?",
-  "options": [
-    "D'informer en une seule démarche plusieurs administrations (impôts, Sécurité sociale, carte grise…)",
-    "De vendre son ancien logement",
-    "D'obtenir un nouveau passeport",
-    "De résilier son bail automatiquement"
-  ],
-  "answer": 0,
-  "explanation": "✅ A. D'informer en une seule démarche plusieurs administrations (impôts, Sécurité sociale, carte grise…)\nFR : Correct ! La démarche en ligne transmet la nouvelle adresse à de nombreux organismes publics en une fois.\n中：正确！在线手续可一次性把新地址传给多个公共机构。\n\n❌ B. De vendre son ancien logement\nFR : Faux. La bonne réponse est A : D'informer en une seule démarche plusieurs administrations (impôts, Sécurité sociale, carte grise…). La démarche en ligne transmet la nouvelle adresse à de nombreux organismes publics en une fois.\n中：错误。正确答案是A：一次手续通知多个行政部门（税务、社保、车辆登记等）。在线手续可一次性把新地址传给多个公共机构。\n\n❌ C. D'obtenir un nouveau passeport\nFR : Faux. La bonne réponse est A : D'informer en une seule démarche plusieurs administrations (impôts, Sécurité sociale, carte grise…). La démarche en ligne transmet la nouvelle adresse à de nombreux organismes publics en une fois.\n中：错误。正确答案是A：一次手续通知多个行政部门（税务、社保、车辆登记等）。在线手续可一次性把新地址传给多个公共机构。\n\n❌ D. De résilier son bail automatiquement\nFR : Faux. La bonne réponse est A : D'informer en une seule démarche plusieurs administrations (impôts, Sécurité sociale, carte grise…). La démarche en ligne transmet la nouvelle adresse à de nombreux organismes publics en une fois.\n中：错误。正确答案是A：一次手续通知多个行政部门（税务、社保、车辆登记等）。在线手续可一次性把新地址传给多个公共机构。",
-  "question_zh": "搬家后，需要通知多个行政部门新地址，这可能很费时间。service-public.fr的在线地址变更服务能做什么？",
-  "question_en": "After moving house, you have to notify several administrations of your new address, which can take a lot of time. What does the online change-of-address service on service-public.fr allow you to do?",
-  "options_zh": [
-    "一次手续通知多个行政部门（税务、社保、车辆登记等）",
-    "出售旧住房",
-    "获得新护照",
-    "自动解除租约"
-  ],
-  "options_en": [
-    "Inform several administrations in one procedure (tax, Social Security, vehicle registration…)",
-    "Sell your old home",
-    "Obtain a new passport",
-    "Automatically terminate your lease"
-  ],
-  "explanation_en": "A) ✅\nEN: Correct! The online procedure sends the new address to many public bodies at once.\n\nB) ❌\nEN: Wrong. The correct answer is A: Inform several administrations in one procedure (tax, Social Security, vehicle registration…). The online procedure sends the new address to many public bodies at once.\n\nC) ❌\nEN: Wrong. The correct answer is A: Inform several administrations in one procedure (tax, Social Security, vehicle registration…). The online procedure sends the new address to many public bodies at once.\n\nD) ❌\nEN: Wrong. The correct answer is A: Inform several administrations in one procedure (tax, Social Security, vehicle registration…). The online procedure sends the new address to many public bodies at once."
+ "id": "ir0113",
+ "type": "carte resident",
+ "category": "Autorité parentale et système éducatif",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Madame X a un enfant de 4 ans et elle se demande dans quel établissement il doit aller avant l'école élémentaire. Qu'est-ce que l'école maternelle en France ?",
+ "options": [
+  "La première école des enfants, qui les accueille en principe de 3 à 6 ans, avant l'école élémentaire",
+  "Une garderie privée payante pour les bébés de moins d'un an",
+  "L'école réservée aux enfants des enseignants",
+  "Un établissement pour les élèves de plus de 11 ans"
+ ],
+ "answer": 0,
+ "explanation": "✅ A. La première école des enfants, qui les accueille en principe de 3 à 6 ans, avant l'école élémentaire\nFR : Correct ! L'école maternelle accueille les enfants de 3 à 6 ans ; l'instruction y est obligatoire dès 3 ans, et elle prépare à l'école élémentaire.\n中：正确！幼儿园招收3到6岁的儿童；3岁起教育是义务的，幼儿园为小学做准备。\n\n❌ B. Une garderie privée payante pour les bébés de moins d'un an\nFR : Faux. La bonne réponse est A : La première école des enfants, qui les accueille en principe de 3 à 6 ans, avant l'école élémentaire. L'école maternelle accueille les enfants de 3 à 6 ans ; l'instruction y est obligatoire dès 3 ans, et elle prépare à l'école élémentaire.\n中：错误。正确答案是A：儿童的第一所学校，原则上招收3到6岁的孩子，在小学之前。幼儿园招收3到6岁的儿童；3岁起教育是义务的，幼儿园为小学做准备。\n\n❌ C. L'école réservée aux enfants des enseignants\nFR : Faux. La bonne réponse est A : La première école des enfants, qui les accueille en principe de 3 à 6 ans, avant l'école élémentaire. L'école maternelle accueille les enfants de 3 à 6 ans ; l'instruction y est obligatoire dès 3 ans, et elle prépare à l'école élémentaire.\n中：错误。正确答案是A：儿童的第一所学校，原则上招收3到6岁的孩子，在小学之前。幼儿园招收3到6岁的儿童；3岁起教育是义务的，幼儿园为小学做准备。\n\n❌ D. Un établissement pour les élèves de plus de 11 ans\nFR : Faux. La bonne réponse est A : La première école des enfants, qui les accueille en principe de 3 à 6 ans, avant l'école élémentaire. L'école maternelle accueille les enfants de 3 à 6 ans ; l'instruction y est obligatoire dès 3 ans, et elle prépare à l'école élémentaire.\n中：错误。正确答案是A：儿童的第一所学校，原则上招收3到6岁的孩子，在小学之前。幼儿园招收3到6岁的儿童；3岁起教育是义务的，幼儿园为小学做准备。",
+ "question_zh": "X女士有个4岁的孩子，她想知道孩子在上小学之前应该去什么学校。法国的幼儿园是什么？",
+ "question_en": "Mrs X has a 4-year-old child and wonders which school he should attend before elementary school. What is the école maternelle in France?",
+ "options_zh": [
+  "儿童的第一所学校，原则上招收3到6岁的孩子，在小学之前",
+  "给一岁以下婴儿的收费私人托儿所",
+  "只招收教师子女的学校",
+  "给11岁以上学生的学校"
+ ],
+ "options_en": [
+  "Children's first school, generally for ages 3 to 6, before elementary school",
+  "A paid private nursery for babies under one",
+  "A school reserved for teachers' children",
+  "A school for pupils over 11"
+ ],
+ "explanation_en": "A) ✅\nEN: Correct! The école maternelle takes children aged 3 to 6; instruction is compulsory from age 3, and it prepares children for elementary school.\n\nB) ❌\nEN: Wrong. The correct answer is A: Children's first school, generally for ages 3 to 6, before elementary school. The école maternelle takes children aged 3 to 6; instruction is compulsory from age 3, and it prepares children for elementary school.\n\nC) ❌\nEN: Wrong. The correct answer is A: Children's first school, generally for ages 3 to 6, before elementary school. The école maternelle takes children aged 3 to 6; instruction is compulsory from age 3, and it prepares children for elementary school.\n\nD) ❌\nEN: Wrong. The correct answer is A: Children's first school, generally for ages 3 to 6, before elementary school. The école maternelle takes children aged 3 to 6; instruction is compulsory from age 3, and it prepares children for elementary school."
 },
 {
-  "id": "ir0114",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "L'application France Identité est proposée gratuitement aux personnes qui possèdent une carte d'identité électronique. À quoi cette application peut-elle leur servir au quotidien ?",
-  "options": [
-    "De voter en ligne aux élections",
-    "De remplacer le permis de conduire dans tous les pays",
-    "De prouver son identité avec son téléphone, à partir de la carte d'identité électronique",
-    "D'ouvrir un compte bancaire sans document"
-  ],
-  "answer": 2,
-  "explanation": "❌ A. De voter en ligne aux élections\nFR : Faux. La bonne réponse est C : De prouver son identité avec son téléphone, à partir de la carte d'identité électronique. France Identité est l'identité numérique officielle, adossée à la carte nationale d'identité électronique, pour prouver son identité en ligne ou en face à face.\n中：错误。正确答案是C：凭电子身份证用手机证明身份。France Identité 是官方数字身份，依托电子身份证，可在线或当面证明身份。\n\n❌ B. De remplacer le permis de conduire dans tous les pays\nFR : Faux. La bonne réponse est C : De prouver son identité avec son téléphone, à partir de la carte d'identité électronique. France Identité est l'identité numérique officielle, adossée à la carte nationale d'identité électronique, pour prouver son identité en ligne ou en face à face.\n中：错误。正确答案是C：凭电子身份证用手机证明身份。France Identité 是官方数字身份，依托电子身份证，可在线或当面证明身份。\n\n✅ C. De prouver son identité avec son téléphone, à partir de la carte d'identité électronique\nFR : Correct ! France Identité est l'identité numérique officielle, adossée à la carte nationale d'identité électronique, pour prouver son identité en ligne ou en face à face.\n中：正确！France Identité 是官方数字身份，依托电子身份证，可在线或当面证明身份。\n\n❌ D. D'ouvrir un compte bancaire sans document\nFR : Faux. La bonne réponse est C : De prouver son identité avec son téléphone, à partir de la carte d'identité électronique. France Identité est l'identité numérique officielle, adossée à la carte nationale d'identité électronique, pour prouver son identité en ligne ou en face à face.\n中：错误。正确答案是C：凭电子身份证用手机证明身份。France Identité 是官方数字身份，依托电子身份证，可在线或当面证明身份。",
-  "question_zh": "France Identité应用程序免费提供给持有电子身份证的人。这个应用程序在日常生活中能有什么用？",
-  "question_en": "The France Identité app is offered free of charge to people who have an electronic identity card. What can this app be used for in everyday life?",
-  "options_zh": [
-    "在线投票",
-    "在所有国家替代驾照",
-    "凭电子身份证用手机证明身份",
-    "无证件开银行账户"
-  ],
-  "options_en": [
-    "Vote online in elections",
-    "Replace the driving licence in all countries",
-    "Prove your identity with your phone, based on the electronic identity card",
-    "Open a bank account without documents"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Prove your identity with your phone, based on the electronic identity card. France Identité is the official digital identity, based on the electronic national identity card, to prove identity online or in person.\n\nB) ❌\nEN: Wrong. The correct answer is C: Prove your identity with your phone, based on the electronic identity card. France Identité is the official digital identity, based on the electronic national identity card, to prove identity online or in person.\n\nC) ✅\nEN: Correct! France Identité is the official digital identity, based on the electronic national identity card, to prove identity online or in person.\n\nD) ❌\nEN: Wrong. The correct answer is C: Prove your identity with your phone, based on the electronic identity card. France Identité is the official digital identity, based on the electronic national identity card, to prove identity online or in person."
+ "id": "ir0114",
+ "type": "carte resident",
+ "category": "Droits fondamentaux",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Monsieur Y estime avoir été victime d'une discrimination à l'embauche en raison de son origine, et il cherche une autorité indépendante qui peut l'aider gratuitement. À qui peut-il s'adresser ?",
+ "options": [
+  "Au commissariat de police uniquement",
+  "À la mairie de son quartier uniquement",
+  "Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations",
+  "Au tribunal de commerce"
+ ],
+ "answer": 2,
+ "explanation": "❌ A. Au commissariat de police uniquement\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations. Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：错误。正确答案是C：权利捍卫者，一个打击歧视的独立机构。权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。\n\n❌ B. À la mairie de son quartier uniquement\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations. Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：错误。正确答案是C：权利捍卫者，一个打击歧视的独立机构。权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。\n\n✅ C. Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations\nFR : Correct ! Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：正确！权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。\n\n❌ D. Au tribunal de commerce\nFR : Faux. La bonne réponse est C : Au Défenseur des droits, autorité indépendante qui lutte contre les discriminations. Le Défenseur des droits est une autorité indépendante, saisissable gratuitement, qui aide les personnes victimes de discrimination ou de problèmes avec une administration.\n中：错误。正确答案是C：权利捍卫者，一个打击歧视的独立机构。权利捍卫者是一个独立机构，可以免费向其申诉，帮助歧视受害者或与行政部门有纠纷的人。",
+ "question_zh": "Y先生认为自己因出身在招聘中受到歧视，想找一个能免费帮助他的独立机构。他可以向谁求助？",
+ "question_en": "Mr Y believes he was discriminated against in hiring because of his origin, and is looking for an independent authority that can help him free of charge. Who can he turn to?",
+ "options_zh": [
+  "只能去警察局",
+  "只能去他所在区的市政府",
+  "权利捍卫者，一个打击歧视的独立机构",
+  "商事法庭"
+ ],
+ "options_en": [
+  "Only to the police station",
+  "Only to his local town hall",
+  "The Defender of Rights, an independent authority that fights discrimination",
+  "The commercial court"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, an independent authority that fights discrimination. The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration.\n\nB) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, an independent authority that fights discrimination. The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration.\n\nC) ✅\nEN: Correct! The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration.\n\nD) ❌\nEN: Wrong. The correct answer is C: The Defender of Rights, an independent authority that fights discrimination. The Defender of Rights is an independent authority, which can be contacted free of charge, helping victims of discrimination or people in dispute with an administration."
 },
 {
-  "id": "ir0115",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "simple",
-  "typeQuestion": "question simulée",
-  "question": "Dans de nombreuses communes, on trouve des espaces appelés France services, où des agents accueillent les habitants. À quoi servent ces espaces pour les habitants du quartier ou du village ?",
-  "options": [
-    "Vendre des produits français",
-    "Organiser des élections",
-    "Délivrer des passeports étrangers",
-    "Aider gratuitement les habitants dans leurs démarches administratives du quotidien, près de chez eux"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Vendre des produits français\nFR : Faux. La bonne réponse est D : Aider gratuitement les habitants dans leurs démarches administratives du quotidien, près de chez eux. Les France services regroupent plusieurs administrations en un lieu de proximité, avec des agents pour accompagner les démarches, notamment numériques.\n中：错误。正确答案是D：在家附近免费帮助居民办理日常行政手续。France services 将多个行政部门集中在就近场所，有工作人员协助办理手续，尤其是数字手续。\n\n❌ B. Organiser des élections\nFR : Faux. La bonne réponse est D : Aider gratuitement les habitants dans leurs démarches administratives du quotidien, près de chez eux. Les France services regroupent plusieurs administrations en un lieu de proximité, avec des agents pour accompagner les démarches, notamment numériques.\n中：错误。正确答案是D：在家附近免费帮助居民办理日常行政手续。France services 将多个行政部门集中在就近场所，有工作人员协助办理手续，尤其是数字手续。\n\n❌ C. Délivrer des passeports étrangers\nFR : Faux. La bonne réponse est D : Aider gratuitement les habitants dans leurs démarches administratives du quotidien, près de chez eux. Les France services regroupent plusieurs administrations en un lieu de proximité, avec des agents pour accompagner les démarches, notamment numériques.\n中：错误。正确答案是D：在家附近免费帮助居民办理日常行政手续。France services 将多个行政部门集中在就近场所，有工作人员协助办理手续，尤其是数字手续。\n\n✅ D. Aider gratuitement les habitants dans leurs démarches administratives du quotidien, près de chez eux\nFR : Correct ! Les France services regroupent plusieurs administrations en un lieu de proximité, avec des agents pour accompagner les démarches, notamment numériques.\n中：正确！France services 将多个行政部门集中在就近场所，有工作人员协助办理手续，尤其是数字手续。",
-  "question_zh": "在许多市镇，都有名为France services的服务点，工作人员在那里接待居民。这些服务点对街区或村庄的居民有什么用？",
-  "question_en": "In many communes, there are places called France services, where staff welcome residents. What are these places for, for people in the neighbourhood or village?",
-  "options_zh": [
-    "销售法国产品",
-    "组织选举",
-    "发放外国护照",
-    "在家附近免费帮助居民办理日常行政手续"
-  ],
-  "options_en": [
-    "Sell French products",
-    "Organise elections",
-    "Issue foreign passports",
-    "Help residents free of charge with everyday administrative procedures, close to home"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Help residents free of charge with everyday administrative procedures, close to home. France services brings several administrations together locally, with staff to help with procedures, especially digital ones.\n\nB) ❌\nEN: Wrong. The correct answer is D: Help residents free of charge with everyday administrative procedures, close to home. France services brings several administrations together locally, with staff to help with procedures, especially digital ones.\n\nC) ❌\nEN: Wrong. The correct answer is D: Help residents free of charge with everyday administrative procedures, close to home. France services brings several administrations together locally, with staff to help with procedures, especially digital ones.\n\nD) ✅\nEN: Correct! France services brings several administrations together locally, with staff to help with procedures, especially digital ones."
+ "id": "ir0115",
+ "type": "carte resident",
+ "category": "Institutions",
+ "difficulté": "simple",
+ "typeQuestion": "question simulée",
+ "question": "Dans chaque département français, un haut fonctionnaire nommé par le gouvernement représente l'État et veille à l'application des lois. Qui est ce représentant de l'État dans le département ?",
+ "options": [
+  "Le maire de la plus grande ville",
+  "Le président du conseil départemental",
+  "Le député le plus âgé",
+  "Le préfet"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Le maire de la plus grande ville\nFR : Faux. La bonne réponse est D : Le préfet. Le préfet, nommé par le gouvernement, représente l'État dans le département ; il veille à l'ordre public et à l'application des lois.\n中：错误。正确答案是D：省长。省长由政府任命，代表国家在省内行事；他负责维护公共秩序和法律的执行。\n\n❌ B. Le président du conseil départemental\nFR : Faux. La bonne réponse est D : Le préfet. Le préfet, nommé par le gouvernement, représente l'État dans le département ; il veille à l'ordre public et à l'application des lois.\n中：错误。正确答案是D：省长。省长由政府任命，代表国家在省内行事；他负责维护公共秩序和法律的执行。\n\n❌ C. Le député le plus âgé\nFR : Faux. La bonne réponse est D : Le préfet. Le préfet, nommé par le gouvernement, représente l'État dans le département ; il veille à l'ordre public et à l'application des lois.\n中：错误。正确答案是D：省长。省长由政府任命，代表国家在省内行事；他负责维护公共秩序和法律的执行。\n\n✅ D. Le préfet\nFR : Correct ! Le préfet, nommé par le gouvernement, représente l'État dans le département ; il veille à l'ordre public et à l'application des lois.\n中：正确！省长由政府任命，代表国家在省内行事；他负责维护公共秩序和法律的执行。",
+ "question_zh": "在法国每个省，都有一位由政府任命的高级官员代表国家并监督法律的执行。这位国家在省里的代表是谁？",
+ "question_en": "In each French department, a senior official appointed by the government represents the state and ensures laws are applied. Who is this representative of the state in the department?",
+ "options_zh": [
+  "最大城市的市长",
+  "省议会主席",
+  "年纪最大的议员",
+  "省长"
+ ],
+ "options_en": [
+  "The mayor of the largest town",
+  "The president of the departmental council",
+  "The oldest member of parliament",
+  "The prefect"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The prefect. The prefect, appointed by the government, represents the state in the department; he is responsible for public order and applying the law.\n\nB) ❌\nEN: Wrong. The correct answer is D: The prefect. The prefect, appointed by the government, represents the state in the department; he is responsible for public order and applying the law.\n\nC) ❌\nEN: Wrong. The correct answer is D: The prefect. The prefect, appointed by the government, represents the state in the department; he is responsible for public order and applying the law.\n\nD) ✅\nEN: Correct! The prefect, appointed by the government, represents the state in the department; he is responsible for public order and applying the law."
 },
 {
   "id": "ir0116",
@@ -6796,66 +6796,66 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: 115, the Samu social. 115 is the emergency number for homeless people, to request shelter and be directed to social services.\n\nB) ❌\nEN: Wrong. The correct answer is C: 115, the Samu social. 115 is the emergency number for homeless people, to request shelter and be directed to social services.\n\nC) ✅\nEN: Correct! 115 is the emergency number for homeless people, to request shelter and be directed to social services.\n\nD) ❌\nEN: Wrong. The correct answer is C: 115, the Samu social. 115 is the emergency number for homeless people, to request shelter and be directed to social services."
 },
 {
-  "id": "ir0118",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Le numéro d'urgence 114 existe en plus des numéros 15, 17 et 18, mais il ne fonctionne pas comme les autres. À quelles personnes ce numéro est-il réservé, et comment peut-on l'utiliser ?",
-  "options": [
-    "Aux appels depuis l'étranger",
-    "Aux personnes sourdes ou malentendantes, par SMS, tchat ou visiophonie",
-    "Aux urgences en mer",
-    "Aux enfants disparus"
-  ],
-  "answer": 1,
-  "explanation": "❌ A. Aux appels depuis l'étranger\nFR : Faux. La bonne réponse est B : Aux personnes sourdes ou malentendantes, par SMS, tchat ou visiophonie. Le 114 est le numéro d'appel d'urgence national, gratuit et permanent, accessible aux personnes sourdes et malentendantes.\n中：错误。正确答案是B：聋人或听障人士，通过短信、聊天或视频电话。114 是全国紧急号码，免费全天候，供聋人和听障人士使用。\n\n✅ B. Aux personnes sourdes ou malentendantes, par SMS, tchat ou visiophonie\nFR : Correct ! Le 114 est le numéro d'appel d'urgence national, gratuit et permanent, accessible aux personnes sourdes et malentendantes.\n中：正确！114 是全国紧急号码，免费全天候，供聋人和听障人士使用。\n\n❌ C. Aux urgences en mer\nFR : Faux. La bonne réponse est B : Aux personnes sourdes ou malentendantes, par SMS, tchat ou visiophonie. Le 114 est le numéro d'appel d'urgence national, gratuit et permanent, accessible aux personnes sourdes et malentendantes.\n中：错误。正确答案是B：聋人或听障人士，通过短信、聊天或视频电话。114 是全国紧急号码，免费全天候，供聋人和听障人士使用。\n\n❌ D. Aux enfants disparus\nFR : Faux. La bonne réponse est B : Aux personnes sourdes ou malentendantes, par SMS, tchat ou visiophonie. Le 114 est le numéro d'appel d'urgence national, gratuit et permanent, accessible aux personnes sourdes et malentendantes.\n中：错误。正确答案是B：聋人或听障人士，通过短信、聊天或视频电话。114 是全国紧急号码，免费全天候，供聋人和听障人士使用。",
-  "question_zh": "紧急号码114与15、17、18并存，但它的使用方式与其他号码不同。这个号码是为哪些人保留的，可以如何使用？",
-  "question_en": "The emergency number 114 exists alongside 15, 17 and 18, but it does not work like the others. Which people is this number reserved for, and how can it be used?",
-  "options_zh": [
-    "境外来电",
-    "聋人或听障人士，通过短信、聊天或视频电话",
-    "海上急救",
-    "失踪儿童"
-  ],
-  "options_en": [
-    "Calls from abroad",
-    "Deaf or hard-of-hearing people, by SMS, chat or video call",
-    "Emergencies at sea",
-    "Missing children"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Deaf or hard-of-hearing people, by SMS, chat or video call. 114 is the national emergency number, free and permanent, accessible to deaf and hard-of-hearing people.\n\nB) ✅\nEN: Correct! 114 is the national emergency number, free and permanent, accessible to deaf and hard-of-hearing people.\n\nC) ❌\nEN: Wrong. The correct answer is B: Deaf or hard-of-hearing people, by SMS, chat or video call. 114 is the national emergency number, free and permanent, accessible to deaf and hard-of-hearing people.\n\nD) ❌\nEN: Wrong. The correct answer is B: Deaf or hard-of-hearing people, by SMS, chat or video call. 114 is the national emergency number, free and permanent, accessible to deaf and hard-of-hearing people."
+ "id": "ir0118",
+ "type": "carte resident",
+ "category": "S'installer et résider en France",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Monsieur Z est témoin d'un malaise grave dans la rue : une personne est inconsciente et a besoin d'une aide médicale urgente. Quel numéro d'urgence permet d'appeler le SAMU ?",
+ "options": [
+  "Le 17",
+  "Le 15",
+  "Le 18",
+  "Le 3919"
+ ],
+ "answer": 1,
+ "explanation": "❌ A. Le 17\nFR : Faux. La bonne réponse est B : Le 15. Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是B：15。15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。\n\n✅ B. Le 15\nFR : Correct ! Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：正确！15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。\n\n❌ C. Le 18\nFR : Faux. La bonne réponse est B : Le 15. Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是B：15。15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。\n\n❌ D. Le 3919\nFR : Faux. La bonne réponse est B : Le 15. Le 15 est le numéro du SAMU pour les urgences médicales ; le 17 est la police, le 18 les pompiers, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是B：15。15是急救中心（SAMU）的医疗急救号码；17是警察，18是消防员，112在全欧洲也通用。",
+ "question_zh": "Z先生在街上目睹有人严重不适：一个人昏迷了，需要紧急医疗救助。哪个紧急号码可以呼叫急救中心（SAMU）？",
+ "question_en": "Mr Z witnesses a serious medical emergency in the street: a person is unconscious and needs urgent medical help. Which emergency number reaches the SAMU ambulance service?",
+ "options_zh": [
+  "17",
+  "15",
+  "18",
+  "3919"
+ ],
+ "options_en": [
+  "17",
+  "15",
+  "18",
+  "3919"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: 15. 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe.\n\nB) ✅\nEN: Correct! 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe.\n\nC) ❌\nEN: Wrong. The correct answer is B: 15. 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe.\n\nD) ❌\nEN: Wrong. The correct answer is B: 15. 15 is the SAMU number for medical emergencies; 17 is the police, 18 the fire brigade, and 112 also works across Europe."
 },
 {
-  "id": "ir0119",
-  "type": "carte resident",
-  "category": "S'installer et résider en France",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Depuis 2021, la France a mis en place un numéro national unique, le 3114, accessible gratuitement jour et nuit. Dans quelle situation ce numéro doit-il être appelé ?",
-  "options": [
-    "Des pharmacies de garde",
-    "De la SNCF",
-    "Des impôts",
-    "De prévention du suicide, gratuit et accessible 24 h/24"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Des pharmacies de garde\nFR : Faux. La bonne réponse est D : De prévention du suicide, gratuit et accessible 24 h/24. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：预防自杀，免费全天候。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n❌ B. De la SNCF\nFR : Faux. La bonne réponse est D : De prévention du suicide, gratuit et accessible 24 h/24. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：预防自杀，免费全天候。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n❌ C. Des impôts\nFR : Faux. La bonne réponse est D : De prévention du suicide, gratuit et accessible 24 h/24. Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：错误。正确答案是D：预防自杀，免费全天候。3114 让心理困扰者可随时免费与心理健康专业人员交流。\n\n✅ D. De prévention du suicide, gratuit et accessible 24 h/24\nFR : Correct ! Le 3114 permet aux personnes en détresse psychologique d'échanger avec des professionnels de santé mentale, gratuitement et à toute heure.\n中：正确！3114 让心理困扰者可随时免费与心理健康专业人员交流。",
-  "question_zh": "自2021年起，法国设立了一个全国统一号码3114，昼夜免费拨打。在什么情况下应该拨打这个号码？",
-  "question_en": "Since 2021, France has had a single national number, 3114, available free of charge day and night. In what situation should this number be called?",
-  "options_zh": [
-    "值班药房",
-    "法国铁路",
-    "税务",
-    "预防自杀，免费全天候"
-  ],
-  "options_en": [
-    "On-duty pharmacies",
-    "SNCF railways",
-    "Taxes",
-    "Suicide prevention, free and available 24/7"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Suicide prevention, free and available 24/7. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nB) ❌\nEN: Wrong. The correct answer is D: Suicide prevention, free and available 24/7. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nC) ❌\nEN: Wrong. The correct answer is D: Suicide prevention, free and available 24/7. 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time.\n\nD) ✅\nEN: Correct! 3114 lets people in psychological distress talk to mental health professionals, free of charge at any time."
+ "id": "ir0119",
+ "type": "carte resident",
+ "category": "S'installer et résider en France",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Un incendie se déclare dans l'immeuble de Madame X et la fumée envahit l'escalier ; il faut appeler les secours très vite. Quel numéro d'urgence permet d'appeler les pompiers ?",
+ "options": [
+  "Le 15",
+  "Le 17",
+  "Le 3919",
+  "Le 18"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Le 15\nFR : Faux. La bonne réponse est D : Le 18. Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是D：18。18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。\n\n❌ B. Le 17\nFR : Faux. La bonne réponse est D : Le 18. Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是D：18。18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。\n\n❌ C. Le 3919\nFR : Faux. La bonne réponse est D : Le 18. Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：错误。正确答案是D：18。18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。\n\n✅ D. Le 18\nFR : Correct ! Le 18 est le numéro des pompiers pour les incendies et les secours urgents ; le 15 est le SAMU, le 17 la police, et le 112 fonctionne aussi dans toute l'Europe.\n中：正确！18是消防员的号码，用于火灾和紧急救援；15是急救中心，17是警察，112在全欧洲也通用。",
+ "question_zh": "X女士住的大楼起火了，烟雾弥漫楼梯间；必须尽快呼叫救援。哪个紧急号码可以呼叫消防员？",
+ "question_en": "A fire breaks out in Mrs X's building and smoke fills the staircase; help must be called very quickly. Which emergency number reaches the fire brigade?",
+ "options_zh": [
+  "15",
+  "17",
+  "3919",
+  "18"
+ ],
+ "options_en": [
+  "15",
+  "17",
+  "3919",
+  "18"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: 18. 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe.\n\nB) ❌\nEN: Wrong. The correct answer is D: 18. 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe.\n\nC) ❌\nEN: Wrong. The correct answer is D: 18. 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe.\n\nD) ✅\nEN: Correct! 18 is the fire brigade number for fires and urgent rescue; 15 is the SAMU, 17 the police, and 112 also works across Europe."
 },
 {
   "id": "ap0090",
@@ -6889,66 +6889,66 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Reporting a child in danger or at risk, free of charge and anonymously. 119 is available 24/7 free of charge; the call does not appear on the phone bill.\n\nB) ❌\nEN: Wrong. The correct answer is C: Reporting a child in danger or at risk, free of charge and anonymously. 119 is available 24/7 free of charge; the call does not appear on the phone bill.\n\nC) ✅\nEN: Correct! 119 is available 24/7 free of charge; the call does not appear on the phone bill.\n\nD) ❌\nEN: Wrong. The correct answer is C: Reporting a child in danger or at risk, free of charge and anonymously. 119 is available 24/7 free of charge; the call does not appear on the phone bill."
 },
 {
-  "id": "so0090",
-  "type": "carte resident",
-  "category": "Accès aux soins",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "En France, la loi encadre le don d'organes après le décès, et chaque personne peut exprimer son choix de son vivant. Que prévoit la loi pour les personnes qui n'ont rien dit ?",
-  "options": [
-    "Chacun est présumé donneur, sauf inscription au registre national des refus",
-    "Il faut obligatoirement une carte de donneur",
-    "Seuls les médecins peuvent décider",
-    "Le don est interdit"
-  ],
-  "answer": 0,
-  "explanation": "✅ A. Chacun est présumé donneur, sauf inscription au registre national des refus\nFR : Correct ! La loi repose sur le consentement présumé : pour refuser, il faut s'inscrire au registre national des refus ou informer ses proches.\n中：正确！法律基于推定同意：拒绝须登记在全国拒绝登记册或告知亲属。\n\n❌ B. Il faut obligatoirement une carte de donneur\nFR : Faux. La bonne réponse est A : Chacun est présumé donneur, sauf inscription au registre national des refus. La loi repose sur le consentement présumé : pour refuser, il faut s'inscrire au registre national des refus ou informer ses proches.\n中：错误。正确答案是A：除非登记在全国拒绝登记册，否则推定人人同意捐献。法律基于推定同意：拒绝须登记在全国拒绝登记册或告知亲属。\n\n❌ C. Seuls les médecins peuvent décider\nFR : Faux. La bonne réponse est A : Chacun est présumé donneur, sauf inscription au registre national des refus. La loi repose sur le consentement présumé : pour refuser, il faut s'inscrire au registre national des refus ou informer ses proches.\n中：错误。正确答案是A：除非登记在全国拒绝登记册，否则推定人人同意捐献。法律基于推定同意：拒绝须登记在全国拒绝登记册或告知亲属。\n\n❌ D. Le don est interdit\nFR : Faux. La bonne réponse est A : Chacun est présumé donneur, sauf inscription au registre national des refus. La loi repose sur le consentement présumé : pour refuser, il faut s'inscrire au registre national des refus ou informer ses proches.\n中：错误。正确答案是A：除非登记在全国拒绝登记册，否则推定人人同意捐献。法律基于推定同意：拒绝须登记在全国拒绝登记册或告知亲属。",
-  "question_zh": "在法国，法律规范死后器官捐献，每个人都可以在生前表达自己的选择。对于什么都没说的人，法律如何规定？",
-  "question_en": "In France, the law governs organ donation after death, and everyone can express their choice during their lifetime. What does the law provide for people who have said nothing?",
-  "options_zh": [
-    "除非登记在全国拒绝登记册，否则推定人人同意捐献",
-    "必须有捐献者卡",
-    "只有医生能决定",
-    "禁止捐献"
-  ],
-  "options_en": [
-    "Everyone is presumed to be a donor, unless registered on the national refusal register",
-    "A donor card is compulsory",
-    "Only doctors can decide",
-    "Donation is prohibited"
-  ],
-  "explanation_en": "A) ✅\nEN: Correct! The law is based on presumed consent: to refuse, you must register on the national refusal register or tell your relatives.\n\nB) ❌\nEN: Wrong. The correct answer is A: Everyone is presumed to be a donor, unless registered on the national refusal register. The law is based on presumed consent: to refuse, you must register on the national refusal register or tell your relatives.\n\nC) ❌\nEN: Wrong. The correct answer is A: Everyone is presumed to be a donor, unless registered on the national refusal register. The law is based on presumed consent: to refuse, you must register on the national refusal register or tell your relatives.\n\nD) ❌\nEN: Wrong. The correct answer is A: Everyone is presumed to be a donor, unless registered on the national refusal register. The law is based on presumed consent: to refuse, you must register on the national refusal register or tell your relatives."
+ "id": "so0090",
+ "type": "carte resident",
+ "category": "Accès aux soins",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Madame Y, âgée de 17 ans, souhaite une contraception mais elle craint que ses parents soient informés de sa démarche. À qui la contraception est-elle accessible en France ?",
+ "options": [
+  "À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification",
+  "Uniquement aux femmes mariées",
+  "Uniquement aux personnes de plus de 25 ans",
+  "Uniquement avec l'accord écrit des parents"
+ ],
+ "answer": 0,
+ "explanation": "✅ A. À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification\nFR : Correct ! La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：正确！避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。\n\n❌ B. Uniquement aux femmes mariées\nFR : Faux. La bonne réponse est A : À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification. La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：错误。正确答案是A：所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密。避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。\n\n❌ C. Uniquement aux personnes de plus de 25 ans\nFR : Faux. La bonne réponse est A : À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification. La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：错误。正确答案是A：所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密。避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。\n\n❌ D. Uniquement avec l'accord écrit des parents\nFR : Faux. La bonne réponse est A : À toutes les personnes qui le souhaitent, y compris les mineures, gratuitement et de façon confidentielle dans les centres de planification. La contraception est accessible à toutes et tous ; pour les mineures, elle est gratuite et confidentielle, notamment dans les centres de planification familiale.\n中：错误。正确答案是A：所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密。避孕对所有人开放；对未成年女性，在计划生育中心等地免费且保密。",
+ "question_zh": "17岁的Y女士想要避孕，但担心父母会知道。在法国，避孕对哪些人开放？",
+ "question_en": "Mrs Y, aged 17, wants contraception but fears her parents will be told. Who can access contraception in France?",
+ "options_zh": [
+  "所有希望避孕的人，包括未成年女性，在计划生育中心免费且保密",
+  "只对已婚女性",
+  "只对25岁以上的人",
+  "必须有父母书面同意"
+ ],
+ "options_en": [
+  "Anyone who wishes, including minors, free of charge and confidentially in family planning centres",
+  "Only married women",
+  "Only people over 25",
+  "Only with parents' written agreement"
+ ],
+ "explanation_en": "A) ✅\nEN: Correct! Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres.\n\nB) ❌\nEN: Wrong. The correct answer is A: Anyone who wishes, including minors, free of charge and confidentially in family planning centres. Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres.\n\nC) ❌\nEN: Wrong. The correct answer is A: Anyone who wishes, including minors, free of charge and confidentially in family planning centres. Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres.\n\nD) ❌\nEN: Wrong. The correct answer is A: Anyone who wishes, including minors, free of charge and confidentially in family planning centres. Contraception is available to everyone; for minors it is free and confidential, notably in family planning centres."
 },
 {
-  "id": "so0091",
-  "type": "carte resident",
-  "category": "Accès aux soins",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Pour lutter contre le cancer du sein, la France organise un dépistage gratuit pour les femmes d'un certain âge. Quelles femmes sont concernées par ce dépistage organisé, et à quel rythme ?",
-  "options": [
-    "De 20 à 30 ans, tous les ans",
-    "De plus de 80 ans uniquement",
-    "Uniquement en cas de douleur",
-    "De 50 à 74 ans, avec une mammographie tous les 2 ans"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. De 20 à 30 ans, tous les ans\nFR : Faux. La bonne réponse est D : De 50 à 74 ans, avec une mammographie tous les 2 ans. Les femmes de 50 à 74 ans sont invitées tous les 2 ans à une mammographie de dépistage, prise en charge à 100 % par l'Assurance maladie.\n中：错误。正确答案是D：50 至 74 岁，每 2 年一次乳房 X 光。50 至 74 岁女性每 2 年受邀做筛查乳房 X 光，医保全额承担。\n\n❌ B. De plus de 80 ans uniquement\nFR : Faux. La bonne réponse est D : De 50 à 74 ans, avec une mammographie tous les 2 ans. Les femmes de 50 à 74 ans sont invitées tous les 2 ans à une mammographie de dépistage, prise en charge à 100 % par l'Assurance maladie.\n中：错误。正确答案是D：50 至 74 岁，每 2 年一次乳房 X 光。50 至 74 岁女性每 2 年受邀做筛查乳房 X 光，医保全额承担。\n\n❌ C. Uniquement en cas de douleur\nFR : Faux. La bonne réponse est D : De 50 à 74 ans, avec une mammographie tous les 2 ans. Les femmes de 50 à 74 ans sont invitées tous les 2 ans à une mammographie de dépistage, prise en charge à 100 % par l'Assurance maladie.\n中：错误。正确答案是D：50 至 74 岁，每 2 年一次乳房 X 光。50 至 74 岁女性每 2 年受邀做筛查乳房 X 光，医保全额承担。\n\n✅ D. De 50 à 74 ans, avec une mammographie tous les 2 ans\nFR : Correct ! Les femmes de 50 à 74 ans sont invitées tous les 2 ans à une mammographie de dépistage, prise en charge à 100 % par l'Assurance maladie.\n中：正确！50 至 74 岁女性每 2 年受邀做筛查乳房 X 光，医保全额承担。",
-  "question_zh": "为防治乳腺癌，法国为特定年龄段的女性组织免费筛查。哪些女性属于这项有组织筛查的对象，频率如何？",
-  "question_en": "To fight breast cancer, France organises free screening for women of a certain age. Which women are covered by this organised screening, and how often?",
-  "options_zh": [
-    "20 至 30 岁，每年一次",
-    "仅 80 岁以上",
-    "仅疼痛时",
-    "50 至 74 岁，每 2 年一次乳房 X 光"
-  ],
-  "options_en": [
-    "Aged 20 to 30, every year",
-    "Over 80 only",
-    "Only in case of pain",
-    "Aged 50 to 74, with a mammogram every 2 years"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Aged 50 to 74, with a mammogram every 2 years. Women aged 50 to 74 are invited every 2 years for a screening mammogram, covered 100% by health insurance.\n\nB) ❌\nEN: Wrong. The correct answer is D: Aged 50 to 74, with a mammogram every 2 years. Women aged 50 to 74 are invited every 2 years for a screening mammogram, covered 100% by health insurance.\n\nC) ❌\nEN: Wrong. The correct answer is D: Aged 50 to 74, with a mammogram every 2 years. Women aged 50 to 74 are invited every 2 years for a screening mammogram, covered 100% by health insurance.\n\nD) ✅\nEN: Correct! Women aged 50 to 74 are invited every 2 years for a screening mammogram, covered 100% by health insurance."
+ "id": "so0091",
+ "type": "carte resident",
+ "category": "Accès aux soins",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Monsieur X consulte un médecin et lui confie des informations personnelles sur sa santé, qu'il ne veut pas voir divulguées à son employeur. Que prévoit le principe de confidentialité dans le domaine de la santé ?",
+ "options": [
+  "Le médecin peut tout raconter à l'employeur du patient",
+  "Les informations de santé sont publiques",
+  "Seule la famille peut décider de divulguer les informations",
+  "Les informations de santé du patient ne doivent pas être divulguées sans son accord, sauf exceptions prévues par la loi"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Le médecin peut tout raconter à l'employeur du patient\nFR : Faux. La bonne réponse est D : Les informations de santé du patient ne doivent pas être divulguées sans son accord, sauf exceptions prévues par la loi. Le secret médical protège les informations de santé du patient : les professionnels de santé ne peuvent pas les divulguer sans son accord, sauf exceptions légales limitées.\n中：错误。正确答案是D：病人的健康信息未经其同意不得透露，法律规定的例外除外。医疗保密保护病人的健康信息：医护人员未经病人同意不得透露，法律规定的有限例外除外。\n\n❌ B. Les informations de santé sont publiques\nFR : Faux. La bonne réponse est D : Les informations de santé du patient ne doivent pas être divulguées sans son accord, sauf exceptions prévues par la loi. Le secret médical protège les informations de santé du patient : les professionnels de santé ne peuvent pas les divulguer sans son accord, sauf exceptions légales limitées.\n中：错误。正确答案是D：病人的健康信息未经其同意不得透露，法律规定的例外除外。医疗保密保护病人的健康信息：医护人员未经病人同意不得透露，法律规定的有限例外除外。\n\n❌ C. Seule la famille peut décider de divulguer les informations\nFR : Faux. La bonne réponse est D : Les informations de santé du patient ne doivent pas être divulguées sans son accord, sauf exceptions prévues par la loi. Le secret médical protège les informations de santé du patient : les professionnels de santé ne peuvent pas les divulguer sans son accord, sauf exceptions légales limitées.\n中：错误。正确答案是D：病人的健康信息未经其同意不得透露，法律规定的例外除外。医疗保密保护病人的健康信息：医护人员未经病人同意不得透露，法律规定的有限例外除外。\n\n✅ D. Les informations de santé du patient ne doivent pas être divulguées sans son accord, sauf exceptions prévues par la loi\nFR : Correct ! Le secret médical protège les informations de santé du patient : les professionnels de santé ne peuvent pas les divulguer sans son accord, sauf exceptions légales limitées.\n中：正确！医疗保密保护病人的健康信息：医护人员未经病人同意不得透露，法律规定的有限例外除外。",
+ "question_zh": "X先生看医生时告诉了医生一些个人健康信息，不希望这些信息被透露给雇主。医疗领域的保密原则有什么规定？",
+ "question_en": "Mr X sees a doctor and shares personal health information that he does not want disclosed to his employer. What does the principle of confidentiality in healthcare provide?",
+ "options_zh": [
+  "医生可以把一切都告诉病人的雇主",
+  "健康信息是公开的",
+  "只有家人能决定是否透露信息",
+  "病人的健康信息未经其同意不得透露，法律规定的例外除外"
+ ],
+ "options_en": [
+  "The doctor may tell the patient's employer everything",
+  "Health information is public",
+  "Only the family may decide to disclose information",
+  "A patient's health information must not be disclosed without their agreement, except where the law provides otherwise"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: A patient's health information must not be disclosed without their agreement, except where the law provides otherwise. Medical secrecy protects a patient's health information: health professionals may not disclose it without their agreement, except for limited legal exceptions.\n\nB) ❌\nEN: Wrong. The correct answer is D: A patient's health information must not be disclosed without their agreement, except where the law provides otherwise. Medical secrecy protects a patient's health information: health professionals may not disclose it without their agreement, except for limited legal exceptions.\n\nC) ❌\nEN: Wrong. The correct answer is D: A patient's health information must not be disclosed without their agreement, except where the law provides otherwise. Medical secrecy protects a patient's health information: health professionals may not disclose it without their agreement, except for limited legal exceptions.\n\nD) ✅\nEN: Correct! Medical secrecy protects a patient's health information: health professionals may not disclose it without their agreement, except for limited legal exceptions."
 },
 {
   "id": "so0092",
@@ -6982,35 +6982,35 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: So that the health insurance rights recorded on the card stay up to date and reimbursements are correct. Updating at a pharmacy or terminal refreshes rights (change of situation, top-up insurance…) and avoids reimbursement delays.\n\nB) ❌\nEN: Wrong. The correct answer is C: So that the health insurance rights recorded on the card stay up to date and reimbursements are correct. Updating at a pharmacy or terminal refreshes rights (change of situation, top-up insurance…) and avoids reimbursement delays.\n\nC) ✅\nEN: Correct! Updating at a pharmacy or terminal refreshes rights (change of situation, top-up insurance…) and avoids reimbursement delays.\n\nD) ❌\nEN: Wrong. The correct answer is C: So that the health insurance rights recorded on the card stay up to date and reimbursements are correct. Updating at a pharmacy or terminal refreshes rights (change of situation, top-up insurance…) and avoids reimbursement delays."
 },
 {
-  "id": "so0093",
-  "type": "carte resident",
-  "category": "Accès aux soins",
-  "difficulté": "difficile",
-  "typeQuestion": "question simulée",
-  "question": "Quand on va chez le médecin en France, l'Assurance maladie rembourse une partie des frais, mais pas toujours la totalité. Qu'est-ce que le « ticket modérateur » dans ce système ?",
-  "options": [
-    "Le prix d'un ticket de transport",
-    "Une amende de l'hôpital",
-    "Le tarif d'une consultation d'urgence",
-    "La part des frais de santé qui reste à la charge du patient après le remboursement de l'Assurance maladie"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. Le prix d'un ticket de transport\nFR : Faux. La bonne réponse est D : La part des frais de santé qui reste à la charge du patient après le remboursement de l'Assurance maladie. Le ticket modérateur peut être couvert par une complémentaire santé (mutuelle) ; il est supprimé dans certains cas, par exemple une affection de longue durée.\n中：错误。正确答案是D：医保报销后由患者承担的那部分医疗费用。自付部分可由补充医疗保险承担；某些情况免除，如长期疾病。\n\n❌ B. Une amende de l'hôpital\nFR : Faux. La bonne réponse est D : La part des frais de santé qui reste à la charge du patient après le remboursement de l'Assurance maladie. Le ticket modérateur peut être couvert par une complémentaire santé (mutuelle) ; il est supprimé dans certains cas, par exemple une affection de longue durée.\n中：错误。正确答案是D：医保报销后由患者承担的那部分医疗费用。自付部分可由补充医疗保险承担；某些情况免除，如长期疾病。\n\n❌ C. Le tarif d'une consultation d'urgence\nFR : Faux. La bonne réponse est D : La part des frais de santé qui reste à la charge du patient après le remboursement de l'Assurance maladie. Le ticket modérateur peut être couvert par une complémentaire santé (mutuelle) ; il est supprimé dans certains cas, par exemple une affection de longue durée.\n中：错误。正确答案是D：医保报销后由患者承担的那部分医疗费用。自付部分可由补充医疗保险承担；某些情况免除，如长期疾病。\n\n✅ D. La part des frais de santé qui reste à la charge du patient après le remboursement de l'Assurance maladie\nFR : Correct ! Le ticket modérateur peut être couvert par une complémentaire santé (mutuelle) ; il est supprimé dans certains cas, par exemple une affection de longue durée.\n中：正确！自付部分可由补充医疗保险承担；某些情况免除，如长期疾病。",
-  "question_zh": "在法国看医生时，医疗保险报销一部分费用，但不总是全额。在这个体系中，“自付部分”（ticket modérateur）是什么？",
-  "question_en": "When you go to the doctor in France, health insurance reimburses part of the cost, but not always all of it. What is the 'ticket modérateur' in this system?",
-  "options_zh": [
-    "交通票价格",
-    "医院罚款",
-    "急诊费用",
-    "医保报销后由患者承担的那部分医疗费用"
-  ],
-  "options_en": [
-    "The price of a transport ticket",
-    "A hospital fine",
-    "The price of an emergency consultation",
-    "The share of health costs left to the patient after health insurance reimbursement"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The share of health costs left to the patient after health insurance reimbursement. The ticket modérateur can be covered by top-up insurance; it is waived in some cases, e.g. long-term illness.\n\nB) ❌\nEN: Wrong. The correct answer is D: The share of health costs left to the patient after health insurance reimbursement. The ticket modérateur can be covered by top-up insurance; it is waived in some cases, e.g. long-term illness.\n\nC) ❌\nEN: Wrong. The correct answer is D: The share of health costs left to the patient after health insurance reimbursement. The ticket modérateur can be covered by top-up insurance; it is waived in some cases, e.g. long-term illness.\n\nD) ✅\nEN: Correct! The ticket modérateur can be covered by top-up insurance; it is waived in some cases, e.g. long-term illness."
+ "id": "so0093",
+ "type": "carte resident",
+ "category": "Accès aux soins",
+ "difficulté": "difficile",
+ "typeQuestion": "question simulée",
+ "question": "Madame Z a payé une consultation chez le médecin et elle veut être remboursée d'une partie de ses frais de santé. Auprès de quel organisme doit-elle demander ce remboursement ?",
+ "options": [
+  "Auprès de la mairie de sa commune",
+  "Auprès de son employeur",
+  "Auprès de la préfecture",
+  "Auprès de sa caisse d'Assurance maladie"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Auprès de la mairie de sa commune\nFR : Faux. La bonne réponse est D : Auprès de sa caisse d'Assurance maladie. C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：错误。正确答案是D：她的医疗保险机构。医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。\n\n❌ B. Auprès de son employeur\nFR : Faux. La bonne réponse est D : Auprès de sa caisse d'Assurance maladie. C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：错误。正确答案是D：她的医疗保险机构。医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。\n\n❌ C. Auprès de la préfecture\nFR : Faux. La bonne réponse est D : Auprès de sa caisse d'Assurance maladie. C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：错误。正确答案是D：她的医疗保险机构。医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。\n\n✅ D. Auprès de sa caisse d'Assurance maladie\nFR : Correct ! C'est la caisse d'Assurance maladie (CPAM pour le régime général) qui rembourse les frais de santé, en principe 70 % d'une consultation chez le médecin traitant.\n中：正确！医疗保险机构（普通制度为CPAM）负责报销医疗费用，原则上报销主治医生诊费的70%。",
+ "question_zh": "Z女士付了看医生的费用，想报销一部分医疗费。她应该向哪个机构申请报销？",
+ "question_en": "Mrs Z has paid for a doctor's appointment and wants part of her health costs reimbursed. Which organisation should she ask for this reimbursement?",
+ "options_zh": [
+  "她所在市镇的市政府",
+  "她的雇主",
+  "省政府",
+  "她的医疗保险机构"
+ ],
+ "options_en": [
+  "Her local town hall",
+  "Her employer",
+  "The prefecture",
+  "Her health insurance fund"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Her health insurance fund. The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor.\n\nB) ❌\nEN: Wrong. The correct answer is D: Her health insurance fund. The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor.\n\nC) ❌\nEN: Wrong. The correct answer is D: Her health insurance fund. The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor.\n\nD) ✅\nEN: Correct! The health insurance fund (CPAM under the general scheme) reimburses health costs, in principle 70% of a consultation with the regular doctor."
 },
 {
   "id": "so0094",
@@ -7044,35 +7044,35 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: People aged 65 and over and vulnerable people. Flu vaccination is covered 100% for over-65s, at-risk people and pregnant women.\n\nB) ✅\nEN: Correct! Flu vaccination is covered 100% for over-65s, at-risk people and pregnant women.\n\nC) ❌\nEN: Wrong. The correct answer is B: People aged 65 and over and vulnerable people. Flu vaccination is covered 100% for over-65s, at-risk people and pregnant women.\n\nD) ❌\nEN: Wrong. The correct answer is B: People aged 65 and over and vulnerable people. Flu vaccination is covered 100% for over-65s, at-risk people and pregnant women."
 },
 {
-  "id": "so0095",
-  "type": "carte resident",
-  "category": "Accès aux soins",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Depuis 2022, chaque personne assurée en France dispose d'un service numérique appelé « Mon espace santé ». Qu'est-ce que ce service permet de faire ?",
-  "options": [
-    "Un site de vente de médicaments",
-    "Un réseau social de médecins",
-    "Le carnet de santé numérique personnel, pour stocker documents et informations de santé en sécurité",
-    "Le site des urgences"
-  ],
-  "answer": 2,
-  "explanation": "❌ A. Un site de vente de médicaments\nFR : Faux. La bonne réponse est C : Le carnet de santé numérique personnel, pour stocker documents et informations de santé en sécurité. Mon espace santé permet de conserver ordonnances, résultats d'examens et vaccinations, et de les partager avec les professionnels de santé choisis.\n中：错误。正确答案是C：个人数字健康档案，安全存放健康文件和信息。Mon espace santé 可保存处方、检查结果和疫苗记录，并与选定的医护人员分享。\n\n❌ B. Un réseau social de médecins\nFR : Faux. La bonne réponse est C : Le carnet de santé numérique personnel, pour stocker documents et informations de santé en sécurité. Mon espace santé permet de conserver ordonnances, résultats d'examens et vaccinations, et de les partager avec les professionnels de santé choisis.\n中：错误。正确答案是C：个人数字健康档案，安全存放健康文件和信息。Mon espace santé 可保存处方、检查结果和疫苗记录，并与选定的医护人员分享。\n\n✅ C. Le carnet de santé numérique personnel, pour stocker documents et informations de santé en sécurité\nFR : Correct ! Mon espace santé permet de conserver ordonnances, résultats d'examens et vaccinations, et de les partager avec les professionnels de santé choisis.\n中：正确！Mon espace santé 可保存处方、检查结果和疫苗记录，并与选定的医护人员分享。\n\n❌ D. Le site des urgences\nFR : Faux. La bonne réponse est C : Le carnet de santé numérique personnel, pour stocker documents et informations de santé en sécurité. Mon espace santé permet de conserver ordonnances, résultats d'examens et vaccinations, et de les partager avec les professionnels de santé choisis.\n中：错误。正确答案是C：个人数字健康档案，安全存放健康文件和信息。Mon espace santé 可保存处方、检查结果和疫苗记录，并与选定的医护人员分享。",
-  "question_zh": "自2022年起，法国每位参保人都有一个名为“我的健康空间”（Mon espace santé）的数字服务。这项服务能做什么？",
-  "question_en": "Since 2022, every insured person in France has had a digital service called 'Mon espace santé' (My health space). What does this service allow you to do?",
-  "options_zh": [
-    "药品销售网站",
-    "医生社交网络",
-    "个人数字健康档案，安全存放健康文件和信息",
-    "急救网站"
-  ],
-  "options_en": [
-    "A medicine sales website",
-    "A social network for doctors",
-    "The personal digital health record, to store health documents and information securely",
-    "The emergency services website"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The personal digital health record, to store health documents and information securely. Mon espace santé stores prescriptions, test results and vaccinations, and shares them with chosen health professionals.\n\nB) ❌\nEN: Wrong. The correct answer is C: The personal digital health record, to store health documents and information securely. Mon espace santé stores prescriptions, test results and vaccinations, and shares them with chosen health professionals.\n\nC) ✅\nEN: Correct! Mon espace santé stores prescriptions, test results and vaccinations, and shares them with chosen health professionals.\n\nD) ❌\nEN: Wrong. The correct answer is C: The personal digital health record, to store health documents and information securely. Mon espace santé stores prescriptions, test results and vaccinations, and shares them with chosen health professionals."
+ "id": "so0095",
+ "type": "carte resident",
+ "category": "Accès aux soins",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "À la pharmacie, on demande à Monsieur Y de présenter sa carte Vitale en même temps que son ordonnance. À quoi sert cette carte Vitale ?",
+ "options": [
+  "Elle sert de pièce d'identité pour voter",
+  "Elle permet de payer les médicaments sans argent",
+  "Elle transmet les informations nécessaires au remboursement des soins par l'Assurance maladie",
+  "Elle remplace le passeport pour voyager en Europe"
+ ],
+ "answer": 2,
+ "explanation": "❌ A. Elle sert de pièce d'identité pour voter\nFR : Faux. La bonne réponse est C : Elle transmet les informations nécessaires au remboursement des soins par l'Assurance maladie. La carte Vitale contient les informations d'Assurance maladie de l'assuré et permet la transmission électronique des feuilles de soins, pour un remboursement rapide.\n中：错误。正确答案是C：它传递医保报销治疗所需的信息。医保卡存有参保人的医疗保险信息，可电子传输治疗单据，实现快速报销。\n\n❌ B. Elle permet de payer les médicaments sans argent\nFR : Faux. La bonne réponse est C : Elle transmet les informations nécessaires au remboursement des soins par l'Assurance maladie. La carte Vitale contient les informations d'Assurance maladie de l'assuré et permet la transmission électronique des feuilles de soins, pour un remboursement rapide.\n中：错误。正确答案是C：它传递医保报销治疗所需的信息。医保卡存有参保人的医疗保险信息，可电子传输治疗单据，实现快速报销。\n\n✅ C. Elle transmet les informations nécessaires au remboursement des soins par l'Assurance maladie\nFR : Correct ! La carte Vitale contient les informations d'Assurance maladie de l'assuré et permet la transmission électronique des feuilles de soins, pour un remboursement rapide.\n中：正确！医保卡存有参保人的医疗保险信息，可电子传输治疗单据，实现快速报销。\n\n❌ D. Elle remplace le passeport pour voyager en Europe\nFR : Faux. La bonne réponse est C : Elle transmet les informations nécessaires au remboursement des soins par l'Assurance maladie. La carte Vitale contient les informations d'Assurance maladie de l'assuré et permet la transmission électronique des feuilles de soins, pour un remboursement rapide.\n中：错误。正确答案是C：它传递医保报销治疗所需的信息。医保卡存有参保人的医疗保险信息，可电子传输治疗单据，实现快速报销。",
+ "question_zh": "在药店，人们要求Y先生出示处方的同时出示医保卡。这张医保卡有什么用？",
+ "question_en": "At the pharmacy, Mr Y is asked to show his Vitale card together with his prescription. What is this Vitale card for?",
+ "options_zh": [
+  "它作为投票的身份证件",
+  "它可以不用钱买药",
+  "它传递医保报销治疗所需的信息",
+  "它替代护照在欧洲旅行"
+ ],
+ "options_en": [
+  "It serves as identity document for voting",
+  "It lets you pay for medicines without money",
+  "It transmits the information needed for health-insurance reimbursement of care",
+  "It replaces the passport for travelling in Europe"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: It transmits the information needed for health-insurance reimbursement of care. The Vitale card holds the insured person's health-insurance information and allows electronic transmission of treatment forms, for fast reimbursement.\n\nB) ❌\nEN: Wrong. The correct answer is C: It transmits the information needed for health-insurance reimbursement of care. The Vitale card holds the insured person's health-insurance information and allows electronic transmission of treatment forms, for fast reimbursement.\n\nC) ✅\nEN: Correct! The Vitale card holds the insured person's health-insurance information and allows electronic transmission of treatment forms, for fast reimbursement.\n\nD) ❌\nEN: Wrong. The correct answer is C: It transmits the information needed for health-insurance reimbursement of care. The Vitale card holds the insured person's health-insurance information and allows electronic transmission of treatment forms, for fast reimbursement."
 },
 {
   "id": "ap0091",
@@ -7137,66 +7137,66 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nB) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nC) ✅\nEN: Correct! The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources.\n\nD) ❌\nEN: Wrong. The correct answer is C: The family allowances fund (CAF), according to the number of children and resources. The CAF pays family allowances from the second dependent child, with an amount adjusted to household resources."
 },
 {
-  "id": "tr0104",
-  "type": "carte resident",
-  "category": "Travail",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "Madame Y est salariée et elle attend son premier enfant ; elle va bénéficier d'un congé maternité avant et après la naissance. Quelle est en principe la durée totale de ce congé pour un premier ou un deuxième enfant ?",
-  "options": [
-    "6 semaines",
-    "1 an",
-    "4 semaines",
-    "16 semaines"
-  ],
-  "answer": 3,
-  "explanation": "❌ A. 6 semaines\nFR : Faux. La bonne réponse est D : 16 semaines. Le congé maternité dure 16 semaines (6 avant et 10 après l'accouchement), davantage à partir du troisième enfant ou en cas de naissances multiples.\n中：错误。正确答案是D：16 周。产假 16 周（产前 6 周、产后 10 周），第三个孩子或多胎时更长。\n\n❌ B. 1 an\nFR : Faux. La bonne réponse est D : 16 semaines. Le congé maternité dure 16 semaines (6 avant et 10 après l'accouchement), davantage à partir du troisième enfant ou en cas de naissances multiples.\n中：错误。正确答案是D：16 周。产假 16 周（产前 6 周、产后 10 周），第三个孩子或多胎时更长。\n\n❌ C. 4 semaines\nFR : Faux. La bonne réponse est D : 16 semaines. Le congé maternité dure 16 semaines (6 avant et 10 après l'accouchement), davantage à partir du troisième enfant ou en cas de naissances multiples.\n中：错误。正确答案是D：16 周。产假 16 周（产前 6 周、产后 10 周），第三个孩子或多胎时更长。\n\n✅ D. 16 semaines\nFR : Correct ! Le congé maternité dure 16 semaines (6 avant et 10 après l'accouchement), davantage à partir du troisième enfant ou en cas de naissances multiples.\n中：正确！产假 16 周（产前 6 周、产后 10 周），第三个孩子或多胎时更长。",
-  "question_zh": "Y女士是一名雇员，怀着第一个孩子；她将在分娩前后享受产假。对于第一个或第二个孩子，这段产假原则上总共多长？",
-  "question_en": "Ms Y is an employee expecting her first child; she will take maternity leave before and after the birth. What is in principle the total length of this leave for a first or second child?",
-  "options_zh": [
-    "6 周",
-    "1 年",
-    "4 周",
-    "16 周"
-  ],
-  "options_en": [
-    "6 weeks",
-    "1 year",
-    "4 weeks",
-    "16 weeks"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: 16 weeks. Maternity leave lasts 16 weeks (6 before and 10 after birth), longer from the third child or for multiple births.\n\nB) ❌\nEN: Wrong. The correct answer is D: 16 weeks. Maternity leave lasts 16 weeks (6 before and 10 after birth), longer from the third child or for multiple births.\n\nC) ❌\nEN: Wrong. The correct answer is D: 16 weeks. Maternity leave lasts 16 weeks (6 before and 10 after birth), longer from the third child or for multiple births.\n\nD) ✅\nEN: Correct! Maternity leave lasts 16 weeks (6 before and 10 after birth), longer from the third child or for multiple births."
+ "id": "tr0104",
+ "type": "carte resident",
+ "category": "Travail",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Madame X et Monsieur Y viennent d'avoir un enfant et tous les deux travaillent comme salariés depuis plusieurs années. Qui peut demander un congé parental d'éducation pour s'occuper de leur enfant ?",
+ "options": [
+  "Uniquement la mère",
+  "Uniquement le père",
+  "Uniquement l'employeur peut le décider",
+  "Chaque parent salarié qui remplit les conditions, la mère comme le père"
+ ],
+ "answer": 3,
+ "explanation": "❌ A. Uniquement la mère\nFR : Faux. La bonne réponse est D : Chaque parent salarié qui remplit les conditions, la mère comme le père. Le congé parental d'éducation peut être pris par chaque parent salarié justifiant d'au moins un an d'ancienneté ; il permet de suspendre ou réduire son travail pour élever son enfant.\n中：错误。正确答案是D：每个符合条件的雇员父母，母亲和父亲都可以。育儿假可以由每个工龄至少一年的雇员父母申请，母亲父亲都可以；它允许暂停或减少工作来抚养孩子。\n\n❌ B. Uniquement le père\nFR : Faux. La bonne réponse est D : Chaque parent salarié qui remplit les conditions, la mère comme le père. Le congé parental d'éducation peut être pris par chaque parent salarié justifiant d'au moins un an d'ancienneté ; il permet de suspendre ou réduire son travail pour élever son enfant.\n中：错误。正确答案是D：每个符合条件的雇员父母，母亲和父亲都可以。育儿假可以由每个工龄至少一年的雇员父母申请，母亲父亲都可以；它允许暂停或减少工作来抚养孩子。\n\n❌ C. Uniquement l'employeur peut le décider\nFR : Faux. La bonne réponse est D : Chaque parent salarié qui remplit les conditions, la mère comme le père. Le congé parental d'éducation peut être pris par chaque parent salarié justifiant d'au moins un an d'ancienneté ; il permet de suspendre ou réduire son travail pour élever son enfant.\n中：错误。正确答案是D：每个符合条件的雇员父母，母亲和父亲都可以。育儿假可以由每个工龄至少一年的雇员父母申请，母亲父亲都可以；它允许暂停或减少工作来抚养孩子。\n\n✅ D. Chaque parent salarié qui remplit les conditions, la mère comme le père\nFR : Correct ! Le congé parental d'éducation peut être pris par chaque parent salarié justifiant d'au moins un an d'ancienneté ; il permet de suspendre ou réduire son travail pour élever son enfant.\n中：正确！育儿假可以由每个工龄至少一年的雇员父母申请，母亲父亲都可以；它允许暂停或减少工作来抚养孩子。",
+ "question_zh": "X女士和Y先生刚生了孩子，两人都已工作多年。谁可以申请育儿假来照顾孩子？",
+ "question_en": "Mrs X and Mr Y have just had a child and both have worked as employees for several years. Who can request parental leave to look after their child?",
+ "options_zh": [
+  "只有母亲",
+  "只有父亲",
+  "只有雇主能决定",
+  "每个符合条件的雇员父母，母亲和父亲都可以"
+ ],
+ "options_en": [
+  "Only the mother",
+  "Only the father",
+  "Only the employer can decide",
+  "Each employed parent who meets the conditions, mother or father"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Each employed parent who meets the conditions, mother or father. Parental leave can be taken by each employed parent with at least one year's service; it allows them to suspend or reduce work to raise their child.\n\nB) ❌\nEN: Wrong. The correct answer is D: Each employed parent who meets the conditions, mother or father. Parental leave can be taken by each employed parent with at least one year's service; it allows them to suspend or reduce work to raise their child.\n\nC) ❌\nEN: Wrong. The correct answer is D: Each employed parent who meets the conditions, mother or father. Parental leave can be taken by each employed parent with at least one year's service; it allows them to suspend or reduce work to raise their child.\n\nD) ✅\nEN: Correct! Parental leave can be taken by each employed parent with at least one year's service; it allows them to suspend or reduce work to raise their child."
 },
 {
-  "id": "ap0093",
-  "type": "carte resident",
-  "category": "Autorité parentale et système éducatif",
-  "difficulté": "moyen",
-  "typeQuestion": "question simulée",
-  "question": "En France, le recensement citoyen est une démarche obligatoire pour les jeunes Français, qui permet ensuite de participer à la Journée défense et citoyenneté. À quel âge et où ce recensement doit-il être fait ?",
-  "options": [
-    "À 18 ans, à la préfecture",
-    "À 21 ans, au commissariat",
-    "À 16 ans, à la mairie du domicile",
-    "Uniquement en cas de guerre"
-  ],
-  "answer": 2,
-  "explanation": "❌ A. À 18 ans, à la préfecture\nFR : Faux. La bonne réponse est C : À 16 ans, à la mairie du domicile. Le recensement à 16 ans permet la convocation à la journée défense et citoyenneté et l'inscription automatique sur les listes électorales à 18 ans.\n中：错误。正确答案是C：16 岁在住所地市政府。16 岁登记可被召参加国防与公民日，18 岁自动登记选民名单。\n\n❌ B. À 21 ans, au commissariat\nFR : Faux. La bonne réponse est C : À 16 ans, à la mairie du domicile. Le recensement à 16 ans permet la convocation à la journée défense et citoyenneté et l'inscription automatique sur les listes électorales à 18 ans.\n中：错误。正确答案是C：16 岁在住所地市政府。16 岁登记可被召参加国防与公民日，18 岁自动登记选民名单。\n\n✅ C. À 16 ans, à la mairie du domicile\nFR : Correct ! Le recensement à 16 ans permet la convocation à la journée défense et citoyenneté et l'inscription automatique sur les listes électorales à 18 ans.\n中：正确！16 岁登记可被召参加国防与公民日，18 岁自动登记选民名单。\n\n❌ D. Uniquement en cas de guerre\nFR : Faux. La bonne réponse est C : À 16 ans, à la mairie du domicile. Le recensement à 16 ans permet la convocation à la journée défense et citoyenneté et l'inscription automatique sur les listes électorales à 18 ans.\n中：错误。正确答案是C：16 岁在住所地市政府。16 岁登记可被召参加国防与公民日，18 岁自动登记选民名单。",
-  "question_zh": "在法国，公民登记（recensement citoyen）是法国年轻人必须办理的手续，之后才能参加国防与公民日。这项登记应在什么年龄、在哪里办理？",
-  "question_en": "In France, citizen registration (recensement citoyen) is a compulsory procedure for young French people, which then allows them to take part in the Defence and Citizenship Day. At what age and where must this registration be done?",
-  "options_zh": [
-    "18 岁在省政府",
-    "21 岁在警察局",
-    "16 岁在住所地市政府",
-    "仅战争时"
-  ],
-  "options_en": [
-    "At 18, at the prefecture",
-    "At 21, at the police station",
-    "At 16, at the town hall of residence",
-    "Only in wartime"
-  ],
-  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: At 16, at the town hall of residence. Registration at 16 leads to the defence and citizenship day and automatic electoral roll registration at 18.\n\nB) ❌\nEN: Wrong. The correct answer is C: At 16, at the town hall of residence. Registration at 16 leads to the defence and citizenship day and automatic electoral roll registration at 18.\n\nC) ✅\nEN: Correct! Registration at 16 leads to the defence and citizenship day and automatic electoral roll registration at 18.\n\nD) ❌\nEN: Wrong. The correct answer is C: At 16, at the town hall of residence. Registration at 16 leads to the defence and citizenship day and automatic electoral roll registration at 18."
+ "id": "ap0093",
+ "type": "carte resident",
+ "category": "Démocratie et droit de vote",
+ "difficulté": "moyen",
+ "typeQuestion": "question simulée",
+ "question": "Le fils de Madame Z fête son anniversaire et il se demande s'il peut enfin voter aux élections et signer seul un contrat. Quel est l'âge de la majorité en France ?",
+ "options": [
+  "16 ans",
+  "17 ans",
+  "18 ans",
+  "21 ans"
+ ],
+ "answer": 2,
+ "explanation": "❌ A. 16 ans\nFR : Faux. La bonne réponse est C : 18 ans. La majorité est fixée à 18 ans : à partir de cet âge, on peut voter (si l'on est français), signer des contrats et exercer seul ses droits.\n中：错误。正确答案是C：18岁。成年年龄是18岁：从这个年龄起可以投票（如果是法国公民）、签合同并独立行使权利。\n\n❌ B. 17 ans\nFR : Faux. La bonne réponse est C : 18 ans. La majorité est fixée à 18 ans : à partir de cet âge, on peut voter (si l'on est français), signer des contrats et exercer seul ses droits.\n中：错误。正确答案是C：18岁。成年年龄是18岁：从这个年龄起可以投票（如果是法国公民）、签合同并独立行使权利。\n\n✅ C. 18 ans\nFR : Correct ! La majorité est fixée à 18 ans : à partir de cet âge, on peut voter (si l'on est français), signer des contrats et exercer seul ses droits.\n中：正确！成年年龄是18岁：从这个年龄起可以投票（如果是法国公民）、签合同并独立行使权利。\n\n❌ D. 21 ans\nFR : Faux. La bonne réponse est C : 18 ans. La majorité est fixée à 18 ans : à partir de cet âge, on peut voter (si l'on est français), signer des contrats et exercer seul ses droits.\n中：错误。正确答案是C：18岁。成年年龄是18岁：从这个年龄起可以投票（如果是法国公民）、签合同并独立行使权利。",
+ "question_zh": "Z女士的儿子过生日，他想知道自己是否终于可以投票和独自签合同了。法国的成年年龄是多少岁？",
+ "question_en": "Mrs Z's son is celebrating his birthday and wonders whether he can finally vote in elections and sign a contract on his own. What is the age of majority in France?",
+ "options_zh": [
+  "16岁",
+  "17岁",
+  "18岁",
+  "21岁"
+ ],
+ "options_en": [
+  "16",
+  "17",
+  "18",
+  "21"
+ ],
+ "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: 18. The age of majority is 18: from that age, you can vote (if French), sign contracts and exercise your rights on your own.\n\nB) ❌\nEN: Wrong. The correct answer is C: 18. The age of majority is 18: from that age, you can vote (if French), sign contracts and exercise your rights on your own.\n\nC) ✅\nEN: Correct! The age of majority is 18: from that age, you can vote (if French), sign contracts and exercise your rights on your own.\n\nD) ❌\nEN: Wrong. The correct answer is C: 18. The age of majority is 18: from that age, you can vote (if French), sign contracts and exercise your rights on your own."
 }
 ];
 
