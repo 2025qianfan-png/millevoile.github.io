@@ -1511,7 +1511,7 @@ function ensureBankTranslations() {
             loadBankScript('question_multia.js', false)
                 .then(() => loadBankScript('question_multia_extra.js', false)),
             loadBankScript('question_resident.js', false),
-            loadBankScript('question_nat.js', false)])
+            loadBankScript('question_nat.js', false).then(() => loadBankScript('question_nat_extra.js', false))])
             .then(() => {
                 const bank = loadedQuestionBank();
                 if (!bank.length) throw new Error('question bank globals unavailable');
