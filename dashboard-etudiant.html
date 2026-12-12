@@ -1514,6 +1514,11 @@ function ensureBankTranslations() {
             loadBankScript('question_nat.js', false).then(() => loadBankScript('question_nat_extra.js', false))])
             .then(() => loadBankScript('question_situation_extra.js', false))
             .then(() => loadBankScript('question_situation_subthemes.js', false))
+            .then(() => loadBankScript('question_quality_patch1.js', false))
+            .then(() => loadBankScript('question_quality_patch2.js', false))
+            .then(() => loadBankScript('question_quality_patch3.js', false))
+            .then(() => loadBankScript('question_quality_patch4.js', false))
+            .then(() => loadBankScript('question_quality_patch5.js', false))
             .then(() => {
                 const bank = loadedQuestionBank();
                 if (!bank.length) throw new Error('question bank globals unavailable');
