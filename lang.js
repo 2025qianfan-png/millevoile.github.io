@@ -1207,14 +1207,65 @@
         var standalone = (window.navigator && window.navigator.standalone) ||
             (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
                                    window.matchMedia('(display-mode: fullscreen)').matches));
-        var bars = '.main-nav,.main-header,.dashboard-header,.test-header,.admin-tabs,.tabs-container,.module-tabs,.game-topbar,.lang-topbar';
+        /* Toutes les barres du haut du site (audit 2026-12-12, 54 pages
+           réelles chargent lang.js ; les 42 .html racine sont des redirections).
+           IMPORTANT : l'inset ne doit être appliqué qu'UNE fois. L'ancien code
+           mettait padding-top:env(...) sur CHAQUE barre : sur les pages
+           header + nav (+ onglets), l'encoche était comptée 2 à 3 fois et la
+           barre paraissait beaucoup trop haute, sauf sur l'accueil.
+           Nouveau modèle :
+           - 1re barre du haut : padding-top = son padding d'origine + inset
+             (son fond remplit la zone de statut, contenu sous l'encoche) ;
+           - barres sticky suivantes (nav/hamburger, onglets) : aucun inset
+             au repos ; quand elles sont collées en haut après défilement,
+             la classe .mv-sa-stuck ajoute l'inset pour passer sous l'encoche.
+           .app-h (test-etudiant) gère déjà env() : exclue. */
+        var bars = '.main-header,.main-nav,.dashboard-header,.test-header,' +
+            '.admin-tabs,.tabs-container,.module-tabs,.game-topbar,.lang-topbar,' +
+            '.oral-header,.oral-tabs,header.header,body>header';
         var css =
             'html{background:#fff!important}' +
-            (standalone
-                ? bars + '{margin-top:0!important;padding-top:env(safe-area-inset-top,0px)}'
-                : bars + '{margin-top:env(safe-area-inset-top,0px)}') +
-            '@media (display-mode: standalone),(display-mode: fullscreen){' +
-            bars + '{margin-top:0!important;padding-top:env(safe-area-inset-top,0px)}}';
+            '.mv-sa-first{margin-top:0!important;' +
+            'padding-top:calc(var(--mv-pt,0px) + env(safe-area-inset-top,0px))!important}' +
+            '.mv-sa-stuck{padding-top:calc(var(--mv-pt,0px) + env(safe-area-inset-top,0px))!important}';
+        function markBars() {
+            try {
+                var els = document.querySelectorAll(bars);
+                var first = null, stickies = [];
+                for (var i = 0; i < els.length; i++) {
+                    var el = els[i];
+                    if (el.closest && el.closest('.mv-sa-first')) continue;
+                    var pt = 0;
+                    try { pt = parseFloat(window.getComputedStyle(el).paddingTop) || 0; } catch (e2) {}
+                    el.style.setProperty('--mv-pt', pt + 'px');
+                    if (!first) { first = el; el.classList.add('mv-sa-first'); }
+                    else {
+                        var pos = '';
+                        try { pos = window.getComputedStyle(el).position; } catch (e3) {}
+                        if (pos === 'sticky' || pos === 'fixed') stickies.push(el);
+                    }
+                }
+                if (standalone && stickies.length) {
+                    var ticking = false;
+                    var onScroll = function () {
+                        if (ticking) return; ticking = true;
+                        window.requestAnimationFrame(function () {
+                            ticking = false;
+                            stickies.forEach(function (el) {
+                                var stuck = window.scrollY > 4 &&
+                                    el.getBoundingClientRect().top <= 1;
+                                el.classList.toggle('mv-sa-stuck', !!stuck);
+                            });
+                        });
+                    };
+                    window.addEventListener('scroll', onScroll, { passive: true });
+                    onScroll();
+                }
+            } catch (e4) { /* ignore */ }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', markBars);
+        } else { markBars(); }
         /* 4. metas PWA si absentes (installation plein écran homogène) */
         var head = document.head || document.documentElement;
         if (!document.querySelector('link[rel="manifest"]')) {
@@ -1941,31 +1992,20 @@
 
 
 /* ============================================================================
-   MV Install — bouton « Installer l'application » (PWA)
-   - Android / Chrome : capture beforeinstallprompt, un tap installe.
-   - iOS Safari : pas d'API d'installation, on affiche les étapes
-     (Partager → Sur l'écran d'accueil) dans la modale du site (MV.alert),
-     jamais d'alert() natif.
-   - Masqué si déjà installé (standalone), sur ordinateur, et sur les
-     pages de test / signature (ne pas couvrir la barre d'actions).
-   - Libellé trilingue suivant siteLang, mis à jour sur mv:langchange.
+   MV Install — bouton « Installer » (PWA), PAGE D'ACCUEIL UNIQUEMENT
+   - Uniquement sur la page d'accueil (/ ou /index.html) : aucune autre page
+     n'affiche le bouton (demande utilisateur 2026-12-12).
+   - Android / Chrome : capture beforeinstallprompt, un tap installe ;
+     libellé « Android · Installer… » selon la langue.
+   - iOS Safari : pas d'API d'installation, libellé « iPhone · Écran
+     d'accueil… » et jolie modale d'étapes trilingue (jamais d'alert() natif).
+   - Masqué si déjà installé (standalone) et sur ordinateur.
    ========================================================================== */
 (function () {
     'use strict';
     try {
-        // Déduplication : retirer l'ancien bouton d'installation propre à
-        // certaines pages, seul le bouton central ci-dessous doit rester.
-        var removeLegacyInstall = function () {
-            ['pwa-install-button', 'pwa-install-guide'].forEach(function (id) {
-                var el = document.getElementById(id);
-                if (el && el.parentNode) el.parentNode.removeChild(el);
-            });
-        };
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', removeLegacyInstall);
-        } else { removeLegacyInstall(); }
         var path = (window.location.pathname || '').toLowerCase();
-        if (/test-|sign-contract/.test(path)) return;
+        if (path !== '/' && path !== '/index.html') return;
         var standalone = (window.navigator && window.navigator.standalone) ||
             (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
                                    window.matchMedia('(display-mode: fullscreen)').matches));
@@ -1973,7 +2013,8 @@
         var ua = navigator.userAgent || '';
         var isIOS = /iphone|ipad|ipod/i.test(ua) ||
             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        var isMobile = isIOS || /android/i.test(ua) ||
+        var isAndroid = /android/i.test(ua);
+        var isMobile = isIOS || isAndroid ||
             (window.matchMedia && window.matchMedia('(pointer: coarse)').matches &&
              window.matchMedia('(max-width: 820px)').matches);
         if (!isMobile) return;
@@ -1983,18 +2024,51 @@
         } catch (e) {}
 
         var TXT = {
-            fr: { label: "Installer l'application",
-                  title: "Installer l'application",
-                  ios: "Pour ajouter Mille Voiles à votre écran d'accueil :\n\n1. Touchez le bouton Partager (le carré avec une flèche vers le haut), en bas de Safari.\n2. Faites défiler et touchez « Sur l'écran d'accueil ».\n3. Touchez « Ajouter » : l'icône apparaîtra sur votre écran d'accueil.",
-                  android: "Pour ajouter Mille Voiles à votre écran d'accueil :\n\n1. Touchez le menu ⋮ en haut à droite du navigateur.\n2. Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».\n3. Confirmez : l'icône apparaîtra sur votre écran d'accueil." },
-            zh: { label: '安装到桌面',
-                  title: '安装到桌面',
-                  ios: '把千帆协会添加到手机桌面：\n\n1. 点 Safari 底部的「分享」按钮（方框加向上箭头）。\n2. 向下滑动，点「添加到主屏幕」。\n3. 点「添加」，桌面上就会出现图标。',
-                  android: '把千帆协会添加到手机桌面：\n\n1. 点浏览器右上角的 ⋮ 菜单。\n2. 点「安装应用」或「添加到主屏幕」。\n3. 确认后，桌面上就会出现图标。' },
-            en: { label: 'Install app',
-                  title: 'Install app',
-                  ios: "To add Mille Voiles to your home screen:\n\n1. Tap the Share button (square with an upward arrow) at the bottom of Safari.\n2. Scroll down and tap “Add to Home Screen”.\n3. Tap “Add”: the icon will appear on your home screen.",
-                  android: "To add Mille Voiles to your home screen:\n\n1. Tap the ⋮ menu at the top right of your browser.\n2. Tap “Install app” or “Add to Home screen”.\n3. Confirm: the icon will appear on your home screen." }
+            fr: { androidLabel: "Android · Installer l'application",
+                  iosLabel: "iPhone · Ajouter à l'écran d'accueil",
+                  label: "Installer l'application",
+                  title: "Installer Mille Voiles",
+                  subAndroid: "Android — installation en un toucher",
+                  subIos: "iPhone / iPad — ajout à l'écran d'accueil",
+                  ok: "J'ai compris",
+                  iosSteps: [
+                      "Touchez le bouton Partager, en bas de Safari (le carré avec une flèche vers le haut).",
+                      "Faites défiler la liste et touchez « Sur l'écran d'accueil ».",
+                      "Touchez « Ajouter » : l'icône Mille Voiles apparaîtra sur votre écran d'accueil."],
+                  androidSteps: [
+                      "Touchez le menu ⋮ en haut à droite du navigateur.",
+                      "Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+                      "Confirmez : l'icône Mille Voiles apparaîtra sur votre écran d'accueil."] },
+            zh: { androidLabel: '安卓 · 安装到桌面',
+                  iosLabel: 'iPhone · 添加到主屏幕',
+                  label: '安装到桌面',
+                  title: '安装千帆协会',
+                  subAndroid: '安卓 — 点一下即可安装',
+                  subIos: 'iPhone / iPad — 添加到主屏幕',
+                  ok: '知道了',
+                  iosSteps: [
+                      '点 Safari 底部的「分享」按钮（方框加向上箭头）。',
+                      '向下滑动，点「添加到主屏幕」。',
+                      '点「添加」，桌面上就会出现千帆协会图标。'],
+                  androidSteps: [
+                      '点浏览器右上角的 ⋮ 菜单。',
+                      '点「安装应用」或「添加到主屏幕」。',
+                      '确认后，桌面上就会出现千帆协会图标。'] },
+            en: { androidLabel: 'Android · Install app',
+                  iosLabel: 'iPhone · Add to Home Screen',
+                  label: 'Install app',
+                  title: 'Install Mille Voiles',
+                  subAndroid: 'Android — one-tap install',
+                  subIos: 'iPhone / iPad — add to Home Screen',
+                  ok: 'Got it',
+                  iosSteps: [
+                      'Tap the Share button at the bottom of Safari (square with an upward arrow).',
+                      'Scroll down and tap “Add to Home Screen”.',
+                      'Tap “Add”: the Mille Voiles icon will appear on your home screen.'],
+                  androidSteps: [
+                      'Tap the ⋮ menu at the top right of your browser.',
+                      'Tap “Install app” or “Add to Home screen”.',
+                      'Confirm: the Mille Voiles icon will appear on your home screen.'] }
         };
         function lang() {
             try {
@@ -2003,46 +2077,49 @@
             } catch (e) {}
             return 'fr';
         }
+        function label() {
+            var t = TXT[lang()];
+            return isIOS ? t.iosLabel : (isAndroid ? t.androidLabel : t.label);
+        }
+
+        var ICONS = {
+            share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>',
+            plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+            menu: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
+            download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>',
+            check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>'
+        };
 
         var deferredPrompt = null;
-        var wrap = null, btn = null, labelSpan = null;
+        var wrap = null, btn = null, labelSpan = null, modal = null;
 
         function showInstructions() {
             var t = TXT[lang()];
-            var msg = isIOS ? t.ios : t.android;
-            if (window.MV && typeof window.MV.alert === 'function') {
-                window.MV.alert(
-                    { fr: TXT.fr.title, zh: TXT.zh.title, en: TXT.en.title },
-                    { fr: isIOS ? TXT.fr.ios : TXT.fr.android,
-                      zh: isIOS ? TXT.zh.ios : TXT.zh.android,
-                      en: isIOS ? TXT.en.ios : TXT.en.android },
-                    'info');
-                return;
-            }
-            /* Repli autonome (pages sans modal.js, ex. accueil) : même style. */
-            var ov = document.createElement('div');
-            ov.setAttribute('style', 'position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;' +
-                'display:flex;align-items:center;justify-content:center;padding:16px');
-            var card = document.createElement('div');
-            card.setAttribute('style', 'background:#fff;border-radius:12px;padding:28px 24px;max-width:500px;' +
-                'width:100%;max-height:90dvh;overflow-y:auto;text-align:center;border-top:8px solid #004080;' +
-                'box-shadow:0 25px 80px rgba(0,0,0,.4);font-family:Montserrat,Open Sans,system-ui,sans-serif');
-            var h = document.createElement('h3');
-            h.textContent = t.title;
-            h.setAttribute('style', 'margin:0 0 12px;color:#1f2a37;font-size:1.4rem');
-            var p = document.createElement('p');
-            p.textContent = msg;
-            p.setAttribute('style', 'color:#444;white-space:pre-line;text-align:left;line-height:1.6;margin:0');
-            var ok = document.createElement('button');
-            ok.type = 'button';
-            ok.textContent = lang() === 'zh' ? '知道了' : (lang() === 'en' ? 'Got it' : "J'ai compris");
-            ok.setAttribute('style', 'margin-top:22px;width:100%;min-height:48px;border:0;border-radius:8px;' +
-                'background:#004080;color:#fff;font-weight:600;font-size:1rem;cursor:pointer');
-            ok.addEventListener('click', function () { ov.remove(); });
-            ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
-            card.appendChild(h); card.appendChild(p); card.appendChild(ok);
-            ov.appendChild(card);
-            document.body.appendChild(ov);
+            var steps = isIOS ? t.iosSteps : t.androidSteps;
+            var icons = isIOS ? [ICONS.share, ICONS.plus, ICONS.check]
+                              : [ICONS.menu, ICONS.download, ICONS.check];
+            if (modal) modal.remove();
+            modal = document.createElement('div');
+            modal.className = 'mv-install-modal';
+            var rows = steps.map(function (txt, i) {
+                return '<div class="mv-step"><span class="mv-step-num">' + (i + 1) + '</span>' +
+                    '<span class="mv-step-ico">' + icons[i] + '</span>' +
+                    '<p>' + txt + '</p></div>';
+            }).join('');
+            modal.innerHTML =
+                '<div class="mv-install-card" role="dialog" aria-modal="true">' +
+                '<button type="button" class="mv-install-x" aria-label="Fermer / 关闭 / Close">×</button>' +
+                '<div class="mv-install-head">' +
+                '<img src="/icons/icon-192x192.png" alt="" width="54" height="54">' +
+                '<div><h3>' + t.title + '</h3><p class="mv-install-sub">' +
+                (isIOS ? t.subIos : t.subAndroid) + '</p></div></div>' +
+                '<div class="mv-steps">' + rows + '</div>' +
+                '<button type="button" class="mv-install-ok">' + t.ok + '</button></div>';
+            document.body.appendChild(modal);
+            var close = function () { if (modal) { modal.remove(); modal = null; } };
+            modal.querySelector('.mv-install-x').addEventListener('click', close);
+            modal.querySelector('.mv-install-ok').addEventListener('click', close);
+            modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
         }
         function hide() { if (wrap) wrap.style.display = 'none'; }
 
@@ -2051,31 +2128,52 @@
             var css = document.createElement('style');
             css.id = 'mv-install-css';
             css.textContent =
-                '#mv-install-wrap{position:fixed;right:14px;z-index:900;display:flex;align-items:stretch;gap:0;' +
-                'bottom:calc(14px + env(safe-area-inset-bottom,0px));' +
-                'filter:drop-shadow(0 4px 14px rgba(0,32,64,.35))}' +
-                '#mv-install-btn{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;' +
-                'background:#004080;color:#fff;border:2px solid #ffd633;border-radius:999px;cursor:pointer;' +
+                '#mv-install-wrap{position:fixed;right:14px;z-index:900;display:flex;align-items:center;gap:8px;' +
+                'bottom:calc(14px + env(safe-area-inset-bottom,0px))}' +
+                '#mv-install-btn{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 10px;' +
+                'background:linear-gradient(135deg,#004080,#0a5ab5);color:#fff;border:2px solid #ffd633;' +
+                'border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(0,32,64,.38);' +
                 'font:600 15px/1.2 Montserrat,Open Sans,system-ui,-apple-system,"Segoe UI",sans-serif}' +
-                '#mv-install-btn:active{background:#0066cc}' +
-                '#mv-install-btn svg{width:20px;height:20px;flex:0 0 auto}' +
-                '#mv-install-close{width:32px;min-height:48px;margin-left:6px;padding:0;background:#fff;color:#004080;' +
-                'border:2px solid #004080;border-radius:999px;cursor:pointer;font-size:16px;line-height:1}';
+                '#mv-install-btn:active{transform:scale(.97)}' +
+                '#mv-install-btn .mv-ico{display:flex;align-items:center;justify-content:center;width:34px;height:34px;' +
+                'border-radius:50%;background:#ffd633;color:#004080;flex:0 0 auto}' +
+                '#mv-install-btn .mv-ico svg{width:19px;height:19px}' +
+                '#mv-install-close{width:34px;height:34px;padding:0;background:#fff;color:#004080;' +
+                'border:2px solid #004080;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;' +
+                'box-shadow:0 4px 14px rgba(0,32,64,.25)}' +
+                '.mv-install-modal{position:fixed;inset:0;background:rgba(0,20,45,.72);z-index:1001;display:flex;' +
+                'align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}' +
+                '.mv-install-card{position:relative;background:#fff;border-radius:22px;padding:26px 22px 22px;' +
+                'max-width:430px;width:100%;max-height:92dvh;overflow-y:auto;border-top:8px solid #ffd633;' +
+                'box-shadow:0 28px 70px rgba(0,0,0,.45);font-family:Montserrat,Open Sans,system-ui,sans-serif}' +
+                '.mv-install-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border:0;border-radius:50%;' +
+                'background:#eef3fa;color:#004080;font-size:20px;cursor:pointer;line-height:1}' +
+                '.mv-install-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-right:34px}' +
+                '.mv-install-head img{border-radius:14px;box-shadow:0 4px 14px rgba(0,32,64,.22)}' +
+                '.mv-install-head h3{margin:0;color:#004080;font-size:1.3rem;line-height:1.25}' +
+                '.mv-install-sub{margin:4px 0 0;color:#5b6b82;font-size:.88rem;font-weight:600}' +
+                '.mv-steps{display:flex;flex-direction:column;gap:12px}' +
+                '.mv-step{display:flex;align-items:flex-start;gap:12px;background:#f4f8fd;border:1px solid #dbe7f5;' +
+                'border-radius:16px;padding:14px}' +
+                '.mv-step-num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#004080;color:#ffd633;' +
+                'font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;margin-top:2px}' +
+                '.mv-step-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:#fff;color:#004080;' +
+                'border:1px solid #dbe7f5;display:flex;align-items:center;justify-content:center}' +
+                '.mv-step-ico svg{width:21px;height:21px}' +
+                '.mv-step p{margin:0;color:#24344d;line-height:1.55;font-size:.96rem}' +
+                '.mv-install-ok{margin-top:20px;width:100%;min-height:52px;border:0;border-radius:999px;' +
+                'background:linear-gradient(135deg,#004080,#0a5ab5);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}';
             document.head.appendChild(css);
             wrap = document.createElement('div');
             wrap.id = 'mv-install-wrap';
             btn = document.createElement('button');
             btn.id = 'mv-install-btn';
             btn.type = 'button';
-            btn.innerHTML =
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
-                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-                '<path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/>' +
-                '<path d="M4 19.5h16"/></svg>';
+            btn.innerHTML = '<span class="mv-ico">' + ICONS.download + '</span>';
             labelSpan = document.createElement('span');
-            labelSpan.textContent = TXT[lang()].label;
+            labelSpan.textContent = label();
             btn.appendChild(labelSpan);
-            btn.setAttribute('aria-label', TXT[lang()].label);
+            btn.setAttribute('aria-label', label());
             btn.addEventListener('click', function () {
                 if (deferredPrompt) {
                     var p = deferredPrompt;
@@ -2084,7 +2182,8 @@
                     if (p.userChoice && p.userChoice.then) {
                         p.userChoice.then(function (choice) {
                             if (choice && choice.outcome === 'accepted') hide();
-                        }).catch(function () {});
+                            else showInstructions();
+                        }).catch(function () { showInstructions(); });
                     }
                 } else {
                     showInstructions();
@@ -2115,9 +2214,10 @@
         });
         document.addEventListener('mv:langchange', function () {
             if (labelSpan) {
-                labelSpan.textContent = TXT[lang()].label;
-                btn.setAttribute('aria-label', TXT[lang()].label);
+                labelSpan.textContent = label();
+                btn.setAttribute('aria-label', label());
             }
+            if (modal) showInstructions();
         });
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', build);
