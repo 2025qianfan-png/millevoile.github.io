@@ -2048,7 +2048,7 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. Pimping is not help; it is exploitation.\n\nB) ✅\nEN: Correct! Pimping consists of exploiting another person's prostitution to profit from it.\n\nC) ❌\nEN: Wrong. Informing the police has nothing to do with pimping.\n\nD) ❌\nEN: Wrong. Pimping exploits the victim; it does not protect them."
 },
 {
-  "id": "si0119",
+  "id": "si0553",
   "type": "carte resident",
   "category": "Mises en situation",
   "difficulté": "moyen",
@@ -2079,7 +2079,7 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. Expulsion means sending a person out of the territory, not the loss of nationality.\n\nB) ✅\nEN: Correct! Deprivation of nationality means the State withdraws French nationality from a person.\n\nC) ❌\nEN: Wrong. Deprivation may be linked to a political/administrative decision; it is not a direct criminal penalty.\n\nD) ❌\nEN: Wrong. Divorce concerns marriage, not nationality."
 },
 {
-  "id": "si0120",
+  "id": "si0554",
   "type": "carte resident",
   "category": "Mises en situation",
   "difficulté": "moyen",
@@ -2110,7 +2110,7 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. Every accused person has the right to a defence, so being tried without a defence is not a normal choice.\n\nB) ✅\nEN: Correct! Anyone summoned may ask to be assisted or defended by a lawyer.\n\nC) ❌\nEN: Wrong. Failing to appear may lead to sanctions or a special procedure.\n\nD) ❌\nEN: Wrong. The sentence is decided by the judge in accordance with the law, not by the accused."
 },
 {
-  "id": "si0121",
+  "id": "si0555",
   "type": "carte resident",
   "category": "Mises en situation",
   "difficulté": "moyen",
@@ -2141,7 +2141,7 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. Ignoring it may allow a dangerous situation to continue.\n\nB) ✅\nEN: Correct! If danger or abuse is suspected, the competent authorities or services must be alerted.\n\nC) ❌\nEN: Wrong. It is not for a neighbour to punish a child.\n\nD) ❌\nEN: Wrong. Posting it can be dangerous and does not resolve the situation."
 },
 {
-  "id": "si0122",
+  "id": "si0556",
   "type": "carte resident",
   "category": "Mises en situation",
   "difficulté": "moyen",
@@ -2172,7 +2172,7 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. Physical violence against a child is prohibited.\n\nB) ✅\nEN: Correct! Physical violence against a child is prohibited and may be punished.\n\nC) ❌\nEN: Wrong. The law does not recommend violence.\n\nD) ❌\nEN: Wrong. It may be considered abuse and lead to sanctions."
 },
 {
-  "id": "si0123",
+  "id": "si0557",
   "type": "carte resident",
   "category": "Mises en situation",
   "difficulté": "moyen",
@@ -2327,7 +2327,7 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong. The storming of the Bastille took place in 1789; it was the start of the Revolution, not the end of the monarchy.\n\nB) ❌\nEN: Wrong. The flight to Varennes took place in 1791; it was an attempt by the king to escape, but the monarchy was not yet officially abolished.\n\nC) ✅\nEN: Correct! In 1792, the Republic was proclaimed (9 August 1792), marking the official end of the monarchy.\n\nD) ❌\nEN: Wrong. Napoleon's coronation took place in 1804, well after the end of the monarchy."
 },
 {
-  "id": "tg0086",
+  "id": "tg0161",
   "type": "carte resident",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -2358,7 +2358,7 @@ const question_resident = [
   "explanation_en": "A) ❌\nEN: Wrong, because the Treaty of Maastricht (1992) created the European Union, but it was not the first founding treaty.\n\nB) ✅\nEN: Correct, because the Treaty of Rome (1957) was the first important treaty that created the European Economic Community, the basis of the European Union.\n\nC) ❌\nEN: Wrong, because the Treaty of Lisbon (2007) reforms the Union's institutions, but it was not the first treaty.\n\nD) ❌\nEN: Wrong, because the Treaty of Nice (2001) changed the Union's operating rules, but it was not the first treaty."
 },
 {
-  "id": "tg0087",
+  "id": "tg0162",
   "type": "carte resident",
   "category": "Culture générale",
   "difficulté": "moyen",
