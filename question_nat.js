@@ -4743,7 +4743,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. 8 May 1945 marks the unconditional surrender of Nazi Germany, ending the Second World War in Europe. The act of surrender was signed in Berlin on 8 May (9 May for the Soviets). This date has been a public holiday in France since 1953 (law of 20 March 1953). It is commemorated every year.\n\nB) ❌\nEN: Wrong. The current French Constitution (Fifth Republic) was promulgated on 4 October 1958. The Declaration of the Rights of Man dates from 26 August 1789. No Constitution was signed on an 8 May.\n\nC) ❌\nEN: Wrong. The European Union was not created on 8 May. The Maastricht Treaty, which creates the EU, was signed on 7 February 1992. The ECSC was created in 1951, the EEC in 1957.\n\nD) ❌\nEN: Wrong. French National Day is celebrated on 14 July. It commemorates the storming of the Bastille in 1789 and the Fête de la Fédération in 1790."
 },
 {
-  "id": "tg0087",
+  "id": "tg0163",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "simple",
@@ -4774,7 +4774,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The landing beaches of 6 June 1944 (Operation Overlord) are not located in Brittany. Brittany was liberated later, notably during the Battle of Brest in the summer of 1944.\n\nB) ✅\nEN: Correct. The 1944 landing beaches are in Normandy, a strategic place for the liberation of France. Five beaches were chosen: Utah Beach, Omaha Beach, Gold Beach, Juno Beach and Sword Beach. The Normandy landings are the largest amphibious operation in history.\n\nC) ❌\nEN: Wrong. The landing beaches are not located in Hauts-de-France. This region was mainly liberated after the Normandy landings and the Allied advance northwards.\n\nD) ❌\nEN: Wrong. The landing beaches are not in Pays de la Loire. This region was liberated by the advance of troops coming from Normandy and by the Provence landing (15 August 1944)."
 },
 {
-  "id": "tg0088",
+  "id": "tg0164",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -4805,7 +4805,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Paris was the political capital of the kingdom, but coronations took place in Reims. Notre-Dame Cathedral in Paris hosted royal weddings and funerals, but not coronations.\n\nB) ❌\nEN: Wrong. Kings were not crowned in Lyon. Lyon was an important commercial and religious city, but it did not have the tradition of royal coronation.\n\nC) ✅\nEN: Correct. The kings of France were traditionally crowned in Notre-Dame Cathedral in Reims from the 11th century onwards. The Holy Ampulla, supposed to contain the oil from Clovis's baptism, was kept in Reims and used for the coronation. This tradition continued until Charles X in 1825.\n\nD) ❌\nEN: Wrong. Bordeaux was never the place of coronation of kings. Bordeaux was a great city in the South-West, seat of a parliament, but with no royal coronation function."
 },
 {
-  "id": "tg0089",
+  "id": "tg0165",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -4836,7 +4836,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Spain was never a French colony. France and Spain were rival powers in Europe and in the colonies, but Spain was never colonised by France.\n\nB) ✅\nEN: Correct. Part of Canada, notably Quebec and Acadia, was a French colony under the name of New France (1534–1763). France lost these territories to Great Britain after the Seven Years' War (Treaty of Paris, 1763). Today, Quebec retains the French language and culture.\n\nC) ❌\nEN: Wrong. Germany was never a French colony. France occupied certain parts of Germany at different times (under Napoleon, after the world wars), but these were not colonies.\n\nD) ❌\nEN: Wrong. Japan was never a French colony. Japan was a colonial power (Korea, Taiwan), but never colonised by France."
 },
 {
-  "id": "tg0090",
+  "id": "tg0166",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -4867,7 +4867,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. The Alps extend over about 1,200 km and form a natural border between France and Italy. The highest point is Mont Blanc (4,808 m), the highest summit in Western Europe. The French Alps offer many ski resorts (Chamonix, Courchevel, Val-d'Isère).\n\nB) ❌\nEN: Wrong. The Pyrenees separate France and Spain, not Italy. They extend from the Bay of Biscay to the Mediterranean Sea over about 430 km.\n\nC) ❌\nEN: Wrong. The Massif Central is located in the centre of France, far from Italy. It is an ancient volcanic massif covering about 15% of French territory.\n\nD) ❌\nEN: Wrong. The Vosges are in north-eastern France, along the border with Germany (Grand Est region). They culminate at the Grand Ballon (1,424 m) and do not touch Italy."
 },
 {
-  "id": "tg0091",
+  "id": "tg0167",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -4898,7 +4898,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The Eiffel Tower is in Paris, on the Seine, not in Normandy. It was built by Gustave Eiffel for the 1889 World's Fair.\n\nB) ✅\nEN: Correct. Mont-Saint-Michel is located on a rocky islet in the bay of Mont-Saint-Michel, in Normandy. It is a masterpiece of medieval architecture, with its Benedictine abbey. It is one of the most visited tourist sites in France and listed as a UNESCO World Heritage site.\n\nC) ❌\nEN: Wrong. The Louvre is in Paris, on the right bank of the Seine. It is a former royal palace that became a museum in 1793. It houses the Mona Lisa.\n\nD) ❌\nEN: Wrong. Notre-Dame de Paris is a Gothic cathedral located on the Île de la Cité in Paris. It is not in Normandy."
 },
 {
-  "id": "tg0092",
+  "id": "tg0168",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -4929,7 +4929,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. Lyon is the third largest city in France after Paris and Marseille. With its agglomeration, it has about 1.4 million inhabitants. It is the capital of the Auvergne-Rhône-Alpes region and an important economic, university and gastronomic centre.\n\nB) ❌\nEN: Wrong. Bayonne is a city in Pyrénées-Atlantiques, in the South-West, with about 50,000 inhabitants. It is renowned for its festivals, but is not among the 10 largest French metropolitan areas.\n\nC) ❌\nEN: Wrong. Poitiers is a city in Vienne, in the Nouvelle-Aquitaine region, with about 90,000 inhabitants. It is known for its historic heritage, but is not in the top 10 metropolitan areas.\n\nD) ❌\nEN: Wrong. Amiens is a city in Hauts-de-France, prefecture of Somme, with about 135,000 inhabitants. It is famous for its Gothic cathedral, but is not among the 10 largest French metropolitan areas."
 },
 {
-  "id": "tg0093",
+  "id": "tg0169",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -4960,7 +4960,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Réunion is a French island located in the Indian Ocean, east of Madagascar. It has been an overseas department (DOM) since 1946. It is not in the Antilles (Caribbean).\n\nB) ✅\nEN: Correct. Guadeloupe is an archipelago of the French Antilles (Caribbean). It has been an overseas department and region (DOM-ROM) since 1946. It comprises the islands of Basse-Terre, Grande-Terre, Marie-Galante, La Désirade and Les Saintes. Guadeloupe has been French since 1635.\n\nC) ❌\nEN: Wrong. Corsica is a French island located in the Mediterranean, south-east of mainland France. It is a single territorial collectivity, not a DOM. It is not in the Antilles.\n\nD) ❌\nEN: Wrong. Madagascar is a large island in the Indian Ocean, which became independent from France in 1960. It is not a French island, but a sovereign country."
 },
 {
-  "id": "tg0094",
+  "id": "tg0170",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "simple",
@@ -4991,7 +4991,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Madagascar is an independent country (Republic of Madagascar) since 1960. A former French colony, it is today a sovereign State, member of the United Nations and the African Union.\n\nB) ✅\nEN: Correct. Corsica is a French island located in the Mediterranean Sea. It has been a single territorial collectivity (region and department) since 2018. Corsica has been French since its purchase by France from the Republic of Genoa in 1768. It is the birthplace of Napoleon Bonaparte.\n\nC) ❌\nEN: Wrong. Sicily is an Italian island, the largest island in the Mediterranean. It belongs to Italy (autonomous region) and has never been French (except briefly under Charlemagne, but not as modern French territory).\n\nD) ❌\nEN: Wrong. Great Britain is an island that is part of the United Kingdom (England, Scotland, Wales). It is not French territory. The Channel Islands (Jersey, Guernsey) are dependencies of the British Crown, not French."
 },
 {
-  "id": "tg0095",
+  "id": "tg0171",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -5022,7 +5022,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. Mont Blanc, in the Alps, is the highest point in France and Western Europe at 4,808 metres in altitude. It is located on the border between France (Haute-Savoie) and Italy (Aosta Valley). The first ascent took place in 1786.\n\nB) ❌\nEN: Wrong. Mont Ventoux (1,912 m) is a summit in Vaucluse, in Provence-Alpes-Côte d'Azur. Famous for the Tour de France cycling race, it is much lower than Mont Blanc.\n\nC) ❌\nEN: Wrong. Mont Saint-Michel is a rocky islet about 80 metres high. It is not a mountain but a historic and religious site. Its height is negligible compared with Mont Blanc.\n\nD) ❌\nEN: Wrong. The Pic du Midi (2,877 m) is a summit in Hautes-Pyrénées, in the Pyrenees. It is a renowned astronomical observatory, but it is lower than Mont Blanc."
 },
 {
-  "id": "tg0096",
+  "id": "tg0172",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -5053,7 +5053,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. French Guiana is a French overseas department and region located in South America. It shares a border of more than 700 km with Brazil (to the east and south) and with Suriname (to the west). It is the only mainland French territory in South America. The Oyapock River marks the border with Brazil.\n\nB) ❌\nEN: Wrong. Martinique is an island in the French Antilles (Caribbean). It has no land border with another country. It is a volcanic island, surrounded by the Atlantic Ocean and the Caribbean Sea.\n\nC) ❌\nEN: Wrong. Guadeloupe is an archipelago in the French Antilles. Like Martinique, it is an island with no land border. It is surrounded by the Caribbean Sea and the Atlantic Ocean.\n\nD) ❌\nEN: Wrong. Réunion is an island in the Indian Ocean, east of Madagascar. It has no land border. It is a volcanic island with Piton de la Fournaise, one of the most active volcanoes in the world."
 },
 {
-  "id": "tg0097",
+  "id": "tg0173",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "difficile",
@@ -5084,7 +5084,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Toulouse is the centre of the French aerospace industry (headquarters of CNES, Airbus, Thales Alenia Space), and satellites are assembled there. But Ariane rockets do not take off from Toulouse.\n\nB) ❌\nEN: Wrong. Paris is not a rocket launch site. CNES (National Centre for Space Studies) has its headquarters in Paris, but launches take place in French Guiana.\n\nC) ✅\nEN: Correct. The Ariane rocket takes off from the Guiana Space Centre in Kourou, in French Guiana. This site is ideal because it is close to the equator (better performance for launches). Ariane is the European launcher developed by ESA (European Space Agency). The first Ariane launch took place in 1979.\n\nD) ❌\nEN: Wrong. Marseille is not a rocket launch site. It is France's leading port, but not a space base."
 },
 {
-  "id": "tg0098",
+  "id": "tg0174",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
@@ -5115,7 +5115,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Corsica is a metropolitan French island, located in the Mediterranean. It is not an overseas department (DOM), but a single territorial collectivity (region and department). It has been part of France since 1768.\n\nB) ✅\nEN: Correct. Réunion has been a French overseas department and region (DOM-ROM) since the departmentalisation law of 1946. Located in the Indian Ocean, it has been French since 1642. Its capital is Saint-Denis. It is one of the five DOMs (with Guadeloupe, Martinique, French Guiana, Mayotte).\n\nC) ❌\nEN: Wrong. Sicily belongs to Italy (autonomous region). It is not French territory.\n\nD) ❌\nEN: Wrong. Madagascar has been an independent country since 1960. A former French colony, it is no longer French. It is a sovereign State, member of the African Union."
 },
 {
-  "id": "tg0099",
+  "id": "tg0175",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "simple",
@@ -5146,7 +5146,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. The regions located in Europe (Île-de-France, Auvergne-Rhône-Alpes, etc.) make up metropolitan France, not overseas France.\n\nB) ✅\nEN: Correct. Overseas France refers to French territories located outside the European continent. It includes the overseas departments and regions (DROM: Guadeloupe, Martinique, French Guiana, Réunion, Mayotte), the overseas collectivities (COM: French Polynesia, Saint-Barthélemy, Saint-Martin, Saint-Pierre-et-Miquelon, Wallis-et-Futuna) and New Caledonia (a sui generis collectivity). About 2.8 million French people live there.\n\nC) ❌\nEN: Wrong. The departments of Paris (Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) are in Île-de-France, in Europe. They are not part of overseas France.\n\nD) ❌\nEN: Wrong. Rural communes are in metropolitan France, not overseas. Overseas France includes territories that are often very distant, sometimes insular or Amazonian."
 },
 {
-  "id": "tg0100",
+  "id": "tg0176",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "difficile",
@@ -5177,7 +5177,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. Marseille is France's leading seaport. The Grand Port Maritime de Marseille (GPMM) is the leading French port for total traffic (about 80 million tonnes per year). It is also a major cruise port. Located on the Mediterranean, it has been a trading crossroads since Antiquity (founded by the Greeks around 600 BC).\n\nB) ❌\nEN: Wrong. Nantes is an important port on the Loire estuary, but smaller than Marseille. The port of Nantes–Saint-Nazaire specialises in shipbuilding and offshore wind construction sites.\n\nC) ❌\nEN: Wrong. Bordeaux is a historic port on the Garonne, famous for the wine trade and formerly for the triangular trade. Today, the port of Bordeaux is much less active than Marseille.\n\nD) ❌\nEN: Wrong. Le Havre is France's leading commercial port for containers and a great port on the Channel. But Marseille remains the leading French port in total tonnage (all types of goods combined). Le Havre is also a cruise port."
 },
 {
-  "id": "tg0101",
+  "id": "tg0177",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "difficile",
@@ -5208,7 +5208,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Martinique is an island in the French Antilles (Caribbean), located east of Central America. It is very far from Africa (more than 6,000 km).\n\nB) ✅\nEN: Correct. Réunion is a French island located in the Indian Ocean, about 700 km east of Madagascar and south-east of the African continent. It is an overseas department and region. Its relief is marked by two volcanic massifs: Piton des Neiges (3,070 m) and Piton de la Fournaise (active volcano).\n\nC) ❌\nEN: Wrong. Corsica is a French island located in the Mediterranean, south-east of mainland France and west of Italy. It is not near Africa (although closer than the Antilles).\n\nD) ❌\nEN: Wrong. Madagascar is an independent country, not a French island. It is located in the Indian Ocean, south-east of Africa, but it has been a sovereign State since 1960."
 },
 {
-  "id": "tg0102",
+  "id": "tg0178",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "difficile",
@@ -5239,7 +5239,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. Lyon has been the capital of the Auvergne-Rhône-Alpes region since the territorial reform of 2015. It is the third largest city in France. The Auvergne-Rhône-Alpes region is France's leading economic region after Île-de-France. Lyon is also the seat of the regional council.\n\nB) ❌\nEN: Wrong. Clermont-Ferrand is a large city in Auvergne, prefecture of Puy-de-Dôme and seat of the Michelin company. But it is not the regional capital. It was the capital of the former Auvergne region before 2015.\n\nC) ❌\nEN: Wrong. Grenoble is a large city in the Alps, prefecture of Isère, renowned for its university and scientific research. But it is not the regional capital.\n\nD) ❌\nEN: Wrong. Saint-Étienne is a city in Loire, prefecture of Loire, known for its industrial past (arms, cycles). But it is not the regional capital."
 },
 {
-  "id": "tg0103",
+  "id": "tg0179",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "difficile",
@@ -5270,7 +5270,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. Nantes was historically the capital of the Duchy of Brittany and the city where the Estates of Brittany sat. But since 1941 (separation of Loire-Atlantique from the Brittany region), Nantes is no longer in administrative Brittany. It is today the capital of the Pays de la Loire region.\n\nB) ✅\nEN: Correct. Rennes has been the capital of the Brittany region since its creation. It is also the prefecture of Ille-et-Vilaine. The Parliament of Brittany, destroyed by fire in 1994 and then restored, is a symbol of Breton identity. Rennes is a large university city.\n\nC) ❌\nEN: Wrong. Brest is a large port city in Finistère, an important military and commercial port. But it is not the capital of the Brittany region.\n\nD) ❌\nEN: Wrong. Lorient is a port city in Morbihan, known for its Interceltic Festival and its past as a German submarine base during the Second World War. But it is not the regional capital."
 },
 {
-  "id": "tg0104",
+  "id": "tg0180",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "difficile",
@@ -5301,7 +5301,7 @@ const question_nat = [
   "explanation_en": "A) ✅\nEN: Correct. Marseille is the capital of the Provence-Alpes-Côte d'Azur region (PACA). It is France's second largest city and leading port. The PACA region is one of the most touristic in France (Côte d'Azur, Alps, Camargue, Luberon). The regional council sits in Marseille.\n\nB) ❌\nEN: Wrong. Nice is a large city in Alpes-Maritimes, the fifth in France, very touristic (Côte d'Azur). But it is not the capital of the PACA region. Nice is the capital of Alpes-Maritimes.\n\nC) ❌\nEN: Wrong. Toulon is a city in Var, France's leading military port (base of the French Navy). But it is not the regional capital. Toulon is the capital of Var.\n\nD) ❌\nEN: Wrong. Avignon is a city in Vaucluse, famous for its bridge (the Pont d'Avignon) and for having been the residence of the popes in the 14th century. But it is not the capital of the PACA region. Avignon is the capital of Vaucluse."
 },
 {
-  "id": "tg0105",
+  "id": "tg0181",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "difficile",
@@ -5332,7 +5332,7 @@ const question_nat = [
   "explanation_en": "A) ❌\nEN: Wrong. French Guiana has been a French department since 1946 (departmentalisation law). It did not become a department in 2011. It is one of the five historic DOMs (with Martinique, Guadeloupe, Réunion).\n\nB) ✅\nEN: Correct. Mayotte became the 101st French department on 31 March 2011, after a local referendum in 2009. Previously, Mayotte was an overseas collectivity (COM). Mayotte is located in the Indian Ocean, between Madagascar and the Mozambican coast. It is France's poorest department.\n\nC) ❌\nEN: Wrong. Réunion has been a French department since 1946, like the Antilles and French Guiana. It did not wait until 2011. It is the most populous of the DOMs (about 860,000 inhabitants).\n\nD) ❌\nEN: Wrong. Corsica has been a French department since 1976 (division into two departments: Corse-du-Sud and Haute-Corse). It is not the 101st department, and it is not a DOM. Since 2018, it has been a single territorial collectivity."
 },
 {
-  "id": "tg0106",
+  "id": "tg0182",
   "type": "naturalisation",
   "category": "Territoires et géographie",
   "difficulté": "moyen",
