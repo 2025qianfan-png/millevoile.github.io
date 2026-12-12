@@ -10979,6 +10979,627 @@ const question_nat = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nB) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nC) ✅\nEN: Correct! Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels.\n\nD) ❌\nEN: Wrong. The correct answer is C: In Strasbourg, France. Official seat of the European Parliament: Strasbourg. Classic trap: the European Commission sits in Brussels."
 }
+,
+{
+  "id": "si0329",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après leur séparation, Monsieur Z menace Madame X de publier sur internet des photos intimes d'elle si elle ne revient pas vivre avec lui. Que dit la loi ?",
+  "options": [
+    "Il peut le faire car les photos ont été prises pendant leur relation",
+    "C'est autorisé si les photos ne montrent pas son visage",
+    "Menacer de diffuser des images intimes sans accord est interdit et puni par la loi",
+    "Madame X doit revenir pour éviter la publication"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Il peut le faire car les photos ont été prises pendant leur relation\nFR : Faux. La bonne réponse est C : Menacer de diffuser des images intimes sans accord est interdit et puni par la loi. Diffuser ou menacer de diffuser une image intime sans l'accord de la personne est un délit, même si l'image a été prise avec son accord au départ.\n中：错误。正确答案是C：威胁未经同意发布私密影像是违法行为，受法律惩罚。未经本人同意发布或威胁发布私密影像是犯罪，即使照片最初是经同意拍摄的。\n\n❌ B. C'est autorisé si les photos ne montrent pas son visage\nFR : Faux. La bonne réponse est C : Menacer de diffuser des images intimes sans accord est interdit et puni par la loi. Diffuser ou menacer de diffuser une image intime sans l'accord de la personne est un délit, même si l'image a été prise avec son accord au départ.\n中：错误。正确答案是C：威胁未经同意发布私密影像是违法行为，受法律惩罚。未经本人同意发布或威胁发布私密影像是犯罪，即使照片最初是经同意拍摄的。\n\n✅ C. Menacer de diffuser des images intimes sans accord est interdit et puni par la loi\nFR : Correct ! Diffuser ou menacer de diffuser une image intime sans l'accord de la personne est un délit, même si l'image a été prise avec son accord au départ.\n中：正确！未经本人同意发布或威胁发布私密影像是犯罪，即使照片最初是经同意拍摄的。\n\n❌ D. Madame X doit revenir pour éviter la publication\nFR : Faux. La bonne réponse est C : Menacer de diffuser des images intimes sans accord est interdit et puni par la loi. Diffuser ou menacer de diffuser une image intime sans l'accord de la personne est un délit, même si l'image a été prise avec son accord au départ.\n中：错误。正确答案是C：威胁未经同意发布私密影像是违法行为，受法律惩罚。未经本人同意发布或威胁发布私密影像是犯罪，即使照片最初是经同意拍摄的。",
+  "question_zh": "分手后，Z 先生威胁 X 女士，如果不回来与他同住，就在网上发布她的私密照片。法律怎么说？",
+  "question_en": "After their separation, Monsieur Z threatens to publish intimate photos of Madame X online if she does not come back to live with him. What does the law say?",
+  "options_zh": [
+    "他可以这样做，因为照片是在恋爱期间拍的",
+    "如果照片不露脸就可以",
+    "威胁未经同意发布私密影像是违法行为，受法律惩罚",
+    "X 女士应回去以避免照片被发布"
+  ],
+  "options_en": [
+    "He may do so because the photos were taken during their relationship",
+    "It is allowed if the photos do not show her face",
+    "Threatening to share intimate images without consent is forbidden and punished by law",
+    "Madame X must return to prevent publication"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Threatening to share intimate images without consent is forbidden and punished by law. Sharing or threatening to share an intimate image without the person's consent is an offence, even if the image was first taken with consent.\n\nB) ❌\nEN: Wrong. The correct answer is C: Threatening to share intimate images without consent is forbidden and punished by law. Sharing or threatening to share an intimate image without the person's consent is an offence, even if the image was first taken with consent.\n\nC) ✅\nEN: Correct! Sharing or threatening to share an intimate image without the person's consent is an offence, even if the image was first taken with consent.\n\nD) ❌\nEN: Wrong. The correct answer is C: Threatening to share intimate images without consent is forbidden and punished by law. Sharing or threatening to share an intimate image without the person's consent is an offence, even if the image was first taken with consent."
+},
+{
+  "id": "si0330",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y, étrangère en situation irrégulière, subit des violences de son conjoint et a peur d'aller à la police. Que peut-on lui dire sur ses droits ?",
+  "options": [
+    "Elle ne peut porter plainte que si elle a un titre de séjour",
+    "Elle peut porter plainte et demander protection : être victime donne des droits quelle que soit sa situation administrative",
+    "Elle doit d'abord quitter la France",
+    "La police la protégera seulement si son conjoint est d'accord"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Elle ne peut porter plainte que si elle a un titre de séjour\nFR : Faux. La bonne réponse est B : Elle peut porter plainte et demander protection : être victime donne des droits quelle que soit sa situation administrative. Toute victime de violences peut porter plainte et être protégée, quelle que soit sa nationalité ou sa situation administrative. Le 3919 et les associations peuvent l'accompagner.\n中：错误。正确答案是B：她可以报案并要求保护：无论行政身份如何，受害者都有权利。任何暴力受害者都可以报案并受保护，无论国籍或行政身份。3919 和相关协会可提供陪伴帮助。\n\n✅ B. Elle peut porter plainte et demander protection : être victime donne des droits quelle que soit sa situation administrative\nFR : Correct ! Toute victime de violences peut porter plainte et être protégée, quelle que soit sa nationalité ou sa situation administrative. Le 3919 et les associations peuvent l'accompagner.\n中：正确！任何暴力受害者都可以报案并受保护，无论国籍或行政身份。3919 和相关协会可提供陪伴帮助。\n\n❌ C. Elle doit d'abord quitter la France\nFR : Faux. La bonne réponse est B : Elle peut porter plainte et demander protection : être victime donne des droits quelle que soit sa situation administrative. Toute victime de violences peut porter plainte et être protégée, quelle que soit sa nationalité ou sa situation administrative. Le 3919 et les associations peuvent l'accompagner.\n中：错误。正确答案是B：她可以报案并要求保护：无论行政身份如何，受害者都有权利。任何暴力受害者都可以报案并受保护，无论国籍或行政身份。3919 和相关协会可提供陪伴帮助。\n\n❌ D. La police la protégera seulement si son conjoint est d'accord\nFR : Faux. La bonne réponse est B : Elle peut porter plainte et demander protection : être victime donne des droits quelle que soit sa situation administrative. Toute victime de violences peut porter plainte et être protégée, quelle que soit sa nationalité ou sa situation administrative. Le 3919 et les associations peuvent l'accompagner.\n中：错误。正确答案是B：她可以报案并要求保护：无论行政身份如何，受害者都有权利。任何暴力受害者都可以报案并受保护，无论国籍或行政身份。3919 和相关协会可提供陪伴帮助。",
+  "question_zh": "Y 女士是无居留身份的外国人，遭受伴侣暴力，害怕去警察局。可以告诉她什么权利？",
+  "question_en": "Madame Y, a foreigner without legal status, suffers violence from her partner and fears going to the police. What can she be told about her rights?",
+  "options_zh": [
+    "只有持有居留证才能报案",
+    "她可以报案并要求保护：无论行政身份如何，受害者都有权利",
+    "她必须先离开法国",
+    "只有伴侣同意，警察才保护她"
+  ],
+  "options_en": [
+    "She can file a complaint only if she has a residence permit",
+    "She can file a complaint and ask for protection: being a victim gives rights whatever her administrative situation",
+    "She must first leave France",
+    "The police will protect her only if her partner agrees"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: She can file a complaint and ask for protection: being a victim gives rights whatever her administrative situation. Any victim of violence can file a complaint and be protected, whatever their nationality or administrative situation. The 3919 and associations can support her.\n\nB) ✅\nEN: Correct! Any victim of violence can file a complaint and be protected, whatever their nationality or administrative situation. The 3919 and associations can support her.\n\nC) ❌\nEN: Wrong. The correct answer is B: She can file a complaint and ask for protection: being a victim gives rights whatever her administrative situation. Any victim of violence can file a complaint and be protected, whatever their nationality or administrative situation. The 3919 and associations can support her.\n\nD) ❌\nEN: Wrong. The correct answer is B: She can file a complaint and ask for protection: being a victim gives rights whatever her administrative situation. Any victim of violence can file a complaint and be protected, whatever their nationality or administrative situation. The 3919 and associations can support her."
+},
+{
+  "id": "od0107",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après une dispute violente, Monsieur Z veut seulement laisser une trace écrite à la police sans déclencher d'enquête pour le moment. Quelle est la différence entre une main courante et une plainte ?",
+  "options": [
+    "Il n'y a aucune différence",
+    "La main courante condamne automatiquement l'auteur",
+    "La plainte sert seulement à obtenir un certificat médical",
+    "La main courante signale des faits sans plainte ; la plainte demande une enquête et peut mener à des poursuites"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il n'y a aucune différence\nFR : Faux. La bonne réponse est D : La main courante signale des faits sans plainte ; la plainte demande une enquête et peut mener à des poursuites. Mot-clé : plainte = demande officielle d'enquête. La main courante (ou procès-verbal de renseignement) laisse une trace datée mais ne déclenche pas en principe de poursuites.\n中：错误。正确答案是D：main courante 是记录事实但不正式报案；plainte 要求调查，可导致起诉。关键词：plainte（正式报案）= 正式要求调查。main courante（备案）留下有日期的记录，但原则上不启动起诉。\n\n❌ B. La main courante condamne automatiquement l'auteur\nFR : Faux. La bonne réponse est D : La main courante signale des faits sans plainte ; la plainte demande une enquête et peut mener à des poursuites. Mot-clé : plainte = demande officielle d'enquête. La main courante (ou procès-verbal de renseignement) laisse une trace datée mais ne déclenche pas en principe de poursuites.\n中：错误。正确答案是D：main courante 是记录事实但不正式报案；plainte 要求调查，可导致起诉。关键词：plainte（正式报案）= 正式要求调查。main courante（备案）留下有日期的记录，但原则上不启动起诉。\n\n❌ C. La plainte sert seulement à obtenir un certificat médical\nFR : Faux. La bonne réponse est D : La main courante signale des faits sans plainte ; la plainte demande une enquête et peut mener à des poursuites. Mot-clé : plainte = demande officielle d'enquête. La main courante (ou procès-verbal de renseignement) laisse une trace datée mais ne déclenche pas en principe de poursuites.\n中：错误。正确答案是D：main courante 是记录事实但不正式报案；plainte 要求调查，可导致起诉。关键词：plainte（正式报案）= 正式要求调查。main courante（备案）留下有日期的记录，但原则上不启动起诉。\n\n✅ D. La main courante signale des faits sans plainte ; la plainte demande une enquête et peut mener à des poursuites\nFR : Correct ! Mot-clé : plainte = demande officielle d'enquête. La main courante (ou procès-verbal de renseignement) laisse une trace datée mais ne déclenche pas en principe de poursuites.\n中：正确！关键词：plainte（正式报案）= 正式要求调查。main courante（备案）留下有日期的记录，但原则上不启动起诉。",
+  "question_zh": "激烈争吵后，Z 先生只想在警察局留书面记录，暂时不启动调查。main courante（备案记录）与 plainte（正式报案）有什么区别？",
+  "question_en": "After a violent argument, Monsieur Z only wants to leave a written record with the police without triggering an investigation for now. What is the difference between a main courante and a plainte?",
+  "options_zh": [
+    "没有区别",
+    "main courante 会自动判处施暴者",
+    "plainte 只是为了取得医疗证明",
+    "main courante 是记录事实但不正式报案；plainte 要求调查，可导致起诉"
+  ],
+  "options_en": [
+    "There is no difference",
+    "A main courante automatically convicts the perpetrator",
+    "A plainte only serves to obtain a medical certificate",
+    "A main courante records facts without a formal complaint; a plainte asks for an investigation and can lead to prosecution"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: A main courante records facts without a formal complaint; a plainte asks for an investigation and can lead to prosecution. Keyword: plainte = formal request for investigation. A main courante leaves a dated record but in principle does not trigger prosecution.\n\nB) ❌\nEN: Wrong. The correct answer is D: A main courante records facts without a formal complaint; a plainte asks for an investigation and can lead to prosecution. Keyword: plainte = formal request for investigation. A main courante leaves a dated record but in principle does not trigger prosecution.\n\nC) ❌\nEN: Wrong. The correct answer is D: A main courante records facts without a formal complaint; a plainte asks for an investigation and can lead to prosecution. Keyword: plainte = formal request for investigation. A main courante leaves a dated record but in principle does not trigger prosecution.\n\nD) ✅\nEN: Correct! Keyword: plainte = formal request for investigation. A main courante leaves a dated record but in principle does not trigger prosecution."
+},
+{
+  "id": "ap0094",
+  "type": "naturalisation",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un adulte rencontré dans un jeu en ligne demande à un enfant de 12 ans de lui envoyer des photos de lui et de garder le secret. Que doit faire l'enfant, aidé par ses parents ?",
+  "options": [
+    "Ne rien envoyer, en parler immédiatement à un adulte de confiance et signaler : le 3018 peut aider",
+    "Envoyer les photos car l'adulte semble gentil",
+    "Garder le secret pour ne pas avoir d'ennuis",
+    "Supprimer le jeu sans rien dire à personne"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Ne rien envoyer, en parler immédiatement à un adulte de confiance et signaler : le 3018 peut aider\nFR : Correct ! Un adulte qui demande des photos à un enfant en ligne cherche à l'exploiter : il faut refuser, alerter un adulte, garder les preuves et signaler (3018, police).\n中：正确！成年人在网上向孩子索要照片是企图利用孩子：应拒绝、告诉成年人、保留证据并举报（3018、警察）。\n\n❌ B. Envoyer les photos car l'adulte semble gentil\nFR : Faux. La bonne réponse est A : Ne rien envoyer, en parler immédiatement à un adulte de confiance et signaler : le 3018 peut aider. Un adulte qui demande des photos à un enfant en ligne cherche à l'exploiter : il faut refuser, alerter un adulte, garder les preuves et signaler (3018, police).\n中：错误。正确答案是A：什么都不发，立即告诉可信成年人并举报：3018 可提供帮助。成年人在网上向孩子索要照片是企图利用孩子：应拒绝、告诉成年人、保留证据并举报（3018、警察）。\n\n❌ C. Garder le secret pour ne pas avoir d'ennuis\nFR : Faux. La bonne réponse est A : Ne rien envoyer, en parler immédiatement à un adulte de confiance et signaler : le 3018 peut aider. Un adulte qui demande des photos à un enfant en ligne cherche à l'exploiter : il faut refuser, alerter un adulte, garder les preuves et signaler (3018, police).\n中：错误。正确答案是A：什么都不发，立即告诉可信成年人并举报：3018 可提供帮助。成年人在网上向孩子索要照片是企图利用孩子：应拒绝、告诉成年人、保留证据并举报（3018、警察）。\n\n❌ D. Supprimer le jeu sans rien dire à personne\nFR : Faux. La bonne réponse est A : Ne rien envoyer, en parler immédiatement à un adulte de confiance et signaler : le 3018 peut aider. Un adulte qui demande des photos à un enfant en ligne cherche à l'exploiter : il faut refuser, alerter un adulte, garder les preuves et signaler (3018, police).\n中：错误。正确答案是A：什么都不发，立即告诉可信成年人并举报：3018 可提供帮助。成年人在网上向孩子索要照片是企图利用孩子：应拒绝、告诉成年人、保留证据并举报（3018、警察）。",
+  "question_zh": "网上游戏中认识的成年人要求 12 岁孩子发送自己的照片并保密。孩子在家长帮助下应该怎么做？",
+  "question_en": "An adult met in an online game asks a 12-year-old child to send photos of himself and keep it secret. What should the child do, helped by his parents?",
+  "options_zh": [
+    "什么都不发，立即告诉可信成年人并举报：3018 可提供帮助",
+    "发送照片，因为成年人看起来友善",
+    "保密以免惹麻烦",
+    "删掉游戏，谁也不告诉"
+  ],
+  "options_en": [
+    "Send nothing, tell a trusted adult immediately and report it: the 3018 can help",
+    "Send the photos because the adult seems kind",
+    "Keep the secret to avoid trouble",
+    "Delete the game without telling anyone"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! An adult asking a child for photos online seeks to exploit them: refuse, alert an adult, keep evidence and report (3018, police).\n\nB) ❌\nEN: Wrong. The correct answer is A: Send nothing, tell a trusted adult immediately and report it: the 3018 can help. An adult asking a child for photos online seeks to exploit them: refuse, alert an adult, keep evidence and report (3018, police).\n\nC) ❌\nEN: Wrong. The correct answer is A: Send nothing, tell a trusted adult immediately and report it: the 3018 can help. An adult asking a child for photos online seeks to exploit them: refuse, alert an adult, keep evidence and report (3018, police).\n\nD) ❌\nEN: Wrong. The correct answer is A: Send nothing, tell a trusted adult immediately and report it: the 3018 can help. An adult asking a child for photos online seeks to exploit them: refuse, alert an adult, keep evidence and report (3018, police)."
+},
+{
+  "id": "si0334",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y a porté plainte pour violences conjugales, puis elle veut retirer sa plainte car son conjoint promet de changer. Que peut-il se passer ensuite ?",
+  "options": [
+    "L'affaire s'arrête toujours automatiquement",
+    "Le procureur peut décider de continuer les poursuites si les faits sont graves, même après le retrait",
+    "Le conjoint est automatiquement innocent",
+    "Madame Y sera punie pour avoir porté plainte"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'affaire s'arrête toujours automatiquement\nFR : Faux. La bonne réponse est B : Le procureur peut décider de continuer les poursuites si les faits sont graves, même après le retrait. Retirer sa plainte n'arrête pas forcément la procédure : le procureur de la République décide des poursuites, surtout en cas de violences graves ou répétées.\n中：错误。正确答案是B：如果事实严重，即使撤回，检察官仍可决定继续起诉。撤回报案不一定终止程序：共和国检察官决定是否起诉，尤其在严重或反复暴力时。\n\n✅ B. Le procureur peut décider de continuer les poursuites si les faits sont graves, même après le retrait\nFR : Correct ! Retirer sa plainte n'arrête pas forcément la procédure : le procureur de la République décide des poursuites, surtout en cas de violences graves ou répétées.\n中：正确！撤回报案不一定终止程序：共和国检察官决定是否起诉，尤其在严重或反复暴力时。\n\n❌ C. Le conjoint est automatiquement innocent\nFR : Faux. La bonne réponse est B : Le procureur peut décider de continuer les poursuites si les faits sont graves, même après le retrait. Retirer sa plainte n'arrête pas forcément la procédure : le procureur de la République décide des poursuites, surtout en cas de violences graves ou répétées.\n中：错误。正确答案是B：如果事实严重，即使撤回，检察官仍可决定继续起诉。撤回报案不一定终止程序：共和国检察官决定是否起诉，尤其在严重或反复暴力时。\n\n❌ D. Madame Y sera punie pour avoir porté plainte\nFR : Faux. La bonne réponse est B : Le procureur peut décider de continuer les poursuites si les faits sont graves, même après le retrait. Retirer sa plainte n'arrête pas forcément la procédure : le procureur de la République décide des poursuites, surtout en cas de violences graves ou répétées.\n中：错误。正确答案是B：如果事实严重，即使撤回，检察官仍可决定继续起诉。撤回报案不一定终止程序：共和国检察官决定是否起诉，尤其在严重或反复暴力时。",
+  "question_zh": "Y 女士因家庭暴力报案后，因伴侣承诺改变想撤回报案。接下来可能发生什么？",
+  "question_en": "Madame Y filed a complaint for domestic violence, then wants to withdraw it because her partner promises to change. What can happen next?",
+  "options_zh": [
+    "案件总是自动终止",
+    "如果事实严重，即使撤回，检察官仍可决定继续起诉",
+    "伴侣自动无罪",
+    "Y 女士会因报案受罚"
+  ],
+  "options_en": [
+    "The case always stops automatically",
+    "The prosecutor may decide to continue prosecution if the facts are serious, even after withdrawal",
+    "The partner is automatically innocent",
+    "Madame Y will be punished for having complained"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The prosecutor may decide to continue prosecution if the facts are serious, even after withdrawal. Withdrawing a complaint does not necessarily stop proceedings: the public prosecutor decides on prosecution, especially for serious or repeated violence.\n\nB) ✅\nEN: Correct! Withdrawing a complaint does not necessarily stop proceedings: the public prosecutor decides on prosecution, especially for serious or repeated violence.\n\nC) ❌\nEN: Wrong. The correct answer is B: The prosecutor may decide to continue prosecution if the facts are serious, even after withdrawal. Withdrawing a complaint does not necessarily stop proceedings: the public prosecutor decides on prosecution, especially for serious or repeated violence.\n\nD) ❌\nEN: Wrong. The correct answer is B: The prosecutor may decide to continue prosecution if the facts are serious, even after withdrawal. Withdrawing a complaint does not necessarily stop proceedings: the public prosecutor decides on prosecution, especially for serious or repeated violence."
+},
+{
+  "id": "od0108",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un homme frappe son ancienne compagne plusieurs mois après leur séparation. Pourquoi la loi punit-elle ces violences plus sévèrement que des violences contre un inconnu ?",
+  "options": [
+    "Parce qu'un ancien conjoint a des droits sur son ancienne compagne",
+    "Parce que les violences après une séparation sont toujours des crimes",
+    "Parce que la qualité de conjoint ou d'ancien conjoint est une circonstance aggravante",
+    "Parce que la victime doit prouver qu'elle a peur"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Parce qu'un ancien conjoint a des droits sur son ancienne compagne\nFR : Faux. La bonne réponse est C : Parce que la qualité de conjoint ou d'ancien conjoint est une circonstance aggravante. Mot-clé : circonstance aggravante = fait qui rend la peine plus lourde. Les violences par un conjoint, partenaire ou ex sont aggravées par ce lien.\n中：错误。正确答案是C：因为配偶或前配偶身份是加重情节（circonstance aggravante）。关键词：circonstance aggravante（加重情节）= 使刑罚更重的事实。配偶、伴侣或前伴侣施暴因这一关系加重。\n\n❌ B. Parce que les violences après une séparation sont toujours des crimes\nFR : Faux. La bonne réponse est C : Parce que la qualité de conjoint ou d'ancien conjoint est une circonstance aggravante. Mot-clé : circonstance aggravante = fait qui rend la peine plus lourde. Les violences par un conjoint, partenaire ou ex sont aggravées par ce lien.\n中：错误。正确答案是C：因为配偶或前配偶身份是加重情节（circonstance aggravante）。关键词：circonstance aggravante（加重情节）= 使刑罚更重的事实。配偶、伴侣或前伴侣施暴因这一关系加重。\n\n✅ C. Parce que la qualité de conjoint ou d'ancien conjoint est une circonstance aggravante\nFR : Correct ! Mot-clé : circonstance aggravante = fait qui rend la peine plus lourde. Les violences par un conjoint, partenaire ou ex sont aggravées par ce lien.\n中：正确！关键词：circonstance aggravante（加重情节）= 使刑罚更重的事实。配偶、伴侣或前伴侣施暴因这一关系加重。\n\n❌ D. Parce que la victime doit prouver qu'elle a peur\nFR : Faux. La bonne réponse est C : Parce que la qualité de conjoint ou d'ancien conjoint est une circonstance aggravante. Mot-clé : circonstance aggravante = fait qui rend la peine plus lourde. Les violences par un conjoint, partenaire ou ex sont aggravées par ce lien.\n中：错误。正确答案是C：因为配偶或前配偶身份是加重情节（circonstance aggravante）。关键词：circonstance aggravante（加重情节）= 使刑罚更重的事实。配偶、伴侣或前伴侣施暴因这一关系加重。",
+  "question_zh": "一名男子在分手数月后殴打前伴侣。为什么法律对这种暴力的处罚比对陌生人暴力更重？",
+  "question_en": "A man hits his former partner several months after their separation. Why does the law punish this violence more severely than violence against a stranger?",
+  "options_zh": [
+    "因为前伴侣对前女友有权利",
+    "因为分手后暴力总是严重犯罪",
+    "因为配偶或前配偶身份是加重情节（circonstance aggravante）",
+    "因为受害者必须证明自己害怕"
+  ],
+  "options_en": [
+    "Because a former partner has rights over his ex-partner",
+    "Because violence after a separation is always a serious crime",
+    "Because being a spouse or former spouse is an aggravating circumstance",
+    "Because the victim must prove she is afraid"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Because being a spouse or former spouse is an aggravating circumstance. Keyword: circonstance aggravante (aggravating circumstance) = a fact making the penalty heavier. Violence by a spouse, partner or ex is aggravated by that link.\n\nB) ❌\nEN: Wrong. The correct answer is C: Because being a spouse or former spouse is an aggravating circumstance. Keyword: circonstance aggravante (aggravating circumstance) = a fact making the penalty heavier. Violence by a spouse, partner or ex is aggravated by that link.\n\nC) ✅\nEN: Correct! Keyword: circonstance aggravante (aggravating circumstance) = a fact making the penalty heavier. Violence by a spouse, partner or ex is aggravated by that link.\n\nD) ❌\nEN: Wrong. The correct answer is C: Because being a spouse or former spouse is an aggravating circumstance. Keyword: circonstance aggravante (aggravating circumstance) = a fact making the penalty heavier. Violence by a spouse, partner or ex is aggravated by that link."
+},
+{
+  "id": "si0336",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après des violences graves, un juge impose à Monsieur Z un bracelet anti-rapprochement pour protéger Madame X. À quoi sert ce dispositif ?",
+  "options": [
+    "À suivre Monsieur Z pour son travail",
+    "À remplacer définitivement un procès",
+    "À obliger Madame X à rester chez elle",
+    "À alerter les forces de l'ordre si Monsieur Z s'approche trop de Madame X malgré l'interdiction"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. À suivre Monsieur Z pour son travail\nFR : Faux. La bonne réponse est D : À alerter les forces de l'ordre si Monsieur Z s'approche trop de Madame X malgré l'interdiction. Le bracelet anti-rapprochement géolocalise l'auteur violent et déclenche une alerte s'il entre dans une zone interdite autour de la victime.\n中：错误。正确答案是D：如果 Z 先生违反禁令太接近 X 女士，警报通知执法人员。防接近手环定位施暴者，若其进入受害者周围禁区会触发警报。\n\n❌ B. À remplacer définitivement un procès\nFR : Faux. La bonne réponse est D : À alerter les forces de l'ordre si Monsieur Z s'approche trop de Madame X malgré l'interdiction. Le bracelet anti-rapprochement géolocalise l'auteur violent et déclenche une alerte s'il entre dans une zone interdite autour de la victime.\n中：错误。正确答案是D：如果 Z 先生违反禁令太接近 X 女士，警报通知执法人员。防接近手环定位施暴者，若其进入受害者周围禁区会触发警报。\n\n❌ C. À obliger Madame X à rester chez elle\nFR : Faux. La bonne réponse est D : À alerter les forces de l'ordre si Monsieur Z s'approche trop de Madame X malgré l'interdiction. Le bracelet anti-rapprochement géolocalise l'auteur violent et déclenche une alerte s'il entre dans une zone interdite autour de la victime.\n中：错误。正确答案是D：如果 Z 先生违反禁令太接近 X 女士，警报通知执法人员。防接近手环定位施暴者，若其进入受害者周围禁区会触发警报。\n\n✅ D. À alerter les forces de l'ordre si Monsieur Z s'approche trop de Madame X malgré l'interdiction\nFR : Correct ! Le bracelet anti-rapprochement géolocalise l'auteur violent et déclenche une alerte s'il entre dans une zone interdite autour de la victime.\n中：正确！防接近手环定位施暴者，若其进入受害者周围禁区会触发警报。",
+  "question_zh": "严重暴力后，法官给 Z 先生佩戴防接近手环（bracelet anti-rapprochement）保护 X 女士。这有什么作用？",
+  "question_en": "After serious violence, a judge imposes an anti-approach bracelet on Monsieur Z to protect Madame X. What is this device for?",
+  "options_zh": [
+    "为工作跟踪 Z 先生",
+    "永久代替审判",
+    "强迫 X 女士留在家里",
+    "如果 Z 先生违反禁令太接近 X 女士，警报通知执法人员"
+  ],
+  "options_en": [
+    "To track Monsieur Z for his work",
+    "To replace a trial for good",
+    "To force Madame X to stay at home",
+    "To alert law enforcement if Monsieur Z comes too close to Madame X despite the ban"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: To alert law enforcement if Monsieur Z comes too close to Madame X despite the ban. The anti-approach bracelet geolocates the violent perpetrator and triggers an alert if he enters a forbidden zone around the victim.\n\nB) ❌\nEN: Wrong. The correct answer is D: To alert law enforcement if Monsieur Z comes too close to Madame X despite the ban. The anti-approach bracelet geolocates the violent perpetrator and triggers an alert if he enters a forbidden zone around the victim.\n\nC) ❌\nEN: Wrong. The correct answer is D: To alert law enforcement if Monsieur Z comes too close to Madame X despite the ban. The anti-approach bracelet geolocates the violent perpetrator and triggers an alert if he enters a forbidden zone around the victim.\n\nD) ✅\nEN: Correct! The anti-approach bracelet geolocates the violent perpetrator and triggers an alert if he enters a forbidden zone around the victim."
+},
+{
+  "id": "od0110",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un médecin voit une patiente gravement blessée par son conjoint ; elle est sous emprise, en danger immédiat, mais refuse tout signalement par peur. Que permet la loi au médecin ?",
+  "options": [
+    "Il doit toujours garder le silence, même en cas de danger mortel",
+    "Il doit prévenir le conjoint violent",
+    "Il peut refuser de soigner la patiente",
+    "Il peut signaler les faits au procureur sans l'accord de la patiente si le danger est immédiat et qu'elle est sous emprise"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Il doit toujours garder le silence, même en cas de danger mortel\nFR : Faux. La bonne réponse est D : Il peut signaler les faits au procureur sans l'accord de la patiente si le danger est immédiat et qu'elle est sous emprise. Exception au secret médical : si la victime majeure est en danger immédiat et sous emprise, le médecin peut signaler au procureur, après avoir cherché son accord.\n中：错误。正确答案是D：如果危险立即且患者受控制，他可未经患者同意向检察官报告。医疗保密例外：成年受害者处于立即危险且受控制时，医生在试图取得同意后可向检察官报告。\n\n❌ B. Il doit prévenir le conjoint violent\nFR : Faux. La bonne réponse est D : Il peut signaler les faits au procureur sans l'accord de la patiente si le danger est immédiat et qu'elle est sous emprise. Exception au secret médical : si la victime majeure est en danger immédiat et sous emprise, le médecin peut signaler au procureur, après avoir cherché son accord.\n中：错误。正确答案是D：如果危险立即且患者受控制，他可未经患者同意向检察官报告。医疗保密例外：成年受害者处于立即危险且受控制时，医生在试图取得同意后可向检察官报告。\n\n❌ C. Il peut refuser de soigner la patiente\nFR : Faux. La bonne réponse est D : Il peut signaler les faits au procureur sans l'accord de la patiente si le danger est immédiat et qu'elle est sous emprise. Exception au secret médical : si la victime majeure est en danger immédiat et sous emprise, le médecin peut signaler au procureur, après avoir cherché son accord.\n中：错误。正确答案是D：如果危险立即且患者受控制，他可未经患者同意向检察官报告。医疗保密例外：成年受害者处于立即危险且受控制时，医生在试图取得同意后可向检察官报告。\n\n✅ D. Il peut signaler les faits au procureur sans l'accord de la patiente si le danger est immédiat et qu'elle est sous emprise\nFR : Correct ! Exception au secret médical : si la victime majeure est en danger immédiat et sous emprise, le médecin peut signaler au procureur, après avoir cherché son accord.\n中：正确！医疗保密例外：成年受害者处于立即危险且受控制时，医生在试图取得同意后可向检察官报告。",
+  "question_zh": "医生看到一名被伴侣严重打伤的女患者；她受控制、处于立即危险，但因恐惧拒绝任何报告。法律允许医生做什么？",
+  "question_en": "A doctor sees a patient seriously injured by her partner; she is under coercive control, in immediate danger, but refuses any report out of fear. What does the law allow the doctor to do?",
+  "options_zh": [
+    "即使有生命危险也必须永远沉默",
+    "他必须通知施暴伴侣",
+    "他可以拒绝治疗患者",
+    "如果危险立即且患者受控制，他可未经患者同意向检察官报告"
+  ],
+  "options_en": [
+    "He must always keep silent, even in mortal danger",
+    "He must warn the violent partner",
+    "He may refuse to treat the patient",
+    "He may report the facts to the prosecutor without the patient's agreement if danger is immediate and she is under coercive control"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: He may report the facts to the prosecutor without the patient's agreement if danger is immediate and she is under coercive control. Exception to medical secrecy: if an adult victim is in immediate danger and under coercive control, the doctor may report to the prosecutor, after seeking her agreement.\n\nB) ❌\nEN: Wrong. The correct answer is D: He may report the facts to the prosecutor without the patient's agreement if danger is immediate and she is under coercive control. Exception to medical secrecy: if an adult victim is in immediate danger and under coercive control, the doctor may report to the prosecutor, after seeking her agreement.\n\nC) ❌\nEN: Wrong. The correct answer is D: He may report the facts to the prosecutor without the patient's agreement if danger is immediate and she is under coercive control. Exception to medical secrecy: if an adult victim is in immediate danger and under coercive control, the doctor may report to the prosecutor, after seeking her agreement.\n\nD) ✅\nEN: Correct! Exception to medical secrecy: if an adult victim is in immediate danger and under coercive control, the doctor may report to the prosecutor, after seeking her agreement."
+},
+{
+  "id": "ap0095",
+  "type": "naturalisation",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après des violences graves sur Madame X devant leurs enfants, Monsieur Z demande à garder seul l'autorité parentale et des visites libres. Que peut décider le juge ?",
+  "options": [
+    "Rien, un parent violent garde toujours tous ses droits",
+    "Limiter ou retirer l'exercice de l'autorité parentale et organiser des visites protégées si l'intérêt des enfants l'exige",
+    "Confier automatiquement les enfants à Monsieur Z",
+    "Interdire aux enfants d'aller à l'école"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Rien, un parent violent garde toujours tous ses droits\nFR : Faux. La bonne réponse est B : Limiter ou retirer l'exercice de l'autorité parentale et organiser des visites protégées si l'intérêt des enfants l'exige. L'intérêt de l'enfant guide le juge : en cas de violences, l'exercice de l'autorité parentale peut être limité ou retiré, et les visites peuvent être médiatisées.\n中：错误。正确答案是B：如孩子利益需要，可限制或撤销亲权行使，并安排受保护探视。孩子利益指导法官：有暴力时，可限制或撤销亲权行使，探视可在中介监督下进行。\n\n✅ B. Limiter ou retirer l'exercice de l'autorité parentale et organiser des visites protégées si l'intérêt des enfants l'exige\nFR : Correct ! L'intérêt de l'enfant guide le juge : en cas de violences, l'exercice de l'autorité parentale peut être limité ou retiré, et les visites peuvent être médiatisées.\n中：正确！孩子利益指导法官：有暴力时，可限制或撤销亲权行使，探视可在中介监督下进行。\n\n❌ C. Confier automatiquement les enfants à Monsieur Z\nFR : Faux. La bonne réponse est B : Limiter ou retirer l'exercice de l'autorité parentale et organiser des visites protégées si l'intérêt des enfants l'exige. L'intérêt de l'enfant guide le juge : en cas de violences, l'exercice de l'autorité parentale peut être limité ou retiré, et les visites peuvent être médiatisées.\n中：错误。正确答案是B：如孩子利益需要，可限制或撤销亲权行使，并安排受保护探视。孩子利益指导法官：有暴力时，可限制或撤销亲权行使，探视可在中介监督下进行。\n\n❌ D. Interdire aux enfants d'aller à l'école\nFR : Faux. La bonne réponse est B : Limiter ou retirer l'exercice de l'autorité parentale et organiser des visites protégées si l'intérêt des enfants l'exige. L'intérêt de l'enfant guide le juge : en cas de violences, l'exercice de l'autorité parentale peut être limité ou retiré, et les visites peuvent être médiatisées.\n中：错误。正确答案是B：如孩子利益需要，可限制或撤销亲权行使，并安排受保护探视。孩子利益指导法官：有暴力时，可限制或撤销亲权行使，探视可在中介监督下进行。",
+  "question_zh": "Z 先生在孩子面前对 X 女士严重施暴后，要求独自保留亲权和自由探视。法官可以决定什么？",
+  "question_en": "After serious violence against Madame X in front of their children, Monsieur Z asks to keep sole parental authority and free visits. What can the judge decide?",
+  "options_zh": [
+    "什么都不行，施暴父母永远保留全部权利",
+    "如孩子利益需要，可限制或撤销亲权行使，并安排受保护探视",
+    "自动把孩子交给 Z 先生",
+    "禁止孩子上学"
+  ],
+  "options_en": [
+    "Nothing, a violent parent always keeps all rights",
+    "Limit or withdraw exercise of parental authority and organise protected visits if the children's interest requires it",
+    "Automatically entrust the children to Monsieur Z",
+    "Forbid the children to go to school"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Limit or withdraw exercise of parental authority and organise protected visits if the children's interest requires it. The child's interest guides the judge: in case of violence, exercise of parental authority can be limited or withdrawn, and visits can be supervised.\n\nB) ✅\nEN: Correct! The child's interest guides the judge: in case of violence, exercise of parental authority can be limited or withdrawn, and visits can be supervised.\n\nC) ❌\nEN: Wrong. The correct answer is B: Limit or withdraw exercise of parental authority and organise protected visits if the children's interest requires it. The child's interest guides the judge: in case of violence, exercise of parental authority can be limited or withdrawn, and visits can be supervised.\n\nD) ❌\nEN: Wrong. The correct answer is B: Limit or withdraw exercise of parental authority and organise protected visits if the children's interest requires it. The child's interest guides the judge: in case of violence, exercise of parental authority can be limited or withdrawn, and visits can be supervised."
+},
+{
+  "id": "si0341",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Monsieur Y filme un camarade en train d'être frappé par un groupe, puis il diffuse la vidéo sur internet pour se moquer de la victime. Que dit la loi ?",
+  "options": [
+    "Filmer et diffuser est autorisé car il n'a pas frappé lui-même",
+    "La vidéo devient légale si elle est drôle",
+    "Enregistrer et diffuser des images de violences peut être puni, en plus des violences elles-mêmes",
+    "Seule la victime peut être punie"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Filmer et diffuser est autorisé car il n'a pas frappé lui-même\nFR : Faux. La bonne réponse est C : Enregistrer et diffuser des images de violences peut être puni, en plus des violences elles-mêmes. Filmer une agression pour la diffuser (happy slapping) aggrave la situation : l'enregistrement et la diffusion d'images de violences sont punis par la loi.\n中：错误。正确答案是C：录制和传播暴力影像可受惩罚，此外暴力本身也受罚。拍摄袭击并传播（happy slapping）加重事态：录制和传播暴力影像受法律惩罚。\n\n❌ B. La vidéo devient légale si elle est drôle\nFR : Faux. La bonne réponse est C : Enregistrer et diffuser des images de violences peut être puni, en plus des violences elles-mêmes. Filmer une agression pour la diffuser (happy slapping) aggrave la situation : l'enregistrement et la diffusion d'images de violences sont punis par la loi.\n中：错误。正确答案是C：录制和传播暴力影像可受惩罚，此外暴力本身也受罚。拍摄袭击并传播（happy slapping）加重事态：录制和传播暴力影像受法律惩罚。\n\n✅ C. Enregistrer et diffuser des images de violences peut être puni, en plus des violences elles-mêmes\nFR : Correct ! Filmer une agression pour la diffuser (happy slapping) aggrave la situation : l'enregistrement et la diffusion d'images de violences sont punis par la loi.\n中：正确！拍摄袭击并传播（happy slapping）加重事态：录制和传播暴力影像受法律惩罚。\n\n❌ D. Seule la victime peut être punie\nFR : Faux. La bonne réponse est C : Enregistrer et diffuser des images de violences peut être puni, en plus des violences elles-mêmes. Filmer une agression pour la diffuser (happy slapping) aggrave la situation : l'enregistrement et la diffusion d'images de violences sont punis par la loi.\n中：错误。正确答案是C：录制和传播暴力影像可受惩罚，此外暴力本身也受罚。拍摄袭击并传播（happy slapping）加重事态：录制和传播暴力影像受法律惩罚。",
+  "question_zh": "Y 先生拍摄同学被一伙人殴打，然后把视频发到网上嘲笑受害者。法律怎么说？",
+  "question_en": "Monsieur Y films a classmate being beaten by a group, then shares the video online to mock the victim. What does the law say?",
+  "options_zh": [
+    "拍摄发布可以，因为他本人没动手",
+    "视频好笑就合法",
+    "录制和传播暴力影像可受惩罚，此外暴力本身也受罚",
+    "只有受害者可受罚"
+  ],
+  "options_en": [
+    "Filming and sharing is allowed because he did not hit anyone himself",
+    "The video becomes legal if it is funny",
+    "Recording and sharing images of violence can be punished, in addition to the violence itself",
+    "Only the victim can be punished"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Recording and sharing images of violence can be punished, in addition to the violence itself. Filming an attack to share it (happy slapping) makes matters worse: recording and sharing images of violence are punished by law.\n\nB) ❌\nEN: Wrong. The correct answer is C: Recording and sharing images of violence can be punished, in addition to the violence itself. Filming an attack to share it (happy slapping) makes matters worse: recording and sharing images of violence are punished by law.\n\nC) ✅\nEN: Correct! Filming an attack to share it (happy slapping) makes matters worse: recording and sharing images of violence are punished by law.\n\nD) ❌\nEN: Wrong. The correct answer is C: Recording and sharing images of violence can be punished, in addition to the violence itself. Filming an attack to share it (happy slapping) makes matters worse: recording and sharing images of violence are punished by law."
+},
+{
+  "id": "si0343",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Quelqu'un crée un faux profil au nom de Madame Y sur un réseau social et publie des messages humiliants comme si c'était elle. Que dit la loi ?",
+  "options": [
+    "C'est autorisé si le profil est amusant",
+    "Madame Y doit seulement fermer son compte sans signaler",
+    "Internet n'est soumis à aucune loi française",
+    "Usurper l'identité d'une personne en ligne pour lui nuire est un délit puni par la loi"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. C'est autorisé si le profil est amusant\nFR : Faux. La bonne réponse est D : Usurper l'identité d'une personne en ligne pour lui nuire est un délit puni par la loi. Mot-clé : usurpation d'identité = utiliser le nom ou les données d'autrui pour tromper ou nuire. Signaler le profil, garder les preuves et porter plainte.\n中：错误。正确答案是D：网上冒用他人身份损害他人是受法律惩罚的犯罪。关键词：usurpation d'identité（冒用身份）= 使用他人姓名或数据欺骗或损害。举报账号、保存证据并报案。\n\n❌ B. Madame Y doit seulement fermer son compte sans signaler\nFR : Faux. La bonne réponse est D : Usurper l'identité d'une personne en ligne pour lui nuire est un délit puni par la loi. Mot-clé : usurpation d'identité = utiliser le nom ou les données d'autrui pour tromper ou nuire. Signaler le profil, garder les preuves et porter plainte.\n中：错误。正确答案是D：网上冒用他人身份损害他人是受法律惩罚的犯罪。关键词：usurpation d'identité（冒用身份）= 使用他人姓名或数据欺骗或损害。举报账号、保存证据并报案。\n\n❌ C. Internet n'est soumis à aucune loi française\nFR : Faux. La bonne réponse est D : Usurper l'identité d'une personne en ligne pour lui nuire est un délit puni par la loi. Mot-clé : usurpation d'identité = utiliser le nom ou les données d'autrui pour tromper ou nuire. Signaler le profil, garder les preuves et porter plainte.\n中：错误。正确答案是D：网上冒用他人身份损害他人是受法律惩罚的犯罪。关键词：usurpation d'identité（冒用身份）= 使用他人姓名或数据欺骗或损害。举报账号、保存证据并报案。\n\n✅ D. Usurper l'identité d'une personne en ligne pour lui nuire est un délit puni par la loi\nFR : Correct ! Mot-clé : usurpation d'identité = utiliser le nom ou les données d'autrui pour tromper ou nuire. Signaler le profil, garder les preuves et porter plainte.\n中：正确！关键词：usurpation d'identité（冒用身份）= 使用他人姓名或数据欺骗或损害。举报账号、保存证据并报案。",
+  "question_zh": "有人在社交网络冒用 Y 女士名字创建假账号，发布羞辱信息假装是她。法律怎么说？",
+  "question_en": "Someone creates a fake profile in Madame Y's name on a social network and posts humiliating messages as if it were her. What does the law say?",
+  "options_zh": [
+    "账号有趣就可以",
+    "Y 女士只需关号不报告",
+    "互联网不受任何法国法律约束",
+    "网上冒用他人身份损害他人是受法律惩罚的犯罪"
+  ],
+  "options_en": [
+    "It is allowed if the profile is amusing",
+    "Madame Y should only close her account without reporting",
+    "The internet is subject to no French law",
+    "Stealing a person's identity online to harm them is an offence punished by law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Stealing a person's identity online to harm them is an offence punished by law. Keyword: usurpation d'identité (identity theft) = using another's name or data to deceive or harm. Report the profile, keep evidence and file a complaint.\n\nB) ❌\nEN: Wrong. The correct answer is D: Stealing a person's identity online to harm them is an offence punished by law. Keyword: usurpation d'identité (identity theft) = using another's name or data to deceive or harm. Report the profile, keep evidence and file a complaint.\n\nC) ❌\nEN: Wrong. The correct answer is D: Stealing a person's identity online to harm them is an offence punished by law. Keyword: usurpation d'identité (identity theft) = using another's name or data to deceive or harm. Report the profile, keep evidence and file a complaint.\n\nD) ✅\nEN: Correct! Keyword: usurpation d'identité (identity theft) = using another's name or data to deceive or harm. Report the profile, keep evidence and file a complaint."
+},
+{
+  "id": "od0114",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Sur internet, Monsieur Z publie des messages appelant à agresser les personnes d'une religion précise et donne l'adresse d'un lieu de culte. Que dit la loi sur ces messages ?",
+  "options": [
+    "La liberté d'expression protège aussi les appels à la violence",
+    "C'est autorisé si les messages sont anonymes",
+    "L'incitation à la haine ou à la violence contre un groupe est un délit, même sur internet",
+    "Seul le lieu de culte peut être fermé"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La liberté d'expression protège aussi les appels à la violence\nFR : Faux. La bonne réponse est C : L'incitation à la haine ou à la violence contre un groupe est un délit, même sur internet. La liberté d'expression a des limites : inciter à la haine ou à la violence en raison de la religion, de l'origine ou d'autres critères est puni par la loi.\n中：错误。正确答案是C：煽动对某群体的仇恨或暴力是犯罪，即使在网上。言论自由有界限：因宗教、出身等煽动仇恨或暴力受法律惩罚。\n\n❌ B. C'est autorisé si les messages sont anonymes\nFR : Faux. La bonne réponse est C : L'incitation à la haine ou à la violence contre un groupe est un délit, même sur internet. La liberté d'expression a des limites : inciter à la haine ou à la violence en raison de la religion, de l'origine ou d'autres critères est puni par la loi.\n中：错误。正确答案是C：煽动对某群体的仇恨或暴力是犯罪，即使在网上。言论自由有界限：因宗教、出身等煽动仇恨或暴力受法律惩罚。\n\n✅ C. L'incitation à la haine ou à la violence contre un groupe est un délit, même sur internet\nFR : Correct ! La liberté d'expression a des limites : inciter à la haine ou à la violence en raison de la religion, de l'origine ou d'autres critères est puni par la loi.\n中：正确！言论自由有界限：因宗教、出身等煽动仇恨或暴力受法律惩罚。\n\n❌ D. Seul le lieu de culte peut être fermé\nFR : Faux. La bonne réponse est C : L'incitation à la haine ou à la violence contre un groupe est un délit, même sur internet. La liberté d'expression a des limites : inciter à la haine ou à la violence en raison de la religion, de l'origine ou d'autres critères est puni par la loi.\n中：错误。正确答案是C：煽动对某群体的仇恨或暴力是犯罪，即使在网上。言论自由有界限：因宗教、出身等煽动仇恨或暴力受法律惩罚。",
+  "question_zh": "网上，Z 先生发布信息号召袭击某宗教人群，并给出礼拜场所地址。法律对这些信息怎么说？",
+  "question_en": "Online, Monsieur Z posts messages calling for attacks on people of a specific religion and gives the address of a place of worship. What does the law say about these messages?",
+  "options_zh": [
+    "言论自由也保护号召暴力",
+    "匿名信息就可以",
+    "煽动对某群体的仇恨或暴力是犯罪，即使在网上",
+    "只能关闭礼拜场所"
+  ],
+  "options_en": [
+    "Freedom of expression also protects calls to violence",
+    "It is allowed if the messages are anonymous",
+    "Inciting hatred or violence against a group is an offence, even online",
+    "Only the place of worship can be closed"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Inciting hatred or violence against a group is an offence, even online. Freedom of expression has limits: inciting hatred or violence based on religion, origin or other criteria is punished by law.\n\nB) ❌\nEN: Wrong. The correct answer is C: Inciting hatred or violence against a group is an offence, even online. Freedom of expression has limits: inciting hatred or violence based on religion, origin or other criteria is punished by law.\n\nC) ✅\nEN: Correct! Freedom of expression has limits: inciting hatred or violence based on religion, origin or other criteria is punished by law.\n\nD) ❌\nEN: Wrong. The correct answer is C: Inciting hatred or violence against a group is an offence, even online. Freedom of expression has limits: inciting hatred or violence based on religion, origin or other criteria is punished by law."
+},
+{
+  "id": "si0346",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un groupe demande chaque mois de l'argent à un commerçant en menaçant de brûler son magasin s'il refuse de payer pour sa « protection ». De quoi s'agit-il ?",
+  "options": [
+    "D'une assurance privée normale",
+    "D'une taxe municipale",
+    "D'un accord commercial libre",
+    "D'une extorsion par la menace, gravement punie par la loi"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. D'une assurance privée normale\nFR : Faux. La bonne réponse est D : D'une extorsion par la menace, gravement punie par la loi. Obtenir de l'argent par la violence ou la menace est une extorsion. La victime doit alerter la police ; payer ne fait souvent qu'aggraver la situation.\n中：错误。正确答案是D：以威胁勒索（extorsion），受严厉惩罚。以暴力或威胁获取钱财是勒索。受害者应报警；付款往往只会加重事态。\n\n❌ B. D'une taxe municipale\nFR : Faux. La bonne réponse est D : D'une extorsion par la menace, gravement punie par la loi. Obtenir de l'argent par la violence ou la menace est une extorsion. La victime doit alerter la police ; payer ne fait souvent qu'aggraver la situation.\n中：错误。正确答案是D：以威胁勒索（extorsion），受严厉惩罚。以暴力或威胁获取钱财是勒索。受害者应报警；付款往往只会加重事态。\n\n❌ C. D'un accord commercial libre\nFR : Faux. La bonne réponse est D : D'une extorsion par la menace, gravement punie par la loi. Obtenir de l'argent par la violence ou la menace est une extorsion. La victime doit alerter la police ; payer ne fait souvent qu'aggraver la situation.\n中：错误。正确答案是D：以威胁勒索（extorsion），受严厉惩罚。以暴力或威胁获取钱财是勒索。受害者应报警；付款往往只会加重事态。\n\n✅ D. D'une extorsion par la menace, gravement punie par la loi\nFR : Correct ! Obtenir de l'argent par la violence ou la menace est une extorsion. La victime doit alerter la police ; payer ne fait souvent qu'aggraver la situation.\n中：正确！以暴力或威胁获取钱财是勒索。受害者应报警；付款往往只会加重事态。",
+  "question_zh": "一伙人每月向商人要钱，威胁不付“保护费”就烧店。这是什么？",
+  "question_en": "A group demands money every month from a shopkeeper, threatening to burn his shop if he refuses to pay for his “protection”. What is this?",
+  "options_zh": [
+    "正常私人保险",
+    "市政税",
+    "自由商业协议",
+    "以威胁勒索（extorsion），受严厉惩罚"
+  ],
+  "options_en": [
+    "Normal private insurance",
+    "A municipal tax",
+    "A free commercial agreement",
+    "Extortion by threat, severely punished by law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Extortion by threat, severely punished by law. Obtaining money by violence or threat is extortion. The victim should alert the police; paying often only makes things worse.\n\nB) ❌\nEN: Wrong. The correct answer is D: Extortion by threat, severely punished by law. Obtaining money by violence or threat is extortion. The victim should alert the police; paying often only makes things worse.\n\nC) ❌\nEN: Wrong. The correct answer is D: Extortion by threat, severely punished by law. Obtaining money by violence or threat is extortion. The victim should alert the police; paying often only makes things worse.\n\nD) ✅\nEN: Correct! Obtaining money by violence or threat is extortion. The victim should alert the police; paying often only makes things worse."
+},
+{
+  "id": "tr0107",
+  "type": "naturalisation",
+  "category": "Travail",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Madame X signale à son employeur un harcèlement sexuel par son chef. L'employeur veut la licencier pour « mauvaise ambiance » sans examiner les faits. Que dit la loi ?",
+  "options": [
+    "L'employeur peut licencier une salariée qui se plaint",
+    "Madame X doit retirer son signalement pour garder son emploi",
+    "Un salarié ne peut pas être sanctionné pour avoir signalé un harcèlement ; l'employeur doit enquêter et protéger",
+    "Seul le chef peut décider de la vérité"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'employeur peut licencier une salariée qui se plaint\nFR : Faux. La bonne réponse est C : Un salarié ne peut pas être sanctionné pour avoir signalé un harcèlement ; l'employeur doit enquêter et protéger. La victime et les témoins de harcèlement sont protégés contre les sanctions et le licenciement liés à leur signalement. L'employeur a une obligation de prévention et d'action.\n中：错误。正确答案是C：员工不得因报告骚扰受处分；雇主必须调查并保护。骚扰受害者和目击者受保护，不得因报告受处分或解雇。雇主有预防和行动义务。\n\n❌ B. Madame X doit retirer son signalement pour garder son emploi\nFR : Faux. La bonne réponse est C : Un salarié ne peut pas être sanctionné pour avoir signalé un harcèlement ; l'employeur doit enquêter et protéger. La victime et les témoins de harcèlement sont protégés contre les sanctions et le licenciement liés à leur signalement. L'employeur a une obligation de prévention et d'action.\n中：错误。正确答案是C：员工不得因报告骚扰受处分；雇主必须调查并保护。骚扰受害者和目击者受保护，不得因报告受处分或解雇。雇主有预防和行动义务。\n\n✅ C. Un salarié ne peut pas être sanctionné pour avoir signalé un harcèlement ; l'employeur doit enquêter et protéger\nFR : Correct ! La victime et les témoins de harcèlement sont protégés contre les sanctions et le licenciement liés à leur signalement. L'employeur a une obligation de prévention et d'action.\n中：正确！骚扰受害者和目击者受保护，不得因报告受处分或解雇。雇主有预防和行动义务。\n\n❌ D. Seul le chef peut décider de la vérité\nFR : Faux. La bonne réponse est C : Un salarié ne peut pas être sanctionné pour avoir signalé un harcèlement ; l'employeur doit enquêter et protéger. La victime et les témoins de harcèlement sont protégés contre les sanctions et le licenciement liés à leur signalement. L'employeur a une obligation de prévention et d'action.\n中：错误。正确答案是C：员工不得因报告骚扰受处分；雇主必须调查并保护。骚扰受害者和目击者受保护，不得因报告受处分或解雇。雇主有预防和行动义务。",
+  "question_zh": "X 女士向雇主报告上司性骚扰。雇主想以“气氛不好”解雇她，不调查事实。法律怎么说？",
+  "question_en": "Madame X reports sexual harassment by her boss to her employer. The employer wants to dismiss her for “bad atmosphere” without examining the facts. What does the law say?",
+  "options_zh": [
+    "雇主可以解雇投诉的员工",
+    "X 女士必须撤回报告才能保住工作",
+    "员工不得因报告骚扰受处分；雇主必须调查并保护",
+    "只有上司能决定真相"
+  ],
+  "options_en": [
+    "The employer may dismiss an employee who complains",
+    "Madame X must withdraw her report to keep her job",
+    "An employee cannot be punished for reporting harassment; the employer must investigate and protect",
+    "Only the boss can decide the truth"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: An employee cannot be punished for reporting harassment; the employer must investigate and protect. Victims and witnesses of harassment are protected against sanctions and dismissal linked to their report. The employer must prevent and act.\n\nB) ❌\nEN: Wrong. The correct answer is C: An employee cannot be punished for reporting harassment; the employer must investigate and protect. Victims and witnesses of harassment are protected against sanctions and dismissal linked to their report. The employer must prevent and act.\n\nC) ✅\nEN: Correct! Victims and witnesses of harassment are protected against sanctions and dismissal linked to their report. The employer must prevent and act.\n\nD) ❌\nEN: Wrong. The correct answer is C: An employee cannot be punished for reporting harassment; the employer must investigate and protect. Victims and witnesses of harassment are protected against sanctions and dismissal linked to their report. The employer must prevent and act."
+},
+{
+  "id": "ap0097",
+  "type": "naturalisation",
+  "category": "Autorité parentale et système éducatif",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après des violences du père contre la mère, le juge autorise le père à voir ses enfants seulement dans un lieu neutre, avec des professionnels présents. Comment appelle-t-on ces visites ?",
+  "options": [
+    "Des visites libres sans surveillance",
+    "Une garde alternée automatique",
+    "Une interdiction définitive de tout contact familial",
+    "Des visites médiatisées, organisées pour protéger les enfants et la mère"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Des visites libres sans surveillance\nFR : Faux. La bonne réponse est D : Des visites médiatisées, organisées pour protéger les enfants et la mère. Les visites médiatisées se déroulent dans un espace neutre avec des professionnels, quand des visites libres présenteraient un danger pour l'enfant ou l'autre parent.\n中：错误。正确答案是D：中介监督探视（visites médiatisées），为保护孩子和母亲而安排。中介监督探视在中立空间、有专业人员在场时进行，适用于自由探视对孩子或另一方父母有危险的情况。\n\n❌ B. Une garde alternée automatique\nFR : Faux. La bonne réponse est D : Des visites médiatisées, organisées pour protéger les enfants et la mère. Les visites médiatisées se déroulent dans un espace neutre avec des professionnels, quand des visites libres présenteraient un danger pour l'enfant ou l'autre parent.\n中：错误。正确答案是D：中介监督探视（visites médiatisées），为保护孩子和母亲而安排。中介监督探视在中立空间、有专业人员在场时进行，适用于自由探视对孩子或另一方父母有危险的情况。\n\n❌ C. Une interdiction définitive de tout contact familial\nFR : Faux. La bonne réponse est D : Des visites médiatisées, organisées pour protéger les enfants et la mère. Les visites médiatisées se déroulent dans un espace neutre avec des professionnels, quand des visites libres présenteraient un danger pour l'enfant ou l'autre parent.\n中：错误。正确答案是D：中介监督探视（visites médiatisées），为保护孩子和母亲而安排。中介监督探视在中立空间、有专业人员在场时进行，适用于自由探视对孩子或另一方父母有危险的情况。\n\n✅ D. Des visites médiatisées, organisées pour protéger les enfants et la mère\nFR : Correct ! Les visites médiatisées se déroulent dans un espace neutre avec des professionnels, quand des visites libres présenteraient un danger pour l'enfant ou l'autre parent.\n中：正确！中介监督探视在中立空间、有专业人员在场时进行，适用于自由探视对孩子或另一方父母有危险的情况。",
+  "question_zh": "父亲对母亲施暴后，法官只允许父亲在中立场所、有专业人员在场时见孩子。这种探视叫什么？",
+  "question_en": "After the father's violence against the mother, the judge allows the father to see his children only in a neutral place, with professionals present. What are these visits called?",
+  "options_zh": [
+    "无监督自由探视",
+    "自动轮流抚养",
+    "永久禁止一切家庭接触",
+    "中介监督探视（visites médiatisées），为保护孩子和母亲而安排"
+  ],
+  "options_en": [
+    "Free unsupervised visits",
+    "Automatic shared custody",
+    "A permanent ban on all family contact",
+    "Supervised visits (visites médiatisées), organised to protect the children and the mother"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Supervised visits (visites médiatisées), organised to protect the children and the mother. Supervised visits take place in a neutral space with professionals, when free visits would endanger the child or the other parent.\n\nB) ❌\nEN: Wrong. The correct answer is D: Supervised visits (visites médiatisées), organised to protect the children and the mother. Supervised visits take place in a neutral space with professionals, when free visits would endanger the child or the other parent.\n\nC) ❌\nEN: Wrong. The correct answer is D: Supervised visits (visites médiatisées), organised to protect the children and the mother. Supervised visits take place in a neutral space with professionals, when free visits would endanger the child or the other parent.\n\nD) ✅\nEN: Correct! Supervised visits take place in a neutral space with professionals, when free visits would endanger the child or the other parent."
+},
+{
+  "id": "dr1041",
+  "type": "naturalisation",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Après une agression, Monsieur Y veut que l'auteur, s'il est jugé, répare aussi ses frais médicaux et son préjudice moral. Que peut-il demander dans le procès pénal ?",
+  "options": [
+    "Rien, le procès pénal ne concerne que la prison",
+    "Choisir lui-même la peine de prison",
+    "Faire payer ses voisins",
+    "Se constituer partie civile pour demander des dommages et intérêts"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Rien, le procès pénal ne concerne que la prison\nFR : Faux. La bonne réponse est D : Se constituer partie civile pour demander des dommages et intérêts. La victime peut se constituer partie civile au procès pénal pour demander réparation de son préjudice : frais, pertes de revenus, souffrances.\n中：错误。正确答案是D：作为民事当事人（partie civile）要求损害赔偿。受害者可在刑事诉讼中作为民事当事人要求赔偿损失：费用、收入损失、痛苦。\n\n❌ B. Choisir lui-même la peine de prison\nFR : Faux. La bonne réponse est D : Se constituer partie civile pour demander des dommages et intérêts. La victime peut se constituer partie civile au procès pénal pour demander réparation de son préjudice : frais, pertes de revenus, souffrances.\n中：错误。正确答案是D：作为民事当事人（partie civile）要求损害赔偿。受害者可在刑事诉讼中作为民事当事人要求赔偿损失：费用、收入损失、痛苦。\n\n❌ C. Faire payer ses voisins\nFR : Faux. La bonne réponse est D : Se constituer partie civile pour demander des dommages et intérêts. La victime peut se constituer partie civile au procès pénal pour demander réparation de son préjudice : frais, pertes de revenus, souffrances.\n中：错误。正确答案是D：作为民事当事人（partie civile）要求损害赔偿。受害者可在刑事诉讼中作为民事当事人要求赔偿损失：费用、收入损失、痛苦。\n\n✅ D. Se constituer partie civile pour demander des dommages et intérêts\nFR : Correct ! La victime peut se constituer partie civile au procès pénal pour demander réparation de son préjudice : frais, pertes de revenus, souffrances.\n中：正确！受害者可在刑事诉讼中作为民事当事人要求赔偿损失：费用、收入损失、痛苦。",
+  "question_zh": "袭击后，Y 先生希望行为人如被审判，也赔偿他的医疗费和精神损害。他在刑事诉讼中可以要求什么？",
+  "question_en": "After an attack, Monsieur Y wants the perpetrator, if tried, also to compensate his medical costs and moral harm. What can he ask for in the criminal trial?",
+  "options_zh": [
+    "什么都不行，刑事诉讼只涉及监禁",
+    "自己选择刑期",
+    "让邻居付款",
+    "作为民事当事人（partie civile）要求损害赔偿"
+  ],
+  "options_en": [
+    "Nothing, a criminal trial only concerns prison",
+    "Choose the prison sentence himself",
+    "Make his neighbours pay",
+    "Join as a civil party (partie civile) to claim damages"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Join as a civil party (partie civile) to claim damages. The victim can join the criminal trial as a civil party to claim compensation for harm: costs, lost income, suffering.\n\nB) ❌\nEN: Wrong. The correct answer is D: Join as a civil party (partie civile) to claim damages. The victim can join the criminal trial as a civil party to claim compensation for harm: costs, lost income, suffering.\n\nC) ❌\nEN: Wrong. The correct answer is D: Join as a civil party (partie civile) to claim damages. The victim can join the criminal trial as a civil party to claim compensation for harm: costs, lost income, suffering.\n\nD) ✅\nEN: Correct! The victim can join the criminal trial as a civil party to claim compensation for harm: costs, lost income, suffering."
+},
+{
+  "id": "od0105",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Madame Y subit des violences de son ancien conjoint et veut être protégée rapidement, mais elle n'a pas encore porté plainte. Que peut-elle demander au juge aux affaires familiales ?",
+  "options": [
+    "Rien, car une plainte est toujours obligatoire avant toute protection",
+    "Un divorce automatique en 24 heures",
+    "L'autorisation de changer de nom immédiatement",
+    "Une ordonnance de protection, qui peut être demandée même sans plainte préalable"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Rien, car une plainte est toujours obligatoire avant toute protection\nFR : Faux. La bonne réponse est D : Une ordonnance de protection, qui peut être demandée même sans plainte préalable. Mot-clé : ordonnance de protection = décision urgente du juge aux affaires familiales (interdiction de contact, éloignement). Sa délivrance n'est pas conditionnée à une plainte pénale préalable.\n中：错误。正确答案是D：保护令（ordonnance de protection），即使事先未报案也可申请。关键词：ordonnance de protection（保护令）= 家庭事务法官的紧急决定（禁止接触、驱离）。申请不以事先刑事报案为条件。\n\n❌ B. Un divorce automatique en 24 heures\nFR : Faux. La bonne réponse est D : Une ordonnance de protection, qui peut être demandée même sans plainte préalable. Mot-clé : ordonnance de protection = décision urgente du juge aux affaires familiales (interdiction de contact, éloignement). Sa délivrance n'est pas conditionnée à une plainte pénale préalable.\n中：错误。正确答案是D：保护令（ordonnance de protection），即使事先未报案也可申请。关键词：ordonnance de protection（保护令）= 家庭事务法官的紧急决定（禁止接触、驱离）。申请不以事先刑事报案为条件。\n\n❌ C. L'autorisation de changer de nom immédiatement\nFR : Faux. La bonne réponse est D : Une ordonnance de protection, qui peut être demandée même sans plainte préalable. Mot-clé : ordonnance de protection = décision urgente du juge aux affaires familiales (interdiction de contact, éloignement). Sa délivrance n'est pas conditionnée à une plainte pénale préalable.\n中：错误。正确答案是D：保护令（ordonnance de protection），即使事先未报案也可申请。关键词：ordonnance de protection（保护令）= 家庭事务法官的紧急决定（禁止接触、驱离）。申请不以事先刑事报案为条件。\n\n✅ D. Une ordonnance de protection, qui peut être demandée même sans plainte préalable\nFR : Correct ! Mot-clé : ordonnance de protection = décision urgente du juge aux affaires familiales (interdiction de contact, éloignement). Sa délivrance n'est pas conditionnée à une plainte pénale préalable.\n中：正确！关键词：ordonnance de protection（保护令）= 家庭事务法官的紧急决定（禁止接触、驱离）。申请不以事先刑事报案为条件。",
+  "question_zh": "Y 女士遭受前伴侣暴力，想尽快得到保护，但尚未报案。她可以向家庭事务法官申请什么？",
+  "question_en": "Madame Y suffers violence from her former partner and wants quick protection, but she has not yet filed a complaint. What can she ask the family judge for?",
+  "options_zh": [
+    "什么都不能，因为任何保护前都必须先报案",
+    "24 小时内自动离婚",
+    "立即改名的许可",
+    "保护令（ordonnance de protection），即使事先未报案也可申请"
+  ],
+  "options_en": [
+    "Nothing, because a complaint is always required before any protection",
+    "An automatic divorce within 24 hours",
+    "Permission to change her name immediately",
+    "A protection order, which can be requested even without a prior complaint"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: A protection order, which can be requested even without a prior complaint. Keyword: ordonnance de protection (protection order) = urgent family-judge decision (no-contact, removal). It does not require a prior criminal complaint.\n\nB) ❌\nEN: Wrong. The correct answer is D: A protection order, which can be requested even without a prior complaint. Keyword: ordonnance de protection (protection order) = urgent family-judge decision (no-contact, removal). It does not require a prior criminal complaint.\n\nC) ❌\nEN: Wrong. The correct answer is D: A protection order, which can be requested even without a prior complaint. Keyword: ordonnance de protection (protection order) = urgent family-judge decision (no-contact, removal). It does not require a prior criminal complaint.\n\nD) ✅\nEN: Correct! Keyword: ordonnance de protection (protection order) = urgent family-judge decision (no-contact, removal). It does not require a prior criminal complaint."
+},
+{
+  "id": "si0332",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans la rue, un homme suit Madame X en lui adressant des propos obscènes et humiliants sur son corps, sans la toucher. Comment la loi peut-elle qualifier ces faits ?",
+  "options": [
+    "Un compliment maladroit sans conséquence",
+    "Une liberté d'expression totale dans la rue",
+    "Un acte autorisé si l'homme part ensuite",
+    "Un outrage sexiste ou sexuel, puni par la loi"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Un compliment maladroit sans conséquence\nFR : Faux. La bonne réponse est D : Un outrage sexiste ou sexuel, puni par la loi. Imposer des propos sexistes ou sexuels dégradants dans la rue est un outrage sexiste ou sexuel, une infraction. La victime peut alerter la police et porter plainte.\n中：错误。正确答案是D：性别歧视或性侮辱（outrage sexiste ou sexuel），受法律惩罚。在街头强加贬损性的性别歧视或性言论是性别/性侮辱，属违法行为。受害者可报警并报案。\n\n❌ B. Une liberté d'expression totale dans la rue\nFR : Faux. La bonne réponse est D : Un outrage sexiste ou sexuel, puni par la loi. Imposer des propos sexistes ou sexuels dégradants dans la rue est un outrage sexiste ou sexuel, une infraction. La victime peut alerter la police et porter plainte.\n中：错误。正确答案是D：性别歧视或性侮辱（outrage sexiste ou sexuel），受法律惩罚。在街头强加贬损性的性别歧视或性言论是性别/性侮辱，属违法行为。受害者可报警并报案。\n\n❌ C. Un acte autorisé si l'homme part ensuite\nFR : Faux. La bonne réponse est D : Un outrage sexiste ou sexuel, puni par la loi. Imposer des propos sexistes ou sexuels dégradants dans la rue est un outrage sexiste ou sexuel, une infraction. La victime peut alerter la police et porter plainte.\n中：错误。正确答案是D：性别歧视或性侮辱（outrage sexiste ou sexuel），受法律惩罚。在街头强加贬损性的性别歧视或性言论是性别/性侮辱，属违法行为。受害者可报警并报案。\n\n✅ D. Un outrage sexiste ou sexuel, puni par la loi\nFR : Correct ! Imposer des propos sexistes ou sexuels dégradants dans la rue est un outrage sexiste ou sexuel, une infraction. La victime peut alerter la police et porter plainte.\n中：正确！在街头强加贬损性的性别歧视或性言论是性别/性侮辱，属违法行为。受害者可报警并报案。",
+  "question_zh": "街上，一名男子尾随 X 女士，对她的身体说淫秽羞辱的话，但没有触碰她。法律可如何定性？",
+  "question_en": "In the street, a man follows Madame X making obscene, humiliating remarks about her body, without touching her. How can the law classify these facts?",
+  "options_zh": [
+    "笨拙的恭维，没有后果",
+    "街头完全的言论自由",
+    "只要男子随后离开就允许",
+    "性别歧视或性侮辱（outrage sexiste ou sexuel），受法律惩罚"
+  ],
+  "options_en": [
+    "An awkward compliment with no consequence",
+    "Total freedom of expression in the street",
+    "An act allowed if the man then leaves",
+    "Sexist or sexual outrage (outrage sexiste ou sexuel), punished by law"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Sexist or sexual outrage (outrage sexiste ou sexuel), punished by law. Imposing degrading sexist or sexual remarks in the street is sexist or sexual outrage, an offence. The victim can alert the police and file a complaint.\n\nB) ❌\nEN: Wrong. The correct answer is D: Sexist or sexual outrage (outrage sexiste ou sexuel), punished by law. Imposing degrading sexist or sexual remarks in the street is sexist or sexual outrage, an offence. The victim can alert the police and file a complaint.\n\nC) ❌\nEN: Wrong. The correct answer is D: Sexist or sexual outrage (outrage sexiste ou sexuel), punished by law. Imposing degrading sexist or sexual remarks in the street is sexist or sexual outrage, an offence. The victim can alert the police and file a complaint.\n\nD) ✅\nEN: Correct! Imposing degrading sexist or sexual remarks in the street is sexist or sexual outrage, an offence. The victim can alert the police and file a complaint."
+},
+{
+  "id": "si0338",
+  "type": "naturalisation",
+  "category": "Mises en situation",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le juge a interdit à Monsieur Z de contacter Madame X, mais il l'attend chaque soir devant son travail et lui envoie des menaces. Que risque Monsieur Z ?",
+  "options": [
+    "Rien, car une interdiction du juge est seulement un conseil",
+    "Seulement une lettre de rappel sans conséquence",
+    "Des poursuites pénales pour violation de l'interdiction et pour menaces",
+    "Madame X doit changer de travail obligatoirement"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Rien, car une interdiction du juge est seulement un conseil\nFR : Faux. La bonne réponse est C : Des poursuites pénales pour violation de l'interdiction et pour menaces. Violer une interdiction de contact ou une ordonnance de protection est un délit. Il faut alerter la police et conserver les preuves des menaces.\n中：错误。正确答案是C：因违反禁令和威胁面临刑事起诉。违反禁止接触令或保护令是犯罪。应报警并保存威胁证据。\n\n❌ B. Seulement une lettre de rappel sans conséquence\nFR : Faux. La bonne réponse est C : Des poursuites pénales pour violation de l'interdiction et pour menaces. Violer une interdiction de contact ou une ordonnance de protection est un délit. Il faut alerter la police et conserver les preuves des menaces.\n中：错误。正确答案是C：因违反禁令和威胁面临刑事起诉。违反禁止接触令或保护令是犯罪。应报警并保存威胁证据。\n\n✅ C. Des poursuites pénales pour violation de l'interdiction et pour menaces\nFR : Correct ! Violer une interdiction de contact ou une ordonnance de protection est un délit. Il faut alerter la police et conserver les preuves des menaces.\n中：正确！违反禁止接触令或保护令是犯罪。应报警并保存威胁证据。\n\n❌ D. Madame X doit changer de travail obligatoirement\nFR : Faux. La bonne réponse est C : Des poursuites pénales pour violation de l'interdiction et pour menaces. Violer une interdiction de contact ou une ordonnance de protection est un délit. Il faut alerter la police et conserver les preuves des menaces.\n中：错误。正确答案是C：因违反禁令和威胁面临刑事起诉。违反禁止接触令或保护令是犯罪。应报警并保存威胁证据。",
+  "question_zh": "法官已禁止 Z 先生联系 X 女士，但他每晚在她工作地点等她并发送威胁。Z 先生面临什么？",
+  "question_en": "The judge has forbidden Monsieur Z to contact Madame X, but he waits for her every evening outside her work and sends threats. What does Monsieur Z risk?",
+  "options_zh": [
+    "没事，因为法官禁令只是建议",
+    "只有一封无后果的提醒信",
+    "因违反禁令和威胁面临刑事起诉",
+    "X 女士必须换工作"
+  ],
+  "options_en": [
+    "Nothing, because a judge's ban is only advice",
+    "Only a reminder letter with no consequence",
+    "Criminal prosecution for violating the ban and for threats",
+    "Madame X must change jobs"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Criminal prosecution for violating the ban and for threats. Violating a no-contact ban or protection order is an offence. Alert the police and keep evidence of threats.\n\nB) ❌\nEN: Wrong. The correct answer is C: Criminal prosecution for violating the ban and for threats. Violating a no-contact ban or protection order is an offence. Alert the police and keep evidence of threats.\n\nC) ✅\nEN: Correct! Violating a no-contact ban or protection order is an offence. Alert the police and keep evidence of threats.\n\nD) ❌\nEN: Wrong. The correct answer is C: Criminal prosecution for violating the ban and for threats. Violating a no-contact ban or protection order is an offence. Alert the police and keep evidence of threats."
+},
+{
+  "id": "od0113",
+  "type": "naturalisation",
+  "category": "Obligations et devoirs des personnes résidant en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Depuis des semaines, Madame X reçoit des dizaines d'appels anonymes la nuit, avec des insultes et des silences destinés à l'effrayer. Que dit la loi sur ces appels répétés ?",
+  "options": [
+    "Des appels sans conversation sont toujours autorisés",
+    "Des appels malveillants répétés pour troubler la tranquillité sont un délit puni par la loi",
+    "Elle doit changer de numéro sans jamais signaler",
+    "C'est autorisé si l'auteur reste anonyme"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Des appels sans conversation sont toujours autorisés\nFR : Faux. La bonne réponse est B : Des appels malveillants répétés pour troubler la tranquillité sont un délit puni par la loi. Les appels téléphoniques malveillants répétés, comme les messages agressifs répétés, peuvent constituer un harcèlement puni par la loi. Garder les relevés et porter plainte.\n中：错误。正确答案是B：为扰乱安宁反复恶意来电是受法律惩罚的犯罪。反复恶意电话，如反复攻击性信息，可构成受法律惩罚的骚扰。保存记录并报案。\n\n✅ B. Des appels malveillants répétés pour troubler la tranquillité sont un délit puni par la loi\nFR : Correct ! Les appels téléphoniques malveillants répétés, comme les messages agressifs répétés, peuvent constituer un harcèlement puni par la loi. Garder les relevés et porter plainte.\n中：正确！反复恶意电话，如反复攻击性信息，可构成受法律惩罚的骚扰。保存记录并报案。\n\n❌ C. Elle doit changer de numéro sans jamais signaler\nFR : Faux. La bonne réponse est B : Des appels malveillants répétés pour troubler la tranquillité sont un délit puni par la loi. Les appels téléphoniques malveillants répétés, comme les messages agressifs répétés, peuvent constituer un harcèlement puni par la loi. Garder les relevés et porter plainte.\n中：错误。正确答案是B：为扰乱安宁反复恶意来电是受法律惩罚的犯罪。反复恶意电话，如反复攻击性信息，可构成受法律惩罚的骚扰。保存记录并报案。\n\n❌ D. C'est autorisé si l'auteur reste anonyme\nFR : Faux. La bonne réponse est B : Des appels malveillants répétés pour troubler la tranquillité sont un délit puni par la loi. Les appels téléphoniques malveillants répétés, comme les messages agressifs répétés, peuvent constituer un harcèlement puni par la loi. Garder les relevés et porter plainte.\n中：错误。正确答案是B：为扰乱安宁反复恶意来电是受法律惩罚的犯罪。反复恶意电话，如反复攻击性信息，可构成受法律惩罚的骚扰。保存记录并报案。",
+  "question_zh": "数周来，X 女士夜里接到几十个匿名电话，有辱骂和沉默，目的是吓她。法律对这种反复来电怎么说？",
+  "question_en": "For weeks, Madame X has received dozens of anonymous calls at night, with insults and silences meant to frighten her. What does the law say about such repeated calls?",
+  "options_zh": [
+    "没有对话的电话总是允许",
+    "为扰乱安宁反复恶意来电是受法律惩罚的犯罪",
+    "她应换号且永不报告",
+    "来电者匿名就可以"
+  ],
+  "options_en": [
+    "Calls without conversation are always allowed",
+    "Repeated malicious calls to disturb someone's peace are an offence punished by law",
+    "She must change her number without ever reporting",
+    "It is allowed if the caller stays anonymous"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Repeated malicious calls to disturb someone's peace are an offence punished by law. Repeated malicious phone calls, like repeated aggressive messages, can amount to harassment punished by law. Keep records and file a complaint.\n\nB) ✅\nEN: Correct! Repeated malicious phone calls, like repeated aggressive messages, can amount to harassment punished by law. Keep records and file a complaint.\n\nC) ❌\nEN: Wrong. The correct answer is B: Repeated malicious calls to disturb someone's peace are an offence punished by law. Repeated malicious phone calls, like repeated aggressive messages, can amount to harassment punished by law. Keep records and file a complaint.\n\nD) ❌\nEN: Wrong. The correct answer is B: Repeated malicious calls to disturb someone's peace are an offence punished by law. Repeated malicious phone calls, like repeated aggressive messages, can amount to harassment punished by law. Keep records and file a complaint."
+}
 ]
 
 // ------------------------------------------------------------------
