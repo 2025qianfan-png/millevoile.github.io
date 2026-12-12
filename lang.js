@@ -1195,10 +1195,43 @@
                 meta.setAttribute('content', c + ', viewport-fit=cover');
             }
         }
-        /* 2. + 3. fond blanc + décalage des barres du haut */
+        /* 2. + 3. fond blanc + décalage des barres du haut
+           Navigateur : env(safe-area-inset-top) vaut 0 (le navigateur réserve
+           la barre de statut), le margin-top ne change rien.
+           PWA plein écran (standalone, statut black-translucent) : env(...)
+           vaut la hauteur de l'encoche (~50px). Un margin-top pousse alors la
+           barre vers le bas en laissant une bande blanche au-dessus d'elle
+           (barre « trop haute ») ; on met donc le décalage en padding-top
+           dans la barre elle-même : son fond remplit la zone de statut et
+           son contenu passe sous l'encoche, sans bande blanche. */
+        var standalone = (window.navigator && window.navigator.standalone) ||
+            (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches ||
+                                   window.matchMedia('(display-mode: fullscreen)').matches));
+        var bars = '.main-nav,.main-header,.dashboard-header,.test-header,.admin-tabs,.tabs-container,.module-tabs,.game-topbar,.lang-topbar';
         var css =
             'html{background:#fff!important}' +
-            '.main-nav,.main-header,.dashboard-header,.test-header,.admin-tabs,.tabs-container,.module-tabs,.game-topbar,.lang-topbar{margin-top:env(safe-area-inset-top,0px)}';
+            (standalone
+                ? bars + '{margin-top:0!important;padding-top:env(safe-area-inset-top,0px)}'
+                : bars + '{margin-top:env(safe-area-inset-top,0px)}') +
+            '@media (display-mode: standalone),(display-mode: fullscreen){' +
+            bars + '{margin-top:0!important;padding-top:env(safe-area-inset-top,0px)}}';
+        /* 4. metas PWA si absentes (installation plein écran homogène) */
+        var head = document.head || document.documentElement;
+        if (!document.querySelector('link[rel="manifest"]')) {
+            var mf = document.createElement('link');
+            mf.rel = 'manifest'; mf.href = '/manifest.json';
+            head.appendChild(mf);
+        }
+        [['theme-color', '#004080'],
+         ['apple-mobile-web-app-capable', 'yes'],
+         ['apple-mobile-web-app-status-bar-style', 'black-translucent'],
+         ['mobile-web-app-capable', 'yes']].forEach(function (pair) {
+            if (!document.querySelector('meta[name="' + pair[0] + '"]')) {
+                var m = document.createElement('meta');
+                m.name = pair[0]; m.content = pair[1];
+                head.appendChild(m);
+            }
+        });
         var st = document.createElement('style');
         st.id = 'mv-safe-area';
         st.textContent = css;
