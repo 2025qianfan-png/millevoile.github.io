@@ -626,7 +626,7 @@ function startTest() {
 
 // 题目所属主题（兼容 category / theme 两种字段）
 function getTheme(question) {
-    return question.category || question.theme || "Autre";
+    return normalizeCategoryName(question.category || question.theme || "Autre");
 }
 
 // 显示用的主题标签（题库里的主题名较长，直接显示全名）
@@ -656,13 +656,35 @@ function addTags(question) {
     };
 }
 
+
+// 类别名归一化：题库里同一主题有几种写法（无空格/简写/首尾空格），统一后再筛选，避免筛空或串类
+const CATEGORY_ALIASES = {
+    "UnionEuropéenne": "Union européenne",
+    "Obligations et devoirs": "Obligations et devoirs des personnes résidant en France",
+    "Culture générale": "Patrimoine français"
+};
+function normalizeCategoryName(name) {
+    const trimmed = String(name || "Autre").trim();
+    return CATEGORY_ALIASES[trimmed] || trimmed;
+}
+// 同一卷内题干去重（跨池同步题/同题干变体只保留一道）
+function dedupeByStem(questions) {
+    const seen = new Set();
+    return questions.filter(q => {
+        const key = String(q.question || "").trim().toLowerCase().replace(/\s+/g, " ");
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+}
+
 function selectQuestionsByTheme() {
-    const filteredQuestions = allQuestions.filter(q => ALLOWED_THEMES.includes(getTheme(q)));
+    const filteredQuestions = dedupeByStem(allQuestions.filter(q => ALLOWED_THEMES.includes(getTheme(q))));
 
     if (filteredQuestions.length < TOTAL_QUESTIONS) {
-        console.error(`❌ 错误：过滤后只有 ${filteredQuestions.length} 题，需要 ${TOTAL_QUESTIONS} 题`);
-        const shuffled = shuffleArray([...allQuestions]);
-        selectedQuestions = shuffled.slice(0, TOTAL_QUESTIONS).map(addTags);
+        // 严格按主题：本主题题目不足时只出本主题的题，绝不从全库补其他主题
+        console.error(`❌ 错误：本主题过滤后只有 ${filteredQuestions.length} 题，需要 ${TOTAL_QUESTIONS} 题`);
+        selectedQuestions = shuffleArray([...filteredQuestions]).map(addTags);
         return;
     }
 
@@ -709,17 +731,6 @@ function selectQuestionsByTheme() {
         }
     }
 
-    if (totalSelected < TOTAL_QUESTIONS) {
-        const needed = TOTAL_QUESTIONS - totalSelected;
-        const selectedSet = new Set(selectedQuestions);
-        const allAvailable = allQuestions.filter(q => !selectedSet.has(q));
-        if (allAvailable.length > 0) {
-            const shuffled = shuffleArray(allAvailable);
-            const toAdd = shuffled.slice(0, Math.min(needed, allAvailable.length));
-            selectedQuestions.push(...toAdd);
-            console.warn(`⚠️ 紧急：从所有题目补充了 ${toAdd.length} 题（可能混入其他主题）`);
-        }
-    }
 
     if (selectedQuestions.length > TOTAL_QUESTIONS) {
         selectedQuestions = selectedQuestions.slice(0, TOTAL_QUESTIONS);
