@@ -1509,9 +1509,9 @@ function ensureBankTranslations() {
         });
         bankLoadPromise = Promise.all([
             loadBankScript('question_multia.js', false)
-                .then(() => loadBankScript('question_multia_extra.js', false)),
-            loadBankScript('question_resident.js', false),
-            loadBankScript('question_nat.js', false).then(() => loadBankScript('question_nat_extra.js', false))])
+                .then(() => loadBankScript('question_multia_extra.js', false)).then(() => loadBankScript('question_multia_weak.js', false)),
+            loadBankScript('question_resident.js', false).then(() => loadBankScript('question_resident_weak.js', false)),
+            loadBankScript('question_nat.js', false).then(() => loadBankScript('question_nat_extra.js', false)).then(() => loadBankScript('question_nat_weak.js', false))])
             .then(() => loadBankScript('question_situation_extra.js', false))
             .then(() => loadBankScript('question_situation_subthemes.js', false))
             .then(() => loadBankScript('question_quality_patch1.js', false))
