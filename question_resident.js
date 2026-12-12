@@ -9673,6 +9673,1247 @@ const question_resident = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: That she is preparing her safety so she can leave and ask for help in danger. Preparing a safe departure (papers, phone, money, trusted person, 3919, 17 in emergency) helps victims escape violence. Associations can help prepare this plan.\n\nB) ❌\nEN: Wrong. The correct answer is C: That she is preparing her safety so she can leave and ask for help in danger. Preparing a safe departure (papers, phone, money, trusted person, 3919, 17 in emergency) helps victims escape violence. Associations can help prepare this plan.\n\nC) ✅\nEN: Correct! Preparing a safe departure (papers, phone, money, trusted person, 3919, 17 in emergency) helps victims escape violence. Associations can help prepare this plan.\n\nD) ❌\nEN: Wrong. The correct answer is C: That she is preparing her safety so she can leave and ask for help in danger. Preparing a safe departure (papers, phone, money, trusted person, 3919, 17 in emergency) helps victims escape violence. Associations can help prepare this plan."
 }
+,
+{
+  "id": "pf0099",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans une histoire célèbre, un corbeau tenant un fromage écoute les compliments d'un renard qui veut le lui prendre. Qui a écrit cette fable où des animaux donnent une leçon de morale ?",
+  "options": [
+    "Molière",
+    "Victor Hugo",
+    "Jean de La Fontaine",
+    "Charles Baudelaire"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Molière\nFR : Faux. La bonne réponse est C : Jean de La Fontaine. « Le Corbeau et le Renard » est une fable de La Fontaine : mot-clé « fables » + animaux = La Fontaine.\n中：错误。正确答案是C：让·德·拉封丹。《乌鸦与狐狸》是拉封丹的寓言：关键词「寓言+动物」=拉封丹。\n\n❌ B. Victor Hugo\nFR : Faux. La bonne réponse est C : Jean de La Fontaine. « Le Corbeau et le Renard » est une fable de La Fontaine : mot-clé « fables » + animaux = La Fontaine.\n中：错误。正确答案是C：让·德·拉封丹。《乌鸦与狐狸》是拉封丹的寓言：关键词「寓言+动物」=拉封丹。\n\n✅ C. Jean de La Fontaine\nFR : Correct ! « Le Corbeau et le Renard » est une fable de La Fontaine : mot-clé « fables » + animaux = La Fontaine.\n中：正确！《乌鸦与狐狸》是拉封丹的寓言：关键词「寓言+动物」=拉封丹。\n\n❌ D. Charles Baudelaire\nFR : Faux. La bonne réponse est C : Jean de La Fontaine. « Le Corbeau et le Renard » est une fable de La Fontaine : mot-clé « fables » + animaux = La Fontaine.\n中：错误。正确答案是C：让·德·拉封丹。《乌鸦与狐狸》是拉封丹的寓言：关键词「寓言+动物」=拉封丹。",
+  "question_zh": "在一个著名故事里，嘴里叼着奶酪的乌鸦听着狐狸的恭维，狐狸想骗走奶酪。谁写了这则用动物讲道理的寓言？",
+  "question_en": "In a famous story, a crow holding a cheese listens to the compliments of a fox who wants to take it. Who wrote this fable in which animals teach a moral lesson?",
+  "options_zh": [
+    "莫里哀",
+    "维克多·雨果",
+    "让·德·拉封丹",
+    "夏尔·波德莱尔"
+  ],
+  "options_en": [
+    "Molière",
+    "Victor Hugo",
+    "Jean de La Fontaine",
+    "Charles Baudelaire"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Jean de La Fontaine. 'The Crow and the Fox' is a fable by La Fontaine: keyword 'fables' + animals = La Fontaine.\n\nB) ❌\nEN: Wrong. The correct answer is C: Jean de La Fontaine. 'The Crow and the Fox' is a fable by La Fontaine: keyword 'fables' + animals = La Fontaine.\n\nC) ✅\nEN: Correct! 'The Crow and the Fox' is a fable by La Fontaine: keyword 'fables' + animals = La Fontaine.\n\nD) ❌\nEN: Wrong. The correct answer is C: Jean de La Fontaine. 'The Crow and the Fox' is a fable by La Fontaine: keyword 'fables' + animals = La Fontaine."
+},
+{
+  "id": "pf0100",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "La Fontaine et Molière ont vécu à l'époque du roi Louis XIV, le Roi-Soleil. À quel siècle ces deux grands écrivains français appartiennent-ils ?",
+  "options": [
+    "Au XIXe siècle",
+    "Au XXe siècle",
+    "Au XVe siècle",
+    "Au XVIIe siècle"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Au XIXe siècle\nFR : Faux. La bonne réponse est D : Au XVIIe siècle. La Fontaine et Molière sont des auteurs du XVIIe siècle, le siècle de Louis XIV.\n中：错误。正确答案是D：17世纪。拉封丹和莫里哀是17世纪作家，即路易十四的世纪。\n\n❌ B. Au XXe siècle\nFR : Faux. La bonne réponse est D : Au XVIIe siècle. La Fontaine et Molière sont des auteurs du XVIIe siècle, le siècle de Louis XIV.\n中：错误。正确答案是D：17世纪。拉封丹和莫里哀是17世纪作家，即路易十四的世纪。\n\n❌ C. Au XVe siècle\nFR : Faux. La bonne réponse est D : Au XVIIe siècle. La Fontaine et Molière sont des auteurs du XVIIe siècle, le siècle de Louis XIV.\n中：错误。正确答案是D：17世纪。拉封丹和莫里哀是17世纪作家，即路易十四的世纪。\n\n✅ D. Au XVIIe siècle\nFR : Correct ! La Fontaine et Molière sont des auteurs du XVIIe siècle, le siècle de Louis XIV.\n中：正确！拉封丹和莫里哀是17世纪作家，即路易十四的世纪。",
+  "question_zh": "拉封丹和莫里哀生活在太阳王路易十四时代。这两位法国大作家属于哪个世纪？",
+  "question_en": "La Fontaine and Molière lived in the time of King Louis XIV, the Sun King. To which century do these two great French writers belong?",
+  "options_zh": [
+    "19世纪",
+    "20世纪",
+    "15世纪",
+    "17世纪"
+  ],
+  "options_en": [
+    "The 19th century",
+    "The 20th century",
+    "The 15th century",
+    "The 17th century"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The 17th century. La Fontaine and Molière are 17th-century authors, the century of Louis XIV.\n\nB) ❌\nEN: Wrong. The correct answer is D: The 17th century. La Fontaine and Molière are 17th-century authors, the century of Louis XIV.\n\nC) ❌\nEN: Wrong. The correct answer is D: The 17th century. La Fontaine and Molière are 17th-century authors, the century of Louis XIV.\n\nD) ✅\nEN: Correct! La Fontaine and Molière are 17th-century authors, the century of Louis XIV."
+},
+{
+  "id": "pf0101",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Au théâtre, un personnage nommé Harpagon aime tellement son argent qu'il refuse de le dépenser et cache sa cassette. Dans quelle pièce célèbre de Molière ce personnage avare apparaît-il ?",
+  "options": [
+    "L'Avare",
+    "Les Fables",
+    "Les Misérables",
+    "Le Deuxième Sexe"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. L'Avare\nFR : Correct ! Harpagon, l'avare qui cache sa cassette, est le héros de « L'Avare » de Molière.\n中：正确！藏钱匣的吝啬鬼阿巴贡是莫里哀《吝啬鬼》的主角。\n\n❌ B. Les Fables\nFR : Faux. La bonne réponse est A : L'Avare. Harpagon, l'avare qui cache sa cassette, est le héros de « L'Avare » de Molière.\n中：错误。正确答案是A：《吝啬鬼》。藏钱匣的吝啬鬼阿巴贡是莫里哀《吝啬鬼》的主角。\n\n❌ C. Les Misérables\nFR : Faux. La bonne réponse est A : L'Avare. Harpagon, l'avare qui cache sa cassette, est le héros de « L'Avare » de Molière.\n中：错误。正确答案是A：《吝啬鬼》。藏钱匣的吝啬鬼阿巴贡是莫里哀《吝啬鬼》的主角。\n\n❌ D. Le Deuxième Sexe\nFR : Faux. La bonne réponse est A : L'Avare. Harpagon, l'avare qui cache sa cassette, est le héros de « L'Avare » de Molière.\n中：错误。正确答案是A：《吝啬鬼》。藏钱匣的吝啬鬼阿巴贡是莫里哀《吝啬鬼》的主角。",
+  "question_zh": "在戏剧中，一个叫阿巴贡的人物极爱钱财，拒绝花钱并藏起钱匣。这个吝啬人物出现在莫里哀哪部名剧中？",
+  "question_en": "On stage, a character named Harpagon loves his money so much that he refuses to spend it and hides his cash box. In which famous play by Molière does this miser appear?",
+  "options_zh": [
+    "《吝啬鬼》",
+    "《寓言》",
+    "《悲惨世界》",
+    "《第二性》"
+  ],
+  "options_en": [
+    "The Miser (L'Avare)",
+    "The Fables",
+    "Les Misérables",
+    "The Second Sex"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Harpagon, the miser who hides his cash box, is the hero of Molière's 'The Miser'.\n\nB) ❌\nEN: Wrong. The correct answer is A: The Miser (L'Avare). Harpagon, the miser who hides his cash box, is the hero of Molière's 'The Miser'.\n\nC) ❌\nEN: Wrong. The correct answer is A: The Miser (L'Avare). Harpagon, the miser who hides his cash box, is the hero of Molière's 'The Miser'.\n\nD) ❌\nEN: Wrong. The correct answer is A: The Miser (L'Avare). Harpagon, the miser who hides his cash box, is the hero of Molière's 'The Miser'."
+},
+{
+  "id": "pf0102",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "On appelle souvent le français « la langue de Molière », et la Comédie-Française est surnommée « la Maison de Molière ». Pourquoi Molière occupe-t-il cette place particulière ?",
+  "options": [
+    "Parce qu'il a inventé l'alphabet français",
+    "Parce qu'il était roi de France",
+    "Parce qu'il a peint la Comédie-Française",
+    "Parce qu'il est le grand auteur de comédies du théâtre français classique"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Parce qu'il a inventé l'alphabet français\nFR : Faux. La bonne réponse est D : Parce qu'il est le grand auteur de comédies du théâtre français classique. Molière, auteur du Tartuffe et de l'Avare, symbolise le théâtre français : d'où « langue de Molière ».\n中：错误。正确答案是D：因为他是法国古典戏剧伟大的喜剧作家。莫里哀是《伪君子》《吝啬鬼》的作者，象征法国戏剧，故有「莫里哀的语言」。\n\n❌ B. Parce qu'il était roi de France\nFR : Faux. La bonne réponse est D : Parce qu'il est le grand auteur de comédies du théâtre français classique. Molière, auteur du Tartuffe et de l'Avare, symbolise le théâtre français : d'où « langue de Molière ».\n中：错误。正确答案是D：因为他是法国古典戏剧伟大的喜剧作家。莫里哀是《伪君子》《吝啬鬼》的作者，象征法国戏剧，故有「莫里哀的语言」。\n\n❌ C. Parce qu'il a peint la Comédie-Française\nFR : Faux. La bonne réponse est D : Parce qu'il est le grand auteur de comédies du théâtre français classique. Molière, auteur du Tartuffe et de l'Avare, symbolise le théâtre français : d'où « langue de Molière ».\n中：错误。正确答案是D：因为他是法国古典戏剧伟大的喜剧作家。莫里哀是《伪君子》《吝啬鬼》的作者，象征法国戏剧，故有「莫里哀的语言」。\n\n✅ D. Parce qu'il est le grand auteur de comédies du théâtre français classique\nFR : Correct ! Molière, auteur du Tartuffe et de l'Avare, symbolise le théâtre français : d'où « langue de Molière ».\n中：正确！莫里哀是《伪君子》《吝啬鬼》的作者，象征法国戏剧，故有「莫里哀的语言」。",
+  "question_zh": "法语常被称为「莫里哀的语言」，法兰西喜剧院被称为「莫里哀之家」。为什么莫里哀有如此特殊的地位？",
+  "question_en": "French is often called 'the language of Molière', and the Comédie-Française is nicknamed 'the House of Molière'. Why does Molière hold this special place?",
+  "options_zh": [
+    "因为他发明了法文字母",
+    "因为他是法国国王",
+    "因为他画了法兰西喜剧院",
+    "因为他是法国古典戏剧伟大的喜剧作家"
+  ],
+  "options_en": [
+    "Because he invented the French alphabet",
+    "Because he was king of France",
+    "Because he painted the Comédie-Française",
+    "Because he is the great comedy writer of classical French theatre"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Because he is the great comedy writer of classical French theatre. Molière, author of Tartuffe and The Miser, symbolises French theatre: hence 'the language of Molière'.\n\nB) ❌\nEN: Wrong. The correct answer is D: Because he is the great comedy writer of classical French theatre. Molière, author of Tartuffe and The Miser, symbolises French theatre: hence 'the language of Molière'.\n\nC) ❌\nEN: Wrong. The correct answer is D: Because he is the great comedy writer of classical French theatre. Molière, author of Tartuffe and The Miser, symbolises French theatre: hence 'the language of Molière'.\n\nD) ✅\nEN: Correct! Molière, author of Tartuffe and The Miser, symbolises French theatre: hence 'the language of Molière'."
+},
+{
+  "id": "pf0103",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans un roman célèbre, Quasimodo, le sonneur de cloches bossu, protège la jeune Esmeralda dans la cathédrale de Paris. Qui est l'auteur de ce roman ?",
+  "options": [
+    "Albert Camus",
+    "George Sand",
+    "Victor Hugo",
+    "Jean de La Fontaine"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Albert Camus\nFR : Faux. La bonne réponse est C : Victor Hugo. Quasimodo et Esmeralda sont les personnages de « Notre-Dame de Paris » de Victor Hugo.\n中：错误。正确答案是C：维克多·雨果。卡西莫多和爱丝梅拉达是雨果《巴黎圣母院》的人物。\n\n❌ B. George Sand\nFR : Faux. La bonne réponse est C : Victor Hugo. Quasimodo et Esmeralda sont les personnages de « Notre-Dame de Paris » de Victor Hugo.\n中：错误。正确答案是C：维克多·雨果。卡西莫多和爱丝梅拉达是雨果《巴黎圣母院》的人物。\n\n✅ C. Victor Hugo\nFR : Correct ! Quasimodo et Esmeralda sont les personnages de « Notre-Dame de Paris » de Victor Hugo.\n中：正确！卡西莫多和爱丝梅拉达是雨果《巴黎圣母院》的人物。\n\n❌ D. Jean de La Fontaine\nFR : Faux. La bonne réponse est C : Victor Hugo. Quasimodo et Esmeralda sont les personnages de « Notre-Dame de Paris » de Victor Hugo.\n中：错误。正确答案是C：维克多·雨果。卡西莫多和爱丝梅拉达是雨果《巴黎圣母院》的人物。",
+  "question_zh": "在一部著名小说中，驼背敲钟人卡西莫多在巴黎圣母院保护年轻的爱丝梅拉达。这部小说的作者是谁？",
+  "question_en": "In a famous novel, Quasimodo, the hunchback bell-ringer, protects young Esmeralda in Paris cathedral. Who is the author of this novel?",
+  "options_zh": [
+    "阿尔贝·加缪",
+    "乔治·桑",
+    "维克多·雨果",
+    "让·德·拉封丹"
+  ],
+  "options_en": [
+    "Albert Camus",
+    "George Sand",
+    "Victor Hugo",
+    "Jean de La Fontaine"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Victor Hugo. Quasimodo and Esmeralda are characters in Victor Hugo's 'Notre-Dame de Paris'.\n\nB) ❌\nEN: Wrong. The correct answer is C: Victor Hugo. Quasimodo and Esmeralda are characters in Victor Hugo's 'Notre-Dame de Paris'.\n\nC) ✅\nEN: Correct! Quasimodo and Esmeralda are characters in Victor Hugo's 'Notre-Dame de Paris'.\n\nD) ❌\nEN: Wrong. The correct answer is C: Victor Hugo. Quasimodo and Esmeralda are characters in Victor Hugo's 'Notre-Dame de Paris'."
+},
+{
+  "id": "pf0104",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Jean Valjean, ancien prisonnier devenu un homme généreux, est le héros d'un très grand roman français du XIXe siècle. Comment s'appelle ce roman ?",
+  "options": [
+    "L'Étranger",
+    "Les Misérables",
+    "Les Fleurs du mal",
+    "La Mare au diable"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. L'Étranger\nFR : Faux. La bonne réponse est B : Les Misérables. Jean Valjean est le héros des « Misérables » de Victor Hugo.\n中：错误。正确答案是B：《悲惨世界》。冉·阿让是雨果《悲惨世界》的主角。\n\n✅ B. Les Misérables\nFR : Correct ! Jean Valjean est le héros des « Misérables » de Victor Hugo.\n中：正确！冉·阿让是雨果《悲惨世界》的主角。\n\n❌ C. Les Fleurs du mal\nFR : Faux. La bonne réponse est B : Les Misérables. Jean Valjean est le héros des « Misérables » de Victor Hugo.\n中：错误。正确答案是B：《悲惨世界》。冉·阿让是雨果《悲惨世界》的主角。\n\n❌ D. La Mare au diable\nFR : Faux. La bonne réponse est B : Les Misérables. Jean Valjean est le héros des « Misérables » de Victor Hugo.\n中：错误。正确答案是B：《悲惨世界》。冉·阿让是雨果《悲惨世界》的主角。",
+  "question_zh": "冉·阿让曾是囚犯，后来成为慷慨的人，他是一部19世纪法国巨著的主角。这部小说叫什么？",
+  "question_en": "Jean Valjean, a former prisoner who became a generous man, is the hero of a very great 19th-century French novel. What is this novel called?",
+  "options_zh": [
+    "《局外人》",
+    "《悲惨世界》",
+    "《恶之花》",
+    "《魔沼》"
+  ],
+  "options_en": [
+    "The Stranger",
+    "Les Misérables",
+    "The Flowers of Evil",
+    "The Devil's Pool"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Les Misérables. Jean Valjean is the hero of Victor Hugo's 'Les Misérables'.\n\nB) ✅\nEN: Correct! Jean Valjean is the hero of Victor Hugo's 'Les Misérables'.\n\nC) ❌\nEN: Wrong. The correct answer is B: Les Misérables. Jean Valjean is the hero of Victor Hugo's 'Les Misérables'.\n\nD) ❌\nEN: Wrong. The correct answer is B: Les Misérables. Jean Valjean is the hero of Victor Hugo's 'Les Misérables'."
+},
+{
+  "id": "pf0105",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quand Victor Hugo est mort en 1885, la République lui a fait des funérailles nationales et son cercueil a été placé dans un monument parisien réservé aux grands personnages. Lequel ?",
+  "options": [
+    "La Tour Eiffel",
+    "Le musée d'Orsay",
+    "L'Opéra de Paris",
+    "Le Panthéon"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La Tour Eiffel\nFR : Faux. La bonne réponse est D : Le Panthéon. Victor Hugo repose au Panthéon, avec d'autres grands personnages de la République.\n中：错误。正确答案是D：先贤祠。雨果安葬在先贤祠，与其他共和国伟人一起。\n\n❌ B. Le musée d'Orsay\nFR : Faux. La bonne réponse est D : Le Panthéon. Victor Hugo repose au Panthéon, avec d'autres grands personnages de la République.\n中：错误。正确答案是D：先贤祠。雨果安葬在先贤祠，与其他共和国伟人一起。\n\n❌ C. L'Opéra de Paris\nFR : Faux. La bonne réponse est D : Le Panthéon. Victor Hugo repose au Panthéon, avec d'autres grands personnages de la République.\n中：错误。正确答案是D：先贤祠。雨果安葬在先贤祠，与其他共和国伟人一起。\n\n✅ D. Le Panthéon\nFR : Correct ! Victor Hugo repose au Panthéon, avec d'autres grands personnages de la République.\n中：正确！雨果安葬在先贤祠，与其他共和国伟人一起。",
+  "question_zh": "1885年雨果去世时，共和国为他举行国葬，灵柩安放在巴黎一座专为伟人保留的建筑中。是哪座？",
+  "question_en": "When Victor Hugo died in 1885, the Republic gave him a national funeral and his coffin was placed in a Paris monument reserved for great figures. Which one?",
+  "options_zh": [
+    "埃菲尔铁塔",
+    "奥赛博物馆",
+    "巴黎歌剧院",
+    "先贤祠"
+  ],
+  "options_en": [
+    "The Eiffel Tower",
+    "The Musée d'Orsay",
+    "The Paris Opera",
+    "The Panthéon"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The Panthéon. Victor Hugo rests in the Panthéon, with other great figures of the Republic.\n\nB) ❌\nEN: Wrong. The correct answer is D: The Panthéon. Victor Hugo rests in the Panthéon, with other great figures of the Republic.\n\nC) ❌\nEN: Wrong. The correct answer is D: The Panthéon. Victor Hugo rests in the Panthéon, with other great figures of the Republic.\n\nD) ✅\nEN: Correct! Victor Hugo rests in the Panthéon, with other great figures of the Republic."
+},
+{
+  "id": "pf0106",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "« Les Fleurs du mal », publié en 1857, est un recueil célèbre qui a choqué la société de son époque. De quel genre littéraire s'agit-il, et qui l'a écrit ?",
+  "options": [
+    "Du théâtre, par Molière",
+    "De la chanson, par Édith Piaf",
+    "De la poésie, par Charles Baudelaire",
+    "De la peinture, par Claude Monet"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Du théâtre, par Molière\nFR : Faux. La bonne réponse est C : De la poésie, par Charles Baudelaire. Baudelaire est un poète : « Les Fleurs du mal » (1857) est un recueil de poèmes, pas des chansons.\n中：错误。正确答案是C：诗歌，夏尔·波德莱尔著。波德莱尔是诗人：《恶之花》（1857）是诗集，不是歌曲。\n\n❌ B. De la chanson, par Édith Piaf\nFR : Faux. La bonne réponse est C : De la poésie, par Charles Baudelaire. Baudelaire est un poète : « Les Fleurs du mal » (1857) est un recueil de poèmes, pas des chansons.\n中：错误。正确答案是C：诗歌，夏尔·波德莱尔著。波德莱尔是诗人：《恶之花》（1857）是诗集，不是歌曲。\n\n✅ C. De la poésie, par Charles Baudelaire\nFR : Correct ! Baudelaire est un poète : « Les Fleurs du mal » (1857) est un recueil de poèmes, pas des chansons.\n中：正确！波德莱尔是诗人：《恶之花》（1857）是诗集，不是歌曲。\n\n❌ D. De la peinture, par Claude Monet\nFR : Faux. La bonne réponse est C : De la poésie, par Charles Baudelaire. Baudelaire est un poète : « Les Fleurs du mal » (1857) est un recueil de poèmes, pas des chansons.\n中：错误。正确答案是C：诗歌，夏尔·波德莱尔著。波德莱尔是诗人：《恶之花》（1857）是诗集，不是歌曲。",
+  "question_zh": "《恶之花》出版于1857年，是一部震惊当时社会的著名作品。它属于什么文学体裁，作者是谁？",
+  "question_en": "'The Flowers of Evil', published in 1857, is a famous collection that shocked the society of its time. What literary genre is it, and who wrote it?",
+  "options_zh": [
+    "戏剧，莫里哀著",
+    "歌曲，伊迪丝·琵雅芙著",
+    "诗歌，夏尔·波德莱尔著",
+    "绘画，克洛德·莫奈著"
+  ],
+  "options_en": [
+    "Theatre, by Molière",
+    "Song, by Édith Piaf",
+    "Poetry, by Charles Baudelaire",
+    "Painting, by Claude Monet"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Poetry, by Charles Baudelaire. Baudelaire is a poet: 'The Flowers of Evil' (1857) is a collection of poems, not songs.\n\nB) ❌\nEN: Wrong. The correct answer is C: Poetry, by Charles Baudelaire. Baudelaire is a poet: 'The Flowers of Evil' (1857) is a collection of poems, not songs.\n\nC) ✅\nEN: Correct! Baudelaire is a poet: 'The Flowers of Evil' (1857) is a collection of poems, not songs.\n\nD) ❌\nEN: Wrong. The correct answer is C: Poetry, by Charles Baudelaire. Baudelaire is a poet: 'The Flowers of Evil' (1857) is a collection of poems, not songs."
+},
+{
+  "id": "pf0107",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un étudiant confond deux artistes : l'un écrit des poèmes sur le « spleen », l'ennui profond, au XIXe siècle ; l'autre chante au XXe siècle. Qui est le poète du spleen ?",
+  "options": [
+    "Édith Piaf",
+    "Claude Debussy",
+    "Auguste Rodin",
+    "Charles Baudelaire"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Édith Piaf\nFR : Faux. La bonne réponse est D : Charles Baudelaire. Mot-clé « spleen » = Baudelaire, poète des « Fleurs du mal ». Piaf, elle, est chanteuse.\n中：错误。正确答案是D：夏尔·波德莱尔。关键词「spleen 忧郁」=波德莱尔，《恶之花》诗人。琵雅芙是歌手。\n\n❌ B. Claude Debussy\nFR : Faux. La bonne réponse est D : Charles Baudelaire. Mot-clé « spleen » = Baudelaire, poète des « Fleurs du mal ». Piaf, elle, est chanteuse.\n中：错误。正确答案是D：夏尔·波德莱尔。关键词「spleen 忧郁」=波德莱尔，《恶之花》诗人。琵雅芙是歌手。\n\n❌ C. Auguste Rodin\nFR : Faux. La bonne réponse est D : Charles Baudelaire. Mot-clé « spleen » = Baudelaire, poète des « Fleurs du mal ». Piaf, elle, est chanteuse.\n中：错误。正确答案是D：夏尔·波德莱尔。关键词「spleen 忧郁」=波德莱尔，《恶之花》诗人。琵雅芙是歌手。\n\n✅ D. Charles Baudelaire\nFR : Correct ! Mot-clé « spleen » = Baudelaire, poète des « Fleurs du mal ». Piaf, elle, est chanteuse.\n中：正确！关键词「spleen 忧郁」=波德莱尔，《恶之花》诗人。琵雅芙是歌手。",
+  "question_zh": "一名学生混淆两位艺术家：一位在19世纪写关于「忧郁」（spleen，深深的厌倦）的诗；另一位在20世纪唱歌。谁是写忧郁的诗人？",
+  "question_en": "A student confuses two artists: one wrote poems about 'spleen', deep melancholy, in the 19th century; the other sang in the 20th century. Who is the poet of spleen?",
+  "options_zh": [
+    "伊迪丝·琵雅芙",
+    "克洛德·德彪西",
+    "奥古斯特·罗丹",
+    "夏尔·波德莱尔"
+  ],
+  "options_en": [
+    "Édith Piaf",
+    "Claude Debussy",
+    "Auguste Rodin",
+    "Charles Baudelaire"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Charles Baudelaire. Keyword 'spleen' = Baudelaire, poet of 'The Flowers of Evil'. Piaf is a singer.\n\nB) ❌\nEN: Wrong. The correct answer is D: Charles Baudelaire. Keyword 'spleen' = Baudelaire, poet of 'The Flowers of Evil'. Piaf is a singer.\n\nC) ❌\nEN: Wrong. The correct answer is D: Charles Baudelaire. Keyword 'spleen' = Baudelaire, poet of 'The Flowers of Evil'. Piaf is a singer.\n\nD) ✅\nEN: Correct! Keyword 'spleen' = Baudelaire, poet of 'The Flowers of Evil'. Piaf is a singer."
+},
+{
+  "id": "pf0108",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Au XIXe siècle, une femme écrivain a choisi un nom d'homme, « George », pour publier ses romans, car les femmes auteurs étaient mal acceptées. Quel est son vrai nom ?",
+  "options": [
+    "Aurore Dupin",
+    "Simone de Beauvoir",
+    "Marguerite Yourcenar",
+    "Édith Piaf"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Aurore Dupin\nFR : Correct ! George Sand est le nom de plume masculin d'Aurore Dupin, romancière du XIXe siècle.\n中：正确！乔治·桑是19世纪小说家奥萝尔·杜潘的男性笔名。\n\n❌ B. Simone de Beauvoir\nFR : Faux. La bonne réponse est A : Aurore Dupin. George Sand est le nom de plume masculin d'Aurore Dupin, romancière du XIXe siècle.\n中：错误。正确答案是A：奥萝尔·杜潘。乔治·桑是19世纪小说家奥萝尔·杜潘的男性笔名。\n\n❌ C. Marguerite Yourcenar\nFR : Faux. La bonne réponse est A : Aurore Dupin. George Sand est le nom de plume masculin d'Aurore Dupin, romancière du XIXe siècle.\n中：错误。正确答案是A：奥萝尔·杜潘。乔治·桑是19世纪小说家奥萝尔·杜潘的男性笔名。\n\n❌ D. Édith Piaf\nFR : Faux. La bonne réponse est A : Aurore Dupin. George Sand est le nom de plume masculin d'Aurore Dupin, romancière du XIXe siècle.\n中：错误。正确答案是A：奥萝尔·杜潘。乔治·桑是19世纪小说家奥萝尔·杜潘的男性笔名。",
+  "question_zh": "19世纪，一位女作家选择男性名字「乔治」发表小说，因为女性作者不被接受。她的真名是什么？",
+  "question_en": "In the 19th century, a woman writer chose a man's name, 'George', to publish her novels, because women authors were poorly accepted. What is her real name?",
+  "options_zh": [
+    "奥萝尔·杜潘",
+    "西蒙娜·德·波伏娃",
+    "玛格丽特·尤瑟纳尔",
+    "伊迪丝·琵雅芙"
+  ],
+  "options_en": [
+    "Aurore Dupin",
+    "Simone de Beauvoir",
+    "Marguerite Yourcenar",
+    "Édith Piaf"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! George Sand is the male pen name of Aurore Dupin, a 19th-century novelist.\n\nB) ❌\nEN: Wrong. The correct answer is A: Aurore Dupin. George Sand is the male pen name of Aurore Dupin, a 19th-century novelist.\n\nC) ❌\nEN: Wrong. The correct answer is A: Aurore Dupin. George Sand is the male pen name of Aurore Dupin, a 19th-century novelist.\n\nD) ❌\nEN: Wrong. The correct answer is A: Aurore Dupin. George Sand is the male pen name of Aurore Dupin, a 19th-century novelist."
+},
+{
+  "id": "pf0109",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "« La Mare au diable » raconte la vie simple des paysans dans la campagne française, avec amour et nature. Qui a écrit ce roman champêtre du XIXe siècle ?",
+  "options": [
+    "Victor Hugo",
+    "Albert Camus",
+    "George Sand",
+    "Simone de Beauvoir"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Victor Hugo\nFR : Faux. La bonne réponse est C : George Sand. « La Mare au diable » est un roman champêtre de George Sand.\n中：错误。正确答案是C：乔治·桑。《魔沼》是乔治·桑的田园小说。\n\n❌ B. Albert Camus\nFR : Faux. La bonne réponse est C : George Sand. « La Mare au diable » est un roman champêtre de George Sand.\n中：错误。正确答案是C：乔治·桑。《魔沼》是乔治·桑的田园小说。\n\n✅ C. George Sand\nFR : Correct ! « La Mare au diable » est un roman champêtre de George Sand.\n中：正确！《魔沼》是乔治·桑的田园小说。\n\n❌ D. Simone de Beauvoir\nFR : Faux. La bonne réponse est C : George Sand. « La Mare au diable » est un roman champêtre de George Sand.\n中：错误。正确答案是C：乔治·桑。《魔沼》是乔治·桑的田园小说。",
+  "question_zh": "《魔沼》讲述法国乡村农民的简单生活，充满爱情与自然。谁写了这部19世纪田园小说？",
+  "question_en": "'The Devil's Pool' tells of the simple life of peasants in the French countryside, with love and nature. Who wrote this 19th-century rural novel?",
+  "options_zh": [
+    "维克多·雨果",
+    "阿尔贝·加缪",
+    "乔治·桑",
+    "西蒙娜·德·波伏娃"
+  ],
+  "options_en": [
+    "Victor Hugo",
+    "Albert Camus",
+    "George Sand",
+    "Simone de Beauvoir"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: George Sand. 'The Devil's Pool' is a rural novel by George Sand.\n\nB) ❌\nEN: Wrong. The correct answer is C: George Sand. 'The Devil's Pool' is a rural novel by George Sand.\n\nC) ✅\nEN: Correct! 'The Devil's Pool' is a rural novel by George Sand.\n\nD) ❌\nEN: Wrong. The correct answer is C: George Sand. 'The Devil's Pool' is a rural novel by George Sand."
+},
+{
+  "id": "pf0110",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans « L'Étranger », Meursault semble indifférent au monde qui l'entoure, et le roman illustre la philosophie de l'absurde. Qui est l'auteur de ce roman ?",
+  "options": [
+    "Jean de La Fontaine",
+    "Charles Baudelaire",
+    "Marguerite Yourcenar",
+    "Albert Camus"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Jean de La Fontaine\nFR : Faux. La bonne réponse est D : Albert Camus. Mot-clé « absurde » = Albert Camus, auteur de « L'Étranger » et de « La Peste ».\n中：错误。正确答案是D：阿尔贝·加缪。关键词「荒诞」=阿尔贝·加缪，《局外人》《鼠疫》作者。\n\n❌ B. Charles Baudelaire\nFR : Faux. La bonne réponse est D : Albert Camus. Mot-clé « absurde » = Albert Camus, auteur de « L'Étranger » et de « La Peste ».\n中：错误。正确答案是D：阿尔贝·加缪。关键词「荒诞」=阿尔贝·加缪，《局外人》《鼠疫》作者。\n\n❌ C. Marguerite Yourcenar\nFR : Faux. La bonne réponse est D : Albert Camus. Mot-clé « absurde » = Albert Camus, auteur de « L'Étranger » et de « La Peste ».\n中：错误。正确答案是D：阿尔贝·加缪。关键词「荒诞」=阿尔贝·加缪，《局外人》《鼠疫》作者。\n\n✅ D. Albert Camus\nFR : Correct ! Mot-clé « absurde » = Albert Camus, auteur de « L'Étranger » et de « La Peste ».\n中：正确！关键词「荒诞」=阿尔贝·加缪，《局外人》《鼠疫》作者。",
+  "question_zh": "在《局外人》中，默尔索对周围世界漠不关心，小说体现荒诞哲学。这部小说的作者是谁？",
+  "question_en": "In 'The Stranger', Meursault seems indifferent to the world around him, and the novel illustrates the philosophy of the absurd. Who is the author of this novel?",
+  "options_zh": [
+    "让·德·拉封丹",
+    "夏尔·波德莱尔",
+    "玛格丽特·尤瑟纳尔",
+    "阿尔贝·加缪"
+  ],
+  "options_en": [
+    "Jean de La Fontaine",
+    "Charles Baudelaire",
+    "Marguerite Yourcenar",
+    "Albert Camus"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Albert Camus. Keyword 'absurd' = Albert Camus, author of 'The Stranger' and 'The Plague'.\n\nB) ❌\nEN: Wrong. The correct answer is D: Albert Camus. Keyword 'absurd' = Albert Camus, author of 'The Stranger' and 'The Plague'.\n\nC) ❌\nEN: Wrong. The correct answer is D: Albert Camus. Keyword 'absurd' = Albert Camus, author of 'The Stranger' and 'The Plague'.\n\nD) ✅\nEN: Correct! Keyword 'absurd' = Albert Camus, author of 'The Stranger' and 'The Plague'."
+},
+{
+  "id": "pf0111",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Albert Camus, écrivain français né en Algérie, a reçu une très grande récompense internationale de littérature en 1957. Laquelle ?",
+  "options": [
+    "La Palme d'or de Cannes",
+    "Le prix Nobel de littérature",
+    "Le prix de Rome de peinture",
+    "La Légion d'honneur militaire"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. La Palme d'or de Cannes\nFR : Faux. La bonne réponse est B : Le prix Nobel de littérature. Camus a reçu le prix Nobel de littérature en 1957.\n中：错误。正确答案是B：诺贝尔文学奖。加缪于1957年获诺贝尔文学奖。\n\n✅ B. Le prix Nobel de littérature\nFR : Correct ! Camus a reçu le prix Nobel de littérature en 1957.\n中：正确！加缪于1957年获诺贝尔文学奖。\n\n❌ C. Le prix de Rome de peinture\nFR : Faux. La bonne réponse est B : Le prix Nobel de littérature. Camus a reçu le prix Nobel de littérature en 1957.\n中：错误。正确答案是B：诺贝尔文学奖。加缪于1957年获诺贝尔文学奖。\n\n❌ D. La Légion d'honneur militaire\nFR : Faux. La bonne réponse est B : Le prix Nobel de littérature. Camus a reçu le prix Nobel de littérature en 1957.\n中：错误。正确答案是B：诺贝尔文学奖。加缪于1957年获诺贝尔文学奖。",
+  "question_zh": "阿尔贝·加缪是出生于阿尔及利亚的法国作家，1957年获得一项重要的国际文学奖。是哪项？",
+  "question_en": "Albert Camus, a French writer born in Algeria, received a very great international literature prize in 1957. Which one?",
+  "options_zh": [
+    "戛纳金棕榈奖",
+    "诺贝尔文学奖",
+    "罗马绘画奖",
+    "军事荣誉军团勋章"
+  ],
+  "options_en": [
+    "The Cannes Palme d'or",
+    "The Nobel Prize in Literature",
+    "The Prix de Rome for painting",
+    "The military Légion d'honneur"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The Nobel Prize in Literature. Camus received the Nobel Prize in Literature in 1957.\n\nB) ✅\nEN: Correct! Camus received the Nobel Prize in Literature in 1957.\n\nC) ❌\nEN: Wrong. The correct answer is B: The Nobel Prize in Literature. Camus received the Nobel Prize in Literature in 1957.\n\nD) ❌\nEN: Wrong. The correct answer is B: The Nobel Prize in Literature. Camus received the Nobel Prize in Literature in 1957."
+},
+{
+  "id": "pf0112",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "« On ne naît pas femme : on le devient. » Cette phrase célèbre sur la place des femmes vient d'un livre de 1949. Qui l'a écrite ?",
+  "options": [
+    "George Sand",
+    "Marguerite Yourcenar",
+    "Simone de Beauvoir",
+    "Édith Piaf"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. George Sand\nFR : Faux. La bonne réponse est C : Simone de Beauvoir. La phrase est de Simone de Beauvoir, dans « Le Deuxième Sexe » (1949).\n中：错误。正确答案是C：西蒙娜·德·波伏娃。这句话出自波伏娃《第二性》（1949）。\n\n❌ B. Marguerite Yourcenar\nFR : Faux. La bonne réponse est C : Simone de Beauvoir. La phrase est de Simone de Beauvoir, dans « Le Deuxième Sexe » (1949).\n中：错误。正确答案是C：西蒙娜·德·波伏娃。这句话出自波伏娃《第二性》（1949）。\n\n✅ C. Simone de Beauvoir\nFR : Correct ! La phrase est de Simone de Beauvoir, dans « Le Deuxième Sexe » (1949).\n中：正确！这句话出自波伏娃《第二性》（1949）。\n\n❌ D. Édith Piaf\nFR : Faux. La bonne réponse est C : Simone de Beauvoir. La phrase est de Simone de Beauvoir, dans « Le Deuxième Sexe » (1949).\n中：错误。正确答案是C：西蒙娜·德·波伏娃。这句话出自波伏娃《第二性》（1949）。",
+  "question_zh": "「女人不是天生的，而是后天成为的。」这句关于女性地位的名言出自1949年的一本书。谁写的？",
+  "question_en": "'One is not born a woman: one becomes one.' This famous sentence about women's place comes from a 1949 book. Who wrote it?",
+  "options_zh": [
+    "乔治·桑",
+    "玛格丽特·尤瑟纳尔",
+    "西蒙娜·德·波伏娃",
+    "伊迪丝·琵雅芙"
+  ],
+  "options_en": [
+    "George Sand",
+    "Marguerite Yourcenar",
+    "Simone de Beauvoir",
+    "Édith Piaf"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Simone de Beauvoir. The sentence is by Simone de Beauvoir, in 'The Second Sex' (1949).\n\nB) ❌\nEN: Wrong. The correct answer is C: Simone de Beauvoir. The sentence is by Simone de Beauvoir, in 'The Second Sex' (1949).\n\nC) ✅\nEN: Correct! The sentence is by Simone de Beauvoir, in 'The Second Sex' (1949).\n\nD) ❌\nEN: Wrong. The correct answer is C: Simone de Beauvoir. The sentence is by Simone de Beauvoir, in 'The Second Sex' (1949)."
+},
+{
+  "id": "pf0113",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Simone de Beauvoir est surtout connue pour avoir défendu une cause importante au XXe siècle. Laquelle ?",
+  "options": [
+    "La peinture impressionniste",
+    "La musique de piano",
+    "Les fables avec des animaux",
+    "L'égalité entre les femmes et les hommes"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La peinture impressionniste\nFR : Faux. La bonne réponse est D : L'égalité entre les femmes et les hommes. Beauvoir est une philosophe féministe, auteure du « Deuxième Sexe ».\n中：错误。正确答案是D：男女平等。波伏娃是女性主义哲学家，《第二性》作者。\n\n❌ B. La musique de piano\nFR : Faux. La bonne réponse est D : L'égalité entre les femmes et les hommes. Beauvoir est une philosophe féministe, auteure du « Deuxième Sexe ».\n中：错误。正确答案是D：男女平等。波伏娃是女性主义哲学家，《第二性》作者。\n\n❌ C. Les fables avec des animaux\nFR : Faux. La bonne réponse est D : L'égalité entre les femmes et les hommes. Beauvoir est une philosophe féministe, auteure du « Deuxième Sexe ».\n中：错误。正确答案是D：男女平等。波伏娃是女性主义哲学家，《第二性》作者。\n\n✅ D. L'égalité entre les femmes et les hommes\nFR : Correct ! Beauvoir est une philosophe féministe, auteure du « Deuxième Sexe ».\n中：正确！波伏娃是女性主义哲学家，《第二性》作者。",
+  "question_zh": "西蒙娜·德·波伏娃主要因在20世纪捍卫一项重要事业而闻名。是哪项？",
+  "question_en": "Simone de Beauvoir is best known for defending an important cause in the 20th century. Which one?",
+  "options_zh": [
+    "印象派绘画",
+    "钢琴音乐",
+    "动物寓言",
+    "男女平等"
+  ],
+  "options_en": [
+    "Impressionist painting",
+    "Piano music",
+    "Fables with animals",
+    "Equality between women and men"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Equality between women and men. Beauvoir is a feminist philosopher, author of 'The Second Sex'.\n\nB) ❌\nEN: Wrong. The correct answer is D: Equality between women and men. Beauvoir is a feminist philosopher, author of 'The Second Sex'.\n\nC) ❌\nEN: Wrong. The correct answer is D: Equality between women and men. Beauvoir is a feminist philosopher, author of 'The Second Sex'.\n\nD) ✅\nEN: Correct! Beauvoir is a feminist philosopher, author of 'The Second Sex'."
+},
+{
+  "id": "pf0114",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "En 1980, une femme est entrée pour la première fois à l'Académie française, l'institution qui garde la langue française. Qui était cette première académicienne ?",
+  "options": [
+    "Marguerite Yourcenar",
+    "Simone de Beauvoir",
+    "George Sand",
+    "Édith Piaf"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Marguerite Yourcenar\nFR : Correct ! Marguerite Yourcenar est la première femme élue à l'Académie française, en 1980.\n中：正确！玛格丽特·尤瑟纳尔是1980年首位当选法兰西学院的女性。\n\n❌ B. Simone de Beauvoir\nFR : Faux. La bonne réponse est A : Marguerite Yourcenar. Marguerite Yourcenar est la première femme élue à l'Académie française, en 1980.\n中：错误。正确答案是A：玛格丽特·尤瑟纳尔。玛格丽特·尤瑟纳尔是1980年首位当选法兰西学院的女性。\n\n❌ C. George Sand\nFR : Faux. La bonne réponse est A : Marguerite Yourcenar. Marguerite Yourcenar est la première femme élue à l'Académie française, en 1980.\n中：错误。正确答案是A：玛格丽特·尤瑟纳尔。玛格丽特·尤瑟纳尔是1980年首位当选法兰西学院的女性。\n\n❌ D. Édith Piaf\nFR : Faux. La bonne réponse est A : Marguerite Yourcenar. Marguerite Yourcenar est la première femme élue à l'Académie française, en 1980.\n中：错误。正确答案是A：玛格丽特·尤瑟纳尔。玛格丽特·尤瑟纳尔是1980年首位当选法兰西学院的女性。",
+  "question_zh": "1980年，一位女性首次进入法兰西学院——守护法语的机构。这位第一位女性院士是谁？",
+  "question_en": "In 1980, a woman entered the Académie française, the institution that guards the French language, for the first time. Who was this first female academician?",
+  "options_zh": [
+    "玛格丽特·尤瑟纳尔",
+    "西蒙娜·德·波伏娃",
+    "乔治·桑",
+    "伊迪丝·琵雅芙"
+  ],
+  "options_en": [
+    "Marguerite Yourcenar",
+    "Simone de Beauvoir",
+    "George Sand",
+    "Édith Piaf"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Marguerite Yourcenar was the first woman elected to the Académie française, in 1980.\n\nB) ❌\nEN: Wrong. The correct answer is A: Marguerite Yourcenar. Marguerite Yourcenar was the first woman elected to the Académie française, in 1980.\n\nC) ❌\nEN: Wrong. The correct answer is A: Marguerite Yourcenar. Marguerite Yourcenar was the first woman elected to the Académie française, in 1980.\n\nD) ❌\nEN: Wrong. The correct answer is A: Marguerite Yourcenar. Marguerite Yourcenar was the first woman elected to the Académie française, in 1980."
+},
+{
+  "id": "pf0115",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Dans « Mémoires d'Hadrien », un empereur romain raconte sa vie et réfléchit au pouvoir et à la mort. Qui a écrit ce roman historique du XXe siècle ?",
+  "options": [
+    "Albert Camus",
+    "Victor Hugo",
+    "Molière",
+    "Marguerite Yourcenar"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Albert Camus\nFR : Faux. La bonne réponse est D : Marguerite Yourcenar. « Mémoires d'Hadrien » est le roman célèbre de Marguerite Yourcenar.\n中：错误。正确答案是D：玛格丽特·尤瑟纳尔。《哈德良回忆录》是尤瑟纳尔的著名小说。\n\n❌ B. Victor Hugo\nFR : Faux. La bonne réponse est D : Marguerite Yourcenar. « Mémoires d'Hadrien » est le roman célèbre de Marguerite Yourcenar.\n中：错误。正确答案是D：玛格丽特·尤瑟纳尔。《哈德良回忆录》是尤瑟纳尔的著名小说。\n\n❌ C. Molière\nFR : Faux. La bonne réponse est D : Marguerite Yourcenar. « Mémoires d'Hadrien » est le roman célèbre de Marguerite Yourcenar.\n中：错误。正确答案是D：玛格丽特·尤瑟纳尔。《哈德良回忆录》是尤瑟纳尔的著名小说。\n\n✅ D. Marguerite Yourcenar\nFR : Correct ! « Mémoires d'Hadrien » est le roman célèbre de Marguerite Yourcenar.\n中：正确！《哈德良回忆录》是尤瑟纳尔的著名小说。",
+  "question_zh": "在《哈德良回忆录》中，一位罗马皇帝讲述自己的一生，思考权力与死亡。谁写了这部20世纪历史小说？",
+  "question_en": "In 'Memoirs of Hadrian', a Roman emperor tells his life and reflects on power and death. Who wrote this 20th-century historical novel?",
+  "options_zh": [
+    "阿尔贝·加缪",
+    "维克多·雨果",
+    "莫里哀",
+    "玛格丽特·尤瑟纳尔"
+  ],
+  "options_en": [
+    "Albert Camus",
+    "Victor Hugo",
+    "Molière",
+    "Marguerite Yourcenar"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Marguerite Yourcenar. 'Memoirs of Hadrian' is Marguerite Yourcenar's famous novel.\n\nB) ❌\nEN: Wrong. The correct answer is D: Marguerite Yourcenar. 'Memoirs of Hadrian' is Marguerite Yourcenar's famous novel.\n\nC) ❌\nEN: Wrong. The correct answer is D: Marguerite Yourcenar. 'Memoirs of Hadrian' is Marguerite Yourcenar's famous novel.\n\nD) ✅\nEN: Correct! 'Memoirs of Hadrian' is Marguerite Yourcenar's famous novel."
+},
+{
+  "id": "pf0116",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "George Sand, Simone de Beauvoir et Marguerite Yourcenar ont un point commun, mais une quatrième femme célèbre faisait un autre métier. Laquelle n'était pas écrivaine ?",
+  "options": [
+    "George Sand, romancière",
+    "Simone de Beauvoir, philosophe",
+    "Édith Piaf, chanteuse",
+    "Marguerite Yourcenar, romancière"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. George Sand, romancière\nFR : Faux. La bonne réponse est C : Édith Piaf, chanteuse. Sand, Beauvoir et Yourcenar sont des écrivaines ; Piaf est une chanteuse de chanson française.\n中：错误。正确答案是C：伊迪丝·琵雅芙，歌手。桑、波伏娃、尤瑟纳尔是作家；琵雅芙是法国香颂歌手。\n\n❌ B. Simone de Beauvoir, philosophe\nFR : Faux. La bonne réponse est C : Édith Piaf, chanteuse. Sand, Beauvoir et Yourcenar sont des écrivaines ; Piaf est une chanteuse de chanson française.\n中：错误。正确答案是C：伊迪丝·琵雅芙，歌手。桑、波伏娃、尤瑟纳尔是作家；琵雅芙是法国香颂歌手。\n\n✅ C. Édith Piaf, chanteuse\nFR : Correct ! Sand, Beauvoir et Yourcenar sont des écrivaines ; Piaf est une chanteuse de chanson française.\n中：正确！桑、波伏娃、尤瑟纳尔是作家；琵雅芙是法国香颂歌手。\n\n❌ D. Marguerite Yourcenar, romancière\nFR : Faux. La bonne réponse est C : Édith Piaf, chanteuse. Sand, Beauvoir et Yourcenar sont des écrivaines ; Piaf est une chanteuse de chanson française.\n中：错误。正确答案是C：伊迪丝·琵雅芙，歌手。桑、波伏娃、尤瑟纳尔是作家；琵雅芙是法国香颂歌手。",
+  "question_zh": "乔治·桑、波伏娃和尤瑟纳尔有共同点，但第四位著名女性从事另一职业。谁不是作家？",
+  "question_en": "George Sand, Simone de Beauvoir and Marguerite Yourcenar have something in common, but a fourth famous woman had another job. Which one was not a writer?",
+  "options_zh": [
+    "乔治·桑，小说家",
+    "西蒙娜·德·波伏娃，哲学家",
+    "伊迪丝·琵雅芙，歌手",
+    "玛格丽特·尤瑟纳尔，小说家"
+  ],
+  "options_en": [
+    "George Sand, novelist",
+    "Simone de Beauvoir, philosopher",
+    "Édith Piaf, singer",
+    "Marguerite Yourcenar, novelist"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Édith Piaf, singer. Sand, Beauvoir and Yourcenar are writers; Piaf is a French chanson singer.\n\nB) ❌\nEN: Wrong. The correct answer is C: Édith Piaf, singer. Sand, Beauvoir and Yourcenar are writers; Piaf is a French chanson singer.\n\nC) ✅\nEN: Correct! Sand, Beauvoir and Yourcenar are writers; Piaf is a French chanson singer.\n\nD) ❌\nEN: Wrong. The correct answer is C: Édith Piaf, singer. Sand, Beauvoir and Yourcenar are writers; Piaf is a French chanson singer."
+},
+{
+  "id": "pf0117",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un professeur demande : « Quels deux écrivains ont vécu au XVIIe siècle, sous Louis XIV ? » Quelle paire est correcte ?",
+  "options": [
+    "Victor Hugo et George Sand",
+    "Albert Camus et Simone de Beauvoir",
+    "Baudelaire et Marguerite Yourcenar",
+    "La Fontaine et Molière"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Victor Hugo et George Sand\nFR : Faux. La bonne réponse est D : La Fontaine et Molière. XVIIe siècle = La Fontaine et Molière. Hugo, Sand, Baudelaire : XIXe. Camus, Beauvoir, Yourcenar : XXe.\n中：错误。正确答案是D：拉封丹和莫里哀。17世纪=拉封丹和莫里哀。雨果、桑、波德莱尔：19世纪。加缪、波伏娃、尤瑟纳尔：20世纪。\n\n❌ B. Albert Camus et Simone de Beauvoir\nFR : Faux. La bonne réponse est D : La Fontaine et Molière. XVIIe siècle = La Fontaine et Molière. Hugo, Sand, Baudelaire : XIXe. Camus, Beauvoir, Yourcenar : XXe.\n中：错误。正确答案是D：拉封丹和莫里哀。17世纪=拉封丹和莫里哀。雨果、桑、波德莱尔：19世纪。加缪、波伏娃、尤瑟纳尔：20世纪。\n\n❌ C. Baudelaire et Marguerite Yourcenar\nFR : Faux. La bonne réponse est D : La Fontaine et Molière. XVIIe siècle = La Fontaine et Molière. Hugo, Sand, Baudelaire : XIXe. Camus, Beauvoir, Yourcenar : XXe.\n中：错误。正确答案是D：拉封丹和莫里哀。17世纪=拉封丹和莫里哀。雨果、桑、波德莱尔：19世纪。加缪、波伏娃、尤瑟纳尔：20世纪。\n\n✅ D. La Fontaine et Molière\nFR : Correct ! XVIIe siècle = La Fontaine et Molière. Hugo, Sand, Baudelaire : XIXe. Camus, Beauvoir, Yourcenar : XXe.\n中：正确！17世纪=拉封丹和莫里哀。雨果、桑、波德莱尔：19世纪。加缪、波伏娃、尤瑟纳尔：20世纪。",
+  "question_zh": "老师问：「哪两位作家生活在路易十四时期的17世纪？」哪一对正确？",
+  "question_en": "A teacher asks: 'Which two writers lived in the 17th century, under Louis XIV?' Which pair is correct?",
+  "options_zh": [
+    "维克多·雨果和乔治·桑",
+    "阿尔贝·加缪和西蒙娜·德·波伏娃",
+    "波德莱尔和玛格丽特·尤瑟纳尔",
+    "拉封丹和莫里哀"
+  ],
+  "options_en": [
+    "Victor Hugo and George Sand",
+    "Albert Camus and Simone de Beauvoir",
+    "Baudelaire and Marguerite Yourcenar",
+    "La Fontaine and Molière"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: La Fontaine and Molière. 17th century = La Fontaine and Molière. Hugo, Sand, Baudelaire: 19th. Camus, Beauvoir, Yourcenar: 20th.\n\nB) ❌\nEN: Wrong. The correct answer is D: La Fontaine and Molière. 17th century = La Fontaine and Molière. Hugo, Sand, Baudelaire: 19th. Camus, Beauvoir, Yourcenar: 20th.\n\nC) ❌\nEN: Wrong. The correct answer is D: La Fontaine and Molière. 17th century = La Fontaine and Molière. Hugo, Sand, Baudelaire: 19th. Camus, Beauvoir, Yourcenar: 20th.\n\nD) ✅\nEN: Correct! 17th century = La Fontaine and Molière. Hugo, Sand, Baudelaire: 19th. Camus, Beauvoir, Yourcenar: 20th."
+},
+{
+  "id": "pf0118",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Victor Hugo et George Sand partagent le même siècle et le même grand mouvement littéraire, plein d'émotions et de liberté. Lequel ?",
+  "options": [
+    "Le théâtre classique, au XVIIe siècle",
+    "Le romantisme, au XIXe siècle",
+    "L'absurde, au XXe siècle",
+    "Les fables, au XVIIe siècle"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Le théâtre classique, au XVIIe siècle\nFR : Faux. La bonne réponse est B : Le romantisme, au XIXe siècle. Hugo et George Sand sont des écrivains romantiques du XIXe siècle.\n中：错误。正确答案是B：浪漫主义，19世纪。雨果和乔治·桑是19世纪浪漫主义作家。\n\n✅ B. Le romantisme, au XIXe siècle\nFR : Correct ! Hugo et George Sand sont des écrivains romantiques du XIXe siècle.\n中：正确！雨果和乔治·桑是19世纪浪漫主义作家。\n\n❌ C. L'absurde, au XXe siècle\nFR : Faux. La bonne réponse est B : Le romantisme, au XIXe siècle. Hugo et George Sand sont des écrivains romantiques du XIXe siècle.\n中：错误。正确答案是B：浪漫主义，19世纪。雨果和乔治·桑是19世纪浪漫主义作家。\n\n❌ D. Les fables, au XVIIe siècle\nFR : Faux. La bonne réponse est B : Le romantisme, au XIXe siècle. Hugo et George Sand sont des écrivains romantiques du XIXe siècle.\n中：错误。正确答案是B：浪漫主义，19世纪。雨果和乔治·桑是19世纪浪漫主义作家。",
+  "question_zh": "雨果和乔治·桑同属一个世纪和同一文学大潮，充满情感与自由。是哪一个？",
+  "question_en": "Victor Hugo and George Sand share the same century and the same great literary movement, full of emotion and freedom. Which one?",
+  "options_zh": [
+    "古典戏剧，17世纪",
+    "浪漫主义，19世纪",
+    "荒诞派，20世纪",
+    "寓言，17世纪"
+  ],
+  "options_en": [
+    "Classical theatre, in the 17th century",
+    "Romanticism, in the 19th century",
+    "The absurd, in the 20th century",
+    "Fables, in the 17th century"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Romanticism, in the 19th century. Hugo and George Sand are Romantic writers of the 19th century.\n\nB) ✅\nEN: Correct! Hugo and George Sand are Romantic writers of the 19th century.\n\nC) ❌\nEN: Wrong. The correct answer is B: Romanticism, in the 19th century. Hugo and George Sand are Romantic writers of the 19th century.\n\nD) ❌\nEN: Wrong. The correct answer is B: Romanticism, in the 19th century. Hugo and George Sand are Romantic writers of the 19th century."
+},
+{
+  "id": "pf0119",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Au musée, un grand tableau montre une femme levant un drapeau tricolore au milieu du peuple en révolution, en 1830. Qui a peint cette scène célèbre ?",
+  "options": [
+    "Claude Monet",
+    "Pierre-Auguste Renoir",
+    "Eugène Delacroix",
+    "Marc Chagall"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Claude Monet\nFR : Faux. La bonne réponse est C : Eugène Delacroix. « La Liberté guidant le peuple » (1830) est le tableau célèbre de Delacroix.\n中：错误。正确答案是C：欧仁·德拉克罗瓦。《自由引导人民》（1830）是德拉克罗瓦的名画。\n\n❌ B. Pierre-Auguste Renoir\nFR : Faux. La bonne réponse est C : Eugène Delacroix. « La Liberté guidant le peuple » (1830) est le tableau célèbre de Delacroix.\n中：错误。正确答案是C：欧仁·德拉克罗瓦。《自由引导人民》（1830）是德拉克罗瓦的名画。\n\n✅ C. Eugène Delacroix\nFR : Correct ! « La Liberté guidant le peuple » (1830) est le tableau célèbre de Delacroix.\n中：正确！《自由引导人民》（1830）是德拉克罗瓦的名画。\n\n❌ D. Marc Chagall\nFR : Faux. La bonne réponse est C : Eugène Delacroix. « La Liberté guidant le peuple » (1830) est le tableau célèbre de Delacroix.\n中：错误。正确答案是C：欧仁·德拉克罗瓦。《自由引导人民》（1830）是德拉克罗瓦的名画。",
+  "question_zh": "在博物馆，一幅大画描绘一位女子在1830年革命民众中高举三色旗。谁画了这一著名场景？",
+  "question_en": "In a museum, a large painting shows a woman raising a tricolour flag amid the people in revolution, in 1830. Who painted this famous scene?",
+  "options_zh": [
+    "克洛德·莫奈",
+    "皮埃尔-奥古斯特·雷诺阿",
+    "欧仁·德拉克罗瓦",
+    "马克·夏加尔"
+  ],
+  "options_en": [
+    "Claude Monet",
+    "Pierre-Auguste Renoir",
+    "Eugène Delacroix",
+    "Marc Chagall"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Eugène Delacroix. 'Liberty Leading the People' (1830) is Delacroix's famous painting.\n\nB) ❌\nEN: Wrong. The correct answer is C: Eugène Delacroix. 'Liberty Leading the People' (1830) is Delacroix's famous painting.\n\nC) ✅\nEN: Correct! 'Liberty Leading the People' (1830) is Delacroix's famous painting.\n\nD) ❌\nEN: Wrong. The correct answer is C: Eugène Delacroix. 'Liberty Leading the People' (1830) is Delacroix's famous painting."
+},
+{
+  "id": "pf0120",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Delacroix peint des scènes pleines de mouvement, de couleurs fortes et d'émotions, avant les impressionnistes. À quel mouvement de peinture appartient-il ?",
+  "options": [
+    "L'impressionnisme",
+    "Le cubisme",
+    "L'art abstrait",
+    "Le romantisme"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. L'impressionnisme\nFR : Faux. La bonne réponse est D : Le romantisme. Delacroix est le grand peintre romantique français ; Monet et Renoir viendront après, avec l'impressionnisme.\n中：错误。正确答案是D：浪漫主义。德拉克罗瓦是法国浪漫主义大画家；莫奈和雷诺阿之后才有印象派。\n\n❌ B. Le cubisme\nFR : Faux. La bonne réponse est D : Le romantisme. Delacroix est le grand peintre romantique français ; Monet et Renoir viendront après, avec l'impressionnisme.\n中：错误。正确答案是D：浪漫主义。德拉克罗瓦是法国浪漫主义大画家；莫奈和雷诺阿之后才有印象派。\n\n❌ C. L'art abstrait\nFR : Faux. La bonne réponse est D : Le romantisme. Delacroix est le grand peintre romantique français ; Monet et Renoir viendront après, avec l'impressionnisme.\n中：错误。正确答案是D：浪漫主义。德拉克罗瓦是法国浪漫主义大画家；莫奈和雷诺阿之后才有印象派。\n\n✅ D. Le romantisme\nFR : Correct ! Delacroix est le grand peintre romantique français ; Monet et Renoir viendront après, avec l'impressionnisme.\n中：正确！德拉克罗瓦是法国浪漫主义大画家；莫奈和雷诺阿之后才有印象派。",
+  "question_zh": "德拉克罗瓦画充满动感、浓烈色彩和情感的场景，在印象派之前。他属于哪个绘画流派？",
+  "question_en": "Delacroix painted scenes full of movement, strong colours and emotion, before the Impressionists. To which painting movement does he belong?",
+  "options_zh": [
+    "印象派",
+    "立体主义",
+    "抽象艺术",
+    "浪漫主义"
+  ],
+  "options_en": [
+    "Impressionism",
+    "Cubism",
+    "Abstract art",
+    "Romanticism"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Romanticism. Delacroix is the great French Romantic painter; Monet and Renoir came later, with Impressionism.\n\nB) ❌\nEN: Wrong. The correct answer is D: Romanticism. Delacroix is the great French Romantic painter; Monet and Renoir came later, with Impressionism.\n\nC) ❌\nEN: Wrong. The correct answer is D: Romanticism. Delacroix is the great French Romantic painter; Monet and Renoir came later, with Impressionism.\n\nD) ✅\nEN: Correct! Delacroix is the great French Romantic painter; Monet and Renoir came later, with Impressionism."
+},
+{
+  "id": "pf0121",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un tableau de 1872 montre le port du Havre au lever du soleil, avec un titre qui a donné son nom à tout un mouvement de peinture. Qui l'a peint ?",
+  "options": [
+    "Claude Monet",
+    "Paul Cézanne",
+    "Eugène Delacroix",
+    "Auguste Rodin"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Claude Monet\nFR : Correct ! « Impression, soleil levant » (1872) de Monet a donné le nom « impressionnisme ».\n中：正确！莫奈《日出·印象》（1872）为「印象派」命名。\n\n❌ B. Paul Cézanne\nFR : Faux. La bonne réponse est A : Claude Monet. « Impression, soleil levant » (1872) de Monet a donné le nom « impressionnisme ».\n中：错误。正确答案是A：克洛德·莫奈。莫奈《日出·印象》（1872）为「印象派」命名。\n\n❌ C. Eugène Delacroix\nFR : Faux. La bonne réponse est A : Claude Monet. « Impression, soleil levant » (1872) de Monet a donné le nom « impressionnisme ».\n中：错误。正确答案是A：克洛德·莫奈。莫奈《日出·印象》（1872）为「印象派」命名。\n\n❌ D. Auguste Rodin\nFR : Faux. La bonne réponse est A : Claude Monet. « Impression, soleil levant » (1872) de Monet a donné le nom « impressionnisme ».\n中：错误。正确答案是A：克洛德·莫奈。莫奈《日出·印象》（1872）为「印象派」命名。",
+  "question_zh": "一幅1872年的画描绘日出时的勒阿弗尔港，其标题为整个绘画流派命名。谁画的？",
+  "question_en": "An 1872 painting shows the port of Le Havre at sunrise, with a title that gave its name to a whole painting movement. Who painted it?",
+  "options_zh": [
+    "克洛德·莫奈",
+    "保罗·塞尚",
+    "欧仁·德拉克罗瓦",
+    "奥古斯特·罗丹"
+  ],
+  "options_en": [
+    "Claude Monet",
+    "Paul Cézanne",
+    "Eugène Delacroix",
+    "Auguste Rodin"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Monet's 'Impression, Sunrise' (1872) gave 'Impressionism' its name.\n\nB) ❌\nEN: Wrong. The correct answer is A: Claude Monet. Monet's 'Impression, Sunrise' (1872) gave 'Impressionism' its name.\n\nC) ❌\nEN: Wrong. The correct answer is A: Claude Monet. Monet's 'Impression, Sunrise' (1872) gave 'Impressionism' its name.\n\nD) ❌\nEN: Wrong. The correct answer is A: Claude Monet. Monet's 'Impression, Sunrise' (1872) gave 'Impressionism' its name."
+},
+{
+  "id": "pf0122",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "À Giverny, en Normandie, on peut visiter le jardin et le pont japonais d'un peintre qui y a peint ses célèbres nymphéas, des fleurs d'eau. De quel peintre s'agit-il ?",
+  "options": [
+    "Pierre-Auguste Renoir",
+    "Marc Chagall",
+    "Claude Monet",
+    "Eugène Delacroix"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Pierre-Auguste Renoir\nFR : Faux. La bonne réponse est C : Claude Monet. Monet a vécu à Giverny et y a peint les « Nymphéas » de son jardin.\n中：错误。正确答案是C：克洛德·莫奈。莫奈住在吉维尼，在那里画了花园的《睡莲》。\n\n❌ B. Marc Chagall\nFR : Faux. La bonne réponse est C : Claude Monet. Monet a vécu à Giverny et y a peint les « Nymphéas » de son jardin.\n中：错误。正确答案是C：克洛德·莫奈。莫奈住在吉维尼，在那里画了花园的《睡莲》。\n\n✅ C. Claude Monet\nFR : Correct ! Monet a vécu à Giverny et y a peint les « Nymphéas » de son jardin.\n中：正确！莫奈住在吉维尼，在那里画了花园的《睡莲》。\n\n❌ D. Eugène Delacroix\nFR : Faux. La bonne réponse est C : Claude Monet. Monet a vécu à Giverny et y a peint les « Nymphéas » de son jardin.\n中：错误。正确答案是C：克洛德·莫奈。莫奈住在吉维尼，在那里画了花园的《睡莲》。",
+  "question_zh": "在诺曼底吉维尼，可以参观一位画家的花园和日本桥，他在那里画了著名的睡莲。是哪位画家？",
+  "question_en": "At Giverny, in Normandy, you can visit the garden and Japanese bridge of a painter who painted his famous water lilies there. Which painter is it?",
+  "options_zh": [
+    "皮埃尔-奥古斯特·雷诺阿",
+    "马克·夏加尔",
+    "克洛德·莫奈",
+    "欧仁·德拉克罗瓦"
+  ],
+  "options_en": [
+    "Pierre-Auguste Renoir",
+    "Marc Chagall",
+    "Claude Monet",
+    "Eugène Delacroix"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Claude Monet. Monet lived at Giverny and painted the 'Water Lilies' of his garden there.\n\nB) ❌\nEN: Wrong. The correct answer is C: Claude Monet. Monet lived at Giverny and painted the 'Water Lilies' of his garden there.\n\nC) ✅\nEN: Correct! Monet lived at Giverny and painted the 'Water Lilies' of his garden there.\n\nD) ❌\nEN: Wrong. The correct answer is C: Claude Monet. Monet lived at Giverny and painted the 'Water Lilies' of his garden there."
+},
+{
+  "id": "pf0123",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un tableau joyeux montre des Parisiens qui dansent et boivent sous les arbres un dimanche après-midi, au Moulin de la Galette. Qui a peint cette fête ?",
+  "options": [
+    "Paul Cézanne",
+    "Eugène Delacroix",
+    "Claude Debussy",
+    "Pierre-Auguste Renoir"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Paul Cézanne\nFR : Faux. La bonne réponse est D : Pierre-Auguste Renoir. « Bal du moulin de la Galette » est le tableau célèbre de Renoir, peintre du bonheur et de la lumière.\n中：错误。正确答案是D：皮埃尔-奥古斯特·雷诺阿。《煎饼磨坊的舞会》是雷诺阿的名画，他是幸福与光线的画家。\n\n❌ B. Eugène Delacroix\nFR : Faux. La bonne réponse est D : Pierre-Auguste Renoir. « Bal du moulin de la Galette » est le tableau célèbre de Renoir, peintre du bonheur et de la lumière.\n中：错误。正确答案是D：皮埃尔-奥古斯特·雷诺阿。《煎饼磨坊的舞会》是雷诺阿的名画，他是幸福与光线的画家。\n\n❌ C. Claude Debussy\nFR : Faux. La bonne réponse est D : Pierre-Auguste Renoir. « Bal du moulin de la Galette » est le tableau célèbre de Renoir, peintre du bonheur et de la lumière.\n中：错误。正确答案是D：皮埃尔-奥古斯特·雷诺阿。《煎饼磨坊的舞会》是雷诺阿的名画，他是幸福与光线的画家。\n\n✅ D. Pierre-Auguste Renoir\nFR : Correct ! « Bal du moulin de la Galette » est le tableau célèbre de Renoir, peintre du bonheur et de la lumière.\n中：正确！《煎饼磨坊的舞会》是雷诺阿的名画，他是幸福与光线的画家。",
+  "question_zh": "一幅欢快的画描绘巴黎人在煎饼磨坊树下周日下午跳舞喝酒。谁画了这场聚会？",
+  "question_en": "A joyful painting shows Parisians dancing and drinking under the trees on a Sunday afternoon, at the Moulin de la Galette. Who painted this celebration?",
+  "options_zh": [
+    "保罗·塞尚",
+    "欧仁·德拉克罗瓦",
+    "克洛德·德彪西",
+    "皮埃尔-奥古斯特·雷诺阿"
+  ],
+  "options_en": [
+    "Paul Cézanne",
+    "Eugène Delacroix",
+    "Claude Debussy",
+    "Pierre-Auguste Renoir"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Pierre-Auguste Renoir. 'Bal du moulin de la Galette' is Renoir's famous painting; he is the painter of happiness and light.\n\nB) ❌\nEN: Wrong. The correct answer is D: Pierre-Auguste Renoir. 'Bal du moulin de la Galette' is Renoir's famous painting; he is the painter of happiness and light.\n\nC) ❌\nEN: Wrong. The correct answer is D: Pierre-Auguste Renoir. 'Bal du moulin de la Galette' is Renoir's famous painting; he is the painter of happiness and light.\n\nD) ✅\nEN: Correct! 'Bal du moulin de la Galette' is Renoir's famous painting; he is the painter of happiness and light."
+},
+{
+  "id": "pf0124",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Renoir aime peindre les visages, les corps et les moments heureux, avec une lumière douce et des couleurs chaudes. Comment reconnaît-on le mieux son style ?",
+  "options": [
+    "Des animaux qui parlent",
+    "Des statues en bronze",
+    "Des personnages joyeux dans la lumière",
+    "Des poèmes sur l'ennui"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Des animaux qui parlent\nFR : Faux. La bonne réponse est C : Des personnages joyeux dans la lumière. Mot-clé Renoir = personnages, danse, bonheur, lumière.\n中：错误。正确答案是C：光线中快乐的人物。关键词雷诺阿=人物、舞蹈、幸福、光线。\n\n❌ B. Des statues en bronze\nFR : Faux. La bonne réponse est C : Des personnages joyeux dans la lumière. Mot-clé Renoir = personnages, danse, bonheur, lumière.\n中：错误。正确答案是C：光线中快乐的人物。关键词雷诺阿=人物、舞蹈、幸福、光线。\n\n✅ C. Des personnages joyeux dans la lumière\nFR : Correct ! Mot-clé Renoir = personnages, danse, bonheur, lumière.\n中：正确！关键词雷诺阿=人物、舞蹈、幸福、光线。\n\n❌ D. Des poèmes sur l'ennui\nFR : Faux. La bonne réponse est C : Des personnages joyeux dans la lumière. Mot-clé Renoir = personnages, danse, bonheur, lumière.\n中：错误。正确答案是C：光线中快乐的人物。关键词雷诺阿=人物、舞蹈、幸福、光线。",
+  "question_zh": "雷诺阿喜欢画面孔、身体和幸福时刻，光线柔和、色彩温暖。如何最好地辨认他的风格？",
+  "question_en": "Renoir loved painting faces, bodies and happy moments, with soft light and warm colours. How is his style best recognised?",
+  "options_zh": [
+    "会说话的动物",
+    "青铜雕像",
+    "光线中快乐的人物",
+    "关于厌倦的诗"
+  ],
+  "options_en": [
+    "Talking animals",
+    "Bronze statues",
+    "Joyful people in the light",
+    "Poems about melancholy"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Joyful people in the light. Keyword Renoir = people, dance, happiness, light.\n\nB) ❌\nEN: Wrong. The correct answer is C: Joyful people in the light. Keyword Renoir = people, dance, happiness, light.\n\nC) ✅\nEN: Correct! Keyword Renoir = people, dance, happiness, light.\n\nD) ❌\nEN: Wrong. The correct answer is C: Joyful people in the light. Keyword Renoir = people, dance, happiness, light."
+},
+{
+  "id": "pf0125",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "On surnomme un peintre français « le père de l'art moderne » car les peintres du XXe siècle ont beaucoup appris de lui. Qui est-ce ?",
+  "options": [
+    "Claude Monet",
+    "Eugène Delacroix",
+    "Paul Cézanne",
+    "Marc Chagall"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Claude Monet\nFR : Faux. La bonne réponse est C : Paul Cézanne. Cézanne est surnommé « le père de l'art moderne ».\n中：错误。正确答案是C：保罗·塞尚。塞尚被称为「现代艺术之父」。\n\n❌ B. Eugène Delacroix\nFR : Faux. La bonne réponse est C : Paul Cézanne. Cézanne est surnommé « le père de l'art moderne ».\n中：错误。正确答案是C：保罗·塞尚。塞尚被称为「现代艺术之父」。\n\n✅ C. Paul Cézanne\nFR : Correct ! Cézanne est surnommé « le père de l'art moderne ».\n中：正确！塞尚被称为「现代艺术之父」。\n\n❌ D. Marc Chagall\nFR : Faux. La bonne réponse est C : Paul Cézanne. Cézanne est surnommé « le père de l'art moderne ».\n中：错误。正确答案是C：保罗·塞尚。塞尚被称为「现代艺术之父」。",
+  "question_zh": "一位法国画家被称为「现代艺术之父」，因为20世纪画家从他那里学到很多。他是谁？",
+  "question_en": "A French painter is nicknamed 'the father of modern art' because 20th-century painters learned a great deal from him. Who is he?",
+  "options_zh": [
+    "克洛德·莫奈",
+    "欧仁·德拉克罗瓦",
+    "保罗·塞尚",
+    "马克·夏加尔"
+  ],
+  "options_en": [
+    "Claude Monet",
+    "Eugène Delacroix",
+    "Paul Cézanne",
+    "Marc Chagall"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Paul Cézanne. Cézanne is nicknamed 'the father of modern art'.\n\nB) ❌\nEN: Wrong. The correct answer is C: Paul Cézanne. Cézanne is nicknamed 'the father of modern art'.\n\nC) ✅\nEN: Correct! Cézanne is nicknamed 'the father of modern art'.\n\nD) ❌\nEN: Wrong. The correct answer is C: Paul Cézanne. Cézanne is nicknamed 'the father of modern art'."
+},
+{
+  "id": "pf0126",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Près d'Aix-en-Provence, un peintre a représenté de nombreuses fois la même montagne, la Sainte-Victoire, avec des formes presque géométriques. Qui est ce peintre ?",
+  "options": [
+    "Pierre-Auguste Renoir",
+    "Paul Cézanne",
+    "Claude Monet",
+    "Eugène Delacroix"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Pierre-Auguste Renoir\nFR : Faux. La bonne réponse est B : Paul Cézanne. Cézanne a peint la montagne Sainte-Victoire et « Les Joueurs de cartes ».\n中：错误。正确答案是B：保罗·塞尚。塞尚画了圣维克多山和《玩牌者》。\n\n✅ B. Paul Cézanne\nFR : Correct ! Cézanne a peint la montagne Sainte-Victoire et « Les Joueurs de cartes ».\n中：正确！塞尚画了圣维克多山和《玩牌者》。\n\n❌ C. Claude Monet\nFR : Faux. La bonne réponse est B : Paul Cézanne. Cézanne a peint la montagne Sainte-Victoire et « Les Joueurs de cartes ».\n中：错误。正确答案是B：保罗·塞尚。塞尚画了圣维克多山和《玩牌者》。\n\n❌ D. Eugène Delacroix\nFR : Faux. La bonne réponse est B : Paul Cézanne. Cézanne a peint la montagne Sainte-Victoire et « Les Joueurs de cartes ».\n中：错误。正确答案是B：保罗·塞尚。塞尚画了圣维克多山和《玩牌者》。",
+  "question_zh": "在普罗旺斯艾克斯附近，一位画家多次描绘同一座山——圣维克多山，形体近乎几何。是哪位画家？",
+  "question_en": "Near Aix-en-Provence, a painter depicted the same mountain, Sainte-Victoire, many times, with almost geometric forms. Who is this painter?",
+  "options_zh": [
+    "皮埃尔-奥古斯特·雷诺阿",
+    "保罗·塞尚",
+    "克洛德·莫奈",
+    "欧仁·德拉克罗瓦"
+  ],
+  "options_en": [
+    "Pierre-Auguste Renoir",
+    "Paul Cézanne",
+    "Claude Monet",
+    "Eugène Delacroix"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Paul Cézanne. Cézanne painted Mount Sainte-Victoire and 'The Card Players'.\n\nB) ✅\nEN: Correct! Cézanne painted Mount Sainte-Victoire and 'The Card Players'.\n\nC) ❌\nEN: Wrong. The correct answer is B: Paul Cézanne. Cézanne painted Mount Sainte-Victoire and 'The Card Players'.\n\nD) ❌\nEN: Wrong. The correct answer is B: Paul Cézanne. Cézanne painted Mount Sainte-Victoire and 'The Card Players'."
+},
+{
+  "id": "pf0127",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Dans ses tableaux, des amoureux volent au-dessus des villages, avec des couleurs vives comme dans un rêve. Qui est ce peintre moderne ?",
+  "options": [
+    "Claude Monet",
+    "Paul Cézanne",
+    "Eugène Delacroix",
+    "Marc Chagall"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Claude Monet\nFR : Faux. La bonne réponse est D : Marc Chagall. Mot-clé Chagall = rêve, couleurs, amoureux qui volent.\n中：错误。正确答案是D：马克·夏加尔。关键词夏加尔=梦境、色彩、飞翔的恋人。\n\n❌ B. Paul Cézanne\nFR : Faux. La bonne réponse est D : Marc Chagall. Mot-clé Chagall = rêve, couleurs, amoureux qui volent.\n中：错误。正确答案是D：马克·夏加尔。关键词夏加尔=梦境、色彩、飞翔的恋人。\n\n❌ C. Eugène Delacroix\nFR : Faux. La bonne réponse est D : Marc Chagall. Mot-clé Chagall = rêve, couleurs, amoureux qui volent.\n中：错误。正确答案是D：马克·夏加尔。关键词夏加尔=梦境、色彩、飞翔的恋人。\n\n✅ D. Marc Chagall\nFR : Correct ! Mot-clé Chagall = rêve, couleurs, amoureux qui volent.\n中：正确！关键词夏加尔=梦境、色彩、飞翔的恋人。",
+  "question_zh": "在他的画中，恋人飞翔在村庄上空，色彩鲜艳如梦境。这位现代画家是谁？",
+  "question_en": "In his paintings, lovers fly above villages, with vivid colours as in a dream. Who is this modern painter?",
+  "options_zh": [
+    "克洛德·莫奈",
+    "保罗·塞尚",
+    "欧仁·德拉克罗瓦",
+    "马克·夏加尔"
+  ],
+  "options_en": [
+    "Claude Monet",
+    "Paul Cézanne",
+    "Eugène Delacroix",
+    "Marc Chagall"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Marc Chagall. Keyword Chagall = dream, colours, flying lovers.\n\nB) ❌\nEN: Wrong. The correct answer is D: Marc Chagall. Keyword Chagall = dream, colours, flying lovers.\n\nC) ❌\nEN: Wrong. The correct answer is D: Marc Chagall. Keyword Chagall = dream, colours, flying lovers.\n\nD) ✅\nEN: Correct! Keyword Chagall = dream, colours, flying lovers."
+},
+{
+  "id": "pf0128",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "À Paris, le plafond de l'Opéra Garnier, peint en 1964 avec des couleurs éclatantes, est l'œuvre d'un artiste né en Russie et devenu français. Qui l'a peint ?",
+  "options": [
+    "Claude Monet",
+    "Pierre-Auguste Renoir",
+    "Marc Chagall",
+    "Auguste Rodin"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Claude Monet\nFR : Faux. La bonne réponse est C : Marc Chagall. Chagall, né dans l'Empire russe et devenu français, a peint le plafond de l'Opéra de Paris.\n中：错误。正确答案是C：马克·夏加尔。夏加尔出生于俄国、成为法国人，画了巴黎歌剧院天顶。\n\n❌ B. Pierre-Auguste Renoir\nFR : Faux. La bonne réponse est C : Marc Chagall. Chagall, né dans l'Empire russe et devenu français, a peint le plafond de l'Opéra de Paris.\n中：错误。正确答案是C：马克·夏加尔。夏加尔出生于俄国、成为法国人，画了巴黎歌剧院天顶。\n\n✅ C. Marc Chagall\nFR : Correct ! Chagall, né dans l'Empire russe et devenu français, a peint le plafond de l'Opéra de Paris.\n中：正确！夏加尔出生于俄国、成为法国人，画了巴黎歌剧院天顶。\n\n❌ D. Auguste Rodin\nFR : Faux. La bonne réponse est C : Marc Chagall. Chagall, né dans l'Empire russe et devenu français, a peint le plafond de l'Opéra de Paris.\n中：错误。正确答案是C：马克·夏加尔。夏加尔出生于俄国、成为法国人，画了巴黎歌剧院天顶。",
+  "question_zh": "在巴黎，歌剧院1964年色彩绚丽的天顶画出自一位出生于俄罗斯、后来成为法国人的艺术家。谁画的？",
+  "question_en": "In Paris, the ceiling of the Opéra Garnier, painted in 1964 with dazzling colours, is the work of an artist born in Russia who became French. Who painted it?",
+  "options_zh": [
+    "克洛德·莫奈",
+    "皮埃尔-奥古斯特·雷诺阿",
+    "马克·夏加尔",
+    "奥古斯特·罗丹"
+  ],
+  "options_en": [
+    "Claude Monet",
+    "Pierre-Auguste Renoir",
+    "Marc Chagall",
+    "Auguste Rodin"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Marc Chagall. Chagall, born in the Russian Empire and later French, painted the Paris Opera ceiling.\n\nB) ❌\nEN: Wrong. The correct answer is C: Marc Chagall. Chagall, born in the Russian Empire and later French, painted the Paris Opera ceiling.\n\nC) ✅\nEN: Correct! Chagall, born in the Russian Empire and later French, painted the Paris Opera ceiling.\n\nD) ❌\nEN: Wrong. The correct answer is C: Marc Chagall. Chagall, born in the Russian Empire and later French, painted the Paris Opera ceiling."
+},
+{
+  "id": "pf0129",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monet, Renoir et Cézanne ont tous utilisé des pinceaux et des couleurs sur des toiles. Lequel de ces quatre artistes n'était pas peintre ?",
+  "options": [
+    "Claude Debussy, compositeur",
+    "Claude Monet, peintre",
+    "Pierre-Auguste Renoir, peintre",
+    "Paul Cézanne, peintre"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Claude Debussy, compositeur\nFR : Correct ! Debussy est un compositeur de musique ; Monet, Renoir et Cézanne sont des peintres.\n中：正确！德彪西是作曲家；莫奈、雷诺阿、塞尚是画家。\n\n❌ B. Claude Monet, peintre\nFR : Faux. La bonne réponse est A : Claude Debussy, compositeur. Debussy est un compositeur de musique ; Monet, Renoir et Cézanne sont des peintres.\n中：错误。正确答案是A：克洛德·德彪西，作曲家。德彪西是作曲家；莫奈、雷诺阿、塞尚是画家。\n\n❌ C. Pierre-Auguste Renoir, peintre\nFR : Faux. La bonne réponse est A : Claude Debussy, compositeur. Debussy est un compositeur de musique ; Monet, Renoir et Cézanne sont des peintres.\n中：错误。正确答案是A：克洛德·德彪西，作曲家。德彪西是作曲家；莫奈、雷诺阿、塞尚是画家。\n\n❌ D. Paul Cézanne, peintre\nFR : Faux. La bonne réponse est A : Claude Debussy, compositeur. Debussy est un compositeur de musique ; Monet, Renoir et Cézanne sont des peintres.\n中：错误。正确答案是A：克洛德·德彪西，作曲家。德彪西是作曲家；莫奈、雷诺阿、塞尚是画家。",
+  "question_zh": "莫奈、雷诺阿和塞尚都在画布上用画笔和颜料。四位艺术家中谁不是画家？",
+  "question_en": "Monet, Renoir and Cézanne all used brushes and colours on canvas. Which of these four artists was not a painter?",
+  "options_zh": [
+    "克洛德·德彪西，作曲家",
+    "克洛德·莫奈，画家",
+    "皮埃尔-奥古斯特·雷诺阿，画家",
+    "保罗·塞尚，画家"
+  ],
+  "options_en": [
+    "Claude Debussy, composer",
+    "Claude Monet, painter",
+    "Pierre-Auguste Renoir, painter",
+    "Paul Cézanne, painter"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Debussy is a music composer; Monet, Renoir and Cézanne are painters.\n\nB) ❌\nEN: Wrong. The correct answer is A: Claude Debussy, composer. Debussy is a music composer; Monet, Renoir and Cézanne are painters.\n\nC) ❌\nEN: Wrong. The correct answer is A: Claude Debussy, composer. Debussy is a music composer; Monet, Renoir and Cézanne are painters.\n\nD) ❌\nEN: Wrong. The correct answer is A: Claude Debussy, composer. Debussy is a music composer; Monet, Renoir and Cézanne are painters."
+},
+{
+  "id": "pf0130",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Une touriste à Paris veut voir les tableaux impressionnistes de Monet et de Renoir dans une ancienne gare transformée en musée. Où doit-elle aller ?",
+  "options": [
+    "Au Panthéon",
+    "À la Comédie-Française",
+    "À l'Opéra Garnier",
+    "Au musée d'Orsay"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Au Panthéon\nFR : Faux. La bonne réponse est D : Au musée d'Orsay. Le musée d'Orsay, ancienne gare, conserve les grandes œuvres impressionnistes.\n中：错误。正确答案是D：奥赛博物馆。奥赛博物馆原是火车站，收藏印象派名作。\n\n❌ B. À la Comédie-Française\nFR : Faux. La bonne réponse est D : Au musée d'Orsay. Le musée d'Orsay, ancienne gare, conserve les grandes œuvres impressionnistes.\n中：错误。正确答案是D：奥赛博物馆。奥赛博物馆原是火车站，收藏印象派名作。\n\n❌ C. À l'Opéra Garnier\nFR : Faux. La bonne réponse est D : Au musée d'Orsay. Le musée d'Orsay, ancienne gare, conserve les grandes œuvres impressionnistes.\n中：错误。正确答案是D：奥赛博物馆。奥赛博物馆原是火车站，收藏印象派名作。\n\n✅ D. Au musée d'Orsay\nFR : Correct ! Le musée d'Orsay, ancienne gare, conserve les grandes œuvres impressionnistes.\n中：正确！奥赛博物馆原是火车站，收藏印象派名作。",
+  "question_zh": "一位游客在巴黎想在一座由旧火车站改建的博物馆里看莫奈和雷诺阿的印象派画作。她应该去哪里？",
+  "question_en": "A tourist in Paris wants to see Impressionist paintings by Monet and Renoir in a former railway station turned into a museum. Where should she go?",
+  "options_zh": [
+    "先贤祠",
+    "法兰西喜剧院",
+    "加尼叶歌剧院",
+    "奥赛博物馆"
+  ],
+  "options_en": [
+    "The Panthéon",
+    "The Comédie-Française",
+    "The Opéra Garnier",
+    "The Musée d'Orsay"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The Musée d'Orsay. The Musée d'Orsay, a former station, holds the great Impressionist works.\n\nB) ❌\nEN: Wrong. The correct answer is D: The Musée d'Orsay. The Musée d'Orsay, a former station, holds the great Impressionist works.\n\nC) ❌\nEN: Wrong. The correct answer is D: The Musée d'Orsay. The Musée d'Orsay, a former station, holds the great Impressionist works.\n\nD) ✅\nEN: Correct! The Musée d'Orsay, a former station, holds the great Impressionist works."
+},
+{
+  "id": "pf0131",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Un compositeur français a écrit « La Mer », une musique qui fait entendre les vagues et le vent, comme un tableau impressionniste en sons. Qui est-ce ?",
+  "options": [
+    "Édith Piaf",
+    "Auguste Rodin",
+    "Claude Debussy",
+    "Victor Hugo"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Édith Piaf\nFR : Faux. La bonne réponse est C : Claude Debussy. Debussy est le compositeur de « La Mer » et de « Clair de lune » : musique impressionniste.\n中：错误。正确答案是C：克洛德·德彪西。德彪西是《大海》《月光》的作曲家：印象派音乐。\n\n❌ B. Auguste Rodin\nFR : Faux. La bonne réponse est C : Claude Debussy. Debussy est le compositeur de « La Mer » et de « Clair de lune » : musique impressionniste.\n中：错误。正确答案是C：克洛德·德彪西。德彪西是《大海》《月光》的作曲家：印象派音乐。\n\n✅ C. Claude Debussy\nFR : Correct ! Debussy est le compositeur de « La Mer » et de « Clair de lune » : musique impressionniste.\n中：正确！德彪西是《大海》《月光》的作曲家：印象派音乐。\n\n❌ D. Victor Hugo\nFR : Faux. La bonne réponse est C : Claude Debussy. Debussy est le compositeur de « La Mer » et de « Clair de lune » : musique impressionniste.\n中：错误。正确答案是C：克洛德·德彪西。德彪西是《大海》《月光》的作曲家：印象派音乐。",
+  "question_zh": "一位法国作曲家写了《大海》，音乐让人听见海浪和风，如声音的印象派画作。他是谁？",
+  "question_en": "A French composer wrote 'La Mer' ('The Sea'), music that lets you hear waves and wind, like an Impressionist painting in sound. Who is he?",
+  "options_zh": [
+    "伊迪丝·琵雅芙",
+    "奥古斯特·罗丹",
+    "克洛德·德彪西",
+    "维克多·雨果"
+  ],
+  "options_en": [
+    "Édith Piaf",
+    "Auguste Rodin",
+    "Claude Debussy",
+    "Victor Hugo"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Claude Debussy. Debussy composed 'La Mer' and 'Clair de lune': Impressionist music.\n\nB) ❌\nEN: Wrong. The correct answer is C: Claude Debussy. Debussy composed 'La Mer' and 'Clair de lune': Impressionist music.\n\nC) ✅\nEN: Correct! Debussy composed 'La Mer' and 'Clair de lune': Impressionist music.\n\nD) ❌\nEN: Wrong. The correct answer is C: Claude Debussy. Debussy composed 'La Mer' and 'Clair de lune': Impressionist music."
+},
+{
+  "id": "pf0132",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Debussy, Piaf, Rodin et Hugo sont quatre noms célèbres de la culture française, mais un seul composait de la musique classique. Lequel ?",
+  "options": [
+    "Édith Piaf",
+    "Auguste Rodin",
+    "Victor Hugo",
+    "Claude Debussy"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Édith Piaf\nFR : Faux. La bonne réponse est D : Claude Debussy. Debussy = compositeur. Piaf = chanteuse, Rodin = sculpteur, Hugo = écrivain.\n中：错误。正确答案是D：克洛德·德彪西。德彪西=作曲家。琵雅芙=歌手，罗丹=雕塑家，雨果=作家。\n\n❌ B. Auguste Rodin\nFR : Faux. La bonne réponse est D : Claude Debussy. Debussy = compositeur. Piaf = chanteuse, Rodin = sculpteur, Hugo = écrivain.\n中：错误。正确答案是D：克洛德·德彪西。德彪西=作曲家。琵雅芙=歌手，罗丹=雕塑家，雨果=作家。\n\n❌ C. Victor Hugo\nFR : Faux. La bonne réponse est D : Claude Debussy. Debussy = compositeur. Piaf = chanteuse, Rodin = sculpteur, Hugo = écrivain.\n中：错误。正确答案是D：克洛德·德彪西。德彪西=作曲家。琵雅芙=歌手，罗丹=雕塑家，雨果=作家。\n\n✅ D. Claude Debussy\nFR : Correct ! Debussy = compositeur. Piaf = chanteuse, Rodin = sculpteur, Hugo = écrivain.\n中：正确！德彪西=作曲家。琵雅芙=歌手，罗丹=雕塑家，雨果=作家。",
+  "question_zh": "德彪西、琵雅芙、罗丹和雨果是法国文化四个著名名字，但只有一人创作古典音乐。是谁？",
+  "question_en": "Debussy, Piaf, Rodin and Hugo are four famous names in French culture, but only one composed classical music. Which one?",
+  "options_zh": [
+    "伊迪丝·琵雅芙",
+    "奥古斯特·罗丹",
+    "维克多·雨果",
+    "克洛德·德彪西"
+  ],
+  "options_en": [
+    "Édith Piaf",
+    "Auguste Rodin",
+    "Victor Hugo",
+    "Claude Debussy"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Claude Debussy. Debussy = composer. Piaf = singer, Rodin = sculptor, Hugo = writer.\n\nB) ❌\nEN: Wrong. The correct answer is D: Claude Debussy. Debussy = composer. Piaf = singer, Rodin = sculptor, Hugo = writer.\n\nC) ❌\nEN: Wrong. The correct answer is D: Claude Debussy. Debussy = composer. Piaf = singer, Rodin = sculptor, Hugo = writer.\n\nD) ✅\nEN: Correct! Debussy = composer. Piaf = singer, Rodin = sculptor, Hugo = writer."
+},
+{
+  "id": "pf0133",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "« Non, je ne regrette rien » : cette chanson célèbre, chantée avec une voix puissante et pleine d'émotion, est associée à quelle chanteuse française ?",
+  "options": [
+    "Simone de Beauvoir",
+    "Édith Piaf",
+    "George Sand",
+    "Marguerite Yourcenar"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Simone de Beauvoir\nFR : Faux. La bonne réponse est B : Édith Piaf. Piaf est la grande chanteuse de « La Vie en rose » et de « Non, je ne regrette rien ».\n中：错误。正确答案是B：伊迪丝·琵雅芙。琵雅芙是《玫瑰人生》《不，我毫不后悔》的伟大歌手。\n\n✅ B. Édith Piaf\nFR : Correct ! Piaf est la grande chanteuse de « La Vie en rose » et de « Non, je ne regrette rien ».\n中：正确！琵雅芙是《玫瑰人生》《不，我毫不后悔》的伟大歌手。\n\n❌ C. George Sand\nFR : Faux. La bonne réponse est B : Édith Piaf. Piaf est la grande chanteuse de « La Vie en rose » et de « Non, je ne regrette rien ».\n中：错误。正确答案是B：伊迪丝·琵雅芙。琵雅芙是《玫瑰人生》《不，我毫不后悔》的伟大歌手。\n\n❌ D. Marguerite Yourcenar\nFR : Faux. La bonne réponse est B : Édith Piaf. Piaf est la grande chanteuse de « La Vie en rose » et de « Non, je ne regrette rien ».\n中：错误。正确答案是B：伊迪丝·琵雅芙。琵雅芙是《玫瑰人生》《不，我毫不后悔》的伟大歌手。",
+  "question_zh": "《不，我毫不后悔》：这首以有力而充满情感的声音演唱的名曲，与哪位法国女歌手联系在一起？",
+  "question_en": "'Non, je ne regrette rien' ('No, I regret nothing'): this famous song, sung with a powerful, emotional voice, is associated with which French singer?",
+  "options_zh": [
+    "西蒙娜·德·波伏娃",
+    "伊迪丝·琵雅芙",
+    "乔治·桑",
+    "玛格丽特·尤瑟纳尔"
+  ],
+  "options_en": [
+    "Simone de Beauvoir",
+    "Édith Piaf",
+    "George Sand",
+    "Marguerite Yourcenar"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Édith Piaf. Piaf is the great singer of 'La Vie en rose' and 'Non, je ne regrette rien'.\n\nB) ✅\nEN: Correct! Piaf is the great singer of 'La Vie en rose' and 'Non, je ne regrette rien'.\n\nC) ❌\nEN: Wrong. The correct answer is B: Édith Piaf. Piaf is the great singer of 'La Vie en rose' and 'Non, je ne regrette rien'.\n\nD) ❌\nEN: Wrong. The correct answer is B: Édith Piaf. Piaf is the great singer of 'La Vie en rose' and 'Non, je ne regrette rien'."
+},
+{
+  "id": "pf0134",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "On surnommait « la Môme » une petite chanteuse parisienne devenue la voix de la chanson française dans le monde entier. De qui s'agit-il ?",
+  "options": [
+    "George Sand",
+    "Simone de Beauvoir",
+    "Édith Piaf",
+    "Marguerite Yourcenar"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. George Sand\nFR : Faux. La bonne réponse est C : Édith Piaf. « La Môme » est le surnom d'Édith Piaf, chanteuse de « La Vie en rose ».\n中：错误。正确答案是C：伊迪丝·琵雅芙。「小姑娘」是琵雅芙的绰号，《玫瑰人生》歌手。\n\n❌ B. Simone de Beauvoir\nFR : Faux. La bonne réponse est C : Édith Piaf. « La Môme » est le surnom d'Édith Piaf, chanteuse de « La Vie en rose ».\n中：错误。正确答案是C：伊迪丝·琵雅芙。「小姑娘」是琵雅芙的绰号，《玫瑰人生》歌手。\n\n✅ C. Édith Piaf\nFR : Correct ! « La Môme » est le surnom d'Édith Piaf, chanteuse de « La Vie en rose ».\n中：正确！「小姑娘」是琵雅芙的绰号，《玫瑰人生》歌手。\n\n❌ D. Marguerite Yourcenar\nFR : Faux. La bonne réponse est C : Édith Piaf. « La Môme » est le surnom d'Édith Piaf, chanteuse de « La Vie en rose ».\n中：错误。正确答案是C：伊迪丝·琵雅芙。「小姑娘」是琵雅芙的绰号，《玫瑰人生》歌手。",
+  "question_zh": "人们称一位巴黎小个子歌手为「小姑娘」（la Môme），她成为法国香颂在全世界的声音。她是谁？",
+  "question_en": "A small Parisian singer who became the voice of French chanson worldwide was nicknamed 'la Môme' ('the kid'). Who is she?",
+  "options_zh": [
+    "乔治·桑",
+    "西蒙娜·德·波伏娃",
+    "伊迪丝·琵雅芙",
+    "玛格丽特·尤瑟纳尔"
+  ],
+  "options_en": [
+    "George Sand",
+    "Simone de Beauvoir",
+    "Édith Piaf",
+    "Marguerite Yourcenar"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Édith Piaf. 'La Môme' is the nickname of Édith Piaf, singer of 'La Vie en rose'.\n\nB) ❌\nEN: Wrong. The correct answer is C: Édith Piaf. 'La Môme' is the nickname of Édith Piaf, singer of 'La Vie en rose'.\n\nC) ✅\nEN: Correct! 'La Môme' is the nickname of Édith Piaf, singer of 'La Vie en rose'.\n\nD) ❌\nEN: Wrong. The correct answer is C: Édith Piaf. 'La Môme' is the nickname of Édith Piaf, singer of 'La Vie en rose'."
+},
+{
+  "id": "pf0135",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Dans un jardin parisien, une statue en bronze montre un homme assis, le menton sur la main, en train de réfléchir profondément. Comment s'appelle cette sculpture célèbre ?",
+  "options": [
+    "Le Baiser",
+    "La Liberté guidant le peuple",
+    "Les Nymphéas",
+    "Le Penseur"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le Baiser\nFR : Faux. La bonne réponse est D : Le Penseur. « Le Penseur » est la sculpture la plus célèbre de Rodin.\n中：错误。正确答案是D：《思想者》。《思想者》是罗丹最著名的雕塑。\n\n❌ B. La Liberté guidant le peuple\nFR : Faux. La bonne réponse est D : Le Penseur. « Le Penseur » est la sculpture la plus célèbre de Rodin.\n中：错误。正确答案是D：《思想者》。《思想者》是罗丹最著名的雕塑。\n\n❌ C. Les Nymphéas\nFR : Faux. La bonne réponse est D : Le Penseur. « Le Penseur » est la sculpture la plus célèbre de Rodin.\n中：错误。正确答案是D：《思想者》。《思想者》是罗丹最著名的雕塑。\n\n✅ D. Le Penseur\nFR : Correct ! « Le Penseur » est la sculpture la plus célèbre de Rodin.\n中：正确！《思想者》是罗丹最著名的雕塑。",
+  "question_zh": "在巴黎一座花园里，一尊青铜雕像描绘一个男人坐着，下巴放在手上，深深思考。这件著名雕塑叫什么？",
+  "question_en": "In a Paris garden, a bronze statue shows a seated man, chin on his hand, thinking deeply. What is this famous sculpture called?",
+  "options_zh": [
+    "《吻》",
+    "《自由引导人民》",
+    "《睡莲》",
+    "《思想者》"
+  ],
+  "options_en": [
+    "The Kiss",
+    "Liberty Leading the People",
+    "The Water Lilies",
+    "The Thinker"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The Thinker. 'The Thinker' is Rodin's most famous sculpture.\n\nB) ❌\nEN: Wrong. The correct answer is D: The Thinker. 'The Thinker' is Rodin's most famous sculpture.\n\nC) ❌\nEN: Wrong. The correct answer is D: The Thinker. 'The Thinker' is Rodin's most famous sculpture.\n\nD) ✅\nEN: Correct! 'The Thinker' is Rodin's most famous sculpture."
+},
+{
+  "id": "pf0136",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "« Le Baiser », qui montre un couple enlacé taillé dans le marbre, est l'œuvre d'un sculpteur français considéré comme le père de la sculpture moderne. Qui est-ce ?",
+  "options": [
+    "Claude Monet",
+    "Claude Debussy",
+    "Auguste Rodin",
+    "Albert Camus"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Claude Monet\nFR : Faux. La bonne réponse est C : Auguste Rodin. Rodin, auteur du « Penseur » et du « Baiser », est le fondateur de la sculpture moderne.\n中：错误。正确答案是C：奥古斯特·罗丹。罗丹是《思想者》《吻》的作者，现代雕塑奠基人。\n\n❌ B. Claude Debussy\nFR : Faux. La bonne réponse est C : Auguste Rodin. Rodin, auteur du « Penseur » et du « Baiser », est le fondateur de la sculpture moderne.\n中：错误。正确答案是C：奥古斯特·罗丹。罗丹是《思想者》《吻》的作者，现代雕塑奠基人。\n\n✅ C. Auguste Rodin\nFR : Correct ! Rodin, auteur du « Penseur » et du « Baiser », est le fondateur de la sculpture moderne.\n中：正确！罗丹是《思想者》《吻》的作者，现代雕塑奠基人。\n\n❌ D. Albert Camus\nFR : Faux. La bonne réponse est C : Auguste Rodin. Rodin, auteur du « Penseur » et du « Baiser », est le fondateur de la sculpture moderne.\n中：错误。正确答案是C：奥古斯特·罗丹。罗丹是《思想者》《吻》的作者，现代雕塑奠基人。",
+  "question_zh": "《吻》描绘一对相拥的恋人，雕刻在大理石上，是一位被视为现代雕塑之父的法国雕塑家的作品。他是谁？",
+  "question_en": "'The Kiss', showing an embracing couple carved in marble, is the work of a French sculptor considered the father of modern sculpture. Who is he?",
+  "options_zh": [
+    "克洛德·莫奈",
+    "克洛德·德彪西",
+    "奥古斯特·罗丹",
+    "阿尔贝·加缪"
+  ],
+  "options_en": [
+    "Claude Monet",
+    "Claude Debussy",
+    "Auguste Rodin",
+    "Albert Camus"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Auguste Rodin. Rodin, creator of 'The Thinker' and 'The Kiss', is the founder of modern sculpture.\n\nB) ❌\nEN: Wrong. The correct answer is C: Auguste Rodin. Rodin, creator of 'The Thinker' and 'The Kiss', is the founder of modern sculpture.\n\nC) ✅\nEN: Correct! Rodin, creator of 'The Thinker' and 'The Kiss', is the founder of modern sculpture.\n\nD) ❌\nEN: Wrong. The correct answer is C: Auguste Rodin. Rodin, creator of 'The Thinker' and 'The Kiss', is the founder of modern sculpture."
+},
+{
+  "id": "pf0137",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "simple",
+  "typeQuestion": "question simulée",
+  "question": "Monet peignait, Debussy composait et Hugo écrivait. Lequel de ces quatre artistes travaillait le bronze et le marbre pour créer des statues ?",
+  "options": [
+    "Claude Monet",
+    "Claude Debussy",
+    "Victor Hugo",
+    "Auguste Rodin"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Claude Monet\nFR : Faux. La bonne réponse est D : Auguste Rodin. Rodin est sculpteur : bronze et marbre, « Le Penseur », « Le Baiser ».\n中：错误。正确答案是D：奥古斯特·罗丹。罗丹是雕塑家：青铜与大理石，《思想者》《吻》。\n\n❌ B. Claude Debussy\nFR : Faux. La bonne réponse est D : Auguste Rodin. Rodin est sculpteur : bronze et marbre, « Le Penseur », « Le Baiser ».\n中：错误。正确答案是D：奥古斯特·罗丹。罗丹是雕塑家：青铜与大理石，《思想者》《吻》。\n\n❌ C. Victor Hugo\nFR : Faux. La bonne réponse est D : Auguste Rodin. Rodin est sculpteur : bronze et marbre, « Le Penseur », « Le Baiser ».\n中：错误。正确答案是D：奥古斯特·罗丹。罗丹是雕塑家：青铜与大理石，《思想者》《吻》。\n\n✅ D. Auguste Rodin\nFR : Correct ! Rodin est sculpteur : bronze et marbre, « Le Penseur », « Le Baiser ».\n中：正确！罗丹是雕塑家：青铜与大理石，《思想者》《吻》。",
+  "question_zh": "莫奈画画，德彪西作曲，雨果写作。四位艺术家中谁用青铜和大理石创作雕像？",
+  "question_en": "Monet painted, Debussy composed and Hugo wrote. Which of these four artists worked bronze and marble to create statues?",
+  "options_zh": [
+    "克洛德·莫奈",
+    "克洛德·德彪西",
+    "维克多·雨果",
+    "奥古斯特·罗丹"
+  ],
+  "options_en": [
+    "Claude Monet",
+    "Claude Debussy",
+    "Victor Hugo",
+    "Auguste Rodin"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Auguste Rodin. Rodin is a sculptor: bronze and marble, 'The Thinker', 'The Kiss'.\n\nB) ❌\nEN: Wrong. The correct answer is D: Auguste Rodin. Rodin is a sculptor: bronze and marble, 'The Thinker', 'The Kiss'.\n\nC) ❌\nEN: Wrong. The correct answer is D: Auguste Rodin. Rodin is a sculptor: bronze and marble, 'The Thinker', 'The Kiss'.\n\nD) ✅\nEN: Correct! Rodin is a sculptor: bronze and marble, 'The Thinker', 'The Kiss'."
+},
+{
+  "id": "pf0138",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Un visiteur veut voir « Le Penseur » et « Le Baiser » dans le jardin et la maison même de leur créateur, à Paris. Dans quel musée doit-il se rendre ?",
+  "options": [
+    "Au musée d'Orsay",
+    "Au Panthéon",
+    "Au musée Rodin",
+    "À la Comédie-Française"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Au musée d'Orsay\nFR : Faux. La bonne réponse est C : Au musée Rodin. Le musée Rodin, à Paris, conserve « Le Penseur » et « Le Baiser » dans l'hôtel Biron et son jardin.\n中：错误。正确答案是C：罗丹博物馆。巴黎罗丹博物馆在比龙府邸及花园收藏《思想者》《吻》。\n\n❌ B. Au Panthéon\nFR : Faux. La bonne réponse est C : Au musée Rodin. Le musée Rodin, à Paris, conserve « Le Penseur » et « Le Baiser » dans l'hôtel Biron et son jardin.\n中：错误。正确答案是C：罗丹博物馆。巴黎罗丹博物馆在比龙府邸及花园收藏《思想者》《吻》。\n\n✅ C. Au musée Rodin\nFR : Correct ! Le musée Rodin, à Paris, conserve « Le Penseur » et « Le Baiser » dans l'hôtel Biron et son jardin.\n中：正确！巴黎罗丹博物馆在比龙府邸及花园收藏《思想者》《吻》。\n\n❌ D. À la Comédie-Française\nFR : Faux. La bonne réponse est C : Au musée Rodin. Le musée Rodin, à Paris, conserve « Le Penseur » et « Le Baiser » dans l'hôtel Biron et son jardin.\n中：错误。正确答案是C：罗丹博物馆。巴黎罗丹博物馆在比龙府邸及花园收藏《思想者》《吻》。",
+  "question_zh": "一位游客想在巴黎创作者本人的花园和故居里看《思想者》和《吻》。他应该去哪座博物馆？",
+  "question_en": "A visitor wants to see 'The Thinker' and 'The Kiss' in their creator's own garden and house, in Paris. Which museum should he go to?",
+  "options_zh": [
+    "奥赛博物馆",
+    "先贤祠",
+    "罗丹博物馆",
+    "法兰西喜剧院"
+  ],
+  "options_en": [
+    "The Musée d'Orsay",
+    "The Panthéon",
+    "The Musée Rodin",
+    "The Comédie-Française"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The Musée Rodin. The Musée Rodin in Paris holds 'The Thinker' and 'The Kiss' at the Hôtel Biron and its garden.\n\nB) ❌\nEN: Wrong. The correct answer is C: The Musée Rodin. The Musée Rodin in Paris holds 'The Thinker' and 'The Kiss' at the Hôtel Biron and its garden.\n\nC) ✅\nEN: Correct! The Musée Rodin in Paris holds 'The Thinker' and 'The Kiss' at the Hôtel Biron and its garden.\n\nD) ❌\nEN: Wrong. The correct answer is C: The Musée Rodin. The Musée Rodin in Paris holds 'The Thinker' and 'The Kiss' at the Hôtel Biron and its garden."
+}
 ];
 
 // ------------------------------------------------------------------
