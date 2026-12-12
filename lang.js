@@ -1231,12 +1231,18 @@
            position:sticky. index_style.css et examen-civique.css ne le
            mettent que sur body, d'où les 2 seules pages qui suivaient.
            Correctifs : CSS corrigés (body seul) + filet central ici :
-           html en overflow-x:clip (ne crée pas de conteneur de défilement,
-           sticky préservé) et nav/onglets forcés en sticky top:0.
+           html en overflow-x:visible forcé (écrase tout overflow-x:hidden
+           restant sur html dans les styles inline des pages, sans créer
+           de conteneur de défilement) et nav/onglets forcés sticky top:0.
+           NE PAS mettre overflow-x:clip/hidden sur html : v3.91 l'a fait
+           (clip) et iOS Safari a cassé sticky sur TOUTES les pages, y
+           compris l'accueil et l'examen civique qui suivaient avant —
+           le root avec un overflow non-visible devient le conteneur de
+           défilement et sticky ne suit plus le scroll de la page.
            .admin-tabs : position forcée mais top laissé à la page
            (student.html : top:var(--header-h) sous son header sticky). */
         var css =
-            'html{background:#fff!important;overflow-x:clip!important}' +
+            'html{background:#fff!important;overflow-x:visible!important}' +
             '.main-nav,.module-tabs,.oral-tabs,.tabs-container,.test-header{' +
             'position:sticky!important;top:0!important}' +
             '.admin-tabs{position:sticky!important}' +
