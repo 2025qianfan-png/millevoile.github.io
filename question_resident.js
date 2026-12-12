@@ -5336,6 +5336,627 @@ const question_resident = [
   ],
   "explanation_en": "A) ❌\nEN: Wrong. High school pupils are citizens in formation with rights.\n\nB) ✅\nEN: Correct! Pupils' freedom of expression is recognised, without defamatory or hateful content.\n\nC) ❌\nEN: Wrong. The school newspaper is written by pupils.\n\nD) ❌\nEN: Wrong. Criticising the canteen is not banned."
 }
+,
+{
+  "id": "dr1037",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Selon l'article 1er de la Charte de l'environnement, chacun a le droit de :",
+  "options": [
+    "Construire librement sur tout terrain",
+    "Chasser dans toutes les forêts publiques",
+    "Vivre dans un environnement équilibré et respectueux de la santé",
+    "Utiliser gratuitement l'eau potable"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Construire librement sur tout terrain\nFR : Faux. La bonne réponse est C : Vivre dans un environnement équilibré et respectueux de la santé. La Charte de l'environnement (2004), intégrée à la Constitution en 2005, reconnaît ce droit dès son article 1er.\n中：错误。正确答案是C：生活在平衡且有益健康的环境中。《环境宪章》（2004年）于2005年写入宪法，第1条即承认这一权利。\n\n❌ B. Chasser dans toutes les forêts publiques\nFR : Faux. La bonne réponse est C : Vivre dans un environnement équilibré et respectueux de la santé. La Charte de l'environnement (2004), intégrée à la Constitution en 2005, reconnaît ce droit dès son article 1er.\n中：错误。正确答案是C：生活在平衡且有益健康的环境中。《环境宪章》（2004年）于2005年写入宪法，第1条即承认这一权利。\n\n✅ C. Vivre dans un environnement équilibré et respectueux de la santé\nFR : Correct ! La Charte de l'environnement (2004), intégrée à la Constitution en 2005, reconnaît ce droit dès son article 1er.\n中：正确！《环境宪章》（2004年）于2005年写入宪法，第1条即承认这一权利。\n\n❌ D. Utiliser gratuitement l'eau potable\nFR : Faux. La bonne réponse est C : Vivre dans un environnement équilibré et respectueux de la santé. La Charte de l'environnement (2004), intégrée à la Constitution en 2005, reconnaît ce droit dès son article 1er.\n中：错误。正确答案是C：生活在平衡且有益健康的环境中。《环境宪章》（2004年）于2005年写入宪法，第1条即承认这一权利。",
+  "question_zh": "根据《环境宪章》第1条，每个人都有权：",
+  "question_en": "Under Article 1 of the Charter for the Environment, everyone has the right to:",
+  "options_zh": [
+    "在任何土地上自由建房",
+    "在所有公共森林里打猎",
+    "生活在平衡且有益健康的环境中",
+    "免费使用饮用水"
+  ],
+  "options_en": [
+    "Build freely on any land",
+    "Hunt in all public forests",
+    "Live in a balanced environment that respects health",
+    "Use drinking water free of charge"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Live in a balanced environment that respects health. The Charter for the Environment (2004), incorporated into the Constitution in 2005, recognises this right in its first article.\n\nB) ❌\nEN: Wrong. The correct answer is C: Live in a balanced environment that respects health. The Charter for the Environment (2004), incorporated into the Constitution in 2005, recognises this right in its first article.\n\nC) ✅\nEN: Correct! The Charter for the Environment (2004), incorporated into the Constitution in 2005, recognises this right in its first article.\n\nD) ❌\nEN: Wrong. The correct answer is C: Live in a balanced environment that respects health. The Charter for the Environment (2004), incorporated into the Constitution in 2005, recognises this right in its first article."
+},
+{
+  "id": "dr1038",
+  "type": "carte resident",
+  "category": "Droits fondamentaux",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Que dit le droit français au sujet de la répudiation, c'est-à-dire la dissolution du mariage décidée par le mari seul ?",
+  "options": [
+    "Elle est autorisée si le mari prévient son épouse",
+    "Elle est autorisée après dix ans de mariage",
+    "Elle remplace le divorce devant le juge",
+    "Elle n'est pas reconnue en France, car elle est contraire à l'égalité entre les femmes et les hommes"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Elle est autorisée si le mari prévient son épouse\nFR : Faux. La bonne réponse est D : Elle n'est pas reconnue en France, car elle est contraire à l'égalité entre les femmes et les hommes. En France, le mariage ne peut être dissous que par un divorce prononcé selon la loi, dans le respect de l'égalité des époux.\n中：错误。正确答案是D：法国不承认休妻，因为它违背男女平等。在法国，婚姻只能依法通过离婚解除，并须尊重夫妻平等。\n\n❌ B. Elle est autorisée après dix ans de mariage\nFR : Faux. La bonne réponse est D : Elle n'est pas reconnue en France, car elle est contraire à l'égalité entre les femmes et les hommes. En France, le mariage ne peut être dissous que par un divorce prononcé selon la loi, dans le respect de l'égalité des époux.\n中：错误。正确答案是D：法国不承认休妻，因为它违背男女平等。在法国，婚姻只能依法通过离婚解除，并须尊重夫妻平等。\n\n❌ C. Elle remplace le divorce devant le juge\nFR : Faux. La bonne réponse est D : Elle n'est pas reconnue en France, car elle est contraire à l'égalité entre les femmes et les hommes. En France, le mariage ne peut être dissous que par un divorce prononcé selon la loi, dans le respect de l'égalité des époux.\n中：错误。正确答案是D：法国不承认休妻，因为它违背男女平等。在法国，婚姻只能依法通过离婚解除，并须尊重夫妻平等。\n\n✅ D. Elle n'est pas reconnue en France, car elle est contraire à l'égalité entre les femmes et les hommes\nFR : Correct ! En France, le mariage ne peut être dissous que par un divorce prononcé selon la loi, dans le respect de l'égalité des époux.\n中：正确！在法国，婚姻只能依法通过离婚解除，并须尊重夫妻平等。",
+  "question_zh": "法国法律对休妻（丈夫单方面解除婚姻）怎么规定？",
+  "question_en": "What does French law say about repudiation, i.e. dissolution of marriage decided by the husband alone?",
+  "options_zh": [
+    "丈夫通知妻子后即可",
+    "结婚十年后可以",
+    "它可以替代法官判决离婚",
+    "法国不承认休妻，因为它违背男女平等"
+  ],
+  "options_en": [
+    "It is allowed if the husband informs his wife",
+    "It is allowed after ten years of marriage",
+    "It replaces divorce before a judge",
+    "It is not recognised in France, as it is contrary to equality between women and men"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: It is not recognised in France, as it is contrary to equality between women and men. In France, marriage can only be dissolved by a divorce granted under the law, respecting equality between spouses.\n\nB) ❌\nEN: Wrong. The correct answer is D: It is not recognised in France, as it is contrary to equality between women and men. In France, marriage can only be dissolved by a divorce granted under the law, respecting equality between spouses.\n\nC) ❌\nEN: Wrong. The correct answer is D: It is not recognised in France, as it is contrary to equality between women and men. In France, marriage can only be dissolved by a divorce granted under the law, respecting equality between spouses.\n\nD) ✅\nEN: Correct! In France, marriage can only be dissolved by a divorce granted under the law, respecting equality between spouses."
+},
+{
+  "id": "ds0128",
+  "type": "carte resident",
+  "category": "Devise et symboles de la République",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Brûler publiquement le drapeau français lors d'une manifestation :",
+  "options": [
+    "Est puni par la loi",
+    "Est un droit garanti par la liberté d'expression",
+    "Est interdit seulement devant une mairie",
+    "Est autorisé si le drapeau est acheté par la personne"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. Est puni par la loi\nFR : Correct ! L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：正确！在公共示威中侮辱国旗会被法律处罚。\n\n❌ B. Est un droit garanti par la liberté d'expression\nFR : Faux. La bonne réponse est A : Est puni par la loi. L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：错误。正确答案是A：会被法律处罚。在公共示威中侮辱国旗会被法律处罚。\n\n❌ C. Est interdit seulement devant une mairie\nFR : Faux. La bonne réponse est A : Est puni par la loi. L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：错误。正确答案是A：会被法律处罚。在公共示威中侮辱国旗会被法律处罚。\n\n❌ D. Est autorisé si le drapeau est acheté par la personne\nFR : Faux. La bonne réponse est A : Est puni par la loi. L'outrage au drapeau national lors d'une manifestation publique est puni par la loi.\n中：错误。正确答案是A：会被法律处罚。在公共示威中侮辱国旗会被法律处罚。",
+  "question_zh": "在示威活动中公开焚烧法国国旗：",
+  "question_en": "Publicly burning the French flag during a demonstration:",
+  "options_zh": [
+    "会被法律处罚",
+    "是言论自由保障的权利",
+    "只在市政府前禁止",
+    "如果旗帜是自己买的就可以"
+  ],
+  "options_en": [
+    "Is punishable by law",
+    "Is a right guaranteed by freedom of expression",
+    "Is forbidden only in front of a town hall",
+    "Is allowed if the person bought the flag"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! Insulting the national flag during a public demonstration is punishable by law.\n\nB) ❌\nEN: Wrong. The correct answer is A: Is punishable by law. Insulting the national flag during a public demonstration is punishable by law.\n\nC) ❌\nEN: Wrong. The correct answer is A: Is punishable by law. Insulting the national flag during a public demonstration is punishable by law.\n\nD) ❌\nEN: Wrong. The correct answer is A: Is punishable by law. Insulting the national flag during a public demonstration is punishable by law."
+},
+{
+  "id": "pf0079",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Après l'incendie de 2019, en quelle année la cathédrale Notre-Dame de Paris a-t-elle rouvert au public ?",
+  "options": [
+    "2020",
+    "2022",
+    "Elle n'a pas encore rouvert",
+    "2024"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. 2020\nFR : Faux. La bonne réponse est D : 2024. Incendiée le 15 avril 2019, Notre-Dame de Paris a rouvert le 7 décembre 2024 après sa restauration.\n中：错误。正确答案是D：2024年。巴黎圣母院于2019年4月15日遭火灾，修复后于2024年12月7日重新开放。\n\n❌ B. 2022\nFR : Faux. La bonne réponse est D : 2024. Incendiée le 15 avril 2019, Notre-Dame de Paris a rouvert le 7 décembre 2024 après sa restauration.\n中：错误。正确答案是D：2024年。巴黎圣母院于2019年4月15日遭火灾，修复后于2024年12月7日重新开放。\n\n❌ C. Elle n'a pas encore rouvert\nFR : Faux. La bonne réponse est D : 2024. Incendiée le 15 avril 2019, Notre-Dame de Paris a rouvert le 7 décembre 2024 après sa restauration.\n中：错误。正确答案是D：2024年。巴黎圣母院于2019年4月15日遭火灾，修复后于2024年12月7日重新开放。\n\n✅ D. 2024\nFR : Correct ! Incendiée le 15 avril 2019, Notre-Dame de Paris a rouvert le 7 décembre 2024 après sa restauration.\n中：正确！巴黎圣母院于2019年4月15日遭火灾，修复后于2024年12月7日重新开放。",
+  "question_zh": "2019年火灾后，巴黎圣母院在哪一年重新向公众开放？",
+  "question_en": "After the 2019 fire, in which year did Notre-Dame Cathedral in Paris reopen to the public?",
+  "options_zh": [
+    "2020年",
+    "2022年",
+    "尚未重新开放",
+    "2024年"
+  ],
+  "options_en": [
+    "2020",
+    "2022",
+    "It has not reopened yet",
+    "2024"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: 2024. Burned on 15 April 2019, Notre-Dame de Paris reopened on 7 December 2024 after restoration.\n\nB) ❌\nEN: Wrong. The correct answer is D: 2024. Burned on 15 April 2019, Notre-Dame de Paris reopened on 7 December 2024 after restoration.\n\nC) ❌\nEN: Wrong. The correct answer is D: 2024. Burned on 15 April 2019, Notre-Dame de Paris reopened on 7 December 2024 after restoration.\n\nD) ✅\nEN: Correct! Burned on 15 April 2019, Notre-Dame de Paris reopened on 7 December 2024 after restoration."
+},
+{
+  "id": "in0130",
+  "type": "carte resident",
+  "category": "Institutions",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Quelle est la plus haute juridiction de l'ordre administratif en France ?",
+  "options": [
+    "La Cour de cassation",
+    "Le Conseil constitutionnel",
+    "La cour d'appel de Paris",
+    "Le Conseil d'État"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La Cour de cassation\nFR : Faux. La bonne réponse est D : Le Conseil d'État. Le Conseil d'État est la plus haute juridiction administrative ; il conseille aussi le gouvernement.\n中：错误。正确答案是D：最高行政法院（Conseil d'État）。最高行政法院是行政系统的最高法院，也为政府提供咨询。\n\n❌ B. Le Conseil constitutionnel\nFR : Faux. La bonne réponse est D : Le Conseil d'État. Le Conseil d'État est la plus haute juridiction administrative ; il conseille aussi le gouvernement.\n中：错误。正确答案是D：最高行政法院（Conseil d'État）。最高行政法院是行政系统的最高法院，也为政府提供咨询。\n\n❌ C. La cour d'appel de Paris\nFR : Faux. La bonne réponse est D : Le Conseil d'État. Le Conseil d'État est la plus haute juridiction administrative ; il conseille aussi le gouvernement.\n中：错误。正确答案是D：最高行政法院（Conseil d'État）。最高行政法院是行政系统的最高法院，也为政府提供咨询。\n\n✅ D. Le Conseil d'État\nFR : Correct ! Le Conseil d'État est la plus haute juridiction administrative ; il conseille aussi le gouvernement.\n中：正确！最高行政法院是行政系统的最高法院，也为政府提供咨询。",
+  "question_zh": "法国行政司法系统的最高法院是哪一个？",
+  "question_en": "What is the highest court of the administrative order in France?",
+  "options_zh": [
+    "最高法院（Cour de cassation）",
+    "宪法委员会",
+    "巴黎上诉法院",
+    "最高行政法院（Conseil d'État）"
+  ],
+  "options_en": [
+    "The Cour de cassation (Court of Cassation)",
+    "The Constitutional Council",
+    "The Paris Court of Appeal",
+    "The Conseil d'État (Council of State)"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The Conseil d'État (Council of State). The Conseil d'État is the highest administrative court; it also advises the government.\n\nB) ❌\nEN: Wrong. The correct answer is D: The Conseil d'État (Council of State). The Conseil d'État is the highest administrative court; it also advises the government.\n\nC) ❌\nEN: Wrong. The correct answer is D: The Conseil d'État (Council of State). The Conseil d'État is the highest administrative court; it also advises the government.\n\nD) ✅\nEN: Correct! The Conseil d'État is the highest administrative court; it also advises the government."
+},
+{
+  "id": "in0131",
+  "type": "carte resident",
+  "category": "Institutions",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "La Cour de cassation est :",
+  "options": [
+    "La plus haute juridiction de l'ordre judiciaire, qui vérifie l'application du droit",
+    "La plus haute juridiction administrative",
+    "Le tribunal qui juge le président de la République",
+    "La cour qui organise les élections"
+  ],
+  "answer": 0,
+  "explanation": "✅ A. La plus haute juridiction de l'ordre judiciaire, qui vérifie l'application du droit\nFR : Correct ! La Cour de cassation, au sommet de l'ordre judiciaire, contrôle la bonne application du droit par les autres tribunaux.\n中：正确！最高法院位于司法系统顶端，监督其他法院正确适用法律。\n\n❌ B. La plus haute juridiction administrative\nFR : Faux. La bonne réponse est A : La plus haute juridiction de l'ordre judiciaire, qui vérifie l'application du droit. La Cour de cassation, au sommet de l'ordre judiciaire, contrôle la bonne application du droit par les autres tribunaux.\n中：错误。正确答案是A：司法系统的最高法院，审查法律的适用。最高法院位于司法系统顶端，监督其他法院正确适用法律。\n\n❌ C. Le tribunal qui juge le président de la République\nFR : Faux. La bonne réponse est A : La plus haute juridiction de l'ordre judiciaire, qui vérifie l'application du droit. La Cour de cassation, au sommet de l'ordre judiciaire, contrôle la bonne application du droit par les autres tribunaux.\n中：错误。正确答案是A：司法系统的最高法院，审查法律的适用。最高法院位于司法系统顶端，监督其他法院正确适用法律。\n\n❌ D. La cour qui organise les élections\nFR : Faux. La bonne réponse est A : La plus haute juridiction de l'ordre judiciaire, qui vérifie l'application du droit. La Cour de cassation, au sommet de l'ordre judiciaire, contrôle la bonne application du droit par les autres tribunaux.\n中：错误。正确答案是A：司法系统的最高法院，审查法律的适用。最高法院位于司法系统顶端，监督其他法院正确适用法律。",
+  "question_zh": "最高法院（Cour de cassation）是：",
+  "question_en": "The Cour de cassation is:",
+  "options_zh": [
+    "司法系统的最高法院，审查法律的适用",
+    "行政系统的最高法院",
+    "审判共和国总统的法庭",
+    "组织选举的法院"
+  ],
+  "options_en": [
+    "The highest court of the judicial order, which checks the application of the law",
+    "The highest administrative court",
+    "The court that tries the President of the Republic",
+    "The court that organises elections"
+  ],
+  "explanation_en": "A) ✅\nEN: Correct! The Cour de cassation, at the top of the judicial order, checks that other courts apply the law correctly.\n\nB) ❌\nEN: Wrong. The correct answer is A: The highest court of the judicial order, which checks the application of the law. The Cour de cassation, at the top of the judicial order, checks that other courts apply the law correctly.\n\nC) ❌\nEN: Wrong. The correct answer is A: The highest court of the judicial order, which checks the application of the law. The Cour de cassation, at the top of the judicial order, checks that other courts apply the law correctly.\n\nD) ❌\nEN: Wrong. The correct answer is A: The highest court of the judicial order, which checks the application of the law. The Cour de cassation, at the top of the judicial order, checks that other courts apply the law correctly."
+},
+{
+  "id": "ir0082",
+  "type": "carte resident",
+  "category": "S'installer et résider en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Depuis le 1er janvier 2026, la réussite à l'examen civique est obligatoire pour :",
+  "options": [
+    "Renouveler une carte de séjour pluriannuelle",
+    "Une première carte de séjour pluriannuelle, une première carte de résident ou la naturalisation par décret",
+    "Obtenir un visa de tourisme",
+    "S'inscrire à l'université"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Renouveler une carte de séjour pluriannuelle\nFR : Faux. La bonne réponse est B : Une première carte de séjour pluriannuelle, une première carte de résident ou la naturalisation par décret. L'examen est exigé pour une première carte pluriannuelle, une première carte de résident et la naturalisation par décret, pas pour les renouvellements.\n中：错误。正确答案是B：首次多年居留卡、首次十年卡或入籍（法令入籍）。考试适用于首次多年卡、首次十年卡和法令入籍，续卡不需要。\n\n✅ B. Une première carte de séjour pluriannuelle, une première carte de résident ou la naturalisation par décret\nFR : Correct ! L'examen est exigé pour une première carte pluriannuelle, une première carte de résident et la naturalisation par décret, pas pour les renouvellements.\n中：正确！考试适用于首次多年卡、首次十年卡和法令入籍，续卡不需要。\n\n❌ C. Obtenir un visa de tourisme\nFR : Faux. La bonne réponse est B : Une première carte de séjour pluriannuelle, une première carte de résident ou la naturalisation par décret. L'examen est exigé pour une première carte pluriannuelle, une première carte de résident et la naturalisation par décret, pas pour les renouvellements.\n中：错误。正确答案是B：首次多年居留卡、首次十年卡或入籍（法令入籍）。考试适用于首次多年卡、首次十年卡和法令入籍，续卡不需要。\n\n❌ D. S'inscrire à l'université\nFR : Faux. La bonne réponse est B : Une première carte de séjour pluriannuelle, une première carte de résident ou la naturalisation par décret. L'examen est exigé pour une première carte pluriannuelle, une première carte de résident et la naturalisation par décret, pas pour les renouvellements.\n中：错误。正确答案是B：首次多年居留卡、首次十年卡或入籍（法令入籍）。考试适用于首次多年卡、首次十年卡和法令入籍，续卡不需要。",
+  "question_zh": "自2026年1月1日起，通过公民考试对哪些申请是强制的？",
+  "question_en": "Since 1 January 2026, passing the civic exam is compulsory for:",
+  "options_zh": [
+    "续签多年居留卡",
+    "首次多年居留卡、首次十年卡或入籍（法令入籍）",
+    "获得旅游签证",
+    "注册大学"
+  ],
+  "options_en": [
+    "Renewing a multi-year residence permit",
+    "A first multi-year residence permit, a first resident card or naturalisation by decree",
+    "Obtaining a tourist visa",
+    "Enrolling at university"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: A first multi-year residence permit, a first resident card or naturalisation by decree. The exam is required for a first multi-year permit, a first resident card and naturalisation by decree, not for renewals.\n\nB) ✅\nEN: Correct! The exam is required for a first multi-year permit, a first resident card and naturalisation by decree, not for renewals.\n\nC) ❌\nEN: Wrong. The correct answer is B: A first multi-year residence permit, a first resident card or naturalisation by decree. The exam is required for a first multi-year permit, a first resident card and naturalisation by decree, not for renewals.\n\nD) ❌\nEN: Wrong. The correct answer is B: A first multi-year residence permit, a first resident card or naturalisation by decree. The exam is required for a first multi-year permit, a first resident card and naturalisation by decree, not for renewals."
+},
+{
+  "id": "ir0086",
+  "type": "carte resident",
+  "category": "S'installer et résider en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Quels examens peuvent prouver le niveau de français exigé pour un titre de séjour ou la naturalisation ?",
+  "options": [
+    "Le permis de conduire",
+    "Un examen de mathématiques",
+    "Le code de la route",
+    "Le TCF IRN, le TEF IRN ou un diplôme comme le DELF"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Le permis de conduire\nFR : Faux. La bonne réponse est D : Le TCF IRN, le TEF IRN ou un diplôme comme le DELF. Le niveau se prouve par une attestation reconnue, par exemple le TCF IRN ou le TEF IRN, ou par un diplôme de français.\n中：错误。正确答案是D：TCF IRN、TEF IRN或DELF等文凭。水平须用认可的证明，如TCF IRN或TEF IRN，或法语文凭来证明。\n\n❌ B. Un examen de mathématiques\nFR : Faux. La bonne réponse est D : Le TCF IRN, le TEF IRN ou un diplôme comme le DELF. Le niveau se prouve par une attestation reconnue, par exemple le TCF IRN ou le TEF IRN, ou par un diplôme de français.\n中：错误。正确答案是D：TCF IRN、TEF IRN或DELF等文凭。水平须用认可的证明，如TCF IRN或TEF IRN，或法语文凭来证明。\n\n❌ C. Le code de la route\nFR : Faux. La bonne réponse est D : Le TCF IRN, le TEF IRN ou un diplôme comme le DELF. Le niveau se prouve par une attestation reconnue, par exemple le TCF IRN ou le TEF IRN, ou par un diplôme de français.\n中：错误。正确答案是D：TCF IRN、TEF IRN或DELF等文凭。水平须用认可的证明，如TCF IRN或TEF IRN，或法语文凭来证明。\n\n✅ D. Le TCF IRN, le TEF IRN ou un diplôme comme le DELF\nFR : Correct ! Le niveau se prouve par une attestation reconnue, par exemple le TCF IRN ou le TEF IRN, ou par un diplôme de français.\n中：正确！水平须用认可的证明，如TCF IRN或TEF IRN，或法语文凭来证明。",
+  "question_zh": "哪些考试可以证明居留或入籍要求的法语水平？",
+  "question_en": "Which exams can prove the French level required for a residence permit or naturalisation?",
+  "options_zh": [
+    "驾驶执照",
+    "数学考试",
+    "交通规则考试",
+    "TCF IRN、TEF IRN或DELF等文凭"
+  ],
+  "options_en": [
+    "The driving licence",
+    "A mathematics exam",
+    "The highway code test",
+    "The TCF IRN, TEF IRN or a diploma such as the DELF"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: The TCF IRN, TEF IRN or a diploma such as the DELF. The level is proved by a recognised certificate, for example the TCF IRN or TEF IRN, or by a French diploma.\n\nB) ❌\nEN: Wrong. The correct answer is D: The TCF IRN, TEF IRN or a diploma such as the DELF. The level is proved by a recognised certificate, for example the TCF IRN or TEF IRN, or by a French diploma.\n\nC) ❌\nEN: Wrong. The correct answer is D: The TCF IRN, TEF IRN or a diploma such as the DELF. The level is proved by a recognised certificate, for example the TCF IRN or TEF IRN, or by a French diploma.\n\nD) ✅\nEN: Correct! The level is proved by a recognised certificate, for example the TCF IRN or TEF IRN, or by a French diploma."
+},
+{
+  "id": "ir0087",
+  "type": "carte resident",
+  "category": "S'installer et résider en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le contrat d'intégration républicaine (CIR) est signé avec :",
+  "options": [
+    "La mairie de la commune de résidence",
+    "L'employeur",
+    "L'OFII, et il comprend une formation civique et, si besoin, des cours de français",
+    "La caisse d'allocations familiales"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La mairie de la commune de résidence\nFR : Faux. La bonne réponse est C : L'OFII, et il comprend une formation civique et, si besoin, des cours de français. Le CIR, signé avec l'OFII, engage à suivre la formation civique et à respecter les valeurs de la République.\n中：错误。正确答案是C：与OFII签订，包括公民培训，必要时还有法语课。与OFII签订的CIR要求参加公民培训并尊重共和国价值观。\n\n❌ B. L'employeur\nFR : Faux. La bonne réponse est C : L'OFII, et il comprend une formation civique et, si besoin, des cours de français. Le CIR, signé avec l'OFII, engage à suivre la formation civique et à respecter les valeurs de la République.\n中：错误。正确答案是C：与OFII签订，包括公民培训，必要时还有法语课。与OFII签订的CIR要求参加公民培训并尊重共和国价值观。\n\n✅ C. L'OFII, et il comprend une formation civique et, si besoin, des cours de français\nFR : Correct ! Le CIR, signé avec l'OFII, engage à suivre la formation civique et à respecter les valeurs de la République.\n中：正确！与OFII签订的CIR要求参加公民培训并尊重共和国价值观。\n\n❌ D. La caisse d'allocations familiales\nFR : Faux. La bonne réponse est C : L'OFII, et il comprend une formation civique et, si besoin, des cours de français. Le CIR, signé avec l'OFII, engage à suivre la formation civique et à respecter les valeurs de la République.\n中：错误。正确答案是C：与OFII签订，包括公民培训，必要时还有法语课。与OFII签订的CIR要求参加公民培训并尊重共和国价值观。",
+  "question_zh": "共和国融入合同（CIR）与谁签订？",
+  "question_en": "The republican integration contract (CIR) is signed with:",
+  "options_zh": [
+    "与居住地市政府签订",
+    "与雇主签订",
+    "与OFII签订，包括公民培训，必要时还有法语课",
+    "与家庭补助局签订"
+  ],
+  "options_en": [
+    "The town hall of the municipality of residence",
+    "The employer",
+    "The OFII, and it includes civic training and, if needed, French lessons",
+    "The family allowances fund"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: The OFII, and it includes civic training and, if needed, French lessons. The CIR, signed with the OFII, commits the signer to civic training and respecting the values of the Republic.\n\nB) ❌\nEN: Wrong. The correct answer is C: The OFII, and it includes civic training and, if needed, French lessons. The CIR, signed with the OFII, commits the signer to civic training and respecting the values of the Republic.\n\nC) ✅\nEN: Correct! The CIR, signed with the OFII, commits the signer to civic training and respecting the values of the Republic.\n\nD) ❌\nEN: Wrong. The correct answer is C: The OFII, and it includes civic training and, if needed, French lessons. The CIR, signed with the OFII, commits the signer to civic training and respecting the values of the Republic."
+},
+{
+  "id": "ir0089",
+  "type": "carte resident",
+  "category": "S'installer et résider en France",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "La charte des droits et devoirs du citoyen français doit être signée par :",
+  "options": [
+    "Tous les élèves de l'école primaire",
+    "Le demandeur de la naturalisation, qui s'engage à respecter ses principes",
+    "Les touristes à leur arrivée en France",
+    "Les employeurs qui embauchent un étranger"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Tous les élèves de l'école primaire\nFR : Faux. La bonne réponse est B : Le demandeur de la naturalisation, qui s'engage à respecter ses principes. Le demandeur de naturalisation signe la charte des droits et devoirs du citoyen français.\n中：错误。正确答案是B：入籍申请人，承诺尊重其原则。入籍申请人须签署《法国公民权利与义务宪章》。\n\n✅ B. Le demandeur de la naturalisation, qui s'engage à respecter ses principes\nFR : Correct ! Le demandeur de naturalisation signe la charte des droits et devoirs du citoyen français.\n中：正确！入籍申请人须签署《法国公民权利与义务宪章》。\n\n❌ C. Les touristes à leur arrivée en France\nFR : Faux. La bonne réponse est B : Le demandeur de la naturalisation, qui s'engage à respecter ses principes. Le demandeur de naturalisation signe la charte des droits et devoirs du citoyen français.\n中：错误。正确答案是B：入籍申请人，承诺尊重其原则。入籍申请人须签署《法国公民权利与义务宪章》。\n\n❌ D. Les employeurs qui embauchent un étranger\nFR : Faux. La bonne réponse est B : Le demandeur de la naturalisation, qui s'engage à respecter ses principes. Le demandeur de naturalisation signe la charte des droits et devoirs du citoyen français.\n中：错误。正确答案是B：入籍申请人，承诺尊重其原则。入籍申请人须签署《法国公民权利与义务宪章》。",
+  "question_zh": "《法国公民权利与义务宪章》须由谁签署？",
+  "question_en": "The charter of rights and duties of the French citizen must be signed by:",
+  "options_zh": [
+    "所有小学生",
+    "入籍申请人，承诺尊重其原则",
+    "抵达法国的游客",
+    "雇佣外国人的雇主"
+  ],
+  "options_en": [
+    "All primary school pupils",
+    "The naturalisation applicant, who undertakes to respect its principles",
+    "Tourists on arrival in France",
+    "Employers who hire a foreigner"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The naturalisation applicant, who undertakes to respect its principles. The naturalisation applicant signs the charter of rights and duties of the French citizen.\n\nB) ✅\nEN: Correct! The naturalisation applicant signs the charter of rights and duties of the French citizen.\n\nC) ❌\nEN: Wrong. The correct answer is B: The naturalisation applicant, who undertakes to respect its principles. The naturalisation applicant signs the charter of rights and duties of the French citizen.\n\nD) ❌\nEN: Wrong. The correct answer is B: The naturalisation applicant, who undertakes to respect its principles. The naturalisation applicant signs the charter of rights and duties of the French citizen."
+},
+{
+  "id": "ir0090",
+  "type": "carte resident",
+  "category": "S'installer et résider en France",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le livret du citoyen, remis aux nouveaux citoyens français, présente notamment :",
+  "options": [
+    "Les horaires des trains",
+    "Les recettes de cuisine française",
+    "Les valeurs, les institutions et les droits et devoirs du citoyen",
+    "Les prix des logements"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Les horaires des trains\nFR : Faux. La bonne réponse est C : Les valeurs, les institutions et les droits et devoirs du citoyen. Le livret du citoyen présente les valeurs de la République, ses institutions et les droits et devoirs du citoyen.\n中：错误。正确答案是C：价值观、机构以及公民的权利与义务。《公民手册》介绍共和国价值观、机构以及公民权利与义务。\n\n❌ B. Les recettes de cuisine française\nFR : Faux. La bonne réponse est C : Les valeurs, les institutions et les droits et devoirs du citoyen. Le livret du citoyen présente les valeurs de la République, ses institutions et les droits et devoirs du citoyen.\n中：错误。正确答案是C：价值观、机构以及公民的权利与义务。《公民手册》介绍共和国价值观、机构以及公民权利与义务。\n\n✅ C. Les valeurs, les institutions et les droits et devoirs du citoyen\nFR : Correct ! Le livret du citoyen présente les valeurs de la République, ses institutions et les droits et devoirs du citoyen.\n中：正确！《公民手册》介绍共和国价值观、机构以及公民权利与义务。\n\n❌ D. Les prix des logements\nFR : Faux. La bonne réponse est C : Les valeurs, les institutions et les droits et devoirs du citoyen. Le livret du citoyen présente les valeurs de la République, ses institutions et les droits et devoirs du citoyen.\n中：错误。正确答案是C：价值观、机构以及公民的权利与义务。《公民手册》介绍共和国价值观、机构以及公民权利与义务。",
+  "question_zh": "发给新入籍公民的《公民手册》主要介绍：",
+  "question_en": "The citizen's booklet, given to new French citizens, presents in particular:",
+  "options_zh": [
+    "火车时刻表",
+    "法国菜谱",
+    "价值观、机构以及公民的权利与义务",
+    "房价"
+  ],
+  "options_en": [
+    "Train timetables",
+    "French cooking recipes",
+    "Values, institutions and citizens' rights and duties",
+    "Housing prices"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nB) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nC) ✅\nEN: Correct! The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties.\n\nD) ❌\nEN: Wrong. The correct answer is C: Values, institutions and citizens' rights and duties. The citizen's booklet presents the values of the Republic, its institutions and citizens' rights and duties."
+},
+{
+  "id": "pf0080",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Henri Kagan, lauréat du prix Nobel de chimie 2026, est récompensé pour ses travaux sur :",
+  "options": [
+    "La radioactivité",
+    "Les vaccins",
+    "La photosynthèse",
+    "La synthèse organique asymétrique et les molécules chirales"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La radioactivité\nFR : Faux. La bonne réponse est D : La synthèse organique asymétrique et les molécules chirales. Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：错误。正确答案是D：不对称有机合成与手性分子。Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。\n\n❌ B. Les vaccins\nFR : Faux. La bonne réponse est D : La synthèse organique asymétrique et les molécules chirales. Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：错误。正确答案是D：不对称有机合成与手性分子。Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。\n\n❌ C. La photosynthèse\nFR : Faux. La bonne réponse est D : La synthèse organique asymétrique et les molécules chirales. Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：错误。正确答案是D：不对称有机合成与手性分子。Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。\n\n✅ D. La synthèse organique asymétrique et les molécules chirales\nFR : Correct ! Henri Kagan a reçu le prix Nobel de chimie 2026 pour la découverte des effets non linéaires et de l'autocatalyse en synthèse organique asymétrique.\n中：正确！Henri Kagan因不对称有机合成中非线性效应与自催化的发现获2026年诺贝尔化学奖。",
+  "question_zh": "2026年诺贝尔化学奖得主Henri Kagan因何获奖？",
+  "question_en": "Henri Kagan, winner of the 2026 Nobel Prize in Chemistry, is rewarded for his work on:",
+  "options_zh": [
+    "放射性",
+    "疫苗",
+    "光合作用",
+    "不对称有机合成与手性分子"
+  ],
+  "options_en": [
+    "Radioactivity",
+    "Vaccines",
+    "Photosynthesis",
+    "Asymmetric organic synthesis and chiral molecules"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Asymmetric organic synthesis and chiral molecules. Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis.\n\nB) ❌\nEN: Wrong. The correct answer is D: Asymmetric organic synthesis and chiral molecules. Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis.\n\nC) ❌\nEN: Wrong. The correct answer is D: Asymmetric organic synthesis and chiral molecules. Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis.\n\nD) ✅\nEN: Correct! Henri Kagan received the 2026 Nobel Prize in Chemistry for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis."
+},
+{
+  "id": "pf0082",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Michel Devoret, prix Nobel de physique 2025, travaille dans quel domaine ?",
+  "options": [
+    "L'astronomie des exoplanètes",
+    "La géologie",
+    "La physique quantique et les circuits supraconducteurs",
+    "La biologie marine"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. L'astronomie des exoplanètes\nFR : Faux. La bonne réponse est C : La physique quantique et les circuits supraconducteurs. Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：错误。正确答案是C：量子物理与超导电路。Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。\n\n❌ B. La géologie\nFR : Faux. La bonne réponse est C : La physique quantique et les circuits supraconducteurs. Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：错误。正确答案是C：量子物理与超导电路。Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。\n\n✅ C. La physique quantique et les circuits supraconducteurs\nFR : Correct ! Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：正确！Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。\n\n❌ D. La biologie marine\nFR : Faux. La bonne réponse est C : La physique quantique et les circuits supraconducteurs. Michel Devoret a reçu le prix Nobel de physique 2025 pour l'effet tunnel quantique macroscopique dans un circuit électrique.\n中：错误。正确答案是C：量子物理与超导电路。Michel Devoret因电路中的宏观量子隧穿效应获2025年诺贝尔物理学奖。",
+  "question_zh": "2025年诺贝尔物理学奖得主Michel Devoret从事哪个领域？",
+  "question_en": "Michel Devoret, 2025 Nobel Prize in Physics, works in which field?",
+  "options_zh": [
+    "系外行星天文学",
+    "地质学",
+    "量子物理与超导电路",
+    "海洋生物学"
+  ],
+  "options_en": [
+    "Exoplanet astronomy",
+    "Geology",
+    "Quantum physics and superconducting circuits",
+    "Marine biology"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Quantum physics and superconducting circuits. Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit.\n\nB) ❌\nEN: Wrong. The correct answer is C: Quantum physics and superconducting circuits. Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit.\n\nC) ✅\nEN: Correct! Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit.\n\nD) ❌\nEN: Wrong. The correct answer is C: Quantum physics and superconducting circuits. Michel Devoret received the 2025 Nobel Prize in Physics for macroscopic quantum tunnelling in an electrical circuit."
+},
+{
+  "id": "pf0083",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Anne L'Huillier, née à Paris, a reçu le prix Nobel de physique 2023 pour :",
+  "options": [
+    "La découverte de la pénicilline",
+    "L'invention du laser médical",
+    "La théorie des trous noirs",
+    "Des impulsions de lumière ultracourtes, mesurées en attosecondes"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La découverte de la pénicilline\nFR : Faux. La bonne réponse est D : Des impulsions de lumière ultracourtes, mesurées en attosecondes. Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：错误。正确答案是D：以阿秒计量的超短光脉冲。Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。\n\n❌ B. L'invention du laser médical\nFR : Faux. La bonne réponse est D : Des impulsions de lumière ultracourtes, mesurées en attosecondes. Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：错误。正确答案是D：以阿秒计量的超短光脉冲。Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。\n\n❌ C. La théorie des trous noirs\nFR : Faux. La bonne réponse est D : Des impulsions de lumière ultracourtes, mesurées en attosecondes. Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：错误。正确答案是D：以阿秒计量的超短光脉冲。Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。\n\n✅ D. Des impulsions de lumière ultracourtes, mesurées en attosecondes\nFR : Correct ! Anne L'Huillier a été récompensée en 2023 pour les méthodes générant des impulsions lumineuses attosecondes.\n中：正确！Anne L'Huillier于2023年因产生阿秒光脉冲的方法获奖。",
+  "question_zh": "出生于巴黎的Anne L'Huillier因何获2023年诺贝尔物理学奖？",
+  "question_en": "Anne L'Huillier, born in Paris, received the 2023 Nobel Prize in Physics for:",
+  "options_zh": [
+    "发现青霉素",
+    "发明医用激光",
+    "黑洞理论",
+    "以阿秒计量的超短光脉冲"
+  ],
+  "options_en": [
+    "Discovering penicillin",
+    "Inventing the medical laser",
+    "Black hole theory",
+    "Ultrashort pulses of light, measured in attoseconds"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Ultrashort pulses of light, measured in attoseconds. Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses.\n\nB) ❌\nEN: Wrong. The correct answer is D: Ultrashort pulses of light, measured in attoseconds. Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses.\n\nC) ❌\nEN: Wrong. The correct answer is D: Ultrashort pulses of light, measured in attoseconds. Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses.\n\nD) ✅\nEN: Correct! Anne L'Huillier was rewarded in 2023 for methods generating attosecond light pulses."
+},
+{
+  "id": "pf0084",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Alain Aspect, prix Nobel de physique 2022, est connu pour ses expériences sur :",
+  "options": [
+    "La fusion nucléaire",
+    "Les ondes sismiques",
+    "Les photons intriqués et la mécanique quantique",
+    "Le climat"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. La fusion nucléaire\nFR : Faux. La bonne réponse est C : Les photons intriqués et la mécanique quantique. Alain Aspect a reçu le prix Nobel de physique 2022 pour ses expériences sur les photons intriqués.\n中：错误。正确答案是C：纠缠光子与量子力学。Alain Aspect因纠缠光子实验获2022年诺贝尔物理学奖。\n\n❌ B. Les ondes sismiques\nFR : Faux. La bonne réponse est C : Les photons intriqués et la mécanique quantique. Alain Aspect a reçu le prix Nobel de physique 2022 pour ses expériences sur les photons intriqués.\n中：错误。正确答案是C：纠缠光子与量子力学。Alain Aspect因纠缠光子实验获2022年诺贝尔物理学奖。\n\n✅ C. Les photons intriqués et la mécanique quantique\nFR : Correct ! Alain Aspect a reçu le prix Nobel de physique 2022 pour ses expériences sur les photons intriqués.\n中：正确！Alain Aspect因纠缠光子实验获2022年诺贝尔物理学奖。\n\n❌ D. Le climat\nFR : Faux. La bonne réponse est C : Les photons intriqués et la mécanique quantique. Alain Aspect a reçu le prix Nobel de physique 2022 pour ses expériences sur les photons intriqués.\n中：错误。正确答案是C：纠缠光子与量子力学。Alain Aspect因纠缠光子实验获2022年诺贝尔物理学奖。",
+  "question_zh": "2022年诺贝尔物理学奖得主Alain Aspect以什么实验闻名？",
+  "question_en": "Alain Aspect, 2022 Nobel Prize in Physics, is known for his experiments on:",
+  "options_zh": [
+    "核聚变",
+    "地震波",
+    "纠缠光子与量子力学",
+    "气候"
+  ],
+  "options_en": [
+    "Nuclear fusion",
+    "Seismic waves",
+    "Entangled photons and quantum mechanics",
+    "The climate"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Entangled photons and quantum mechanics. Alain Aspect received the 2022 Nobel Prize in Physics for experiments with entangled photons.\n\nB) ❌\nEN: Wrong. The correct answer is C: Entangled photons and quantum mechanics. Alain Aspect received the 2022 Nobel Prize in Physics for experiments with entangled photons.\n\nC) ✅\nEN: Correct! Alain Aspect received the 2022 Nobel Prize in Physics for experiments with entangled photons.\n\nD) ❌\nEN: Wrong. The correct answer is C: Entangled photons and quantum mechanics. Alain Aspect received the 2022 Nobel Prize in Physics for experiments with entangled photons."
+},
+{
+  "id": "pf0086",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Emmanuelle Charpentier a reçu le prix Nobel de chimie 2020 pour :",
+  "options": [
+    "La découverte de l'insuline",
+    "Les ciseaux génétiques CRISPR/Cas9, outil d'édition du génome",
+    "La structure de l'ADN",
+    "Les plastiques biodégradables"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. La découverte de l'insuline\nFR : Faux. La bonne réponse est B : Les ciseaux génétiques CRISPR/Cas9, outil d'édition du génome. Emmanuelle Charpentier a été récompensée en 2020 pour le développement d'une méthode d'édition du génome, CRISPR/Cas9.\n中：错误。正确答案是B：CRISPR/Cas9基因剪刀，基因编辑工具。Emmanuelle Charpentier于2020年因开发CRISPR/Cas9基因编辑方法获奖。\n\n✅ B. Les ciseaux génétiques CRISPR/Cas9, outil d'édition du génome\nFR : Correct ! Emmanuelle Charpentier a été récompensée en 2020 pour le développement d'une méthode d'édition du génome, CRISPR/Cas9.\n中：正确！Emmanuelle Charpentier于2020年因开发CRISPR/Cas9基因编辑方法获奖。\n\n❌ C. La structure de l'ADN\nFR : Faux. La bonne réponse est B : Les ciseaux génétiques CRISPR/Cas9, outil d'édition du génome. Emmanuelle Charpentier a été récompensée en 2020 pour le développement d'une méthode d'édition du génome, CRISPR/Cas9.\n中：错误。正确答案是B：CRISPR/Cas9基因剪刀，基因编辑工具。Emmanuelle Charpentier于2020年因开发CRISPR/Cas9基因编辑方法获奖。\n\n❌ D. Les plastiques biodégradables\nFR : Faux. La bonne réponse est B : Les ciseaux génétiques CRISPR/Cas9, outil d'édition du génome. Emmanuelle Charpentier a été récompensée en 2020 pour le développement d'une méthode d'édition du génome, CRISPR/Cas9.\n中：错误。正确答案是B：CRISPR/Cas9基因剪刀，基因编辑工具。Emmanuelle Charpentier于2020年因开发CRISPR/Cas9基因编辑方法获奖。",
+  "question_zh": "Emmanuelle Charpentier因何获2020年诺贝尔化学奖？",
+  "question_en": "Emmanuelle Charpentier received the 2020 Nobel Prize in Chemistry for:",
+  "options_zh": [
+    "发现胰岛素",
+    "CRISPR/Cas9基因剪刀，基因编辑工具",
+    "DNA结构",
+    "可生物降解塑料"
+  ],
+  "options_en": [
+    "Discovering insulin",
+    "The CRISPR/Cas9 genetic scissors, a genome-editing tool",
+    "The structure of DNA",
+    "Biodegradable plastics"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nB) ✅\nEN: Correct! Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nC) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9.\n\nD) ❌\nEN: Wrong. The correct answer is B: The CRISPR/Cas9 genetic scissors, a genome-editing tool. Emmanuelle Charpentier was rewarded in 2020 for developing a genome-editing method, CRISPR/Cas9."
+},
+{
+  "id": "pf0087",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "difficile",
+  "typeQuestion": "question simulée",
+  "question": "Gérard Mourou, prix Nobel de physique 2018, a été récompensé pour :",
+  "options": [
+    "La découverte des rayons X",
+    "L'invention du téléphone",
+    "La théorie de l'évolution",
+    "Une technique d'amplification des impulsions laser ultracourtes"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. La découverte des rayons X\nFR : Faux. La bonne réponse est D : Une technique d'amplification des impulsions laser ultracourtes. Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：错误。正确答案是D：超短激光脉冲放大技术。Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。\n\n❌ B. L'invention du téléphone\nFR : Faux. La bonne réponse est D : Une technique d'amplification des impulsions laser ultracourtes. Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：错误。正确答案是D：超短激光脉冲放大技术。Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。\n\n❌ C. La théorie de l'évolution\nFR : Faux. La bonne réponse est D : Une technique d'amplification des impulsions laser ultracourtes. Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：错误。正确答案是D：超短激光脉冲放大技术。Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。\n\n✅ D. Une technique d'amplification des impulsions laser ultracourtes\nFR : Correct ! Gérard Mourou a reçu le prix Nobel de physique 2018 pour l'amplification d'impulsions laser ultracourtes de haute intensité.\n中：正确！Gérard Mourou因高强度超短激光脉冲放大获2018年诺贝尔物理学奖。",
+  "question_zh": "2018年诺贝尔物理学奖得主Gérard Mourou因何获奖？",
+  "question_en": "Gérard Mourou, 2018 Nobel Prize in Physics, was rewarded for:",
+  "options_zh": [
+    "发现X射线",
+    "发明电话",
+    "进化论",
+    "超短激光脉冲放大技术"
+  ],
+  "options_en": [
+    "Discovering X-rays",
+    "Inventing the telephone",
+    "The theory of evolution",
+    "A technique for amplifying ultrashort laser pulses"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: A technique for amplifying ultrashort laser pulses. Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses.\n\nB) ❌\nEN: Wrong. The correct answer is D: A technique for amplifying ultrashort laser pulses. Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses.\n\nC) ❌\nEN: Wrong. The correct answer is D: A technique for amplifying ultrashort laser pulses. Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses.\n\nD) ✅\nEN: Correct! Gérard Mourou received the 2018 Nobel Prize in Physics for amplifying high-intensity ultrashort laser pulses."
+},
+{
+  "id": "pf0088",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "« Dora Bruder » et « Rue des boutiques obscures » sont des œuvres de quel écrivain, prix Nobel de littérature 2014 ?",
+  "options": [
+    "Annie Ernaux",
+    "Albert Camus",
+    "Patrick Modiano",
+    "André Gide"
+  ],
+  "answer": 2,
+  "explanation": "❌ A. Annie Ernaux\nFR : Faux. La bonne réponse est C : Patrick Modiano. Patrick Modiano a reçu le prix Nobel de littérature en 2014 pour son art de la mémoire.\n中：错误。正确答案是C：Patrick Modiano。Patrick Modiano于2014年因其记忆艺术获诺贝尔文学奖。\n\n❌ B. Albert Camus\nFR : Faux. La bonne réponse est C : Patrick Modiano. Patrick Modiano a reçu le prix Nobel de littérature en 2014 pour son art de la mémoire.\n中：错误。正确答案是C：Patrick Modiano。Patrick Modiano于2014年因其记忆艺术获诺贝尔文学奖。\n\n✅ C. Patrick Modiano\nFR : Correct ! Patrick Modiano a reçu le prix Nobel de littérature en 2014 pour son art de la mémoire.\n中：正确！Patrick Modiano于2014年因其记忆艺术获诺贝尔文学奖。\n\n❌ D. André Gide\nFR : Faux. La bonne réponse est C : Patrick Modiano. Patrick Modiano a reçu le prix Nobel de littérature en 2014 pour son art de la mémoire.\n中：错误。正确答案是C：Patrick Modiano。Patrick Modiano于2014年因其记忆艺术获诺贝尔文学奖。",
+  "question_zh": "《多拉·布吕代》和《暗店街》是哪位2014年诺贝尔文学奖作家的作品？",
+  "question_en": "'Dora Bruder' and 'Rue des boutiques obscures' are works by which writer, 2014 Nobel Prize in Literature?",
+  "options_zh": [
+    "Annie Ernaux",
+    "Albert Camus",
+    "Patrick Modiano",
+    "André Gide"
+  ],
+  "options_en": [
+    "Annie Ernaux",
+    "Albert Camus",
+    "Patrick Modiano",
+    "André Gide"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is C: Patrick Modiano. Patrick Modiano received the Nobel Prize in Literature in 2014 for his art of memory.\n\nB) ❌\nEN: Wrong. The correct answer is C: Patrick Modiano. Patrick Modiano received the Nobel Prize in Literature in 2014 for his art of memory.\n\nC) ✅\nEN: Correct! Patrick Modiano received the Nobel Prize in Literature in 2014 for his art of memory.\n\nD) ❌\nEN: Wrong. The correct answer is C: Patrick Modiano. Patrick Modiano received the Nobel Prize in Literature in 2014 for his art of memory."
+},
+{
+  "id": "pf0093",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le roman « Germinal », qui décrit la vie des mineurs au XIXe siècle, a été écrit par :",
+  "options": [
+    "Gustave Flaubert",
+    "Émile Zola",
+    "Honoré de Balzac",
+    "Alexandre Dumas"
+  ],
+  "answer": 1,
+  "explanation": "❌ A. Gustave Flaubert\nFR : Faux. La bonne réponse est B : Émile Zola. « Germinal » (1885) est un roman d'Émile Zola sur le monde des mineurs.\n中：错误。正确答案是B：Émile Zola。《萌芽》（1885年）是Émile Zola描写矿工世界的小说。\n\n✅ B. Émile Zola\nFR : Correct ! « Germinal » (1885) est un roman d'Émile Zola sur le monde des mineurs.\n中：正确！《萌芽》（1885年）是Émile Zola描写矿工世界的小说。\n\n❌ C. Honoré de Balzac\nFR : Faux. La bonne réponse est B : Émile Zola. « Germinal » (1885) est un roman d'Émile Zola sur le monde des mineurs.\n中：错误。正确答案是B：Émile Zola。《萌芽》（1885年）是Émile Zola描写矿工世界的小说。\n\n❌ D. Alexandre Dumas\nFR : Faux. La bonne réponse est B : Émile Zola. « Germinal » (1885) est un roman d'Émile Zola sur le monde des mineurs.\n中：错误。正确答案是B：Émile Zola。《萌芽》（1885年）是Émile Zola描写矿工世界的小说。",
+  "question_zh": "描写19世纪矿工生活的小说《萌芽》是谁写的？",
+  "question_en": "The novel 'Germinal', describing miners' lives in the 19th century, was written by:",
+  "options_zh": [
+    "Gustave Flaubert",
+    "Émile Zola",
+    "Honoré de Balzac",
+    "Alexandre Dumas"
+  ],
+  "options_en": [
+    "Gustave Flaubert",
+    "Émile Zola",
+    "Honoré de Balzac",
+    "Alexandre Dumas"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is B: Émile Zola. 'Germinal' (1885) is a novel by Émile Zola about the world of miners.\n\nB) ✅\nEN: Correct! 'Germinal' (1885) is a novel by Émile Zola about the world of miners.\n\nC) ❌\nEN: Wrong. The correct answer is B: Émile Zola. 'Germinal' (1885) is a novel by Émile Zola about the world of miners.\n\nD) ❌\nEN: Wrong. The correct answer is B: Émile Zola. 'Germinal' (1885) is a novel by Émile Zola about the world of miners."
+},
+{
+  "id": "pf0095",
+  "type": "carte resident",
+  "category": "Patrimoine français",
+  "difficulté": "moyen",
+  "typeQuestion": "question simulée",
+  "question": "Le « Boléro », œuvre musicale célèbre au rythme répété, a été composé par :",
+  "options": [
+    "Claude Debussy",
+    "Hector Berlioz",
+    "Georges Bizet",
+    "Maurice Ravel"
+  ],
+  "answer": 3,
+  "explanation": "❌ A. Claude Debussy\nFR : Faux. La bonne réponse est D : Maurice Ravel. Le « Boléro » (1928) est l'œuvre la plus célèbre de Maurice Ravel.\n中：错误。正确答案是D：Maurice Ravel。《波莱罗》（1928年）是Maurice Ravel最著名的作品。\n\n❌ B. Hector Berlioz\nFR : Faux. La bonne réponse est D : Maurice Ravel. Le « Boléro » (1928) est l'œuvre la plus célèbre de Maurice Ravel.\n中：错误。正确答案是D：Maurice Ravel。《波莱罗》（1928年）是Maurice Ravel最著名的作品。\n\n❌ C. Georges Bizet\nFR : Faux. La bonne réponse est D : Maurice Ravel. Le « Boléro » (1928) est l'œuvre la plus célèbre de Maurice Ravel.\n中：错误。正确答案是D：Maurice Ravel。《波莱罗》（1928年）是Maurice Ravel最著名的作品。\n\n✅ D. Maurice Ravel\nFR : Correct ! Le « Boléro » (1928) est l'œuvre la plus célèbre de Maurice Ravel.\n中：正确！《波莱罗》（1928年）是Maurice Ravel最著名的作品。",
+  "question_zh": "节奏不断重复的著名音乐作品《波莱罗》是谁作曲的？",
+  "question_en": "The 'Boléro', a famous musical work with a repeated rhythm, was composed by:",
+  "options_zh": [
+    "Claude Debussy",
+    "Hector Berlioz",
+    "Georges Bizet",
+    "Maurice Ravel"
+  ],
+  "options_en": [
+    "Claude Debussy",
+    "Hector Berlioz",
+    "Georges Bizet",
+    "Maurice Ravel"
+  ],
+  "explanation_en": "A) ❌\nEN: Wrong. The correct answer is D: Maurice Ravel. The 'Boléro' (1928) is Maurice Ravel's most famous work.\n\nB) ❌\nEN: Wrong. The correct answer is D: Maurice Ravel. The 'Boléro' (1928) is Maurice Ravel's most famous work.\n\nC) ❌\nEN: Wrong. The correct answer is D: Maurice Ravel. The 'Boléro' (1928) is Maurice Ravel's most famous work.\n\nD) ✅\nEN: Correct! The 'Boléro' (1928) is Maurice Ravel's most famous work."
+}
 ];
 
 // ------------------------------------------------------------------
