@@ -2129,14 +2129,14 @@
             css.textContent =
                 '#mv-install-wrap{position:fixed;left:10px;z-index:950;display:flex;align-items:center;gap:6px;width:auto;max-width:calc(100vw - 20px);' +
                 'bottom:calc(10px + env(safe-area-inset-bottom,0px))}' +
-                '#mv-install-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;width:auto;max-width:100%;white-space:nowrap;padding:5px 12px 5px 6px;' +
+                '#mv-install-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;min-height:42px;padding:0;' +
                 'background:linear-gradient(135deg,#004080,#0a5ab5);color:#fff;border:1.5px solid #ffd633;' +
-                'border-radius:999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,32,64,.32);' +
+                'border-radius:50%;cursor:pointer;box-shadow:0 4px 14px rgba(0,32,64,.32);' +
                 'font:600 12.5px/1.15 Montserrat,Open Sans,system-ui,-apple-system,"Segoe UI",sans-serif}' +
                 '#mv-install-btn:active{transform:scale(.97)}' +
-                '#mv-install-btn .mv-ico{display:flex;align-items:center;justify-content:center;width:26px;height:26px;' +
+                '#mv-install-btn .mv-ico{display:flex;align-items:center;justify-content:center;width:30px;height:30px;' +
                 'border-radius:50%;background:#ffd633;color:#004080;flex:0 0 auto}' +
-                '#mv-install-btn .mv-ico svg{width:15px;height:15px}' +
+                '#mv-install-btn .mv-ico svg{width:18px;height:18px}' +
                 '#mv-install-close{width:26px;height:26px;flex:0 0 auto;padding:0;background:#fff;color:#004080;' +
                 'border:1.5px solid #004080;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;' +
                 'box-shadow:0 3px 10px rgba(0,32,64,.22)}' +
@@ -2169,10 +2169,8 @@
             btn.id = 'mv-install-btn';
             btn.type = 'button';
             btn.innerHTML = '<span class="mv-ico">' + ICONS.download + '</span>';
-            labelSpan = document.createElement('span');
-            labelSpan.textContent = label();
-            btn.appendChild(labelSpan);
             btn.setAttribute('aria-label', label());
+            btn.title = label();
             btn.addEventListener('click', function () {
                 if (deferredPrompt) {
                     var p = deferredPrompt;
@@ -2211,9 +2209,9 @@
             hide();
         });
         document.addEventListener('mv:langchange', function () {
-            if (labelSpan) {
-                labelSpan.textContent = label();
+            if (btn) {
                 btn.setAttribute('aria-label', label());
+                btn.title = label();
             }
             if (modal) showInstructions();
         });
